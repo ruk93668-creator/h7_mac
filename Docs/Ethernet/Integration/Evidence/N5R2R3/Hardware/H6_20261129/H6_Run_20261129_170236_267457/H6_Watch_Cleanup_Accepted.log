@@ -1,0 +1,5 @@
+printf("active=%x uncertain=%x\n",g_n5_acceptance.active,g_n5_acceptance.uncertain)
+
+active=3 uncertain=4
+printf("cleanup=%d fault=%d\n",g_n5_acceptance.cleanup_result,g_n5_acceptance.first_fault)
+cleanup=0 fault=-8

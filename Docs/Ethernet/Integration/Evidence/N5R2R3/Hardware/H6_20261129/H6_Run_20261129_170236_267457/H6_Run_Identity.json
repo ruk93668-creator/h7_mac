@@ -1,0 +1,19 @@
+{
+  "stage": "H6",
+  "plan_sha256": "f261a76f3ae83ad035d550096ad9236cec63ad9d065e7c4631fabf7ed3c86cbc",
+  "authorized_by_operator": true,
+  "operator_independent_review": "PASS",
+  "operator_uvc_cable_confirmed": true,
+  "operator_sd_present": true,
+  "operator_file_name_available": "26112906.AVI",
+  "start_recorded_at": "2026-11-29T17:02:36.2795162+08:00",
+  "capture_args": "-i \\Device\\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC} -p -s 0 -f \"(ether host 02:47:47:00:00:01 and (tcp port 80 or arp)) or (udp and (port 67 or port 68))\" -b filesize:45000 -b duration:900 -a duration:810 -w \"D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H6_20261129_165612_837320\\H6_Run_20261129_170236_267457\\H6_original.pcapng\"",
+  "board_settings": {
+    "g_n5_cycles": 1,
+    "g_n5_ready_ms": 30000,
+    "g_n5_joint_ms": 660000,
+    "g_n5_file_number": "0x26112906",
+    "g_n5_command": 2
+  },
+  "target_common_seconds": 600
+}

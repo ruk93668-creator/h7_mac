@@ -1,0 +1,67 @@
+{
+  "stage": "H6",
+  "status": "NEEDS_FIX",
+  "recorded_at": "2026-11-29T17:20:56.951600+08:00",
+  "candidate": "5768c9f9afaf248cdcf4e1d155dce11c69a71b2c",
+  "h4_archive": "486186c683231e436025a59af68567c5fc0176f5",
+  "target_overlap_seconds": 600,
+  "verified_three_output_overlap": false,
+  "start": {
+    "phase": "NETWORK_ACCEPTANCE_FAULT",
+    "first_fault": -8,
+    "active": 3,
+    "uncertain": 4,
+    "network_flags": 0
+  },
+  "storage": {
+    "status": "NEEDS_FIX",
+    "initialization_stage": 6,
+    "init_result": 0,
+    "init_hal_error": 0,
+    "lba": 0,
+    "write": 0,
+    "sta": "0x2",
+    "hal_error": "0x6",
+    "irq": 1,
+    "elapsed_ms": 1,
+    "fatfs_called": 0,
+    "fatfs_result_raw": 0,
+    "io_result": -8,
+    "physical_cause": "NOT_VERIFIED",
+    "avi_validation": "NOT_RUN"
+  },
+  "uvc": {
+    "status": "NEEDS_FIX",
+    "sample_integrity": "PASS",
+    "frames": 1658,
+    "seconds": 66.327,
+    "width": 320,
+    "height": 240,
+    "exit_observation": "DirectShow I/O error",
+    "original_local": {
+      "path": "H6_Run_20261129_170236_267457/H6_UVC_original_MJPEG.mkv",
+      "bytes": 15639013,
+      "sha256": "8f0e4f8d264e7c208db527909122cdaff819a49666e44ad5fcba7f9d49b6c23f"
+    }
+  },
+  "ethernet": {
+    "status": "NOT_RUN",
+    "scope": "H6 Ethernet MJPEG",
+    "capture_has_closed": true,
+    "capture_packets": 0,
+    "captured_file": "H6_original_00001_20261129170236.pcapng",
+    "sha256": "efddd45322d0dab134997492917f8cf54f56db9337bf2bd5dbc0c3308236af02",
+    "bytes": 452,
+    "reason": "Storage start failed before the acceptance network service started"
+  },
+  "cleanup": {
+    "status": "NOT_VERIFIED",
+    "cleanup_result_raw": 0,
+    "last_command": 2,
+    "active": 3,
+    "uncertain": 4
+  },
+  "watch_source": "operator Keil Command",
+  "H5": "NOT_RUN",
+  "H7": "NOT_RUN"
+}

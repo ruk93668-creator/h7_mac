@@ -1,0 +1,8 @@
+printf("lba=%u wr=%u\n",*((unsigned int *)0x20012C78),*((unsigned int *)0x20012C84))
+
+lba=0 wr=0
+printf("sta=%x hal=%x\n",*((unsigned int *)0x20012C90),*((unsigned int *)0x20012C94))
+
+sta=2 hal=6
+printf("irq=%u ms=%u\n",*((unsigned int *)0x20012C88),*((unsigned int *)0x20012C98))
+irq=1 ms=1

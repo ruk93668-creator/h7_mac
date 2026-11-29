@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-11-29T17:05:47.8875667+08:00",
+  "pid": 30484,
+  "device_instance": "USB\\VID_1209&PID_0001&MI_00\\9&1AA0253C&0&0000",
+  "device_name": "Roxy Camera",
+  "ffmpeg": "C:\\Users\\29062\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.exe",
+  "args": "-hide_banner -nostdin -n -stats_period 1 -progress \"D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H6_20261129_165612_837320\\H6_Run_20261129_170236_267457\\H6_UVC_progress.log\" -f dshow -video_size 320x240 -framerate 25 -vcodec mjpeg -rtbufsize 128M -i \"video=Roxy Camera\" -map 0:v:0 -c:v copy -t 660 -f matroska \"D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H6_20261129_165612_837320\\H6_Run_20261129_170236_267457\\H6_UVC_original_MJPEG.mkv\""
+}

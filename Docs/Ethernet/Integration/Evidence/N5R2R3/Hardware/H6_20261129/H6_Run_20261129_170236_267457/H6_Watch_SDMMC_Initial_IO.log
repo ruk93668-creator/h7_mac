@@ -1,0 +1,5 @@
+printf("stage=%u init=%d\n",*((unsigned int *)0x20012C08),*((int *)0x20012C48))
+
+stage=6 init=0
+printf("hal=%x io=%d\n",*((unsigned int *)0x20012C3C),*((int *)0x20012CA4))
+hal=0 io=-8

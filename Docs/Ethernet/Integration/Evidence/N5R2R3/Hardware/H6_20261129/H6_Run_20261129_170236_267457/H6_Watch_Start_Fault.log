@@ -1,0 +1,6 @@
+NETWORK_ACCEPTANCE_FAULT
+printf("fault=%d active=%x\n",g_n5_acceptance.first_fault,g_n5_acceptance.active)
+
+fault=-8 active=3
+printf("uncertain=%x flags=%u\n",g_n5_acceptance.uncertain,g_network_status.flags)
+uncertain=4 flags=0

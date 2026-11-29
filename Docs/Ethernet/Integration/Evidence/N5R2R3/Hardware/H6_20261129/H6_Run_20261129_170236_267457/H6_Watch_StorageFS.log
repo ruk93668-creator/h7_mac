@@ -1,0 +1,4 @@
+printf("sd=%d block=%d\n",*((int *)0x2000FEA0),*((int *)0x2000FE9C))
+sd=-8 block=-8
+printf("fat_called=%u fat=%u\n",*((unsigned int *)0x2000FE78),*((unsigned int *)0x2000FE98))
+fat_called=0 fat=0
