@@ -1,0 +1,19 @@
+{
+  "timestamp_received": "2026-11-28T19:41:43.813624+08:00",
+  "source": "operator Keil Command output",
+  "status": "FIRST_FAULT_CAPTURED",
+  "stage": 2,
+  "stage_decoded": "ETH_MDIO_WAIT_TIMEOUT",
+  "mdio_busy_on_entry": 0,
+  "mdio_wait_timeouts": 8,
+  "irq_dma_error": 0,
+  "irq_mac_error": 0,
+  "recovering": 0,
+  "trigger_cause": "NOT_PROVEN",
+  "first_fault_timing_relative_to_unplug": "NOT_PROVEN",
+  "raw_log": "H3_Keil_MDIO_Initial.log",
+  "raw_log_sha256": "63352854ce8c9ff2b477329c9273b055a9a0b1303fa29ad048478f2aa5ff00a1",
+  "before_reset": "H3_MDIO_First_Before_Reset.json",
+  "warm_reset_retention": "PASS_KEIL_RST",
+  "after_reset": "H3_MDIO_First_After_Reset.json"
+}

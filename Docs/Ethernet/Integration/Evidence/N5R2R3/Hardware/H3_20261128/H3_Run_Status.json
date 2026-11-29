@@ -1,0 +1,109 @@
+{
+  "test": "H3 Link Down/Up and HTTP recovery",
+  "board_candidate": "5768c9f9afaf248cdcf4e1d155dce11c69a71b2c",
+  "archive_head": "23b76fb1a8aca473d9a095d22c558503027d59f3",
+  "state": "COMPLETE",
+  "physical_test": "LINK_HTTP_RECOVERY_PASS",
+  "natural_mdio_fault": {
+    "timestamp_received": "2026-11-28T19:41:43.813624+08:00",
+    "source": "operator Keil Command output",
+    "status": "FIRST_FAULT_CAPTURED",
+    "stage": 2,
+    "stage_decoded": "ETH_MDIO_WAIT_TIMEOUT",
+    "mdio_busy_on_entry": 0,
+    "mdio_wait_timeouts": 8,
+    "irq_dma_error": 0,
+    "irq_mac_error": 0,
+    "recovering": 0,
+    "trigger_cause": "NOT_PROVEN",
+    "first_fault_timing_relative_to_unplug": "NOT_PROVEN",
+    "raw_log": "H3_Keil_MDIO_Initial.log",
+    "raw_log_sha256": "63352854ce8c9ff2b477329c9273b055a9a0b1303fa29ad048478f2aa5ff00a1",
+    "before_reset": "H3_MDIO_First_Before_Reset.json",
+    "warm_reset_retention": "PASS_KEIL_RST",
+    "after_reset": "H3_MDIO_First_After_Reset.json"
+  },
+  "pc_interface": "以太网 3",
+  "pc_interface_index": 10,
+  "pc_source_ipv4": "192.168.137.1",
+  "board_mac_from_H2": "02:47:47:00:00:01",
+  "board_ipv4_from_H2": "192.168.137.45",
+  "pcap_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H3_20261128_192454_990\\H3_Link_Recovery.pcapng",
+  "filter": "ether host 02:47:47:00:00:01 or (udp and (port 67 or port 68))",
+  "capture_pid": 56224,
+  "monitor_pid": 63392,
+  "started": "2026-11-28T19:24:55.0011541+08:00",
+  "capture_expected_end": "2026-11-28T19:39:55.0011541+08:00",
+  "baseline": {
+    "stage": "connected_before_unplug",
+    "status": "PASS",
+    "time": "2026-11-28T19:32:28.468502+08:00",
+    "ip_addr_watch_hex": "0xE489A8C0",
+    "board_ipv4": "192.168.137.228",
+    "url": "http://192.168.137.228/health",
+    "curl_exit_code": 0,
+    "status_line": "HTTP/1.1 200 OK",
+    "body_hex": "6f6b0a",
+    "local_ip": "192.168.137.1",
+    "local_port": 64296,
+    "remote_ip": "192.168.137.228",
+    "remote_port": 80
+  },
+  "baseline_evidence": "baseline_http_20261128_193228_468502/H3_Baseline_HTTP.json",
+  "disconnected": {
+    "stage": "deliberately_unplugged",
+    "status": "EXPECTED_LINK_AND_HTTP_DOWN",
+    "time": "2026-11-28T19:33:39.742203+08:00",
+    "operator_report": "已拔",
+    "pc_carrier_at_check": "Disconnected",
+    "pc_link_speed": "0 bps",
+    "post_baseline_down_events": [
+      {
+        "Time": "2026-11-28T19:32:58.7850779+08:00",
+        "Status": "Disconnected",
+        "LinkSpeed": "0 bps"
+      }
+    ],
+    "curl_exit_code": 28,
+    "http_probe_error": "curl: (28) Connection timed out after 3010 milliseconds",
+    "http_status_line": null
+  },
+  "disconnected_evidence": "disconnected_http_20261128_193339_742203/H3_Disconnect_HTTP.json",
+  "recovered": {
+    "stage": "connected_after_replug",
+    "status": "PASS",
+    "time": "2026-11-28T19:35:20.011952+08:00",
+    "ip_addr_watch_hex": "0x8289A8C0",
+    "board_ipv4": "192.168.137.130",
+    "url": "http://192.168.137.130/health",
+    "curl_exit_code": 0,
+    "status_line": "HTTP/1.1 200 OK",
+    "body_hex": "6f6b0a",
+    "local_ip": "192.168.137.1",
+    "local_port": 57489,
+    "remote_ip": "192.168.137.130",
+    "remote_port": 80,
+    "pc_carrier_up_events": [
+      {
+        "Time": "2026-11-28T19:34:12.9431087+08:00",
+        "Status": "Up",
+        "LinkSpeed": "100 Mbps"
+      }
+    ]
+  },
+  "recovered_evidence": "recovered_http_20261128_193520_011952/H3_Recovered_HTTP.json",
+  "pcap_verified_window": "H3_Link_Recovery_verified_window.pcapng",
+  "watch_collection_event": {
+    "timestamp": "2026-11-28T19:39:40.808814+08:00",
+    "status": "DEBUG_COMMAND_TRUNCATED",
+    "original_log": "H3_Keil_Command_Error.log",
+    "board_postrecovery_watch": "PENDING",
+    "log_sha256": "bfa1aaf9d9cd03fd18abfdf80f1b151c5eb242623d5e51d29e9e799828143c93"
+  },
+  "operator_report_ip_clear": "H3_IP_Cleared_Observation.json",
+  "pre_reset_terminal": "H3_Pre_Reset_Terminal.json",
+  "automatic_network_rebuild": "NOT_OBSERVED",
+  "warm_reset_retention": "PASS_KEIL_RST",
+  "after_reset_snapshot": "H3_MDIO_First_After_Reset.json",
+  "result": "H3_Final_Summary.json"
+}

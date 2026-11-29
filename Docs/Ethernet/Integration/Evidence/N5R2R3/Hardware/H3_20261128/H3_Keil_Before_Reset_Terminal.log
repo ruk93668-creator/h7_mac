@@ -1,0 +1,5 @@
+printf("phase=%u elapsed=%u fault=%d\n", g_n5_acceptance.phase, g_n5_acceptance.elapsed_ms, g_n5_acceptance.first_fault)
+
+phase=4 elapsed=600090 fault=0
+printf("attempts=%u ok=%u\n", g_network_status.recovery_attempts, g_network_status.recovery_successes)
+attempts=0 ok=0

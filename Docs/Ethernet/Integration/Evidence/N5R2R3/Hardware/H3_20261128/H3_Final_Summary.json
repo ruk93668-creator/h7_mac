@@ -1,0 +1,43 @@
+{
+  "phase": "H3",
+  "status": "PASS",
+  "executed_scope": {
+    "physical_link_down_up": "PASS",
+    "dhcp_reacquisition": "PASS",
+    "http_health_recovery": "PASS",
+    "natural_mdio_first_fault_capture": "PASS",
+    "first_fault_retention_after_operator_reported_keil_rst": "PASS",
+    "automatic_network_rebuild": "NOT_OBSERVED",
+    "physical_mdio_trigger_root_cause": "NOT_PROVEN"
+  },
+  "candidate": "5768c9f9afaf248cdcf4e1d155dce11c69a71b2c",
+  "H0_H1_H2_archive_commit": "23b76fb1a8aca473d9a095d22c558503027d59f3",
+  "first_ipv4": "192.168.137.228",
+  "new_ipv4": "192.168.137.130",
+  "link_up_to_new_ack_seconds": 1.581,
+  "natural_mdio_timeout_count_sample": 8,
+  "automatic_rebuild_attempts_pre_reset": 0,
+  "reset_method": "Keil toolbar RST (operator reported)",
+  "post_reset_phase": 2,
+  "post_reset_completed": 0,
+  "post_reset_cmd": 1,
+  "first_fault_field_matches": {
+    "tick_ms": true,
+    "macmdioar": true,
+    "macmdiodr": true,
+    "hclk_hz": true,
+    "mdc_clock_range": true,
+    "phy_address": true,
+    "phy_register": true,
+    "write": true,
+    "stage": true
+  },
+  "evidence": {
+    "pcapng": "H3_Link_Recovery.pcapng",
+    "capture_analysis": "H3_Link_HTTP_Packet_Review.json",
+    "pre_reset_diagnostics": "H3_MDIO_First_Before_Reset.json",
+    "post_reset_diagnostics": "H3_MDIO_First_After_Reset.json",
+    "pre_reset_terminal": "H3_Pre_Reset_Terminal.json"
+  },
+  "next_hardware_phase": "NOT_RUN"
+}

@@ -1,0 +1,11 @@
+printf("tick=%u AR=%x\n", g_network_status.driver.first_mdio_fault.tick_ms, g_network_status.driver.first_mdio_fault.macmdioar)
+
+tick=230104 AR=1040c
+printf("DR=%x HCLK=%u\n", g_network_status.driver.first_mdio_fault.macmdiodr, g_network_status.driver.first_mdio_fault.hclk_hz)
+
+DR=7809 HCLK=240000000
+printf("CR=%x PHY=%u\n", g_network_status.driver.first_mdio_fault.mdc_clock_range, g_network_status.driver.first_mdio_fault.phy_address)
+
+CR=400 PHY=0
+printf("reg=%u write=%u\n", g_network_status.driver.first_mdio_fault.phy_register, g_network_status.driver.first_mdio_fault.write)
+reg=1 write=0现在是复位后

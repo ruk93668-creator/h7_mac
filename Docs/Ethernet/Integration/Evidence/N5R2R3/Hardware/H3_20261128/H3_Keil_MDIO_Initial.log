@@ -1,0 +1,8 @@
+printf("stage=%u busy=%u\n", g_network_status.driver.first_mdio_fault.stage, g_network_status.driver.mdio_busy_on_entry)
+
+stage=2 busy=0
+printf("timeout=%u DMA=%u\n", g_network_status.driver.mdio_wait_timeouts, g_network_status.driver.irq_dma_error)
+
+timeout=8 DMA=0
+printf("MAC=%u recovering=%u\n", g_network_status.driver.irq_mac_error, g_network_status.recovering)
+MAC=0 recovering=0

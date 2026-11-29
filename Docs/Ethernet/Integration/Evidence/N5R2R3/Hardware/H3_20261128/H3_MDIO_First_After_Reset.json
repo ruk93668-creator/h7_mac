@@ -1,0 +1,42 @@
+{
+  "status": "PASS_KEIL_RST_RETENTION",
+  "timestamp_received": "2026-11-28T19:51:43.576309+08:00",
+  "operator_confirms_post_reset": true,
+  "reset_method": "Keil toolbar RST (operator reported)",
+  "phase_after_reset": 2,
+  "first_fault_stage_after_reset": 2,
+  "values": {
+    "tick_ms": 230104,
+    "macmdioar": "0x0001040C",
+    "macmdiodr": "0x00007809",
+    "hclk_hz": 240000000,
+    "mdc_clock_range": "0x00000400",
+    "phy_address": 0,
+    "phy_register": 1,
+    "write": 0,
+    "stage": 2
+  },
+  "matches_before_reset": {
+    "tick_ms": true,
+    "macmdioar": true,
+    "macmdiodr": true,
+    "hclk_hz": true,
+    "mdc_clock_range": true,
+    "phy_address": true,
+    "phy_register": true,
+    "write": true,
+    "stage": true
+  },
+  "original_log": "H3_Keil_MDIO_First_After_Reset.log",
+  "original_log_sha256": "0f81417e410a1c710ce762fdfa24c28b19b5b15940cfebb33160ed735cae6893",
+  "pending": [],
+  "phase_after_reset_name": "NETWORK_ACCEPTANCE_RUNNING",
+  "supplemental_log": "H3_Keil_After_Reset_Phase_Stage.log",
+  "supplemental_log_sha256": "07274acdd8ef659cbd967b1a24c07b768a61105b180bac37da9e58f8af7ab403",
+  "all_nine_fields_match": true,
+  "reinitialization_evidence": "Prior acceptance run DONE; after operator Keil RST acceptance is RUNNING with completed=0 and cmd=1.",
+  "completed_after_reset": 0,
+  "command_after_reset": 1,
+  "completed_log": "H3_Keil_After_Reset_Completed.log",
+  "completed_log_sha256": "73a5bc3e805d8f35fe2a4af1cf24f6c605776d9203149c0472244b145b518de0"
+}

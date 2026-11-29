@@ -1,0 +1,4 @@
+WS 2, \`g_network_status.address.ip.addr
+printf("stage=%u busy=%u timeout=%u DMA=%u MAC=%u recovering=%u\n", g_network_status.driver.first_mdio_fault.stage, g_network_status.driver.mdio_busy_on_entry, g_network_status.driver.mdio_wait_timeouts, g_network_status.driver.irq_dma_error, g_network_sta
+printf("stage=%u busy=%u timeout=%u DMA=%u MAC=%u recovering=%u\n", g_network_status.driver.first_mdio_fault.stage, g_network_status.driver.mdio_busy_on_entry, g_network_status.driver.mdio_wait_timeouts, g_network_status.driver.irq_dma_error, g_network_sta
+*** error 34: undefined identifier

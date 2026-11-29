@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "physical link down/up, DHCP reacquisition, HTTP listener reachability",
+  "pcap_snapshot": "H3_Link_Recovery_verified_window.pcapng",
+  "pcap_snapshot_sha256": "d3c964389ca86da7e7d62294109cf38e8e68bd80e1ea4c7daf98ec7a73ad1d66",
+  "pcap_snapshot_bytes": 8272,
+  "live_capture_finalization": "PASS",
+  "pc_down": "2026-11-28T19:32:58.7850779+08:00",
+  "pc_up": "2026-11-28T19:34:12.9431087+08:00",
+  "disconnect_curl_exit_code": 28,
+  "before_dhcp": {
+    "xid": "0xabcd0001",
+    "assigned_ip": "192.168.137.228",
+    "frames": {
+      "discover": 1,
+      "offer": 2,
+      "request": 3,
+      "ack": 4
+    },
+    "discover_epoch": "1795865495.009867800",
+    "ack_epoch": "1795865495.064148300"
+  },
+  "after_dhcp": {
+    "xid": "0xabcd0003",
+    "assigned_ip": "192.168.137.130",
+    "frames": {
+      "discover": 23,
+      "offer": 24,
+      "request": 25,
+      "ack": 26
+    },
+    "discover_epoch": "1795865654.407752400",
+    "ack_epoch": "1795865654.523697700"
+  },
+  "before_http": {
+    "port": 64296,
+    "request_frame": 17,
+    "response_frame": 18,
+    "wire_status_code": 200,
+    "body_hex": "6f6b0a",
+    "request_epoch": "1795865548.563834400",
+    "response_epoch": "1795865548.598972000"
+  },
+  "after_http": {
+    "port": 57489,
+    "request_frame": 39,
+    "response_frame": 40,
+    "wire_status_code": 200,
+    "body_hex": "6f6b0a",
+    "request_epoch": "1795865720.087975400",
+    "response_epoch": "1795865720.123980300"
+  },
+  "link_up_to_DHCP_ACK_seconds": 1.581,
+  "natural_mdio_fault_capture": "PASS",
+  "board_postrecovery_watch": "PASS",
+  "mdio_observation": "H3_Natural_MDIO_Observation.json",
+  "final_capture": {
+    "file": "H3_Link_Recovery.pcapng",
+    "sha256": "81aa523da307277970536d94edb0d0a375e964e0c9df66829b302a213e0e616f",
+    "bytes": 8380,
+    "packets": 44,
+    "first_packet": "2026-11-28 19:31:35.009867800",
+    "last_packet": "2026-11-28 19:35:20.142235700",
+    "drops": 0,
+    "verified_window_is_exact_prefix": true
+  },
+  "warm_reset_retention": "PASS_KEIL_RST",
+  "pre_reset_terminal": "H3_Pre_Reset_Terminal.json",
+  "automatic_network_rebuild": "NOT_OBSERVED"
+}

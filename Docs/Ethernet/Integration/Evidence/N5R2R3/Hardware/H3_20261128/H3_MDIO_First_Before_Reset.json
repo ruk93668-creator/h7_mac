@@ -1,0 +1,32 @@
+{
+  "status": "FIRST_FAULT_CAPTURED",
+  "view": "g_network_status.driver.first_mdio_fault",
+  "timestamp_received": "2026-11-28T19:45:10.916448+08:00",
+  "scope": "Live Keil readback before a warm reset",
+  "values": {
+    "stage": 2,
+    "tick_ms": 230104,
+    "macmdioar": "0x0001040C",
+    "macmdiodr": "0x00007809",
+    "hclk_hz": 240000000,
+    "mdc_clock_range": "0x00000400",
+    "phy_address": 0,
+    "phy_register": 1,
+    "write": 0
+  },
+  "decode": {
+    "macmdioar_mb_at_snapshot": 0,
+    "operation": "Clause 22 PHY register read",
+    "mdc_divisor": 102,
+    "mdc_estimated_hz": 2352941.176,
+    "driver_wait_bound_ms": 10,
+    "driver_spin_cap": 2000000,
+    "raw_dr_is_verified_phy_read": false
+  },
+  "trigger_cause": "NOT_PROVEN",
+  "fault_time_reference": "HAL tick, not wall-clock time",
+  "fault_timing_relative_to_unplug": "NOT_PROVEN",
+  "raw_log": "H3_Keil_MDIO_First_Before_Reset.log",
+  "raw_log_sha256": "fdc138edf6d1ed8ddc481305e2fc104241cf74cc2ddf98787426b82665fe2d4f",
+  "warm_reset_retention": "PENDING"
+}

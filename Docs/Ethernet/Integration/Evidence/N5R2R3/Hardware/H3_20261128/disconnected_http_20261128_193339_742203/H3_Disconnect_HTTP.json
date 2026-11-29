@@ -1,0 +1,18 @@
+{
+  "stage": "deliberately_unplugged",
+  "status": "EXPECTED_LINK_AND_HTTP_DOWN",
+  "time": "2026-11-28T19:33:39.742203+08:00",
+  "operator_report": "已拔",
+  "pc_carrier_at_check": "Disconnected",
+  "pc_link_speed": "0 bps",
+  "post_baseline_down_events": [
+    {
+      "Time": "2026-11-28T19:32:58.7850779+08:00",
+      "Status": "Disconnected",
+      "LinkSpeed": "0 bps"
+    }
+  ],
+  "curl_exit_code": 28,
+  "http_probe_error": "curl: (28) Connection timed out after 3010 milliseconds",
+  "http_status_line": null
+}
