@@ -1,0 +1,9 @@
+{
+  "ready_at": "2026-11-29T17:46:44.7455127+08:00",
+  "pid": 44872,
+  "original_files": [
+    "H7_continuation_original_00001_20261129174644.pcapng"
+  ],
+  "args": "-i \\Device\\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC} -p -s 0 -f \"(ether host 02:47:47:00:00:01 and (tcp port 80 or arp)) or (udp and (port 67 or port 68))\" -b filesize:45000 -a duration:720 -w \"D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H7_20261129_173252_658554\\H7_A_Run_20261129_173537_798121\\H7_continuation_original.pcapng\"",
+  "previous_capture_alive": true
+}

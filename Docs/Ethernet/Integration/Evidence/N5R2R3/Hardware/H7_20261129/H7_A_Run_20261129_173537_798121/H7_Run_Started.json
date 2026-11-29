@@ -1,0 +1,20 @@
+{
+  "stage": "H7-A",
+  "operator_independent_review": "PASS",
+  "operator_phase_before": 0,
+  "board_command_settings": {
+    "cycles": 100,
+    "dwell_ms": 1000,
+    "ready_ms": 30000,
+    "command": 1
+  },
+  "scope": "Capture before single mode-1 100-round run",
+  "started_at": "2026-11-29T17:35:37.8100848+08:00",
+  "capture_ready_at": "2026-11-29T17:35:38.0763106+08:00",
+  "pid": 36404,
+  "duration_seconds": 720,
+  "args": "-i \\Device\\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC} -p -s 0 -f \"(ether host 02:47:47:00:00:01 and (tcp port 80 or arp)) or (udp and (port 67 or port 68))\" -b filesize:45000 -a duration:720 -w \"D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H7_20261129_173252_658554\\H7_A_Run_20261129_173537_798121\\H7_original.pcapng\"",
+  "original_capture_files_at_start": [
+    "H7_original_00001_20261129173537.pcapng"
+  ]
+}

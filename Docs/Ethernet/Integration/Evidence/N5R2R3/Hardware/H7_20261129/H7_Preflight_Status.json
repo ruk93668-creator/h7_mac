@@ -1,0 +1,29 @@
+{
+  "stage": "H7",
+  "plan_status": "READY_FOR_REVIEW",
+  "hardware_status": "NOT_RUN",
+  "full_restart_route": "BLOCKED",
+  "recorded_at": "2026-11-29T17:32:54.7344120+08:00",
+  "user_start_authorized": true,
+  "plan_sha256": "0b19b95b9bcb5446c0309138ed84345a28be3cffb148b80b3c7e83dcd68a6bfa",
+  "h6_cleanup": {
+    "source": "operator_keil",
+    "cmd": 0,
+    "active": 0,
+    "uncertain": 0
+  },
+  "verified_firmware": "5768c9f9afaf248cdcf4e1d155dce11c69a71b2c",
+  "cycles": 100,
+  "dwell_ms": 1000,
+  "ready_ms": 30000,
+  "command": 1,
+  "board_precondition": "phase=0",
+  "interface": {
+    "name": "以太网 3",
+    "status": "Up",
+    "speed": "100 Mbps",
+    "guid": "{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}"
+  },
+  "capture_filter": "(ether host 02:47:47:00:00:01 and (tcp port 80 or arp)) or (udp and (port 67 or port 68))",
+  "capture_filter_exit": 0
+}

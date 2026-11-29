@@ -1,0 +1,5 @@
+printf("phase=%u done=%u fault=%d\n",g_n5_acceptance.phase,g_n5_acceptance.completed,g_n5_acceptance.first_fault)
+
+phase=4 done=100 fault=0
+printf("cmd=%u active=%x uncertain=%x\n",g_n5_command,g_n5_acceptance.active,g_n5_acceptance.uncertain)
+cmd=0 active=0 uncertain=0

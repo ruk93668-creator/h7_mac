@@ -1,0 +1,3 @@
+flags=0 mac=1
+printf("pcb=%u seg=%u pbuf=%u\n",g_network_status.tcp_pcb.used,g_network_status.tcp_seg.used,g_network_status.pbuf.used)
+pcb=0 seg=0 pbuf=0

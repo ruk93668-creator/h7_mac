@@ -1,0 +1,68 @@
+{
+  "stage": "H7",
+  "status": "BLOCKED",
+  "h7_a_status": "READY_FOR_REVIEW",
+  "recorded_at": "2026-11-29T17:56:21.131737+08:00",
+  "terminal": {
+    "phase": 4,
+    "completed": 100,
+    "fault": 0,
+    "command": 0,
+    "active": 0,
+    "uncertain": 0
+  },
+  "candidate": "5768c9f9afaf248cdcf4e1d155dce11c69a71b2c",
+  "h6_cleanup_commit": "18c6af5aa08447a93a6a12a4549a17eaaa0228cb",
+  "firmware_sha256": {
+    "h7_network_acceptance.axf": "cf3480182c79f9154ec162f13396a414df4ea437f9cb859244c50ad30f1aa88f",
+    "h7_network_acceptance.hex": "a5201251f69132b6ac06880cae042e867cb05dbca1126593e4e3d6dc811481e0",
+    "h7_network_acceptance.map": "0bd7de772b37c18fdb40eec6f7a21d71bb20bf037216f51f67a42a2032817103"
+  },
+  "capture_tool": "Wireshark dumpcap and TShark 4.6.9",
+  "capture_files": [
+    {
+      "name": "H7_original_00001_20261129173537.pcapng",
+      "bytes": 148768,
+      "sha256": "4d560c5b6b7334d2012866a681ddc5867602e710ebc1e0169ce7960c41d8a04f",
+      "total_packets": 673,
+      "first_epoch": "1795945030.090838400",
+      "last_epoch": "1795945633.589837900",
+      "dhcp_rows": 300
+    },
+    {
+      "name": "H7_continuation_original_00001_20261129174644.pcapng",
+      "bytes": 57964,
+      "sha256": "bf1b9aecf459df89566625733e53bc058901fd8f7a202d76a880529b77b04ce8",
+      "total_packets": 262,
+      "first_epoch": "1795945605.207323500",
+      "last_epoch": "1795945840.246083300",
+      "dhcp_rows": 116
+    }
+  ],
+  "capture_drops": [
+    0,
+    0
+  ],
+  "complete_dora_transactions": 100,
+  "overlap_dhcp_duplicates": 16,
+  "first_to_last_dhcp_ack_seconds": 803.1500181,
+  "ip": [
+    "192.168.137.163"
+  ],
+  "http_data_drain": "NOT_RUN",
+  "independent_restart": "BLOCKED",
+  "start_after_100_without_board_reset": "BLOCKED",
+  "individual_cycle_stage_and_resource_details": "NOT_VERIFIED",
+  "watch_source": "operator Keil Command text",
+  "H5": "NOT_RUN",
+  "H6": "NEEDS_FIX",
+  "terminal_network": {
+    "flags": 0,
+    "mac_state": 1,
+    "mac_state_name": "ETH_MAC_READY",
+    "tcp_pcb_used": 0,
+    "tcp_seg_used": 0,
+    "pbuf_used": 0,
+    "source": "H7_A_Run_20261129_173537_798121/H7_Watch_Network_Retired.log"
+  }
+}
