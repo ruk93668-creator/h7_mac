@@ -1,0 +1,46 @@
+{
+  "phase": "H4",
+  "status": "WAIT_LINK_AND_BOARD_SESSION",
+  "hardware_stream_test": "NOT_RUN",
+  "started_at": "2026-11-29T15:46:00.210252+08:00",
+  "candidate": "5768c9f9afaf248cdcf4e1d155dce11c69a71b2c",
+  "h3_evidence_commit": "7d108b5f5a5822bd853c1fe43b1ac936f9b24798",
+  "expected_resolution": {
+    "width": 320,
+    "height": 240
+  },
+  "expected_frames": 100,
+  "single_stream": true,
+  "crc": "CRC32 of complete JPEG compared with the same frame X-Frame-CRC32 header",
+  "frame_sequence": "1 through 100 in one session, required by pinned e6_peer.py",
+  "pc_interface": {
+    "alias": "以太网 3",
+    "index": 10,
+    "ipv4": "192.168.137.1",
+    "carrier_at_preflight": "Disconnected"
+  },
+  "board_mac_reference": "02:47:47:00:00:01",
+  "board_ip": null,
+  "capture": {
+    "state": "NOT_RUN",
+    "planned_capture_filename": "H4_JPEG100_original.pcapng"
+  },
+  "tool": {
+    "archived_path": "e6_peer.py",
+    "source_commit": "38e1e478640c5b2de9f17cebd162ef7d44ee4b83",
+    "source_path": "Tests/Ethernet/e6_peer.py",
+    "sha256": "cd2318c8ac7d85eb7fa382b41365a891280bb804ab92ac1c635e5a76e2018bb8",
+    "flags": [
+      "--stream-only",
+      "--camera",
+      "--width",
+      "320",
+      "--height",
+      "240",
+      "--frames",
+      "100",
+      "--reconnect",
+      "1"
+    ]
+  }
+}

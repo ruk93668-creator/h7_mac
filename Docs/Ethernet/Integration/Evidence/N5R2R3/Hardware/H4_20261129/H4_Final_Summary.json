@@ -1,0 +1,88 @@
+{
+  "stage": "H4",
+  "status": "READY_FOR_REVIEW",
+  "generated_at": "2026-11-29T16:44:18.503473+08:00",
+  "candidate": "5768c9f9afaf248cdcf4e1d155dce11c69a71b2c",
+  "main_baseline": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+  "h4_0_firmware_board_identity": "PASS",
+  "h4_1_tool_audit": "PASS",
+  "h4_2_transfer": "PASS",
+  "h4_3_retirement": "PASS",
+  "first_reflash_attempt": "NEEDS_FIX",
+  "successful_reflash_verified_bytes": 217992,
+  "firmware_artifact_sha256": {
+    "h7_network_acceptance.axf": "cf3480182c79f9154ec162f13396a414df4ea437f9cb859244c50ad30f1aa88f",
+    "h7_network_acceptance.hex": "a5201251f69132b6ac06880cae042e867cb05dbca1126593e4e3d6dc811481e0",
+    "h7_network_acceptance.map": "0bd7de772b37c18fdb40eec6f7a21d71bb20bf037216f51f67a42a2032817103"
+  },
+  "firmware_relative_archive": "../H0_H1_H2_20261128/firmware",
+  "pcapng": {
+    "path": "H4_2_JPEG100_20261129_163644_350288/H4_JPEG100_original.pcapng",
+    "sha256": "cedb850db5d17e737db6b43b0b5908a26ff87448cd1adbc44282b4057dbdc05b",
+    "packets": 1458,
+    "bytes": 1104012,
+    "capture_drops": 0
+  },
+  "peer_tool_commit": "38e1e478640c5b2de9f17cebd162ef7d44ee4b83",
+  "peer_tool_sha256": "cd2318c8ac7d85eb7fa382b41365a891280bb804ab92ac1c635e5a76e2018bb8",
+  "transfer": {
+    "frames": 100,
+    "jpeg_bytes": 964025,
+    "seconds": 30.65700000000652,
+    "fps": 3.2292787944018966,
+    "jpeg_mbps": 0.2515640799816799,
+    "unique_frames": 100,
+    "jpeg_min_bytes": 8678,
+    "jpeg_max_bytes": 12090,
+    "shutdown": "fin_received",
+    "expected_resolution": {
+      "width": 320,
+      "height": 240
+    },
+    "jpeg_validation": {
+      "status": "PASS",
+      "frames_checked": 100,
+      "crc_verified_frames": 100,
+      "observed_dimensions": [
+        {
+          "width": 320,
+          "height": 240
+        }
+      ]
+    }
+  },
+  "offline_decode": {
+    "status": "PASS",
+    "decoder": "Pillow 12.2.0",
+    "frames_decoded": 100,
+    "width": 320,
+    "height": 240,
+    "pcapng_sha256": "cedb850db5d17e737db6b43b0b5908a26ff87448cd1adbc44282b4057dbdc05b"
+  },
+  "board_before": {
+    "phase": 2,
+    "flags": 7,
+    "frames_completed": 0,
+    "closed": 0
+  },
+  "board_after_session": {
+    "phase": 2,
+    "frames_completed": 100,
+    "connections": 0,
+    "closed": 1,
+    "pbuf_used": 0,
+    "tcp_seg_used": 0
+  },
+  "board_after_stop": {
+    "phase": 4,
+    "completed": 1,
+    "first_fault": 0
+  },
+  "watch_evidence": "operator Keil Command text",
+  "watch_screenshots": "NOT_RUN",
+  "internal_four_point_crc": "NOT_VERIFIED",
+  "reflash_failure_root_cause": "NOT_VERIFIED",
+  "H5": "NOT_RUN",
+  "H6": "NOT_RUN",
+  "H7": "NOT_RUN"
+}

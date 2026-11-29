@@ -1,0 +1,32 @@
+{
+  "stage": "H4-0",
+  "status": "BLOCKED",
+  "recorded_at": "2026-11-29T16:15:22.4849149+08:00",
+  "candidate": "5768c9f9afaf248cdcf4e1d155dce11c69a71b2c",
+  "tool": {
+    "commit": "38e1e478640c5b2de9f17cebd162ef7d44ee4b83",
+    "sha256": "cd2318c8ac7d85eb7fa382b41365a891280bb804ab92ac1c635e5a76e2018bb8"
+  },
+  "pc": {
+    "name": "以太网 3",
+    "index": 10,
+    "link_status": "Up",
+    "link_speed": "100 Mbps",
+    "ipv4": [
+      "192.168.137.1/24"
+    ]
+  },
+  "board_watch": {
+    "source": "operator-reported Keil Watch read",
+    "expression": "g_n5_acceptance.phase",
+    "phase": 0,
+    "phase_name": "NETWORK_ACCEPTANCE_IDLE",
+    "expected_phase": 2,
+    "board_ip": null
+  },
+  "blocked_reason": "The acceptance transaction is idle. The H4-0 procedure stops at unexpected phases.",
+  "h4_1": "NOT_RUN",
+  "h4_2": "NOT_RUN",
+  "h4_3": "NOT_RUN",
+  "board_actions_performed_by_codex": []
+}

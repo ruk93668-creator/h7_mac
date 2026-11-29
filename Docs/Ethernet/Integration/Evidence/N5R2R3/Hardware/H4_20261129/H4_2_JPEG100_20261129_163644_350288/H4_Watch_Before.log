@@ -1,0 +1,5 @@
+printf("phase=%u flags=%u\n",g_n5_acceptance.phase,g_network_status.flags)
+
+phase=2 flags=7
+printf("frames=%u closed=%u\n",g_network_status.http.stream.frames_completed,g_network_status.http.closed)
+frames=0 closed=0

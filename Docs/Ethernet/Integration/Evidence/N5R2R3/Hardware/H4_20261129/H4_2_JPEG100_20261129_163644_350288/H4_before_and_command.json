@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-11-29T16:36:44.3580685+08:00",
+  "stage": "H4-2",
+  "operator_watch": {
+    "phase": 2,
+    "flags": 7,
+    "frames_completed": 0,
+    "closed": 0
+  },
+  "board_ip": "192.168.137.163",
+  "pc_ip": "192.168.137.1",
+  "board_mac": "02:47:47:00:00:01",
+  "interface_guid": "{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}",
+  "tool_sha256": "cd2318c8ac7d85eb7fa382b41365a891280bb804ab92ac1c635e5a76e2018bb8",
+  "peer_exe": "C:/Users/29062/AppData/Local/Programs/Python/Python311/python.exe",
+  "peer_args": [
+    "-B",
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H4_20261129_154600_210252\\e6_peer.py",
+    "--board-ip",
+    "192.168.137.163",
+    "--local-ip",
+    "192.168.137.1",
+    "--stream-only",
+    "--camera",
+    "--width",
+    "320",
+    "--height",
+    "240",
+    "--frames",
+    "100",
+    "--reconnect",
+    "1",
+    "--output",
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H4_20261129_154600_210252\\H4_2_JPEG100_20261129_163644_350288\\H4_JPEG100.json"
+  ],
+  "dumpcap_exe": "C:/Program Files/Wireshark/dumpcap.exe",
+  "dumpcap_args": "-i \\Device\\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC} -p -s 0 -f \"ether host 02:47:47:00:00:01 and tcp port 80\" -a duration:105 -w \"D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H4_20261129_154600_210252\\H4_2_JPEG100_20261129_163644_350288\\H4_JPEG100_original.pcapng\""
+}

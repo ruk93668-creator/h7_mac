@@ -1,0 +1,28 @@
+{
+  "scope": "H4-0 CM7 firmware identity, before any reprogramming",
+  "status": "NEEDS_FIX",
+  "recorded_at": "2026-11-29T16:21:50.829091+08:00",
+  "source": "C:\\Users\\29062\\AppData\\Local\\Temp\\h7_q11_04dmg4_u\\n5_joint_verified\\MDK-ARM\\H4RB01.HEX",
+  "archived_raw": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H4_20261129_154600_210252\\H4_CM7_Readback_Original_20261129_162150_829091.HEX",
+  "raw_hex_sha256": "31cbe672967a1308e0e717caff2499d594e5e747157c9ea8633ec0ad09839cb2",
+  "reference_hex": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H0_H1_H2_20261128_171920\\firmware\\h7_network_acceptance.hex",
+  "reference_hex_sha256": "a5201251f69132b6ac06880cae042e867cb05dbca1126593e4e3d6dc811481e0",
+  "readback_segments_inclusive": [
+    [
+      "0x8000000",
+      "0x8035387"
+    ]
+  ],
+  "expected_bytes": 217992,
+  "bytes_compared": 217992,
+  "bytes_missing": 0,
+  "mismatching_bytes": 212718,
+  "expected_payload_sha256": "a41cf1e258611ec1a0037932026a56ba7a44310e37acaf3972fa5f8924b67d9e",
+  "readback_payload_sha256": "7d25b885d458071d57b8454f53f5c2a07babd7e090577a9f6b0a6f442e2f15ee",
+  "last_non_erased_read_byte": "0x80234f7",
+  "first_difference": {
+    "address": "0x8000000",
+    "readback": "0x30",
+    "reference": "0x90"
+  }
+}

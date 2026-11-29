@@ -1,0 +1,30 @@
+usage: e6_peer.py [-h] --board-ip BOARD_IP [--local-ip LOCAL_IP] [--port PORT]
+                  [--frames FRAMES] [--width WIDTH] [--height HEIGHT]
+                  [--seconds SECONDS] [--min-fps MIN_FPS] [--timeout TIMEOUT]
+                  [--reconnect RECONNECT] [--slow-ms SLOW_MS]
+                  [--stop-read-seconds STOP_READ_SECONDS]
+                  [--receive-buffer RECEIVE_BUFFER] [--rst] [--stream-only]
+                  [--camera] --output OUTPUT
+
+Exercise the E6 HTTP/MJPEG firmware on an isolated board network.
+
+options:
+  -h, --help            show this help message and exit
+  --board-ip BOARD_IP
+  --local-ip LOCAL_IP
+  --port PORT
+  --frames FRAMES
+  --width WIDTH         expected JPEG SOF width (1..65535)
+  --height HEIGHT       expected JPEG SOF height (1..65535)
+  --seconds SECONDS
+  --min-fps MIN_FPS
+  --timeout TIMEOUT
+  --reconnect RECONNECT
+  --slow-ms SLOW_MS
+  --stop-read-seconds STOP_READ_SECONDS
+  --receive-buffer RECEIVE_BUFFER
+  --rst
+  --stream-only
+  --camera              validate a live source without requiring the eight
+                        fixture CRCs
+  --output OUTPUT

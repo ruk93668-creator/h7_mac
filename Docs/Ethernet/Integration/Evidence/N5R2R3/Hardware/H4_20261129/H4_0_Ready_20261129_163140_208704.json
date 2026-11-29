@@ -1,0 +1,28 @@
+{
+  "stage": "H4-0",
+  "status": "READY_FOR_REVIEW",
+  "recorded_at": "2026-11-29T16:31:40.2094901+08:00",
+  "pc": {
+    "interface": "以太网 3",
+    "link_status": "Up",
+    "link_speed": "100 Mbps",
+    "ipv4": [
+      "192.168.137.1/24"
+    ]
+  },
+  "board_watch": {
+    "source": "operator provided the IP in response to the phase-2 branch of the instructions",
+    "phase_inferred": 2,
+    "phase_independently_observed": false,
+    "raw_ip": "0xA389A8C0",
+    "ipv4": "192.168.137.163"
+  },
+  "firmware_identity_report": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\N5_R2_R3_H4_20261129_154600_210252\\CM7_reflash_attempt_20261129_162500_653886\\H4_0_CM7_Flash_Recheck.json",
+  "tool": {
+    "commit": "38e1e478640c5b2de9f17cebd162ef7d44ee4b83",
+    "sha256": "cd2318c8ac7d85eb7fa382b41365a891280bb804ab92ac1c635e5a76e2018bb8"
+  },
+  "next_stage": "H4-1",
+  "next_stage_status": "NOT_RUN",
+  "stream_test_status": "NOT_RUN"
+}

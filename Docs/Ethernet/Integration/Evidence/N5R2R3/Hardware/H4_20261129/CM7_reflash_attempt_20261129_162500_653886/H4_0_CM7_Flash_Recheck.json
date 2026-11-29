@@ -1,0 +1,29 @@
+{
+  "stage": "H4-0",
+  "status": "BLOCKED",
+  "recorded_at": "2026-11-29T16:27:17.823797+08:00",
+  "pc_interface": "Ethernet 3",
+  "pc_link_status": "Up",
+  "pc_link_speed": "100 Mbps",
+  "firmware_identity": {
+    "status": "PASS",
+    "attempt": "retry_20261129_162500_653886",
+    "bytes_verified": 217992,
+    "expected_hex_sha256": "a5201251f69132b6ac06880cae042e867cb05dbca1126593e4e3d6dc811481e0",
+    "actual_payload_sha256": "a41cf1e258611ec1a0037932026a56ba7a44310e37acaf3972fa5f8924b67d9e",
+    "cm4_first_sector_unchanged_during_attempt": true
+  },
+  "board_watch": {
+    "source": "operator",
+    "acceptance_phase": 0,
+    "phase_name": "NETWORK_ACCEPTANCE_IDLE",
+    "expected_phase": 2
+  },
+  "next_stage": "H4-1",
+  "next_stage_status": "NOT_RUN",
+  "original_evidence_sha256": {
+    "cm7_flash_readback.bin": "a41cf1e258611ec1a0037932026a56ba7a44310e37acaf3972fa5f8924b67d9e",
+    "H1_flash_programmer.log": "5f45ff2d05fe1ba7f215f26bcd8f9c3f572c54fc97ed7711167da93647519e48",
+    "H1_program_verify.json": "4f948b8671cb150101ae142c275d4da886c93c3982b6471c5ab0e3496c21c70d"
+  }
+}

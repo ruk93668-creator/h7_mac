@@ -1,0 +1,83 @@
+2026-11-29 16:22:30,185 WARNING Board ID 9AE0 is not recognized
+2026-11-29 16:22:30,219 INFO Target type is stm32h747xihx
+2026-11-29 16:22:30,463 INFO debugvar 'DbgMCU_APB1L_Fz1' = 0xe00bff (14683135)
+2026-11-29 16:22:30,464 INFO debugvar 'DbgMCU_APB1L_Fz2' = 0xe00bff (14683135)
+2026-11-29 16:22:30,464 INFO debugvar 'DbgMCU_APB2_Fz1' = 0x20070003 (537329667)
+2026-11-29 16:22:30,464 INFO debugvar 'DbgMCU_APB2_Fz2' = 0x20070003 (537329667)
+2026-11-29 16:22:30,466 INFO debugvar 'DbgMCU_APB3_Fz1' = 0x40 (64)
+2026-11-29 16:22:30,466 INFO debugvar 'DbgMCU_APB3_Fz2' = 0x40 (64)
+2026-11-29 16:22:30,468 INFO debugvar 'DbgMCU_APB4_Fz1' = 0xc1e80 (794240)
+2026-11-29 16:22:30,468 INFO debugvar 'DbgMCU_APB4_Fz2' = 0xc1e80 (794240)
+2026-11-29 16:22:30,468 INFO debugvar 'DbgMCU_CR' = 0x7 (7)
+2026-11-29 16:22:30,468 INFO debugvar 'TraceClk_Pin' = 0x40002 (262146)
+2026-11-29 16:22:30,468 INFO debugvar 'TraceD0_Pin' = 0x40003 (262147)
+2026-11-29 16:22:30,468 INFO debugvar 'TraceD1_Pin' = 0x40004 (262148)
+2026-11-29 16:22:30,468 INFO debugvar 'TraceD2_Pin' = 0x40005 (262149)
+2026-11-29 16:22:30,468 INFO debugvar 'TraceD3_Pin' = 0x40006 (262150)
+2026-11-29 16:22:30,475 INFO DP IDR = 0x6ba02477 (v2 rev6)
+2026-11-29 16:22:30,494 INFO AHB-AP#0 IDR = 0x84770001 (AHB-AP var0 rev8)
+2026-11-29 16:22:30,498 INFO AHB-AP#1 IDR = 0x84770001 (AHB-AP var0 rev8)
+2026-11-29 16:22:30,498 INFO APB-AP#2 IDR = 0x54770002 (APB-AP var0 rev5)
+2026-11-29 16:22:30,501 INFO AHB-AP#3 IDR = 0x24770011 (AHB-AP var1 rev2)
+2026-11-29 16:22:30,504 INFO AHB-AP#0 Class 0x1 ROM table #0 @ 0xe00fe000 (designer=020:ST part=450)
+2026-11-29 16:22:30,505 INFO [0]<e00ff000:ROM class=1 designer=43b:Arm part=4c7>
+2026-11-29 16:22:30,505 INFO   AHB-AP#0 Class 0x1 ROM table #1 @ 0xe00ff000 (designer=43b:Arm part=4c7)
+2026-11-29 16:22:30,507 INFO   [0]<e000e000:SCS v7-M class=14 designer=43b:Arm part=00c>
+2026-11-29 16:22:30,507 INFO   [1]<e0001000:DWT v7-M class=14 designer=43b:Arm part=002>
+2026-11-29 16:22:30,511 INFO   [2]<e0002000:FPB v7-M class=14 designer=43b:Arm part=00e>
+2026-11-29 16:22:30,513 INFO   [3]<e0000000:ITM v7-M class=14 designer=43b:Arm part=001>
+2026-11-29 16:22:30,514 INFO [1]<e0041000:ETM M7 class=9 designer=43b:Arm part=975 devtype=13 archid=4a13 devid=0:0:0>
+2026-11-29 16:22:30,515 INFO [2]<e0043000:CTI CS-400 class=9 designer=43b:Arm part=906 devtype=14 archid=0000 devid=40800:0:0>
+2026-11-29 16:22:30,517 INFO APB-AP#2 Class 0x1 ROM table #0 @ 0xe00e0000 (designer=020:ST part=450)
+2026-11-29 16:22:30,517 INFO [2]<e00e3000:SWO CS-400 class=9 designer=43b:Arm part=914 devtype=11 archid=0000 devid=ea0:0:0>
+2026-11-29 16:22:30,520 INFO [3]<e00e4000:Trace Funnel CS-400 class=9 designer=43b:Arm part=908 devtype=12 archid=0000 devid=32:0:0>
+2026-11-29 16:22:30,523 INFO [4]<e00e5000:TSGEN class=15 designer=43b:Arm part=101>
+2026-11-29 16:22:30,524 INFO [5]<e00f0000:ROM class=1 designer=020:ST part=001>
+2026-11-29 16:22:30,524 INFO   APB-AP#2 Class 0x1 ROM table #1 @ 0xe00f0000 (designer=020:ST part=001)
+2026-11-29 16:22:30,527 INFO   [0]<e00f1000:CTI CS-400 class=9 designer=43b:Arm part=906 devtype=14 archid=0000 devid=40800:0:0>
+2026-11-29 16:22:30,527 INFO   [2]<e00f3000:Trace Funnel CS-400 class=9 designer=43b:Arm part=908 devtype=12 archid=0000 devid=34:0:0>
+2026-11-29 16:22:30,530 INFO   [3]<e00f4000:ETF class=9 designer=43b:Arm part=961 devtype=32 archid=0000 devid=380:0:0>
+2026-11-29 16:22:30,532 INFO   [4]<e00f5000:TPIU CS-400 class=9 designer=43b:Arm part=912 devtype=11 archid=0000 devid=a0:0:0>
+2026-11-29 16:22:30,535 INFO AHB-AP#3 Class 0x1 ROM table #0 @ 0xe00ff000 (designer=020:ST part=450)
+2026-11-29 16:22:30,537 INFO [0]<e000e000:SCS v7-M class=14 designer=43b:Arm part=00c>
+2026-11-29 16:22:30,537 INFO [1]<e0001000:DWT v7-M class=14 designer=43b:Arm part=002>
+2026-11-29 16:22:30,537 INFO [2]<e0002000:FPB v7-M class=14 designer=43b:Arm part=003>
+2026-11-29 16:22:30,540 INFO [3]<e0000000:ITM v7-M class=14 designer=43b:Arm part=001>
+2026-11-29 16:22:30,542 INFO [5]<e0041000:ETM M4 class=9 designer=43b:Arm part=925 devtype=13 archid=0000 devid=0:0:0>
+2026-11-29 16:22:30,547 INFO [6]<e0043000:CTI CS-400 class=9 designer=43b:Arm part=906 devtype=14 archid=0000 devid=40800:0:0>
+2026-11-29 16:22:30,548 INFO CPU core #0: Cortex-M7 r1p1, v7.0-M architecture
+2026-11-29 16:22:30,550 INFO   Extensions: [DSP, FPU, FPU_DP, FPU_V5, MPU]
+2026-11-29 16:22:30,550 INFO   FPU present: FPv5-D16-M
+2026-11-29 16:22:30,553 INFO CPU core #1: Cortex-M4 r0p1, v7.0-M architecture
+2026-11-29 16:22:30,553 INFO   Extensions: [DSP, FPU, FPU_V4, MPU]
+2026-11-29 16:22:30,553 INFO   FPU present: FPv4-SP-D16-M
+2026-11-29 16:22:30,557 INFO 4 hardware watchpoints
+2026-11-29 16:22:30,557 INFO 8 hardware breakpoints, 1 literal comparators
+2026-11-29 16:22:30,563 INFO 4 hardware watchpoints
+2026-11-29 16:22:30,579 INFO 6 hardware breakpoints, 4 literal comparators
+2026-11-29 16:22:32,038 INFO Erasing...
+2026-11-29 16:22:34,309 ERROR H1 failed at PROGRAM
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\Ethernet\hardware\N5_R2_R3_H0_H1_H2_20261128_171920\H1_retest\h1_cm7_only.py", line 136, in main
+    program(text, expected, pack, run, result)
+  File "D:\32\STM32H7\h7_mac_wk\output\Ethernet\hardware\N5_R2_R3_H0_H1_H2_20261128_171920\H1_retest\h1_cm7_only.py", line 99, in program
+    programmer.program(StringIO(text), file_format="hex")
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyocd\flash\file_programmer.py", line 199, in program
+    self.commit()
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyocd\flash\file_programmer.py", line 173, in commit
+    self._loader.commit()
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyocd\flash\loader.py", line 299, in commit
+    builder.erase(chip_erase=self._chip_erase,
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyocd\flash\builder.py", line 536, in erase
+    self._erase_sectors(progress_cb)
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyocd\flash\builder.py", line 874, in _erase_sectors
+    self.flash.erase_sector(addr)
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyocd\flash\flash.py", line 377, in erase_sector
+    result = self._call_function_and_wait(self.flash_algo['pc_erase_sector'], address,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyocd\flash\flash.py", line 684, in _call_function_and_wait
+    return self.wait_for_completion(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyocd\flash\flash.py", line 671, in wait_for_completion
+    raise exceptions.FlashFailure("target was not halted as expected after calling "
+pyocd.core.exceptions.FlashFailure: target was not halted as expected after calling flash algorithm routine (IPSR=3)

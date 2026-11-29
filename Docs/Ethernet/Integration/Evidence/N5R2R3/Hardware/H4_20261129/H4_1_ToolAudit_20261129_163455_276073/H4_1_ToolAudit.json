@@ -1,0 +1,29 @@
+{
+  "stage": "H4-1",
+  "status": "PASS",
+  "recorded_at": "2026-11-29T16:34:55.276073+08:00",
+  "tool_commit": "38e1e478640c5b2de9f17cebd162ef7d44ee4b83",
+  "tool_git_blob": "cb1f2e97e5c39d574f44feb91a502a08798f4ba6",
+  "tool_sha256": "cd2318c8ac7d85eb7fa382b41365a891280bb804ab92ac1c635e5a76e2018bb8",
+  "help_exit": 0,
+  "offline_tests_exit": 0,
+  "offline_tests_count": 9,
+  "capture": {
+    "interface": "Ethernet 3",
+    "guid": "{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}",
+    "listed_by_dumpcap": true
+  },
+  "checks": [
+    "single TCP connection with --stream-only --reconnect 1",
+    "100 frames, SOF0 dimensions 320x240, first sequence 1 and consecutive",
+    "multipart boundary, Content-Type, Content-Length, exact payload and CRLF",
+    "X-Frame-CRC32 compared with zlib.crc32 over the entire JPEG payload",
+    "SOI/EOI, SOF segment bounds, orderly FIN, raw capture must precede GET",
+    "camera mode bypasses fixture diversity only, same CRC allowed for identical scene"
+  ],
+  "h4_2_status": "NOT_RUN",
+  "file_sha256": {
+    "H4_1_peer_help.log": "150960095dc46b4c25f3973f4b63f0fb980bafe6428864ca5bfb8a5bdf3ec4b6",
+    "H4_1_peer_unittest.log": "13cc6ecffbd8bb4a51a79825b7139de7cb8916f16995889e2c666c127984ca49"
+  }
+}

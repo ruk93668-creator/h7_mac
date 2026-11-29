@@ -1,0 +1,33 @@
+{
+  "stage": "H4-0",
+  "status": "BLOCKED",
+  "timestamp": "2026-11-29T16:01:00.3815515+08:00",
+  "archive_destination": "Docs/Ethernet/Integration/Evidence/N5R2R3/Hardware",
+  "local_evidence_directory": "D:/32/STM32H7/h7_mac_wk/output/Ethernet/hardware/N5_R2_R3_H4_20261129_154600_210252",
+  "actual_dhcp_board_ip": null,
+  "accepted_firmware": "5768c9f9afaf248cdcf4e1d155dce11c69a71b2c",
+  "h3_archive": "7d108b5f5a5822bd853c1fe43b1ac936f9b24798",
+  "tool": {
+    "file": "e6_peer.py",
+    "source_commit": "38e1e478640c5b2de9f17cebd162ef7d44ee4b83",
+    "sha256": "cd2318c8ac7d85eb7fa382b41365a891280bb804ab92ac1c635e5a76e2018bb8",
+    "hash_status": "PASS"
+  },
+  "pc": {
+    "interface": "以太网 3",
+    "index": 10,
+    "link_status": "Disconnected",
+    "link_speed": "0 bps",
+    "ipv4": [
+      "192.168.137.1/24"
+    ]
+  },
+  "board_watch": {
+    "phase": null,
+    "ip_if_phase_2": null,
+    "status": "NOT_VERIFIED"
+  },
+  "next_stage": "H4-1",
+  "next_stage_status": "NOT_RUN",
+  "unresolved": "V1 physical link and current read-only Keil acceptance phase"
+}

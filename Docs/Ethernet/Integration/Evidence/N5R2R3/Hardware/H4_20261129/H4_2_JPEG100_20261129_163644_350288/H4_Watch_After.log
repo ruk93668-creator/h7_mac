@@ -1,0 +1,8 @@
+printf("phase=%u frames=%u\n",g_n5_acceptance.phase,g_network_status.http.stream.frames_completed)
+
+phase=2 frames=100
+printf("conn=%u closed=%u\n",g_network_status.transport.connections,g_network_status.http.closed)
+
+conn=0 closed=1
+printf("pbuf=%u seg=%u\n",g_network_status.pbuf.used,g_network_status.tcp_seg.used)
+pbuf=0 seg=0
