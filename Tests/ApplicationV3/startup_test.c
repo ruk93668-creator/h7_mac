@@ -2980,6 +2980,21 @@ static uint32_t Test_NetworkBrowser(const AppV3Context_t *context, uint32_t scen
     CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
     g_hardware.now_ms += 10U;
     Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    if (scenario == 136U)
+    {
+        //只有实际视频会话才能驱动帧申请。仅监听时保持相机帧可用。
+        for (i = 0U; i < 8U; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 10U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(NetworkFrames_Retired() && !eth_http_stream_active());
+        owner = RUNTIME_TARGET_CONTROL;
+        CHECK(g_network_status.tcp_listen.used == 1U && g_network_status.http.sessions == 0U);
+        CHECK(g_network_frame_ready == 1U && g_network_frame_releases == 0U);
+    }
     Test_NetworkBrowserOpen();
     for (i = 0U; i < 120U; ++i)
     {
@@ -2995,6 +3010,31 @@ static uint32_t Test_NetworkBrowser(const AppV3Context_t *context, uint32_t scen
         }
     }
     CHECK(borrowed && g_network_frame_releases == 1U && g_network_browser_bytes != 0U);
+    if (scenario == 140U)
+    {
+        //TCP 仍持有待退休资源时，HTTP 已撤销私有 JPEG 借用。
+        CHECK(g_network_status.http.stream.frames_completed == 0U);
+        CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(NetworkFrames_Retired() && !eth_http_stream_active());
+        owner = RUNTIME_TARGET_CONTROL;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(g_network_status.draining && g_network_stop_calls == 0U &&
+            g_network_status.stop_result == SYS_ERR_BUSY);
+        Test_NetworkBrowserReset();
+        for (i = 0U; i < 32U && g_network_status.draining; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 250U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
+        CHECK(g_network_stop_calls == 1U && netif_list == NULL && g_network_frame_releases == 1U);
+        CHECK(g_network_status.pbuf.used == 0U && g_network_status.tcp_pcb.used == 0U &&
+            g_network_status.tcp_seg.used == 0U && g_network_status.tcp_listen.used == 0U);
+        return 0U;
+    }
     if (scenario == 130U)
     {
         uint32_t completed;
@@ -3058,6 +3098,20 @@ static uint32_t Test_NetworkBrowser(const AppV3Context_t *context, uint32_t scen
     owner = RUNTIME_TARGET_CONTROL;
     g_network_frame_bytes = 20U;
     g_network_frame_ready = 1U;
+    if (scenario == 136U)
+    {
+        for (i = 0U; i < 8U; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 10U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(NetworkFrames_Retired() && !eth_http_stream_active());
+        owner = RUNTIME_TARGET_CONTROL;
+        CHECK(g_network_frame_ready == 1U && g_network_frame_releases == 1U &&
+            g_network_status.http.sessions == 1U);
+    }
     Test_NetworkBrowserOpen();
     borrowed = false;
     for (i = 0U; i < 120U; ++i)
@@ -3382,6 +3436,103 @@ static uint32_t Test_NetworkFrames(const AppV3Context_t *context, uint32_t scena
     return 0U;
 }
 
+//填满真实 Network→Camera 队列，分别阻塞归还、终结确认或取消。
+static uint32_t Test_NetworkStopFrameBackpressure(const AppV3Context_t *context, uint32_t scenario)
+{
+    const EthMjpegSource_t *source;
+    EthMjpegFrame_t frame;
+    AppMessage_t filler = {.type = APP_MESSAGE_FRAME_CANCEL_REQUEST,
+        .source = RUNTIME_TARGET_NETWORK, .command_id = 1000U};
+    AppMessage_t message;
+    uint32_t lease, i, consumed;
+    const uint32_t released_before_stop = scenario == 138U ? 1U : 0U;
+    const uint32_t expected_releases = scenario == 139U ? 0U : 1U;
+
+    fixture_video.camera.format = CAMERA_PIXEL_FORMAT_JPEG;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    CHECK(CameraService_Request(1U, CAMERA_SERVICE_START, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_CAMERA) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    g_hardware.frame_ready = true;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_CAMERA, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+
+    g_network_link = 1U;
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_START, 0x100U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    g_hardware.now_ms += 10U;
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(g_network_status.flags == 7U);
+
+    owner = RUNTIME_TARGET_NETWORK;
+    source = NetworkFrames_Source();
+    CHECK(source != NULL);
+    CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
+    NetworkFrames_Poll(true);
+    CHECK(!NetworkFrames_Retired());
+    g_network_frame_ready = scenario != 139U;
+    //Camera 分轮执行实际借用和 OFFER 入队。139 无帧，保持等待取消。
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(g_network_frame_ready == 0U);
+    if (scenario == 138U)
+    {
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll(true);
+        //先执行原帧归还，下一轮才提交 RETURN_ACK。
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    }
+    CHECK(g_network_frame_releases == released_before_stop);
+    owner = RUNTIME_TARGET_NETWORK;
+    for (i = 0U; i < 4U; ++i)
+    {
+        filler.command_id = 1000U + i;
+        CHECK(App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &filler) == SYS_OK);
+    }
+    CHECK(App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &filler) == SYS_ERR_NO_RESOURCE);
+
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    for (i = 0U; i < 2U; ++i)
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(g_network_status.draining && g_network_status.stop_result == SYS_ERR_BUSY);
+    CHECK(g_network_stop_calls == 0U && g_network_frame_releases == released_before_stop);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+
+    //仅释放一个真实队列槽。相机尚未执行其余命令，Network 须只提交一次待办。
+    owner = RUNTIME_TARGET_CAMERA;
+    CHECK(App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &message) &&
+        message.command_id == 1000U && message.type == APP_MESSAGE_FRAME_CANCEL_REQUEST);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &filler) == SYS_ERR_NO_RESOURCE);
+    CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
+    CHECK(NetworkFrames_Retired() == (scenario == 138U));
+    CHECK(g_network_stop_calls == (scenario == 138U ? 1U : 0U));
+
+    for (i = 0U; i < 12U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        g_hardware.now_ms += 10U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    }
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+    CHECK(g_network_stop_calls == 1U && !g_network_status.draining && netif_list == NULL);
+    CHECK(g_network_frame_releases == expected_releases);
+    CHECK(g_network_status.tcp_listen.used == 0U && g_network_status.tcp_pcb.used == 0U);
+    owner = RUNTIME_TARGET_CAMERA;
+    CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &message));
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(NetworkFrames_Retired() && !App_MessagesReceive(APP_CHANNEL_CAMERA_TO_NETWORK, &message));
+    owner = RUNTIME_TARGET_CONTROL;
+    return 0U;
+}
+
 //真实 Service/Mailbox/lwIP 生命周期，只有 MAC MMIO 被替代。
 static uint32_t Test_NetworkLifecycle(const AppV3Context_t *context, uint32_t scenario)
 {
@@ -3670,8 +3821,11 @@ uint32_t AppV3_TestRun(uint32_t scenario)
         return Test_NetworkTransportResources(context, scenario);
     if (scenario == 127U || (scenario >= 121U && scenario <= 123U))
         return Test_NetworkAcceptanceProducer(context, scenario);
-    if (scenario == 119U || scenario == 128U || scenario == 130U)
+    if (scenario == 119U || scenario == 128U || scenario == 130U ||
+        scenario == 136U || scenario == 140U)
         return Test_NetworkBrowser(context, scenario);
+    if (scenario >= 137U && scenario <= 139U)
+        return Test_NetworkStopFrameBackpressure(context, scenario);
     if (scenario == 134U)
         return Test_NetworkFrames(context, scenario);
     if ((scenario >= 129U && scenario <= 133U) || scenario == 135U)

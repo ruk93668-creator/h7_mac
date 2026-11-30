@@ -8,6 +8,11 @@ import subprocess
 import sys
 import unittest
 
+R11_TESTS = 11
+R11_ASSERTIONS = 102
+R11_FINGERPRINT = "4ef923987dcb229f71426f6f5db78ddc7ea0ba1f13d69436bc65a0c5aa02e214"
+R11_TEST_SOURCE_SHA256 = "1cc23bb5ceb10bec476978cab740f3888da4e3b919ec12a4549f67b9186e357d"
+
 
 def audit_profile(root, u0, tshark):
     from audit_h4 import CAPTURE_SHA256, PCAP, parts, tcp_body
@@ -48,7 +53,13 @@ def main():
     log = io.StringIO()
     suite = unittest.defaultTestLoader.discover(str(folder), pattern="test_r11.py")
     result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
-    supplemental = result.wasSuccessful() and not result.skipped and result.testsRun > 0
+    assertions = sum(ASSERTIONS.values())
+    fingerprint = sha256(json.dumps(ASSERTIONS, sort_keys=True, separators=(",", ":"))
+                         .encode("ascii")).hexdigest()
+    test_source = sha256((folder / "test_r11.py").read_bytes()).hexdigest()
+    supplemental = (result.wasSuccessful() and not result.skipped and result.testsRun == R11_TESTS
+                    and assertions == R11_ASSERTIONS and fingerprint == R11_FINGERPRINT
+                    and test_source == R11_TEST_SOURCE_SHA256)
     profile = {"status": "NOT_RUN"}
     if args.tshark:
         try:
@@ -60,8 +71,12 @@ def main():
                 "baseline": "37f0e40cdcbe531518c2ecb03bed63f532904af7",
                 "u0": reports["u0"], "r1": reports["r1"], "r1_gate": reports["r1_gate"],
                 "r11": {"status": "PASS" if supplemental else "FAIL", "tests": result.testsRun,
-                        "assertions": sum(ASSERTIONS.values()),
+                        "assertions": assertions, "assertion_fingerprint_sha256": fingerprint,
+                        "test_source_sha256": test_source,
                         "assertions_by_case": dict(sorted(ASSERTIONS.items()))},
+                "r11_gate": {"tests": R11_TESTS, "assertions": R11_ASSERTIONS,
+                             "assertion_fingerprint_sha256": R11_FINGERPRINT,
+                             "test_source_sha256": R11_TEST_SOURCE_SHA256},
                 "historical_h4_profile1": profile, "new_hardware": "NOT_RUN"}
     if not passed:
         evidence["failure_log"] = reports.get("failure_log", "") + log.getvalue()
