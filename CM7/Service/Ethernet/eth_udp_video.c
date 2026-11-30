@@ -1,0 +1,286 @@
+//基于 U1_C_UDP_Video_Protocol_Design.md 的完整 JPEG 分片，不解析 JPEG。
+#include "eth_udp_video.h"
+#include "eth_execution.h"
+#include "eth_udp_tx.h"
+#include "lwip/sys.h"
+#include <stddef.h>
+#include <string.h>
+
+#define UDP_VIDEO_MAGIC           0x4837U
+#define UDP_VIDEO_VERSION         1U
+#define UDP_VIDEO_FIRST           0x01U
+#define UDP_VIDEO_LAST            0x02U
+#define UDP_VIDEO_ATTEMPTS         2U
+#define UDP_VIDEO_WINDOW_MS       10U
+#define UDP_VIDEO_LEASE_MS        250U
+
+typedef char UdpVideoDatagramFits[
+    (UDP_VIDEO_HEADER_SIZE + UDP_VIDEO_MAX_JPEG_PAYLOAD == UDP_VIDEO_MAX_DATAGRAM &&
+     UDP_VIDEO_MAX_DATAGRAM <= ETH_UDP_TX_MAX_PAYLOAD) ? 1 : -1];
+
+typedef enum
+{
+    UDP_VIDEO_IDLE,
+    UDP_VIDEO_PAUSED,
+    UDP_VIDEO_RUNNING,
+    UDP_VIDEO_STOPPING
+} UdpVideoState_t;
+
+static struct
+{
+    EthUdpVideoSource_t source;
+    EthUdpVideoFrame_t frame;
+    UdpVideoState_t state;
+    uint32_t token;
+    uint32_t borrowed_ms;
+    uint32_t offset;
+    bool pinned;
+    bool release_pending;
+    bool retry_pending;
+} s_video;
+
+static EthUdpVideoStats_t s_stats;
+static uint8_t s_datagram[UDP_VIDEO_MAX_DATAGRAM];
+//会话切换不重置编号和限速窗口。32 位 Frame ID 允许自然回绕。
+static uint32_t s_video_frame_id;
+static uint32_t s_attempt_ms[UDP_VIDEO_ATTEMPTS];
+static uint8_t s_attempt_next;
+static bool s_attempt_history_full;
+
+static void UdpVideo_Write16(uint8_t *dst, uint16_t value)
+{
+    dst[0] = (uint8_t)(value >> 8);
+    dst[1] = (uint8_t)value;
+}
+
+static void UdpVideo_Write32(uint8_t *dst, uint32_t value)
+{
+    UdpVideo_Write16(dst, (uint16_t)(value >> 16));
+    UdpVideo_Write16(dst + 2, (uint16_t)value);
+}
+
+static uint16_t UdpVideo_Format(void)
+{
+    uint32_t remaining = s_video.frame.length - s_video.offset;
+    uint16_t payload = remaining > UDP_VIDEO_MAX_JPEG_PAYLOAD ?
+        UDP_VIDEO_MAX_JPEG_PAYLOAD : (uint16_t)remaining;
+    uint8_t flags = s_video.offset == 0U ? UDP_VIDEO_FIRST : 0U;
+    if (payload == remaining)
+        flags |= UDP_VIDEO_LAST;
+
+    UdpVideo_Write16(s_datagram, UDP_VIDEO_MAGIC);
+    s_datagram[2] = UDP_VIDEO_VERSION;
+    s_datagram[3] = flags;
+    UdpVideo_Write32(s_datagram + 4, s_video_frame_id);
+    UdpVideo_Write32(s_datagram + 8, s_video.offset);
+    UdpVideo_Write32(s_datagram + 12, s_video.frame.length);
+    UdpVideo_Write16(s_datagram + 16, payload);
+    UdpVideo_Write16(s_datagram + 18, 0U);
+    UdpVideo_Write32(s_datagram + 20, s_video.frame.offer_ms);
+    UdpVideo_Write32(s_datagram + 24, s_video.frame.crc32);
+    memcpy(s_datagram + UDP_VIDEO_HEADER_SIZE, s_video.frame.data + s_video.offset, payload);
+    return (uint16_t)(UDP_VIDEO_HEADER_SIZE + payload);
+}
+
+static err_t UdpVideo_Release(void)
+{
+    err_t result = s_video.source.release(s_video.source.context, s_video.token);
+    if (result != ERR_OK)
+    {
+        ++s_stats.release_errors;
+        return result;
+    }
+    s_video.pinned = false;
+    s_video.release_pending = false;
+    s_video.frame.data = NULL;
+    s_video.token = 0U;
+    return ERR_OK;
+}
+
+static void UdpVideo_EndFrame(bool sent)
+{
+    //归还重试期间，帧已终结且统计只能记录一次。
+    if (s_video.release_pending || !s_video.pinned)
+        return;
+    if (sent)
+        ++s_stats.frames_sent;
+    else
+        ++s_stats.frames_dropped;
+    s_video.release_pending = true;
+    (void)UdpVideo_Release();
+}
+
+static bool UdpVideo_BeginFrame(uint32_t now)
+{
+    EthUdpVideoAcquire_t result = s_video.source.acquire(s_video.source.context, &s_video.frame, &s_video.token);
+    if (result != ETH_UDP_VIDEO_ACQUIRED)
+    {
+        if (result != ETH_UDP_VIDEO_UNAVAILABLE)
+            ++s_stats.source_errors;
+        return false;
+    }
+    s_video.pinned = true;
+    s_video.borrowed_ms = now;
+    s_video.offset = 0U;
+    s_video.retry_pending = false;
+    ++s_video_frame_id;
+    if (s_video.frame.data == NULL || s_video.frame.length == 0U ||
+        s_video.frame.length > UDP_VIDEO_MAX_JPEG_SIZE)
+    {
+        ++s_stats.source_errors;
+        UdpVideo_EndFrame(false);
+        return false;
+    }
+    return true;
+}
+
+static bool UdpVideo_BudgetAvailable(uint32_t now)
+{
+    return !s_attempt_history_full ||
+        now - s_attempt_ms[s_attempt_next] >= UDP_VIDEO_WINDOW_MS;
+}
+
+static void UdpVideo_ChargeAttempt(uint32_t now)
+{
+    s_attempt_ms[s_attempt_next] = now;
+    if (++s_attempt_next == UDP_VIDEO_ATTEMPTS)
+    {
+        s_attempt_next = 0U;
+        s_attempt_history_full = true;
+    }
+    ++s_stats.send_attempts;
+}
+
+err_t eth_udp_video_init(struct netif *netif, const ip4_addr_t *peer,
+    uint16_t port, const EthUdpVideoSource_t *source)
+{
+    err_t result;
+    if (!eth_execution_allowed())
+        return ERR_IF;
+    if (s_video.state != UDP_VIDEO_IDLE)
+        return ERR_USE;
+    if (source == NULL || source->acquire == NULL || source->release == NULL)
+        return ERR_ARG;
+
+    result = eth_udp_tx_start(netif, peer, port);
+    if (result != ERR_OK)
+        return result;
+    s_video.source = *source;
+    s_video.state = UDP_VIDEO_PAUSED;
+    return ERR_OK;
+}
+
+void eth_udp_video_resume(void)
+{
+    if (eth_execution_allowed() && s_video.state == UDP_VIDEO_PAUSED)
+        s_video.state = UDP_VIDEO_RUNNING;
+}
+
+void eth_udp_video_pause(void)
+{
+    if (eth_execution_allowed() && s_video.state == UDP_VIDEO_RUNNING)
+    {
+        s_video.state = UDP_VIDEO_PAUSED;
+        UdpVideo_EndFrame(false);
+    }
+}
+
+void eth_udp_video_poll(void)
+{
+    unsigned attempt;
+    uint32_t now;
+    if (!eth_execution_allowed())
+        return;
+
+    if (s_video.release_pending)
+    {
+        //本轮只推进归还，保留同一 token 直到源确认。
+        (void)UdpVideo_Release();
+        return;
+    }
+    if (s_video.state != UDP_VIDEO_RUNNING)
+        return;
+
+    for (attempt = 0U; attempt < UDP_VIDEO_ATTEMPTS; ++attempt)
+    {
+        uint16_t length;
+        err_t result;
+        now = sys_now();
+        if (s_video.pinned && now - s_video.borrowed_ms >= UDP_VIDEO_LEASE_MS)
+        {
+            ++s_stats.frame_timeouts;
+            UdpVideo_EndFrame(false);
+            return;
+        }
+        if (!UdpVideo_BudgetAvailable(now) || (!s_video.pinned && !UdpVideo_BeginFrame(now)))
+            return;
+        length = UdpVideo_Format();
+        now = sys_now();
+        if (now - s_video.borrowed_ms >= UDP_VIDEO_LEASE_MS)
+        {
+            ++s_stats.frame_timeouts;
+            UdpVideo_EndFrame(false);
+            return;
+        }
+
+        if (s_video.retry_pending)
+            ++s_stats.send_retries;
+        UdpVideo_ChargeAttempt(now);
+        result = eth_udp_tx_send(s_datagram, length);
+        if (result != ERR_OK)
+        {
+            ++s_stats.send_errors;
+            if (result == ERR_MEM && !s_video.retry_pending)
+                s_video.retry_pending = true;
+            else
+                UdpVideo_EndFrame(false);
+            return;
+        }
+        s_video.retry_pending = false;
+        ++s_stats.datagrams_sent;
+        s_stats.bytes_sent += length;
+        s_video.offset += length - UDP_VIDEO_HEADER_SIZE;
+        if (s_video.offset == s_video.frame.length)
+        {
+            UdpVideo_EndFrame(true);
+            return;
+        }
+    }
+}
+
+void eth_udp_video_begin_stop(void)
+{
+    if (eth_execution_allowed() &&
+        (s_video.state == UDP_VIDEO_PAUSED || s_video.state == UDP_VIDEO_RUNNING))
+    {
+        s_video.state = UDP_VIDEO_STOPPING;
+        UdpVideo_EndFrame(false);
+    }
+}
+
+err_t eth_udp_video_finish_stop(void)
+{
+    if (!eth_execution_allowed())
+        return ERR_IF;
+    if (s_video.state == UDP_VIDEO_IDLE)
+        return ERR_OK;
+    if (s_video.state != UDP_VIDEO_STOPPING)
+        return ERR_INPROGRESS;
+    if (s_video.pinned && UdpVideo_Release() != ERR_OK)
+        return ERR_INPROGRESS;
+
+    eth_udp_tx_stop();
+    s_video.source = (EthUdpVideoSource_t){0};
+    s_video.state = UDP_VIDEO_IDLE;
+    return ERR_OK;
+}
+
+void eth_udp_video_get_statistics(EthUdpVideoStats_t *stats)
+{
+    if (eth_execution_allowed() && stats != NULL)
+    {
+        *stats = s_stats;
+        stats->frame_pinned = s_video.pinned;
+        stats->running = s_video.state == UDP_VIDEO_RUNNING;
+    }
+}

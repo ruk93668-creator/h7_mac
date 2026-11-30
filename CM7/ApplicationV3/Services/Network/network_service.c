@@ -8,6 +8,7 @@
 #include "platform_sync.h"
 #include "platform_time.h"
 #include "lwip/stats.h"
+#include "lwip/etharp.h"
 #include "stm32h7xx.h"
 #include <stddef.h>
 #include <string.h>
@@ -20,6 +21,8 @@
 #define NETWORK_RECOVERY_READY_MS 30000U
 #define NETWORK_LEGACY_HTTP 0x100U
 #define NETWORK_LEGACY_ADDRESS_MASK 3U
+#define NETWORK_STATIC_IP UINT32_C(0xC0A83202)
+#define NETWORK_STATIC_MASK UINT32_C(0xFFFFFF00)
 //实际帧率由复制、背压和 TCP ACK 决定。
 #define NETWORK_FRAME_PERIOD_MS 50U
 
@@ -60,6 +63,10 @@ static struct
     bool transport_bound;//已绑定配置，可能仍有 TIME_WAIT PCB
     bool http_bound;//动态 Source 有效期覆盖全部私有帧借用
     bool http_frames_active;//当前 HTTP 流已获得新帧准入
+    bool video_bound;//独立 UDP Video 实例拥有 PCB 或未退休帧
+    bool video_frames_active;//通过本机地址及 ARP 门禁
+    bool video_observable;//首次创建后保留统计，包含 STOP 结果
+    uint32_t video_ip, video_mask;//上次验证的主机序地址和掩码
     uint32_t recovery_tick;//冷却或重建后等待端点就绪的起点
     SysResult_t stop_result;//主动与自动 STOP 共用的资源退休结果
     EthResult_t fault_driver;//当前运行事务的首个驱动故障
@@ -104,6 +111,8 @@ static void NetworkService_Observe(void)
             flags |= 4U;
         if (eth_tcp_get_state(eth_tcp_handle(ETH_TCP_CLIENT)) == ETH_TCP_OPEN)
             flags |= 8U;
+        if (s_network.video_frames_active)
+            flags |= NETWORK_SERVICE_UDP_VIDEO_READY;
         s_network.hardware.primary =
             ip4_addr_get_u32(netif_ip4_addr(&s_interface.interface));
         if (s_network.hardware.first_fault == SYS_OK)
@@ -127,6 +136,11 @@ static void NetworkService_Observe(void)
         return;
     eth_transport_get_statistics((EthTransportStats_t *)&g_network_status.transport);
     eth_http_get_statistics((EthHttpStats_t *)&g_network_status.http);
+    if (s_network.video_observable)
+    {
+        eth_udp_video_get_statistics((EthUdpVideoStats_t *)&g_network_status.udp_video);
+        eth_udp_tx_get_statistics((EthUdpTxStats_t *)&g_network_status.udp_tx);
+    }
 #define NETWORK_POOL_READ(field, pool) do { \
     g_network_status.field.used = lwip_stats.memp[pool]->used; \
     g_network_status.field.peak = lwip_stats.memp[pool]->max; \
@@ -144,6 +158,17 @@ static void NetworkService_Observe(void)
     g_network_status.heap.errors = lwip_stats.mem.err;
 }
 
+//连续掩码且具有普通主机地址的 IPv4 子网，禁止网络地址和有向广播。
+static bool NetworkService_VideoPeerValid(uint32_t peer, uint32_t local, uint32_t mask)
+{
+    uint32_t host = ~mask;
+    uint32_t peer_host = peer & host;
+    uint32_t local_host = local & host;
+    return mask != 0U && host >= 3U && (host & (host + 1U)) == 0U &&
+        (peer & mask) == (local & mask) && peer != local &&
+        peer_host != 0U && peer_host != host && local_host != 0U && local_host != host;
+}
+
 static SysResult_t NetworkService_ValidateConfig(const NetworkServiceConfig_t *config)
 {
     static const uint8_t reserved[5] = {0};
@@ -151,19 +176,22 @@ static SysResult_t NetworkService_ValidateConfig(const NetworkServiceConfig_t *c
     if (config->version != NETWORK_SERVICE_CONFIG_VERSION ||
         config->size != NETWORK_SERVICE_CONFIG_BYTES ||
         config->address_mode > ETH_ADDRESS_DHCP_FALLBACK ||
-        config->service_mode > NETWORK_SERVICE_MODE_RTP ||
+        config->service_mode > NETWORK_SERVICE_MODE_UDP_VIDEO ||
         memcmp(config->reserved, reserved, sizeof(reserved)) != 0)
         return SYS_ERR_INVALID_ARG;
-    if (config->service_mode != NETWORK_SERVICE_MODE_RTP)
+    if (config->service_mode != NETWORK_SERVICE_MODE_UDP_VIDEO)
     {
         return config->peer_ipv4 == 0U && config->peer_port == 0U && config->profile == 0U ?
             SYS_OK : SYS_ERR_INVALID_ARG;
     }
     first_octet = config->peer_ipv4 >> 24;
     if (first_octet == 0U || first_octet == 127U || first_octet >= 224U ||
-        config->peer_port == 0U || config->profile != NETWORK_SERVICE_RTP_H4_PROFILE)
+        config->peer_port == 0U || config->profile != NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1)
         return SYS_ERR_INVALID_ARG;
-    return SYS_ERR_NOT_SUPPORTED;
+    if (config->address_mode == ETH_ADDRESS_STATIC &&
+        !NetworkService_VideoPeerValid(config->peer_ipv4, NETWORK_STATIC_IP, NETWORK_STATIC_MASK))
+        return SYS_ERR_INVALID_ARG;
+    return SYS_OK;
 }
 
 static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_t *command,
@@ -195,11 +223,33 @@ static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_
     return SYS_OK;
 }
 
-static err_t NetworkService_BindMode(NetworkServiceMode_t mode)
+static EthUdpVideoAcquire_t NetworkService_VideoAcquire(void *context,
+    EthUdpVideoFrame_t *frame, uint32_t *token)
+{
+    NetworkFrameView_t view;
+    NetworkFrameAcquire_t result;
+    (void)context;
+    result = NetworkFrames_AcquireView(&view, token);
+    if (result != NETWORK_FRAME_ACQUIRED)
+        return result == NETWORK_FRAME_UNAVAILABLE ? ETH_UDP_VIDEO_UNAVAILABLE : ETH_UDP_VIDEO_INVALID;
+    frame->data = view.data;
+    frame->length = view.length;
+    frame->crc32 = view.crc32;
+    frame->offer_ms = view.offer_ms;
+    return ETH_UDP_VIDEO_ACQUIRED;
+}
+
+static err_t NetworkService_VideoRelease(void *context, uint32_t token)
+{
+    (void)context;
+    return NetworkFrames_ReleaseView(token) == SYS_OK ? ERR_OK : ERR_IF;
+}
+
+static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
 {
     EthTransportConfig_t transport = {0};
     err_t result;
-    switch (mode)
+    switch ((NetworkServiceMode_t)config->service_mode)
     {
     case NETWORK_SERVICE_MODE_HTTP:
         if (NetworkFrames_Begin() != SYS_OK)
@@ -212,7 +262,19 @@ static err_t NetworkService_BindMode(NetworkServiceMode_t mode)
         transport.udp_port = 5005U;
         transport.udp_receive = NetworkService_Udp;
         return eth_transport_init(&s_interface, &transport);
-    case NETWORK_SERVICE_MODE_RTP:
+    case NETWORK_SERVICE_MODE_UDP_VIDEO:
+    {
+        static const EthUdpVideoSource_t source = {NULL, NetworkService_VideoAcquire,
+            NetworkService_VideoRelease};
+        ip4_addr_t peer;
+        if (NetworkFrames_Begin() != SYS_OK)
+            return ERR_IF;
+        ip4_addr_set_u32(&peer, lwip_htonl(config->peer_ipv4));
+        result = eth_udp_video_init(&s_interface.interface, &peer, config->peer_port, &source);
+        s_network.video_bound = result == ERR_OK;
+        s_network.video_observable = s_network.video_observable || s_network.video_bound;
+        return result;
+    }
     default:
         return ERR_VAL;
     }
@@ -242,8 +304,8 @@ static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bo
         s_network.hardware.state = APP_V3_HW_STARTING;
     s_network.active_config = *config;
     address.mode = (EthNetworkAddressMode_t)config->address_mode;
-    IP4_ADDR(&address.ip, 192, 168, 50, 2);
-    IP4_ADDR(&address.mask, 255, 255, 255, 0);
+    ip4_addr_set_u32(&address.ip, lwip_htonl(NETWORK_STATIC_IP));
+    ip4_addr_set_u32(&address.mask, lwip_htonl(NETWORK_STATIC_MASK));
     ip4_addr_set_zero(&address.gateway);
     address.timeout_ms = 30000U;
     s_network.interface_owned = true;
@@ -252,8 +314,8 @@ static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bo
         return SYS_ERR_IO;
     s_network.stack_observable = true;
     s_network.started = true;
-    result = NetworkService_BindMode((NetworkServiceMode_t)config->service_mode);
-    s_network.transport_bound = result == ERR_OK;
+    result = NetworkService_BindMode(config);
+    s_network.transport_bound = result == ERR_OK && !s_network.video_bound;
     if (result != ERR_OK)
         return SYS_ERR_IO;
     return SYS_OK;
@@ -292,6 +354,9 @@ static void NetworkService_BeginStop(void)
         return;
     NetworkFrames_BeginStop();
     s_network.http_frames_active = false;
+    s_network.video_frames_active = false;
+    if (s_network.video_bound)
+        eth_udp_video_begin_stop();
     if (s_network.http_bound)
         eth_http_begin_stop();
     if (s_network.transport_bound)
@@ -306,6 +371,15 @@ static void NetworkService_BeginStop(void)
 static SysResult_t NetworkService_Stop(void)
 {
     err_t result;
+    if (s_network.video_bound)
+    {
+        result = eth_udp_video_finish_stop();
+        if (result == ERR_INPROGRESS)
+            return SYS_ERR_BUSY;
+        if (result != ERR_OK)
+            return SYS_ERR_IO;
+        s_network.video_bound = false;
+    }
     if (s_network.transport_bound)
     {
         result = eth_transport_finish_stop();
@@ -331,6 +405,8 @@ static SysResult_t NetworkService_Stop(void)
     }
     s_network.started = false;
     s_network.draining = false;
+    s_network.video_ip = 0U;
+    s_network.video_mask = 0U;
     s_network.active_config = (NetworkServiceConfig_t){0};
     return SYS_OK;
 }
@@ -400,7 +476,8 @@ static void NetworkService_AdvanceRecovery(uint32_t now)
     if (s_network.recovery_wait_ready)
     {
         if (netif_is_link_up(&s_interface.interface) &&
-            !ip4_addr_isany(netif_ip4_addr(&s_interface.interface)) && eth_tcp_listening())
+            !ip4_addr_isany(netif_ip4_addr(&s_interface.interface)) &&
+            (s_network.video_bound ? s_network.video_frames_active : eth_tcp_listening()))
         {
             s_network.recovery_wait_ready = false;
             s_network.hardware.state = APP_V3_HW_ACTIVE;
@@ -532,7 +609,7 @@ static void NetworkService_HandleRequest(void)
         else
             NetworkService_Fault(result, s_interface.last_driver_result);
     }
-    //START 的终结表示软件服务已接纳，地址与 Listener 通过 QUERY 检查。
+    //START 终结只表示已接纳，地址与端点就绪通过 QUERY 检查。
     s_network.request.pending = false;
     s_network.pending_config = (NetworkServiceConfig_t){0};
     NetworkService_Observe();
@@ -562,6 +639,56 @@ static void NetworkService_HttpPoll(void)
     {
         NetworkFrames_Pause();
         s_network.http_frames_active = false;
+    }
+}
+
+static void NetworkService_VideoPause(void)
+{
+    NetworkFrames_Pause();
+    eth_udp_video_pause();
+    s_network.video_frames_active = false;
+}
+
+static void NetworkService_VideoSync(void)
+{
+    struct netif *interface = &s_interface.interface;
+    uint32_t local = lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(interface)));
+    uint32_t mask = lwip_ntohl(ip4_addr_get_u32(netif_ip4_netmask(interface)));
+    if (!netif_is_link_up(interface) || !netif_is_up(interface) || local == 0U)
+    {
+        NetworkService_VideoPause();
+        if (s_network.video_ip != 0U && netif_is_link_up(interface))
+            etharp_cleanup_netif(interface);
+        s_network.video_ip = 0U;
+        s_network.video_mask = 0U;
+        (void)eth_udp_tx_peer_ready();
+        return;
+    }
+    if (!NetworkService_VideoPeerValid(s_network.active_config.peer_ipv4, local, mask))
+    {
+        NetworkService_Fault(SYS_ERR_INVALID_ARG, ETH_OK);
+        return;
+    }
+    if (local != s_network.video_ip || mask != s_network.video_mask)
+    {
+        //地址改变时取消旧片，并从新地址开始解析对端。
+        NetworkService_VideoPause();
+        if (s_network.video_ip != 0U)
+            etharp_cleanup_netif(interface);
+        s_network.video_ip = local;
+        s_network.video_mask = mask;
+    }
+    if (eth_udp_tx_peer_ready() != ERR_OK)
+    {
+        NetworkService_VideoPause();
+        return;
+    }
+    if (!s_network.video_frames_active)
+    {
+        if (NetworkFrames_Resume() != SYS_OK)
+            return;
+        eth_udp_video_resume();
+        s_network.video_frames_active = true;
     }
 }
 
@@ -596,6 +723,8 @@ uint32_t AppV3_NetworkAdvance(void)
         s_network.active_config.service_mode == NETWORK_SERVICE_MODE_ECHO &&
         NetworkService_DataPoll() != SYS_OK)
         NetworkService_Fault(SYS_ERR_IO, ETH_OK);
+    if (s_network.video_bound && !s_network.draining)
+        NetworkService_VideoSync();
     //即使客户端断开或服务正在关闭，也继续推进 Camera 归还事务。
     NetworkFrames_Poll();
 
@@ -605,6 +734,9 @@ uint32_t AppV3_NetworkAdvance(void)
     NetworkService_Observe();
     if (s_network.request.pending)
         NetworkService_HandleRequest();
+    //暂停时也推进已借帧的归还，只有 RUNNING 才生成新分片。
+    if (s_network.video_bound && !s_network.draining)
+        eth_udp_video_poll();
     return NETWORK_POLL_MS;
 }
 

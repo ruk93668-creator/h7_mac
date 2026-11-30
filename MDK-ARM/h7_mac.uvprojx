@@ -5400,6 +5400,11 @@
               <FilePath>../Platform/Ethernet/eth_udp.c</FilePath>
             </File>
             <File>
+              <FileName>eth_udp_tx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Platform/Ethernet/eth_udp_tx.c</FilePath>
+            </File>
+            <File>
               <FileName>eth_tcp.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Platform/Ethernet/eth_tcp.c</FilePath>
@@ -5433,6 +5438,11 @@
               <FileName>eth_http.c</FileName>
               <FileType>1</FileType>
               <FilePath>../CM7/Service/Ethernet/eth_http.c</FilePath>
+            </File>
+            <File>
+              <FileName>eth_udp_video.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/Ethernet/eth_udp_video.c</FilePath>
             </File>
             <File>
               <FileName>eth_mjpeg.c</FileName>

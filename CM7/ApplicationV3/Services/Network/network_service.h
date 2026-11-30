@@ -4,6 +4,8 @@
 
 #include "app_context.h"
 #include "eth_http.h"
+#include "eth_udp_video.h"
+#include "eth_udp_tx.h"
 #include "../../Runtime/service_mailbox.h"
 
 //调试只读快照由 NetworkTask 更新；跨字段一致性请暂停 CPU 后读取。
@@ -21,7 +23,7 @@ typedef struct
     uint32_t ccr;//实际 SCB CCR，DCache 位为 0x10000
     uint32_t memory_valid;//最近 START 对 DMA MPU 窗口的检查结果
     uint32_t lifecycle;//AppV3HardwareState_t 的值
-    uint32_t flags;//Link/IP/listener/client-open：1/2/4/8
+    uint32_t flags;//Link/IP/listener/client-open/UDP Video ready：1/2/4/8/16
     EthNetworkAddressStatus_t address;//DHCP 及当前地址，由唯一拥有者采样
     EthStatistics_t driver;//实际 MAC/DMA 统计，不能把 RBU 当作丢帧数
     EthTransportStats_t transport;//连接状态、发送环及 UDP 统计
@@ -42,6 +44,8 @@ typedef struct
     uint32_t recovery_successes;//达到 Link、IPv4 和 Listener 就绪的次数
     bool draining;//资源仍归本服务所有，禁止链路管理
     bool recovering;//等待退休、冷却或端点就绪
+    EthUdpVideoStats_t udp_video;//视频分片与帧计数，以本机提交为准
+    EthUdpTxStats_t udp_tx;//独立 TX PCB 与 ARP/PBUF 发送统计
 } NetworkServiceStatus_t;
 
 extern volatile NetworkServiceStatus_t g_network_status;
@@ -84,12 +88,13 @@ typedef enum
 {
     NETWORK_SERVICE_MODE_ECHO = 0, //TCP 控制与 UDP 回送
     NETWORK_SERVICE_MODE_HTTP,    //HTTP/MJPEG
-    NETWORK_SERVICE_MODE_RTP      //当前版本仅识别配置，尚未提供传输
+    NETWORK_SERVICE_MODE_UDP_VIDEO //单目标 UDP JPEG
 } NetworkServiceMode_t;
 
 #define NETWORK_SERVICE_CONFIG_VERSION 1U
 #define NETWORK_SERVICE_CONFIG_BYTES 16U
-#define NETWORK_SERVICE_RTP_H4_PROFILE 1U
+#define NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1 1U
+#define NETWORK_SERVICE_UDP_VIDEO_READY 0x10U
 
 //Network 邮箱按值保存的 V1 配置。字段宽度独立于编译器枚举大小。
 typedef struct
@@ -98,14 +103,14 @@ typedef struct
     uint8_t size;         //NETWORK_SERVICE_CONFIG_BYTES
     uint8_t address_mode; //EthNetworkAddressMode_t
     uint8_t service_mode; //NetworkServiceMode_t
-    uint32_t peer_ipv4;   //RTP 目的地址的主机序整数，Echo/HTTP 为零
-    uint16_t peer_port;   //RTP 目的 UDP 端口，Echo/HTTP 为零
-    uint8_t profile;      //RTP 使用 NETWORK_SERVICE_RTP_H4_PROFILE，Echo/HTTP 为零
+    uint32_t peer_ipv4;   //UDP Video 目的 IPv4 的主机序整数，Echo/HTTP 为零
+    uint16_t peer_port;   //UDP Video 目的 UDP 端口，Echo/HTTP 为零
+    uint8_t profile;      //UDP Video 使用 NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1，Echo/HTTP 为零
     uint8_t reserved[5];  //V1 必须为零
 } NetworkServiceConfig_t;
 
 //登记的其他任务按值提交 START/RESTART，SYS_OK 表示入队，结果沿用 Service Events。
-//结构非法或操作不支持配置返回 SYS_ERR_INVALID_ARG，有效 RTP 配置返回 SYS_ERR_NOT_SUPPORTED。
+//结构或操作非法时返回 SYS_ERR_INVALID_ARG。动态地址的同网段检查由 NetworkTask 完成。
 //入队前失败不产生回执，不改变当前服务。有效 RESTART 等旧资源退休后应用自己的配置。
 SysResult_t NetworkService_RequestConfig(uint32_t command_id,
     NetworkServiceOperation_t operation, NetworkServiceConfig_t config);
