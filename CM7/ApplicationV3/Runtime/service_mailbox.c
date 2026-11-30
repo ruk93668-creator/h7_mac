@@ -2,19 +2,37 @@
 #include "service_record.h"
 #include "service_events.h"
 #include "../Core/app_services.h"
+#include <stddef.h>
+#include <string.h>
 
 //私有命令必须能放入通用消息槽，保持AppMessage布局
 typedef char AppV3ServiceCommandFits[(sizeof(AppV3ServiceCommand_t) <= sizeof(AppMessage_t)) ? 1 : -1];
+typedef char AppV3NetworkCommandFits[(sizeof(AppV3MailboxNetworkCommand_t) <= sizeof(AppMessage_t)) ? 1 : -1];
+typedef char AppV3NetworkCommandSize[(sizeof(AppV3MailboxNetworkCommand_t) == 32U) ? 1 : -1];
+typedef char AppV3NetworkCommandOffsets[(offsetof(AppV3MailboxNetworkCommand_t, command_id) == 0U &&
+    offsetof(AppV3MailboxNetworkCommand_t, operation) == 4U &&
+    offsetof(AppV3MailboxNetworkCommand_t, argument) == 8U &&
+    offsetof(AppV3MailboxNetworkCommand_t, requester) == 12U &&
+    offsetof(AppV3MailboxNetworkCommand_t, payload) == 16U) ? 1 : -1];
+typedef struct
+{
+    uint8_t prefix;
+    AppV3MailboxNetworkCommand_t command;
+} AppV3NetworkCommandAlignment_t;
+typedef char AppV3NetworkCommandAlignment[
+    (offsetof(AppV3NetworkCommandAlignment_t, command) == 4U) ? 1 : -1];
 
-//先订阅再交出发布入口，任何失败都回收未公开队列
-SysResult_t AppV3Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarget_t owner,
-    AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
+//先订阅再交出发布入口，任何失败都回收未公开队列。
+static SysResult_t Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarget_t owner,
+    size_t command_size, AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
 {
     SysResult_t result;
 
+    if (mailbox == NULL || endpoint == NULL)
+        return SYS_ERR_INVALID_ARG;
     if (!App_MessagesIsOwner(owner) || mailbox->queue.generation != 0U)
         return SYS_ERR_INVALID_STATE;
-    result = AppV3Queue_Alloc(sizeof(AppV3ServiceCommand_t), APP_V3_SERVICE_DEPTH, &mailbox->queue);
+    result = AppV3Queue_Alloc(command_size, APP_V3_SERVICE_DEPTH, &mailbox->queue);
     if (result != SYS_OK)
         return result;
 
@@ -29,6 +47,21 @@ SysResult_t AppV3Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarget
     }
     *endpoint = mailbox->queue;
     return SYS_OK;
+}
+
+SysResult_t AppV3Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarget_t owner,
+    AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
+{
+    if (owner == RUNTIME_TARGET_NETWORK)
+        return SYS_ERR_INVALID_ARG;
+    return Mailbox_Init(mailbox, owner, sizeof(AppV3ServiceCommand_t), readable, endpoint);
+}
+
+SysResult_t AppV3Mailbox_InitNetwork(AppV3ServiceMailbox_t *mailbox,
+    AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
+{
+    return Mailbox_Init(mailbox, RUNTIME_TARGET_NETWORK, sizeof(AppV3MailboxNetworkCommand_t),
+        readable, endpoint);
 }
 
 //仅用于发布失败的回退；此时Record尚未授权任何请求
@@ -54,22 +87,23 @@ void AppV3Mailbox_Discard(AppV3ServiceMailbox_t *mailbox, AppV3Queue_t *endpoint
     mailbox->loop = (AppV3EventLoop_t){.initialized = false};
 }
 
-//持有Record期间只复制发布的入口，队列命令不保存调用者指针
-SysResult_t AppV3Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_t *endpoint,
-    uint32_t command_id, uint32_t operation, uint32_t argument)
+//两种值类型共用记录、任务身份和终结位置的校验。
+static SysResult_t Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_t *endpoint,
+    uint32_t command_id, uint32_t operation, uint32_t argument, const uint8_t *payload)
 {
     AppV3RecordRef_t reference = {0};
     RuntimeEventTarget_t requester;
     SysResult_t result, close_result;
 
-    if (command_id == 0U)
+    if (endpoint == NULL || command_id == 0U)
         return SYS_ERR_INVALID_ARG;
+    //调用者身份从已登记任务取得，命令载荷不参与身份选择。
     for (requester = RUNTIME_TARGET_CAMERA; requester < RUNTIME_TARGET_COUNT; ++requester)
     {
         if (App_MessagesIsOwner(requester))
             break;
     }
-    //公开请求只允许登记的普通任务，禁止向自己的Service同步调度
+    //公开请求只允许登记的普通任务，禁止向自己的Service同步调度。
     if (requester == RUNTIME_TARGET_COUNT || requester == owner)
         return SYS_ERR_INVALID_STATE;
 
@@ -77,28 +111,55 @@ SysResult_t AppV3Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_t 
     if (result != SYS_OK)
         return result;
 
-    //必须匹配固定Registry发布的对象，其他同名Record不能使用旧入口
+    //必须匹配固定Registry发布的对象，其他同名Record不能使用旧入口。
     if (!AppV3_IsServiceInstance(owner, reference.instance))
         result = SYS_ERR_INVALID_STATE;
     else if (!AppV3_BusinessReady())
         result = SYS_ERR_BUSY;
     else
     {
-        AppV3ServiceCommand_t command = {command_id, operation, argument, requester};
-        //普通任务先预留唯一终结位置，成功入队后无需依赖通知或订阅者
+        //普通任务先预留唯一终结位置，成功入队后无需依赖通知或订阅者。
         if (requester != RUNTIME_TARGET_CONTROL)
             result = AppV3Business_ReserveResult(requester, owner, command_id);
         if (result == SYS_OK)
         {
-            result = AppV3Queue_Put(*endpoint, &command, 0U);
+            if (owner == RUNTIME_TARGET_NETWORK)
+            {
+                AppV3MailboxNetworkCommand_t command = {command_id, operation, argument,
+                    (uint32_t)requester, {0}};
+                if (payload != NULL)
+                    memcpy(command.payload, payload, sizeof(command.payload));
+                result = AppV3Queue_Put(*endpoint, &command, 0U);
+            }
+            else
+            {
+                AppV3ServiceCommand_t command = {command_id, operation, argument, requester};
+                result = AppV3Queue_Put(*endpoint, &command, 0U);
+            }
+
             if (result != SYS_OK && requester != RUNTIME_TARGET_CONTROL)
                 AppV3Business_CancelReservation(requester, owner, command_id);
         }
     }
-    //关闭的是刚由本任务打开的引用。入队结果独立于后续业务完成
+    //关闭的是刚由本任务打开的引用。入队结果独立于后续业务完成。
     close_result = AppV3Record_Close(&reference);
     configASSERT(close_result == SYS_OK);
     return result;
+}
+
+SysResult_t AppV3Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_t *endpoint,
+    uint32_t command_id, uint32_t operation, uint32_t argument)
+{
+    if (owner == RUNTIME_TARGET_NETWORK)
+        return SYS_ERR_INVALID_ARG;
+    return Mailbox_Request(owner, endpoint, command_id, operation, argument, NULL);
+}
+
+SysResult_t AppV3Mailbox_RequestNetwork(const AppV3Queue_t *endpoint,
+    uint32_t command_id, uint32_t operation, uint32_t argument,
+    const uint8_t payload[APP_V3_MAILBOX_NETWORK_PAYLOAD_BYTES])
+{
+    return Mailbox_Request(RUNTIME_TARGET_NETWORK, endpoint, command_id, operation, argument, payload);
 }
 
 //Control队列背压时保留旧结果，直到原消息真正入队
@@ -116,11 +177,10 @@ SysResult_t AppV3Mailbox_Flush(AppV3ServiceMailbox_t *mailbox)
     return result == SYS_ERR_NO_RESOURCE ? SYS_ERR_BUSY : result;
 }
 
-//在所属任务取走一条请求；未交付旧结果前不能接受下一项业务
-SysResult_t AppV3Mailbox_Receive(AppV3ServiceMailbox_t *mailbox, AppV3ServiceCommand_t *command)
+//在所属任务取走一条请求；未交付旧结果前不能接受下一项业务。
+static SysResult_t Mailbox_Get(AppV3ServiceMailbox_t *mailbox, void *command)
 {
     SysResult_t result, recorded;
-    uint32_t *previous;
 
     if (!App_MessagesIsOwner(mailbox->owner) || !AppV3_BusinessReady() ||
         AppV3Record_Query(mailbox->owner, &recorded) != SYS_OK || recorded != SYS_OK)
@@ -128,22 +188,47 @@ SysResult_t AppV3Mailbox_Receive(AppV3ServiceMailbox_t *mailbox, AppV3ServiceCom
     result = AppV3Mailbox_Flush(mailbox);
     if (result != SYS_OK)
         return result;
-    result = AppV3Queue_Get(mailbox->queue, command, 0U);
-    if (result != SYS_OK)
-        return result;
-    if ((uint32_t)command->requester >= RUNTIME_TARGET_COUNT || command->command_id == 0U)
+    return AppV3Queue_Get(mailbox->queue, command, 0U);
+}
+
+static SysResult_t Mailbox_Accept(AppV3ServiceMailbox_t *mailbox, uint32_t requester, uint32_t command_id)
+{
+    uint32_t *previous;
+
+    if (requester >= RUNTIME_TARGET_COUNT || command_id == 0U)
         return SYS_ERR_INVALID_ARG;
 
-    //同一来源的编号单调，重复或迟到请求不得再次改变业务状态
-    previous = &mailbox->last_command[command->requester];
-    if (command->command_id == *previous)
+    //同一来源的编号单调，重复或迟到请求不得再次改变业务状态。
+    previous = &mailbox->last_command[requester];
+    if (command_id == *previous)
         return SYS_ERR_ALREADY_EXISTS;
-    if (command->command_id < *previous)
+    if (command_id < *previous)
         return SYS_ERR_PROTOCOL;
     if (mailbox->sequence == UINT32_MAX)
         return SYS_ERR_NO_RESOURCE;
-    *previous = command->command_id;
+    *previous = command_id;
     return SYS_OK;
+}
+
+SysResult_t AppV3Mailbox_Receive(AppV3ServiceMailbox_t *mailbox, AppV3ServiceCommand_t *command)
+{
+    SysResult_t result;
+
+    if (mailbox == NULL || command == NULL || mailbox->owner == RUNTIME_TARGET_NETWORK)
+        return SYS_ERR_INVALID_ARG;
+    result = Mailbox_Get(mailbox, command);
+    return result == SYS_OK ? Mailbox_Accept(mailbox, (uint32_t)command->requester, command->command_id) : result;
+}
+
+SysResult_t AppV3Mailbox_ReceiveNetwork(AppV3ServiceMailbox_t *mailbox,
+    AppV3MailboxNetworkCommand_t *command)
+{
+    SysResult_t result;
+
+    if (mailbox == NULL || command == NULL || mailbox->owner != RUNTIME_TARGET_NETWORK)
+        return SYS_ERR_INVALID_ARG;
+    result = Mailbox_Get(mailbox, command);
+    return result == SYS_OK ? Mailbox_Accept(mailbox, command->requester, command->command_id) : result;
 }
 
 //统一终结消息提交和背压，有无硬件快照通过独立标记区分

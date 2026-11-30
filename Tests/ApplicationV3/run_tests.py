@@ -130,7 +130,7 @@ def main():
             scenarios = range(98, 104)
         if args.production and not args.raw_uvc:
             scenarios = [*range(24), 28, 29, *range(38, 53), *range(63, 75),
-                         *range(88, 96), 104, *range(105, 141)]
+                         *range(88, 96), 104, *range(105, 147)]
         for scenario in scenarios:
             if scenario == 128:
                 from jpeg_crc_trace import JpegCrcTrace
@@ -140,6 +140,10 @@ def main():
                 row = harness.execute(name, "AppV3_TestRun", scenario, observe=trace.attach)
                 row["jpeg_crc"] = trace.result()
                 row["pass"] = row["pass"] and row["jpeg_crc"]["pass"]
+            elif scenario == 121 and optimization == "O0":
+                # The three lifecycle rounds execute 3,027,260 instructions with U1-A.
+                # Extend only the emulator guard for this run. C checks and timeouts stay fixed.
+                row = harness.execute(name, "AppV3_TestRun", scenario, instruction_limit=3_100_000)
             else:
                 row = harness.execute(name, "AppV3_TestRun", scenario)
             if scenario < 49:

@@ -64,7 +64,7 @@ typedef enum
     NETWORK_SERVICE_STOP,
     NETWORK_SERVICE_RESTART,
     NETWORK_SERVICE_QUERY,
-    //非 HTTP 服务向 argument 指定的网络字节序 IPv4 发起 TCP 5004 连接。
+    //Echo 服务向 argument 指定的网络字节序 IPv4 发起 TCP 5004 连接。
     //成功只表示发起；QUERY flags 的 0x08 表示已建立，连接错误由后续快照报告。
     NETWORK_SERVICE_CONNECT,
     //有序关闭 Client，实际退休仍由 STOP 的完整资源门禁确认。
@@ -79,5 +79,35 @@ typedef enum
 //全局 lwIP 初始化和定时器持续存在；成功 STOP 只证明协议端点、netif、DMA 和帧租约已退出。
 SysResult_t NetworkService_Request(uint32_t command_id,
     NetworkServiceOperation_t operation, uint32_t argument);
+
+typedef enum
+{
+    NETWORK_SERVICE_MODE_ECHO = 0, //TCP 控制与 UDP 回送
+    NETWORK_SERVICE_MODE_HTTP,    //HTTP/MJPEG
+    NETWORK_SERVICE_MODE_RTP      //当前版本仅识别配置，尚未提供传输
+} NetworkServiceMode_t;
+
+#define NETWORK_SERVICE_CONFIG_VERSION 1U
+#define NETWORK_SERVICE_CONFIG_BYTES 16U
+#define NETWORK_SERVICE_RTP_H4_PROFILE 1U
+
+//Network 邮箱按值保存的 V1 配置。字段宽度独立于编译器枚举大小。
+typedef struct
+{
+    uint8_t version;      //NETWORK_SERVICE_CONFIG_VERSION
+    uint8_t size;         //NETWORK_SERVICE_CONFIG_BYTES
+    uint8_t address_mode; //EthNetworkAddressMode_t
+    uint8_t service_mode; //NetworkServiceMode_t
+    uint32_t peer_ipv4;   //RTP 目的地址的主机序整数，Echo/HTTP 为零
+    uint16_t peer_port;   //RTP 目的 UDP 端口，Echo/HTTP 为零
+    uint8_t profile;      //RTP 使用 NETWORK_SERVICE_RTP_H4_PROFILE，Echo/HTTP 为零
+    uint8_t reserved[5];  //V1 必须为零
+} NetworkServiceConfig_t;
+
+//登记的其他任务按值提交 START/RESTART，SYS_OK 表示入队，结果沿用 Service Events。
+//结构非法或操作不支持配置返回 SYS_ERR_INVALID_ARG，有效 RTP 配置返回 SYS_ERR_NOT_SUPPORTED。
+//入队前失败不产生回执，不改变当前服务。有效 RESTART 等旧资源退休后应用自己的配置。
+SysResult_t NetworkService_RequestConfig(uint32_t command_id,
+    NetworkServiceOperation_t operation, NetworkServiceConfig_t config);
 
 #endif

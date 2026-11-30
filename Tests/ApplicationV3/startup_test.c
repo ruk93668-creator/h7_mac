@@ -3728,6 +3728,279 @@ static uint32_t Test_NetworkFault(const AppV3Context_t *context, uint32_t scenar
     return 0U;
 }
 
+
+//用真实邮箱验证类型化配置、旧接口和恢复事务保持各自的值。
+static NetworkServiceConfig_t Test_NetworkConfig(uint8_t mode, uint8_t address)
+{
+    NetworkServiceConfig_t config = {
+        .version = NETWORK_SERVICE_CONFIG_VERSION, .size = NETWORK_SERVICE_CONFIG_BYTES,
+        .service_mode = mode, .address_mode = address
+    };
+    return config;
+}
+
+static uint32_t Test_NetworkTypedStart(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t config = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_STATIC);
+
+    CHECK(Test_HardwareBoot(context) == 0U);
+    g_network_link = 1U;
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, config) == SYS_OK);
+    //写回调用者栈对象，再让 Network 从真实队列取原命令。
+    config.service_mode = NETWORK_SERVICE_MODE_ECHO;
+    config.address_mode = ETH_ADDRESS_DHCP;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_QUERY, config) == SYS_ERR_INVALID_ARG);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 0U);
+    CHECK(g_network_status.address.state == ETH_DHCP_DISABLED && g_network_discover == 0U);
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_READY, SYS_OK));
+    CHECK(netif_list == NULL && g_network_stop_calls == 1U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkTypedInvalid(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t valid = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_STATIC);
+    NetworkServiceConfig_t bad = valid;
+    NetworkServiceConfig_t rtp = Test_NetworkConfig(NETWORK_SERVICE_MODE_RTP, ETH_ADDRESS_STATIC);
+    uint32_t consumed;
+
+    CHECK(Test_HardwareBoot(context) == 0U);
+    g_network_link = 1U;
+    rtp.peer_ipv4 = UINT32_C(0xC0A83201);
+    rtp.peer_port = 5006U;
+    rtp.profile = NETWORK_SERVICE_RTP_H4_PROFILE;
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, rtp) == SYS_ERR_NOT_SUPPORTED);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(g_network_start_calls == 0U && g_network_status.udp_pcb.used == 0U && netif_list == NULL);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, valid) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 0U);
+    bad.version = 0U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.size = NETWORK_SERVICE_CONFIG_BYTES - 1U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.address_mode = 3U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.service_mode = 3U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.reserved[4] = 1U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.peer_port = 1U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = rtp;
+    bad.peer_port = 0U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, rtp) == SYS_ERR_NOT_SUPPORTED);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_RESTART, 0x200U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_ERR_INVALID_ARG));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && !g_network_status.draining &&
+        g_network_start_calls == 1U && g_network_stop_calls == 0U && g_network_status.udp_pcb.used == 0U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkTypedBackpressure(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t http = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_STATIC);
+    NetworkServiceConfig_t echo = Test_NetworkConfig(NETWORK_SERVICE_MODE_ECHO, ETH_ADDRESS_STATIC);
+    AppV3ServiceEvent_t event;
+    uint32_t i, consumed;
+
+    CHECK(Test_HardwareBoot(context) == 0U);
+    for (i = 1U; i <= 4U; ++i)
+        CHECK(UsbService_Request(i, USB_SERVICE_QUERY, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_USB) == SYS_OK);
+    g_network_link = 1U;
+
+    owner = RUNTIME_TARGET_IPC;
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, http) == SYS_OK);
+    owner = RUNTIME_TARGET_CONTROL;
+    //同一命令编号由不同 requester 独立使用。旧接口与类型化接口共用四槽。
+    for (i = 1U; i <= 3U; ++i)
+        CHECK(NetworkService_Request(i, NETWORK_SERVICE_QUERY, 0U) == SYS_OK);
+    owner = RUNTIME_TARGET_CAMERA;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, echo) == SYS_ERR_BUSY);
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    owner = RUNTIME_TARGET_IPC;
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 1U, &event) == SYS_ERR_BUSY);
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, echo) == SYS_ERR_BUSY);
+    owner = RUNTIME_TARGET_CAMERA;
+    //释放命令槽后原请求者可重投，第一次入队失败不得留下结果预留。
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, echo) == SYS_OK);
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 4U);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 1U);
+    owner = RUNTIME_TARGET_IPC;
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 1U, &event) == SYS_OK &&
+        event.requester == RUNTIME_TARGET_IPC && event.command_id == 1U &&
+        event.hardware.state == APP_V3_HW_ACTIVE && event.result == SYS_OK);
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 1U, &event) == SYS_ERR_NOT_FOUND);
+    owner = RUNTIME_TARGET_CONTROL;
+    for (i = 1U; i <= 3U; ++i)
+    {
+        if (i != 1U)
+            CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+        Test_NetworkTick(10U);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, i, APP_V3_HW_ACTIVE, SYS_OK));
+    }
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 0U);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 1U);
+    owner = RUNTIME_TARGET_CAMERA;
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 2U, &event) == SYS_OK &&
+        event.requester == RUNTIME_TARGET_CAMERA && event.command_id == 2U &&
+        event.hardware.state == APP_V3_HW_ACTIVE && event.result == SYS_OK);
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 2U, &event) == SYS_ERR_NOT_FOUND);
+    owner = RUNTIME_TARGET_CONTROL;
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 1U &&
+        g_network_start_calls == 2U && g_network_stop_calls == 1U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkTypedRestart(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t config = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_STATIC);
+    const EthMjpegSource_t *source;
+    EthMjpegFrame_t frame;
+    uint32_t lease, consumed, i;
+
+    fixture_video.camera.format = CAMERA_PIXEL_FORMAT_JPEG;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    CHECK(CameraService_Request(1U, CAMERA_SERVICE_START, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_CAMERA) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    g_hardware.frame_ready = true;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_CAMERA, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    g_network_link = 1U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_START, config) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+
+    owner = RUNTIME_TARGET_NETWORK;
+    source = NetworkFrames_Source();
+    CHECK(source != NULL && source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
+    NetworkFrames_Poll(true);
+    g_network_frame_ready = 1U;
+    for (i = 0U; i < 8U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll(true);
+    }
+    //模拟已有消费者借用，RESTART 不得跳过旧缓冲区的退休。
+    CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_ACQUIRED);
+    owner = RUNTIME_TARGET_CONTROL;
+
+    config.service_mode = NETWORK_SERVICE_MODE_ECHO;
+    CHECK(NetworkService_RequestConfig(3U, NETWORK_SERVICE_RESTART, config) == SYS_OK);
+    config.service_mode = NETWORK_SERVICE_MODE_HTTP;
+    CHECK(NetworkService_RequestConfig(4U, NETWORK_SERVICE_RESTART, config) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.draining && g_network_stop_calls == 0U &&
+        g_network_status.stop_result == SYS_ERR_BUSY);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+    owner = RUNTIME_TARGET_NETWORK;
+    source->release(source->context, lease);
+    owner = RUNTIME_TARGET_CONTROL;
+    Test_NetworkTick(10U);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 1U &&
+        g_network_stop_calls == 1U && g_network_start_calls == 2U);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 4U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 0U &&
+        g_network_stop_calls == 2U && g_network_start_calls == 3U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkTypedRecovery(const AppV3Context_t *context, uint32_t scenario)
+{
+    NetworkServiceConfig_t config = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_DHCP);
+    uint32_t i, acks;
+
+    CHECK(Test_HardwareBoot(context) == 0U);
+    g_network_link = g_network_dhcp_server = 1U;
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, config) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    for (i = 0U; i < 120U && g_network_status.flags != 7U; ++i)
+        Test_NetworkTick(100U);
+    CHECK(g_network_status.flags == 7U && g_network_status.address.lease_valid);
+    acks = g_network_ack;
+    CHECK(acks != 0U);
+
+    g_network_fault_result = ETH_MDIO;
+    g_network_fault_samples = 3U;
+    for (i = 0U; i < 3U; ++i)
+        Test_NetworkTick(10U);
+    CHECK(g_network_status.recovering && g_network_status.lifecycle == APP_V3_HW_FAULT &&
+        netif_list == NULL && g_network_start_calls == 1U && g_network_stop_calls == 1U);
+    if (scenario == 146U)
+    {
+        CHECK(NetworkService_Request(2U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_READY, SYS_OK));
+        Test_NetworkTick(1000U);
+        CHECK(!g_network_status.recovering && g_network_status.recovery_attempts == 0U &&
+            g_network_start_calls == 1U && netif_list == NULL && g_network_ack == acks);
+        return 0U;
+    }
+
+    //新 RESTART 等待邮箱调度，冷却后恢复只能使用此前的 HTTP + DHCP 快照。
+    config.service_mode = NETWORK_SERVICE_MODE_ECHO;
+    config.address_mode = ETH_ADDRESS_STATIC;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, config) == SYS_OK);
+    Test_NetworkTick(490U);
+    CHECK(g_network_status.recovering && g_network_start_calls == 1U);
+    for (i = 0U; i < 120U && g_network_status.recovery_successes == 0U; ++i)
+        Test_NetworkTick(100U);
+    CHECK(g_network_status.recovery_attempts == 1U && g_network_status.recovery_successes == 1U &&
+        g_network_status.flags == 7U && g_network_status.address.lease_valid &&
+        g_network_status.udp_pcb.used == 1U && g_network_ack > acks);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.address.state == ETH_DHCP_DISABLED &&
+        !g_network_status.address.lease_valid && g_network_status.udp_pcb.used == 1U &&
+        g_network_start_calls == 3U && g_network_stop_calls == 2U);
+    return 0U;
+}
+
 uint32_t AppV3_TestRun(uint32_t scenario)
 {
     const AppV3Context_t *context;
@@ -3815,6 +4088,16 @@ uint32_t AppV3_TestRun(uint32_t scenario)
     if (scenario >= 96U && scenario <= 97U)
         return Test_RecordBoard(context, scenario);
 #endif
+    if (scenario == 141U)
+        return Test_NetworkTypedStart(context);
+    if (scenario == 142U)
+        return Test_NetworkTypedInvalid(context);
+    if (scenario == 143U)
+        return Test_NetworkTypedBackpressure(context);
+    if (scenario == 144U)
+        return Test_NetworkTypedRestart(context);
+    if (scenario == 145U || scenario == 146U)
+        return Test_NetworkTypedRecovery(context, scenario);
     if (scenario == 126U)
         return Test_NetworkCommandBackpressure(context);
     if (scenario == 124U || scenario == 125U)

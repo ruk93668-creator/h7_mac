@@ -9,6 +9,8 @@
 #include "platform_time.h"
 #include "lwip/stats.h"
 #include "stm32h7xx.h"
+#include <stddef.h>
+#include <string.h>
 
 //保留旧 PCB 直到确认退休，等待包含 lwIP TIME_WAIT 的完整生命周期。
 #define NETWORK_STOP_TIMEOUT_MS 130000U
@@ -16,9 +18,29 @@
 #define NETWORK_MDIO_FAULT_STREAK 3U
 #define NETWORK_RECOVERY_COOLDOWN_MS 500U
 #define NETWORK_RECOVERY_READY_MS 30000U
-#define NETWORK_HTTP 0x100U
-//沿用 E7 的 50ms 请求周期；实际帧率由复制、背压和 TCP ACK 决定。
+#define NETWORK_LEGACY_HTTP 0x100U
+#define NETWORK_LEGACY_ADDRESS_MASK 3U
+//实际帧率由复制、背压和 TCP ACK 决定。
 #define NETWORK_FRAME_PERIOD_MS 50U
+
+typedef struct
+{
+    uint8_t prefix;
+    NetworkServiceConfig_t config;
+} NetworkServiceConfigAlignment_t;
+
+//ARMCC 5 明确核对定宽配置与 Network 邮箱载荷 ABI。
+typedef char NetworkConfigSize[(sizeof(NetworkServiceConfig_t) == NETWORK_SERVICE_CONFIG_BYTES &&
+    sizeof(NetworkServiceConfig_t) == APP_V3_MAILBOX_NETWORK_PAYLOAD_BYTES) ? 1 : -1];
+typedef char NetworkConfigAlignment[(offsetof(NetworkServiceConfigAlignment_t, config) == 4U) ? 1 : -1];
+typedef char NetworkConfigOffsets[(offsetof(NetworkServiceConfig_t, version) == 0U &&
+    offsetof(NetworkServiceConfig_t, size) == 1U &&
+    offsetof(NetworkServiceConfig_t, address_mode) == 2U &&
+    offsetof(NetworkServiceConfig_t, service_mode) == 3U &&
+    offsetof(NetworkServiceConfig_t, peer_ipv4) == 4U &&
+    offsetof(NetworkServiceConfig_t, peer_port) == 8U &&
+    offsetof(NetworkServiceConfig_t, profile) == 10U &&
+    offsetof(NetworkServiceConfig_t, reserved) == 11U) ? 1 : -1];
 
 static struct
 {
@@ -28,7 +50,9 @@ static struct
     AppV3HardwareReport_t hardware;
     //启动屏障后常驻的只读配置，不能由 NetworkTask 改写。
     const AppV3Context_t *context;
-    uint32_t mode;
+    NetworkServiceConfig_t active_config;   //当前实例拥有的配置，资源退休后清除
+    NetworkServiceConfig_t pending_config;  //已受理 START/RESTART 的配置，终结前不可覆盖
+    NetworkServiceConfig_t recovery_config; //首次故障捕获，供退休与冷却后的单次恢复
     uint32_t stop_started;//资源退休的整体截止时间起点
     bool started;
     bool stack_observable;//全局 lwIP 初始化后统计对象一直有效
@@ -119,18 +143,85 @@ static void NetworkService_Observe(void)
     g_network_status.heap.errors = lwip_stats.mem.err;
 }
 
-static bool NetworkService_ModeValid(uint32_t mode)
+static SysResult_t NetworkService_ValidateConfig(const NetworkServiceConfig_t *config)
 {
-    return (mode & ~UINT32_C(0x103)) == 0U && (mode & 3U) <= 2U;
+    static const uint8_t reserved[5] = {0};
+    uint32_t first_octet;
+    if (config->version != NETWORK_SERVICE_CONFIG_VERSION ||
+        config->size != NETWORK_SERVICE_CONFIG_BYTES ||
+        config->address_mode > ETH_ADDRESS_DHCP_FALLBACK ||
+        config->service_mode > NETWORK_SERVICE_MODE_RTP ||
+        memcmp(config->reserved, reserved, sizeof(reserved)) != 0)
+        return SYS_ERR_INVALID_ARG;
+    if (config->service_mode != NETWORK_SERVICE_MODE_RTP)
+    {
+        return config->peer_ipv4 == 0U && config->peer_port == 0U && config->profile == 0U ?
+            SYS_OK : SYS_ERR_INVALID_ARG;
+    }
+    first_octet = config->peer_ipv4 >> 24;
+    if (first_octet == 0U || first_octet == 127U || first_octet >= 224U ||
+        config->peer_port == 0U || config->profile != NETWORK_SERVICE_RTP_H4_PROFILE)
+        return SYS_ERR_INVALID_ARG;
+    return SYS_ERR_NOT_SUPPORTED;
 }
 
-static SysResult_t NetworkService_Start(uint32_t mode, bool automatic)
+static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_t *command,
+    NetworkServiceConfig_t *config)
 {
-    EthNetworkAddressConfig_t address = {.mode = ETH_ADDRESS_STATIC};
+    static const uint8_t empty[APP_V3_MAILBOX_NETWORK_PAYLOAD_BYTES] = {0};
+    uint32_t mode = command->argument;
+    bool typed = memcmp(command->payload, empty, sizeof(empty)) != 0;
+    if (command->operation != NETWORK_SERVICE_START && command->operation != NETWORK_SERVICE_RESTART)
+        return typed ? SYS_ERR_INVALID_ARG : SYS_OK;
+    if (typed)
+    {
+        if (mode != 0U)
+            return SYS_ERR_INVALID_ARG;
+        memcpy(config, command->payload, sizeof(*config));
+        return NetworkService_ValidateConfig(config);
+    }
+    if ((mode & ~(NETWORK_LEGACY_HTTP | NETWORK_LEGACY_ADDRESS_MASK)) != 0U ||
+        (mode & NETWORK_LEGACY_ADDRESS_MASK) > ETH_ADDRESS_DHCP_FALLBACK)
+    {
+        //旧 START 保留原生命周期检查顺序，非法 RESTART 在 BeginStop 前拒绝。
+        return command->operation == NETWORK_SERVICE_RESTART ? SYS_ERR_INVALID_ARG : SYS_OK;
+    }
+    config->version = NETWORK_SERVICE_CONFIG_VERSION;
+    config->size = NETWORK_SERVICE_CONFIG_BYTES;
+    config->address_mode = (uint8_t)(mode & NETWORK_LEGACY_ADDRESS_MASK);
+    config->service_mode = (mode & NETWORK_LEGACY_HTTP) != 0U ?
+        NETWORK_SERVICE_MODE_HTTP : NETWORK_SERVICE_MODE_ECHO;
+    return SYS_OK;
+}
+
+static err_t NetworkService_BindMode(NetworkServiceMode_t mode)
+{
     EthTransportConfig_t transport = {0};
     err_t result;
-    if (!NetworkService_ModeValid(mode))
-        return SYS_ERR_INVALID_ARG;
+    switch (mode)
+    {
+    case NETWORK_SERVICE_MODE_HTTP:
+        result = eth_http_init_source(&s_interface, NetworkFrames_Source(), NETWORK_FRAME_PERIOD_MS);
+        s_network.http_bound = result == ERR_OK;
+        return result;
+    case NETWORK_SERVICE_MODE_ECHO:
+        transport.listen_port = 5003U;
+        transport.udp_port = 5005U;
+        transport.udp_receive = NetworkService_Udp;
+        return eth_transport_init(&s_interface, &transport);
+    case NETWORK_SERVICE_MODE_RTP:
+    default:
+        return ERR_VAL;
+    }
+}
+
+static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bool automatic)
+{
+    EthNetworkAddressConfig_t address = {.mode = ETH_ADDRESS_STATIC};
+    err_t result;
+    SysResult_t validated = NetworkService_ValidateConfig(config);
+    if (validated != SYS_OK)
+        return validated;
     if (s_network.started || s_network.interface_owned)
         return SYS_ERR_ALREADY_EXISTS;
     g_network_status.memory_valid = (uint32_t)eth_memory_valid();
@@ -146,8 +237,8 @@ static SysResult_t NetworkService_Start(uint32_t mode, bool automatic)
     }
     else
         s_network.hardware.state = APP_V3_HW_STARTING;
-    s_network.mode = mode;
-    address.mode = (EthNetworkAddressMode_t)(mode & 3U);
+    s_network.active_config = *config;
+    address.mode = (EthNetworkAddressMode_t)config->address_mode;
     IP4_ADDR(&address.ip, 192, 168, 50, 2);
     IP4_ADDR(&address.mask, 255, 255, 255, 0);
     ip4_addr_set_zero(&address.gateway);
@@ -158,25 +249,14 @@ static SysResult_t NetworkService_Start(uint32_t mode, bool automatic)
         return SYS_ERR_IO;
     s_network.stack_observable = true;
     s_network.started = true;
-    if (mode & NETWORK_HTTP)
-    {
-        result = eth_http_init_source(&s_interface, NetworkFrames_Source(), NETWORK_FRAME_PERIOD_MS);
-        s_network.http_bound = result == ERR_OK;
-    }
-    else
-    {
-        transport.listen_port = 5003U;
-        transport.udp_port = 5005U;
-        transport.udp_receive = NetworkService_Udp;
-        result = eth_transport_init(&s_interface, &transport);
-    }
+    result = NetworkService_BindMode((NetworkServiceMode_t)config->service_mode);
     s_network.transport_bound = result == ERR_OK;
     if (result != ERR_OK)
         return SYS_ERR_IO;
     return SYS_OK;
 }
 
-//非 HTTP 通道提供有界回送，发送环不足时不消费接收数据。
+//Echo 提供有界回送，发送环不足时不消费接收数据。
 static SysResult_t NetworkService_DataPoll(void)
 {
     uint8_t data[256];
@@ -247,6 +327,7 @@ static SysResult_t NetworkService_Stop(void)
     }
     s_network.started = false;
     s_network.draining = false;
+    s_network.active_config = (NetworkServiceConfig_t){0};
     return SYS_OK;
 }
 
@@ -266,6 +347,8 @@ static void NetworkService_Fault(SysResult_t result, EthResult_t driver)
     //连续 MDIO 故障才允许一次自动重建。启动失败、PHY 状态或 DMA 故障等待显式请求。
     s_network.recovery_pending = driver == ETH_MDIO && s_network.recovery_available &&
         s_network.hardware.state == APP_V3_HW_ACTIVE;
+    s_network.recovery_config = s_network.recovery_pending ?
+        s_network.active_config : (NetworkServiceConfig_t){0};
     s_network.recovery_available = false;
     s_network.recovery_wait_ready = false;
     NetworkService_BeginStop();
@@ -285,6 +368,7 @@ static void NetworkService_AdvanceStop(uint32_t now)
     {
         NetworkService_RecordFault(s_network.stop_result, s_interface.last_driver_result);
         s_network.recovery_pending = false;
+        s_network.recovery_config = (NetworkServiceConfig_t){0};
     }
     s_network.recovery_tick = now;
     s_network.hardware.state = s_network.hardware.first_fault == SYS_OK ?
@@ -299,7 +383,8 @@ static void NetworkService_AdvanceRecovery(uint32_t now)
         SysResult_t result;
         s_network.recovery_pending = false;
         ++g_network_status.recovery_attempts;
-        result = NetworkService_Start(s_network.mode, true);
+        result = NetworkService_Start(&s_network.recovery_config, true);
+        s_network.recovery_config = (NetworkServiceConfig_t){0};
         if (result != SYS_OK)
             NetworkService_Fault(result, s_interface.last_driver_result);
         else
@@ -325,7 +410,9 @@ static void NetworkService_AdvanceRecovery(uint32_t now)
 //一次只接受一个事务，旧命令和结果仍由共用 Mailbox 保留。
 static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
 {
-    AppV3ServiceCommand_t command = {0};
+    AppV3MailboxNetworkCommand_t packet = {0};
+    NetworkServiceConfig_t config = {0};
+    AppV3ServiceCommand_t command;
     SysResult_t result;
     (void)argument;
     if (!NetworkService_IsOwner(NULL) ||
@@ -334,23 +421,26 @@ static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
         return SYS_ERR_INVALID_STATE;
     if (s_network.request.pending)
         return SYS_ERR_BUSY;
-    result = AppV3Mailbox_Receive(&s_network.mailbox, &command);
-    if (command.command_id == 0U || (uint32_t)command.requester >= RUNTIME_TARGET_COUNT)
+    result = AppV3Mailbox_ReceiveNetwork(&s_network.mailbox, &packet);
+    if (packet.command_id == 0U || packet.requester >= RUNTIME_TARGET_COUNT)
         return result;
+    command = (AppV3ServiceCommand_t){packet.command_id, packet.operation, packet.argument,
+        (RuntimeEventTarget_t)packet.requester};
     if (result == SYS_OK &&
         (command.operation < NETWORK_SERVICE_START || command.operation > NETWORK_SERVICE_CLOSE_CLIENT))
         result = SYS_ERR_NOT_SUPPORTED;
-    if (result == SYS_OK && command.operation == NETWORK_SERVICE_RESTART &&
-        !NetworkService_ModeValid(command.argument))
-        result = SYS_ERR_INVALID_ARG;
+    if (result == SYS_OK)
+        result = NetworkService_DecodeConfig(&packet, &config);
     if (result != SYS_OK)
         return AppV3Mailbox_CompleteHardware(&s_network.mailbox, &command, result, &s_network.hardware);
     s_network.request.command = command;
+    s_network.pending_config = config;
     s_network.request.started_ms = Platform_TimeGetMs();
     s_network.request.pending = true;
     if (command.operation == NETWORK_SERVICE_STOP || command.operation == NETWORK_SERVICE_RESTART)
     {
         s_network.recovery_pending = false;
+        s_network.recovery_config = (NetworkServiceConfig_t){0};
         s_network.recovery_wait_ready = false;
         s_network.recovery_available = false;
         NetworkService_BeginStop();
@@ -365,8 +455,7 @@ SysResult_t AppV3_NetworkInit(const AppV3Context_t *context)
         return SYS_ERR_INVALID_STATE;
     if (s_network.context != NULL)
         return SYS_ERR_ALREADY_EXISTS;
-    result = AppV3Mailbox_Init(&s_network.mailbox, RUNTIME_TARGET_NETWORK,
-        NetworkService_Readable, &s_endpoint);
+    result = AppV3Mailbox_InitNetwork(&s_network.mailbox, NetworkService_Readable, &s_endpoint);
     if (result != SYS_OK)
         return result;
     if (!eth_execution_bind(NetworkService_IsOwner, NULL))
@@ -398,7 +487,7 @@ static void NetworkService_HandleRequest(void)
         {
             s_network.hardware.state = APP_V3_HW_READY;
             if (operation == NETWORK_SERVICE_RESTART)
-                result = NetworkService_Start(s_network.request.command.argument, false);
+                result = NetworkService_Start(&s_network.pending_config, false);
         }
     }
     else if (operation == NETWORK_SERVICE_START)
@@ -407,14 +496,14 @@ static void NetworkService_HandleRequest(void)
             s_network.recovery_wait_ready)
             result = SYS_ERR_INVALID_STATE;
         else
-            result = NetworkService_Start(s_network.request.command.argument, false);
+            result = NetworkService_Start(&s_network.pending_config, false);
     }
     else if (operation == NETWORK_SERVICE_CONNECT)
     {
         ip4_addr_t peer;
         ip4_addr_set_u32(&peer, s_network.request.command.argument);
-        if (s_network.hardware.state != APP_V3_HW_ACTIVE || s_network.http_bound ||
-            !eth_transport_ready() || ip4_addr_isany(&peer) ||
+        if (s_network.hardware.state != APP_V3_HW_ACTIVE ||
+            s_network.active_config.service_mode != NETWORK_SERVICE_MODE_ECHO || !eth_transport_ready() || ip4_addr_isany(&peer) ||
             ip4_addr_ismulticast(&peer) || ip4_addr_isloopback(&peer))
             result = SYS_ERR_INVALID_STATE;
         else if (eth_tcp_client_connect(&s_interface.interface, &peer, 5004U) != ERR_OK)
@@ -441,6 +530,7 @@ static void NetworkService_HandleRequest(void)
     }
     //START 的终结表示软件服务已接纳，地址与 Listener 通过 QUERY 检查。
     s_network.request.pending = false;
+    s_network.pending_config = (NetworkServiceConfig_t){0};
     NetworkService_Observe();
     if (AppV3Mailbox_CompleteHardware(&s_network.mailbox, &s_network.request.command,
         result, &s_network.hardware) != SYS_OK && !s_network.mailbox.pending_valid &&
@@ -476,6 +566,7 @@ uint32_t AppV3_NetworkAdvance(void)
     if (s_network.http_bound && !s_network.draining)
         eth_http_poll();
     else if (s_network.transport_bound && !s_network.draining &&
+        s_network.active_config.service_mode == NETWORK_SERVICE_MODE_ECHO &&
         NetworkService_DataPoll() != SYS_OK)
         NetworkService_Fault(SYS_ERR_IO, ETH_OK);
     if (s_network.http_bound && !eth_http_stream_active())
@@ -496,8 +587,20 @@ uint32_t AppV3_NetworkAdvance(void)
 SysResult_t NetworkService_Request(uint32_t command_id,
     NetworkServiceOperation_t operation, uint32_t argument)
 {
-    return AppV3Mailbox_Request(RUNTIME_TARGET_NETWORK, &s_endpoint,
-        command_id, operation, argument);
+    return AppV3Mailbox_RequestNetwork(&s_endpoint, command_id, operation, argument, NULL);
+}
+
+SysResult_t NetworkService_RequestConfig(uint32_t command_id,
+    NetworkServiceOperation_t operation, NetworkServiceConfig_t config)
+{
+    SysResult_t validated;
+    if (command_id == 0U || (operation != NETWORK_SERVICE_START && operation != NETWORK_SERVICE_RESTART))
+        return SYS_ERR_INVALID_ARG;
+    validated = NetworkService_ValidateConfig(&config);
+    if (validated != SYS_OK)
+        return validated;
+    return AppV3Mailbox_RequestNetwork(&s_endpoint, command_id, operation, 0U,
+        (const uint8_t *)&config);
 }
 
 void AppV3_NetworkRun(void *argument)
