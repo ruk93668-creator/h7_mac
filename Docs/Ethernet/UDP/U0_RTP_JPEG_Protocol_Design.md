@@ -1,3 +1,9 @@
+> **SUPERSEDED**
+>
+> 本设计已被 U1-C UDP Video 协议取代。原文保留为历史设计和审核依据。
+>
+> 当前唯一生产协议依据为 [U1-C UDP Video 协议](U1_C_UDP_Video_Protocol_Design.md)。
+
 # U0 RTP/JPEG 第一版协议设计
 
 **READY_FOR_REVIEW**。设计范围为 STM32H747 V1 通过同一 IPv4 网段向单个 PC 单播。由合法控制者给出对端 IP、UDP 目标端口和运行模式。HTTP MJPEG、RTP 和普通 TCP/UDP echo 各占独立模式，切换时先完成 STOP。
