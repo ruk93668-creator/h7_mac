@@ -25,8 +25,9 @@ def main():
     suite = unittest.defaultTestLoader.discover(str(folder), pattern="test_r1.py")
     result = unittest.TextTestRunner(stream=output, verbosity=2).run(suite)
     u0_passed = u0.returncode == 0 and u0_count == 21
-    r1_passed = (result.wasSuccessful() and result.testsRun > 0 and
-                 len(ASSERTIONS) == result.testsRun and not result.skipped)
+    frozen = json.loads((folder / "test_results.json").read_bytes())["r1"]
+    r1_passed = (result.wasSuccessful() and not result.skipped and result.testsRun == 26 and
+                 sum(ASSERTIONS.values()) == 570 and ASSERTIONS == frozen["assertions_by_case"])
     evidence = {
         "status": "PASS" if u0_passed and r1_passed else "FAIL",
         "scope": "offline Python models only",
@@ -34,6 +35,7 @@ def main():
         "python": sys.version.split()[0],
         "u0": {"status": "PASS" if u0_passed else "FAIL", "tests": u0_count,
                "passed_cases": re.findall(r"^test_(.+) \.\.\. ok$", u0_log, re.MULTILINE)},
+        "r1_gate": {"tests": 26, "assertions": 570, "require_frozen_per_case": True},
         "r1": {"status": "PASS" if r1_passed else "FAIL", "tests": result.testsRun,
                "assertions": sum(ASSERTIONS.values()), "assertions_by_case": dict(sorted(ASSERTIONS.items()))},
         "hardware": "NOT_RUN",

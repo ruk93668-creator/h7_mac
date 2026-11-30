@@ -7,6 +7,7 @@ import unittest
 
 from control_contract import (Address, CONFIG, ENVELOPE_BYTES, HEADER, LEGACY, Mailbox, Mode,
                               Operation, SERVICES, Config, session_seed, startup_config, validate_peer)
+from jpeg_markers import parse
 from jpeg_capacity import JPEG_CAPACITY, H4_MAX_SCAN, Extent, admit_jpeg
 from lifecycle_model import Interface, Network, Resources
 from rtp_model import jpeg_segment, rebuild_jpeg
@@ -30,6 +31,11 @@ def make_jpeg(scan_bytes, app=JFIF, kind=0):
     # Marker boundary vectors, intentionally without a pixel decoding claim.
     canonical = rebuild_jpeg(SimpleNamespace(dimensions=(320, 240), kind=kind, tables=TABLES),
                              b"\x11" * scan_bytes)
+    if app == JFIF and scan_bytes and kind == 0:
+        markers = parse(canonical).markers
+        head = b"".join(canonical[item.offset:item.end] for code in (0xDB, 0xC4, 0xC0, 0xDA)
+                        for item in markers if item.code == code)
+        return canonical[:2] + app + head + canonical[-scan_bytes-2:]
     return canonical[:2] + app + canonical[2:]
 
 
@@ -222,9 +228,11 @@ class LifecycleTests(CountedCase):
         self.net.advance(100, LOCAL)
         self.check(self.net.state, "WAIT_ARP")
         self.check(self.net.acquire(b"jpeg"), False)
-        for now in (101, 1100, 2100, 3099):
+        for now in (1100, 2100):
+            self.net.arp.timer()
             self.net.advance(now, LOCAL)
-        self.check(self.net.arp_probes, 3)
+        self.net.advance(3099, LOCAL)
+        self.check((self.net.arp.begin_attempts, self.net.arp.requests), (1, 3))
         self.net.advance(3099, LOCAL, arp_ready=True)
         self.check(self.net.state, "RUNNING")
         self.check(self.net.acquire(b"jpeg"), True)
@@ -255,11 +263,11 @@ class LifecycleTests(CountedCase):
         self.check(self.r.released, 1)
         self.check(self.net.start(RTP, 10), False)
         self.check(self.net.finish_stop(11), True)
-        self.check(self.net.state, "WAIT_IP")
-        self.net.advance(100, LOCAL, arp_ready=True)
+        self.check(self.net.state, "RECOVERY_WAIT")
+        self.net.advance(511, LOCAL, arp_ready=True)
         self.check(self.net.epoch, 2)
-        self.net.advance(101)
-        self.check(self.net.finish_stop(102), True)
+        self.net.advance(512)
+        self.check(self.net.finish_stop(513), True)
         self.check(self.net.state, "READY")
 
     def test_address_or_mask_change_revalidates_subnet(self):
@@ -267,9 +275,9 @@ class LifecycleTests(CountedCase):
         off_subnet = Interface(ip("192.168.51.2"), LOCAL.mask)
         self.net.advance(2, off_subnet, arp_ready=True)
         self.check(self.net.finish_stop(3), True)
-        self.net.advance(4, off_subnet)
+        self.net.advance(503, off_subnet)
         self.check(self.net.error, "invalid-subnet")
-        self.check(self.net.finish_stop(5), True)
+        self.check(self.net.finish_stop(504), True)
         self.check(self.r.created.count("rtp"), 1)
         self.check(self.r.udp, set())
         self.running()
@@ -277,7 +285,7 @@ class LifecycleTests(CountedCase):
         self.net.advance(2, narrower, arp_ready=True)
         self.check(self.net.state, "STOPPING")
         self.check(self.net.finish_stop(3), True)
-        self.net.advance(4, narrower, arp_ready=True)
+        self.net.advance(503, narrower, arp_ready=True)
         self.check(self.net.epoch, 3)
 
     def test_value_copy_netif_ownership_and_ordered_restart(self):
@@ -385,8 +393,8 @@ class LifecycleTests(CountedCase):
         self.check(self.net.state, "STOPPING")
         self.check(self.net.acquire(b"next frame"), False)
         self.check(self.net.finish_stop(21), True)
-        self.check(self.net.state, "WAIT_IP")
-        self.net.advance(30, LOCAL, arp_ready=True)
+        self.check(self.net.state, "RECOVERY_WAIT")
+        self.net.advance(521, LOCAL, arp_ready=True)
         self.check(self.net.epoch, 2)
 
     def test_invalid_restart_does_not_stop_running_mode(self):

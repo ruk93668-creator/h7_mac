@@ -7,6 +7,11 @@ JPEG_CAPACITY = 61440
 H4_SCAN_START = 623
 H4_SUFFIX_BYTES = 2
 H4_MAX_SCAN = JPEG_CAPACITY - H4_SCAN_START - H4_SUFFIX_BYTES
+H4_PREFIX_LAYOUT = (
+    (0xD8, 0, 2), (0xE0, 2, 20), (0xDB, 20, 89), (0xDB, 89, 158),
+    (0xC4, 158, 191), (0xC4, 191, 374), (0xC4, 374, 407), (0xC4, 407, 590),
+    (0xC0, 590, 609), (0xDA, 609, 623),
+)
 ALLOWED_MARKERS = {0xD8, 0xD9, 0xC0, 0xC4, 0xDA, 0xDB, 0xFE, *range(0xE0, 0xF0)}
 
 
@@ -44,4 +49,7 @@ def admit_jpeg(data, *, h4=False):
     if h4:
         require((frame.width, frame.height, extent.start, len(data) - extent.end)
                 == (320, 240, H4_SCAN_START, H4_SUFFIX_BYTES), "unexpected H4 layout")
+        prefix = tuple((marker.code, marker.offset, marker.end) for marker in frame.markers[:-1])
+        require(prefix == H4_PREFIX_LAYOUT and frame.markers[1].payload.startswith(b"JFIF\0"),
+                "unexpected H4 marker order or APP0")
     return extent

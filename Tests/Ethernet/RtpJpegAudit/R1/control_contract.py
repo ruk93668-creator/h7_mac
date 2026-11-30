@@ -32,11 +32,12 @@ class Services:
     control_port: int = 0
     echo_port: int = 0
     rtp: bool = False
+    tcp_client_port: int = 0
 
 
 SERVICES = {Mode.HTTP: Services(http_port=80),
             Mode.RTP: Services(rtp=True),
-            Mode.ECHO: Services(control_port=5003, echo_port=5005)}
+            Mode.ECHO: Services(control_port=5003, echo_port=5005, tcp_client_port=5004)}
 
 UINT32 = 0xFFFFFFFF
 CONFIG = Struct("<BBBBIH6s")
@@ -76,16 +77,18 @@ class Config:
     peer: int = 0
     port: int = 0
 
+    @property
+    def profile(self):
+        return H4_PROFILE if self.mode == Mode.RTP else 0
+
     def pack(self):
         address, mode = Address(self.address), Mode(self.mode)
         if mode == Mode.RTP:
             require(unicast(self.peer) and 1 <= self.port <= 65535, "invalid RTP endpoint")
-            profile = H4_PROFILE
         else:
             require(self.peer == self.port == 0, "mode does not accept RTP parameters")
-            profile = 0
         return CONFIG.pack(VERSION, CONFIG.size, address, mode, self.peer, self.port,
-                           bytes((profile,)) + bytes(5))
+                           bytes((self.profile,)) + bytes(5))
 
     @classmethod
     def unpack(cls, payload):
