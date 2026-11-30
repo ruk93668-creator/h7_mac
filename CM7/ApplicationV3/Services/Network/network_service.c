@@ -59,6 +59,7 @@ static struct
     bool interface_owned;//初始化中途失败也保留实例，STOP 成功才撤销
     bool transport_bound;//已绑定配置，可能仍有 TIME_WAIT PCB
     bool http_bound;//动态 Source 有效期覆盖全部私有帧借用
+    bool http_frames_active;//当前 HTTP 流已获得新帧准入
     uint32_t recovery_tick;//冷却或重建后等待端点就绪的起点
     SysResult_t stop_result;//主动与自动 STOP 共用的资源退休结果
     EthResult_t fault_driver;//当前运行事务的首个驱动故障
@@ -201,6 +202,8 @@ static err_t NetworkService_BindMode(NetworkServiceMode_t mode)
     switch (mode)
     {
     case NETWORK_SERVICE_MODE_HTTP:
+        if (NetworkFrames_Begin() != SYS_OK)
+            return ERR_IF;
         result = eth_http_init_source(&s_interface, NetworkFrames_Source(), NETWORK_FRAME_PERIOD_MS);
         s_network.http_bound = result == ERR_OK;
         return result;
@@ -288,6 +291,7 @@ static void NetworkService_BeginStop(void)
     if (s_network.stop_pending)
         return;
     NetworkFrames_BeginStop();
+    s_network.http_frames_active = false;
     if (s_network.http_bound)
         eth_http_begin_stop();
     if (s_network.transport_bound)
@@ -538,6 +542,29 @@ static void NetworkService_HandleRequest(void)
         NetworkService_Fault(SYS_ERR_PROTOCOL, ETH_OK);
 }
 
+static void NetworkService_HttpPoll(void)
+{
+    //RX 或 Transport 可能已经切换 TCP 连接。先撤销旧流准入，再推进 HTTP。
+    if (s_network.http_frames_active && !eth_http_stream_active())
+    {
+        NetworkFrames_Pause();
+        s_network.http_frames_active = false;
+    }
+    eth_http_poll();
+
+    //解析请求才会进入 MJPEG。旧帧未退休时保持暂停，后续轮询重试恢复。
+    if (eth_http_stream_active())
+    {
+        if (!s_network.http_frames_active)
+            s_network.http_frames_active = NetworkFrames_Resume() == SYS_OK;
+    }
+    else if (s_network.http_frames_active)
+    {
+        NetworkFrames_Pause();
+        s_network.http_frames_active = false;
+    }
+}
+
 uint32_t AppV3_NetworkAdvance(void)
 {
     uint32_t now;
@@ -564,16 +591,13 @@ uint32_t AppV3_NetworkAdvance(void)
     if (s_network.transport_bound)
         eth_transport_poll();
     if (s_network.http_bound && !s_network.draining)
-        eth_http_poll();
+        NetworkService_HttpPoll();
     else if (s_network.transport_bound && !s_network.draining &&
         s_network.active_config.service_mode == NETWORK_SERVICE_MODE_ECHO &&
         NetworkService_DataPoll() != SYS_OK)
         NetworkService_Fault(SYS_ERR_IO, ETH_OK);
-    if (s_network.http_bound && !eth_http_stream_active())
-        NetworkFrames_WithdrawDemand();
-    //新 HTTP 实例在等待 Listener 就绪时也保留 Source 的接收状态。
-    //只有已打开的 MJPEG 会话可提出新需求，draining 期间只处理归还。
-    NetworkFrames_Poll(s_network.started && s_network.http_bound && !s_network.draining);
+    //即使客户端断开或服务正在关闭，也继续推进 Camera 归还事务。
+    NetworkFrames_Poll();
 
     now = Platform_TimeGetMs();
     NetworkService_AdvanceStop(now);

@@ -1,0 +1,830 @@
+{
+  "status": "PASS",
+  "baseline_commit": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+  "compiler": "ARMCC V5.06 update 7 (build 960)",
+  "project": "MDK-ARM/h7_mac.uvprojx",
+  "hardware": "NOT_RUN",
+  "builds": {
+    "baseline": {
+      "cm4": {
+        "target": "h7_mac_CM4",
+        "app_video_mjpeg_mode": null,
+        "base_revision": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+        "input_files": {
+          "MDK-ARM/h7_mac.uvprojx": "995919c792789d1540b421367c527cdfc648795a464e141dc2ea68334b995c08",
+          "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+          "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "082160ac5d1d203d38e9884c82bcac562177d47f04655acdc36a255a5b94c3a9",
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "c0fcee15dc6f0f2df1ad4a54635d66803472f325533dd0624d900de056e341a4",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "c0ed8a18459a1253b9b736e4154c75cd220f3edcfcc1749c0f1cd10e037dd561",
+          "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+          "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+          "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+        },
+        "production_overlays": {},
+        "inputs_stable": true,
+        "errors": 0,
+        "warnings": 0,
+        "code": 41578,
+        "ro": 20474,
+        "rw": 1040,
+        "zi": 3712,
+        "exit": 0,
+        "artifacts": {
+          "build.log": "5a97eb408540d59f50b0f59711e96c55409e6f932f476b245a05fa8e4411a7aa",
+          "h7_mac_CM4.axf": "e063936b8ce15ed94603704cd6f70484b5fffa93958e00824d7dbb63d96f555f",
+          "h7_mac_CM4.build_log.htm": "b3b121dc20f1ccff8cca24384a09bc95e124d8f3538834a15dc5c3fc7231dbea",
+          "h7_mac_CM4.hex": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+          "h7_mac_CM4.htm": "5150a23bc6e52747eaf87c847d7c362d0f9341c744b886d167bfdb807e1b7750",
+          "h7_mac_CM4.map": "8c90b24799c54743354290d426ecbb623ee03f7834677400ebc35dbd0f048781"
+        },
+        "status": "PASS"
+      },
+      "jpeg": {
+        "target": "h7_mac_CM7",
+        "app_video_mjpeg_mode": 1,
+        "base_revision": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+        "input_files": {
+          "MDK-ARM/h7_mac.uvprojx": "995919c792789d1540b421367c527cdfc648795a464e141dc2ea68334b995c08",
+          "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+          "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "082160ac5d1d203d38e9884c82bcac562177d47f04655acdc36a255a5b94c3a9",
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "c0fcee15dc6f0f2df1ad4a54635d66803472f325533dd0624d900de056e341a4",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "c0ed8a18459a1253b9b736e4154c75cd220f3edcfcc1749c0f1cd10e037dd561",
+          "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+          "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+          "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+        },
+        "production_overlays": {},
+        "inputs_stable": true,
+        "errors": 0,
+        "warnings": 0,
+        "code": 211554,
+        "ro": 6134,
+        "rw": 1620,
+        "zi": 232048,
+        "exit": 0,
+        "artifacts": {
+          "build.log": "ee47594ac2febf9ccd809cd9ef9c21ad6bbf3b1aed21d0224f3b05e7c0e588ce",
+          "h7_mac_CM7.axf": "0670c7a56fd85447e998a6d099a9f843c1ad89ee6bbb07c5d25d95b2d5372d39",
+          "h7_mac_CM7.build_log.htm": "02d2c486d7b138c6dfc72b3adc27c0910ae912efa1d1e158d37f1dfa7f9e05f5",
+          "h7_mac_CM7.htm": "500201b6428620e1b36832628182a2c1d11ab6b85829a20cbae3a8a19f53358f",
+          "h7_mac_CM7.map": "eaaea0509f45bf5c3ef70565ede237b9f2f30d2c5087368634565d43e75109c9"
+        },
+        "status": "PASS"
+      },
+      "raw": {
+        "target": "h7_mac_CM7",
+        "app_video_mjpeg_mode": 0,
+        "base_revision": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+        "input_files": {
+          "MDK-ARM/h7_mac.uvprojx": "995919c792789d1540b421367c527cdfc648795a464e141dc2ea68334b995c08",
+          "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+          "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "082160ac5d1d203d38e9884c82bcac562177d47f04655acdc36a255a5b94c3a9",
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "c0fcee15dc6f0f2df1ad4a54635d66803472f325533dd0624d900de056e341a4",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "c0ed8a18459a1253b9b736e4154c75cd220f3edcfcc1749c0f1cd10e037dd561",
+          "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+          "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+          "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+        },
+        "production_overlays": {},
+        "inputs_stable": true,
+        "errors": 0,
+        "warnings": 0,
+        "code": 211554,
+        "ro": 6134,
+        "rw": 1620,
+        "zi": 232048,
+        "exit": 0,
+        "artifacts": {
+          "build.log": "fdcdf0552cacdd45fe51ab48332cf8e66d8334ff53aa80e7e2a32512fc37be4e",
+          "h7_mac_CM7.axf": "b8ff7185dcc892c363e2973b9f73401991232cec9df27a444384d777c7b96461",
+          "h7_mac_CM7.build_log.htm": "d201ced0be3c40c6b6749987459caa6d2369181b55426137696ad8a537a1a6c0",
+          "h7_mac_CM7.htm": "42d76de9847b96d060813c460792fe2c2cacef0c5406ffc20fec42c9a5daa9d6",
+          "h7_mac_CM7.map": "eaaea0509f45bf5c3ef70565ede237b9f2f30d2c5087368634565d43e75109c9"
+        },
+        "status": "PASS"
+      }
+    },
+    "candidate": {
+      "cm4": {
+        "target": "h7_mac_CM4",
+        "app_video_mjpeg_mode": null,
+        "base_revision": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+        "input_files": {
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4",
+          "MDK-ARM/h7_mac.uvprojx": "995919c792789d1540b421367c527cdfc648795a464e141dc2ea68334b995c08",
+          "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+          "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+          "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+          "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+          "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+        },
+        "production_overlays": {
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4"
+        },
+        "inputs_stable": true,
+        "errors": 0,
+        "warnings": 0,
+        "code": 41578,
+        "ro": 20474,
+        "rw": 1040,
+        "zi": 3712,
+        "exit": 0,
+        "artifacts": {
+          "build.log": "3c26a452d82f2456518ccb84d43ea6103378265e0bcd6fccf46c38ae1004dcb7",
+          "h7_mac_CM4.axf": "da76b22506042d587588ce87a42d608182a9d32f1af25708319429a3653e8887",
+          "h7_mac_CM4.build_log.htm": "7d1a5f8802535f8c0a880ade112333d7dfc8fe896f14d3be87dd95cf9aacd014",
+          "h7_mac_CM4.hex": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+          "h7_mac_CM4.htm": "b7d64107a858a62487576584de643912cdf4eda34e951e69dd57a8f96e0a5475",
+          "h7_mac_CM4.map": "32ba3b52b0e43abf9024de43a72b0acfbe479b1106d236c5a8614c5acbd86fa3"
+        },
+        "status": "PASS"
+      },
+      "jpeg": {
+        "target": "h7_mac_CM7",
+        "app_video_mjpeg_mode": 1,
+        "base_revision": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+        "input_files": {
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4",
+          "MDK-ARM/h7_mac.uvprojx": "995919c792789d1540b421367c527cdfc648795a464e141dc2ea68334b995c08",
+          "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+          "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+          "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+          "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+          "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+        },
+        "production_overlays": {
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4"
+        },
+        "inputs_stable": true,
+        "errors": 0,
+        "warnings": 0,
+        "code": 212030,
+        "ro": 6194,
+        "rw": 1624,
+        "zi": 232044,
+        "exit": 0,
+        "artifacts": {
+          "build.log": "f7928d46ffde38b57c65f2a477afe623c32d02c9ae2ae4c9331d96001636f0c0",
+          "h7_mac_CM7.axf": "624a4ff2dc3b6d90b0c4908a917a36b5d23066ab5970244cfd1d8cfdbbb44e52",
+          "h7_mac_CM7.build_log.htm": "5d961de52bba949dc089b1213955ae87165d40c0b35888d13fcc1d7641e33206",
+          "h7_mac_CM7.htm": "0bc2cebcf11c9031ad3a2c0209b0b1ccdefa10047db072c47ca3c1a11d443b69",
+          "h7_mac_CM7.map": "52df3963941d424eb797de12db78316d5a0ccc0369ad4599bb5dd674a60b2c4d"
+        },
+        "status": "PASS"
+      },
+      "raw": {
+        "target": "h7_mac_CM7",
+        "app_video_mjpeg_mode": 0,
+        "base_revision": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+        "input_files": {
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4",
+          "MDK-ARM/h7_mac.uvprojx": "995919c792789d1540b421367c527cdfc648795a464e141dc2ea68334b995c08",
+          "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+          "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+          "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+          "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+          "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+        },
+        "production_overlays": {
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4"
+        },
+        "inputs_stable": true,
+        "errors": 0,
+        "warnings": 0,
+        "code": 212030,
+        "ro": 6194,
+        "rw": 1624,
+        "zi": 232044,
+        "exit": 0,
+        "artifacts": {
+          "build.log": "f7e3d28434336709504ebe033a692f0b415b147ff5342c3087e2fd2f85b0d34b",
+          "h7_mac_CM7.axf": "5c3ba4e142e2adad1ab0b3dfe8ff6d80d08b2ab8cf994357296a5631cc397c39",
+          "h7_mac_CM7.build_log.htm": "f3252589abed769a4bcde757928f3ed7d69a4a8d167798cf295dc7dc94170bb2",
+          "h7_mac_CM7.htm": "ac58b06da3d7e0bcc8b4c3e829c716ec69dffdb375b18e47a4c0e8031f700ff4",
+          "h7_mac_CM7.map": "52df3963941d424eb797de12db78316d5a0ccc0369ad4599bb5dd674a60b2c4d"
+        },
+        "status": "PASS"
+      }
+    }
+  },
+  "candidate_minus_baseline": {
+    "jpeg": {
+      "code": 476,
+      "ro": 60,
+      "rw": 4,
+      "zi": -4
+    },
+    "raw": {
+      "code": 476,
+      "ro": 60,
+      "rw": 4,
+      "zi": -4
+    },
+    "cm4": {
+      "code": 0,
+      "ro": 0,
+      "rw": 0,
+      "zi": 0
+    }
+  },
+  "video_profiles_from_axf": {
+    "baseline_jpeg": {
+      "width": 320,
+      "height": 240,
+      "camera_format": 3,
+      "s_default_config_hex": "4001f0000300010019000000409c0000"
+    },
+    "baseline_raw": {
+      "width": 160,
+      "height": 120,
+      "camera_format": 2,
+      "s_default_config_hex": "a0007800020001000a00000000000000"
+    },
+    "candidate_jpeg": {
+      "width": 320,
+      "height": 240,
+      "camera_format": 3,
+      "s_default_config_hex": "4001f0000300010019000000409c0000"
+    },
+    "candidate_raw": {
+      "width": 160,
+      "height": 120,
+      "camera_format": 2,
+      "s_default_config_hex": "a0007800020001000a00000000000000"
+    }
+  },
+  "linked_regions": {
+    "baseline": {
+      "cm4": {
+        "ER_IROM1": {
+          "exec_base": "0x08100000",
+          "load_base": "0x08100000",
+          "used_bytes": 61988,
+          "limit_bytes": 1048576
+        },
+        "ER_FW_INIT": {
+          "exec_base": "0x0810f224",
+          "load_base": "0x0810f224",
+          "used_bytes": 60,
+          "limit_bytes": 4294967295
+        },
+        "ER_DEVICE_EXPORT": {
+          "exec_base": "0x0810f260",
+          "load_base": "0x0810f260",
+          "used_bytes": 4,
+          "limit_bytes": 4294967295
+        },
+        "RW_IRAM1": {
+          "exec_base": "0x10000000",
+          "load_base": "0x0810f268",
+          "used_bytes": 4432,
+          "limit_bytes": 294912
+        },
+        "RW_SHARED": {
+          "exec_base": "0x38000000",
+          "load_base": "0x0810f264",
+          "used_bytes": 320,
+          "limit_bytes": 4096
+        }
+      },
+      "jpeg": {
+        "ER_IROM1": {
+          "exec_base": "0x08000000",
+          "load_base": "0x08000000",
+          "used_bytes": 217516,
+          "limit_bytes": 1048576
+        },
+        "ER_FW_INIT": {
+          "exec_base": "0x080351ac",
+          "load_base": "0x080351ac",
+          "used_bytes": 168,
+          "limit_bytes": 4294967295
+        },
+        "ER_DEVICE_EXPORT": {
+          "exec_base": "0x08035254",
+          "load_base": "0x08035254",
+          "used_bytes": 4,
+          "limit_bytes": 4294967295
+        },
+        "RW_IRAM1": {
+          "exec_base": "0x20000000",
+          "load_base": "0x08035328",
+          "used_bytes": 83320,
+          "limit_bytes": 131008
+        },
+        "RW_ETH_MDIO_FAULT": {
+          "exec_base": "0x2001ffc0",
+          "load_base": "0x08035328",
+          "used_bytes": 44,
+          "limit_bytes": 64
+        },
+        "RW_SDMMC_DMA": {
+          "exec_base": "0x24000000",
+          "load_base": "0x0803525c",
+          "used_bytes": 32768,
+          "limit_bytes": 32768
+        },
+        "RW_ETHERNET_CPU": {
+          "exec_base": "0x24010000",
+          "load_base": "0x0803525c",
+          "used_bytes": 43232,
+          "limit_bytes": 65536
+        },
+        "RW_NETWORK_JPEG": {
+          "exec_base": "0x24020000",
+          "load_base": "0x08035328",
+          "used_bytes": 61440,
+          "limit_bytes": 61440
+        },
+        "RW_ETHERNET_DMA": {
+          "exec_base": "0x24078000",
+          "load_base": "0x0803525c",
+          "used_bytes": 12544,
+          "limit_bytes": 32768
+        },
+        "RW_SHARED": {
+          "exec_base": "0x38000000",
+          "load_base": "0x08035258",
+          "used_bytes": 320,
+          "limit_bytes": 4096
+        }
+      },
+      "raw": {
+        "ER_IROM1": {
+          "exec_base": "0x08000000",
+          "load_base": "0x08000000",
+          "used_bytes": 217516,
+          "limit_bytes": 1048576
+        },
+        "ER_FW_INIT": {
+          "exec_base": "0x080351ac",
+          "load_base": "0x080351ac",
+          "used_bytes": 168,
+          "limit_bytes": 4294967295
+        },
+        "ER_DEVICE_EXPORT": {
+          "exec_base": "0x08035254",
+          "load_base": "0x08035254",
+          "used_bytes": 4,
+          "limit_bytes": 4294967295
+        },
+        "RW_IRAM1": {
+          "exec_base": "0x20000000",
+          "load_base": "0x08035328",
+          "used_bytes": 83320,
+          "limit_bytes": 131008
+        },
+        "RW_ETH_MDIO_FAULT": {
+          "exec_base": "0x2001ffc0",
+          "load_base": "0x08035328",
+          "used_bytes": 44,
+          "limit_bytes": 64
+        },
+        "RW_SDMMC_DMA": {
+          "exec_base": "0x24000000",
+          "load_base": "0x0803525c",
+          "used_bytes": 32768,
+          "limit_bytes": 32768
+        },
+        "RW_ETHERNET_CPU": {
+          "exec_base": "0x24010000",
+          "load_base": "0x0803525c",
+          "used_bytes": 43232,
+          "limit_bytes": 65536
+        },
+        "RW_NETWORK_JPEG": {
+          "exec_base": "0x24020000",
+          "load_base": "0x08035328",
+          "used_bytes": 61440,
+          "limit_bytes": 61440
+        },
+        "RW_ETHERNET_DMA": {
+          "exec_base": "0x24078000",
+          "load_base": "0x0803525c",
+          "used_bytes": 12544,
+          "limit_bytes": 32768
+        },
+        "RW_SHARED": {
+          "exec_base": "0x38000000",
+          "load_base": "0x08035258",
+          "used_bytes": 320,
+          "limit_bytes": 4096
+        }
+      }
+    },
+    "candidate": {
+      "cm4": {
+        "ER_IROM1": {
+          "exec_base": "0x08100000",
+          "load_base": "0x08100000",
+          "used_bytes": 61988,
+          "limit_bytes": 1048576
+        },
+        "ER_FW_INIT": {
+          "exec_base": "0x0810f224",
+          "load_base": "0x0810f224",
+          "used_bytes": 60,
+          "limit_bytes": 4294967295
+        },
+        "ER_DEVICE_EXPORT": {
+          "exec_base": "0x0810f260",
+          "load_base": "0x0810f260",
+          "used_bytes": 4,
+          "limit_bytes": 4294967295
+        },
+        "RW_IRAM1": {
+          "exec_base": "0x10000000",
+          "load_base": "0x0810f268",
+          "used_bytes": 4432,
+          "limit_bytes": 294912
+        },
+        "RW_SHARED": {
+          "exec_base": "0x38000000",
+          "load_base": "0x0810f264",
+          "used_bytes": 320,
+          "limit_bytes": 4096
+        }
+      },
+      "jpeg": {
+        "ER_IROM1": {
+          "exec_base": "0x08000000",
+          "load_base": "0x08000000",
+          "used_bytes": 218052,
+          "limit_bytes": 1048576
+        },
+        "ER_FW_INIT": {
+          "exec_base": "0x080353c4",
+          "load_base": "0x080353c4",
+          "used_bytes": 168,
+          "limit_bytes": 4294967295
+        },
+        "ER_DEVICE_EXPORT": {
+          "exec_base": "0x0803546c",
+          "load_base": "0x0803546c",
+          "used_bytes": 4,
+          "limit_bytes": 4294967295
+        },
+        "RW_IRAM1": {
+          "exec_base": "0x20000000",
+          "load_base": "0x08035540",
+          "used_bytes": 83320,
+          "limit_bytes": 131008
+        },
+        "RW_ETH_MDIO_FAULT": {
+          "exec_base": "0x2001ffc0",
+          "load_base": "0x08035540",
+          "used_bytes": 44,
+          "limit_bytes": 64
+        },
+        "RW_SDMMC_DMA": {
+          "exec_base": "0x24000000",
+          "load_base": "0x08035474",
+          "used_bytes": 32768,
+          "limit_bytes": 32768
+        },
+        "RW_ETHERNET_CPU": {
+          "exec_base": "0x24010000",
+          "load_base": "0x08035474",
+          "used_bytes": 43232,
+          "limit_bytes": 65536
+        },
+        "RW_NETWORK_JPEG": {
+          "exec_base": "0x24020000",
+          "load_base": "0x08035540",
+          "used_bytes": 61440,
+          "limit_bytes": 61440
+        },
+        "RW_ETHERNET_DMA": {
+          "exec_base": "0x24078000",
+          "load_base": "0x08035474",
+          "used_bytes": 12544,
+          "limit_bytes": 32768
+        },
+        "RW_SHARED": {
+          "exec_base": "0x38000000",
+          "load_base": "0x08035470",
+          "used_bytes": 320,
+          "limit_bytes": 4096
+        }
+      },
+      "raw": {
+        "ER_IROM1": {
+          "exec_base": "0x08000000",
+          "load_base": "0x08000000",
+          "used_bytes": 218052,
+          "limit_bytes": 1048576
+        },
+        "ER_FW_INIT": {
+          "exec_base": "0x080353c4",
+          "load_base": "0x080353c4",
+          "used_bytes": 168,
+          "limit_bytes": 4294967295
+        },
+        "ER_DEVICE_EXPORT": {
+          "exec_base": "0x0803546c",
+          "load_base": "0x0803546c",
+          "used_bytes": 4,
+          "limit_bytes": 4294967295
+        },
+        "RW_IRAM1": {
+          "exec_base": "0x20000000",
+          "load_base": "0x08035540",
+          "used_bytes": 83320,
+          "limit_bytes": 131008
+        },
+        "RW_ETH_MDIO_FAULT": {
+          "exec_base": "0x2001ffc0",
+          "load_base": "0x08035540",
+          "used_bytes": 44,
+          "limit_bytes": 64
+        },
+        "RW_SDMMC_DMA": {
+          "exec_base": "0x24000000",
+          "load_base": "0x08035474",
+          "used_bytes": 32768,
+          "limit_bytes": 32768
+        },
+        "RW_ETHERNET_CPU": {
+          "exec_base": "0x24010000",
+          "load_base": "0x08035474",
+          "used_bytes": 43232,
+          "limit_bytes": 65536
+        },
+        "RW_NETWORK_JPEG": {
+          "exec_base": "0x24020000",
+          "load_base": "0x08035540",
+          "used_bytes": 61440,
+          "limit_bytes": 61440
+        },
+        "RW_ETHERNET_DMA": {
+          "exec_base": "0x24078000",
+          "load_base": "0x08035474",
+          "used_bytes": 12544,
+          "limit_bytes": 32768
+        },
+        "RW_SHARED": {
+          "exec_base": "0x38000000",
+          "load_base": "0x08035470",
+          "used_bytes": 320,
+          "limit_bytes": 4096
+        }
+      }
+    }
+  },
+  "linked_ram_symbols": {
+    "baseline_jpeg": {
+      "s_frames": {
+        "address": "0x2000a438",
+        "bytes": 96
+      },
+      "s_network": {
+        "address": "0x200093c0",
+        "bytes": 240
+      },
+      "s_network_stack": {
+        "address": "0x20005cd8",
+        "bytes": 8192
+      },
+      "s_messages": {
+        "address": "0x20008320",
+        "bytes": 2496
+      },
+      "s_slots": {
+        "address": "0x20007da0",
+        "bytes": 1408
+      }
+    },
+    "baseline_raw": {
+      "s_frames": {
+        "address": "0x2000a438",
+        "bytes": 96
+      },
+      "s_network": {
+        "address": "0x200093c0",
+        "bytes": 240
+      },
+      "s_network_stack": {
+        "address": "0x20005cd8",
+        "bytes": 8192
+      },
+      "s_messages": {
+        "address": "0x20008320",
+        "bytes": 2496
+      },
+      "s_slots": {
+        "address": "0x20007da0",
+        "bytes": 1408
+      }
+    },
+    "candidate_jpeg": {
+      "s_frames": {
+        "address": "0x2000a438",
+        "bytes": 88
+      },
+      "s_network": {
+        "address": "0x200093c0",
+        "bytes": 240
+      },
+      "s_network_stack": {
+        "address": "0x20005cd8",
+        "bytes": 8192
+      },
+      "s_messages": {
+        "address": "0x20008320",
+        "bytes": 2496
+      },
+      "s_slots": {
+        "address": "0x20007da0",
+        "bytes": 1408
+      }
+    },
+    "candidate_raw": {
+      "s_frames": {
+        "address": "0x2000a438",
+        "bytes": 88
+      },
+      "s_network": {
+        "address": "0x200093c0",
+        "bytes": 240
+      },
+      "s_network_stack": {
+        "address": "0x20005cd8",
+        "bytes": 8192
+      },
+      "s_messages": {
+        "address": "0x20008320",
+        "bytes": 2496
+      },
+      "s_slots": {
+        "address": "0x20007da0",
+        "bytes": 1408
+      }
+    }
+  },
+  "network_jpeg": {
+    "baseline_jpeg": {
+      "section_count": 1,
+      "address": "0x24020000",
+      "bytes": 61440,
+      "linked_object": "network_frames.o",
+      "symbol": "s_jpeg"
+    },
+    "baseline_raw": {
+      "section_count": 1,
+      "address": "0x24020000",
+      "bytes": 61440,
+      "linked_object": "network_frames.o",
+      "symbol": "s_jpeg"
+    },
+    "candidate_jpeg": {
+      "section_count": 1,
+      "address": "0x24020000",
+      "bytes": 61440,
+      "linked_object": "network_frames.o",
+      "symbol": "s_jpeg"
+    },
+    "candidate_raw": {
+      "section_count": 1,
+      "address": "0x24020000",
+      "bytes": 61440,
+      "linked_object": "network_frames.o",
+      "symbol": "s_jpeg"
+    }
+  },
+  "linker_callgraph_stack": {
+    "baseline_jpeg": {
+      "NetworkFrames_Poll": {
+        "direct_bytes": 120,
+        "depth_bytes": 336,
+        "depth_has_unknown": false
+      },
+      "AppV3_NetworkAdvance": {
+        "direct_bytes": 16,
+        "depth_bytes": 1272,
+        "depth_has_unknown": true
+      },
+      "AppV3_NetworkRun": {
+        "direct_bytes": 8,
+        "depth_bytes": 320,
+        "depth_has_unknown": false
+      }
+    },
+    "baseline_raw": {
+      "NetworkFrames_Poll": {
+        "direct_bytes": 120,
+        "depth_bytes": 336,
+        "depth_has_unknown": false
+      },
+      "AppV3_NetworkAdvance": {
+        "direct_bytes": 16,
+        "depth_bytes": 1272,
+        "depth_has_unknown": true
+      },
+      "AppV3_NetworkRun": {
+        "direct_bytes": 8,
+        "depth_bytes": 320,
+        "depth_has_unknown": false
+      }
+    },
+    "candidate_jpeg": {
+      "NetworkFrames_Poll": {
+        "direct_bytes": 120,
+        "depth_bytes": 336,
+        "depth_has_unknown": false
+      },
+      "NetworkFrames_AcquireView": {
+        "direct_bytes": 32,
+        "depth_bytes": 40,
+        "depth_has_unknown": false
+      },
+      "NetworkFrames_ReleaseView": {
+        "direct_bytes": 32,
+        "depth_bytes": 40,
+        "depth_has_unknown": false
+      },
+      "AppV3_NetworkAdvance": {
+        "direct_bytes": 16,
+        "depth_bytes": 1280,
+        "depth_has_unknown": true
+      },
+      "AppV3_NetworkRun": {
+        "direct_bytes": 8,
+        "depth_bytes": 320,
+        "depth_has_unknown": false
+      },
+      "NetworkService_HttpPoll": {
+        "direct_bytes": 8,
+        "depth_bytes": 1264,
+        "depth_has_unknown": true
+      }
+    },
+    "candidate_raw": {
+      "NetworkFrames_Poll": {
+        "direct_bytes": 120,
+        "depth_bytes": 336,
+        "depth_has_unknown": false
+      },
+      "NetworkFrames_AcquireView": {
+        "direct_bytes": 32,
+        "depth_bytes": 40,
+        "depth_has_unknown": false
+      },
+      "NetworkFrames_ReleaseView": {
+        "direct_bytes": 32,
+        "depth_bytes": 40,
+        "depth_has_unknown": false
+      },
+      "AppV3_NetworkAdvance": {
+        "direct_bytes": 16,
+        "depth_bytes": 1280,
+        "depth_has_unknown": true
+      },
+      "AppV3_NetworkRun": {
+        "direct_bytes": 8,
+        "depth_bytes": 320,
+        "depth_has_unknown": false
+      },
+      "NetworkService_HttpPoll": {
+        "direct_bytes": 8,
+        "depth_bytes": 1264,
+        "depth_has_unknown": true
+      }
+    }
+  },
+  "cm4_load_segments_identical": true,
+  "cm4_load_segments": {
+    "baseline": [
+      {
+        "vaddr": 135266304,
+        "paddr": 135266304,
+        "memsz": 66804,
+        "filesz": 62100,
+        "sha256": "dfd729f3fc882bf6ad7b738c34eb0c35298420f496c2cc91f1f70b49207c0ba9"
+      }
+    ],
+    "candidate": [
+      {
+        "vaddr": 135266304,
+        "paddr": 135266304,
+        "memsz": 66804,
+        "filesz": 62100,
+        "sha256": "dfd729f3fc882bf6ad7b738c34eb0c35298420f496c2cc91f1f70b49207c0ba9"
+      }
+    ]
+  }
+}
