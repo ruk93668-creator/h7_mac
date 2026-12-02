@@ -1,6 +1,7 @@
 //仅替代以太网 MMIO 和链路，Network Service、Mailbox 和 lwIP 使用生产代码。
 #include "eth_mac.h"
 #include "platform_time.h"
+#include <stdbool.h>
 #include <string.h>
 
 static EthMacState_t s_state;
@@ -255,6 +256,137 @@ void Test_NetworkBrowserReset(void)
     Fixture_TcpPacket(s_peer_sequence, s_peer_ack, 0x14U, NULL);
 }
 
+
+uint32_t g_video_test_capture, g_video_test_arp, g_video_test_arp_requests;
+uint32_t g_video_test_packets, g_video_test_frame_bytes, g_video_test_id, g_video_test_errors;
+uint32_t g_video_test_busy, g_video_test_busy_seen;
+static uint32_t s_video_bytes, s_video_offer_ms, s_video_crc, s_video_offset;
+
+void Test_VideoExpect(uint32_t bytes, uint32_t offer_ms, uint32_t crc)
+{
+    s_video_bytes = bytes;
+    s_video_offer_ms = offer_ms;
+    s_video_crc = crc;
+    s_video_offset = 0U;
+    g_video_test_frame_bytes = 0U;
+    g_video_test_busy_seen = 0U;
+}
+
+
+uint32_t g_video_test_echo_packets;
+
+void Test_DhcpEchoInject(void)
+{
+    uint8_t *frame;
+    uint8_t *ip;
+    unsigned slot;
+    if (s_rx_count == 4U)
+        return;
+    slot = (s_rx_head + s_rx_count) % 4U;
+    frame = s_rx[slot];
+    memset(frame, 0, 60U);
+    memcpy(frame, s_mac, 6U);
+    memcpy(frame + 6U, "\x02\x50\x00\x00\x00\x01", 6U);
+    Fixture_Put16(frame + 12U, 0x0800U);
+    ip = frame + 14U;
+    ip[0] = 0x45U;
+    ip[8] = 64U;
+    ip[9] = 17U;
+    Fixture_Put16(ip + 2U, 32U);
+    memcpy(ip + 12U, "\xC0\xA8\x32\x01\xC0\xA8\x32\x02", 8U);
+    Fixture_Put16(ip + 10U, Fixture_Checksum(ip, 20U, 0U));
+    Fixture_Put16(ip + 20U, 32000U);
+    Fixture_Put16(ip + 22U, 5005U);
+    Fixture_Put16(ip + 24U, 12U);
+    memcpy(ip + 28U, "echo", 4U);
+    s_rx_length[slot] = 60U;
+    ++s_rx_count;
+}
+
+static unsigned Fixture_Get16(const uint8_t *data)
+{
+    return ((unsigned)data[0] << 8) | data[1];
+}
+
+//只读真实 MAC 提交的数据报。返回 true 时模拟一个未提交的 TX Busy。
+static bool Fixture_VideoObserve(const uint8_t *frame, size_t length)
+{
+    const uint8_t *header;
+    uint32_t id, offset, expected_piece;
+    unsigned udp_length, piece, i, flags;
+    if (!g_video_test_capture || length < 42U)
+        return false;
+    if (frame[12] == 8U && frame[13] == 6U && frame[20] == 0U && frame[21] == 1U &&
+        Fixture_Get32(frame + 38U) == 0xC0A83201UL)
+        ++g_video_test_arp_requests;
+    if (frame[12] == 8U && frame[13] == 0U && frame[14] == 0x45U && frame[23] == 17U &&
+        Fixture_Get16(frame + 34U) == 5005U && Fixture_Get16(frame + 36U) == 32000U)
+    {
+        if (length < 46U || Fixture_Get16(frame + 38U) != 12U || memcmp(frame + 42U, "echo", 4U) != 0)
+            ++g_video_test_errors;
+        else
+            ++g_video_test_echo_packets;
+        return false;
+    }
+    if (frame[12] != 8U || frame[13] != 0U || frame[14] != 0x45U || frame[23] != 17U ||
+        (Fixture_Get16(frame + 36U) != 5006U &&
+        (length < 44U || Fixture_Get16(frame + 42U) != 0x4837U)))
+        return false;
+    if (length < 71U)
+    {
+        ++g_video_test_errors;
+        return false;
+    }
+    header = frame + 42U;
+    udp_length = Fixture_Get16(frame + 38U);
+    piece = Fixture_Get16(header + 16U);
+    id = Fixture_Get32(header + 4U);
+    offset = Fixture_Get32(header + 8U);
+    expected_piece = s_video_bytes > s_video_offset ? s_video_bytes - s_video_offset : 0U;
+    if (expected_piece > 1364U)
+        expected_piece = 1364U;
+    flags = (s_video_offset == 0U ? 1U : 0U) |
+        (s_video_offset + expected_piece == s_video_bytes ? 2U : 0U);
+    if (memcmp(frame, "\x02\x50\x00\x00\x00\x01", 6U) != 0 ||
+        Fixture_Get32(frame + 30U) != 0xC0A83201UL ||
+        (Fixture_Get16(frame + 20U) & 0x3fffU) != 0U ||
+        Fixture_Get16(frame + 34U) == 0U || Fixture_Get16(frame + 36U) != 5006U ||
+        udp_length > 1400U || udp_length != piece + 36U ||
+        length != (size_t)udp_length + 34U || Fixture_Get16(frame + 16U) != udp_length + 20U ||
+        header[0] != 0x48U || header[1] != 0x37U || header[2] != 1U || header[3] != flags ||
+        offset != s_video_offset || Fixture_Get32(header + 12U) != s_video_bytes ||
+        piece == 0U || piece != expected_piece || Fixture_Get16(header + 18U) != 0U ||
+        Fixture_Get32(header + 20U) != s_video_offer_ms || Fixture_Get32(header + 24U) != s_video_crc ||
+        (s_video_offset != 0U && id != g_video_test_id) ||
+        (g_video_test_busy_seen != 0U && id != g_video_test_id))
+    {
+        ++g_video_test_errors;
+        return false;
+    }
+    for (i = 0U; i < piece; ++i)
+    {
+        uint32_t position = s_video_offset + i;
+        uint8_t expected = position == 0U || position == s_video_bytes - 2U ? 0xffU :
+            (position == 1U ? 0xd8U : (position == s_video_bytes - 1U ? 0xd9U : 0x55U));
+        if (header[28U + i] != expected)
+        {
+            ++g_video_test_errors;
+            break;
+        }
+    }
+    g_video_test_id = id;
+    if (g_video_test_busy != 0U)
+    {
+        --g_video_test_busy;
+        ++g_video_test_busy_seen;
+        return true;
+    }
+    g_video_test_busy_seen = 0U;
+    s_video_offset += piece;
+    g_video_test_frame_bytes = s_video_offset;
+    ++g_video_test_packets;
+    return false;
+}
 EthResult_t eth_mac_tx_submit(const void *data, size_t length, uint32_t *ticket)
 {
     const uint8_t *frame = data;
@@ -262,7 +394,7 @@ EthResult_t eth_mac_tx_submit(const void *data, size_t length, uint32_t *ticket)
     (void)ticket;
     if (!g_network_link)
         return ETH_LINK_DOWN;
-    if (s_inflight == 4U)
+    if (s_inflight == 4U || Fixture_VideoObserve(frame, length))
         return ETH_BUSY;
     ++s_inflight;
     if (ticket != NULL)
@@ -291,7 +423,8 @@ EthResult_t eth_mac_tx_submit(const void *data, size_t length, uint32_t *ticket)
             Fixture_TcpPacket(s_peer_sequence, s_peer_ack, 0x10U, NULL);
         }
     }
-    if (g_network_dhcp_server && length >= 42U && frame[12] == 8U && frame[13] == 6U &&
+    if ((g_video_test_capture ? g_video_test_arp : g_network_dhcp_server) &&
+        length >= 42U && frame[12] == 8U && frame[13] == 6U &&
         frame[20] == 0U && frame[21] == 1U &&
         memcmp(frame + 38U, "\xC0\xA8\x32\x01", 4U) == 0 && s_rx_count < 4U)
     {

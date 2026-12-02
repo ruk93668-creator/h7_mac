@@ -24,6 +24,7 @@
 #include "../../CM7/ApplicationV3/Services/Network/network_frames.h"
 extern uint32_t g_network_frame_ready, g_network_frame_releases, g_network_release_fail;
 #include "eth_http.h"
+#include "eth_udp_tx.h"
 #include "lwip/stats.h"
 #include "lwip/dhcp.h"
 #include "lwip/udp.h"
@@ -3787,15 +3788,15 @@ static uint32_t Test_NetworkTypedInvalid(const AppV3Context_t *context)
 {
     NetworkServiceConfig_t valid = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_STATIC);
     NetworkServiceConfig_t bad = valid;
-    NetworkServiceConfig_t rtp = Test_NetworkConfig(NETWORK_SERVICE_MODE_RTP, ETH_ADDRESS_STATIC);
+    NetworkServiceConfig_t video = Test_NetworkConfig(NETWORK_SERVICE_MODE_UDP_VIDEO, ETH_ADDRESS_STATIC);
     uint32_t consumed;
 
     CHECK(Test_HardwareBoot(context) == 0U);
     g_network_link = 1U;
-    rtp.peer_ipv4 = UINT32_C(0xC0A83201);
-    rtp.peer_port = 5006U;
-    rtp.profile = NETWORK_SERVICE_RTP_H4_PROFILE;
-    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, rtp) == SYS_ERR_NOT_SUPPORTED);
+    video.peer_ipv4 = UINT32_C(0xC0A83301);
+    video.peer_port = 5006U;
+    video.profile = NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1;
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, video) == SYS_ERR_INVALID_ARG);
     Test_PollHardware(RUNTIME_TARGET_NETWORK);
     CHECK(g_network_start_calls == 0U && g_network_status.udp_pcb.used == 0U && netif_list == NULL);
     CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
@@ -3823,10 +3824,10 @@ static uint32_t Test_NetworkTypedInvalid(const AppV3Context_t *context)
     bad = valid;
     bad.peer_port = 1U;
     CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
-    bad = rtp;
+    bad = video;
     bad.peer_port = 0U;
     CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
-    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, rtp) == SYS_ERR_NOT_SUPPORTED);
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, video) == SYS_ERR_INVALID_ARG);
     CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
     CHECK(NetworkService_Request(2U, NETWORK_SERVICE_RESTART, 0x200U) == SYS_OK);
     CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
@@ -4322,6 +4323,476 @@ static uint32_t Test_NetworkViewCycles(const AppV3Context_t *context, uint32_t s
     return 0U;
 }
 
+
+extern uint32_t g_video_test_capture, g_video_test_arp, g_video_test_arp_requests;
+extern uint32_t g_video_test_packets, g_video_test_frame_bytes, g_video_test_id, g_video_test_errors;
+extern uint32_t g_video_test_busy, g_video_test_busy_seen;
+void Test_VideoExpect(uint32_t bytes, uint32_t offer_ms, uint32_t crc);
+extern uint32_t g_video_test_echo_packets;
+void Test_DhcpEchoInject(void);
+
+volatile uint32_t g_udp_video_assertions;
+volatile uint32_t g_udp_video_metrics[10];
+#define VIDEO_CHECK(condition) do { ++g_udp_video_assertions; CHECK(condition); } while (0)
+
+//每轮先推进真实 CameraService，再由 NetworkTask 执行生产 UDP Video。
+static uint32_t Test_VideoStep(void)
+{
+    uint32_t before = g_video_test_packets;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(g_video_test_packets - before <= 2U);
+    VIDEO_CHECK(g_video_test_errors == 0U);
+    return 0U;
+}
+
+static uint32_t Test_VideoStart(const AppV3Context_t *context, uint8_t address, bool arp)
+{
+    NetworkServiceConfig_t config = Test_NetworkConfig(NETWORK_SERVICE_MODE_UDP_VIDEO, address);
+    VIDEO_CHECK(Test_NetworkViewBoot(context, false) == 0U);
+    g_network_link = 1U;
+    g_network_dhcp_server = address == ETH_ADDRESS_DHCP;
+    g_video_test_capture = 1U;
+    g_video_test_arp = arp;
+    config.peer_ipv4 = UINT32_C(0xC0A83201);
+    config.peer_port = 5006U;
+    config.profile = NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1;
+    owner = RUNTIME_TARGET_CONTROL;
+    VIDEO_CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_START, config) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    return 0U;
+}
+
+static uint32_t Test_VideoReady(void)
+{
+    uint32_t i;
+    for (i = 0U; i < 120U && (g_network_status.flags & NETWORK_SERVICE_UDP_VIDEO_READY) == 0U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        Test_NetworkTick(100U);
+    }
+    VIDEO_CHECK(g_network_status.flags == (3U | NETWORK_SERVICE_UDP_VIDEO_READY) &&
+        g_network_status.tcp_listen.used == 0U && g_network_status.tcp_pcb.used == 0U);
+    return 0U;
+}
+
+static uint32_t Test_VideoOffer(uint32_t length, uint32_t crc)
+{
+    uint32_t i, camera_tick = 0U;
+    g_network_frame_bytes = length;
+    g_network_frame_ready = 1U;
+    for (i = 0U; i < 12U && g_network_frame_ready != 0U; ++i)
+    {
+        camera_tick = g_hardware.now_ms;
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    }
+    VIDEO_CHECK(g_network_frame_ready == 0U);
+    //上一轮只取得原始相机帧。后续 OFFER、复制和发送使用更晚的 Network 时间。
+    Test_VideoExpect(length, camera_tick, crc);
+    return 0U;
+}
+
+static uint32_t Test_VideoUntilPackets(uint32_t goal)
+{
+    uint32_t i;
+    for (i = 0U; i < 32U && g_video_test_packets < goal; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_video_test_packets == goal);
+    return 0U;
+}
+
+static uint32_t Test_VideoFrame(uint32_t length, uint32_t crc)
+{
+    uint32_t pieces = (length + 1363U) / 1364U;
+    uint32_t previous = g_video_test_packets;
+    uint32_t frames = g_network_status.udp_video.frames_sent;
+
+    VIDEO_CHECK(Test_VideoOffer(length, crc) == 0U);
+    VIDEO_CHECK(Test_VideoUntilPackets(previous + pieces) == 0U);
+    VIDEO_CHECK(g_video_test_frame_bytes == length);
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_network_status.udp_video.frames_sent == frames + 1U &&
+        g_network_status.udp_video.datagrams_sent == g_video_test_packets &&
+        !g_network_status.udp_video.frame_pinned);
+    return 0U;
+}
+
+static uint32_t Test_VideoStop(uint32_t id)
+{
+    uint32_t before = g_video_test_packets;
+    uint32_t i;
+    VIDEO_CHECK(NetworkService_Request(id, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    for (i = 0U; i < 8U; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, id, APP_V3_HW_READY, SYS_OK));
+    VIDEO_CHECK(netif_list == NULL && g_network_status.udp_pcb.used == 0U &&
+        g_network_status.pbuf.used == 0U && g_network_status.heap.used == 0U &&
+        g_video_test_packets == before && !g_network_status.udp_video.frame_pinned);
+    owner = RUNTIME_TARGET_NETWORK;
+    VIDEO_CHECK(NetworkFrames_Retired());
+    owner = RUNTIME_TARGET_CONTROL;
+    return 0U;
+}
+
+static uint32_t Test_VideoWire(const AppV3Context_t *context, uint32_t scenario)
+{
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U);
+    VIDEO_CHECK(Test_VideoReady() == 0U && g_network_status.udp_pcb.used == 1U);
+    if (scenario == 159U)
+    {
+        VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+        VIDEO_CHECK(Test_VideoFrame(1364U, UINT32_C(0x47c18051)) == 0U);
+        VIDEO_CHECK(Test_VideoFrame(1365U, UINT32_C(0x26177e8d)) == 0U);
+        VIDEO_CHECK(Test_VideoFrame(4097U, UINT32_C(0x0244cdbd)) == 0U);
+        VIDEO_CHECK(g_video_test_packets == 8U && g_network_frame_releases == 4U);
+        VIDEO_CHECK(g_network_status.udp_video.bytes_sent == 6846U + 8U * 28U);
+    }
+    else if (scenario == 160U)
+    {
+        VIDEO_CHECK(Test_VideoFrame(61440U, UINT32_C(0x94d06a12)) == 0U);
+        VIDEO_CHECK(g_video_test_packets == 46U && g_network_frame_releases == 1U &&
+            g_network_status.udp_video.bytes_sent == 61440U + 46U * 28U);
+    }
+    else
+    {
+        VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U &&
+            g_video_test_id == UINT32_MAX);
+        VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U &&
+            g_video_test_id == 0U && g_video_test_packets == 2U);
+    }
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoLink(const AppV3Context_t *context)
+{
+    uint32_t i, packets;
+
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, false) == 0U);
+    g_network_frame_ready = 1U;
+    for (i = 0U; i < 70U; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_video_test_arp_requests > 0U && g_video_test_arp_requests <= 2U &&
+        g_video_test_packets == 0U && g_network_frame_ready == 1U &&
+        (g_network_status.flags & NETWORK_SERVICE_UDP_VIDEO_READY) == 0U);
+    g_network_frame_ready = 0U;
+    g_video_test_arp = 1U;
+    VIDEO_CHECK(Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoOffer(4097U, UINT32_C(0x0244cdbd)) == 0U);
+    VIDEO_CHECK(Test_VideoUntilPackets(2U) == 0U);
+    packets = g_video_test_packets;
+    g_network_link = 0U;
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK((g_network_status.flags & NETWORK_SERVICE_UDP_VIDEO_READY) == 0U &&
+        g_video_test_packets == packets && !g_network_status.udp_video.frame_pinned &&
+        g_network_status.udp_video.frames_dropped == 1U);
+    g_network_link = 1U;
+    VIDEO_CHECK(Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U &&
+        g_video_test_packets == packets + 1U);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoAddress(const AppV3Context_t *context)
+{
+    ip4_addr_t address, mask, gateway;
+    uint32_t arp_requests, i;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_DHCP, true) == 0U);
+    VIDEO_CHECK(Test_VideoReady() == 0U && g_network_status.address.lease_valid &&
+        g_network_status.udp_pcb.used == 2U && g_network_status.udp_pcb.peak == 2U);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+    arp_requests = g_video_test_arp_requests;
+
+    owner = RUNTIME_TARGET_NETWORK;
+    mask = *netif_ip4_netmask(netif_list);
+    gateway = *netif_ip4_gw(netif_list);
+    IP4_ADDR(&address, 192, 168, 50, 9);
+    netif_set_addr(netif_list, &address, &mask, &gateway);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(Test_VideoReady() == 0U && g_video_test_arp_requests > arp_requests);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+
+    owner = RUNTIME_TARGET_NETWORK;
+    IP4_ADDR(&address, 192, 168, 51, 2);
+    netif_set_addr(netif_list, &address, &mask, &gateway);
+    Test_NetworkTick(10U);
+    for (i = 0U; i < 12U && netif_list != NULL; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_network_status.lifecycle == APP_V3_HW_FAULT &&
+        g_network_status.first_fault == SYS_ERR_INVALID_ARG && netif_list == NULL &&
+        g_network_status.udp_pcb.used == 0U && g_video_test_packets == 2U);
+    return 0U;
+}
+
+static uint32_t Test_VideoRestart(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t config;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoOffer(4097U, UINT32_C(0x0244cdbd)) == 0U &&
+        Test_VideoUntilPackets(2U) == 0U);
+    config = Test_NetworkConfig(NETWORK_SERVICE_MODE_ECHO, ETH_ADDRESS_DHCP);
+    g_network_dhcp_server = 1U;
+    VIDEO_CHECK(NetworkService_RequestConfig(3U, NETWORK_SERVICE_RESTART, config) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_ACTIVE, SYS_OK));
+    {
+        uint32_t i;
+        for (i = 0U; i < 120U && g_network_status.flags != 7U; ++i)
+            Test_NetworkTick(100U);
+    }
+    VIDEO_CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 2U &&
+        g_network_status.tcp_listen.used == 1U && g_network_status.address.lease_valid &&
+        g_network_stop_calls == 1U && g_video_test_packets == 2U &&
+        !g_network_status.udp_video.frame_pinned && g_network_status.udp_video.frames_dropped == 1U);
+    Test_DhcpEchoInject();
+    {
+        uint32_t i;
+        for (i = 0U; i < 8U && g_video_test_echo_packets == 0U; ++i)
+            VIDEO_CHECK(Test_VideoStep() == 0U);
+    }
+    VIDEO_CHECK(g_video_test_echo_packets == 1U && g_video_test_packets == 2U);
+    VIDEO_CHECK(NetworkService_Request(4U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 4U, APP_V3_HW_READY, SYS_OK));
+    VIDEO_CHECK(g_network_status.udp_pcb.used == 0U && netif_list == NULL);
+    return 0U;
+}
+
+static uint32_t Test_VideoPbufFailure(const AppV3Context_t *context)
+{
+    struct pbuf *held[16];
+    EthUdpTxStats_t stats = {0};
+    uint32_t count = 0U, i;
+
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoOffer(1364U, UINT32_C(0x47c18051)) == 0U);
+    owner = RUNTIME_TARGET_NETWORK;
+    while (count < 16U && (held[count] = pbuf_alloc(PBUF_RAW, 1320U, PBUF_RAM)) != NULL)
+        ++count;
+    VIDEO_CHECK(count > 0U && count < 16U);
+    for (i = 0U; i < 12U && stats.tx_no_memory == 0U; ++i)
+    {
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+        owner = RUNTIME_TARGET_NETWORK;
+        eth_udp_tx_get_statistics(&stats);
+    }
+    VIDEO_CHECK(stats.tx_no_memory == 1U && stats.tx_busy == 0U && g_video_test_packets == 0U);
+    while (count != 0U)
+        pbuf_free(held[--count]);
+    VIDEO_CHECK(Test_VideoUntilPackets(1U) == 0U);
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_network_status.udp_video.frames_sent == 1U &&
+        g_network_status.udp_video.send_attempts == 2U && g_network_status.udp_video.send_retries == 1U &&
+        g_network_status.heap.used == 0U && g_network_status.pbuf.used == 0U);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoTxBusy(const AppV3Context_t *context)
+{
+    uint32_t i;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    g_video_test_busy = 1U;
+    VIDEO_CHECK(Test_VideoFrame(1365U, UINT32_C(0x26177e8d)) == 0U);
+    VIDEO_CHECK(g_network_status.udp_tx.tx_busy == 1U && g_network_status.udp_video.send_retries == 1U &&
+        g_network_status.udp_video.send_attempts == 3U && g_video_test_packets == 2U);
+
+    g_video_test_busy = 2U;
+    VIDEO_CHECK(Test_VideoOffer(20U, UINT32_C(0x9c20a247)) == 0U);
+    for (i = 0U; i < 12U && g_video_test_busy != 0U; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_video_test_busy == 0U && g_video_test_busy_seen == 2U && g_video_test_packets == 2U &&
+        g_network_status.udp_tx.tx_busy == 3U && g_network_status.udp_video.send_retries == 2U &&
+        g_network_status.udp_video.send_attempts == 5U && g_network_status.udp_video.frames_dropped == 1U &&
+        !g_network_status.udp_video.frame_pinned);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoLease(const AppV3Context_t *context)
+{
+    uint32_t i;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    Test_NetworkTick(1000U);
+    VIDEO_CHECK(Test_VideoOffer(4097U, UINT32_C(0x0244cdbd)) == 0U &&
+        Test_VideoUntilPackets(2U) == 0U);
+    for (i = 0U; i < 4U; ++i)
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    VIDEO_CHECK(g_video_test_packets == 2U);
+    Test_NetworkTick(250U);
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_video_test_packets == 2U && g_network_status.udp_video.frame_timeouts == 1U &&
+        g_network_status.udp_video.frames_dropped == 1U && !g_network_status.udp_video.frame_pinned);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoRecovery(const AppV3Context_t *context)
+{
+    uint32_t i, before;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_DHCP, true) == 0U && Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+    before = g_network_ack;
+    g_network_fault_result = ETH_MDIO;
+    g_network_fault_samples = 3U;
+    for (i = 0U; i < 3U; ++i)
+        Test_NetworkTick(10U);
+    for (i = 0U; i < 12U && netif_list != NULL; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_network_status.recovering && g_network_status.lifecycle == APP_V3_HW_FAULT &&
+        netif_list == NULL && g_network_status.udp_pcb.used == 0U && g_network_stop_calls == 1U &&
+        g_video_test_packets == 1U);
+    Test_NetworkTick(490U);
+    VIDEO_CHECK(g_network_start_calls == 1U);
+    VIDEO_CHECK(Test_VideoReady() == 0U);
+    VIDEO_CHECK(g_network_status.recovery_attempts == 1U && g_network_status.recovery_successes == 1U &&
+        g_network_ack > before && g_network_status.address.lease_valid && g_network_status.udp_pcb.used == 2U);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U &&
+        g_video_test_packets == 2U);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoSoak(const AppV3Context_t *context)
+{
+    uint32_t i, heap;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    heap = g_network_status.heap.used;
+    for (i = 0U; i < 30U; ++i)
+    {
+        Test_NetworkTick(2000U);
+        VIDEO_CHECK(Test_VideoFrame(2000U, UINT32_C(0x807793fc)) == 0U);
+        VIDEO_CHECK(g_network_status.heap.used == heap && g_network_status.pbuf.used == 0U &&
+            g_network_status.udp_pcb.used == 1U && g_network_frame_releases == i + 1U);
+    }
+    VIDEO_CHECK(g_video_test_packets == 60U && g_network_status.udp_video.frames_sent == 30U &&
+        g_network_status.udp_video.frames_dropped == 0U && g_network_status.udp_video.release_errors == 0U);
+    return Test_VideoStop(3U);
+}
+
+typedef struct
+{
+    uint16_t length;
+    uint32_t outstanding;
+    uint32_t releases;
+    uint8_t sample;
+} VideoInvalidSource_t;
+
+static EthUdpVideoAcquire_t Test_VideoInvalidAcquire(void *context, EthUdpVideoFrame_t *frame, uint32_t *token)
+{
+    VideoInvalidSource_t *source = context;
+    if (source->outstanding == 0U)
+        return ETH_UDP_VIDEO_UNAVAILABLE;
+    frame->data = &source->sample;
+    frame->length = source->length;
+    *token = source->outstanding;
+    return ETH_UDP_VIDEO_ACQUIRED;
+}
+
+static err_t Test_VideoInvalidRelease(void *context, uint32_t token)
+{
+    VideoInvalidSource_t *source = context;
+    if (token != source->outstanding || token == 0U)
+        return ERR_ARG;
+    source->outstanding = 0U;
+    ++source->releases;
+    return ERR_OK;
+}
+
+static uint32_t Test_VideoInvalid(const AppV3Context_t *context)
+{
+    VideoInvalidSource_t state = {0};
+    EthUdpVideoSource_t source = {&state, Test_VideoInvalidAcquire, Test_VideoInvalidRelease};
+    EthUdpVideoStats_t stats;
+    struct udp_pcb *reserve;
+    uint8_t byte = 0U;
+    ip4_addr_t peer;
+    VIDEO_CHECK(Test_HardwareBoot(context) == 0U);
+    g_network_link = 1U;
+    VIDEO_CHECK(NetworkService_Request(1U, NETWORK_SERVICE_START, 0U) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(g_network_status.udp_pcb.used == 1U && netif_list != NULL);
+    owner = RUNTIME_TARGET_NETWORK;
+
+    IP4_ADDR(&peer, 192, 168, 50, 1);
+    reserve = udp_new_ip_type(IPADDR_TYPE_V4);
+    VIDEO_CHECK(reserve != NULL && lwip_stats.memp[MEMP_UDP_PCB]->used == 2U);
+    VIDEO_CHECK(eth_udp_video_init(netif_list, &peer, 5006U, &source) == ERR_MEM &&
+        lwip_stats.memp[MEMP_UDP_PCB]->used == 2U);
+    udp_remove(reserve);
+    VIDEO_CHECK(eth_udp_video_init(netif_list, &peer, 5006U, &source) == ERR_OK);
+    source.acquire = NULL;
+    source.release = NULL;
+    VIDEO_CHECK(eth_udp_tx_send(&byte, 0U) == ERR_ARG);
+    VIDEO_CHECK(eth_udp_tx_send(&byte, 1393U) == ERR_ARG);
+    VIDEO_CHECK(eth_udp_tx_send(NULL, 1U) == ERR_ARG);
+    eth_udp_video_resume();
+    state.outstanding = 1U;
+    state.length = 0U;
+    eth_udp_video_poll();
+    state.outstanding = 2U;
+    state.length = 61441U;
+    eth_udp_video_poll();
+    eth_udp_video_get_statistics(&stats);
+    VIDEO_CHECK(stats.source_errors == 2U && stats.frames_dropped == 2U && stats.send_attempts == 0U &&
+        state.releases == 2U && !stats.frame_pinned);
+    eth_udp_video_begin_stop();
+    VIDEO_CHECK(eth_udp_video_finish_stop() == ERR_OK && lwip_stats.memp[MEMP_UDP_PCB]->used == 1U);
+    owner = RUNTIME_TARGET_CONTROL;
+    return Test_VideoStop(2U);
+}
+
+static uint32_t Test_VideoStopInFlight(const AppV3Context_t *context)
+{
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoOffer(4097U, UINT32_C(0x0244cdbd)) == 0U &&
+        Test_VideoUntilPackets(2U) == 0U);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    VIDEO_CHECK(g_network_status.udp_video.frame_pinned &&
+        g_video_test_packets == 2U && g_network_frame_releases == 1U);
+    VIDEO_CHECK(Test_VideoStop(3U) == 0U);
+    VIDEO_CHECK(g_video_test_packets == 2U && g_network_status.udp_video.frames_sent == 0U &&
+        g_network_status.udp_video.frames_dropped == 1U &&
+        g_network_status.udp_video.release_errors == 0U && g_network_frame_releases == 1U);
+    return 0U;
+}
+
+static uint32_t Test_VideoScenario(const AppV3Context_t *context, uint32_t scenario)
+{
+    uint32_t result;
+    switch (scenario)
+    {
+    case 159U: case 160U: case 161U: result = Test_VideoWire(context, scenario); break;
+    case 162U: result = Test_VideoLink(context); break;
+    case 163U: result = Test_VideoAddress(context); break;
+    case 164U: result = Test_VideoRestart(context); break;
+    case 165U: result = Test_VideoPbufFailure(context); break;
+    case 166U: result = Test_VideoTxBusy(context); break;
+    case 167U: result = Test_VideoLease(context); break;
+    case 168U: result = Test_VideoRecovery(context); break;
+    case 169U: result = Test_VideoSoak(context); break;
+    case 170U: result = Test_VideoInvalid(context); break;
+    default: result = Test_VideoStopInFlight(context); break;
+    }
+    g_udp_video_metrics[0] = g_network_status.heap.peak;
+    g_udp_video_metrics[1] = g_network_status.pbuf.peak;
+    g_udp_video_metrics[2] = g_network_status.udp_pcb.peak;
+    g_udp_video_metrics[3] = g_network_status.udp_tx.tx_busy;
+    g_udp_video_metrics[4] = g_network_status.udp_video.frames_sent;
+    g_udp_video_metrics[5] = g_network_status.udp_video.frames_dropped;
+    g_udp_video_metrics[6] = g_network_status.udp_video.datagrams_sent;
+    g_udp_video_metrics[7] = g_network_status.udp_video.bytes_sent;
+    g_udp_video_metrics[8] = g_video_test_packets;
+    g_udp_video_metrics[9] = g_network_status.udp_tx.tx_no_memory;
+    return result;
+}
+
 uint32_t AppV3_TestRun(uint32_t scenario)
 {
     const AppV3Context_t *context;
@@ -4409,6 +4880,8 @@ uint32_t AppV3_TestRun(uint32_t scenario)
     if (scenario >= 96U && scenario <= 97U)
         return Test_RecordBoard(context, scenario);
 #endif
+    if (scenario >= 159U && scenario <= 171U)
+        return Test_VideoScenario(context, scenario);
     if (scenario == 147U)
         return Test_NetworkViewSource(context);
     if (scenario == 148U || scenario == 149U)

@@ -12,6 +12,7 @@ LWIP_DHCP = ['ThirdParty/lwip/src/' + name for name in
              ('core/udp.c', 'core/ipv4/dhcp.c', 'core/ipv4/acd.c')]
 LWIP_TCP = ['ThirdParty/lwip/src/core/' + name + '.c' for name in ('tcp', 'tcp_in', 'tcp_out')]
 TRANSPORT = ['Platform/Ethernet/' + name + '.c' for name in ('eth_udp', 'eth_tcp', 'eth_transport')]
+UDP_VIDEO = ['Platform/Ethernet/eth_udp_tx.c', 'CM7/Service/Ethernet/eth_udp_video.c']
 BENCH = ['Tests/Ethernet/e5_protocol.c', 'Tests/Ethernet/e5_bench.c']
 BOARD = ['Tests/Ethernet/eth_test_board.c']
 CLOCK = ['Platform/Ethernet/eth_lwip_time.c', 'CM7/Platform/platform_time.c']

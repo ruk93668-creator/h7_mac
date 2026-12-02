@@ -1,0 +1,4126 @@
+{
+  "status": "PASS",
+  "scope": "software",
+  "branch": "codex/ethernet-udp-video-u1-c",
+  "base_commit": "8d77d085be431e57960adc29d93cedc8f689156e",
+  "base_parent": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+  "production_commit": "d329365e3fbaeccc860223330ec01e8cf09435e8",
+  "inputs_sha256": {
+    "CM7/ApplicationV3/Services/Network/network_service.c": "0d300dfe965d2fb36a4a8505dc4e461017c70df4cc97b16a7bf096d5351103df",
+    "CM7/ApplicationV3/Services/Network/network_service.h": "a4f34e0a09a78091b3037670125be2704eb47691f788a21448a4f76b6dafc62a",
+    "CM7/Service/Ethernet/eth_udp_video.c": "b53f740d5a049acb744f199a9e975afc75b760d6ad234263978db3d974794dbb",
+    "CM7/Service/Ethernet/eth_udp_video.h": "f7bdc2860637c452fe97bbba1d80db239a74070288c5f77d965d3438ecc5d38a",
+    "MDK-ARM/h7_mac.uvprojx": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+    "Platform/Ethernet/eth_udp_tx.c": "f113e53994e78afd4edaa1536dc5d325eddbd0f93d0250e15404fdef2f4dcbf4",
+    "Platform/Ethernet/eth_udp_tx.h": "fee2075ff24f9cf414001a2d36e749f08c5e1de3c576e2875d84bb4439b87988",
+    "Tests/ApplicationV3/network_fixture.c": "d058eaa269eab3ebe8e9236eeb66a2ff489e3859a6d852f40e6cdd71d35b4656",
+    "Tests/ApplicationV3/run_tests.py": "8624328de6e4ee50f76a0c59723356352bcc88404add54b5db592c482273c1ea",
+    "Tests/ApplicationV3/startup_test.c": "6a2482c383b002f6c7cc910ff1dfc71fa1edb266fbf6c0aa2d87cdb8ac5b5d00",
+    "Tests/Ethernet/UdpVideo/test_udp_video_receiver.py": "282e762235f058ca9692b0466fbb806d1319dbd125a6b93029f3f0d86ba6ecc4",
+    "Tests/Ethernet/UdpVideo/udp_video_receiver.py": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+    "Tests/Ethernet/e4_sources.py": "5e8f8d890a9308c91f42e1bde1ebe5ce91b3dbc6272c4a39747423d589099c13"
+  },
+  "app_v3_production": {
+    "run_directory": "u1c_app_v3_final_20261202_135539_702158",
+    "results": {
+      "file": "results.json",
+      "sha256": "d6b151258a9b40bff67a77b9c2bded261c3877c21a5ee8e87743f9d815c7234e"
+    },
+    "commands": {
+      "file": "commands.json",
+      "sha256": "35bba457069f3fcc5bef1073b3b64ff62ded097cd023434359098987a08cd74b"
+    },
+    "cases_by_optimization": {
+      "O0": 129,
+      "O2": 129
+    },
+    "new_scenarios": {
+      "159": "短帧、1364/1365 B、多片、字节序、标志位、原始时间戳、CRC",
+      "160": "61440 B / 46 片、末片 60 B，真实 C 出口乱序重组后逐字节比较",
+      "161": "预置 Frame ID 临界值，生产代码从 0xFFFFFFFF 回绕到 0",
+      "162": "ARP 未解析禁止发送，解析后发送，Link Down 中断当前帧后恢复",
+      "163": "DHCP 和视频各占一个 PCB，同网段换址重新解析，跨网段故障退休",
+      "164": "在途视频 RESTART 到 DHCP + Echo，核对 UDP Echo 回包及后继 STOP",
+      "165": "真实 PBUF_RAM 耗尽，恢复后重试原分片，释放全部池引用",
+      "166": "模拟 TX Ring Busy，同偏移仅重试一次，连续忙丢帧并归还",
+      "167": "250 ms 租约到期取消剩余片，后继帧继续",
+      "168": "三次 MDIO 故障，自动 STOP 后按原 DHCP 和视频对端配置恢复",
+      "169": "60 秒虚拟时钟，30 帧、60 个数据报，PCB/PBUF/Lease 回收",
+      "170": "非法 JPEG 长度、超 1392 B 和 PCB 池耗尽，失败不遗留资源",
+      "171": "显式 STOP 中断正在发送的帧，取消余片、归还 Token、退休资源"
+    },
+    "counted_c_assertions": {
+      "O0": 2055,
+      "O2": 2055
+    },
+    "counted_python_wire_assertions": {
+      "O0": 3,
+      "O2": 3
+    },
+    "cases": [
+      {
+        "optimization": "O0",
+        "id": 0,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 1,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 2,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 3,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 4,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 5,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 6,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 7,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 8,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 9,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 10,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 11,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 12,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 13,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 14,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 15,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 16,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 17,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 18,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 19,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 20,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 21,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 22,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 23,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 28,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 29,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 38,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 39,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 40,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 41,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 42,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 43,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 44,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 45,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 46,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 47,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 48,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O0",
+        "id": 49,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 50,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [
+          [
+            11,
+            5,
+            4294967287,
+            4294967287,
+            1,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "optimization": "O0",
+        "id": 51,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [
+          [
+            11,
+            5,
+            4294967288,
+            4294967288,
+            2,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "optimization": "O0",
+        "id": 52,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 63,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 64,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 65,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 66,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 67,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 68,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 69,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 70,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 71,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 72,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 73,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 74,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 88,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 89,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 90,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 91,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 92,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 93,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 94,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 95,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 104,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 105,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 106,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 107,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 108,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 109,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 110,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 111,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 112,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 113,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 114,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 115,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 116,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 117,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 118,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [
+          [
+            1,
+            2,
+            2,
+            5,
+            1,
+            1,
+            0,
+            82000
+          ]
+        ]
+      },
+      {
+        "optimization": "O0",
+        "id": 119,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 120,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 121,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 122,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 123,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 124,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 125,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 126,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 127,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 128,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "jpeg_crc": {
+          "pass": true,
+          "hardware": "NOT_RUN",
+          "sequence": 1,
+          "fifo_tail_bytes": 4,
+          "private_address": "0x24020000",
+          "expected_crc32": "0582F333",
+          "wire_header_crc32": "0582F333",
+          "stages": {
+            "camera_fifo": {
+              "length": 5294,
+              "crc32": "0582F333"
+            },
+            "axi_private": {
+              "length": 5294,
+              "crc32": "0582F333"
+            },
+            "tcp_application_ring": {
+              "length": 5294,
+              "crc32": "0582F333"
+            },
+            "simulated_pc_receiver": {
+              "length": 5294,
+              "crc32": "0582F333"
+            }
+          }
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 129,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 130,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 131,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 132,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 133,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 134,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 135,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 136,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 137,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 138,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 139,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 140,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 141,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 142,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 143,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 144,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 145,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 146,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 147,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 148,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 149,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 150,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 151,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 152,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 153,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 154,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 155,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 156,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 157,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 158,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O0",
+        "id": 159,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 132,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 4,
+          "frames_dropped": 0,
+          "datagrams_sent": 8,
+          "bytes_sent": 7070,
+          "wire_datagrams": 8,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 160,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 128,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 1,
+          "frames_dropped": 0,
+          "datagrams_sent": 46,
+          "bytes_sent": 62728,
+          "wire_datagrams": 46,
+          "tx_no_memory": 0
+        },
+        "receiver_reassembly": {
+          "pass": true,
+          "assertions": 3,
+          "datagrams": 46,
+          "jpeg_matches": true
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 161,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 83,
+        "udp_video": {
+          "heap_peak": 128,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 2,
+          "frames_dropped": 0,
+          "datagrams_sent": 2,
+          "bytes_sent": 96,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 162,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 297,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 1,
+          "frames_dropped": 1,
+          "datagrams_sent": 3,
+          "bytes_sent": 2832,
+          "wire_datagrams": 3,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 163,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 63,
+        "udp_video": {
+          "heap_peak": 536,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 2,
+          "tx_busy": 0,
+          "frames_sent": 2,
+          "frames_dropped": 0,
+          "datagrams_sent": 2,
+          "bytes_sent": 96,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 164,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 36,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 2,
+          "tx_busy": 0,
+          "frames_sent": 0,
+          "frames_dropped": 1,
+          "datagrams_sent": 2,
+          "bytes_sent": 2784,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 165,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 63,
+        "udp_video": {
+          "heap_peak": 12096,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 1,
+          "frames_dropped": 0,
+          "datagrams_sent": 1,
+          "bytes_sent": 1392,
+          "wire_datagrams": 1,
+          "tx_no_memory": 1
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 166,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 85,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 3,
+          "frames_sent": 1,
+          "frames_dropped": 1,
+          "datagrams_sent": 2,
+          "bytes_sent": 1421,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 167,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 77,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 1,
+          "frames_dropped": 1,
+          "datagrams_sent": 3,
+          "bytes_sent": 2832,
+          "wire_datagrams": 3,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 168,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 93,
+        "udp_video": {
+          "heap_peak": 536,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 2,
+          "tx_busy": 0,
+          "frames_sent": 2,
+          "frames_dropped": 0,
+          "datagrams_sent": 2,
+          "bytes_sent": 96,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 169,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 900,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 30,
+          "frames_dropped": 0,
+          "datagrams_sent": 60,
+          "bytes_sent": 61680,
+          "wire_datagrams": 60,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 170,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 42,
+        "udp_video": {
+          "heap_peak": 0,
+          "pbuf_pool_peak": 0,
+          "udp_pcb_peak": 2,
+          "tx_busy": 0,
+          "frames_sent": 0,
+          "frames_dropped": 0,
+          "datagrams_sent": 0,
+          "bytes_sent": 0,
+          "wire_datagrams": 0,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O0",
+        "id": 171,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 56,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 0,
+          "frames_dropped": 1,
+          "datagrams_sent": 2,
+          "bytes_sent": 2784,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 0,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 1,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 2,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 3,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 4,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 5,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 6,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 7,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 8,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 9,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 10,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 11,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 12,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 13,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 14,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 15,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 16,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 17,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 18,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 19,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 20,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 21,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 22,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 23,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 28,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 29,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 38,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 39,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 40,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 41,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 42,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 43,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 44,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 45,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 46,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 47,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 48,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null
+      },
+      {
+        "optimization": "O2",
+        "id": 49,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 50,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [
+          [
+            11,
+            5,
+            4294967287,
+            4294967287,
+            1,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "optimization": "O2",
+        "id": 51,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [
+          [
+            11,
+            5,
+            4294967288,
+            4294967288,
+            2,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "optimization": "O2",
+        "id": 52,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 63,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 64,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 65,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 66,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 67,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 68,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 69,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 70,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 71,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 72,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 73,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 74,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 88,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 89,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 90,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 91,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 92,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 93,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 94,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 95,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 104,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 105,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 106,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 107,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 108,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 109,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 110,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 111,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 112,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 113,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 114,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 115,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 116,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 117,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 118,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [
+          [
+            1,
+            2,
+            2,
+            5,
+            1,
+            1,
+            0,
+            82000
+          ]
+        ]
+      },
+      {
+        "optimization": "O2",
+        "id": 119,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 120,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 121,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 122,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 123,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 124,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 125,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 126,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 127,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 128,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "jpeg_crc": {
+          "pass": true,
+          "hardware": "NOT_RUN",
+          "sequence": 1,
+          "fifo_tail_bytes": 4,
+          "private_address": "0x24020000",
+          "expected_crc32": "0582F333",
+          "wire_header_crc32": "0582F333",
+          "stages": {
+            "camera_fifo": {
+              "length": 5294,
+              "crc32": "0582F333"
+            },
+            "axi_private": {
+              "length": 5294,
+              "crc32": "0582F333"
+            },
+            "tcp_application_ring": {
+              "length": 5294,
+              "crc32": "0582F333"
+            },
+            "simulated_pc_receiver": {
+              "length": 5294,
+              "crc32": "0582F333"
+            }
+          }
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 129,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 130,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 131,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 132,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 133,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 134,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 135,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 136,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 137,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 138,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 139,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 140,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 141,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 142,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 143,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 144,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 145,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 146,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 147,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 148,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 149,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 150,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 151,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 152,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 153,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 154,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 155,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 156,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 157,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 158,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": []
+      },
+      {
+        "optimization": "O2",
+        "id": 159,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 132,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 4,
+          "frames_dropped": 0,
+          "datagrams_sent": 8,
+          "bytes_sent": 7070,
+          "wire_datagrams": 8,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 160,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 128,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 1,
+          "frames_dropped": 0,
+          "datagrams_sent": 46,
+          "bytes_sent": 62728,
+          "wire_datagrams": 46,
+          "tx_no_memory": 0
+        },
+        "receiver_reassembly": {
+          "pass": true,
+          "assertions": 3,
+          "datagrams": 46,
+          "jpeg_matches": true
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 161,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 83,
+        "udp_video": {
+          "heap_peak": 128,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 2,
+          "frames_dropped": 0,
+          "datagrams_sent": 2,
+          "bytes_sent": 96,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 162,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 297,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 1,
+          "frames_dropped": 1,
+          "datagrams_sent": 3,
+          "bytes_sent": 2832,
+          "wire_datagrams": 3,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 163,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 63,
+        "udp_video": {
+          "heap_peak": 536,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 2,
+          "tx_busy": 0,
+          "frames_sent": 2,
+          "frames_dropped": 0,
+          "datagrams_sent": 2,
+          "bytes_sent": 96,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 164,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 36,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 2,
+          "tx_busy": 0,
+          "frames_sent": 0,
+          "frames_dropped": 1,
+          "datagrams_sent": 2,
+          "bytes_sent": 2784,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 165,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 63,
+        "udp_video": {
+          "heap_peak": 12096,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 1,
+          "frames_dropped": 0,
+          "datagrams_sent": 1,
+          "bytes_sent": 1392,
+          "wire_datagrams": 1,
+          "tx_no_memory": 1
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 166,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 85,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 3,
+          "frames_sent": 1,
+          "frames_dropped": 1,
+          "datagrams_sent": 2,
+          "bytes_sent": 1421,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 167,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 77,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 1,
+          "frames_dropped": 1,
+          "datagrams_sent": 3,
+          "bytes_sent": 2832,
+          "wire_datagrams": 3,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 168,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 93,
+        "udp_video": {
+          "heap_peak": 536,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 2,
+          "tx_busy": 0,
+          "frames_sent": 2,
+          "frames_dropped": 0,
+          "datagrams_sent": 2,
+          "bytes_sent": 96,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 169,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 900,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 30,
+          "frames_dropped": 0,
+          "datagrams_sent": 60,
+          "bytes_sent": 61680,
+          "wire_datagrams": 60,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 170,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 42,
+        "udp_video": {
+          "heap_peak": 0,
+          "pbuf_pool_peak": 0,
+          "udp_pcb_peak": 2,
+          "tx_busy": 0,
+          "frames_sent": 0,
+          "frames_dropped": 0,
+          "datagrams_sent": 0,
+          "bytes_sent": 0,
+          "wire_datagrams": 0,
+          "tx_no_memory": 0
+        }
+      },
+      {
+        "optimization": "O2",
+        "id": 171,
+        "pass": true,
+        "return": 0,
+        "failure_line": 0,
+        "error": null,
+        "trace": [],
+        "assertions": 56,
+        "udp_video": {
+          "heap_peak": 1472,
+          "pbuf_pool_peak": 1,
+          "udp_pcb_peak": 1,
+          "tx_busy": 0,
+          "frames_sent": 0,
+          "frames_dropped": 1,
+          "datagrams_sent": 2,
+          "bytes_sent": 2784,
+          "wire_datagrams": 2,
+          "tx_no_memory": 0
+        }
+      }
+    ],
+    "earlier_runs": [
+      {
+        "run_directory": "u1c_app_v3_20261130_200941_610765",
+        "results": {
+          "file": "results.json",
+          "sha256": "c651205c5f076bce0ef0b04d58edef62b39636efef49a6d08252afa754539751"
+        },
+        "cases": 256,
+        "passed": 252,
+        "failed_rows": [
+          {
+            "optimization": "O0",
+            "id": 163,
+            "pass": false,
+            "return": 4509,
+            "failure_line": 4509,
+            "error": null,
+            "trace": [],
+            "assertions": 34,
+            "udp_video": {
+              "heap_peak": 468,
+              "pbuf_pool_peak": 1,
+              "udp_pcb_peak": 2,
+              "tx_busy": 0,
+              "frames_sent": 1,
+              "frames_dropped": 0,
+              "datagrams_sent": 1,
+              "bytes_sent": 48,
+              "wire_datagrams": 1,
+              "tx_no_memory": 0
+            }
+          },
+          {
+            "optimization": "O0",
+            "id": 168,
+            "pass": false,
+            "return": 4629,
+            "failure_line": 4629,
+            "error": null,
+            "trace": [],
+            "assertions": 32,
+            "udp_video": {
+              "heap_peak": 468,
+              "pbuf_pool_peak": 1,
+              "udp_pcb_peak": 2,
+              "tx_busy": 0,
+              "frames_sent": 1,
+              "frames_dropped": 0,
+              "datagrams_sent": 1,
+              "bytes_sent": 48,
+              "wire_datagrams": 1,
+              "tx_no_memory": 0
+            }
+          },
+          {
+            "optimization": "O2",
+            "id": 163,
+            "pass": false,
+            "return": 4509,
+            "failure_line": 4509,
+            "error": null,
+            "trace": [],
+            "assertions": 34,
+            "udp_video": {
+              "heap_peak": 468,
+              "pbuf_pool_peak": 1,
+              "udp_pcb_peak": 2,
+              "tx_busy": 0,
+              "frames_sent": 1,
+              "frames_dropped": 0,
+              "datagrams_sent": 1,
+              "bytes_sent": 48,
+              "wire_datagrams": 1,
+              "tx_no_memory": 0
+            }
+          },
+          {
+            "optimization": "O2",
+            "id": 168,
+            "pass": false,
+            "return": 4629,
+            "failure_line": 4629,
+            "error": null,
+            "trace": [],
+            "assertions": 32,
+            "udp_video": {
+              "heap_peak": 468,
+              "pbuf_pool_peak": 1,
+              "udp_pcb_peak": 2,
+              "tx_busy": 0,
+              "frames_sent": 1,
+              "frames_dropped": 0,
+              "datagrams_sent": 1,
+              "bytes_sent": 48,
+              "wire_datagrams": 1,
+              "tx_no_memory": 0
+            }
+          }
+        ],
+        "note": "163 and 168 drove Network without the Camera cancellation/return handshake. Schedule both real service paths in the fixture and retain the original postconditions."
+      },
+      {
+        "run_directory": "u1c_app_v3_verify_20261130_201502_979341",
+        "results": {
+          "file": "results.json",
+          "sha256": "7875d7ac7982037e417cf013470ca0e47d6c1ab8dbd856f0868f67497d317dd6"
+        },
+        "cases": 256,
+        "passed": 256,
+        "failed_rows": [],
+        "note": "First corrected full pass including DHCP Echo wire coverage, before the C-to-PC reassembly check."
+      },
+      {
+        "run_directory": "u1c_app_v3_delivery_20261202_135001_359975",
+        "results": {
+          "file": "results.json",
+          "sha256": "b2c2e5aa06fc8460626cf31c6bf988574a9ee9429774140cb2f204a9f06d6e70"
+        },
+        "cases": 256,
+        "passed": 256,
+        "failed_rows": [],
+        "note": "C-to-PC maximum JPEG reassembly passed before the explicit in-flight STOP scenario was added."
+      },
+      {
+        "run_directory": "u1c_app_v3_final_20261202_135236_300416",
+        "results": {
+          "file": "results.json",
+          "sha256": "30c20830654c32d6af51c51e525866ed4b88806a8d715e37f062ce75c537463c"
+        },
+        "cases": 258,
+        "passed": 256,
+        "failed_rows": [
+          {
+            "optimization": "O0",
+            "id": 171,
+            "pass": false,
+            "return": 4749,
+            "failure_line": 4749,
+            "error": null,
+            "trace": [],
+            "assertions": 27,
+            "udp_video": {
+              "heap_peak": 1472,
+              "pbuf_pool_peak": 1,
+              "udp_pcb_peak": 1,
+              "tx_busy": 0,
+              "frames_sent": 0,
+              "frames_dropped": 0,
+              "datagrams_sent": 2,
+              "bytes_sent": 2784,
+              "wire_datagrams": 4,
+              "tx_no_memory": 0
+            }
+          },
+          {
+            "optimization": "O2",
+            "id": 171,
+            "pass": false,
+            "return": 4749,
+            "failure_line": 4749,
+            "error": null,
+            "trace": [],
+            "assertions": 27,
+            "udp_video": {
+              "heap_peak": 1472,
+              "pbuf_pool_peak": 1,
+              "udp_pcb_peak": 1,
+              "tx_busy": 0,
+              "frames_sent": 0,
+              "frames_dropped": 0,
+              "datagrams_sent": 2,
+              "bytes_sent": 2784,
+              "wire_datagrams": 4,
+              "tx_no_memory": 0
+            }
+          }
+        ],
+        "note": "The first 171 fixture tick advanced the send window before STOP. Sampling in the same tick preserved two outstanding fragments."
+      },
+      {
+        "run_directory": "u1c_app_v3_final_20261202_135318_942954",
+        "results": {
+          "file": "results.json",
+          "sha256": "cf399543f395b8bacd5d23eaef0af8c59a638f787be623d7ee137799ce3aec75"
+        },
+        "cases": 258,
+        "passed": 258,
+        "failed_rows": [],
+        "note": "Explicit in-flight STOP passed before adding PCB-exhaustion assertions."
+      }
+    ]
+  },
+  "receiver": {
+    "tests": 17,
+    "checks": 204,
+    "checks_by_test": {
+      "test_cli_saves_exact_bytes_when_fake_socket_yields_one_frame": 4,
+      "test_conflicting_duplicate_discards_entire_frame": 6,
+      "test_crc_mismatch_never_yields_jpeg": 4,
+      "test_exact_header_byte_order_and_crc_vector": 3,
+      "test_frame_id_wrap_with_interleaved_fragments": 3,
+      "test_identical_fragment_and_completed_replay": 7,
+      "test_invalid_envelope_offsets_lengths_and_flags": 34,
+      "test_metadata_including_frame_length_conflict": 9,
+      "test_missing_fragment_times_out_even_with_duplicates": 6,
+      "test_one_source_only_and_relock_after_idle": 8,
+      "test_replays_stay_rejected_while_one_source_remains_active": 4,
+      "test_reverse_maximum_frame_reassembles_all_46_fragments": 94,
+      "test_single_fragment": 4,
+      "test_single_fragment_at_boundary": 3,
+      "test_third_frame_evicts_oldest_unfinished_slot": 6,
+      "test_two_fragments_one_byte_tail": 5,
+      "test_two_incomplete_frames_can_finish_in_either_order": 4
+    },
+    "pass": true
+  },
+  "e5": {
+    "status": "PASS",
+    "evidence": {
+      "file": "u1c_e5_host_20261130_200410_243039.log",
+      "sha256": "7ce98d872be26ec0511925324fa1c9003490aa04db7afb2e90a90d5e153d5371"
+    }
+  },
+  "e6": {
+    "status": "PASS",
+    "evidence": {
+      "file": "u1c_e6_host_20261130_200341_991558.log",
+      "sha256": "03eb6e9ba1549a10fb87e693f0dd84f1ca2d3ab6f9411bbb0aebb1e7c3d9f7e6"
+    }
+  },
+  "frozen_history": {
+    "evidence": {
+      "file": "u1c_frozen_20261130_200340_187564.json",
+      "sha256": "d0fb70d3b2059c6de8d93f79cb0fd4ba228d11ca242e11622b3ba98dfaa72aa9"
+    },
+    "results": {
+      "status": "PASS",
+      "baseline": "37f0e40cdcbe531518c2ecb03bed63f532904af7",
+      "u0": {
+        "status": "PASS",
+        "tests": 21,
+        "passed_cases": [
+          "dri_and_rst_are_detected_independently (test_protocol.JpegMarkerTests.test_dri_and_rst_are_detected_independently)",
+          "misplaced_restart_and_duplicate_table_rejected (test_protocol.JpegMarkerTests.test_misplaced_restart_and_duplicate_table_rejected)",
+          "missing_eoi_and_oversized_segment_rejected (test_protocol.JpegMarkerTests.test_missing_eoi_and_oversized_segment_rejected)",
+          "mutated_huffman_symbol_same_counts_and_length_fails (test_protocol.JpegMarkerTests.test_mutated_huffman_symbol_same_counts_and_length_fails)",
+          "profile_recognizes_sampling_and_byte_stuffing (test_protocol.JpegMarkerTests.test_profile_recognizes_sampling_and_byte_stuffing)",
+          "quantizer_precision_16_is_recorded_but_rejected (test_protocol.JpegMarkerTests.test_quantizer_precision_16_is_recorded_but_rejected)",
+          "rfc_vectors_are_complete (test_protocol.JpegMarkerTests.test_rfc_vectors_are_complete)",
+          "second_scan_rejected (test_protocol.JpegMarkerTests.test_second_scan_rejected)",
+          "sos_selector_order_and_progressive_mode_rejected (test_protocol.JpegMarkerTests.test_sos_selector_order_and_progressive_mode_rejected)",
+          "zigzag_has_correct_endpoints_and_all_coefficients (test_protocol.JpegMarkerTests.test_zigzag_has_correct_endpoints_and_all_coefficients)",
+          "audit_parser_checks_multipart_not_bare_jpeg (test_protocol.RtpEnvelopeTests.test_audit_parser_checks_multipart_not_bare_jpeg)",
+          "clock_at_90khz_with_wrapping_source_and_rtp (test_protocol.RtpEnvelopeTests.test_clock_at_90khz_with_wrapping_source_and_rtp)",
+          "committed_h4_analysis_has_all_frames_and_full_tables (test_protocol.RtpEnvelopeTests.test_committed_h4_analysis_has_all_frames_and_full_tables)",
+          "datagram_limit_and_split_boundaries (test_protocol.RtpEnvelopeTests.test_datagram_limit_and_split_boundaries)",
+          "header_network_byte_order_marker_and_wrap (test_protocol.RtpEnvelopeTests.test_header_network_byte_order_marker_and_wrap)",
+          "invalid_q_mbz_precision_length_and_offset (test_protocol.RtpEnvelopeTests.test_invalid_q_mbz_precision_length_and_offset)",
+          "missing_first_middle_final_and_duplicate_conflict_drop_frame (test_protocol.RtpEnvelopeTests.test_missing_first_middle_final_and_duplicate_conflict_drop_frame)",
+          "overlap_mixed_source_marker_early_and_sequence_gap (test_protocol.RtpEnvelopeTests.test_overlap_mixed_source_marker_early_and_sequence_gap)",
+          "reconstructed_jpeg_markers_are_canonical (test_protocol.RtpEnvelopeTests.test_reconstructed_jpeg_markers_are_canonical)",
+          "reordered_and_exact_duplicate_are_accepted (test_protocol.RtpEnvelopeTests.test_reordered_and_exact_duplicate_are_accepted)",
+          "zero_or_excessive_size_and_bad_type_rejected (test_protocol.RtpEnvelopeTests.test_zero_or_excessive_size_and_bad_type_rejected)"
+        ]
+      },
+      "r1": {
+        "status": "PASS",
+        "tests": 26,
+        "assertions": 570,
+        "assertions_by_case": {
+          "test_r1.CapacityTests.test_complete_frame_at_capacity": 20,
+          "test_r1.CapacityTests.test_frozen_h4_extents": 301,
+          "test_r1.CapacityTests.test_h4_60815_accepted_and_60816_rejected": 6,
+          "test_r1.CapacityTests.test_invalid_marker_eoi_and_truncation": 11,
+          "test_r1.CapacityTests.test_size_arithmetic_cannot_wrap_or_accept_empty_extent": 7,
+          "test_r1.ControlTests.test_fixed_value_copy_and_command_identity": 4,
+          "test_r1.ControlTests.test_ipv4_and_mask_policy_before_arp": 18,
+          "test_r1.ControlTests.test_legacy_argument_and_queue_order": 8,
+          "test_r1.ControlTests.test_reject_payload_version_size_flags_and_conflicts": 16,
+          "test_r1.ControlTests.test_session_entropy_and_new_ssrc": 5,
+          "test_r1.LifecycleTests.test_address_or_mask_change_revalidates_subnet": 12,
+          "test_r1.LifecycleTests.test_arp_wait_no_frames_then_success": 7,
+          "test_r1.LifecycleTests.test_completed_frame_releases_pin_and_keeps_owning_datagram": 9,
+          "test_r1.LifecycleTests.test_dhcp_plus_rtp_consumes_two_slots": 8,
+          "test_r1.LifecycleTests.test_fault_holds_uncertain_resources_and_explicit_stop_retries": 13,
+          "test_r1.LifecycleTests.test_invalid_restart_does_not_stop_running_mode": 4,
+          "test_r1.LifecycleTests.test_link_loss_then_new_session_only_after_retirement": 11,
+          "test_r1.LifecycleTests.test_local_send_failure_and_release_once": 9,
+          "test_r1.LifecycleTests.test_mac_hard_stop_error_blocks_restart_until_retry": 12,
+          "test_r1.LifecycleTests.test_mode_matrix_and_tcp_control": 23,
+          "test_r1.LifecycleTests.test_resolved_cache_loss_and_busy_retry": 14,
+          "test_r1.LifecycleTests.test_static_pcb_failure_followed_by_explicit_retry": 6,
+          "test_r1.LifecycleTests.test_stop_cancels_deferred_recovery_and_repeated_stop_is_safe": 9,
+          "test_r1.LifecycleTests.test_timeout_and_arp_cancellation": 12,
+          "test_r1.LifecycleTests.test_udp_allocation_failure_rolls_back_only_owned_resources": 7,
+          "test_r1.LifecycleTests.test_value_copy_netif_ownership_and_ordered_restart": 18
+        }
+      },
+      "r1_gate": {
+        "tests": 26,
+        "assertions": 570,
+        "require_frozen_per_case": true
+      },
+      "r11": {
+        "status": "PASS",
+        "tests": 11,
+        "assertions": 102,
+        "assertion_fingerprint_sha256": "4ef923987dcb229f71426f6f5db78ddc7ea0ba1f13d69436bc65a0c5aa02e214",
+        "test_source_sha256": "1cc23bb5ceb10bec476978cab740f3888da4e3b919ec12a4549f67b9186e357d",
+        "assertions_by_case": {
+          "test_r11.FramePathTests.test_offer_timestamp_reaches_rtp_after_copy_and_return": 11,
+          "test_r11.FramePathTests.test_pause_after_copy_discards_candidate_and_drains_cancellation": 10,
+          "test_r11.FramePathTests.test_pause_late_offer_must_return_before_resume": 12,
+          "test_r11.FramePathTests.test_pause_preserves_pin_until_release_and_stop_has_no_implicit_resume": 9,
+          "test_r11.FramePathTests.test_profile_rejects_matching_size_and_offsets_with_wrong_markers": 4,
+          "test_r11.FramePathTests.test_wait_then_activate_without_stop_latch": 4,
+          "test_r11.TransportTests.test_existing_pending_arp_is_joined_then_lwip_retries": 3,
+          "test_r11.TransportTests.test_explicit_stop_cancels_snapshot_after_retirement": 3,
+          "test_r11.TransportTests.test_poll_and_scheduler_gap_never_create_arp_retries": 5,
+          "test_r11.TransportTests.test_recovery_snapshot_survives_retire_and_new_epoch_uses_new_seed": 8,
+          "test_r11.TransportTests.test_tcp_5004_connect_and_close_only_in_ready_echo": 33
+        }
+      },
+      "r11_gate": {
+        "tests": 11,
+        "assertions": 102,
+        "assertion_fingerprint_sha256": "4ef923987dcb229f71426f6f5db78ddc7ea0ba1f13d69436bc65a0c5aa02e214",
+        "test_source_sha256": "1cc23bb5ceb10bec476978cab740f3888da4e3b919ec12a4549f67b9186e357d"
+      },
+      "historical_h4_profile1": {
+        "status": "PASS",
+        "frames": 100,
+        "scan_bytes_min": 8053,
+        "scan_bytes_max": 11465,
+        "pcap_sha256": "cedb850db5d17e737db6b43b0b5908a26ff87448cd1adbc44282b4057dbdc05b",
+        "frame_sha256_in_order": [
+          "57d3fcb2d6504ab495db5e7d9865cb10e58b8c34a274ea183e6ff30820ad6c8d",
+          "762c25f7d20b48ce07da12c0c774e56bc6e0e0da023779f75ad8a39cb9045cf3",
+          "29d0a920fc86c72d0f15a18eee9f5059cdc9e8d04c0553774366d4389e2b383e",
+          "39db2c893469b3c4f57deb80f6f25e7754e23109c086a5d35781373531938a4c",
+          "b7cc3ff3dfbcaa6ffbafa8d0bdf37b4a6765ae339f23b8a271302fb1b83e5886",
+          "0691c7202f11d44cd55001d6de17afda3fb200e15a3014cffc36fcddd0480b19",
+          "8ad36d99d58d209dad055af21cda3cb7c18987fd1cbdacb0b96faac0a4f4e6e2",
+          "845443c70ee34426adb69a58c7542e137dbaf0d9adfde217d4e7ff06cce14baa",
+          "9696c6623acd8941d51eb83aec4395fa1cbf29d239dfc622d1a6c3d6c41713d7",
+          "25bfe36015f128cba86b492180d20613a270314bf3fbf1d9c95e4ec6ebfdf855",
+          "9569c3e548201a757dff68a99e7f5de12dee64ac777f14ee902f4265f3ce4ce4",
+          "854e566d1d08385bdeb16d7babbf2713101f3ce68a489238c6a444d7d8c05314",
+          "1c843a065eae56feb68dc780bb4ff23afb89009bac4cbac15e43941495d79609",
+          "b55e556a315a7a89e8bb73c20a018545dbe6c9879c01783a3a7d0ffa3130aa24",
+          "20e5264ec69295d4719c3b7a68529f31b41561aed2043a5c45af31acd85a0142",
+          "a071419cdbd071231fa99a1739a0b2c806d48b849de180f15c4e92be98307384",
+          "e7fd0209d9c86f9adc492be4a299686c0105bf497ba7cca49ef31190531dd457",
+          "53ff328433e9ae803b3483879b44f5c53015ad3275171df1a515005a066f723a",
+          "9f85702ed03cee91dd98f02d5f7b7d90e00a523b102ed3215f5551505ab09ed4",
+          "e7b6faa8f9e7d4309749ceba5c4bfa99f72af9f3e516aac07daf659745d32884",
+          "00869edfb3ee58bd3c41179acfeaf2f6c7eedfc6c113b8e0bb2ab31a8b90d6d3",
+          "05f7ea580146418d35576cc6bb34df9ab23d52ae516942653df727108234734d",
+          "d24ebdc8cb2369e7ac4065373a583382d6b65e5338b0b086a29b14457b6fea5f",
+          "f405db62536d5d5e04a143c8863add663cf44465796638ca91cbc2a9618b58ca",
+          "fcbb7be0a7597a56d57c5123fd83cd315e72888f8e082a3d238064b694fd694b",
+          "8e1ee83dbf7b10ccb92002bfc4699b3cf5c2bb33cc253347e8b9f141bd5d2c05",
+          "53e96c6d3e85032e53819baf8ca2bfa96e5c6c0209493456701583ce24a7619c",
+          "1a68b991613fc7ebeff7e9814239f776931623ec28648ea5f8b8c78e78f1d0c9",
+          "fe474f358a8f63c0dca6f88fcaad437e38d6b35dfcab6bc39af21f8cbb01b152",
+          "5d002e94dd8fd244f18e9a1ea69d65a025664b49462b166b18a60a3b167705e3",
+          "84928ecc78901c6a2c18e146ccf41a6c2e666977b7a817055e6dd70a006b4bf0",
+          "318bc911661ea6c7c1febc5db74e875661bf034640df4babdd877c6c395677ea",
+          "5bfdfb8d98b679bb5efc20281976ad55c60fd4f49266c36a2970aaf46d514755",
+          "9ed6a48be1c0eecb1da4363d89997fd92213e964f093fbf82ed22e985775ce4d",
+          "9bc5bb9a2ea92d941d39320f68bac15e48771ef7bcbe5ac23f6854f6c70a9c42",
+          "a2bde55bab130ed6b31fe6d6670129b77ac6dd2536d9eea15343ac1e4def5414",
+          "749c59d3719fa05254f01915d14bd841b22629cf616173d9478cecdae95a04e4",
+          "dfc85b79cbea38451b4c6b0375811637c8f4b9a5e4ed8466c0159c104d620ef6",
+          "bb8c647e46c257cb1f8acd0522708fc9639711ea4ee6e4a5c92ca660c20acae9",
+          "2c7ff73a7f1cd01e08b39ea96459886dd85b5fc87730de122111138bc0fa6a4a",
+          "b087d56efeb6d59e435c221db5d90ccd4af9310ed17f4db7628d97108c3ab8da",
+          "522e1ff570af4b7d3f1069990491b92302ed62145960ca9429e6f20452967563",
+          "caa8755c925e920d4151be3600be369fbe07b0334d52e1fc0e40f19c8298623c",
+          "31b0a9dfcdab198e6d04fbe65bb8c20b92b1d8c4ef66cba97f5c63fad28eebf6",
+          "82a6985bd43d8b50b76e277a38c3cbb5dc68cb05e581da26e62fc3b9eb9111de",
+          "4207e44e319242af6cf0a53eda92e471353017860a2292bcdc9ade3c2b4a1060",
+          "f45108c59cf6d2cd905c23f68d412885a73540327257993d2291fbf8407215c4",
+          "a8dccdcd0f3c119cc3d7df8f0dec57bbf3d3e4c95e0577d10bde3d0cd73e79ad",
+          "9c15ad7a41aa803d3db4997ccd98536be4e3db624241715ebece98b3176e6f8d",
+          "d0f0829be0d607872f98fa90be2807ea5fd152d37441ec7eaec0f2639499d088",
+          "d2481756d422a2fdad4b901a2bc888f8b8804d3988814b6f3b07c42fe236ca68",
+          "c7ab5a25e6543ef971c012cc1874575aad72259ea1b8be697f49eec34ee9082d",
+          "14b8179f7ea5c13a76e87da40fc2931a0ed2ea225e0eaa4d094ebefd86bf7c1c",
+          "cbbc020a1e64ab9ae3026955fc2207164bc74614ccd5e6b59d818cc482ac88e7",
+          "d0541a58743759d80010db7d637f5b00f9a0b3dae9e0cf8fbd3c0b38ffa0f4c2",
+          "e414fa0c9407f0a4f41357bd63d567e2d6fa17aa8df9308502a47f7582d04693",
+          "4300679207c03dc849cd4b5a03a1af155447204fd600416a59072b614175689b",
+          "3e2369dcca3bff608cd47935f05a634c20156214bdbe43d71cd8e953b1dba3e8",
+          "bf0a0752eedae13bbcb9b78ee751aa838c0f0e2f6ac1eccfe742ffe25ca3c91f",
+          "239024f785b1b540e18d3ba95796b695d85e1b8a5cbf82cdc9f7d48940bafbee",
+          "69ecbae5e0b0509d52f4eea240ab38ae7039af2034526777dda81f3c28bae6e5",
+          "9fab5ef4c71ec940d8944a57f229fce10aa495cadc5dd7e6f6a058a013001c99",
+          "63339f5306e8c56674e24fde0d56d704c40a51bada528ed2a2d7dbab207644e4",
+          "b32fffcdf2afa0bb211a06dc3c754d459dc9315ef971d654060b69b17930e675",
+          "95f8059ffce1c6de86903399d9001357e5029408de179e91fe366f44364a54be",
+          "fd251ff6e5f6a927c4eecc092ecae2e000f894dd107f57d245a9f2f457d71820",
+          "d94a0255c067d424d10c0877cc1e5d18fd5eb712f9818156e34749c53f70dbdf",
+          "cf1bf0a9c845f3f573130f4a487299e1c07734f4ce03a99d8b3b4ab3eaba293e",
+          "36f93cb6ed9cc82f18196632377f184781bfb91ff6f3e40cfb4c95502ba8bc54",
+          "5f5a333da955b43b01f97b9b4666358af0963e8d0a74de13528655d59dcf8390",
+          "d6dc4e9dad35e24e0b79810d2af61b7838d100d2119c4524133b230e658dcb03",
+          "9a166d6b2530956e243e00a22874f8d17d97e54ab89956d50b01506d0ec5871e",
+          "e6323cf14f3164cdd85f46cf0a09a22e90cf4b3fa0c39066d2867079a610d64b",
+          "2de87441fa49259749ee33e3acd550223d7135a4d1f6359b942313669585edf7",
+          "20e93427aa388e5e5c10c92af693ab5678480e29f51d7ab5b2b2221c1b8c61a5",
+          "f98c1fbd31f249856751ed2ec3dd79e2f9496223d3164f36e07dc5bf963f5afd",
+          "276fd8e752b3ed30670d013fb03112765d26eba092334133fa5035bc020c531e",
+          "f8c65e3ed81b8682b79225178ef2f8ad38011cdf3e011b7ea51526034949442b",
+          "e2403bd40ce12f0f8e888597ba388ba39d508f3d991fe823842bdbbe31a1604e",
+          "aacec4339f0289f005ce27c81724767d70758ef7d4f2c62dde7c2813ed6bad06",
+          "414102613d0f301535f1191036d726f2816c007a919e25c50e743d36e866f9c3",
+          "cfa3d5936724ca1a9f75428d07d1ad8d66f5c4ba1f799d847de5ec916aa05b45",
+          "82f04f86169b8ebef6b1ddc5f3b977bfb029f08ac726747f6c8c3b1cca55e40d",
+          "2d951d96695c240c81549ff8f1e058a08005170e78003e2d863ea6436fec27b1",
+          "8b6a325d95f52c03c023b75503813ff38b3c93ffc37fd85f4d7f26899c0e0588",
+          "1f8c5d9f628067da443f632ee15b5ffafe94e77df399fe9b9b2d52667354d141",
+          "8646e1f4174821de244d62df07f10843e0ffe487c3c2dbe7e7e06e0060675516",
+          "936ff16d0df3bb38e1bcc12355f2805c6e2212efcb4bced293d8ba0a5ddbf2db",
+          "02ea9153bd8333538b787c7f17809fc831c553db2eb42dc895e167bc9c48d532",
+          "78dfddb973738e823b96520ec488a0483c4eee23163e512a9578a2106b18504f",
+          "145f2da3d05402c6266f1b9e84b5eb3f4028c130cb1db8d3a1c1f6d24c3b8a0e",
+          "76dd45561b771e3ec65d63a4dda2bcc1c0d648ab2a73c8ea3e818356a67392a5",
+          "11da9d53440ce4dc214a4731a2e1de041c1cede936364d9bf53327116af361db",
+          "342c068d65fcf1c4b41af8481b69d8e693e1cd328d50753fd8d81c31d23bfd7c",
+          "0aa355ace3f3138832917781693f6fcfdd6375a5a4d3d27d0b053dac9a110f52",
+          "7dd672b256dcd7dc48173b709b9ea8fc4455d817feaf53671bb80f5ca9aeefd5",
+          "75f4c73b200108cc398240f86dfc8cfc62e33ed5c309a5d007021d09e1d0787c",
+          "5e157964dcebbdb9e62601c8ef8904a173aacb66b747734842455bae1be7a749",
+          "0965072515ff58eeec3e281cd39ccf6d9b31b4bd3d69a34350720eda338c5f5f",
+          "661edd3b67e0e44aa9de2225d3cdde614236c913f67a93086b077ab08ee8314b"
+        ]
+      },
+      "new_hardware": "NOT_RUN"
+    }
+  },
+  "build": {
+    "report": {
+      "file": "U1_C_Build.md",
+      "sha256": "9f42d3122481532cd1d64bded94705dd68f36ad223e6e53ba96faf758ab2cbe4"
+    },
+    "results": {
+      "status": "PASS",
+      "baseline_commit": "8d77d085be431e57960adc29d93cedc8f689156e",
+      "compiler": "ARMCC V5.06 update 7 (build 960)",
+      "project": "MDK-ARM/h7_mac.uvprojx",
+      "hardware": "NOT_RUN",
+      "builds": {
+        "baseline": {
+          "cm4": {
+            "target": "h7_mac_CM4",
+            "app_video_mjpeg_mode": null,
+            "base_revision": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+            "input_files": {
+              "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+              "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+              "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4",
+              "MDK-ARM/h7_mac.uvprojx": "995919c792789d1540b421367c527cdfc648795a464e141dc2ea68334b995c08",
+              "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+              "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+              "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+              "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+              "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+            },
+            "production_overlays": {
+              "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+              "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+              "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4"
+            },
+            "inputs_stable": true,
+            "errors": 0,
+            "warnings": 0,
+            "code": 41578,
+            "ro": 20474,
+            "rw": 1040,
+            "zi": 3712,
+            "exit": 0,
+            "artifacts": {
+              "build.log": "3c26a452d82f2456518ccb84d43ea6103378265e0bcd6fccf46c38ae1004dcb7",
+              "h7_mac_CM4.axf": "da76b22506042d587588ce87a42d608182a9d32f1af25708319429a3653e8887",
+              "h7_mac_CM4.build_log.htm": "7d1a5f8802535f8c0a880ade112333d7dfc8fe896f14d3be87dd95cf9aacd014",
+              "h7_mac_CM4.hex": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+              "h7_mac_CM4.htm": "b7d64107a858a62487576584de643912cdf4eda34e951e69dd57a8f96e0a5475",
+              "h7_mac_CM4.map": "32ba3b52b0e43abf9024de43a72b0acfbe479b1106d236c5a8614c5acbd86fa3"
+            },
+            "status": "PASS"
+          },
+          "jpeg": {
+            "target": "h7_mac_CM7",
+            "app_video_mjpeg_mode": 1,
+            "base_revision": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+            "input_files": {
+              "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+              "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+              "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4",
+              "MDK-ARM/h7_mac.uvprojx": "995919c792789d1540b421367c527cdfc648795a464e141dc2ea68334b995c08",
+              "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+              "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+              "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+              "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+              "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+            },
+            "production_overlays": {
+              "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+              "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+              "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4"
+            },
+            "inputs_stable": true,
+            "errors": 0,
+            "warnings": 0,
+            "code": 212030,
+            "ro": 6194,
+            "rw": 1624,
+            "zi": 232044,
+            "exit": 0,
+            "artifacts": {
+              "build.log": "f7928d46ffde38b57c65f2a477afe623c32d02c9ae2ae4c9331d96001636f0c0",
+              "h7_mac_CM7.axf": "624a4ff2dc3b6d90b0c4908a917a36b5d23066ab5970244cfd1d8cfdbbb44e52",
+              "h7_mac_CM7.build_log.htm": "5d961de52bba949dc089b1213955ae87165d40c0b35888d13fcc1d7641e33206",
+              "h7_mac_CM7.htm": "0bc2cebcf11c9031ad3a2c0209b0b1ccdefa10047db072c47ca3c1a11d443b69",
+              "h7_mac_CM7.map": "52df3963941d424eb797de12db78316d5a0ccc0369ad4599bb5dd674a60b2c4d"
+            },
+            "status": "PASS"
+          },
+          "raw": {
+            "target": "h7_mac_CM7",
+            "app_video_mjpeg_mode": 0,
+            "base_revision": "96698abaa1810b02b11af50ea0d83d0ac00b690f",
+            "input_files": {
+              "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+              "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+              "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4",
+              "MDK-ARM/h7_mac.uvprojx": "995919c792789d1540b421367c527cdfc648795a464e141dc2ea68334b995c08",
+              "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+              "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+              "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+              "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+              "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+            },
+            "production_overlays": {
+              "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+              "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+              "CM7/ApplicationV3/Services/Network/network_service.c": "777b57ad24a216dc1c1f09d145350bb44980976e574b7db2cd0a0c9f594aa9f4"
+            },
+            "inputs_stable": true,
+            "errors": 0,
+            "warnings": 0,
+            "code": 212030,
+            "ro": 6194,
+            "rw": 1624,
+            "zi": 232044,
+            "exit": 0,
+            "artifacts": {
+              "build.log": "f7e3d28434336709504ebe033a692f0b415b147ff5342c3087e2fd2f85b0d34b",
+              "h7_mac_CM7.axf": "5c3ba4e142e2adad1ab0b3dfe8ff6d80d08b2ab8cf994357296a5631cc397c39",
+              "h7_mac_CM7.build_log.htm": "f3252589abed769a4bcde757928f3ed7d69a4a8d167798cf295dc7dc94170bb2",
+              "h7_mac_CM7.htm": "ac58b06da3d7e0bcc8b4c3e829c716ec69dffdb375b18e47a4c0e8031f700ff4",
+              "h7_mac_CM7.map": "52df3963941d424eb797de12db78316d5a0ccc0369ad4599bb5dd674a60b2c4d"
+            },
+            "status": "PASS"
+          }
+        },
+        "candidate": {
+          "cm4": {
+            "target": "h7_mac_CM4",
+            "app_video_mjpeg_mode": null,
+            "base_revision": "8d77d085be431e57960adc29d93cedc8f689156e",
+            "input_files": {
+              "CM7/ApplicationV3/Services/Network/network_service.c": "0d300dfe965d2fb36a4a8505dc4e461017c70df4cc97b16a7bf096d5351103df",
+              "CM7/ApplicationV3/Services/Network/network_service.h": "a4f34e0a09a78091b3037670125be2704eb47691f788a21448a4f76b6dafc62a",
+              "CM7/Service/Ethernet/eth_udp_video.c": "b53f740d5a049acb744f199a9e975afc75b760d6ad234263978db3d974794dbb",
+              "CM7/Service/Ethernet/eth_udp_video.h": "f7bdc2860637c452fe97bbba1d80db239a74070288c5f77d965d3438ecc5d38a",
+              "MDK-ARM/h7_mac.uvprojx": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+              "Platform/Ethernet/eth_udp_tx.c": "f113e53994e78afd4edaa1536dc5d325eddbd0f93d0250e15404fdef2f4dcbf4",
+              "Platform/Ethernet/eth_udp_tx.h": "fee2075ff24f9cf414001a2d36e749f08c5e1de3c576e2875d84bb4439b87988",
+              "Tests/Ethernet/e4_sources.py": "5e8f8d890a9308c91f42e1bde1ebe5ce91b3dbc6272c4a39747423d589099c13",
+              "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+              "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+              "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+              "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+              "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+              "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+              "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+            },
+            "production_overlays": {
+              "CM7/ApplicationV3/Services/Network/network_service.c": "0d300dfe965d2fb36a4a8505dc4e461017c70df4cc97b16a7bf096d5351103df",
+              "CM7/ApplicationV3/Services/Network/network_service.h": "a4f34e0a09a78091b3037670125be2704eb47691f788a21448a4f76b6dafc62a",
+              "CM7/Service/Ethernet/eth_udp_video.c": "b53f740d5a049acb744f199a9e975afc75b760d6ad234263978db3d974794dbb",
+              "CM7/Service/Ethernet/eth_udp_video.h": "f7bdc2860637c452fe97bbba1d80db239a74070288c5f77d965d3438ecc5d38a",
+              "MDK-ARM/h7_mac.uvprojx": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+              "Platform/Ethernet/eth_udp_tx.c": "f113e53994e78afd4edaa1536dc5d325eddbd0f93d0250e15404fdef2f4dcbf4",
+              "Platform/Ethernet/eth_udp_tx.h": "fee2075ff24f9cf414001a2d36e749f08c5e1de3c576e2875d84bb4439b87988",
+              "Tests/Ethernet/e4_sources.py": "5e8f8d890a9308c91f42e1bde1ebe5ce91b3dbc6272c4a39747423d589099c13"
+            },
+            "inputs_stable": true,
+            "errors": 0,
+            "warnings": 0,
+            "code": 41578,
+            "ro": 20474,
+            "rw": 1040,
+            "zi": 3712,
+            "exit": 0,
+            "artifacts": {
+              "build.log": "cf6e922b845762db06819cb31f9c3cc3840dee9a25ac4437f90c84972f0f3ab1",
+              "h7_mac_CM4.axf": "2f684ea8c4bb186be4ed23c9d84a2465b823c70ea6819f1223d5ec543bcd3830",
+              "h7_mac_CM4.build_log.htm": "1d9f6afdc4b4c476b64885d724fc41cefb8b2aa532db4a6eeb8a04a6e4193444",
+              "h7_mac_CM4.hex": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+              "h7_mac_CM4.htm": "dd6bfb2bdfe3b578cfa9fb45d76f6919bb1d85624ee0daf9c6a371849744ad94",
+              "h7_mac_CM4.map": "620a35380bcbe7f54cf3e2d7b30a6454e4b787002ff7a8e9e38159a9232fe6c1"
+            },
+            "status": "PASS"
+          },
+          "jpeg": {
+            "target": "h7_mac_CM7",
+            "app_video_mjpeg_mode": 1,
+            "base_revision": "8d77d085be431e57960adc29d93cedc8f689156e",
+            "input_files": {
+              "CM7/ApplicationV3/Services/Network/network_service.c": "0d300dfe965d2fb36a4a8505dc4e461017c70df4cc97b16a7bf096d5351103df",
+              "CM7/ApplicationV3/Services/Network/network_service.h": "a4f34e0a09a78091b3037670125be2704eb47691f788a21448a4f76b6dafc62a",
+              "CM7/Service/Ethernet/eth_udp_video.c": "b53f740d5a049acb744f199a9e975afc75b760d6ad234263978db3d974794dbb",
+              "CM7/Service/Ethernet/eth_udp_video.h": "f7bdc2860637c452fe97bbba1d80db239a74070288c5f77d965d3438ecc5d38a",
+              "MDK-ARM/h7_mac.uvprojx": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+              "Platform/Ethernet/eth_udp_tx.c": "f113e53994e78afd4edaa1536dc5d325eddbd0f93d0250e15404fdef2f4dcbf4",
+              "Platform/Ethernet/eth_udp_tx.h": "fee2075ff24f9cf414001a2d36e749f08c5e1de3c576e2875d84bb4439b87988",
+              "Tests/Ethernet/e4_sources.py": "5e8f8d890a9308c91f42e1bde1ebe5ce91b3dbc6272c4a39747423d589099c13",
+              "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+              "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+              "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+              "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+              "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+              "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+              "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+            },
+            "production_overlays": {
+              "CM7/ApplicationV3/Services/Network/network_service.c": "0d300dfe965d2fb36a4a8505dc4e461017c70df4cc97b16a7bf096d5351103df",
+              "CM7/ApplicationV3/Services/Network/network_service.h": "a4f34e0a09a78091b3037670125be2704eb47691f788a21448a4f76b6dafc62a",
+              "CM7/Service/Ethernet/eth_udp_video.c": "b53f740d5a049acb744f199a9e975afc75b760d6ad234263978db3d974794dbb",
+              "CM7/Service/Ethernet/eth_udp_video.h": "f7bdc2860637c452fe97bbba1d80db239a74070288c5f77d965d3438ecc5d38a",
+              "MDK-ARM/h7_mac.uvprojx": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+              "Platform/Ethernet/eth_udp_tx.c": "f113e53994e78afd4edaa1536dc5d325eddbd0f93d0250e15404fdef2f4dcbf4",
+              "Platform/Ethernet/eth_udp_tx.h": "fee2075ff24f9cf414001a2d36e749f08c5e1de3c576e2875d84bb4439b87988",
+              "Tests/Ethernet/e4_sources.py": "5e8f8d890a9308c91f42e1bde1ebe5ce91b3dbc6272c4a39747423d589099c13"
+            },
+            "inputs_stable": true,
+            "errors": 0,
+            "warnings": 0,
+            "code": 214918,
+            "ro": 6218,
+            "rw": 1640,
+            "zi": 233636,
+            "exit": 0,
+            "artifacts": {
+              "build.log": "cd8f5d518bd1d3b791830af23b5de59f29799216eb73471db94b2e7db01db25c",
+              "h7_mac_CM7.axf": "b56bbe3be1cfcec05b004ff85a6eaf3483d29014064694e0c9350f490590b5b9",
+              "h7_mac_CM7.build_log.htm": "10248eff5758f58426f4932e565c0cc7068d3c06bb0359777b10ae29a207d387",
+              "h7_mac_CM7.htm": "7a55c97f9794f4a63c836cb6a95dc1adb6a3277a1a16da98c271db21d3d91578",
+              "h7_mac_CM7.map": "1a6c5f4174a31a3d4346e7f338736e5368186802d0be8560835d4094784a8b67"
+            },
+            "status": "PASS"
+          },
+          "raw": {
+            "target": "h7_mac_CM7",
+            "app_video_mjpeg_mode": 0,
+            "base_revision": "8d77d085be431e57960adc29d93cedc8f689156e",
+            "input_files": {
+              "CM7/ApplicationV3/Services/Network/network_service.c": "0d300dfe965d2fb36a4a8505dc4e461017c70df4cc97b16a7bf096d5351103df",
+              "CM7/ApplicationV3/Services/Network/network_service.h": "a4f34e0a09a78091b3037670125be2704eb47691f788a21448a4f76b6dafc62a",
+              "CM7/Service/Ethernet/eth_udp_video.c": "b53f740d5a049acb744f199a9e975afc75b760d6ad234263978db3d974794dbb",
+              "CM7/Service/Ethernet/eth_udp_video.h": "f7bdc2860637c452fe97bbba1d80db239a74070288c5f77d965d3438ecc5d38a",
+              "MDK-ARM/h7_mac.uvprojx": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+              "Platform/Ethernet/eth_udp_tx.c": "f113e53994e78afd4edaa1536dc5d325eddbd0f93d0250e15404fdef2f4dcbf4",
+              "Platform/Ethernet/eth_udp_tx.h": "fee2075ff24f9cf414001a2d36e749f08c5e1de3c576e2875d84bb4439b87988",
+              "Tests/Ethernet/e4_sources.py": "5e8f8d890a9308c91f42e1bde1ebe5ce91b3dbc6272c4a39747423d589099c13",
+              "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+              "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+              "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+              "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+              "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+              "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+              "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8"
+            },
+            "production_overlays": {
+              "CM7/ApplicationV3/Services/Network/network_service.c": "0d300dfe965d2fb36a4a8505dc4e461017c70df4cc97b16a7bf096d5351103df",
+              "CM7/ApplicationV3/Services/Network/network_service.h": "a4f34e0a09a78091b3037670125be2704eb47691f788a21448a4f76b6dafc62a",
+              "CM7/Service/Ethernet/eth_udp_video.c": "b53f740d5a049acb744f199a9e975afc75b760d6ad234263978db3d974794dbb",
+              "CM7/Service/Ethernet/eth_udp_video.h": "f7bdc2860637c452fe97bbba1d80db239a74070288c5f77d965d3438ecc5d38a",
+              "MDK-ARM/h7_mac.uvprojx": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+              "Platform/Ethernet/eth_udp_tx.c": "f113e53994e78afd4edaa1536dc5d325eddbd0f93d0250e15404fdef2f4dcbf4",
+              "Platform/Ethernet/eth_udp_tx.h": "fee2075ff24f9cf414001a2d36e749f08c5e1de3c576e2875d84bb4439b87988",
+              "Tests/Ethernet/e4_sources.py": "5e8f8d890a9308c91f42e1bde1ebe5ce91b3dbc6272c4a39747423d589099c13"
+            },
+            "inputs_stable": true,
+            "errors": 0,
+            "warnings": 0,
+            "code": 214918,
+            "ro": 6218,
+            "rw": 1640,
+            "zi": 233636,
+            "exit": 0,
+            "artifacts": {
+              "build.log": "f197660e42f5d4f50c8e7ef6cdc96bff90ee3e92e486ad51a43e17f5d4c01749",
+              "h7_mac_CM7.axf": "864765084be51f2c09bf55c3899be5cca37a77e7b71a2e7a78689809acb3cbd3",
+              "h7_mac_CM7.build_log.htm": "efae3083bde2875783a1f536502300cda007c2742c7e2f0363dca1e0153525b1",
+              "h7_mac_CM7.htm": "79944b4901ea7bcc4700ae71a5101382d57df540fce36bb27dc3957caa60db92",
+              "h7_mac_CM7.map": "1a6c5f4174a31a3d4346e7f338736e5368186802d0be8560835d4094784a8b67"
+            },
+            "status": "PASS"
+          }
+        }
+      },
+      "candidate_minus_baseline": {
+        "jpeg": {
+          "code": 2888,
+          "ro": 24,
+          "rw": 16,
+          "zi": 1592
+        },
+        "raw": {
+          "code": 2888,
+          "ro": 24,
+          "rw": 16,
+          "zi": 1592
+        },
+        "cm4": {
+          "code": 0,
+          "ro": 0,
+          "rw": 0,
+          "zi": 0
+        }
+      },
+      "video_profiles_from_axf": {
+        "baseline_jpeg": {
+          "width": 320,
+          "height": 240,
+          "camera_format": 3
+        },
+        "baseline_raw": {
+          "width": 160,
+          "height": 120,
+          "camera_format": 2
+        },
+        "candidate_jpeg": {
+          "width": 320,
+          "height": 240,
+          "camera_format": 3
+        },
+        "candidate_raw": {
+          "width": 160,
+          "height": 120,
+          "camera_format": 2
+        }
+      },
+      "linked_regions": {
+        "baseline_cm4": {
+          "ER_IROM1": {
+            "exec_base": "0x08100000",
+            "load_base": "0x08100000",
+            "used_bytes": 61988,
+            "limit_bytes": 1048576
+          },
+          "ER_FW_INIT": {
+            "exec_base": "0x0810f224",
+            "load_base": "0x0810f224",
+            "used_bytes": 60,
+            "limit_bytes": 4294967295
+          },
+          "ER_DEVICE_EXPORT": {
+            "exec_base": "0x0810f260",
+            "load_base": "0x0810f260",
+            "used_bytes": 4,
+            "limit_bytes": 4294967295
+          },
+          "RW_IRAM1": {
+            "exec_base": "0x10000000",
+            "load_base": "0x0810f268",
+            "used_bytes": 4432,
+            "limit_bytes": 294912
+          },
+          "RW_SHARED": {
+            "exec_base": "0x38000000",
+            "load_base": "0x0810f264",
+            "used_bytes": 320,
+            "limit_bytes": 4096
+          }
+        },
+        "baseline_jpeg": {
+          "ER_IROM1": {
+            "exec_base": "0x08000000",
+            "load_base": "0x08000000",
+            "used_bytes": 218052,
+            "limit_bytes": 1048576
+          },
+          "ER_FW_INIT": {
+            "exec_base": "0x080353c4",
+            "load_base": "0x080353c4",
+            "used_bytes": 168,
+            "limit_bytes": 4294967295
+          },
+          "ER_DEVICE_EXPORT": {
+            "exec_base": "0x0803546c",
+            "load_base": "0x0803546c",
+            "used_bytes": 4,
+            "limit_bytes": 4294967295
+          },
+          "RW_IRAM1": {
+            "exec_base": "0x20000000",
+            "load_base": "0x08035540",
+            "used_bytes": 83320,
+            "limit_bytes": 131008
+          },
+          "RW_ETH_MDIO_FAULT": {
+            "exec_base": "0x2001ffc0",
+            "load_base": "0x08035540",
+            "used_bytes": 44,
+            "limit_bytes": 64
+          },
+          "RW_SDMMC_DMA": {
+            "exec_base": "0x24000000",
+            "load_base": "0x08035474",
+            "used_bytes": 32768,
+            "limit_bytes": 32768
+          },
+          "RW_ETHERNET_CPU": {
+            "exec_base": "0x24010000",
+            "load_base": "0x08035474",
+            "used_bytes": 43232,
+            "limit_bytes": 65536
+          },
+          "RW_NETWORK_JPEG": {
+            "exec_base": "0x24020000",
+            "load_base": "0x08035540",
+            "used_bytes": 61440,
+            "limit_bytes": 61440
+          },
+          "RW_ETHERNET_DMA": {
+            "exec_base": "0x24078000",
+            "load_base": "0x08035474",
+            "used_bytes": 12544,
+            "limit_bytes": 32768
+          },
+          "RW_SHARED": {
+            "exec_base": "0x38000000",
+            "load_base": "0x08035470",
+            "used_bytes": 320,
+            "limit_bytes": 4096
+          }
+        },
+        "baseline_raw": {
+          "ER_IROM1": {
+            "exec_base": "0x08000000",
+            "load_base": "0x08000000",
+            "used_bytes": 218052,
+            "limit_bytes": 1048576
+          },
+          "ER_FW_INIT": {
+            "exec_base": "0x080353c4",
+            "load_base": "0x080353c4",
+            "used_bytes": 168,
+            "limit_bytes": 4294967295
+          },
+          "ER_DEVICE_EXPORT": {
+            "exec_base": "0x0803546c",
+            "load_base": "0x0803546c",
+            "used_bytes": 4,
+            "limit_bytes": 4294967295
+          },
+          "RW_IRAM1": {
+            "exec_base": "0x20000000",
+            "load_base": "0x08035540",
+            "used_bytes": 83320,
+            "limit_bytes": 131008
+          },
+          "RW_ETH_MDIO_FAULT": {
+            "exec_base": "0x2001ffc0",
+            "load_base": "0x08035540",
+            "used_bytes": 44,
+            "limit_bytes": 64
+          },
+          "RW_SDMMC_DMA": {
+            "exec_base": "0x24000000",
+            "load_base": "0x08035474",
+            "used_bytes": 32768,
+            "limit_bytes": 32768
+          },
+          "RW_ETHERNET_CPU": {
+            "exec_base": "0x24010000",
+            "load_base": "0x08035474",
+            "used_bytes": 43232,
+            "limit_bytes": 65536
+          },
+          "RW_NETWORK_JPEG": {
+            "exec_base": "0x24020000",
+            "load_base": "0x08035540",
+            "used_bytes": 61440,
+            "limit_bytes": 61440
+          },
+          "RW_ETHERNET_DMA": {
+            "exec_base": "0x24078000",
+            "load_base": "0x08035474",
+            "used_bytes": 12544,
+            "limit_bytes": 32768
+          },
+          "RW_SHARED": {
+            "exec_base": "0x38000000",
+            "load_base": "0x08035470",
+            "used_bytes": 320,
+            "limit_bytes": 4096
+          }
+        },
+        "candidate_cm4": {
+          "ER_IROM1": {
+            "exec_base": "0x08100000",
+            "load_base": "0x08100000",
+            "used_bytes": 61988,
+            "limit_bytes": 1048576
+          },
+          "ER_FW_INIT": {
+            "exec_base": "0x0810f224",
+            "load_base": "0x0810f224",
+            "used_bytes": 60,
+            "limit_bytes": 4294967295
+          },
+          "ER_DEVICE_EXPORT": {
+            "exec_base": "0x0810f260",
+            "load_base": "0x0810f260",
+            "used_bytes": 4,
+            "limit_bytes": 4294967295
+          },
+          "RW_IRAM1": {
+            "exec_base": "0x10000000",
+            "load_base": "0x0810f268",
+            "used_bytes": 4432,
+            "limit_bytes": 294912
+          },
+          "RW_SHARED": {
+            "exec_base": "0x38000000",
+            "load_base": "0x0810f264",
+            "used_bytes": 320,
+            "limit_bytes": 4096
+          }
+        },
+        "candidate_jpeg": {
+          "ER_IROM1": {
+            "exec_base": "0x08000000",
+            "load_base": "0x08000000",
+            "used_bytes": 220964,
+            "limit_bytes": 1048576
+          },
+          "ER_FW_INIT": {
+            "exec_base": "0x08035f24",
+            "load_base": "0x08035f24",
+            "used_bytes": 168,
+            "limit_bytes": 4294967295
+          },
+          "ER_DEVICE_EXPORT": {
+            "exec_base": "0x08035fcc",
+            "load_base": "0x08035fcc",
+            "used_bytes": 4,
+            "limit_bytes": 4294967295
+          },
+          "RW_IRAM1": {
+            "exec_base": "0x20000000",
+            "load_base": "0x080360a0",
+            "used_bytes": 84928,
+            "limit_bytes": 131008
+          },
+          "RW_ETH_MDIO_FAULT": {
+            "exec_base": "0x2001ffc0",
+            "load_base": "0x080360a0",
+            "used_bytes": 44,
+            "limit_bytes": 64
+          },
+          "RW_SDMMC_DMA": {
+            "exec_base": "0x24000000",
+            "load_base": "0x08035fd4",
+            "used_bytes": 32768,
+            "limit_bytes": 32768
+          },
+          "RW_ETHERNET_CPU": {
+            "exec_base": "0x24010000",
+            "load_base": "0x08035fd4",
+            "used_bytes": 43232,
+            "limit_bytes": 65536
+          },
+          "RW_NETWORK_JPEG": {
+            "exec_base": "0x24020000",
+            "load_base": "0x080360a0",
+            "used_bytes": 61440,
+            "limit_bytes": 61440
+          },
+          "RW_ETHERNET_DMA": {
+            "exec_base": "0x24078000",
+            "load_base": "0x08035fd4",
+            "used_bytes": 12544,
+            "limit_bytes": 32768
+          },
+          "RW_SHARED": {
+            "exec_base": "0x38000000",
+            "load_base": "0x08035fd0",
+            "used_bytes": 320,
+            "limit_bytes": 4096
+          }
+        },
+        "candidate_raw": {
+          "ER_IROM1": {
+            "exec_base": "0x08000000",
+            "load_base": "0x08000000",
+            "used_bytes": 220964,
+            "limit_bytes": 1048576
+          },
+          "ER_FW_INIT": {
+            "exec_base": "0x08035f24",
+            "load_base": "0x08035f24",
+            "used_bytes": 168,
+            "limit_bytes": 4294967295
+          },
+          "ER_DEVICE_EXPORT": {
+            "exec_base": "0x08035fcc",
+            "load_base": "0x08035fcc",
+            "used_bytes": 4,
+            "limit_bytes": 4294967295
+          },
+          "RW_IRAM1": {
+            "exec_base": "0x20000000",
+            "load_base": "0x080360a0",
+            "used_bytes": 84928,
+            "limit_bytes": 131008
+          },
+          "RW_ETH_MDIO_FAULT": {
+            "exec_base": "0x2001ffc0",
+            "load_base": "0x080360a0",
+            "used_bytes": 44,
+            "limit_bytes": 64
+          },
+          "RW_SDMMC_DMA": {
+            "exec_base": "0x24000000",
+            "load_base": "0x08035fd4",
+            "used_bytes": 32768,
+            "limit_bytes": 32768
+          },
+          "RW_ETHERNET_CPU": {
+            "exec_base": "0x24010000",
+            "load_base": "0x08035fd4",
+            "used_bytes": 43232,
+            "limit_bytes": 65536
+          },
+          "RW_NETWORK_JPEG": {
+            "exec_base": "0x24020000",
+            "load_base": "0x080360a0",
+            "used_bytes": 61440,
+            "limit_bytes": 61440
+          },
+          "RW_ETHERNET_DMA": {
+            "exec_base": "0x24078000",
+            "load_base": "0x08035fd4",
+            "used_bytes": 12544,
+            "limit_bytes": 32768
+          },
+          "RW_SHARED": {
+            "exec_base": "0x38000000",
+            "load_base": "0x08035fd0",
+            "used_bytes": 320,
+            "limit_bytes": 4096
+          }
+        }
+      },
+      "linked_ram_symbols": {
+        "baseline_jpeg": {
+          "s_frames": {
+            "address": "0x2000a438",
+            "bytes": 88
+          },
+          "s_network": {
+            "address": "0x200093c0",
+            "bytes": 240
+          },
+          "s_network_stack": {
+            "address": "0x20005cd8",
+            "bytes": 8192
+          },
+          "s_messages": {
+            "address": "0x20008320",
+            "bytes": 2496
+          },
+          "s_slots": {
+            "address": "0x20007da0",
+            "bytes": 1408
+          }
+        },
+        "baseline_raw": {
+          "s_frames": {
+            "address": "0x2000a438",
+            "bytes": 88
+          },
+          "s_network": {
+            "address": "0x200093c0",
+            "bytes": 240
+          },
+          "s_network_stack": {
+            "address": "0x20005cd8",
+            "bytes": 8192
+          },
+          "s_messages": {
+            "address": "0x20008320",
+            "bytes": 2496
+          },
+          "s_slots": {
+            "address": "0x20007da0",
+            "bytes": 1408
+          }
+        },
+        "candidate_jpeg": {
+          "s_frames": {
+            "address": "0x2000a480",
+            "bytes": 88
+          },
+          "s_network": {
+            "address": "0x200093c0",
+            "bytes": 252
+          },
+          "s_network_stack": {
+            "address": "0x20005ce8",
+            "bytes": 8192
+          },
+          "s_messages": {
+            "address": "0x20008330",
+            "bytes": 2496
+          },
+          "s_slots": {
+            "address": "0x20007db0",
+            "bytes": 1408
+          },
+          "s_datagram": {
+            "address": "0x200133dc",
+            "bytes": 1392
+          }
+        },
+        "candidate_raw": {
+          "s_frames": {
+            "address": "0x2000a480",
+            "bytes": 88
+          },
+          "s_network": {
+            "address": "0x200093c0",
+            "bytes": 252
+          },
+          "s_network_stack": {
+            "address": "0x20005ce8",
+            "bytes": 8192
+          },
+          "s_messages": {
+            "address": "0x20008330",
+            "bytes": 2496
+          },
+          "s_slots": {
+            "address": "0x20007db0",
+            "bytes": 1408
+          },
+          "s_datagram": {
+            "address": "0x200133dc",
+            "bytes": 1392
+          }
+        }
+      },
+      "network_jpeg": {
+        "baseline_jpeg": {
+          "section_count": 1,
+          "address": "0x24020000",
+          "bytes": 61440,
+          "linked_object": "network_frames.o"
+        },
+        "baseline_raw": {
+          "section_count": 1,
+          "address": "0x24020000",
+          "bytes": 61440,
+          "linked_object": "network_frames.o"
+        },
+        "candidate_jpeg": {
+          "section_count": 1,
+          "address": "0x24020000",
+          "bytes": 61440,
+          "linked_object": "network_frames.o"
+        },
+        "candidate_raw": {
+          "section_count": 1,
+          "address": "0x24020000",
+          "bytes": 61440,
+          "linked_object": "network_frames.o"
+        }
+      },
+      "linker_callgraph_stack": {
+        "baseline_jpeg": {
+          "AppV3_NetworkAdvance": {
+            "direct_bytes": 16,
+            "depth_bytes": 1280,
+            "depth_has_unknown": true
+          },
+          "AppV3_NetworkRun": {
+            "direct_bytes": 8,
+            "depth_bytes": 320,
+            "depth_has_unknown": false
+          },
+          "NetworkFrames_Poll": {
+            "direct_bytes": 120,
+            "depth_bytes": 336,
+            "depth_has_unknown": false
+          }
+        },
+        "baseline_raw": {
+          "AppV3_NetworkAdvance": {
+            "direct_bytes": 16,
+            "depth_bytes": 1280,
+            "depth_has_unknown": true
+          },
+          "AppV3_NetworkRun": {
+            "direct_bytes": 8,
+            "depth_bytes": 320,
+            "depth_has_unknown": false
+          },
+          "NetworkFrames_Poll": {
+            "direct_bytes": 120,
+            "depth_bytes": 336,
+            "depth_has_unknown": false
+          }
+        },
+        "candidate_jpeg": {
+          "AppV3_NetworkAdvance": {
+            "direct_bytes": 16,
+            "depth_bytes": 1280,
+            "depth_has_unknown": true
+          },
+          "AppV3_NetworkRun": {
+            "direct_bytes": 8,
+            "depth_bytes": 320,
+            "depth_has_unknown": false
+          },
+          "NetworkService_VideoSync": {
+            "direct_bytes": 16,
+            "depth_bytes": 488,
+            "depth_has_unknown": false
+          },
+          "NetworkService_VideoPause": {
+            "direct_bytes": 8,
+            "depth_bytes": 40,
+            "depth_has_unknown": false
+          },
+          "eth_udp_video_poll": {
+            "direct_bytes": 24,
+            "depth_bytes": 304,
+            "depth_has_unknown": false
+          },
+          "eth_udp_tx_send": {
+            "direct_bytes": 16,
+            "depth_bytes": 280,
+            "depth_has_unknown": false
+          },
+          "eth_udp_tx_peer_ready": {
+            "direct_bytes": 16,
+            "depth_bytes": 288,
+            "depth_has_unknown": false
+          },
+          "NetworkFrames_Poll": {
+            "direct_bytes": 120,
+            "depth_bytes": 336,
+            "depth_has_unknown": false
+          }
+        },
+        "candidate_raw": {
+          "AppV3_NetworkAdvance": {
+            "direct_bytes": 16,
+            "depth_bytes": 1280,
+            "depth_has_unknown": true
+          },
+          "AppV3_NetworkRun": {
+            "direct_bytes": 8,
+            "depth_bytes": 320,
+            "depth_has_unknown": false
+          },
+          "NetworkService_VideoSync": {
+            "direct_bytes": 16,
+            "depth_bytes": 488,
+            "depth_has_unknown": false
+          },
+          "NetworkService_VideoPause": {
+            "direct_bytes": 8,
+            "depth_bytes": 40,
+            "depth_has_unknown": false
+          },
+          "eth_udp_video_poll": {
+            "direct_bytes": 24,
+            "depth_bytes": 304,
+            "depth_has_unknown": false
+          },
+          "eth_udp_tx_send": {
+            "direct_bytes": 16,
+            "depth_bytes": 280,
+            "depth_has_unknown": false
+          },
+          "eth_udp_tx_peer_ready": {
+            "direct_bytes": 16,
+            "depth_bytes": 288,
+            "depth_has_unknown": false
+          },
+          "NetworkFrames_Poll": {
+            "direct_bytes": 120,
+            "depth_bytes": 336,
+            "depth_has_unknown": false
+          }
+        }
+      },
+      "cm4_load_segments_identical": true,
+      "cm4_load_segments": {
+        "baseline": [
+          {
+            "vaddr": 135266304,
+            "paddr": 135266304,
+            "memsz": 66804,
+            "filesz": 62100,
+            "sha256": "dfd729f3fc882bf6ad7b738c34eb0c35298420f496c2cc91f1f70b49207c0ba9"
+          }
+        ],
+        "candidate": [
+          {
+            "vaddr": 135266304,
+            "paddr": 135266304,
+            "memsz": 66804,
+            "filesz": 62100,
+            "sha256": "dfd729f3fc882bf6ad7b738c34eb0c35298420f496c2cc91f1f70b49207c0ba9"
+          }
+        ]
+      }
+    }
+  },
+  "hardware": {
+    "udp_capture": "NOT_RUN",
+    "pc_real_jpeg_reassembly": "NOT_RUN",
+    "pc_realtime_display": "NOT_RUN",
+    "throughput": "NOT_RUN",
+    "long_run": "NOT_RUN",
+    "network_task_stack_watermark": "NOT_RUN"
+  }
+}

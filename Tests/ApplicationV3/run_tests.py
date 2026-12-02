@@ -56,7 +56,7 @@ def main():
                   if flag not in legacy_includes and
                   not (flag == "-I" and harness.cc[index + 1] in legacy_includes)]
     sys.path.insert(0, str(ROOT / "Tests/Ethernet"))
-    from e4_sources import PORT, TRANSPORT, SERVICE, LWIP, LWIP_DHCP, LWIP_TCP
+    from e4_sources import PORT, TRANSPORT, SERVICE, LWIP, LWIP_DHCP, LWIP_TCP, UDP_VIDEO
     harness.cc.extend(("-I", ROOT / "Platform/Ethernet",
                        "-I", ROOT / "ThirdParty/lwip/src/include",
                        "-I", ROOT / "CM7/Service/Ethernet",
@@ -97,7 +97,7 @@ def main():
         V3 / "Services/USB/usb_service.c",
         V3 / "Services/Network/network_service.c",
         V3 / "Services/Network/network_frames.c",
-        *[ROOT / p for p in PORT + TRANSPORT + SERVICE + LWIP + LWIP_DHCP + LWIP_TCP],
+        *[ROOT / p for p in PORT + TRANSPORT + SERVICE + LWIP + LWIP_DHCP + LWIP_TCP + UDP_VIDEO],
         Path(__file__).with_name("network_fixture.c"),
         ROOT / "Tests/Ethernet/e6_jpeg_fixtures/e6_jpeg_fixtures.c",
         ROOT / "Tests/Ethernet/network_board_acceptance.c",
@@ -130,7 +130,7 @@ def main():
             scenarios = range(98, 104)
         if args.production and not args.raw_uvc:
             scenarios = [*range(24), 28, 29, *range(38, 53), *range(63, 75),
-                         *range(88, 96), 104, *range(105, 159)]
+                         *range(88, 96), 104, *range(105, 172)]
         for scenario in scenarios:
             if scenario == 128:
                 from jpeg_crc_trace import JpegCrcTrace
@@ -146,6 +146,57 @@ def main():
                     cpu.mem_write(symbols["s_frame_token"], (0xFFFFFFFE).to_bytes(4, "little"))
 
                 row = harness.execute(name, "AppV3_TestRun", scenario, observe=seed_last_frame_token)
+            elif 159 <= scenario <= 171:
+                captured = {}
+
+                def observe_udp_video(cpu, symbols):
+                    captured.update(cpu=cpu, symbols=symbols)
+                    if scenario == 161:
+                        cpu.mem_write(symbols["s_video_frame_id"], (0xFFFFFFFE).to_bytes(4, "little"))
+                    if scenario == 160:
+                        from unicorn import UC_HOOK_CODE
+                        from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_R1
+
+                        def collect_mac_udp(emulator, address, size, user_data):
+                            length = emulator.reg_read(UC_ARM_REG_R1)
+                            if not 71 <= length <= 1434:
+                                return
+                            frame = bytes(emulator.mem_read(emulator.reg_read(UC_ARM_REG_R0), length))
+                            if frame[12:14] == b"\x08\x00" and frame[14] == 0x45 and (
+                                    frame[23] == 17 and frame[36:38] == b"\x13\x8e"):
+                                captured["datagrams"].append(frame[42:])
+
+                        captured["datagrams"] = []
+                        handler = symbols["eth_mac_tx_submit"] & ~1
+                        cpu.hook_add(UC_HOOK_CODE, collect_mac_udp, begin=handler, end=handler)
+
+                # Only the maximum JPEG copy and sustained video fixture require more Cortex-M instructions.
+                limit = 20_000_000 if scenario in (160, 169) else 3_000_000
+                row = harness.execute(name, "AppV3_TestRun", scenario, observe=observe_udp_video,
+                                      instruction_limit=limit)
+                cpu, symbols = captured["cpu"], captured["symbols"]
+                row["assertions"] = int.from_bytes(cpu.mem_read(symbols["g_udp_video_assertions"], 4), "little")
+                data = cpu.mem_read(symbols["g_udp_video_metrics"], 40)
+                names = ("heap_peak", "pbuf_pool_peak", "udp_pcb_peak", "tx_busy", "frames_sent",
+                         "frames_dropped", "datagrams_sent", "bytes_sent", "wire_datagrams", "tx_no_memory")
+                row["udp_video"] = {key: int.from_bytes(data[i * 4:(i + 1) * 4], "little")
+                                    for i, key in enumerate(names)}
+                if scenario == 160:
+                    sys.path.insert(0, str(ROOT / "Tests/Ethernet/UdpVideo"))
+                    from udp_video_receiver import Receiver
+
+                    datagrams = captured["datagrams"]
+                    receiver = Receiver()
+                    completed = [frame for i, datagram in enumerate(reversed(datagrams))
+                                 if (frame := receiver.feed(datagram, ("192.168.50.2", 49152), i / 1000))
+                                 is not None]
+                    jpeg = b"\xff\xd8" + b"\x55" * (61440 - 4) + b"\xff\xd9"
+                    matching = len(completed) == 1 and completed[0].jpeg == jpeg
+                    passed = len(datagrams) == 46 and matching and receiver.pending_count == 0
+                    row["receiver_reassembly"] = {"pass": passed, "assertions": 3,
+                                                   "datagrams": len(datagrams),
+                                                   "jpeg_matches": matching}
+                    row["pass"] = row["pass"] and passed
             elif scenario == 121 and optimization == "O0":
                 # The three lifecycle rounds execute 3,027,260 instructions with U1-A.
                 # Extend only the emulator guard for this run. C checks and timeouts stay fixed.
