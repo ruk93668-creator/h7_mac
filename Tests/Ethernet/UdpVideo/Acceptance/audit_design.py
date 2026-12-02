@@ -1,4 +1,4 @@
-"""Read-only source checks for the U1-C acceptance A0/A1 design.
+"""Read-only source checks for the U1-C acceptance A1-A3 source isolation.
 
 This tool does not generate a Keil project, compile, create a firmware image,
 access a network interface, or access a debug probe.
@@ -10,9 +10,11 @@ import json
 import subprocess
 import xml.etree.ElementTree as ET
 
+from audit_project import audit_project, effective_units
+
 ROOT = Path(__file__).resolve().parents[4]
-BASE = "afc08145ae878d9388d451032448bae3b1a1fe2a"
-BRANCH = "codex/ethernet-udp-video-acceptance-a0-a1"
+BASE = "67307d1729fdc1643179705f6d746cad047d63bf"
+BRANCH = "codex/ethernet-udp-video-acceptance-a0-a3"
 EVIDENCE = (
     ("CM7/ApplicationV3/Tasks/service_tasks.c", "static void AppV3_ControlRun"),
     ("CM7/ApplicationV3/Tasks/service_tasks.c", "SysResult_t ControlTask_Create"),
@@ -52,6 +54,8 @@ def source_lines(path):
         return data.decode("gb18030").splitlines()
 
 def is_protected(path):
+    if path == "MDK-ARM/h7_mac_udp_acceptance.uvprojx":
+        return False
     suffix = Path(path).suffix.lower()
     return (
         not path.startswith("Tests/") and suffix in (".c", ".h")
@@ -81,20 +85,24 @@ def main():
         assert matches, (path, needle)
         findings.append({"file": path, "needle": needle, "matches": matches})
     project = ET.parse(ROOT / "MDK-ARM/h7_mac.uvprojx")
-    cm7 = next(target for target in project.findall(".//Target")
+    cm7 = next(target for target in project.findall("./Targets/Target")
                if target.findtext("TargetName") == "h7_mac_CM7")
-    cm7_sources = [node.findtext("FilePath").replace(chr(92), "/")
-                   for node in cm7.findall(".//File") if node.findtext("FileType") == "1"]
+    original_units = effective_units(cm7)
+    cm7_sources = [unit["file"] for unit in original_units
+                   if unit["enabled"] and unit["type"] == "1"]
+    acceptance_project = ROOT / "MDK-ARM/h7_mac_udp_acceptance.uvprojx"
+    independent_audit = audit_project(project, acceptance_project)
     original = "../CM7/ApplicationV3/Tasks/service_tasks.c"
     assert cm7_sources.count(original) == 1
     assert cm7.findtext(".//CreateHexFile") == "0"
     assert cm7.findtext(".//Flash4") == "program_cm4.ini"
-    proposed_wrapper = "Tests/Ethernet/UdpVideo/Acceptance/acceptance_control_tasks.c"
-    included = Path(proposed_wrapper).parent.joinpath(
-        "../../../../CM7/ApplicationV3/Tasks/service_tasks.c")
-    assert (ROOT / included).resolve() == ROOT / "CM7/ApplicationV3/Tasks/service_tasks.c"
+    test_entry = "Tests/Ethernet/UdpVideo/Acceptance/acceptance_control_tasks.c"
+    if (ROOT / test_entry).exists():
+        assert "#include" not in "\n".join(
+            line for line in source_lines(ROOT / test_entry) if "service_tasks.c" in line
+        ), "Including the production .c is forbidden"
     payload = {
-        "scope": "A0_A1_STATIC_SOURCE_AUDIT",
+        "scope": "A1_A3_STATIC_SOURCE_ISOLATION",
         "baseline": BASE,
         "branch": BRANCH,
         "result": "PASS",
@@ -109,6 +117,9 @@ def main():
             manifest, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
         "protected_inputs_sha256": manifest,
         "source_evidence": findings,
+        "independent_project_audit": {
+            key: value for key, value in independent_audit.items() if key != "units"
+        },
         "keil_cm7": {
             "production_translation_units": cm7_sources,
             "original_service_tasks_occurrences": cm7_sources.count(original),
@@ -116,16 +127,21 @@ def main():
             "existing_flash4": cm7.findtext(".//Flash4"),
         },
         "proposal": {
-            "exclude_independent_translation_unit": original,
-            "add_test_translation_unit": proposed_wrapper,
-            "local_macro": "ControlTask_Create=UdpAcceptance_ProductControlTaskCreate",
+            "compile_original_unit_once": original,
+            "add_test_translation_unit": test_entry,
+            "production_unit_file_macro": "ControlTask_Create=UdpAcceptance_ProductControlTaskCreate",
             "public_creator": "ControlTask_Create",
             "original_control_stack_bytes": 3072,
             "original_control_priority": 2,
             "new_tasks": 0,
             "new_freertos_queues": 0,
             "business_subscription_slots": 1,
-            "strict_single_wire_frame": "BLOCKED_SCOPE_DECISION",
+            "h1_contract": "FIRST_COMPLETE_FRAME_CRC_AND_DECODE",
+            "strict_single_wire_frame": "OUT_OF_SCOPE",
+            "fixed_peer_ipv4": "192.168.50.10",
+            "fixed_board_ipv4": "192.168.50.2",
+            "udp_port": 5600,
+            "profile": 1,
         },
     }
     output = args.output.resolve()

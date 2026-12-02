@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "kind": "ARMCC5_CLEAN_FULL_REBUILD",
+  "run_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579",
+  "production_baseline": "67307d1729fdc1643179705f6d746cad047d63bf",
+  "hardware": "NOT_RUN",
+  "compiler": "ARMCC V5.06 update7 build960",
+  "errors": 0,
+  "warnings": 0,
+  "process_exit_code": 0,
+  "active_compilation_inputs": 137,
+  "production_inputs_verified": 1496,
+  "test_inputs_verified": 7,
+  "sizes": {
+    "code": 217882,
+    "ro": 6466,
+    "rw": 1668,
+    "zi": 237008
+  },
+  "regions": {
+    "ER_IROM1": {
+      "Exec base": "0x08000000",
+      "Load base": "0x08000000",
+      "Size": "0x00036bb0",
+      "Max": "0x00100000"
+    },
+    "ER_FW_INIT": {
+      "Exec base": "0x08036bb0",
+      "Load base": "0x08036bb0",
+      "Size": "0x000000a8",
+      "Max": "0xffffffff"
+    },
+    "ER_DEVICE_EXPORT": {
+      "Exec base": "0x08036c58",
+      "Load base": "0x08036c58",
+      "Size": "0x00000004",
+      "Max": "0xffffffff"
+    },
+    "RW_IRAM1": {
+      "Exec base": "0x20000000",
+      "Load base": "0x08036d2c",
+      "Size": "0x00015908",
+      "Max": "0x0001ffc0"
+    },
+    "RW_ETH_MDIO_FAULT": {
+      "Exec base": "0x2001ffc0",
+      "Load base": "0x08036d2c",
+      "Size": "0x0000002c",
+      "Max": "0x00000040"
+    },
+    "RW_SDMMC_DMA": {
+      "Exec base": "0x24000000",
+      "Load base": "0x08036c60",
+      "Size": "0x00008000",
+      "Max": "0x00008000"
+    },
+    "RW_ETHERNET_CPU": {
+      "Exec base": "0x24010000",
+      "Load base": "0x08036c60",
+      "Size": "0x0000a8e0",
+      "Max": "0x00010000"
+    },
+    "RW_NETWORK_JPEG": {
+      "Exec base": "0x24020000",
+      "Load base": "0x08036d2c",
+      "Size": "0x0000f000",
+      "Max": "0x0000f000"
+    },
+    "RW_ETHERNET_DMA": {
+      "Exec base": "0x24078000",
+      "Load base": "0x08036c60",
+      "Size": "0x00003100",
+      "Max": "0x00008000"
+    },
+    "RW_SHARED": {
+      "Exec base": "0x38000000",
+      "Load base": "0x08036c5c",
+      "Size": "0x00000140",
+      "Max": "0x00001000"
+    }
+  },
+  "acceptance_private_static_bytes": {
+    "g_udp_acceptance_command": 24,
+    "g_udp_acceptance_status": 156,
+    "s_acceptance": 136,
+    "s_acceptance_command_id": 4
+  },
+  "product_rebuild_comparison": "NOT_RUN",
+  "precise_rom_ram_delta": "NOT_VERIFIED",
+  "creator_file_only_macro": {
+    "response_file": "service_tasks.__i",
+    "sha256": "5dd16a29c56b385b3997d7004586eb999dc0b324e5200d7afa6a612a303d6a07",
+    "contents": "--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../CM7/Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ..\\Common\\Inc -I ..\\Board\\Inc -I ..\\CM7\\ApplicationV3\\Core -I ..\\CM7\\Service -I ..\\CM7\\Device\\Inc -I ..\\CM7\\Media\\Inc -I ..\\CM7\\Platform -I ..\\CM7\\BSP -I ..\\CM7\\Framework -I ..\\CM7\\Device\\Components\\OV5640 -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1 -I ../Middlewares/Third_Party/FatFs -I ../Platform/Ethernet -I ../CM7/Service/Ethernet -I ../ThirdParty/lwip/src/include --preinclude ../CM7/BSP/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/bsp_dcmi_hal_config.h --preinclude ../CM7/BSP/bsp_usb_hal_config.h --preinclude ../CM7/BSP/bsp_sdmmc_hal_config.h \n-I.\\RTE\\_U1C_UDP_Acceptance_CM7\n-ID:\\32\\ARM\\CMSIS\\5.7.0\\CMSIS\\Core\\Include\n-D__UVISION_VERSION=\"532\" -D_RTE_ -DCORE_CM7 -DSTM32H747xx -D_RTE_ -DCORE_CM7 -DUSE_HAL_DRIVER -DSTM32H747xx -DUSE_PWR_LDO_SUPPLY -DAPP_VIDEO_MJPEG_MODE=\"1\" -DETH_NETWORK_SERVICE -DAPP_NETWORK_BOOT=\"0\" -DControlTask_Create=\"UdpAcceptance_ProductControlTaskCreate\"\n-o d:\\32\\stm32h7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\service_tasks.o --omf_browse d:\\32\\stm32h7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\service_tasks.crf --depend d:\\32\\stm32h7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\service_tasks.d \"../CM7/ApplicationV3/Tasks/service_tasks.c\""
+  },
+  "production_inputs_unchanged_after_build": true,
+  "test_inputs_match_shipping_source": true,
+  "generated_rte_inputs": {
+    "MDK-ARM/RTE/_h7_mac_CM4/RTE_Components.h": "dad3c26754079b14c307bcc01d6f15ae73d162f966e866d38c280333c823dd34",
+    "MDK-ARM/RTE/_h7_mac_CM7/RTE_Components.h": "6681d5f7c1dc8b3eb7821a2a087dda3d8205e064043957ba6f538a398c0d3079",
+    "MDK-ARM/RTE/_qwe/RTE_Components.h": "4171a2ad9f4aeab9ce290915e8f82aa610a6f53dd7412a91045486a7d1e2f248",
+    "MDK-ARM/RTE/_U1C_UDP_Acceptance_CM7/RTE_Components.h": "eb717a2f9a1ed0b417861419ae8a55d0b6b600c6df10f881a2ebaece59053983"
+  },
+  "intel_hex_range": {
+    "first": "0x8000000",
+    "last": "0x8036ea7"
+  },
+  "callgraph_stack": {
+    "Acceptance_ControlRun": {
+      "direct_frame": 40,
+      "maximum_known_depth": 504,
+      "unknown_depth_present": false
+    },
+    "UdpAcceptance_ControlStep": {
+      "direct_frame": 24,
+      "maximum_known_depth": 464,
+      "unknown_depth_present": false
+    },
+    "UdpAcceptance_Poll": {
+      "direct_frame": 16,
+      "maximum_known_depth": 440,
+      "unknown_depth_present": false
+    },
+    "AppV3_NetworkAdvance": {
+      "direct_frame": 16,
+      "maximum_known_depth": 1280,
+      "unknown_depth_present": true
+    }
+  },
+  "dtcm_free_bytes": 42680,
+  "load_segments_identical_before_comment_correction": true
+}

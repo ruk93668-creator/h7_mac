@@ -1,0 +1,306 @@
+{
+  "status": "PASS",
+  "elf_class": "ELF32",
+  "architecture": "ARM",
+  "functions": {
+    "ControlTask_Create": [
+      {
+        "address": "0x800880d",
+        "size": 10,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "AppV3_CreateThread": [
+      {
+        "address": "0x80028f9",
+        "size": 128,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "AppV3_ServiceRun": [
+      {
+        "address": "0x8002dcd",
+        "size": 216,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "NetworkService_RequestConfig": [
+      {
+        "address": "0x8016e3d",
+        "size": 60,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "App_TasksCreate": [
+      {
+        "address": "0x80038d1",
+        "size": 136,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ]
+  },
+  "retired_product_creator": "ABSENT",
+  "retained_unregistered_product_entry": [
+    {
+      "address": "0x8002809",
+      "size": 190,
+      "binding": 0,
+      "type": 2,
+      "section": 1
+    }
+  ],
+  "retained_unused_original_stack": [
+    {
+      "address": "0x2000ad60",
+      "size": 3072,
+      "binding": 0,
+      "type": 1,
+      "section": 12
+    }
+  ],
+  "stack_ranges_nonoverlapping": true,
+  "control_registration_call_chain": [
+    "app_tasks.o(i.App_TasksCreate) refers to acceptance_control_tasks.o(i.ControlTask_Create)",
+    "acceptance_control_tasks.o(i.ControlTask_Create) refers to service_tasks.o(i.AppV3_CreateThread)"
+  ],
+  "original_stack_elimination_design_assumption": "DISPROVEN_BY_MAP",
+  "selected_symbols": {
+    "AppV3_CreateThread": [
+      {
+        "address": "0x80028f9",
+        "size": 128,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "AppV3_ServiceRun": [
+      {
+        "address": "0x8002dcd",
+        "size": 216,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "App_TasksCreate": [
+      {
+        "address": "0x80038d1",
+        "size": 136,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "ControlTask_Create": [
+      {
+        "address": "0x800880d",
+        "size": 10,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "NetworkService_RequestConfig": [
+      {
+        "address": "0x8016e3d",
+        "size": 60,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "UdpAcceptance_ControlBootPrepare": [
+      {
+        "address": "0x8020c09",
+        "size": 120,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "UdpAcceptance_ControlStep": [
+      {
+        "address": "0x8020c85",
+        "size": 168,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "UdpAcceptance_Init": [
+      {
+        "address": "0x8020d51",
+        "size": 82,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "UdpAcceptance_Poll": [
+      {
+        "address": "0x8020db1",
+        "size": 166,
+        "binding": 1,
+        "type": 2,
+        "section": 1
+      }
+    ],
+    "g_udp_acceptance_command": [
+      {
+        "address": "0x2000045c",
+        "size": 24,
+        "binding": 1,
+        "type": 1,
+        "section": 11
+      }
+    ],
+    "g_udp_acceptance_status": [
+      {
+        "address": "0x20014580",
+        "size": 156,
+        "binding": 1,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_acceptance": [
+      {
+        "address": "0x2001461c",
+        "size": 136,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_acceptance_command_id": [
+      {
+        "address": "0x20000474",
+        "size": 4,
+        "binding": 0,
+        "type": 1,
+        "section": 11
+      }
+    ],
+    "s_camera_stack": [
+      {
+        "address": "0x20000508",
+        "size": 6144,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_datagram": [
+      {
+        "address": "0x200133fc",
+        "size": 1392,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_ipc_stack": [
+      {
+        "address": "0x2000a548",
+        "size": 2048,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_jpeg": [
+      {
+        "address": "0x24020000",
+        "size": 61440,
+        "binding": 0,
+        "type": 1,
+        "section": 9
+      },
+      {
+        "address": "0x20010048",
+        "size": 56,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_network_stack": [
+      {
+        "address": "0x20005d08",
+        "size": 8192,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_services": [
+      {
+        "address": "0x80355e0",
+        "size": 160,
+        "binding": 0,
+        "type": 1,
+        "section": 1
+      }
+    ],
+    "s_storage_stack": [
+      {
+        "address": "0x20003d08",
+        "size": 8192,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_task_controls": [
+      {
+        "address": "0x2000b960",
+        "size": 456,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_udp_acceptance_control_stack": [
+      {
+        "address": "0x20013980",
+        "size": 3072,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ],
+    "s_usb_stack": [
+      {
+        "address": "0x20001d08",
+        "size": 8192,
+        "binding": 0,
+        "type": 1,
+        "section": 12
+      }
+    ]
+  },
+  "business_task_count_source": 6,
+  "new_tasks": 0,
+  "active_task_stack_total_bytes": 35840,
+  "unused_original_stack_bytes": 3072,
+  "runtime_stack_watermark": "NOT_RUN",
+  "load_segments": [
+    {
+      "address": "0x8000000",
+      "file_bytes": 224936,
+      "memory_bytes": 463024,
+      "data_sha256": "46dbdd412429839a9f6a3e3f9940c0e8458111f7ae54da2aaa4cb3932a9969b0"
+    }
+  ]
+}

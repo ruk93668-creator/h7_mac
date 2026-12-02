@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "scope": "OFFLINE_ARGUMENT_VALIDATION",
+  "validation": "CLI rejects nonpositive timeout before socket creation",
+  "returncode": 2,
+  "stdout": "",
+  "stderr": "usage: acceptance_peer.py [-h] --output OUTPUT --jpeg JPEG [--timeout TIMEOUT]\nacceptance_peer.py: error: timeout must be positive\n"
+}

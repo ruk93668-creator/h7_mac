@@ -1,0 +1,37 @@
+test_changed_original_group_define_is_rejected (__main__.ProjectTests.test_changed_original_group_define_is_rejected) ... ok
+test_changed_original_group_disabled_is_rejected (__main__.ProjectTests.test_changed_original_group_disabled_is_rejected) ... ERROR
+test_changed_original_target_compiler_is_rejected (__main__.ProjectTests.test_changed_original_target_compiler_is_rejected) ... ok
+test_creator_cpp_override_is_rejected (__main__.ProjectTests.test_creator_cpp_override_is_rejected) ... ok
+test_creator_disabled_is_rejected (__main__.ProjectTests.test_creator_disabled_is_rejected) ... ok
+test_creator_macro_at_target_is_rejected (__main__.ProjectTests.test_creator_macro_at_target_is_rejected) ... ok
+test_creator_macro_removed_is_rejected (__main__.ProjectTests.test_creator_macro_removed_is_rejected) ... ok
+test_duplicate_creator_source_is_rejected (__main__.ProjectTests.test_duplicate_creator_source_is_rejected) ... ok
+test_empty_enabled_user_command_is_rejected (__main__.ProjectTests.test_empty_enabled_user_command_is_rejected) ... ok
+test_file_inheritance_sentinels_and_parent_disabling (__main__.ProjectTests.test_file_inheritance_sentinels_and_parent_disabling) ... ok
+test_old_cm4_download_hook_is_rejected (__main__.ProjectTests.test_old_cm4_download_hook_is_rejected) ... ok
+test_original_rte_target_association_is_rejected (__main__.ProjectTests.test_original_rte_target_association_is_rejected) ... ok
+test_positive_original_is_immutable_and_only_creator_macro_is_local (__main__.ProjectTests.test_positive_original_is_immutable_and_only_creator_macro_is_local) ... ok
+test_production_output_directory_is_rejected (__main__.ProjectTests.test_production_output_directory_is_rejected) ... ok
+test_second_target_is_rejected (__main__.ProjectTests.test_second_target_is_rejected) ... ok
+test_test_source_disabled_is_rejected (__main__.ProjectTests.test_test_source_disabled_is_rejected) ... ok
+test_crc_mismatch_is_rejected_before_decoding (__main__.FirstFrameTests.test_crc_mismatch_is_rejected_before_decoding) ... ok
+test_damaged_jpeg_with_matching_crc_is_rejected_by_decoder (__main__.FirstFrameTests.test_damaged_jpeg_with_matching_crc_is_rejected_by_decoder) ... ok
+test_decodes_first_complete_320x240_frame (__main__.FirstFrameTests.test_decodes_first_complete_320x240_frame) ... ok
+test_reverse_fragments_crc_decode_and_first_frame_contract (__main__.FirstFrameTests.test_reverse_fragments_crc_decode_and_first_frame_contract) ... ok
+test_truncated_jpeg_is_rejected (__main__.FirstFrameTests.test_truncated_jpeg_is_rejected) ... ok
+test_wrong_resolution_is_rejected (__main__.FirstFrameTests.test_wrong_resolution_is_rejected) ... ok
+
+======================================================================
+ERROR: test_changed_original_group_disabled_is_rejected (__main__.ProjectTests.test_changed_original_group_disabled_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\udp_a3_work_20261202\Tests\Ethernet\UdpVideo\Acceptance\test_tools.py", line 89, in test_changed_original_group_disabled_is_rejected
+    group = next(group for group in self.target().findall("./Groups/Group")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.509s
+
+FAILED (errors=1)
+{"status": "FAIL", "tests": 22, "failures": 0, "errors": 1, "checks": 31, "hardware": "NOT_RUN"}

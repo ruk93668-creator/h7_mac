@@ -1,0 +1,16 @@
+{
+  "status": "FAIL_INFRASTRUCTURE",
+  "phase": "FULL_REBUILD",
+  "compiler": "ARMCC5.06u7build960",
+  "cause": "C drive reported zero free bytes; ARMCC1507 failed while writing browse files.",
+  "terminated_by_agent": true,
+  "production_inputs_stable": true,
+  "changed_production_files": [],
+  "old_run_path": "C:/Users/29062/AppData/Local/Temp/udp_acceptance_a3_final_20261202_191520_051033",
+  "relocated_run_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\udp_video_acceptance\\failed_runs\\udp_acceptance_a3_final_20261202_191520_051033",
+  "build_log_sha256": "911e2cf63bbb1124fec9a66d54256dd70901aac72dffb7708d0d414b98081666",
+  "controller_sha256": "f57038c48ebed51a157ee0a74136fc073594cb12e4ea5fd6a4834e139862bf0d",
+  "final_compile_acceptance": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "resolution": "Freeze corrected controller; use new D-drive run with per-process TEMP/TMP on D."
+}

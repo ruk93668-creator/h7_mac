@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "stage": "PREPARATION",
+  "error": "Snapshot test hashes differ",
+  "cause": "Acceptance test files changed concurrently while the first all-files snapshot was being prepared.",
+  "production_compiler_started": false,
+  "hardware": "NOT_RUN",
+  "artifacts_preserved": true,
+  "resolution": "Use an explicit firmware shipping list, freeze its hashes, then create a new run directory."
+}
