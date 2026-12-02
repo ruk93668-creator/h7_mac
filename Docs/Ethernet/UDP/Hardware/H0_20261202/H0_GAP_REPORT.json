@@ -1,0 +1,308 @@
+{
+  "stage": "H0",
+  "status": "BLOCKED",
+  "decision": "USER_REQUESTED_PAUSE_AFTER_GAP_REPORT",
+  "baseline_commit": "4e12bbb7e3e415fb841ffef541a856192ac0ad25",
+  "branch": "codex/ethernet-udp-video-u1-c",
+  "remote_baseline_verified": {
+    "candidate": "4e12bbb7e3e415fb841ffef541a856192ac0ad25",
+    "main": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71"
+  },
+  "artifact_status": "EXISTING_AXF_MAP_HASH_MATCH",
+  "artifacts": [
+    {
+      "role": "jpeg",
+      "path": "C:\\Users\\29062\\AppData\\Local\\Temp\\u1_c_formal_final_20261130_200823_031970\\candidate\\jpeg\\build.log",
+      "bytes": 7788,
+      "sha256": "cd8f5d518bd1d3b791830af23b5de59f29799216eb73471db94b2e7db01db25c",
+      "matches_frozen_manifest": true
+    },
+    {
+      "role": "jpeg",
+      "path": "C:\\Users\\29062\\AppData\\Local\\Temp\\u1_c_formal_final_20261130_200823_031970\\candidate\\jpeg\\h7_mac_CM7.axf",
+      "bytes": 4114528,
+      "sha256": "b56bbe3be1cfcec05b004ff85a6eaf3483d29014064694e0c9350f490590b5b9",
+      "matches_frozen_manifest": true
+    },
+    {
+      "role": "jpeg",
+      "path": "C:\\Users\\29062\\AppData\\Local\\Temp\\u1_c_formal_final_20261130_200823_031970\\candidate\\jpeg\\h7_mac_CM7.map",
+      "bytes": 1331981,
+      "sha256": "1a6c5f4174a31a3d4346e7f338736e5368186802d0be8560835d4094784a8b67",
+      "matches_frozen_manifest": true
+    },
+    {
+      "role": "cm4",
+      "path": "C:\\Users\\29062\\AppData\\Local\\Temp\\u1_c_formal_final_20261130_200823_031970\\candidate\\cm4\\build.log",
+      "bytes": 1972,
+      "sha256": "cf6e922b845762db06819cb31f9c3cc3840dee9a25ac4437f90c84972f0f3ab1",
+      "matches_frozen_manifest": true
+    },
+    {
+      "role": "cm4",
+      "path": "C:\\Users\\29062\\AppData\\Local\\Temp\\u1_c_formal_final_20261130_200823_031970\\candidate\\cm4\\h7_mac_CM4.axf",
+      "bytes": 1769816,
+      "sha256": "2f684ea8c4bb186be4ed23c9d84a2465b823c70ea6819f1223d5ec543bcd3830",
+      "matches_frozen_manifest": true
+    },
+    {
+      "role": "cm4",
+      "path": "C:\\Users\\29062\\AppData\\Local\\Temp\\u1_c_formal_final_20261130_200823_031970\\candidate\\cm4\\h7_mac_CM4.map",
+      "bytes": 327933,
+      "sha256": "620a35380bcbe7f54cf3e2d7b30a6454e4b787002ff7a8e9e38159a9232fe6c1",
+      "matches_frozen_manifest": true
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "MDK-ARM/h7_mac.uvprojx",
+      "sha256": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305"
+    },
+    {
+      "path": "MDK-ARM/program_cm4.ini",
+      "sha256": "18273c1bd27c64280cbf9db922c8e1cccd65e0d6ca641bade2b5129a4196e68a"
+    },
+    {
+      "path": "CM7/ApplicationV3/Tasks/service_tasks.c",
+      "sha256": "fe7f578902b23e5a80225fae126abe1727475d9aadbc543c6736a83d23898c05"
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_service.c",
+      "sha256": "0d300dfe965d2fb36a4a8505dc4e461017c70df4cc97b16a7bf096d5351103df"
+    }
+  ],
+  "cm7_hex": {
+    "path": "C:\\Users\\29062\\AppData\\Local\\Temp\\u1_c_formal_final_20261130_200823_031970\\candidate\\jpeg\\h7_mac_CM7.hex",
+    "exists": false
+  },
+  "runtime_boot_default": {
+    "line": 110,
+    "text": "#define APP_NETWORK_BOOT 0"
+  },
+  "findings": [
+    {
+      "id": "H0-01",
+      "status": "BLOCKED",
+      "subject": "UDP_VIDEO 验收控制入口缺失",
+      "evidence": [
+        {
+          "file": "CM7/ApplicationV3/Tasks/service_tasks.c",
+          "line": 443,
+          "text": "return NetworkService_Request(id, (NetworkServiceOperation_t)operation, 0x101U);"
+        },
+        {
+          "file": "C:\\Users\\29062\\AppData\\Local\\Temp\\u1_c_formal_final_20261130_200823_031970\\candidate\\jpeg\\h7_mac_CM7.map",
+          "line": 6438,
+          "text": "Removing network_service.o(i.NetworkService_RequestConfig), (64 bytes)."
+        }
+      ],
+      "impact": "既有监督器只提交 DHCP HTTP，类型化 UDP 配置函数未保留在 AXF。无法按合法 ControlTask 上下文配置实际 UDP 视频会话。",
+      "minimum_followup": "另行批准独立验收控制器及工程，按值提交 NetworkService_RequestConfig，保留真实 Mailbox/退休协议。"
+    },
+    {
+      "id": "H0-02",
+      "status": "BLOCKED",
+      "subject": "CM7 HEX 缺失",
+      "evidence": [
+        {
+          "file": "MDK-ARM/h7_mac.uvprojx",
+          "line": 3293,
+          "value": "0"
+        },
+        {
+          "file": "C:\\Users\\29062\\AppData\\Local\\Temp\\u1_c_formal_final_20261130_200823_031970\\candidate\\jpeg\\h7_mac_CM7.hex",
+          "exists": false
+        }
+      ],
+      "impact": "H0 尚无匹配 UDP 验收配置的 HEX 与完整验收 Manifest。",
+      "minimum_followup": "控制入口确认后生成新验收 AXF/HEX/MAP、配置和 SHA-256 清单。"
+    },
+    {
+      "id": "H0-03",
+      "status": "BLOCKED",
+      "subject": "正式工程下载脚本引用另一目录的 CM4 HEX",
+      "evidence": [
+        {
+          "file": "MDK-ARM/h7_mac.uvprojx",
+          "line": 3380,
+          "Flash4": "program_cm4.ini"
+        },
+        {
+          "file": "MDK-ARM/program_cm4.ini",
+          "line": 1,
+          "text": "LOAD \"D:\\\\32\\\\STM32H7\\\\h7_mac\\\\MDK-ARM\\\\h7_mac_CM4\\\\h7_mac_CM4.hex\""
+        }
+      ],
+      "impact": "沿用当前正式工程下载流程会引用另一个工作目录的 CM4 文件，无法证明验收映像身份。",
+      "minimum_followup": "在另行批准的独立验收工程中明确 CM7 下载、符号与 CM4 基线，审核全部下载钩子。"
+    },
+    {
+      "id": "H0-04",
+      "status": "NOT_VERIFIED",
+      "subject": "以太网物理连接未就绪",
+      "evidence": [
+        {
+          "ifIndex": 8,
+          "Name": "以太网 3",
+          "InterfaceDescription": "USB2.0 Ethernet Adapter",
+          "Status": "Disconnected",
+          "LinkSpeed": "0 bps",
+          "MacAddress": "EC-1A-C3-3E-DB-B2"
+        },
+        {
+          "InterfaceIndex": 8,
+          "InterfaceAlias": "以太网 3",
+          "IPAddress": "192.168.137.1",
+          "PrefixLength": 24,
+          "AddressState": 3
+        }
+      ],
+      "impact": "软件读到网卡 Disconnected。当前 IP 配置无法证明板卡 PHY Link、DHCP 租约或 UDP 就绪。",
+      "minimum_followup": "软件包审核后由用户连接 V1 板，提供 Link 与运行状态。"
+    }
+  ],
+  "pc_network": {
+    "capture_time": "2026-12-02T15:42:36.7994544+08:00",
+    "adapters": [
+      {
+        "ifIndex": 17,
+        "Name": "WLAN",
+        "InterfaceDescription": "Intel(R) Wi-Fi 6E AX211 160MHz",
+        "Status": "Up",
+        "LinkSpeed": "1.1 Gbps",
+        "MacAddress": "F8-FE-5E-FC-9C-89"
+      },
+      {
+        "ifIndex": 8,
+        "Name": "以太网 3",
+        "InterfaceDescription": "USB2.0 Ethernet Adapter",
+        "Status": "Disconnected",
+        "LinkSpeed": "0 bps",
+        "MacAddress": "EC-1A-C3-3E-DB-B2"
+      },
+      {
+        "ifIndex": 7,
+        "Name": "蓝牙网络连接",
+        "InterfaceDescription": "Bluetooth Device (Personal Area Network)",
+        "Status": "Disconnected",
+        "LinkSpeed": "3 Mbps",
+        "MacAddress": "F8-FE-5E-FC-9C-8D"
+      },
+      {
+        "ifIndex": 65,
+        "Name": "FlClash",
+        "InterfaceDescription": "Meta Tunnel",
+        "Status": "Up",
+        "LinkSpeed": "100 Gbps",
+        "MacAddress": ""
+      },
+      {
+        "ifIndex": 72,
+        "Name": "vEthernet (FSE HostVnic)",
+        "InterfaceDescription": "Hyper-V Virtual Ethernet Container Adapter",
+        "Status": "Up",
+        "LinkSpeed": "10 Gbps",
+        "MacAddress": "00-15-5D-8D-F5-88"
+      },
+      {
+        "ifIndex": 5,
+        "Name": "VMware Network Adapter VMnet1",
+        "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet1",
+        "Status": "Up",
+        "LinkSpeed": "100 Mbps",
+        "MacAddress": "00-50-56-C0-00-01"
+      },
+      {
+        "ifIndex": 4,
+        "Name": "VMware Network Adapter VMnet8",
+        "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet8",
+        "Status": "Up",
+        "LinkSpeed": "100 Mbps",
+        "MacAddress": "00-50-56-C0-00-08"
+      }
+    ],
+    "ipv4": [
+      {
+        "InterfaceIndex": 8,
+        "InterfaceAlias": "以太网 3",
+        "IPAddress": "192.168.137.1",
+        "PrefixLength": 24,
+        "AddressState": 3
+      },
+      {
+        "InterfaceIndex": 4,
+        "InterfaceAlias": "VMware Network Adapter VMnet8",
+        "IPAddress": "192.168.136.1",
+        "PrefixLength": 24,
+        "AddressState": 4
+      },
+      {
+        "InterfaceIndex": 5,
+        "InterfaceAlias": "VMware Network Adapter VMnet1",
+        "IPAddress": "192.168.12.1",
+        "PrefixLength": 24,
+        "AddressState": 4
+      },
+      {
+        "InterfaceIndex": 21,
+        "InterfaceAlias": "本地连接* 2",
+        "IPAddress": "169.254.8.165",
+        "PrefixLength": 16,
+        "AddressState": 1
+      },
+      {
+        "InterfaceIndex": 7,
+        "InterfaceAlias": "蓝牙网络连接",
+        "IPAddress": "169.254.65.160",
+        "PrefixLength": 16,
+        "AddressState": 1
+      },
+      {
+        "InterfaceIndex": 19,
+        "InterfaceAlias": "本地连接* 1",
+        "IPAddress": "169.254.15.139",
+        "PrefixLength": 16,
+        "AddressState": 1
+      },
+      {
+        "InterfaceIndex": 17,
+        "InterfaceAlias": "WLAN",
+        "IPAddress": "10.122.224.117",
+        "PrefixLength": 24,
+        "AddressState": 4
+      },
+      {
+        "InterfaceIndex": 65,
+        "InterfaceAlias": "FlClash",
+        "IPAddress": "198.18.0.1",
+        "PrefixLength": 30,
+        "AddressState": 4
+      },
+      {
+        "InterfaceIndex": 1,
+        "InterfaceAlias": "Loopback Pseudo-Interface 1",
+        "IPAddress": "127.0.0.1",
+        "PrefixLength": 8,
+        "AddressState": 4
+      }
+    ]
+  },
+  "hardware": {
+    "board_revision": "NOT_VERIFIED",
+    "flash_verify": "NOT_RUN",
+    "phy_link": "NOT_VERIFIED",
+    "board_ipv4": "NOT_VERIFIED",
+    "udp_config": "BLOCKED",
+    "udp_data_transmission": "NOT_RUN",
+    "H1": "NOT_RUN",
+    "H2": "NOT_RUN",
+    "H3": "NOT_RUN",
+    "H4": "NOT_RUN",
+    "H5": "NOT_RUN"
+  },
+  "original_rte_sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+  "hardware_operations_performed": false,
+  "firmware_rebuild_performed": false,
+  "production_changes": false,
+  "run_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\U1C_H0_Preflight_20261202_154236_770306"
+}
