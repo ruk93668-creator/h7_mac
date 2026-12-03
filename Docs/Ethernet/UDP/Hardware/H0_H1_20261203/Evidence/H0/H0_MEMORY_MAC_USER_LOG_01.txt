@@ -1,0 +1,4 @@
+printf("dc=%u mem=%u\n",(g_network_status.ccr>>16)&1,g_network_status.memory_valid)
+dc=1 mem=1
+printf("mac=%u udp=%u\n",g_network_status.driver.state,g_network_status.udp_pcb.used)
+mac=2 udp=1

@@ -1,0 +1,92 @@
+{
+  "Stage": "H0",
+  "Status": "PASS",
+  "Files": [
+    {
+      "Name": "H0_FINAL_SUMMARY.json",
+      "Bytes": 844,
+      "SHA256": "cc349c790809d604a755a9f0d263175347b53b3ff283526dbf8b17fa7acba51e"
+    },
+    {
+      "Name": "H0_FLASH_VERIFY_01.json",
+      "Bytes": 617,
+      "SHA256": "87be5c08968789d62a0ec839c8223c34994e56593d0f9eafbd93825253838c58"
+    },
+    {
+      "Name": "H0_FLASH_VERIFY_USER_LOG_01.txt",
+      "Bytes": 212,
+      "SHA256": "b72a62ccac043b2aa20947ebf0c6d3ffb3c6de789900293f2345fee84d6d2bf8"
+    },
+    {
+      "Name": "H0_IDLE_CHECK_01.json",
+      "Bytes": 304,
+      "SHA256": "0e985f40e10d3c1499f957b2a02b523813be76e22bec364cbccf129730eb94dd"
+    },
+    {
+      "Name": "H0_IDLE_USER_LOG_01.txt",
+      "Bytes": 175,
+      "SHA256": "a6df099f4cdc51da1125ad001b2fc966619535acae0228f08ee40d34602c5036"
+    },
+    {
+      "Name": "H0_MEMORY_MAC_CHECK_01.json",
+      "Bytes": 326,
+      "SHA256": "1df21ec3b289b8f23e25e06e679453a7d729c6e4d5d1721baa134ecc52818a95"
+    },
+    {
+      "Name": "H0_MEMORY_MAC_USER_LOG_01.txt",
+      "Bytes": 194,
+      "SHA256": "56c6999cefc697d9378b68d5a15dcc8ab1773aeb8a4d6ff037064d4cdbc96721"
+    },
+    {
+      "Name": "H0_NETWORK_01.pcapng",
+      "Bytes": 61456,
+      "SHA256": "c76e074af5566caf9e800ba9aeea5206c270aa779ddfe3c1a7620409a9d0c500"
+    },
+    {
+      "Name": "H0_NETWORK_READY_01.json",
+      "Bytes": 414,
+      "SHA256": "e1beea0085706c6c908a4cfd770ab3bc95bcd5bfa6a5a321dc55cfd051efaa29"
+    },
+    {
+      "Name": "H0_NETWORK_READY_USER_LOG_01.txt",
+      "Bytes": 231,
+      "SHA256": "827551c8801b13fce61cb5be1c6ae2bacc356cc3d2e120c06542f5a76c415502"
+    },
+    {
+      "Name": "H0_PC_CONNECTIVITY_01.json",
+      "Bytes": 1032,
+      "SHA256": "0d63c74cda681db304b79dc692532f6f9ef638fe6999e134cc4ea8c4b010c249"
+    },
+    {
+      "Name": "H0_PC_NETWORK_AFTER_01.json",
+      "Bytes": 469,
+      "SHA256": "9ffe098567af6c1047253755f991e81474a41c87d1910329fa8e7ac7982d33c6"
+    },
+    {
+      "Name": "H0_PC_NETWORK_BEFORE.json",
+      "Bytes": 3024,
+      "SHA256": "26d5abd8e223dec26bb229956b43aebf0d85744184408a9905047a9483db3242"
+    },
+    {
+      "Name": "H0_PC_PING_01.txt",
+      "Bytes": 466,
+      "SHA256": "b7cf97e3d67e40e58634530676a269dd4aea8ae1374302392c6635dc8c8c06b4"
+    },
+    {
+      "Name": "H0_PCAP_ARP_01.csv",
+      "Bytes": 671,
+      "SHA256": "38669c0e029b063b2032da4ae5156ad7fff638c658517a5ececf220af43a4ed9"
+    },
+    {
+      "Name": "H0_PCAP_PROTOCOLS_01.txt",
+      "Bytes": 1314,
+      "SHA256": "32eb4e3b62e30c026f293fac0229d27f5e3906070330de50bbc2bc0d65537cf5"
+    },
+    {
+      "Name": "H0_PREFLIGHT.json",
+      "Bytes": 1357,
+      "SHA256": "df10a264d3e8eda936bb0ac2011c4f5882f80a7e3bad32039bb05e9f89844fab"
+    }
+  ],
+  "Excludes": "H0_RUN_FILE_LIST.json"
+}

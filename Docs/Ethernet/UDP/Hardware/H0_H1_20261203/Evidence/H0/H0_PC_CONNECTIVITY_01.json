@@ -1,0 +1,37 @@
+{
+  "PingExitCode": 0,
+  "Ping": [
+    "",
+    "Pinging 192.168.50.2 from 192.168.50.10 with 32 bytes of data:",
+    "Reply from 192.168.50.2: bytes=32 time<1ms TTL=255",
+    "Reply from 192.168.50.2: bytes=32 time<1ms TTL=255",
+    "Reply from 192.168.50.2: bytes=32 time<1ms TTL=255",
+    "Reply from 192.168.50.2: bytes=32 time<1ms TTL=255",
+    "",
+    "Ping statistics for 192.168.50.2:",
+    "    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+    "Approximate round trip times in milli-seconds:",
+    "    Minimum = 0ms, Maximum = 0ms, Average = 0ms"
+  ],
+  "Neighbor": [
+    {
+      "IPAddress": "192.168.50.2",
+      "LinkLayerAddress": "02-47-47-00-00-01",
+      "State": 2,
+      "InterfaceAlias": "以太网 3"
+    }
+  ],
+  "Adapter": {
+    "Name": "以太网 3",
+    "Status": "Up",
+    "LinkSpeed": "100 Mbps"
+  },
+  "IPv4": [
+    {
+      "IPAddress": "192.168.50.10",
+      "PrefixLength": 24,
+      "AddressState": 4
+    }
+  ],
+  "BoardRunningSource": "USER_CONFIRMED"
+}

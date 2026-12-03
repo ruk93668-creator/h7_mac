@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "scope": "SAME_LIVE_FRAME_VS_ORIGINAL_PCAP",
+  "pcap_bytes": 3664468,
+  "pcap_sha256": "1dac708ddaf16f5a973357bf3126c05d4a291c1af99145ceb3014b39f98abbeb",
+  "live_json_sha256": "af2dbf88e1531b6a6128fd3d267cd9f1548519c6594245afa19dfdd6a46fd5ec",
+  "live_jpeg_sha256": "9b887ff3ef587faa7d884ace81fb709bd62cc57588e1ced6af7f453111ca1aa8",
+  "validation": {
+    "status": "PASS",
+    "frame_id": 9778,
+    "timestamp_ms": 1360540,
+    "length": 8632,
+    "crc32": "5761f15f",
+    "sha256": "9b887ff3ef587faa7d884ace81fb709bd62cc57588e1ced6af7f453111ca1aa8",
+    "decoded_width": 320,
+    "decoded_height": 240
+  },
+  "target_fragments": [
+    {
+      "packet": 1359,
+      "time_relative": 14.1862915,
+      "offset": 0,
+      "payload_bytes": 1364,
+      "udp_length": 1400,
+      "ip_more_fragments": false,
+      "ip_fragment_offset": 0
+    },
+    {
+      "packet": 1360,
+      "time_relative": 14.18642,
+      "offset": 1364,
+      "payload_bytes": 1364,
+      "udp_length": 1400,
+      "ip_more_fragments": false,
+      "ip_fragment_offset": 0
+    },
+    {
+      "packet": 1361,
+      "time_relative": 14.1964517,
+      "offset": 2728,
+      "payload_bytes": 1364,
+      "udp_length": 1400,
+      "ip_more_fragments": false,
+      "ip_fragment_offset": 0
+    },
+    {
+      "packet": 1362,
+      "time_relative": 14.1964845,
+      "offset": 4092,
+      "payload_bytes": 1364,
+      "udp_length": 1400,
+      "ip_more_fragments": false,
+      "ip_fragment_offset": 0
+    },
+    {
+      "packet": 1363,
+      "time_relative": 14.2130829,
+      "offset": 5456,
+      "payload_bytes": 1364,
+      "udp_length": 1400,
+      "ip_more_fragments": false,
+      "ip_fragment_offset": 0
+    },
+    {
+      "packet": 1364,
+      "time_relative": 14.2131151,
+      "offset": 6820,
+      "payload_bytes": 1364,
+      "udp_length": 1400,
+      "ip_more_fragments": false,
+      "ip_fragment_offset": 0
+    },
+    {
+      "packet": 1365,
+      "time_relative": 14.2231855,
+      "offset": 8184,
+      "payload_bytes": 448,
+      "udp_length": 484,
+      "ip_more_fragments": false,
+      "ip_fragment_offset": 0
+    }
+  ],
+  "replay_prefix_stats": {
+    "datagrams_received": 1365,
+    "invalid_datagrams": 0,
+    "foreign_datagrams": 0,
+    "duplicate_fragments": 0,
+    "retired_fragments": 0,
+    "conflicting_frames": 0,
+    "crc_errors": 0,
+    "timed_out_frames": 0,
+    "evicted_frames": 0,
+    "completed_frames": 195,
+    "completed_bytes": 1681667
+  },
+  "receiver_source_sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+  "validator_source_sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+  "raw_pcap_unchanged": true,
+  "extract_command": [
+    "C:\\Program Files\\Wireshark\\tshark.exe",
+    "-r",
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_U1C_H1_20261203_04\\H1_FIRST_FRAME_04.pcapng",
+    "-Y",
+    "ip.src == 192.168.50.2 && ip.dst == 192.168.50.10 && udp.dstport == 5600",
+    "-T",
+    "fields",
+    "-e",
+    "frame.number",
+    "-e",
+    "frame.time_relative",
+    "-e",
+    "ip.src",
+    "-e",
+    "udp.srcport",
+    "-e",
+    "ip.dst",
+    "-e",
+    "udp.dstport",
+    "-e",
+    "udp.length",
+    "-e",
+    "ip.flags.mf",
+    "-e",
+    "ip.frag_offset",
+    "-e",
+    "udp.payload"
+  ],
+  "limits": "Replay prefix locates the same frame; it is not H2 or a stability test."
+}

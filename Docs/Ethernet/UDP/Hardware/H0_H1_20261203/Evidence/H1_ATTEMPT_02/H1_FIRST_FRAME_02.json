@@ -1,0 +1,23 @@
+{
+  "status": "FAIL",
+  "scope": "first_complete_received_jpeg",
+  "local_ip": "192.168.50.10",
+  "board_ip": "192.168.50.2",
+  "port": 5600,
+  "strict_single_wire_frame": false,
+  "error": "no complete valid JPEG within acceptance timeout",
+  "elapsed_seconds": 300.0,
+  "receiver": {
+    "datagrams_received": 0,
+    "invalid_datagrams": 0,
+    "foreign_datagrams": 0,
+    "duplicate_fragments": 0,
+    "retired_fragments": 0,
+    "conflicting_frames": 0,
+    "crc_errors": 0,
+    "timed_out_frames": 0,
+    "evicted_frames": 0,
+    "completed_frames": 0,
+    "completed_bytes": 0
+  }
+}

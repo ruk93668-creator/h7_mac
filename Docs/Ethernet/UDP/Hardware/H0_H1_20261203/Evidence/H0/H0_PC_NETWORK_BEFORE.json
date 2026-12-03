@@ -1,0 +1,121 @@
+{
+  "Adapters": [
+    {
+      "Name": "以太网",
+      "InterfaceDescription": "Realtek PCIe GbE Family Controller",
+      "Status": "Disconnected",
+      "ifIndex": 25
+    },
+    {
+      "Name": "WLAN",
+      "InterfaceDescription": "Intel(R) Wi-Fi 6E AX211 160MHz",
+      "Status": "Up",
+      "ifIndex": 20
+    },
+    {
+      "Name": "vEthernet (FSE HostVnic)",
+      "InterfaceDescription": "Hyper-V Virtual Ethernet Container Adapter",
+      "Status": "Up",
+      "ifIndex": 74
+    },
+    {
+      "Name": "以太网 3",
+      "InterfaceDescription": "USB2.0 Ethernet Adapter",
+      "Status": "Disconnected",
+      "ifIndex": 10
+    },
+    {
+      "Name": "蓝牙网络连接",
+      "InterfaceDescription": "Bluetooth Device (Personal Area Network)",
+      "Status": "Disconnected",
+      "ifIndex": 9
+    },
+    {
+      "Name": "FlClash",
+      "InterfaceDescription": "Meta Tunnel",
+      "Status": "Up",
+      "ifIndex": 80
+    },
+    {
+      "Name": "VMware Network Adapter VMnet1",
+      "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet1",
+      "Status": "Up",
+      "ifIndex": 6
+    },
+    {
+      "Name": "VMware Network Adapter VMnet8",
+      "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet8",
+      "Status": "Up",
+      "ifIndex": 5
+    }
+  ],
+  "IPv4": [
+    {
+      "InterfaceAlias": "以太网 3",
+      "IPAddress": "192.168.137.1",
+      "PrefixLength": 24,
+      "AddressState": 1
+    },
+    {
+      "InterfaceAlias": "以太网 3",
+      "IPAddress": "169.254.41.245",
+      "PrefixLength": 16,
+      "AddressState": 1
+    },
+    {
+      "InterfaceAlias": "VMware Network Adapter VMnet8",
+      "IPAddress": "192.168.136.1",
+      "PrefixLength": 24,
+      "AddressState": 4
+    },
+    {
+      "InterfaceAlias": "VMware Network Adapter VMnet1",
+      "IPAddress": "192.168.12.1",
+      "PrefixLength": 24,
+      "AddressState": 4
+    },
+    {
+      "InterfaceAlias": "本地连接* 2",
+      "IPAddress": "169.254.8.165",
+      "PrefixLength": 16,
+      "AddressState": 1
+    },
+    {
+      "InterfaceAlias": "蓝牙网络连接",
+      "IPAddress": "169.254.65.160",
+      "PrefixLength": 16,
+      "AddressState": 1
+    },
+    {
+      "InterfaceAlias": "本地连接* 1",
+      "IPAddress": "169.254.15.139",
+      "PrefixLength": 16,
+      "AddressState": 1
+    },
+    {
+      "InterfaceAlias": "以太网",
+      "IPAddress": "169.254.126.224",
+      "PrefixLength": 16,
+      "AddressState": 1
+    },
+    {
+      "InterfaceAlias": "WLAN",
+      "IPAddress": "10.122.224.117",
+      "PrefixLength": 24,
+      "AddressState": 4
+    },
+    {
+      "InterfaceAlias": "FlClash",
+      "IPAddress": "198.18.0.1",
+      "PrefixLength": 30,
+      "AddressState": 4
+    },
+    {
+      "InterfaceAlias": "Loopback Pseudo-Interface 1",
+      "IPAddress": "127.0.0.1",
+      "PrefixLength": 8,
+      "AddressState": 4
+    }
+  ],
+  "UDP5600": []
+}

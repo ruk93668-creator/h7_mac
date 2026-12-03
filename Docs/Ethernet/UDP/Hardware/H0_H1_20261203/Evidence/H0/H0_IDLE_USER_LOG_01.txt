@@ -1,0 +1,4 @@
+printf("state=%u\n",g_udp_acceptance_status.state)
+state=0
+printf("beat=%u fault=%d\n",g_udp_acceptance_status.heartbeat,g_udp_acceptance_status.first_fault)
+beat=48 fault=0

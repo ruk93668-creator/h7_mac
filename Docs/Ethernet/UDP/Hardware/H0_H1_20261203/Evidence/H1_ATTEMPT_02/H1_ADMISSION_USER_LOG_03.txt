@@ -1,0 +1,6 @@
+printf("op=%u rev=%u\n",g_udp_acceptance_command.operation,g_udp_acceptance_command.revision)
+op=2 rev=3
+printf("ok=%u bad=%u\n",g_udp_acceptance_status.accepted_revision,g_udp_acceptance_status.rejected_revision)
+ok=1 bad=3
+printf("pending=%u s=%u\n",g_udp_acceptance_status.pending_id,g_udp_acceptance_status.state)
+pending=4991 s=4

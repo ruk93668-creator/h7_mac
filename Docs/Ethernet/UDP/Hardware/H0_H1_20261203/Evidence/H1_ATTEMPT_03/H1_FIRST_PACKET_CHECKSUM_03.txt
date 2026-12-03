@@ -1,0 +1,153 @@
+Frame 1: Packet, 1434 bytes on wire (11472 bits), 1434 bytes captured (11472 bits) on interface \Device\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}, id 0
+    Section number: 1
+    Interface id: 0 (\Device\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC})
+        Interface name: \Device\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}
+        Interface description: 以太网 3
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Dec  3, 2026 10:55:35.761274100 中国标准时间
+    UTC Arrival Time: Dec  3, 2026 02:55:35.761274100 UTC
+    Epoch Arrival Time: 1796266535.761274100
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time since reference or first frame: 0.000000000 seconds]
+    Frame Number: 1
+    Frame Length: 1434 bytes (11472 bits)
+    Capture Length: 1434 bytes (11472 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:data]
+    Character encoding: ASCII (0)
+Ethernet II, Src: 02:47:47:00:00:01 (02:47:47:00:00:01), Dst: UgreenGroup_3e:db:b2 (ec:1a:c3:3e:db:b2)
+    Destination: UgreenGroup_3e:db:b2 (ec:1a:c3:3e:db:b2)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: 02:47:47:00:00:01 (02:47:47:00:00:01)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 192.168.50.2, Dst: 192.168.50.10
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 1420
+    Identification: 0x0000 (0)
+    000. .... = Flags: 0x0
+        0... .... = Reserved bit: Not set
+        .0.. .... = Don't fragment: Not set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 255
+    Protocol: UDP (17)
+    Header Checksum: 0xd103 [correct]
+    [Header checksum status: Good]
+    [Calculated Checksum: 0xd103]
+    Source Address: 192.168.50.2
+    Destination Address: 192.168.50.10
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 49153, Dst Port: 5600
+    Source Port: 49153
+    Destination Port: 5600
+    Length: 1400
+    Checksum: 0x7344 [correct]
+        [Calculated Checksum: 0x7344]
+    [Checksum Status: Good]
+    [Stream index: 0]
+    [Stream Packet Number: 1]
+    [Timestamps]
+        [Time since first frame: 0.000000000 seconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (1392 bytes)
+Data (1392 bytes)
+
+0000  48 37 01 01 00 00 00 01 00 00 00 00 00 00 15 b1   H7..............
+0010  05 54 00 00 00 09 72 ce 92 60 6d 47 ff d8 ff e0   .T....r..`mG....
+0020  00 10 4a 46 49 46 00 01 01 01 00 00 00 00 00 00   ..JFIF..........
+0030  ff db 00 43 00 04 03 03 04 03 03 04 04 03 04 05   ...C............
+0040  04 04 05 06 0a 07 06 06 06 06 0c 09 09 07 0a 0f   ................
+0050  0d 0f 0f 0e 0d 0e 0e 10 12 17 14 10 11 16 11 0e   ................
+0060  0e 14 1b 14 16 18 19 1a 1a 1a 10 13 1c 1e 1c 19   ................
+0070  1e 17 19 1a 19 ff db 00 43 01 04 05 05 06 05 06   ........C.......
+0080  0c 07 07 0c 19 11 0e 11 19 19 19 19 19 19 19 19   ................
+0090  19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19   ................
+00a0  19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19   ................
+00b0  19 19 19 19 19 19 19 19 19 19 ff c4 00 1f 00 00   ................
+00c0  01 05 01 01 01 01 01 01 00 00 00 00 00 00 00 00   ................
+00d0  01 02 03 04 05 06 07 08 09 0a 0b ff c4 00 b5 10   ................
+00e0  00 02 01 03 03 02 04 03 05 05 04 04 00 00 01 7d   ...............}
+00f0  01 02 03 00 04 11 05 12 21 31 41 06 13 51 61 07   ........!1A..Qa.
+0100  22 71 14 32 81 91 a1 08 23 42 b1 c1 15 52 d1 f0   "q.2....#B...R..
+0110  24 33 62 72 82 09 0a 16 17 18 19 1a 25 26 27 28   $3br........%&'(
+0120  29 2a 34 35 36 37 38 39 3a 43 44 45 46 47 48 49   )*456789:CDEFGHI
+0130  4a 53 54 55 56 57 58 59 5a 63 64 65 66 67 68 69   JSTUVWXYZcdefghi
+0140  6a 73 74 75 76 77 78 79 7a 83 84 85 86 87 88 89   jstuvwxyz.......
+0150  8a 92 93 94 95 96 97 98 99 9a a2 a3 a4 a5 a6 a7   ................
+0160  a8 a9 aa b2 b3 b4 b5 b6 b7 b8 b9 ba c2 c3 c4 c5   ................
+0170  c6 c7 c8 c9 ca d2 d3 d4 d5 d6 d7 d8 d9 da e1 e2   ................
+0180  e3 e4 e5 e6 e7 e8 e9 ea f1 f2 f3 f4 f5 f6 f7 f8   ................
+0190  f9 fa ff c4 00 1f 01 00 03 01 01 01 01 01 01 01   ................
+01a0  01 01 00 00 00 00 00 00 01 02 03 04 05 06 07 08   ................
+01b0  09 0a 0b ff c4 00 b5 11 00 02 01 02 04 04 03 04   ................
+01c0  07 05 04 04 00 01 02 77 00 01 02 03 11 04 05 21   .......w.......!
+01d0  31 06 12 41 51 07 61 71 13 22 32 81 08 14 42 91   1..AQ.aq."2...B.
+01e0  a1 b1 c1 09 23 33 52 f0 15 62 72 d1 0a 16 24 34   ....#3R..br...$4
+01f0  e1 25 f1 17 18 19 1a 26 27 28 29 2a 35 36 37 38   .%.....&'()*5678
+0200  39 3a 43 44 45 46 47 48 49 4a 53 54 55 56 57 58   9:CDEFGHIJSTUVWX
+0210  59 5a 63 64 65 66 67 68 69 6a 73 74 75 76 77 78   YZcdefghijstuvwx
+0220  79 7a 82 83 84 85 86 87 88 89 8a 92 93 94 95 96   yz..............
+0230  97 98 99 9a a2 a3 a4 a5 a6 a7 a8 a9 aa b2 b3 b4   ................
+0240  b5 b6 b7 b8 b9 ba c2 c3 c4 c5 c6 c7 c8 c9 ca d2   ................
+0250  d3 d4 d5 d6 d7 d8 d9 da e2 e3 e4 e5 e6 e7 e8 e9   ................
+0260  ea f2 f3 f4 f5 f6 f7 f8 f9 fa ff c0 00 11 08 00   ................
+0270  f0 01 40 03 01 21 00 02 11 01 03 11 01 ff da 00   ..@..!..........
+0280  0c 03 01 00 02 11 03 11 00 3f 00 f8 46 9b 59 1c   .........?..F.Y.
+0290  e1 49 40 c2 96 80 0a 28 01 69 69 00 ea 51 48 91   .I@....(.ii..QH.
+02a0  d4 b4 12 3c 54 ab 52 43 25 4a b0 82 91 93 2d 44   ...<T.RC%J....-D
+02b0  2a fc 0b cd 23 9a 46 b5 aa 57 49 a6 c5 92 28 3c   *...#.F..WI...(<
+02c0  9a ef 43 be d1 6d fe ed 7d 07 f0 4b 44 fb 7f 8a   ..C..m..}..KD...
+02d0  2c 4b 2e 52 13 e6 b7 e1 cd 07 8b 42 3c f8 88 c7   ,K.R.......B<...
+02e0  cc fa cc 35 65 f8 9f 55 fe c9 f0 fe a1 77 9c 18   ...5e..U.....w..
+02f0  e1 3b 7e a7 81 52 7e 97 88 9f b3 a3 29 79 1f 0d   .;~..R~.....)y..
+0300  78 ae f3 cd 9a 56 3d cd 79 6e b5 27 26 af ec 9f   x....V=.yn.'&...
+0310  99 43 59 9c 46 a0 d9 26 b9 db 93 cd 24 7d 25 0d   .CY.F..&....$}%.
+0320  8c b9 4d 52 90 d5 9e 9c 49 b4 cb 7f b4 de 2e 7a   ..MR....I......z
+0330  2f 26 b7 35 19 42 2e 2b 29 6e 65 53 f8 87 2b 3b   /&.5.B.+)neS..+;
+0340  ef 72 6a a4 e7 8c 56 88 ed 89 58 d3 0d 68 74 a1   .rj...V...X..ht.
+0350  b4 53 01 d4 95 22 0c d1 4c 05 a2 80 16 8a 40 2d   .S..."..L.....@-
+0360  2d 00 2d 2d 02 1d 4e 15 24 0f 15 2a d0 43 25 5a   -.--..N.$..*.C%Z
+0370  b2 82 a4 c5 96 e3 ad 1b 75 a4 73 4c d9 b4 4a ea   ........u.sL..J.
+0380  b4 a8 72 c3 8a 47 89 8a 67 a3 68 36 f9 65 af ac   ..r..G..g.h6.e..
+0390  3e 02 69 1e 4d bd ed fb 2e 38 11 af f3 35 47 26   >.i.M....8...5G&
+03a0  57 1e 7c 6c 0f 6a 0d 5e 69 f1 ab 57 fb 1f 87 22   W.|l.j.^i..W..."
+03b0  b4 56 c3 5c 3e 4f d0 7f fa ea 4f b4 cc e7 c9 83   .V.\>O....O.....
+03c0  99 f1 f7 88 27 cb b5 79 c6 b1 2f cc 79 aa 67 c0   ....'..y../.y.g.
+03d0  51 d6 47 19 7c fc 9a c2 b8 6a 48 fa 6a 26 6c c6   Q.G.|....jH.j&l.
+03e0  a9 b9 aa 3d 08 9d 06 8b 6c 21 b4 69 9b ef 3d 67   ...=....l!.i..=g
+03f0  ea b7 19 cd 67 f6 8c a3 ef 54 66 25 54 90 e4 d6   ....g....Tf%T...
+0400  c8 f4 22 44 69 a6 a8 d8 6d 14 ca 16 92 91 21 45   .."Di...m.....!E
+0410  00 2d 2d 00 2d 2d 21 05 2d 00 2d 2d 21 0e a7 52   .--.--!.-.--!..R
+0420  24 90 54 8b 48 cd 93 2d 59 4a 93 26 5c 86 ba 4d   $.T.H..-YJ.&\..M
+0430  2f 4d 59 10 49 31 3c f4 15 9c 9d 8e 0a f2 e5 46   /MY.I1<........F
+0440  e8 d3 04 6b be 2e 83 a8 ae 87 46 87 2c bc 52 8c   ...k......F.,.R.
+0450  ae 78 38 89 f3 44 f4 df 0d db 6e 74 af b3 be 1b   .x8..D....nt....
+0460  e9 df d9 7e 13 b3 5c 61 a6 cc 8d 5b 1d 19 1c 79   ...~..\a...[...y
+0470  b1 57 ec 8e bb 75 7c f3 f1 c7 59 fb 46 b0 6d d5   .W...u|...Y.F.m.
+0480  be 5b 74 0b f8 d2 3d cc f2 7c b8 64 bb b3 e6 cd   .[t...=..|.d....
+0490  72 5c 96 e6 bc f3 56 90 ee 3c d0 f7 3e 4b 0f f1   r\....V..<..>K..
+04a0  1c 95 e3 9a c6 9d b9 e6 99 f4 b4 91 9f 2b 53 ec   .............+S.
+04b0  ac 4d ec bb 73 81 43 76 3b 2f ca 8e 82 f0 fd 96   .M..s.Cv;/......
+04c0  11 1a 74 02 b9 2b c9 4b c9 cd 67 4c cf 0f dc a5   ..t..+.K..gL....
+04d0  2b 61 78 aa a6 ba 11 e9 44 61 a6 d3 35 12 8a 60   +ax.....Da..5..`
+04e0  14 52 10 51 40 c5 a2 80 16 96 90 85 a5 a0 43 a9   .R.Q@.........C.
+04f0  71 48 91 69 e2 91 23 c5 4a b5 24 32 65 ab 09 52   qH.i..#.J.$2e..R
+0500  62 cb b1 57 67 a5 91 24 11 e3 b0 ac a6 79 b8 9d   b..Wg..$.....y..
+0510  8e 86 2c 47 6c d9 3d 46 2b 6b 45 8f a5 10 3e 72   ..,Gl.=F+kE...>r
+0520  b6 c7 b0 f8 0f 4e 37 b7 f6 d1 20 c9 77 02 be ce   .....N7... .w...
+0530  b5 85 6d 6d a1 81 3e ec 48 10 7e 15 b9 ed f0 fc   ..mm..>.H.~.....
+0540  75 9c bd 09 25 9d 60 89 e5 7f ba 8b b8 d7 c8 1f   u...%.`.........
+0550  10 75 53 7b a9 5d ce e7 99 1c 9a 5d 4d 33 f9 7c   .uS{.].....]M3.|
+0560  11 3c 6b 5a b8 fb d5 c1 6a 52 e4 9a 1e e7 87 85   .<kZ....jR......
+    Data […]: 483701010000000100000000000015b105540000000972ce92606d47ffd8ffe000104a46494600010101000000000000ffdb0043000403030403030404030405040405060a07060606060c0909070a0f0d0f0f0e0d0e0e10121714101116110e0e141b141618191a1a1a10131c1e1c191e1
+    [Length: 1392]
+

@@ -1,0 +1,47 @@
+{
+  "OriginalBlock": {
+    "Name": "UDP Query User{3DF951C1-0CC0-464D-9EE5-E5F2D79381CA}C:\\users\\29062\\appdata\\local\\programs\\python\\python311\\python.exe",
+    "Enabled": 2,
+    "Direction": 1,
+    "Action": 4,
+    "Profile": 4
+  },
+  "Allow": {
+    "Name": "H747_H1_UDP5600_20261203",
+    "Enabled": 1,
+    "Direction": 1,
+    "Action": 2,
+    "Profile": 4
+  },
+  "Application": {
+    "Program": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
+  },
+  "Ports": {
+    "Protocol": "UDP",
+    "LocalPort": "5600",
+    "RemotePort": "Any"
+  },
+  "Addresses": {
+    "LocalAddress": "192.168.50.10",
+    "RemoteAddress": "192.168.50.2"
+  },
+  "Interfaces": {
+    "InterfaceAlias": "以太网 3"
+  },
+  "Network": {
+    "InterfaceAlias": "以太网 3",
+    "NetworkCategory": 0
+  },
+  "PublicPolicy": {
+    "Name": "Public",
+    "Enabled": 1,
+    "DefaultInboundAction": 4
+  },
+  "PCIPv4": [
+    {
+      "IPAddress": "192.168.50.10",
+      "PrefixLength": 24,
+      "AddressState": 4
+    }
+  ]
+}

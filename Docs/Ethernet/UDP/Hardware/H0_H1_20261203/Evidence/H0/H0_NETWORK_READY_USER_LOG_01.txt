@@ -1,0 +1,6 @@
+printf("state=%u fault=%d\n",g_udp_acceptance_status.state,g_udp_acceptance_status.first_fault)
+state=4 fault=0
+printf("flags=%X\n",g_network_status.flags)
+flags=13
+printf("ip=%08X\n",g_network_status.address.ip.addr)
+ip=0232A8C0

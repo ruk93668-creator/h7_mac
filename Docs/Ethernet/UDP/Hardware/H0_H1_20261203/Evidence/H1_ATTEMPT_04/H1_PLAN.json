@@ -1,0 +1,20 @@
+{
+  "Stage": "H1",
+  "Attempt": 4,
+  "Scenario": "LIVE_SOCKET_AFTER_SCOPED_FIREWALL_ALLOW",
+  "SoftwareBaseline": "5795db9a772e335ae1411f1968f8744b734ac2df",
+  "CameraSessionRevision": 4,
+  "NewBoardCommand": false,
+  "FirmwareChanged": false,
+  "BoardIP": "192.168.50.2",
+  "PCIP": "192.168.50.10",
+  "Port": 5600,
+  "Profile": 1,
+  "ExpectedWidth": 320,
+  "ExpectedHeight": 240,
+  "ReceiverTimeoutSeconds": 30,
+  "CaptureAutoStopSeconds": 60,
+  "FirewallEvidence": "..\\UDP_U1C_H1_20261203_03\\H1_FIREWALL_AFTER_03.json",
+  "PriorAttemptsPreserved": true,
+  "Status": "PREPARED"
+}

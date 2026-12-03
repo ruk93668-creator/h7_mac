@@ -1,0 +1,33 @@
+{
+  "source": "PCAP_OFFLINE_PREFIX",
+  "live_socket_verdict": "PENDING",
+  "pcap_sha256": "d6b953afa0d0eb38579d66a7949a89760cf91374f84f4f6f298c71bc53c79101",
+  "status": "PASS",
+  "packets_examined": 5,
+  "completing_packet": 5,
+  "validation": {
+    "status": "PASS",
+    "frame_id": 1,
+    "timestamp_ms": 619214,
+    "length": 5553,
+    "crc32": "92606d47",
+    "sha256": "ab46d89abc55f7ba675c488214efdb7b9ee180e95a05600e8c3c44a983827b5c",
+    "decoded_width": 320,
+    "decoded_height": 240
+  },
+  "jpeg": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_U1C_H1_20261203_03\\H1_OFFLINE_FIRST_FRAME_03.jpg",
+  "receiver": {
+    "datagrams_received": 5,
+    "invalid_datagrams": 0,
+    "foreign_datagrams": 0,
+    "duplicate_fragments": 0,
+    "retired_fragments": 0,
+    "conflicting_frames": 0,
+    "crc_errors": 0,
+    "timed_out_frames": 0,
+    "evicted_frames": 0,
+    "completed_frames": 1,
+    "completed_bytes": 5553
+  },
+  "raw_pcap_unchanged": true
+}

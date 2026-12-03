@@ -1,0 +1,6 @@
+printf("state=%u\n",g_udp_acceptance_status.state)
+state=4
+printf("result=%d\n",g_udp_acceptance_status.command_result)
+result=-5
+printf("rev=%u\n",g_udp_acceptance_status.accepted_revision)
+rev=1

@@ -1,0 +1,39 @@
+{
+  "CurrentProcessAdministrator": false,
+  "NetworkProfile": {
+    "InterfaceAlias": "以太网 3",
+    "InterfaceIndex": 10,
+    "NetworkCategory": 0
+  },
+  "PublicPolicy": {
+    "Name": "Public",
+    "Enabled": 1,
+    "DefaultInboundAction": 4,
+    "DefaultOutboundAction": 2,
+    "AllowInboundRules": 1,
+    "AllowLocalFirewallRules": 1
+  },
+  "Rule": {
+    "Name": "UDP Query User{3DF951C1-0CC0-464D-9EE5-E5F2D79381CA}C:\\users\\29062\\appdata\\local\\programs\\python\\python311\\python.exe",
+    "DisplayName": "python.exe",
+    "Enabled": 1,
+    "Direction": 1,
+    "Action": 4,
+    "Profile": 4
+  },
+  "Application": {
+    "Program": "C:\\users\\29062\\appdata\\local\\programs\\python\\python311\\python.exe"
+  },
+  "Ports": {
+    "Protocol": "UDP",
+    "LocalPort": "Any",
+    "RemotePort": "Any"
+  },
+  "Addresses": {
+    "LocalAddress": "Any",
+    "RemoteAddress": "Any"
+  },
+  "Interfaces": {
+    "InterfaceAlias": "Any"
+  }
+}

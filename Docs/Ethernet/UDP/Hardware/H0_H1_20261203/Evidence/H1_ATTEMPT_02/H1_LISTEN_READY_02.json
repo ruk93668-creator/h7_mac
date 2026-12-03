@@ -1,0 +1,20 @@
+{
+  "Ready": true,
+  "Endpoint": [
+    {
+      "LocalAddress": "192.168.50.10",
+      "LocalPort": 5600,
+      "OwningProcess": 32384
+    }
+  ],
+  "CaptureProcess": [
+    {
+      "ProcessId": 35324,
+      "Name": "dumpcap.exe",
+      "CommandLine": "\"C:\\Program Files\\Wireshark\\dumpcap.exe\" -i \\Device\\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC} -f \"arp or icmp or udp port 5600\" -s 0 -w D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_U1C_H1_20261203_02\\H1_FIRST_FRAME_02.pcapng -a duration:360"
+    }
+  ],
+  "CaptureSession": 20105,
+  "ReceiverSession": 86299,
+  "CameraStart": "AWAITING_REVISION3_AND_F5"
+}
