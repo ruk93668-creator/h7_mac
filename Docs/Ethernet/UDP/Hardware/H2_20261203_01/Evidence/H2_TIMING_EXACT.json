@@ -1,0 +1,19 @@
+{
+  "source": "Original PCAP raw decimal epoch timestamps",
+  "packet_times": {
+    "1866": "1796269390.715922900",
+    "1873": "1796269390.752488600",
+    "2621": "1796269398.322361900"
+  },
+  "first_target_packet": 1866,
+  "first_frame_completion_packet": 1873,
+  "last_frame_completion_packet": 2621,
+  "completion_span_seconds": "7.569873300",
+  "fps_formula": "99 / (last_completion - first_completion)",
+  "fps": "13.07815812452237476682733910",
+  "jpeg_window_seconds": "7.606439000",
+  "jpeg_payload_bytes": 964017,
+  "jpeg_payload_bytes_per_second": "126736.9658785142429985963208",
+  "jpeg_payload_megabits_per_second": "1.013895727028113943988770567",
+  "note": "H2_ANALYSIS binary-float epochs differ only in sub-microsecond representation; original evidence unchanged."
+}

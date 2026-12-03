@@ -1,0 +1,31 @@
+{
+  "Adapter": {
+    "Name": "以太网 3",
+    "Status": "Up",
+    "LinkSpeed": "100 Mbps",
+    "InterfaceGuid": "{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}"
+  },
+  "IPv4": [
+    {
+      "IPAddress": "192.168.50.10",
+      "PrefixLength": 24,
+      "AddressState": 4
+    }
+  ],
+  "TemporaryFirewallRule": {
+    "Name": "H747_H1_UDP5600_20261203",
+    "Enabled": 1,
+    "Direction": 1,
+    "Action": 2,
+    "Profile": 4
+  },
+  "UDP5600": [],
+  "RemainingOwnProcesses": [],
+  "AutomaticQueryIntervalConfigMs": 100,
+  "ActualQueryCount": "NOT_SAMPLED",
+  "LifecycleCommandsIssued": false,
+  "KeilVariablesModified": false,
+  "FirewallChanges": false,
+  "H3": "NOT_RUN",
+  "H5": "BLOCKED_PENDING_CONTROLLER_FIX_REVIEW"
+}
