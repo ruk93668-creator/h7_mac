@@ -3385,19 +3385,26 @@ static uint32_t Test_NetworkFrames(const AppV3Context_t *context, uint32_t scena
         g_network_frame_ready = 1U;
     if (scenario == 114U)
         g_network_release_fail = 1U;
+    if (scenario == 113U)
+    {
+        AppMessage_t stale = {.type = APP_MESSAGE_RETURN_ACK,
+            .source = RUNTIME_TARGET_CAMERA, .command_id = 1U,
+            .stream_epoch = UINT32_MAX, .lease_id = UINT32_MAX};
+        //先处理真实 OFFER 并排队归还，暂不让 Camera 执行物理释放。
+        //按协议边界注入旧身份 ACK，不再依赖第几轮才会发送 OFFER。
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll();
+        CHECK(!NetworkFrames_Drained() && g_network_frame_releases == 0U);
+        owner = RUNTIME_TARGET_CAMERA;
+        CHECK(App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, &stale) == SYS_OK);
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll();
+        CHECK(!NetworkFrames_Drained() && g_network_frame_releases == 0U);
+        CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
+    }
     for (i = 0U; i < 12U; ++i)
     {
-        if (scenario == 113U && i == 2U)
-        {
-            AppMessage_t stale = {.type = APP_MESSAGE_RETURN_ACK,
-                .source = RUNTIME_TARGET_CAMERA, .command_id = 1U,
-                .stream_epoch = UINT32_MAX, .lease_id = UINT32_MAX};
-            owner = RUNTIME_TARGET_CAMERA;
-            CHECK(App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, &stale) == SYS_OK);
-            owner = RUNTIME_TARGET_NETWORK;
-            NetworkFrames_Poll();
-            CHECK(!NetworkFrames_Drained() && g_network_frame_releases == 0U);
-        }
         Test_PollHardware(RUNTIME_TARGET_CAMERA);
         owner = RUNTIME_TARGET_NETWORK;
         if (scenario == 112U && i == 1U)

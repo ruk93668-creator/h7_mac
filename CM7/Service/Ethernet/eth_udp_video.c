@@ -10,8 +10,9 @@
 #define UDP_VIDEO_VERSION         1U
 #define UDP_VIDEO_FIRST           0x01U
 #define UDP_VIDEO_LAST            0x02U
+//每轮和任意五毫秒滑动窗口均最多两次尝试，失败发送也占预算。
 #define UDP_VIDEO_ATTEMPTS         2U
-#define UDP_VIDEO_WINDOW_MS       10U
+#define UDP_VIDEO_WINDOW_MS        5U
 #define UDP_VIDEO_LEASE_MS        250U
 
 typedef char UdpVideoDatagramFits[
@@ -246,6 +247,28 @@ void eth_udp_video_poll(void)
             return;
         }
     }
+}
+
+uint32_t eth_udp_video_wait_ms(uint32_t maximum_ms)
+{
+    uint32_t elapsed;
+    uint32_t wait_ms;
+    uint32_t now;
+    if (!eth_execution_allowed() || s_video.state != UDP_VIDEO_RUNNING ||
+        !s_video.pinned || s_video.release_pending || maximum_ms == 0U)
+        return maximum_ms;
+
+    now = sys_now();
+    elapsed = now - s_attempt_ms[s_attempt_next];
+    wait_ms = s_attempt_history_full && elapsed < UDP_VIDEO_WINDOW_MS ?
+        UDP_VIDEO_WINDOW_MS - elapsed : 1U;
+    elapsed = now - s_video.borrowed_ms;
+    if (elapsed >= UDP_VIDEO_LEASE_MS)
+        wait_ms = 1U;
+    else if (wait_ms > UDP_VIDEO_LEASE_MS - elapsed)
+        wait_ms = UDP_VIDEO_LEASE_MS - elapsed;
+    //到期后至少让出一毫秒；消息通知仍可提前唤醒，不采用零等待忙轮询。
+    return wait_ms < maximum_ms ? wait_ms : maximum_ms;
 }
 
 void eth_udp_video_begin_stop(void)

@@ -61,6 +61,9 @@ void eth_udp_video_resume(void);
 void eth_udp_video_pause(void);
 //推进归还与限速发送，不等待网络或同步阻塞。
 void eth_udp_video_poll(void);
+//NetworkTask 查询下一发送或借用期限，返回不大于 maximum_ms 的等待毫秒数。
+//不推进状态；上限非零且有待发送帧时至少返回 1 ms，暂停、停止及无帧时保留上限。
+uint32_t eth_udp_video_wait_ms(uint32_t maximum_ms);
 
 //停止后不再接受 resume。finish_stop 等待视图归还后退休 TX PCB。
 void eth_udp_video_begin_stop(void);

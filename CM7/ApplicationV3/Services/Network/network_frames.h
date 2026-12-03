@@ -40,6 +40,9 @@ void NetworkFrames_Pause(void);
 SysResult_t NetworkFrames_Resume(void);
 //每轮限量推进 Camera 消息。仅 ACTIVE 可以发出新请求。
 void NetworkFrames_Poll(void);
+//连续消费者归还私有视图后及时申请下一帧；仅 ACTIVE 且无借用、成品及旧事务时提交。
+//由 NetworkTask 调用，不等待 Camera；队列满时保留需求，不会覆盖正在发送的副本。
+void NetworkFrames_RequestNext(void);
 //关闭当前会话。所有原始帧及私有借用归还后才进入 STOPPED。
 void NetworkFrames_BeginStop(void);
 //仅 STOPPED 且没有帧资源或待发需求时返回 true。

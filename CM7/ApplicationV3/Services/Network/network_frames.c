@@ -8,6 +8,7 @@
 
 #define NETWORK_JPEG_CAPACITY 61440U
 #define NETWORK_FRAME_WAIT_MS 2000U
+#define NETWORK_FRAME_RETRY_MS 10U
 
 typedef enum
 {
@@ -32,6 +33,8 @@ static struct
     NetworkFrameView_t frame;
     uint32_t command;
     uint32_t requested;
+    uint32_t retry_started; //负向 OFFER 后的本地冷却起点，不使用远端时间戳
+    bool retry_pending;
     bool demand;
     bool ready;
     bool pinned;
@@ -60,6 +63,7 @@ static void NetworkFrames_AdvanceStop(void)
 static void NetworkFrames_Withdraw(void)
 {
     s_frames.demand = false;
+    s_frames.retry_pending = false;
     s_frames.ready = false;
     s_frames.copied = false;
     if (!s_frames.pinned)
@@ -73,6 +77,7 @@ SysResult_t NetworkFrames_Begin(void)
     if (!NetworkFrames_Retired())
         return SYS_ERR_INVALID_STATE;
     s_frames.lifecycle = NETWORK_FRAMES_PAUSED;
+    s_frames.retry_pending = false;
     return SYS_OK;
 }
 
@@ -205,7 +210,15 @@ static void NetworkFrames_ReceiveOffer(const AppMessage_t *message)
     {
         //取消或拒绝的终结回复没有原始租约，仍须提交 ACK_CONSUMED。
         if (message->stream_epoch == 0U && message->lease_id == 0U)
+        {
             s_frames.state = NETWORK_FRAME_CONSUMED_PENDING;
+            if (s_frames.lifecycle == NETWORK_FRAMES_ACTIVE && !s_frames.withdrawn)
+            {
+                //先完成终结消费确认，再按期限重试，避免 READY 拒绝形成消息忙循环。
+                s_frames.retry_started = Platform_TimeGetMs();
+                s_frames.retry_pending = true;
+            }
+        }
         return;
     }
     if (message->stream_epoch == 0U || message->lease_id == 0U)
@@ -242,6 +255,41 @@ static void NetworkFrames_Receive(const AppMessage_t *message)
         s_frames.state = NETWORK_FRAME_CONSUMED_PENDING;
 }
 
+//只提交一个按值帧请求；队列背压时保留需求，后续由所属任务重试。
+static void NetworkFrames_SubmitRequest(void)
+{
+    //记录提交前的时刻，消息通知可能先唤醒 CameraTask。
+    uint32_t requested = Platform_TimeGetMs();
+    AppMessage_t message = {.type = APP_MESSAGE_FRAME_REQUEST,
+        .source = RUNTIME_TARGET_NETWORK, .command_id = s_frames.command + 1U};
+    if (s_frames.retry_pending)
+    {
+        if (requested - s_frames.retry_started < NETWORK_FRAME_RETRY_MS)
+            return;
+        s_frames.retry_pending = false;
+    }
+    if (App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &message) == SYS_OK)
+    {
+        ++s_frames.command;
+        s_frames.identity = message;
+        s_frames.requested = requested;
+        s_frames.cancel_sent = false;
+        s_frames.withdrawn = false;
+        s_frames.demand = false;
+        s_frames.state = NETWORK_FRAME_WAIT_OFFER;
+    }
+}
+
+void NetworkFrames_RequestNext(void)
+{
+    if (!eth_execution_allowed() || s_frames.lifecycle != NETWORK_FRAMES_ACTIVE ||
+        !NetworkFrames_TransactionIdle() || s_frames.ready || s_frame_token == UINT32_MAX ||
+        s_frames.command == UINT32_MAX)
+        return;
+    s_frames.demand = true;
+    NetworkFrames_SubmitRequest();
+}
+
 void NetworkFrames_Poll(void)
 {
     AppMessage_t message;
@@ -263,20 +311,7 @@ void NetworkFrames_Poll(void)
     if (s_frames.state == NETWORK_FRAME_IDLE && s_frames.lifecycle == NETWORK_FRAMES_ACTIVE &&
         s_frames.demand && !s_frames.pinned && !s_frames.ready && s_frames.command != UINT32_MAX)
     {
-        //记录提交前的时刻，消息通知可能先唤醒 CameraTask。
-        uint32_t requested = Platform_TimeGetMs();
-        message = (AppMessage_t){.type = APP_MESSAGE_FRAME_REQUEST,
-            .source = RUNTIME_TARGET_NETWORK, .command_id = s_frames.command + 1U};
-        if (App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &message) == SYS_OK)
-        {
-            ++s_frames.command;
-            s_frames.identity = message;
-            s_frames.requested = requested;
-            s_frames.cancel_sent = false;
-            s_frames.withdrawn = false;
-            s_frames.demand = false;
-            s_frames.state = NETWORK_FRAME_WAIT_OFFER;
-        }
+        NetworkFrames_SubmitRequest();
     }
     else if (s_frames.state == NETWORK_FRAME_WAIT_OFFER && s_frames.withdrawn && !s_frames.cancel_sent)
     {

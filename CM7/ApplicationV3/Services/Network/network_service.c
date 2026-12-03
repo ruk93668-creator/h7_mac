@@ -736,7 +736,18 @@ uint32_t AppV3_NetworkAdvance(void)
         NetworkService_HandleRequest();
     //暂停时也推进已借帧的归还，只有 RUNNING 才生成新分片。
     if (s_network.video_bound && !s_network.draining)
+    {
+        EthUdpVideoStats_t statistics;
+        uint32_t sent;
+        eth_udp_video_get_statistics(&statistics);
+        sent = statistics.frames_sent;
         eth_udp_video_poll();
+        eth_udp_video_get_statistics(&statistics);
+        //仅成功发送后及时接续需求，READY 拒绝或错误路径不形成请求忙循环。
+        if (s_network.video_frames_active && statistics.frames_sent != sent)
+            NetworkFrames_RequestNext();
+        return eth_udp_video_wait_ms(NETWORK_POLL_MS);
+    }
     return NETWORK_POLL_MS;
 }
 
