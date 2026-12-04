@@ -1,0 +1,1007 @@
+{
+  "phase": "POST_BUILD",
+  "compiler_time_byte_sample": "NOT_SAMPLED_DURING_BUILD",
+  "original_capture_summary_present": true,
+  "raw_capture_clarification": "Directory name LIVE/During_Build describes intent only: compiler summary was already present. It is not compiler-time sampling proof.",
+  "original_snapshot_header": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\source\\MDK-ARM\\RTE\\_h7_mac_CM7\\RTE_Components.h",
+    "sha256": "6681d5f7c1dc8b3eb7821a2a087dda3d8205e064043957ba6f538a398c0d3079",
+    "contract": {
+      "tokens": [
+        "#",
+        "ifndef",
+        "RTE_COMPONENTS_H",
+        "#",
+        "define",
+        "RTE_COMPONENTS_H",
+        "#",
+        "endif"
+      ],
+      "directives": [
+        "#ifndef RTE_COMPONENTS_H",
+        "#define RTE_COMPONENTS_H",
+        "#endif"
+      ]
+    }
+  },
+  "new_generated_target_header": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\source\\MDK-ARM\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7\\RTE_Components.h",
+    "sha256": "856e119a8b2f556cb229aca8586cc10ef08f0bfe102a7ff1ee039af96f452c0f",
+    "contract": {
+      "tokens": [
+        "#",
+        "ifndef",
+        "RTE_COMPONENTS_H",
+        "#",
+        "define",
+        "RTE_COMPONENTS_H",
+        "#",
+        "endif"
+      ],
+      "directives": [
+        "#ifndef RTE_COMPONENTS_H",
+        "#define RTE_COMPONENTS_H",
+        "#endif"
+      ]
+    },
+    "was_in_original_rte_restore_set": false
+  },
+  "tokens_and_directives_equal": true,
+  "compiler_dependency_rte_header_count": 0,
+  "compiler_command_files": [
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\acceptance_control_tasks.__i",
+      "sha256": "2fd3dcd76d7379f78b1ba3351de6655a1dfba2633616143bc79bf80e881cb626",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\acd.__i",
+      "sha256": "16473befc8bacaad2e92b95d46b42345db0f6d92ac9114452792d9b929b9a5d3",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\app_events.__i",
+      "sha256": "7d0d85d35cbf292ae61c22c2ebf8d8370a4e17f6d6d352a801ad74b16659df38",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\app_main_1.__i",
+      "sha256": "03b4c36ef76b2836a4b04ba1e28aaa7ba3ea049df5b9d7eae9de46df9a3871f6",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\app_messages.__i",
+      "sha256": "602997f48da852047e07322e82e9b37422755143a5326f5ab1fa9a14b67234a6",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\app_services.__i",
+      "sha256": "aab809bd43d25891f99a59e78ab81a73a3297b7ba5ca8d0f8151260fb600a0b3",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\app_status.__i",
+      "sha256": "f359285039dd36f673ca86c66b43d7a312c1ac70368ab507896ead67376687c5",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\app_tasks.__i",
+      "sha256": "cd42ab0911feaf48277b1bc24405a2b4935e1a3ae0509961f302e58f81cdc692",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\bsp_camera.__i",
+      "sha256": "6772269bd82bcd2a5c0cd55dcd793d8b45ff6639772f6f15ea333f8eaf37fbab",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\bsp_dcmi.__i",
+      "sha256": "8a5b038e702b8415c251ac13d1180649add313e94531c7964c6d651a96897e0d",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\bsp_sdmmc.__i",
+      "sha256": "9284b5721ee413ba990866ccbb823fe22bb4b633c0c8b12dee4de9851d7ae099",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\bsp_sdmmc_memory.__i",
+      "sha256": "adce5305f71c456fee7ba04536b0e972d1bd98a1b2678a1f073f1ed5a4d99f62",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\bsp_sdram.__i",
+      "sha256": "3305557cfa01703a793cd2bd6ffcffe8f192a5dc6fdbc78391b329a70863eff9",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\bsp_usb.__i",
+      "sha256": "1251b45b9737def610431bfdd644b9983ec7a22f542fb34c3f3bb6864c0424e0",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\camera_capture.__i",
+      "sha256": "71bf72ea0fcfd99626d208d1dcf4af90745e035f190df3bae36f6caf05509327",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\camera_mjpeg_fifo.__i",
+      "sha256": "1158c47dc551a64d4f634f6c5b2c27e00e3518b2be98c234968f069d043360f0",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\camera_service.__i",
+      "sha256": "8d06d13378efd88eb9a2ba0142a2405f7000f24f88d99ae0cc91baaf411ba26d",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\def.__i",
+      "sha256": "cf28fb05e1a3313f324d19614452ae0fa6ec06e99b1d2e7b9379b0bfcf08dbcf",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\device_1.__i",
+      "sha256": "333014903e26ad8b976016733b866db52edf028f2e7bef3e3d66fdeec53a2ed1",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\dhcp.__i",
+      "sha256": "19d479a88dabef9564b615336cd632fea68d308c43e64dd963104c6b3692f9e9",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\diskio.__i",
+      "sha256": "3d85142774329c050a2e8b5acff6cf43c1012649e3734085729809e73a9eaad5",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\etharp.__i",
+      "sha256": "b58500dea4258265dd6a671e8eafa2eb758ff7686f9de0eacbc348402cada808",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ethernet.__i",
+      "sha256": "2ce866e7f6e3162f508ff9c8d3ed005707d47d39f4a5eddf978ea1fc59b8523d",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_board_stm32h747.__i",
+      "sha256": "95f72da9d23e9f802993957106c4cf1ed7a256380c9b3c6610e03e987df4a087",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_dma.__i",
+      "sha256": "e3c15af536979365ceb8e3f0bc9faec7b77689d5b86bd95641f50092b7c7732f",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_execution.__i",
+      "sha256": "981a6531bdf5dce8b656ce18ceb3bb0503ef8f6a60d2fd0439ebee3c49af5963",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_http.__i",
+      "sha256": "fa606be96919861cfc54ca238f4fabdb237e7b22011bee5483e0f409fffa9825",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_jpeg_copy.__i",
+      "sha256": "f1965bf36269b8da29db60c8e42aa61d8fad6156ee67fb4eba2f30bf10298184",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_lwip_assert.__i",
+      "sha256": "75a28ff950898161c5585f01d6445a40d269c5ef8255052385d157ef80417e70",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_lwip_time.__i",
+      "sha256": "27e2665268cbbdbaf7298e4e6b9dc0ee97bd7dfd46c4fbba63fa9230abdb53c8",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_mac.__i",
+      "sha256": "b588a0de11f39faf019e3304d2d2523dbec030e1640c82c484cf2395e32f2eef",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_memory.__i",
+      "sha256": "301286cefa821fc6b6364c408e136ae03213f5ecad90956e1b6dd9a1ffbe6e9a",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_mjpeg.__i",
+      "sha256": "37f176f87ef49f882e89ba9448c0bca9f35dfa0e8f69ed8ceea6d556bc9b6439",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_netif.__i",
+      "sha256": "f4e61106034fd168598d365767dd5022e3f17ed174031c65f5f039a4d5303a77",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_network.__i",
+      "sha256": "a10bd49a0d26e415cfb05bee3ee5575b0d7a450e9738b43f99059cf403527cbd",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_phy.__i",
+      "sha256": "6e91f2a625c21ed5396e818429534bf96ead627bcc9e7ab01b7a18625782abdf",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_tcp.__i",
+      "sha256": "f559f415a26e2196b6e560078b07116c71364541b70a7957ac41503e30af1e00",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_transport.__i",
+      "sha256": "ef60e13093e405073595fb12f36b25057fb5e1cff797ca2b57e39640edae0a18",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_udp.__i",
+      "sha256": "5940ec1b093c8940ad8d6354671302981920a30afffe5bf1d1de733ab3f70432",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_udp_tx.__i",
+      "sha256": "82567b2cd87329215ae5de2620d82bcb4d0714940111f26cc9c1ad1528c1da2a",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\eth_udp_video.__i",
+      "sha256": "a42abdab4ea5ad5bfc4ffd95e713ec027a3522ecefb74be4bcffc81fd9b9377f",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ff.__i",
+      "sha256": "f3db53ff8fd03e16cc3a9b0435909ea7a63911b9c894d2ea0fdf650172503c20",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\framework_event_1.__i",
+      "sha256": "a3c038d44e42363517af11e0ada76b2f2624f080a0185f9df80ba1cefe2a4949",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\framework_init_1.__i",
+      "sha256": "64d8e6058d330cad6752d96c68add277966f6c036c95059630f2b8bfd464a712",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\framework_runtime_1.__i",
+      "sha256": "9e175128d0d176c33b946f2bc63565deba1c46406ec395555514c12ef12a316a",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\framework_timer_1.__i",
+      "sha256": "8eb7ae50756aa45ab176eb2c37f504b7f186a35be54a07211dc651975d09e98a",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\icmp.__i",
+      "sha256": "0c2ff024c5cb594e1c2a0061b9fd11b8ff54e56505e8800044aff78e64b9e38c",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\inet_chksum.__i",
+      "sha256": "d34e422dfcbebc3d5cb70e689f9d067087925d9fbaa7061a26063848a2a74ffb",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\init.__i",
+      "sha256": "91eb1777485b0512fe8ae938f887934fe3ca5b2bf56627f94a5c17a4067c88d6",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ip.__i",
+      "sha256": "7652543f5b54375756610aa0afd98cc03b925594dbfce3eca7a92bcbdaf65185",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ip4.__i",
+      "sha256": "6978bd53a1f83e5dd4907a0576cda5357eea3f838082fa9575fd263004f312ba",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ip4_addr.__i",
+      "sha256": "a9faeb048d3a8b0ea9ef05bb036188a99b85089d9d0178a8632486d0f1ee873e",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ipc_application.__i",
+      "sha256": "7c2fc616de081f14442796e5a5ed28798d7f5487a19f798d7ec7d9a79528ce64",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ipc_core.__i",
+      "sha256": "404002486c372b35ba13062b01558bae24cce59df652ef5097f66cea6455f344",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ipc_platform_1.__i",
+      "sha256": "21757b26aaef35e000c624f07c0a9db6fa94fe75de39bb3749e8f3c4b1c88fb1",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ipc_runtime.__i",
+      "sha256": "b11f3da634032054470bb474aa4e6e84ef8f60eb3ec88b51868cc6330438f4d1",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ipc_service_1.__i",
+      "sha256": "e371f806d467ac167f86539bec6179111dfb51ccfd90b28f8405db58473bb830",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ipc_shared.__i",
+      "sha256": "7806240ad909411bec6d1cf27124822208756888f0c4ec61bd38798ae518c6b1",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ipc_task.__i",
+      "sha256": "4412c33e62dfb4f3c2b41cffd7b4ba052fc8d149a97cdf9f538edf55e8a19fe9",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\jpeg_frame.__i",
+      "sha256": "6d8bb5211b48c66b8a61e78664d5c41dbd315dfe5d8b916f4c83cb8a3885e28c",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\list.__i",
+      "sha256": "6c458356d733e5f661d055d51a074d426a2338069fe301aea2ab1ee6ca1b6ce1",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\main_1.__i",
+      "sha256": "95d85439a6f4beb0e06281b911b09a9a5c39a76f1d290ca314f2aa23acab04d0",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\mem.__i",
+      "sha256": "8244929bc452f9896a94356d39da4c41a53169991c7ee7068685f526b7cbc1a6",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\memp.__i",
+      "sha256": "94878ce9d81b76cb0b23796f8efc81370488f58d3b19931950d2f3b35a5ce9bc",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\mjpeg_avi.__i",
+      "sha256": "7a748619eb7d2d4978f7d3aacf439aad1dda94be5df3d6ec65711d79d1104dbc",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\netif.__i",
+      "sha256": "cd4b768ff5f415647bb76a75bb3d7366e294c9b8aa9dc46820e1e81829972006",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\network_frames.__i",
+      "sha256": "bfa5b46cdbdb0781a2422014ee2d97d6c7bf82f798acae293215fce52d3452ce",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\network_service.__i",
+      "sha256": "b203d9eaab85d9913f2d4a3ad48fb55525056fe0cd2c8b12a799a7eae08a9459",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ov5640.__i",
+      "sha256": "903463858614259031a7fbccd7f7effe32e7dcbe777bfa0c0ec25a399213ff82",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ov5640_device.__i",
+      "sha256": "403843a7f0784039e360c588854639e8f9304ea1a3e55afa9a3c6ca188c179e8",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\ov5640_reg.__i",
+      "sha256": "d21cb0dacfb5b1c888ef986e5ae3d3bfae78dbbb4e524b41054f97f167b25082",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\pbuf.__i",
+      "sha256": "46750d4a80ab45a6a97a0c0843a821d3eddaa8304f91bb593d7b4d5c5833848f",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\platform_hal_timebase.__i",
+      "sha256": "6c48d2c22109e723db873fe78609c1416a1bd03087c01f9dda9dd2402aaafeac",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\platform_rtos.__i",
+      "sha256": "f7fee0992c04729250770de3721d9894a0eab45b1e886c0a61c58acc7a5573b9",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\platform_sync.__i",
+      "sha256": "b7072e039866ebf0efe8778b9c2c74bba000c534bc06d00dbb50defad294e4b2",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\platform_time_1.__i",
+      "sha256": "727ea6c9bac3b47d5474152828fa1e79ccad0d191700152b01a3485bb81e079a",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\port.__i",
+      "sha256": "edca8d48d8a214ad58f96991398e9db8be8dc73520163057660b376b48fe3d27",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\queue.__i",
+      "sha256": "c9e5c53e000d55f16788acfdb6722ba5876bf151f4110dafc6d24bbb1c7af1cd",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\queue_pool.__i",
+      "sha256": "52c2a1e5f5861b5a395b3a754561474d9d0d50daf8a5edc5a5a94b04ab4fc05a",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\raw.__i",
+      "sha256": "e3c6d859a6b8531b436c392ac9aaaacc6ab4003f08545131e69cc600ad8b8977",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\runtime_event.__i",
+      "sha256": "df9fa18a42ad1b8d985d643ec1900b308218c7588cdc3b50c9e17357aad50bfe",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\sd_block.__i",
+      "sha256": "c1a540b2759d21b49fabc843c9bca4e2403ec8209dbcdf40fea6b74fab2d3562",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\service_events.__i",
+      "sha256": "d1ef18ed1754f64ebf4c1dbf318d617880dba019dc982be1247087941aac4814",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\service_event_loop.__i",
+      "sha256": "09555c77f083e306eeccfb5a718bfbb5d33172e94e606b54dfe0df06865abe2e",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\service_mailbox.__i",
+      "sha256": "edeb53ca8c58f80041bc5eb658c6eaae2a201e2b41519195d101b90b67f4eeb7",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\service_record.__i",
+      "sha256": "2b58fb86d4f7aa163f43c66838635e9c61d99959ad6dbbc2cb63a5cb3e6dc56e",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\service_tasks.__i",
+      "sha256": "fd27c6b2b956da1d7b4a6bc63b923eb418872ca639bcc811135a1b38c50d35e2",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stats.__i",
+      "sha256": "959b8d8b522dda39ae358a8dc526e4854b213ff6b7987810f2ccb17c5963b3f2",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal.__i",
+      "sha256": "3f4c8c93918ca46f0faba484a33f2201d73a4c7f6c68312657829f1d1bc82e03",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_cortex.__i",
+      "sha256": "43b1848bc3db1f377c303af8ea4526d6ed6ad0178696c16d2221baf0ef7521e0",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_dcmi.__i",
+      "sha256": "1622e8b3f9ec786aebef76fa9c231ab7e81cc240a05214c15c24f8c5e2319575",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_dma.__i",
+      "sha256": "bb8257b381b44df5dcf98345948331c77cb74cd56ada7260572803547bd5e280",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_dma_ex.__i",
+      "sha256": "f020221c9977ca8c319d8ef1df1b0a40327be06bb8bca2c94dc9a491f766e0f5",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_exti.__i",
+      "sha256": "9ee24894b5af1410692067a85aaa14aa5198c31b4bf3b035159955dc8dcbaac8",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_flash.__i",
+      "sha256": "cdfcbfd03c1fc4e90aed7e7414f97f7d33d1a4d3f2f587a6e3d99b6758a3ebce",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_flash_ex.__i",
+      "sha256": "e52bacdf77fda4826634dcfa5abb9a84d032aeac34f489af083d0237eac61d39",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_gpio.__i",
+      "sha256": "d72e9feb8fb854a6ed9346296013c7d8e91bb7eecd5defb8f6e5691481bccae6",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_hsem.__i",
+      "sha256": "6362abdefa0c181122b27e5a481d6dfb1bdd85a6f7663286ab8757357e2bf541",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_i2c.__i",
+      "sha256": "8e89b418174879cc4593353f310f3a9c68df394ec9057f53d0084664fe50e677",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_i2c_ex.__i",
+      "sha256": "748735d3f928eeace345665a0b4a370b50b0612fa8b293ebf065add172ec1d80",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_mdma.__i",
+      "sha256": "de449f20b26cc9cc79fa672da9290f002eeb30c80eea8acd97214460a27059ed",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_msp_1.__i",
+      "sha256": "9e46aaa125398ad97127ed81e6d6a1099002359ed421df6cb269c649c27ac873",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_pcd.__i",
+      "sha256": "1209cf2516c4c515f25640b99aefaf15820526f88b2b55141df95a2b84003925",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_pcd_ex.__i",
+      "sha256": "e16911505f5d5f074b18903df7e7ad5b1da3addfbec431fb05751c9d71b563a1",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_pwr.__i",
+      "sha256": "3d8412fe5c97c6ee65fef267f4f986ad865357821550c655dd48c26a8bc9f197",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_pwr_ex.__i",
+      "sha256": "946d1ae80cdb84a51c59dc25e5b0c4f12893efa8cf15a803c19cebcacd6952a7",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_rcc.__i",
+      "sha256": "d90e95b98a4f35824816f95adf317c0b1ced4b1c96a670273b575cce2e4ba30d",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_rcc_ex.__i",
+      "sha256": "1d29149ca88eaf3c473d6569e8f7521d9d8cbe4ed0c72dffc803c927c72a2d97",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_sd.__i",
+      "sha256": "8edff66db778a06ea8ab4da34ae043a4f35771b2e5a9e5a3a12fbee3d2f67058",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_hal_sdram.__i",
+      "sha256": "9a60925ee3114708715ddb917c24d8e0850ba390b04da34632ce827656225acc",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_it_1.__i",
+      "sha256": "59d8a138a420ac2fb37e70cb0798ca119b504f93e8a6e427a916c385fb226f1b",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_ll_fmc.__i",
+      "sha256": "7c2da079863b5aa5eadc1ed8c25c1eda83ff1b93d24322d668f1951fc7d19952",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_ll_sdmmc.__i",
+      "sha256": "6089f421bbb837ad7962b5e318918d6c000dd823a5434ad0bb27adcbe9db8cf1",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\stm32h7xx_ll_usb.__i",
+      "sha256": "a9d49cc775dfe6ffa0770dab27427d0bfd71ddad671ba54f044064f22f22d3d1",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\storage_fs.__i",
+      "sha256": "2d481d87321fc06ae444dfea10746e376741b14e38c02d0f42595157fad9746e",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\storage_service.__i",
+      "sha256": "718a7d9d06bddf4ebcb53164ea7755bfb48fce8cf4e7eaa52d998a00d1765b38",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\sys.__i",
+      "sha256": "3dedd770fde45714658e1d966fca3463d0b99ef89e896abd3f6767ac74db2c9e",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\system_stm32h7xx_dualcore_boot_cm4_cm7.__i",
+      "sha256": "721a9336c257a17b490f4b6d46d45839776bb0bc9e4534303fa487da42aaf0e8",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\tasks.__i",
+      "sha256": "b0c240879b32b1b7bfe1dcc96b1b3bc4cd05b1731ac8c27cf5b60b5c448357d1",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\tcp.__i",
+      "sha256": "d08b6a0b8faec3ff53e0bc124b00fb97424784a361a20d7e481178749cbc1447",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\tcp_in.__i",
+      "sha256": "a4aec99b02727f67ee221224786e2607a865f3907a1b75269ce911758e5bfa9d",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\tcp_out.__i",
+      "sha256": "806d4ceb16b15c17a25a819418dc46e1ff8a65f343dbe251be493eb8743c8963",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\timeouts.__i",
+      "sha256": "db1a80cee829907cc46ee0f5f3f5c7db9456a8ef25585fb76c5278eeb6ac7806",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\udp.__i",
+      "sha256": "cf8cbef0bcdb8dabaa9ee00a7e44b635a83b51b3d4d9f89ad7a2cf7a92820556",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\udp_acceptance_controller.__i",
+      "sha256": "b89ba4594c3b86e30fa6c917bad9f7aed59b4918c0e3afca0c013e975ad62a1a",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usbd_core.__i",
+      "sha256": "2319783311bedf5164c3b8af68aa15e860f6f7c4404f0e88ed7f97273308128d",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usbd_ctlreq.__i",
+      "sha256": "c6e32719b045dbe22e9a50bfc7239db03f21d0bbb1f92659362c86909d1cb57b",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usbd_ioreq.__i",
+      "sha256": "0a3d8503063a440411f475f035de0142148a9635840be0a694cf08fd0c6a2e14",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usb_device.__i",
+      "sha256": "e9f8c2d0651b3c519e1df6ca453fbce4b6eb7a62435dd9a77e68b3fc34cbcf9d",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usb_mode.__i",
+      "sha256": "c576b306f1cdadbffdcaca53189aeed8d25cfdd5d0cb5892fc4033acf18a4104",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usb_service.__i",
+      "sha256": "8527145177ccd9016a1ade6d99a02c878d328a15e13bc10edda1a1074070c4a0",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usb_test_device.__i",
+      "sha256": "5ac076ff3764a63aaf933b75d850f2ffe2e0ae27064b22d1be39ea7ba047ae27",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usb_uvc_class.__i",
+      "sha256": "b87b9395db1a4c6df377fd150de1f857341d06fb944203f875e2d399cbb62826",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usb_uvc_desc.__i",
+      "sha256": "e8351f1e86b040b03fe6572359cf08b8df7ed439272dd505b14d0047e540e10f",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\usb_uvc_payload.__i",
+      "sha256": "413b43794312dc0448b18a4e8004a46f549cfa5a14955062b7d68e044094f706",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\video_config.__i",
+      "sha256": "c37e3b84a26502e5868e60a10d62fd8aef38e10ada651f3e77a1fccb296c4e9f",
+      "rte_include_line": [
+        "-I.\\RTE\\_UDP_Acceptance_BUSY_FIX_CM7"
+      ]
+    }
+  ],
+  "bounded_conclusion": "Recorded ARMCC command files include new Target RTE search directory; no .d dependency lists RTE_Components.h. New generated header adds no semantic tokens/macros vs original CM7 empty guard header. This is post-build configuration evidence, not a temporal hash of compiler reads.",
+  "hardware": "NOT_RUN"
+}

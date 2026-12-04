@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "name": "__main__.BusyFixProjectTests.test_automatic_download_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_changed_stack_define_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_controller_ram_uses_owner_object",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_controller_stack_keeps_unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_creator_macro_leak_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_duplicate_source_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_flash_hook_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_old_output_name_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_old_target_name_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_unique_identity_and_original_isolation",
+      "status": "PASS"
+    }
+  ],
+  "source_sha256": {
+    "MDK-ARM/h7_mac.uvprojx": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+    "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/build_busy_fix.py": "7edb7da64af87275880d17d647ffb5248922beb015e96066d9a896e23eb9d7e0",
+    "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/test_build_busy_fix.py": "1361da8075e12e2e1b4b0e8b080f0e2e715e3ba918ba31d57823a648818d29c5"
+  },
+  "compile": "NOT_RUN",
+  "hardware": "NOT_RUN"
+}

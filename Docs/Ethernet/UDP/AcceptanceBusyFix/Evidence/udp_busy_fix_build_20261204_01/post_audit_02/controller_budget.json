@@ -1,0 +1,175 @@
+{
+  "objects": {
+    "s_acceptance": {
+      "address": 536954428,
+      "bytes": 168,
+      "map_line": "s_acceptance                             0x2001463c   Data         168  udp_acceptance_controller.o(.bss)"
+    },
+    "g_udp_acceptance_status": {
+      "address": 536954240,
+      "bytes": 188,
+      "map_line": "g_udp_acceptance_status                  0x20014580   Data         188  udp_acceptance_controller.o(.bss)"
+    },
+    "g_udp_acceptance_command": {
+      "address": 536872028,
+      "bytes": 24,
+      "map_line": "g_udp_acceptance_command                 0x2000045c   Data          24  udp_acceptance_controller.o(.data)"
+    },
+    "s_acceptance_command_id": {
+      "address": 536872052,
+      "bytes": 4,
+      "map_line": "s_acceptance_command_id                  0x20000474   Data           4  udp_acceptance_controller.o(.data)"
+    }
+  },
+  "baseline_objects": {
+    "s_acceptance": {
+      "address": 536954396,
+      "bytes": 136,
+      "map_line": "s_acceptance                             0x2001461c   Data         136  udp_acceptance_controller.o(.bss)"
+    },
+    "g_udp_acceptance_status": {
+      "address": 536954240,
+      "bytes": 156,
+      "map_line": "g_udp_acceptance_status                  0x20014580   Data         156  udp_acceptance_controller.o(.bss)"
+    },
+    "g_udp_acceptance_command": {
+      "address": 536872028,
+      "bytes": 24,
+      "map_line": "g_udp_acceptance_command                 0x2000045c   Data          24  udp_acceptance_controller.o(.data)"
+    },
+    "s_acceptance_command_id": {
+      "address": 536872052,
+      "bytes": 4,
+      "map_line": "s_acceptance_command_id                  0x20000474   Data           4  udp_acceptance_controller.o(.data)"
+    }
+  },
+  "object_delta_bytes": {
+    "s_acceptance": 32,
+    "g_udp_acceptance_status": 32,
+    "g_udp_acceptance_command": 0,
+    "s_acceptance_command_id": 0
+  },
+  "controller_callgraph": {
+    "functions": {
+      "Acceptance_ReadCommand": {
+        "status": "PRESENT",
+        "local_stack_bytes": 40,
+        "max_depth_text": "264",
+        "call_chain": "Acceptance_ReadCommand ⇒ Acceptance_AdmitForeground ⇒ Acceptance_DispatchForeground ⇒ Acceptance_Command ⇒ Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "Acceptance_AdmitForeground": {
+        "status": "PRESENT",
+        "local_stack_bytes": 32,
+        "max_depth_text": "224",
+        "call_chain": "Acceptance_AdmitForeground ⇒ Acceptance_DispatchForeground ⇒ Acceptance_Command ⇒ Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "Acceptance_DispatchForeground": {
+        "status": "PRESENT",
+        "local_stack_bytes": 32,
+        "max_depth_text": "192",
+        "call_chain": "Acceptance_DispatchForeground ⇒ Acceptance_Command ⇒ Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "Acceptance_Command": {
+        "status": "PRESENT",
+        "local_stack_bytes": 40,
+        "max_depth_text": "160",
+        "call_chain": "Acceptance_Command ⇒ Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "Acceptance_AdvancePending": {
+        "status": "PRESENT",
+        "local_stack_bytes": 24,
+        "max_depth_text": "424",
+        "call_chain": "Acceptance_AdvancePending ⇒ Acceptance_Submit ⇒ NetworkService_RequestConfig ⇒ AppV3Mailbox_RequestNetwork ⇒ Mailbox_Request ⇒ AppV3Record_Open ⇒ AppV3Queue_Peek ⇒ QueuePool_TaskTransfer ⇒ xQueueGenericSend ⇒ vTaskPlaceOnEventList ⇒ prvAddCurrentTaskToDelayedList ⇒ vListInsert"
+      },
+      "Acceptance_Cleanup": {
+        "status": "PRESENT",
+        "local_stack_bytes": 8,
+        "max_depth_text": "120",
+        "call_chain": "Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "Acceptance_Finish": {
+        "status": "PRESENT",
+        "local_stack_bytes": 128,
+        "max_depth_text": "248",
+        "call_chain": "Acceptance_Finish ⇒ Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "UdpAcceptance_Poll": {
+        "status": "PRESENT",
+        "local_stack_bytes": 16,
+        "max_depth_text": "440",
+        "call_chain": "UdpAcceptance_Poll ⇒ Acceptance_AdvancePending ⇒ Acceptance_Submit ⇒ NetworkService_RequestConfig ⇒ AppV3Mailbox_RequestNetwork ⇒ Mailbox_Request ⇒ AppV3Record_Open ⇒ AppV3Queue_Peek ⇒ QueuePool_TaskTransfer ⇒ xQueueGenericSend ⇒ vTaskPlaceOnEventList ⇒ prvAddCurrentTaskToDelayedList ⇒ vListInsert"
+      },
+      "UdpAcceptance_ControlStep": {
+        "status": "PRESENT",
+        "local_stack_bytes": 24,
+        "max_depth_text": "464",
+        "call_chain": "UdpAcceptance_ControlStep ⇒ UdpAcceptance_Poll ⇒ Acceptance_AdvancePending ⇒ Acceptance_Submit ⇒ NetworkService_RequestConfig ⇒ AppV3Mailbox_RequestNetwork ⇒ Mailbox_Request ⇒ AppV3Record_Open ⇒ AppV3Queue_Peek ⇒ QueuePool_TaskTransfer ⇒ xQueueGenericSend ⇒ vTaskPlaceOnEventList ⇒ prvAddCurrentTaskToDelayedList ⇒ vListInsert"
+      }
+    },
+    "complete_task_stack_bound": false,
+    "limitations": "Unknown/indirect paths remain unknown; absence is not zero stack usage; hardware watermark NOT_RUN"
+  },
+  "baseline_controller_callgraph": {
+    "functions": {
+      "Acceptance_ReadCommand": {
+        "status": "PRESENT",
+        "local_stack_bytes": 40,
+        "max_depth_text": "200",
+        "call_chain": "Acceptance_ReadCommand ⇒ Acceptance_Command ⇒ Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "Acceptance_AdmitForeground": {
+        "status": "NOT_LISTED_POSSIBLY_INLINED_OR_REMOVED",
+        "local_stack_bytes": null,
+        "max_depth_text": null,
+        "call_chain": null
+      },
+      "Acceptance_DispatchForeground": {
+        "status": "NOT_LISTED_POSSIBLY_INLINED_OR_REMOVED",
+        "local_stack_bytes": null,
+        "max_depth_text": null,
+        "call_chain": null
+      },
+      "Acceptance_Command": {
+        "status": "PRESENT",
+        "local_stack_bytes": 40,
+        "max_depth_text": "160",
+        "call_chain": "Acceptance_Command ⇒ Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "Acceptance_AdvancePending": {
+        "status": "PRESENT",
+        "local_stack_bytes": 24,
+        "max_depth_text": "424",
+        "call_chain": "Acceptance_AdvancePending ⇒ Acceptance_Submit ⇒ NetworkService_RequestConfig ⇒ AppV3Mailbox_RequestNetwork ⇒ Mailbox_Request ⇒ AppV3Record_Open ⇒ AppV3Queue_Peek ⇒ QueuePool_TaskTransfer ⇒ xQueueGenericSend ⇒ vTaskPlaceOnEventList ⇒ prvAddCurrentTaskToDelayedList ⇒ vListInsert"
+      },
+      "Acceptance_Cleanup": {
+        "status": "PRESENT",
+        "local_stack_bytes": 8,
+        "max_depth_text": "120",
+        "call_chain": "Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "Acceptance_Finish": {
+        "status": "PRESENT",
+        "local_stack_bytes": 128,
+        "max_depth_text": "248",
+        "call_chain": "Acceptance_Finish ⇒ Acceptance_Cleanup ⇒ Acceptance_Begin ⇒  Acceptance_Cleanup (Cycle)"
+      },
+      "UdpAcceptance_Poll": {
+        "status": "PRESENT",
+        "local_stack_bytes": 16,
+        "max_depth_text": "440",
+        "call_chain": "UdpAcceptance_Poll ⇒ Acceptance_AdvancePending ⇒ Acceptance_Submit ⇒ NetworkService_RequestConfig ⇒ AppV3Mailbox_RequestNetwork ⇒ Mailbox_Request ⇒ AppV3Record_Open ⇒ AppV3Queue_Peek ⇒ QueuePool_TaskTransfer ⇒ xQueueGenericSend ⇒ vTaskPlaceOnEventList ⇒ prvAddCurrentTaskToDelayedList ⇒ vListInsert"
+      },
+      "UdpAcceptance_ControlStep": {
+        "status": "PRESENT",
+        "local_stack_bytes": 24,
+        "max_depth_text": "464",
+        "call_chain": "UdpAcceptance_ControlStep ⇒ UdpAcceptance_Poll ⇒ Acceptance_AdvancePending ⇒ Acceptance_Submit ⇒ NetworkService_RequestConfig ⇒ AppV3Mailbox_RequestNetwork ⇒ Mailbox_Request ⇒ AppV3Record_Open ⇒ AppV3Queue_Peek ⇒ QueuePool_TaskTransfer ⇒ xQueueGenericSend ⇒ vTaskPlaceOnEventList ⇒ prvAddCurrentTaskToDelayedList ⇒ vListInsert"
+      }
+    },
+    "complete_task_stack_bound": false,
+    "limitations": "Unknown/indirect paths remain unknown; absence is not zero stack usage; hardware watermark NOT_RUN"
+  },
+  "allocated_task_stacks_unchanged": true,
+  "hardware_watermark": "NOT_RUN",
+  "complete_task_stack_bound": false
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\udp_controller_busy_work_20261204\Tests\Ethernet\UdpVideo\Acceptance\BusyFix\build_busy_fix.py", line 241, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\32\STM32H7\h7_mac_wk\output\udp_controller_busy_work_20261204\Tests\Ethernet\UdpVideo\Acceptance\BusyFix\build_busy_fix.py", line 235, in main
+    report = build(args.output, args.protected_workspace)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\32\STM32H7\h7_mac_wk\output\udp_controller_busy_work_20261204\Tests\Ethernet\UdpVideo\Acceptance\BusyFix\build_busy_fix.py", line 205, in build
+    production_stable = production == production_inputs()
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "D:\32\STM32H7\h7_mac_wk\output\udp_controller_busy_work_20261204\Tests\Ethernet\UdpVideo\Acceptance\BusyFix\build_busy_fix.py", line 131, in production_inputs
+    raise ValueError("Production/original project inputs changed: " + repr(forbidden))
+ValueError: Production/original project inputs changed: ['Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_01/acceptance_jpeg_fixture.c', 'Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_01/acceptance_network_fixture.c', 'Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_02/acceptance_jpeg_fixture.c', 'Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_02/acceptance_network_fixture.c', 'Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/production_performance/replayed_h2_jpeg_fixture.c']

@@ -1,0 +1,175 @@
+{
+  "capture_utc": "2026-12-04T11:33:07.117758+00:00",
+  "compilation_final_summary_present": true,
+  "build_manifest_already_present": false,
+  "build_log_tail": [
+    "compiling tcp_out.c...",
+    "compiling acceptance_control_tasks.c...",
+    "compiling udp_acceptance_controller.c...",
+    "linking...",
+    "Program Size: Code=218978 RO-data=6498 RW-data=1668 ZI-data=237072  ",
+    "FromELF: creating hex file...",
+    "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\h7_udp_acceptance_busy_fix_cm7.axf\" - 0 Error(s), 0 Warning(s).",
+    "Build Time Elapsed:  00:06:09"
+  ],
+  "files": [
+    {
+      "path": "MDK-ARM/RTE/_h7_mac_CM4/RTE_Components.h",
+      "before_sha256": "dad3c26754079b14c307bcc01d6f15ae73d162f966e866d38c280333c823dd34",
+      "expected_snapshot_sha256": "dad3c26754079b14c307bcc01d6f15ae73d162f966e866d38c280333c823dd34",
+      "during_sha256": "dad3c26754079b14c307bcc01d6f15ae73d162f966e866d38c280333c823dd34",
+      "before_matches_snapshot": true,
+      "bytes_equal": true,
+      "before_contract": {
+        "tokens": [
+          "#",
+          "ifndef",
+          "RTE_COMPONENTS_H",
+          "#",
+          "define",
+          "RTE_COMPONENTS_H",
+          "#",
+          "endif"
+        ],
+        "preprocessor_directives": [
+          "#ifndef RTE_COMPONENTS_H",
+          "#define RTE_COMPONENTS_H",
+          "#endif"
+        ]
+      },
+      "during_contract": {
+        "tokens": [
+          "#",
+          "ifndef",
+          "RTE_COMPONENTS_H",
+          "#",
+          "define",
+          "RTE_COMPONENTS_H",
+          "#",
+          "endif"
+        ],
+        "preprocessor_directives": [
+          "#ifndef RTE_COMPONENTS_H",
+          "#define RTE_COMPONENTS_H",
+          "#endif"
+        ]
+      },
+      "tokens_and_directives_equal": true
+    },
+    {
+      "path": "MDK-ARM/RTE/_h7_mac_CM7/RTE_Components.h",
+      "before_sha256": "6681d5f7c1dc8b3eb7821a2a087dda3d8205e064043957ba6f538a398c0d3079",
+      "expected_snapshot_sha256": "6681d5f7c1dc8b3eb7821a2a087dda3d8205e064043957ba6f538a398c0d3079",
+      "during_sha256": "6681d5f7c1dc8b3eb7821a2a087dda3d8205e064043957ba6f538a398c0d3079",
+      "before_matches_snapshot": true,
+      "bytes_equal": true,
+      "before_contract": {
+        "tokens": [
+          "#",
+          "ifndef",
+          "RTE_COMPONENTS_H",
+          "#",
+          "define",
+          "RTE_COMPONENTS_H",
+          "#",
+          "endif"
+        ],
+        "preprocessor_directives": [
+          "#ifndef RTE_COMPONENTS_H",
+          "#define RTE_COMPONENTS_H",
+          "#endif"
+        ]
+      },
+      "during_contract": {
+        "tokens": [
+          "#",
+          "ifndef",
+          "RTE_COMPONENTS_H",
+          "#",
+          "define",
+          "RTE_COMPONENTS_H",
+          "#",
+          "endif"
+        ],
+        "preprocessor_directives": [
+          "#ifndef RTE_COMPONENTS_H",
+          "#define RTE_COMPONENTS_H",
+          "#endif"
+        ]
+      },
+      "tokens_and_directives_equal": true
+    },
+    {
+      "path": "MDK-ARM/RTE/_qwe/RTE_Components.h",
+      "before_sha256": "4171a2ad9f4aeab9ce290915e8f82aa610a6f53dd7412a91045486a7d1e2f248",
+      "expected_snapshot_sha256": "4171a2ad9f4aeab9ce290915e8f82aa610a6f53dd7412a91045486a7d1e2f248",
+      "during_sha256": "4171a2ad9f4aeab9ce290915e8f82aa610a6f53dd7412a91045486a7d1e2f248",
+      "before_matches_snapshot": true,
+      "bytes_equal": true,
+      "before_contract": {
+        "tokens": [
+          "#",
+          "ifndef",
+          "RTE_COMPONENTS_H",
+          "#",
+          "define",
+          "RTE_COMPONENTS_H",
+          "#",
+          "endif"
+        ],
+        "preprocessor_directives": [
+          "#ifndef RTE_COMPONENTS_H",
+          "#define RTE_COMPONENTS_H",
+          "#endif"
+        ]
+      },
+      "during_contract": {
+        "tokens": [
+          "#",
+          "ifndef",
+          "RTE_COMPONENTS_H",
+          "#",
+          "define",
+          "RTE_COMPONENTS_H",
+          "#",
+          "endif"
+        ],
+        "preprocessor_directives": [
+          "#ifndef RTE_COMPONENTS_H",
+          "#define RTE_COMPONENTS_H",
+          "#endif"
+        ]
+      },
+      "tokens_and_directives_equal": true
+    },
+    {
+      "path": "MDK-ARM/RTE/_UDP_Acceptance_BUSY_FIX_CM7/RTE_Components.h",
+      "before_sha256": null,
+      "expected_snapshot_sha256": null,
+      "during_sha256": "856e119a8b2f556cb229aca8586cc10ef08f0bfe102a7ff1ee039af96f452c0f",
+      "before_matches_snapshot": false,
+      "bytes_equal": false,
+      "before_contract": null,
+      "during_contract": {
+        "tokens": [
+          "#",
+          "ifndef",
+          "RTE_COMPONENTS_H",
+          "#",
+          "define",
+          "RTE_COMPONENTS_H",
+          "#",
+          "endif"
+        ],
+        "preprocessor_directives": [
+          "#ifndef RTE_COMPONENTS_H",
+          "#define RTE_COMPONENTS_H",
+          "#endif"
+        ]
+      },
+      "tokens_and_directives_equal": false
+    }
+  ],
+  "source": "Read-only live source snapshot during original controller-fix build; original repository files not written.",
+  "hardware": "NOT_RUN"
+}

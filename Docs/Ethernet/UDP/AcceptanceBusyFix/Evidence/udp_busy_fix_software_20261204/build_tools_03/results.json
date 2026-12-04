@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "tests": 25,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "name": "__main__.BusyFixProjectTests.test_archived_fixtures_are_not_production_inputs",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_automatic_download_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_changed_stack_define_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_controller_ram_uses_owner_object",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_controller_stack_keeps_unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_creator_macro_leak_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_complete_source_coverage_passes",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_duplicate_source_owner_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_empty_file_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_missing_all_files_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_missing_header_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_missing_single_file_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_missing_source_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_one_file_cannot_cover_multiple_sources",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_source_must_be_listed_in_its_file",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_undecodable_file_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_unparseable_line_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_dependency_wrong_object_owner_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_duplicate_source_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_flash_hook_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_formal_keil_changes_remain_protected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_old_output_name_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_old_target_name_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_real_production_changes_remain_protected",
+      "status": "PASS"
+    },
+    {
+      "name": "__main__.BusyFixProjectTests.test_unique_identity_and_original_isolation",
+      "status": "PASS"
+    }
+  ],
+  "source_sha256": {
+    "MDK-ARM/h7_mac.uvprojx": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+    "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/build_busy_fix.py": "56b967b5076461e7bb4eae421534f66d54589b57a7284c4b1ff75fb781b22ff9",
+    "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/audit_completed_build.py": "579dd57d3f1e7d14bc9ac54cb9ba6e2a579fedff99416dca3892002d9b0e69d2",
+    "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/test_build_busy_fix.py": "23f6afe1a21f1cb4b5efb89ff5145660a020a8769c926b126376223b2a9de1ab"
+  },
+  "compile": "NOT_RUN",
+  "hardware": "NOT_RUN"
+}

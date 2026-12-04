@@ -36,6 +36,21 @@ SCENARIOS = {
     220: "late first resubmission cannot enqueue beyond the submission budget",
     221: "failed Network STOP retains ownership until explicit successful retry",
     222: "dispatch abort waits accepted terminal before ordered cleanup",
+    223: 'automatic QUERY admits STREAM_START and preserves real pending identity',
+    224: 'automatic QUERY queues RESTART by value despite caller mutation',
+    225: 'STOP cancels queued foreground while retaining accepted QUERY',
+    226: 'full foreground slot BUSY retries identical revision exactly once',
+    227: 'invalid operation configuration and revision replay cannot replace queued intent',
+    228: 'real Network hardware fault cancels foreground and retires resources',
+    229: 'QUERY timeout keeps accepted identity until late terminal and discards foreground',
+    230: 'actual four-slot Camera Mailbox backpressure preserves foreground command identity',
+    231: 'actual Control result queue backpressure cannot bypass QUERY terminal',
+    232: 'foreground command ID exhaustion reserves final ID for real cleanup',
+    233: 'QUERY terminal queued before first late drain cannot dispatch foreground',
+    234: 'Abort cancels queued foreground before ordered cleanup',
+    235: 'STREAMING QUERY RESTART preserves complete configuration and active Camera',
+    236: 'foreground queues behind unaccepted QUERY and original Mailbox ID retries',
+    237: "STOP preserves dispatched but unsubmitted Mailbox intent until ordered retirement",
 }
 
 
@@ -156,7 +171,7 @@ def main():
 
             def observe(cpu, symbols):
                 captured.update(cpu=cpu, symbols=symbols, packets=[])
-                if scenario in (216, 217):
+                if scenario in (216, 217, 232):
                     from unicorn import UC_HOOK_CODE
 
                     def seed_exhaustion(emulator, address, size, context):
@@ -189,6 +204,11 @@ def main():
                       "frames_sent", "datagrams_sent", "terminal_count", "state")
             row["metrics"] = {key: int.from_bytes(data[i*4:i*4+4], "little")
                               for i, key in enumerate(fields)}
+            if scenario == 201:
+                abi = cpu.mem_read(symbols["g_acceptance_abi"], 20)
+                fields_abi = ("command_bytes", "status_bytes", "pending_id_offset", "network_offset", "camera_offset")
+                row["abi"] = {key: int.from_bytes(abi[i*4:i*4+4], "little")
+                              for i, key in enumerate(fields_abi)}
             if scenario == 213 and row["pass"]:
                 receiver = peer.Receiver(peer_ip=peer.BOARD_IP)
                 complete = []

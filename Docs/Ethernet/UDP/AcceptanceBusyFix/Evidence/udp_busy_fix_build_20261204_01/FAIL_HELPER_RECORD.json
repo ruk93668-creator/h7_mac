@@ -1,0 +1,15 @@
+{
+  "classification": "FAIL_HELPER",
+  "stage": "POST_COMPILE_PRODUCTION_CLASSIFICATION",
+  "original_wrapper_exit": 1,
+  "native_uv4_exit": "NOT_RECORDED_BEFORE_HELPER_EXCEPTION",
+  "compiler_diagnostics": "0 Error(s), 0 Warning(s), verified in original build.log",
+  "raw_console_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01.console.log",
+  "raw_console_sha256": "e711627515a6eb3d5f3f4942799f345481460a1ded10249464aadfd0426df9fe",
+  "original_production_manifest_count": 1632,
+  "helper_snapshot_sha256": "7edb7da64af87275880d17d647ffb5248922beb015e96066d9a896e23eb9d7e0",
+  "cause": "Docs archived generated fixture C files were incorrectly classified as production. Actual production/original project code is unchanged.",
+  "remediation": "Exclude Docs and Tests from production C/H scope while retaining true production/formal project guards. Audit existing unchanged artifacts; do not recompile.",
+  "hardware": "NOT_RUN",
+  "old_records_overwritten": false
+}

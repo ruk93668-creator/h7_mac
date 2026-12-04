@@ -47,9 +47,17 @@ typedef struct
     bool event_ready;
 } AcceptancePending_t;
 
+typedef struct
+{
+    UdpAcceptanceCommand_t command;//固定按值副本，不保存调试发布区或调用者指针
+    uint32_t started_ms;
+    bool active;
+} AcceptanceForeground_t;
+
 static struct
 {
     AcceptancePending_t pending;
+    AcceptanceForeground_t foreground;//仅验收Control拥有，不新增任务或队列
     NetworkServiceConfig_t config;//接纳时锁存，后续调试修改不能改变在途载荷
     uint32_t ticket;
     uint32_t observed_revision;
@@ -93,6 +101,25 @@ static void Acceptance_ClearPending(void)
 }
 
 static void Acceptance_Cleanup(void);
+
+static void Acceptance_ClearForeground(void)
+{
+    s_acceptance.foreground = (AcceptanceForeground_t){.active = false};
+    g_udp_acceptance_status.queued_revision = 0U;
+    g_udp_acceptance_status.queued_operation = 0U;
+    g_udp_acceptance_status.queued_started_ms = 0U;
+}
+
+//未派发意图没有生产命令ID。撤销它不能清除正在等待真实终结的pending。
+static void Acceptance_CancelForeground(SysResult_t reason, bool stopped)
+{
+    if (!s_acceptance.foreground.active)
+        return;
+    g_udp_acceptance_status.foreground_state = stopped ?
+        UDP_ACCEPTANCE_FOREGROUND_CANCELLED : UDP_ACCEPTANCE_FOREGROUND_FAILED;
+    g_udp_acceptance_status.foreground_result = reason;
+    Acceptance_ClearForeground();
+}
 
 static bool Acceptance_Begin(RuntimeEventTarget_t service, uint32_t operation,
     AcceptanceStep_t step, uint32_t budget, UdpAcceptanceState_t state)
@@ -141,6 +168,9 @@ static bool Acceptance_Begin(RuntimeEventTarget_t service, uint32_t operation,
 
 static void Acceptance_Cleanup(void)
 {
+    Acceptance_CancelForeground(g_udp_acceptance_status.first_fault != SYS_OK ?
+        g_udp_acceptance_status.first_fault : SYS_ERR_INVALID_STATE,
+        s_acceptance.stop_requested && g_udp_acceptance_status.first_fault == SYS_OK);
     if (g_udp_acceptance_status.network_owned != 0U)
     {
         (void)Acceptance_Begin(RUNTIME_TARGET_NETWORK, NETWORK_SERVICE_STOP,
@@ -166,6 +196,7 @@ void UdpAcceptance_Abort(SysResult_t reason)
     if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL) || reason >= SYS_OK)
         return;
     Acceptance_RecordFault(reason);
+    Acceptance_CancelForeground(reason, false);
     if (!s_acceptance.initialized)
     {
         g_udp_acceptance_status.state = UDP_ACCEPTANCE_FAULT;
@@ -356,6 +387,7 @@ static void Acceptance_AdvancePending(void)
     if (ready_expired || (pending->accepted && now - pending->started >= pending->budget))
     {
         Acceptance_RecordFault(SYS_ERR_TIMEOUT);
+        Acceptance_CancelForeground(SYS_ERR_TIMEOUT, false);
         if (!pending->accepted)
         {
             Acceptance_ClearPending();
@@ -412,13 +444,18 @@ static SysResult_t Acceptance_Command(uint32_t operation, const NetworkServiceCo
 {
     NetworkServiceConfig_t fixed = UdpAcceptance_DefaultConfig();
     uint32_t state = g_udp_acceptance_status.state;
-    if (s_acceptance.pending.active)
+    if (operation < UDP_ACCEPTANCE_H0_START || operation > UDP_ACCEPTANCE_QUERY)
+        return SYS_ERR_INVALID_ARG;
+    if (operation == UDP_ACCEPTANCE_STOP)
     {
-        if (operation != UDP_ACCEPTANCE_STOP)
-            return SYS_ERR_BUSY;
+        Acceptance_CancelForeground(SYS_ERR_INVALID_STATE, true);
         s_acceptance.stop_requested = true;
+        if (!s_acceptance.pending.active)
+            Acceptance_Cleanup();
         return SYS_OK;
     }
+    if (s_acceptance.pending.active)
+        return SYS_ERR_BUSY;
     if (operation == UDP_ACCEPTANCE_H0_START)
     {
         if ((state != UDP_ACCEPTANCE_IDLE && state != UDP_ACCEPTANCE_DONE) ||
@@ -433,17 +470,13 @@ static SysResult_t Acceptance_Command(uint32_t operation, const NetworkServiceCo
     }
     if (operation == UDP_ACCEPTANCE_STREAM_START)
     {
-        if (state != UDP_ACCEPTANCE_H0_READY)
+        if (state != UDP_ACCEPTANCE_H0_READY ||
+            g_udp_acceptance_status.first_fault != SYS_OK ||
+            memcmp(config, &fixed, sizeof(fixed)) != 0)
             return SYS_ERR_INVALID_STATE;
         return Acceptance_Begin(RUNTIME_TARGET_CAMERA, CAMERA_SERVICE_START,
             ACCEPTANCE_CAMERA_START, ACCEPTANCE_CAMERA_START_MS, UDP_ACCEPTANCE_CAMERA_START_WAIT) ?
             SYS_OK : SYS_ERR_NO_RESOURCE;
-    }
-    if (operation == UDP_ACCEPTANCE_STOP)
-    {
-        s_acceptance.stop_requested = true;
-        Acceptance_Cleanup();
-        return SYS_OK;
     }
     if (operation == UDP_ACCEPTANCE_RESTART)
     {
@@ -470,6 +503,63 @@ static SysResult_t Acceptance_Command(uint32_t operation, const NetworkServiceCo
     return SYS_ERR_INVALID_ARG;
 }
 
+static SysResult_t Acceptance_DispatchForeground(void)
+{
+    UdpAcceptanceCommand_t command = s_acceptance.foreground.command;
+    SysResult_t result;
+    if (!s_acceptance.foreground.active || s_acceptance.pending.active)
+        return SYS_ERR_BUSY;
+    //先移出槽，再进入原生命周期入口。入口失败可启动清理，但不能重派同一意图。
+    Acceptance_ClearForeground();
+    if (s_acceptance.stop_requested || g_udp_acceptance_status.first_fault != SYS_OK ||
+        g_udp_acceptance_status.uncertain != 0U)
+        result = g_udp_acceptance_status.first_fault != SYS_OK ?
+            g_udp_acceptance_status.first_fault : SYS_ERR_INVALID_STATE;
+    else
+        result = Acceptance_Command(command.operation, &command.config);
+    g_udp_acceptance_status.foreground_state = result == SYS_OK ?
+        UDP_ACCEPTANCE_FOREGROUND_DISPATCHED : UDP_ACCEPTANCE_FOREGROUND_FAILED;
+    g_udp_acceptance_status.foreground_result = result;
+    if (result != SYS_OK)
+    {
+        Acceptance_RecordFault(result);
+        if (!s_acceptance.pending.active)
+            Acceptance_Cleanup();
+    }
+    return result;
+}
+
+static SysResult_t Acceptance_AdmitForeground(const UdpAcceptanceCommand_t *command)
+{
+    NetworkServiceConfig_t fixed = UdpAcceptance_DefaultConfig();
+    uint32_t state = g_udp_acceptance_status.state;
+    if (memcmp(&command->config, &fixed, sizeof(fixed)) != 0)
+        return SYS_ERR_INVALID_ARG;
+    if (s_acceptance.stop_requested || g_udp_acceptance_status.first_fault != SYS_OK ||
+        g_udp_acceptance_status.uncertain != 0U)
+        return SYS_ERR_INVALID_STATE;
+    if (s_acceptance.foreground.active)
+        return SYS_ERR_BUSY;
+    if (s_acceptance.pending.active && s_acceptance.pending.step != ACCEPTANCE_QUERY_ONLY)
+        return SYS_ERR_BUSY;
+    if ((command->operation == UDP_ACCEPTANCE_STREAM_START && state != UDP_ACCEPTANCE_H0_READY) ||
+        (command->operation == UDP_ACCEPTANCE_RESTART &&
+         state != UDP_ACCEPTANCE_H0_READY && state != UDP_ACCEPTANCE_STREAMING))
+        return SYS_ERR_INVALID_STATE;
+
+    s_acceptance.foreground.command = *command;
+    s_acceptance.foreground.started_ms = Platform_TimeGetMs();
+    s_acceptance.foreground.active = true;
+    g_udp_acceptance_status.queued_revision = command->revision;
+    g_udp_acceptance_status.queued_operation = command->operation;
+    g_udp_acceptance_status.queued_started_ms = s_acceptance.foreground.started_ms;
+    g_udp_acceptance_status.foreground_revision = command->revision;
+    g_udp_acceptance_status.foreground_operation = command->operation;
+    g_udp_acceptance_status.foreground_state = UDP_ACCEPTANCE_FOREGROUND_QUEUED;
+    g_udp_acceptance_status.foreground_result = SYS_OK;
+    return s_acceptance.pending.active ? SYS_OK : Acceptance_DispatchForeground();
+}
+
 static void Acceptance_ReadCommand(void)
 {
     uint32_t revision = g_udp_acceptance_command.revision;
@@ -477,18 +567,30 @@ static void Acceptance_ReadCommand(void)
     SysResult_t result;
     if (revision == 0U || revision == s_acceptance.observed_revision)
         return;
-    s_acceptance.observed_revision = revision;
     if (revision <= s_acceptance.revision_watermark)
         result = SYS_ERR_PROTOCOL;
     else
     {
-        s_acceptance.revision_watermark = revision;
         command = g_udp_acceptance_command;
         //调试写入须在 CPU 暂停时完成，revision 作为最后发布字段。
-        result = command.revision == revision ?
-            Acceptance_Command(command.operation, &command.config) : SYS_ERR_BUSY;
+        if (command.revision != revision || g_udp_acceptance_command.revision != revision)
+            result = SYS_ERR_BUSY;
+        else if (command.operation == UDP_ACCEPTANCE_STREAM_START ||
+                 command.operation == UDP_ACCEPTANCE_RESTART)
+            result = Acceptance_AdmitForeground(&command);
+        else
+            result = Acceptance_Command(command.operation, &command.config);
     }
     g_udp_acceptance_status.command_result = result;
+    if (result == SYS_ERR_BUSY)
+    {
+        //没有接纳或终结，发布区保持不变时会自动重试，不能提前燃烧revision。
+        g_udp_acceptance_status.busy_revision = revision;
+        return;
+    }
+    s_acceptance.observed_revision = revision;
+    if (revision > s_acceptance.revision_watermark)
+        s_acceptance.revision_watermark = revision;
     if (result == SYS_OK)
         g_udp_acceptance_status.accepted_revision = revision;
     else
@@ -505,6 +607,13 @@ void UdpAcceptance_Poll(void)
     if (s_acceptance.pending.active)
     {
         Acceptance_AdvancePending();
+        if (!s_acceptance.pending.active && s_acceptance.foreground.active)
+            (void)Acceptance_DispatchForeground();
+        return;
+    }
+    if (s_acceptance.foreground.active)
+    {
+        (void)Acceptance_DispatchForeground();
         return;
     }
     now = Platform_TimeGetMs();

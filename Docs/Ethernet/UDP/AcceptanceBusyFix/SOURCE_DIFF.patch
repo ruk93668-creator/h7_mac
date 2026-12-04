@@ -1,0 +1,1536 @@
+diff --git a/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/BUILD_DESIGN.md b/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/BUILD_DESIGN.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..c6cbe89400b33b1b8364e35a8a0425c2aa2502c6
+--- /dev/null
++++ b/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/BUILD_DESIGN.md
+@@ -0,0 +1,56 @@
++# BUSY Fix 独立验收工程
++
++本工具只生成新的验收构建快照，产品工程不依赖该目录。不修改生产 C/H、正式工程、
++旧验收工程和旧输出；也不自动下载、连接探针或执行 Flash 操作。
++
++| 项目 | 唯一名称 |
++|---|---|
++| Keil 工程 | `source/MDK-ARM/h7_mac_udp_acceptance_busy_fix.uvprojx` |
++| Target | `UDP_Acceptance_BUSY_FIX_CM7` |
++| AXF/HEX/MAP | `artifacts/h7_udp_acceptance_busy_fix_cm7.*` |
++
++复用 Performance25 的输入快照、MAP、调用图读取；复用 A1–A3 的独立工程派生与完整
++Target/Group/File 配置审计。只追加 Target、RTE Target 关联和输出名称三项允许差异。
++原 `service_tasks.c` 仍只编译一次，创建者重命名宏只在该文件生效；验收 Control 使用
++原身份、静态栈、TCB 和 BOOT 屏障。MAP 核对唯一 `ControlTask_Create`、既有任务栈容量、
++JPEG AXI 地址、Ethernet DMA/lwIP 区域；生产源码哈希证明没有增加生产任务或队列。
++
++~~~powershell
++# 不调用编译器的配置正反向测试
++python -B Tests/Ethernet/UdpVideo/Acceptance/BusyFix/test_build_busy_fix.py --output <新的测试结果目录>
++
++# 仅在控制器冻结后执行；必须指定一个尚不存在、且位于候选仓库之外的输出目录
++python -B Tests/Ethernet/UdpVideo/Acceptance/BusyFix/build_busy_fix.py `
++  D:/32/STM32H7/h7_mac_wk/output/udp_busy_fix_build_20261204_01
++~~~
++
++编译前后均逐字节核对旧 A3 AXF/HEX/MAP、当前 25 FPS AXF/HEX/MAP 和用户原始 RTE。
++25 FPS 当前 AXF 以本轮观察并要求保留的 `f6bc2b33…` 为准，不能把历史报告中的
++`af9d6321…` 直接写成当前文件哈希。HEX `ec254a6c…`、MAP `e9bb4360…` 保持原值。
++若缺失或哈希不符，停止构建；不得自行重建旧目录。生产源及原 Keil 设置还必须与
++`29ae20f4cb521a121610d4be38939b0d7ea7efa7` 一致。
++
++原始命令、输入 SHA-256、配置审计、保护前后清单、日志、产物与 MAP 都写入新目录。
++只有新快照中的 RTE 可以在 uVision 自动生成后恢复，用户工作区 RTE 不写入。
++编译成功不代表实板 BUSY 交互或 25 FPS 已验收，实板与栈水位均保持 `NOT_RUN`。
++
++控制器 RAM 单独列出 `s_acceptance`、公开状态、命令和值编号对象的 MAP 行、地址、大小
++及相对 25 FPS 基线的增量。调用图专门比较 ReadCommand、AdmitForeground、
++DispatchForeground、Command、AdvancePending、Cleanup、Finish、Poll 和 ControlStep。
++新函数在旧版不存在时明确记录为未列出；间接调用的 Unknown 不按零计入，也不将
++静态栈容量不变表述为运行栈消耗不变。
++
++首次构建的原始编译日志为 0 Error / 0 Warning，但旧辅助工具把 Docs 下的原始测试
++夹具误识别为生产 C 文件，故编排结果保留为 `FAIL_HELPER`。修正后排除 Docs/Tests
++证据，真实生产文件和原 Keil 设置继续严格保护。独立 `audit_completed_build.py`
++只读补审既有产物，不重新调用 Keil，也不覆盖首轮清单与失败日志。
++
++~~~powershell
++python -B Tests/Ethernet/UdpVideo/Acceptance/BusyFix/audit_completed_build.py `
++  <既有构建目录> --output <全新的补审目录>
++~~~
++
++补审区分编译日志 PASS、原编排器 FAIL、独立后置审计 PASS。首轮原生 UV4 退出值
++未在异常前落盘时保持未记录，不能改写成 0。RTE 编译期未采样时明确记录
++`NOT_SAMPLED_DURING_BUILD`，通过 `.d`、实际编译命令和生成头的完整 SHA/Token 提供
++事后有界证明，不能把 finally 恢复的源文件哈希冒称为编译期哈希。
+diff --git a/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/audit_completed_build.py b/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/audit_completed_build.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..35daf73b012b81653f18bb96d239b99561220185
+--- /dev/null
++++ b/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/audit_completed_build.py
+@@ -0,0 +1,209 @@
++"""Read-only post-audit of an existing BUSY-fix build. Never invoke a compiler or overwrite evidence."""
++
++from pathlib import Path
++import argparse
++import hashlib
++import json
++import re
++import xml.etree.ElementTree as ET
++
++import build_busy_fix as helper
++
++
++def save(path, value):
++    with path.open("x", encoding="utf-8") as output:
++        json.dump(value, output, ensure_ascii=False, indent=2)
++        output.write("\n")
++
++
++def dependency_coverage(active, project, artifacts):
++    """Require one complete ARMCC single-dependency-per-line .d for each active source."""
++    project, artifacts = Path(project).resolve(), Path(artifacts).resolve()
++    errors, sources, dependencies, files = [], {}, {}, []
++
++    def key(path):
++        return str(path).casefold()
++
++    def resolve(value):
++        value = value.strip()
++        if value.startswith('"') and value.endswith('"') and value.count('"') == 2:
++            value = value[1:-1]
++        elif '"' in value:
++            raise ValueError("Unbalanced dependency path quotes")
++        if not value or any(ord(char) < 32 for char in value):
++            raise ValueError("Empty or invalid dependency path")
++        return (project.parent / value.replace("\\", "/")).resolve()
++
++    for unit in active:
++        source = resolve(unit["file"])
++        if key(source) in sources:
++            errors.append({"code": "DUPLICATE_ACTIVE_SOURCE", "source": str(source)})
++        sources[key(source)] = {"source": str(source), "dependency_files": []}
++        if not source.is_file():
++            errors.append({"code": "MISSING_ACTIVE_SOURCE", "source": str(source)})
++    dependency_files = sorted(artifacts.glob("*.d"))
++    if not sources:
++        errors.append({"code": "NO_ACTIVE_SOURCES"})
++    if not dependency_files:
++        errors.append({"code": "NO_DEPENDENCY_FILES"})
++    for path in dependency_files:
++        record = {"path": str(path), "sha256": None, "target_object": None,
++                  "owned_source": None, "dependency_paths": [], "errors": []}
++        try:
++            raw = path.read_bytes()
++            record["sha256"] = hashlib.sha256(raw).hexdigest()
++            lines = raw.decode("utf-8-sig").splitlines()
++        except (OSError, UnicodeError) as exc:
++            record["errors"].append({"code": "UNREADABLE_DEPENDENCY_FILE", "detail": str(exc)})
++            lines = []
++        targets, resolved = set(), {}
++        for number, line in enumerate(lines, 1):
++            if not line.strip():
++                continue
++            match = re.fullmatch(r"(.+?):[ \t]+(.+)", line.strip())
++            if match is None:
++                record["errors"].append({"code": "UNPARSEABLE_DEPENDENCY_LINE", "line": number, "text": line})
++                continue
++            try:
++                target, dependency = resolve(match[1]), resolve(match[2])
++            except (ValueError, OSError) as exc:
++                record["errors"].append({"code": "INVALID_DEPENDENCY_PATH", "line": number, "detail": str(exc)})
++                continue
++            targets.add(str(target))
++            if key(target.parent) != key(artifacts) or target.suffix.lower() != ".o" or target.stem.casefold() != path.stem.casefold():
++                record["errors"].append({"code": "DEPENDENCY_TARGET_MISMATCH", "line": number, "target": str(target)})
++            resolved[key(dependency)] = str(dependency)
++            dependencies[key(dependency)] = str(dependency)
++            if not dependency.is_file():
++                record["errors"].append({"code": "MISSING_DEPENDENCY", "line": number, "path": str(dependency)})
++        if not resolved:
++            record["errors"].append({"code": "EMPTY_DEPENDENCY_FILE"})
++        if len(targets) != 1:
++            record["errors"].append({"code": "DEPENDENCY_OBJECT_NOT_UNIQUE", "targets": sorted(targets)})
++        owned = sorted(set(resolved) & set(sources))
++        if len(owned) != 1:
++            record["errors"].append({"code": "DEPENDENCY_SOURCE_NOT_UNIQUE", "sources": [sources[name]["source"] for name in owned]})
++        else:
++            record["owned_source"] = sources[owned[0]]["source"]
++            if not record["errors"]:
++                sources[owned[0]]["dependency_files"].append(str(path))
++        record["target_object"] = next(iter(targets)) if len(targets) == 1 else None
++        record["dependency_paths"] = sorted(resolved.values())
++        errors.extend({"dependency_file": str(path), **error} for error in record["errors"])
++        files.append(record)
++    for source in sources.values():
++        if len(source["dependency_files"]) != 1:
++            errors.append({"code": "SOURCE_DEPENDENCY_COVERAGE_NOT_UNIQUE", **source})
++    return {"status": "FAIL" if errors else "PASS", "errors": errors,
++            "active_source_count": len(sources), "dependency_file_count": len(files),
++            "source_coverage": sorted(sources.values(), key=lambda row: row["source"]),
++            "dependency_files": files, "dependency_paths": sorted(dependencies.values())}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("build", type=Path)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--protected-workspace", type=Path, default=helper.ROOT.parent.parent)
++    args = parser.parse_args()
++    build, out = args.build.resolve(), args.output.resolve()
++    out.mkdir(parents=True, exist_ok=False)
++    source, artifacts = build / "source", build / "artifacts"
++    inputs = json.loads((build / "input_manifest.json").read_text(encoding="utf-8"))
++    original_protection = json.loads((build / "protection_before.json").read_text(encoding="utf-8"))
++    protection = helper.protection_snapshot(args.protected_workspace.resolve())
++    old_production = json.loads((build / "production_sha256.json").read_text(encoding="utf-8"))
++    production = helper.production_inputs()
++    production_unchanged = all(old_production.get(name) == sha for name, sha in production.items())
++    save(out / "production_sha256_1630.json", production)
++    project = source / "MDK-ARM" / helper.PROJECT_NAME
++    project_audit = helper.audit_busy_project(ET.parse(source / helper.ORIGINAL_PROJECT), ET.parse(project))
++    save(out / "project_audit.json", project_audit)
++
++    def row(path):
++        path = path.resolve()
++        digest = helper.common.sha(path) if path.is_file() else None
++        try:
++            name = path.relative_to(source).as_posix()
++        except ValueError:
++            return {"path": str(path), "scope": "TOOLCHAIN_EXTERNAL", "post_build_sha256": digest}
++        current = helper.ROOT / name
++        return {"path": name, "scope": "SNAPSHOT", "snapshot_sha256": digest,
++                "current_candidate_sha256": helper.common.sha(current) if current.is_file() else None,
++                "matches_current_candidate": current.is_file() and helper.common.sha(current) == digest}
++
++    active = [unit for unit in project_audit["units"] if unit["enabled"] and unit["type"] in ("1", "2", "8")]
++    compiled = [row(project.parent / unit["file"]) for unit in active]
++    coverage = dependency_coverage(active, project, artifacts)
++    dependencies = [row(Path(path)) for path in coverage["dependency_paths"]]
++    bad = [item for item in compiled + dependencies
++           if item["scope"] == "SNAPSHOT" and not item["matches_current_candidate"]]
++    rte_dependencies = [item for item in dependencies if item["path"].endswith("RTE_Components.h")]
++    compiled_report = {"status": "PASS" if not bad and len(compiled) == 137 and coverage["status"] == "PASS" else "FAIL",
++        "source_head": inputs["head"], "compiled_units": compiled,
++        "compiled_unit_count": len(compiled), "dependency_files": coverage["dependency_files"],
++        "dependency_paths": sorted(dependencies, key=lambda item: item["path"]),
++        "dependency_coverage": coverage,
++        "mismatches": bad, "rte_dependencies": rte_dependencies,
++        "excluded_from_compilation": ["acceptance_controller_fixture.c", "Acceptance/run_tests.py",
++                                      "BusyFix/build_busy_fix.py", "BusyFix/audit_completed_build.py"],
++        "hash_observation": "Post-build file hashes linked to compiler .d paths, not temporal sampling of every compiler file read",
++        "rte_compiler_time_sampling": "NOT_SAMPLED_DURING_BUILD"}
++    save(out / "compiled_inputs.json", compiled_report)
++
++    mapping = artifacts / (helper.OUTPUT_NAME + ".map")
++    baseline = args.protected_workspace / "output" / helper.PERFORMANCE_DIRECTORY
++    current_map = helper.common.map_report(mapping)
++    old_map = helper.common.map_report(baseline / (helper.LEGACY_OUTPUT + ".map"))
++    objects = helper.controller_objects(mapping)
++    old_objects = helper.controller_objects(baseline / (helper.LEGACY_OUTPUT + ".map"))
++    budget = {"objects": objects, "baseline_objects": old_objects,
++        "object_delta_bytes": {name: value["bytes"] - old_objects[name]["bytes"]
++                               for name, value in objects.items() if value is not None and old_objects[name] is not None},
++        "controller_callgraph": helper.controller_callgraph(artifacts / (helper.OUTPUT_NAME + ".htm")),
++        "baseline_controller_callgraph": helper.controller_callgraph(baseline / (helper.LEGACY_OUTPUT + ".htm")),
++        "allocated_task_stacks_unchanged": {key: value["bytes"] for key, value in current_map["stacks"].items()} ==
++                                          {key: value["bytes"] for key, value in old_map["stacks"].items()},
++        "hardware_watermark": "NOT_RUN", "complete_task_stack_bound": False}
++    save(out / "controller_budget.json", budget)
++
++    log = (artifacts / "build.log").read_text(errors="replace")
++    diagnostics = re.findall(r"(\d+) Error\(s\), (\d+) Warning\(s\)", log)
++    size = re.search(r"Program Size: Code=(\d+) RO-data=(\d+) RW-data=(\d+) ZI-data=(\d+)", log)
++    files = {kind: artifacts / (helper.OUTPUT_NAME + "." + kind) for kind in ("axf", "hex", "map")}
++    source_after = {name: helper.common.sha(source / name) if (source / name).is_file() else None
++                    for name in inputs["source_sha256"]}
++    script_changes = [{"path": name, "snapshot_sha256": sha,
++                       "current_candidate_sha256": helper.common.sha(helper.ROOT / name)}
++                      for name, sha in inputs["source_sha256"].items()
++                      if (helper.ROOT / name).is_file() and helper.common.sha(helper.ROOT / name) != sha]
++    log_pass = bool(diagnostics) and all(item == ("0", "0") for item in diagnostics)
++    post_pass = log_pass and compiled_report["status"] == "PASS" and protection == original_protection and production_unchanged
++    post_pass = post_pass and source_after == inputs["source_sha256"] and budget["allocated_task_stacks_unchanged"]
++    post_pass = post_pass and all(current_map[key] for key in ("fixed_layout_valid", "jpeg_exact_61440_at_axi", "single_acceptance_control_creator"))
++    report = {"status": "PASS" if post_pass else "FAIL", "scope": "INDEPENDENT_POST_BUILD_AUDIT",
++        "source_head": inputs["head"], "target": helper.TARGET_NAME, "output_name": helper.OUTPUT_NAME,
++        "original_compile_diagnostics": "PASS" if log_pass else "FAIL",
++        "errors": int(diagnostics[-1][0]) if diagnostics else None,
++        "warnings": int(diagnostics[-1][1]) if diagnostics else None,
++        "original_orchestration": "FAIL_HELPER_POST_AUDIT_DOCS_FIXTURE_MISCLASSIFICATION",
++        "original_wrapper_exit": 1, "original_native_uv4_exit": "NOT_RECORDED_BEFORE_HELPER_EXCEPTION",
++        "helper_remediation": "Docs evidence fixtures excluded; real production/formal project guards retained; no recompilation",
++        "actual_compiled_inputs_match_current": not bad,
++        "production_input_count": len(production), "production_unchanged": production_unchanged,
++        "prior_artifacts_unchanged": protection == original_protection,
++        "captured_snapshot_unchanged": source_after == inputs["source_sha256"],
++        "uncompiled_test_and_tool_changes_since_snapshot": script_changes,
++        "map": current_map, "controller_budget_file": str(out / "controller_budget.json"),
++        "size": dict(zip(("code", "ro", "rw", "zi"), map(int, size.groups()))) if size else None,
++        "artifacts": {kind: {"path": str(path), "bytes": path.stat().st_size, "sha256": helper.common.sha(path)}
++                      for kind, path in files.items()},
++        "build_log_sha256": helper.common.sha(artifacts / "build.log"),
++        "rte_compiler_time_sampling": "NOT_SAMPLED_DURING_BUILD", "hardware": "NOT_RUN", "automatic_flash": False}
++    save(out / "post_audit_manifest.json", report)
++    print(json.dumps({key: report[key] for key in ("status", "errors", "warnings", "production_unchanged", "prior_artifacts_unchanged", "hardware")}))
++    return int(not post_pass)
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/build_busy_fix.py b/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/build_busy_fix.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e14d58967e706bc43d2b5f51324c0bda943da9cb
+--- /dev/null
++++ b/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/build_busy_fix.py
+@@ -0,0 +1,245 @@
++"""Build a uniquely named, isolated controller-fix image; never flash or access a probe."""
++
++from copy import deepcopy
++from pathlib import Path
++import argparse
++import html
++import importlib.util
++import json
++import re
++import subprocess
++import sys
++import time
++import xml.etree.ElementTree as ET
++
++
++ROOT = Path(__file__).resolve().parents[5]
++ACCEPTANCE = ROOT / "Tests/Ethernet/UdpVideo/Acceptance"
++sys.path.insert(0, str(ACCEPTANCE))
++from prepare_acceptance import derive_project, ORIGINAL_PROJECT
++from audit_project import audit_project, parse_project, TARGET_NAME as LEGACY_TARGET, OUTPUT_NAME as LEGACY_OUTPUT
++
++spec = importlib.util.spec_from_file_location("busy_fix_build_common",
++    ROOT / "Tests/Ethernet/UdpVideo/Performance25/build_candidate.py")
++common = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(common)
++
++BASELINE = "29ae20f4cb521a121610d4be38939b0d7ea7efa7"
++TARGET_NAME = "UDP_Acceptance_BUSY_FIX_CM7"
++OUTPUT_NAME = "h7_udp_acceptance_busy_fix_cm7"
++PROJECT_NAME = "h7_mac_udp_acceptance_busy_fix.uvprojx"
++A3_DIRECTORY = "udp_a3_build_final_comment_20261202_200851_644579/artifacts"
++PERFORMANCE_DIRECTORY = "udp_25fps_build_20261203_02/artifacts"
++FROZEN_ARTIFACTS = {
++    A3_DIRECTORY + "/h7_udp_acceptance_cm7.axf": "087feb7ade0af696a256fff9bdff4c5f2a558c32e683cbf24cdab897f661493d",
++    A3_DIRECTORY + "/h7_udp_acceptance_cm7.hex": "753bc13340eb3d2310c911471b0dcf009b32d49903ea76270be70737b662f736",
++    A3_DIRECTORY + "/h7_udp_acceptance_cm7.map": "1c4720dc7286a98ddd3c05359353de07caa94b3b8d56df5f4139af469525be5c",
++    PERFORMANCE_DIRECTORY + "/h7_udp_acceptance_cm7.axf": "f6bc2b33a145cd1e47434260bfc634508176d93f411b353671988faf82285afd",
++    PERFORMANCE_DIRECTORY + "/h7_udp_acceptance_cm7.hex": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094",
++    PERFORMANCE_DIRECTORY + "/h7_udp_acceptance_cm7.map": "e9bb4360e43881c2f710de8bdc33f10898f2f997aeccaef9d93f609cb85ddc94",
++}
++USER_RTE_SHA256 = "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d"
++CONTROLLER_FUNCTIONS = (
++    "Acceptance_ReadCommand", "Acceptance_AdmitForeground", "Acceptance_DispatchForeground",
++    "Acceptance_Command", "Acceptance_AdvancePending", "Acceptance_Cleanup", "Acceptance_Finish",
++    "UdpAcceptance_Poll", "UdpAcceptance_ControlStep",
++)
++
++
++def controller_objects(path):
++    text = Path(path).read_text(errors="replace")
++    names = ("s_acceptance", "g_udp_acceptance_status", "g_udp_acceptance_command", "s_acceptance_command_id")
++    rows = {}
++    for name in names:
++        match = re.search(r"^\s*" + name + r"\s+(0x[\da-f]+)\s+Data\s+(\d+)\s+"
++                          r"udp_acceptance_controller\.o\([^\r\n]+", text, re.M | re.I)
++        rows[name] = {"address": int(match[1], 16), "bytes": int(match[2]),
++                      "map_line": match[0].strip()} if match else None
++    return rows
++
++
++def controller_callgraph(path):
++    text = Path(path).read_text(errors="replace")
++    functions = {}
++    for name in CONTROLLER_FUNCTIONS:
++        match = re.search(r'<P><STRONG><a name="[^"]*"></a>' + name + r'</STRONG>[^\n]*', text)
++        if match is None:
++            functions[name] = {"status": "NOT_LISTED_POSSIBLY_INLINED_OR_REMOVED",
++                               "local_stack_bytes": None, "max_depth_text": None, "call_chain": None}
++            continue
++        end = text.find("<P><STRONG>", match.end())
++        section = text[match.start():end if end != -1 else len(text)]
++        frame = re.search(r"Stack size (\d+) bytes", section)
++        depth = re.search(r"Max Depth = ([^<\r\n]+)", section)
++        chain = re.search(r"Call Chain = ([^\r\n]+)", section)
++        functions[name] = {
++            "status": "PRESENT", "local_stack_bytes": int(frame[1]) if frame else None,
++            "max_depth_text": html.unescape(depth[1]).strip() if depth else None,
++            "call_chain": html.unescape(re.sub(r"<[^>]*>", "", chain[1])).strip() if chain else None,
++        }
++    return {"functions": functions, "complete_task_stack_bound": False,
++            "limitations": "Unknown/indirect paths remain unknown; absence is not zero stack usage; hardware watermark NOT_RUN"}
++
++
++def audit_busy_project(original, candidate):
++    """Normalize only the approved names, then reuse the complete existing configuration audit."""
++    root = deepcopy(candidate.getroot() if isinstance(candidate, ET.ElementTree) else candidate)
++    targets = root.findall("./Targets/Target")
++    if len(targets) != 1 or targets[0].findtext("TargetName") != TARGET_NAME:
++        raise ValueError("Expected the unique BUSY-fix target")
++    target = targets[0]
++    output = target.find("./TargetOption/TargetCommonOption/OutputName")
++    if output is None or output.text != OUTPUT_NAME:
++        raise ValueError("Expected the unique BUSY-fix output basename")
++    target.find("TargetName").text = LEGACY_TARGET
++    output.text = LEGACY_OUTPUT
++    for info in root.findall("./RTE/components/component/targetInfos/targetInfo"):
++        if info.get("name") != TARGET_NAME:
++            raise ValueError("Unexpected BUSY-fix RTE target association")
++        info.set("name", LEGACY_TARGET)
++    report = audit_project(original, root)
++    return {**report, "target": TARGET_NAME, "output_name": OUTPUT_NAME,
++            "normalized_audit_target": LEGACY_TARGET,
++            "additional_allowlist": ["TargetName", "RTE component target association", "OutputName"]}
++
++
++def derive_busy_project(original, artifacts):
++    tree = derive_project(original, artifacts)
++    root = tree.getroot()
++    target = root.find("./Targets/Target")
++    target.find("TargetName").text = TARGET_NAME
++    target.find("./TargetOption/TargetCommonOption/OutputName").text = OUTPUT_NAME
++    for info in root.findall("./RTE/components/component/targetInfos/targetInfo"):
++        if info.get("name") != LEGACY_TARGET:
++            raise ValueError("Unexpected inherited acceptance RTE target")
++        info.set("name", TARGET_NAME)
++    audit_busy_project(original, tree)
++    return tree
++
++
++def is_production_input(name):
++    suffix = Path(name).suffix.lower()
++    return (not name.startswith(("Tests/", "Docs/")) and suffix in (".c", ".h", ".s") or
++            name.startswith("MDK-ARM/") and suffix in (".uvprojx", ".uvoptx", ".sct", ".ini"))
++
++
++def production_inputs():
++    """Reject any production or original Keil edit relative to the explicitly authorized baseline."""
++    common.git("merge-base", "--is-ancestor", BASELINE, "HEAD")
++    dirty = common.git("diff", BASELINE, "--name-only").splitlines()
++    untracked = common.git("ls-files", "--others", "--exclude-standard").splitlines()
++    forbidden = [name for name in dirty + untracked if is_production_input(name)]
++    if forbidden:
++        raise ValueError("Production/original project inputs changed: " + repr(forbidden))
++    names = common.git("ls-tree", "-r", "--name-only", BASELINE).splitlines()
++    return {name: common.sha(ROOT / name) for name in names if is_production_input(name)}
++
++
++def protection_snapshot(workspace):
++    paths = {workspace / "output" / name: expected for name, expected in FROZEN_ARTIFACTS.items()}
++    paths[workspace / "MDK-ARM/RTE/_h7_mac_CM7/RTE_Components.h"] = USER_RTE_SHA256
++    rows = {}
++    for path, expected in paths.items():
++        if not path.is_file() or common.sha(path) != expected:
++            raise ValueError("Protected artifact missing or SHA-256 mismatch: " + str(path))
++        rows[str(path)] = {"bytes": path.stat().st_size, "sha256": expected}
++    return rows
++
++
++def build(destination, workspace):
++    destination, workspace = destination.resolve(), workspace.resolve()
++    if destination.is_relative_to(ROOT.resolve()) or destination.exists():
++        raise ValueError("Use a fresh output directory outside the candidate repository")
++    for directory in (A3_DIRECTORY, PERFORMANCE_DIRECTORY):
++        if destination.is_relative_to((workspace / "output" / directory).parent.resolve()):
++            raise ValueError("Refuse an output directory within an old build")
++    production = production_inputs()
++    protection = protection_snapshot(workspace)
++    destination.mkdir(parents=True)
++    common.write_json(destination / "protection_before.json", protection)
++    common.write_json(destination / "production_sha256.json", production)
++    source, inputs = common.snapshot(destination)
++    artifacts = destination / "artifacts"
++    artifacts.mkdir()
++    project = source / "MDK-ARM" / PROJECT_NAME
++    if project.exists():
++        raise FileExistsError(project)
++    original = ET.parse(source / ORIGINAL_PROJECT)
++    tree = derive_busy_project(original, artifacts)
++    ET.indent(tree, space="  ")
++    tree.write(project, encoding="utf-8", xml_declaration=True)
++    common.write_json(destination / "project_audit.json", audit_busy_project(original, tree))
++    common.write_json(destination / "effective_project.json", parse_project(project))
++    before = {name: common.sha(source / name) for name in inputs["source_sha256"]}
++    rte = {path: path.read_bytes() for path in (source / "MDK-ARM/RTE").rglob("RTE_Components.h")}
++    command = [str(common.UV4), "-j0", "-r", str(project), "-t", TARGET_NAME,
++               "-o", str(artifacts / "build.log")]
++    common.write_json(destination / "build_command.json", {"argv": command, "cwd": str(project.parent),
++                      "hardware": "NOT_RUN", "automatic_flash": False})
++    startup = subprocess.STARTUPINFO()
++    startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
++    startup.wShowWindow = 0
++    started = time.time()
++    try:
++        result = subprocess.run(command, cwd=project.parent, startupinfo=startup,
++                                creationflags=subprocess.CREATE_NO_WINDOW, timeout=900)
++        common.write_json(destination / "native_build_exit.json", {"argv": command,
++                          "exit": result.returncode, "hardware": "NOT_RUN", "automatic_flash": False})
++    finally:
++        # Only this newly created source snapshot can be changed by uVision.
++        for path, content in rte.items():
++            if path.read_bytes() != content:
++                path.write_bytes(content)
++        common.write_json(destination / "protection_after.json", protection_snapshot(workspace))
++    log = (artifacts / "build.log").read_text(errors="replace")
++    diagnostics = re.search(r"(\d+) Error\(s\), (\d+) Warning\(s\)", log)
++    size = re.search(r"Program Size: Code=(\d+) RO-data=(\d+) RW-data=(\d+) ZI-data=(\d+)", log)
++    files = {kind: artifacts / (OUTPUT_NAME + "." + kind) for kind in ("axf", "hex", "map")}
++    fresh = all(path.is_file() and path.stat().st_mtime >= started - 1 for path in files.values())
++    layout = common.map_report(files["map"]) if files["map"].is_file() else {}
++    baseline = workspace / "output" / PERFORMANCE_DIRECTORY
++    old_map = common.map_report(baseline / (LEGACY_OUTPUT + ".map"))
++    controller_ram = controller_objects(files["map"])
++    old_controller_ram = controller_objects(baseline / (LEGACY_OUTPUT + ".map"))
++    ram_delta = {name: row["bytes"] - old_controller_ram[name]["bytes"]
++                 for name, row in controller_ram.items() if row is not None and old_controller_ram[name] is not None}
++    stacks_equal = {key: row["bytes"] for key, row in layout.get("stacks", {}).items()} == {
++        key: row["bytes"] for key, row in old_map["stacks"].items()}
++    source_stable = before == {name: common.sha(source / name) for name in before}
++    production_stable = production == production_inputs()
++    protection_after = protection_snapshot(workspace)
++    common.write_json(destination / "protection_after.json", protection_after)
++    report = {"baseline": BASELINE, "source_head": inputs["head"], "target": TARGET_NAME,
++              "output_name": OUTPUT_NAME, "generated_project": str(project),
++              "generated_project_sha256": common.sha(project), "source_stable": source_stable,
++              "production_unchanged": production_stable, "prior_artifacts_unchanged": protection == protection_after,
++              "exit": result.returncode, "errors": int(diagnostics[1]) if diagnostics else None,
++              "warnings": int(diagnostics[2]) if diagnostics else None, "artifacts_fresh": fresh,
++              "size": dict(zip(("code", "ro", "rw", "zi"), map(int, size.groups()))) if size else None,
++              "map": layout, "baseline_map": old_map, "allocated_stack_sizes_unchanged": stacks_equal,
++              "controller_objects": controller_ram, "baseline_controller_objects": old_controller_ram,
++              "controller_object_delta_bytes": ram_delta,
++              "controller_callgraph": controller_callgraph(artifacts / (OUTPUT_NAME + ".htm")),
++              "baseline_controller_callgraph": controller_callgraph(baseline / (LEGACY_OUTPUT + ".htm")),
++              "callgraph": common.callgraph_report(artifacts / (OUTPUT_NAME + ".htm")),
++              "hardware_stack_watermark": "NOT_RUN", "hardware": "NOT_RUN", "automatic_flash": False,
++              "artifacts": {kind: {"path": str(path), "bytes": path.stat().st_size, "sha256": common.sha(path)}
++                            for kind, path in files.items() if path.is_file()}}
++    report["status"] = "PASS" if result.returncode == 0 and diagnostics and diagnostics.groups() == ("0", "0") and fresh and source_stable and production_stable and protection == protection_after and stacks_equal and all(
++        layout.get(key) for key in ("fixed_layout_valid", "jpeg_exact_61440_at_axi", "single_acceptance_control_creator")) else "FAIL"
++    common.write_json(destination / "build_manifest.json", report)
++    return report
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("output", type=Path)
++    parser.add_argument("--protected-workspace", type=Path, default=ROOT.parent.parent)
++    args = parser.parse_args()
++    report = build(args.output, args.protected_workspace)
++    print(json.dumps({key: report[key] for key in ("status", "target", "output_name", "errors", "warnings", "hardware")}))
++    return int(report["status"] != "PASS")
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/test_build_busy_fix.py b/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/test_build_busy_fix.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..22e61555552da05b19ab7753fd7b3c3e20e345a3
+--- /dev/null
++++ b/Tests/Ethernet/UdpVideo/Acceptance/BusyFix/test_build_busy_fix.py
+@@ -0,0 +1,214 @@
++"""Pure XML tests; no Keil invocation, image generation or hardware access."""
++from copy import deepcopy
++from contextlib import contextmanager
++import argparse
++import hashlib
++import io
++import json
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++import xml.etree.ElementTree as ET
++
++import build_busy_fix as helper
++import audit_completed_build as post_audit
++
++
++class BusyFixProjectTests(unittest.TestCase):
++    def setUp(self):
++        self.original = ET.parse(helper.ROOT / helper.ORIGINAL_PROJECT)
++        self.original_bytes = ET.tostring(self.original.getroot())
++        self.candidate = helper.derive_busy_project(self.original, "D:/fresh/BusyFix/artifacts")
++
++    def test_unique_identity_and_original_isolation(self):
++        report = helper.audit_busy_project(self.original, self.candidate)
++        self.assertEqual(report["status"], "PASS")
++        self.assertEqual(report["target"], "UDP_Acceptance_BUSY_FIX_CM7")
++        self.assertEqual(report["output_name"], "h7_udp_acceptance_busy_fix_cm7")
++        self.assertEqual(ET.tostring(self.original.getroot()), self.original_bytes)
++
++    def test_old_output_name_is_rejected(self):
++        self.candidate.find("./Targets/Target/TargetOption/TargetCommonOption/OutputName").text = helper.LEGACY_OUTPUT
++        with self.assertRaises(ValueError): helper.audit_busy_project(self.original, self.candidate)
++
++    def test_old_target_name_is_rejected(self):
++        self.candidate.find("./Targets/Target/TargetName").text = helper.LEGACY_TARGET
++        with self.assertRaises(ValueError): helper.audit_busy_project(self.original, self.candidate)
++
++    def test_flash_hook_is_rejected(self):
++        self.candidate.find("./Targets/Target/TargetOption/Utilities/Flash4").text = "program_cm4.ini"
++        with self.assertRaises(ValueError): helper.audit_busy_project(self.original, self.candidate)
++
++    def test_creator_macro_leak_is_rejected(self):
++        define = self.candidate.find("./Targets/Target/TargetOption/TargetArmAds/Cads/VariousControls/Define")
++        define.text += ",ControlTask_Create=AnotherCreator"
++        with self.assertRaises(ValueError): helper.audit_busy_project(self.original, self.candidate)
++
++    def test_duplicate_source_is_rejected(self):
++        files = self.candidate.find("./Targets/Target/Groups/Group/Files")
++        files.append(deepcopy(files.find("File")))
++        with self.assertRaises(ValueError): helper.audit_busy_project(self.original, self.candidate)
++
++    def test_changed_stack_define_is_rejected(self):
++        define = self.candidate.find("./Targets/Target/TargetOption/TargetArmAds/Cads/VariousControls/Define")
++        define.text += ",NEW_TASK_STACK=16384"
++        with self.assertRaises(ValueError): helper.audit_busy_project(self.original, self.candidate)
++
++    def test_automatic_download_is_rejected(self):
++        self.candidate.find("./Targets/Target/TargetOption/Utilities/Flash1/UpdateFlashBeforeDebugging").text = "1"
++        with self.assertRaises(ValueError): helper.audit_busy_project(self.original, self.candidate)
++
++    def test_controller_stack_keeps_unknown(self):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / "test.htm"
++            path.write_text('<P><STRONG><a name="[1]"></a>Acceptance_ReadCommand</STRONG> '
++                            '(Thumb, 168 bytes, Stack size 40 bytes)\n'
++                            '<BR><BR>[Stack]<UL><LI>Max Depth = 256 + Unknown Stack Size<LI>'
++                            'Call Chain = Acceptance_ReadCommand &rArr; callback\n', encoding="utf-8")
++            report = helper.controller_callgraph(path)
++            self.assertEqual(report["functions"]["Acceptance_ReadCommand"]["local_stack_bytes"], 40)
++            self.assertEqual(report["functions"]["Acceptance_ReadCommand"]["max_depth_text"], "256 + Unknown Stack Size")
++            self.assertFalse(report["complete_task_stack_bound"])
++            self.assertIsNone(report["functions"]["Acceptance_AdmitForeground"]["local_stack_bytes"])
++
++    def test_controller_ram_uses_owner_object(self):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / "test.map"
++            path.write_text('    s_acceptance 0x20000000 Data 999 other.o(.bss)\n'
++                            '    s_acceptance 0x20000010 Data 136 udp_acceptance_controller.o(.bss)\n', encoding="utf-8")
++            report = helper.controller_objects(path)
++            self.assertEqual(report["s_acceptance"]["bytes"], 136)
++            self.assertEqual(report["s_acceptance"]["address"], 0x20000010)
++            self.assertIsNone(report["g_udp_acceptance_status"])
++
++    def test_archived_fixtures_are_not_production_inputs(self):
++        self.assertFalse(helper.is_production_input("Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/fixture.c"))
++        self.assertFalse(helper.is_production_input("Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/fixture.h"))
++        self.assertFalse(helper.is_production_input("Tests/Ethernet/UdpVideo/Acceptance/acceptance_controller_fixture.c"))
++
++    def test_real_production_changes_remain_protected(self):
++        for path in ("CM7/ApplicationV3/Core/app_tasks.c", "CM7/BSP/bsp_dcmi.c", "Common/Inc/camera_config.h",
++                     "Platform/Ethernet/eth_mac.c", "ThirdParty/lwip/src/core/udp.c", "CM4/Core/Src/main.c"):
++            self.assertTrue(helper.is_production_input(path), path)
++
++    def test_formal_keil_changes_remain_protected(self):
++        for path in ("MDK-ARM/h7_mac.uvprojx", "MDK-ARM/h7_mac_CM7_custom.sct", "MDK-ARM/h7_mac.uvoptx",
++                     "MDK-ARM/program_cm4.ini"):
++            self.assertTrue(helper.is_production_input(path), path)
++
++    @contextmanager
++    def dependency_fixture(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            source, artifacts = root / "source", root / "artifacts"
++            project = source / "MDK-ARM/project.uvprojx"
++            project.parent.mkdir(parents=True)
++            artifacts.mkdir()
++            (source / "a.c").write_text("int a;\n", encoding="utf-8")
++            (source / "b.c").write_text("int b;\n", encoding="utf-8")
++            (source / "common.h").write_text("#define TEST 1\n", encoding="utf-8")
++            for name in ("a", "b"):
++                target = (artifacts / (name + ".o")).as_posix()
++                (artifacts / (name + ".d")).write_text(
++                    target + ": ../" + name + ".c\n" + target + ": ../common.h\n", encoding="utf-8")
++            active = [{"file": "../a.c"}, {"file": "../b.c"}]
++            yield source, project, artifacts, active
++
++    def assert_dependency_failure(self, project, artifacts, active, code):
++        report = post_audit.dependency_coverage(active, project, artifacts)
++        self.assertEqual(report["status"], "FAIL")
++        self.assertIn(code, {error["code"] for error in report["errors"]})
++
++    def test_dependency_complete_source_coverage_passes(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            report = post_audit.dependency_coverage(active, project, artifacts)
++            self.assertEqual(report["status"], "PASS")
++            self.assertEqual(report["active_source_count"], 2)
++            self.assertEqual(report["dependency_file_count"], 2)
++            self.assertEqual(len(report["dependency_paths"]), 3)
++            self.assertTrue(all(len(row["dependency_files"]) == 1 for row in report["source_coverage"]))
++
++    def test_dependency_missing_single_file_fails(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            (artifacts / "a.d").unlink()
++            self.assert_dependency_failure(project, artifacts, active, "SOURCE_DEPENDENCY_COVERAGE_NOT_UNIQUE")
++
++    def test_dependency_missing_all_files_fails(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            (artifacts / "a.d").unlink()
++            (artifacts / "b.d").unlink()
++            self.assert_dependency_failure(project, artifacts, active, "NO_DEPENDENCY_FILES")
++
++    def test_dependency_empty_file_fails(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            (artifacts / "a.d").write_text("", encoding="utf-8")
++            self.assert_dependency_failure(project, artifacts, active, "EMPTY_DEPENDENCY_FILE")
++
++    def test_dependency_unparseable_line_fails(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            path = artifacts / "a.d"
++            path.write_text(path.read_text() + "not a dependency rule\n", encoding="utf-8")
++            self.assert_dependency_failure(project, artifacts, active, "UNPARSEABLE_DEPENDENCY_LINE")
++
++    def test_dependency_undecodable_file_fails(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            (artifacts / "a.d").write_bytes(b"\xff")
++            self.assert_dependency_failure(project, artifacts, active, "UNREADABLE_DEPENDENCY_FILE")
++
++    def test_dependency_missing_header_fails(self):
++        with self.dependency_fixture() as (source, project, artifacts, active):
++            (source / "common.h").unlink()
++            self.assert_dependency_failure(project, artifacts, active, "MISSING_DEPENDENCY")
++
++    def test_dependency_missing_source_fails(self):
++        with self.dependency_fixture() as (source, project, artifacts, active):
++            (source / "a.c").unlink()
++            self.assert_dependency_failure(project, artifacts, active, "MISSING_ACTIVE_SOURCE")
++
++    def test_dependency_wrong_object_owner_fails(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            path = artifacts / "a.d"
++            path.write_text(path.read_text().replace("a.o:", "b.o:"), encoding="utf-8")
++            self.assert_dependency_failure(project, artifacts, active, "DEPENDENCY_TARGET_MISMATCH")
++
++    def test_dependency_one_file_cannot_cover_multiple_sources(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            path = artifacts / "a.d"
++            path.write_text(path.read_text() + (artifacts / "a.o").as_posix() + ": ../b.c\n", encoding="utf-8")
++            self.assert_dependency_failure(project, artifacts, active, "DEPENDENCY_SOURCE_NOT_UNIQUE")
++
++    def test_dependency_duplicate_source_owner_fails(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            (artifacts / "alias.d").write_text((artifacts / "a.d").read_text().replace("a.o:", "alias.o:"), encoding="utf-8")
++            self.assert_dependency_failure(project, artifacts, active, "SOURCE_DEPENDENCY_COVERAGE_NOT_UNIQUE")
++
++    def test_dependency_source_must_be_listed_in_its_file(self):
++        with self.dependency_fixture() as (_, project, artifacts, active):
++            (artifacts / "a.d").write_text((artifacts / "a.o").as_posix() + ": ../common.h\n", encoding="utf-8")
++            self.assert_dependency_failure(project, artifacts, active, "DEPENDENCY_SOURCE_NOT_UNIQUE")
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path)
++    args = parser.parse_args()
++    suite = unittest.defaultTestLoader.loadTestsFromTestCase(BusyFixProjectTests)
++    names = [test.id() for test in suite]
++    log = io.StringIO()
++    result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
++    print(log.getvalue(), end="")
++    failed = {test.id() for test, _ in result.failures + result.errors}
++    payload = {"status": "PASS" if result.wasSuccessful() else "FAIL", "tests": result.testsRun,
++               "failures": len(result.failures), "errors": len(result.errors),
++               "cases": [{"name": name, "status": "FAIL" if name in failed else "PASS"} for name in names],
++               "source_sha256": {name: hashlib.sha256((helper.ROOT / name).read_bytes()).hexdigest() for name in (
++                   "MDK-ARM/h7_mac.uvprojx", "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/build_busy_fix.py",
++                   "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/audit_completed_build.py",
++                   "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/test_build_busy_fix.py")},
++               "compile": "NOT_RUN", "hardware": "NOT_RUN"}
++    if args.output:
++        args.output.mkdir(parents=True, exist_ok=False)
++        (args.output / "results.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
++        (args.output / "raw_test_log.txt").write_text(log.getvalue(), encoding="utf-8")
++    raise SystemExit(0 if result.wasSuccessful() else 1)
+diff --git a/Tests/Ethernet/UdpVideo/Acceptance/acceptance_controller_fixture.c b/Tests/Ethernet/UdpVideo/Acceptance/acceptance_controller_fixture.c
+index 376c52e0147e5201b76a8a99c1b311cd8076c51d..1327919869f7fb62ad2e315bc3c65e59df2eebdd 100644
+--- a/Tests/Ethernet/UdpVideo/Acceptance/acceptance_controller_fixture.c
++++ b/Tests/Ethernet/UdpVideo/Acceptance/acceptance_controller_fixture.c
+@@ -6,6 +6,7 @@
+ 
+ volatile uint32_t g_acceptance_assertions;
+ volatile uint32_t g_acceptance_metrics[12];
++volatile uint32_t g_acceptance_abi[5];
+ volatile int g_acceptance_probe_result;
+ static uint32_t s_refused_offers, s_consumed, s_requests;
+ static uint32_t s_network_stopped_at_camera_stop;
+@@ -131,6 +132,15 @@ static uint32_t AcceptanceTest_Stop(uint32_t revision)
+ 
+ static uint32_t AcceptanceTest_Tasks(void)
+ {
++    g_acceptance_abi[0] = sizeof(UdpAcceptanceCommand_t);
++    g_acceptance_abi[1] = sizeof(UdpAcceptanceStatus_t);
++    g_acceptance_abi[2] = offsetof(UdpAcceptanceStatus_t, pending_id);
++    g_acceptance_abi[3] = offsetof(UdpAcceptanceStatus_t, network);
++    g_acceptance_abi[4] = offsetof(UdpAcceptanceStatus_t, camera);
++    ACCEPT_CHECK(sizeof(UdpAcceptanceCommand_t) == 24U && sizeof(UdpAcceptanceStatus_t) == 188U);
++    ACCEPT_CHECK(offsetof(UdpAcceptanceStatus_t, pending_id) == 36U &&
++        offsetof(UdpAcceptanceStatus_t, network) == 68U &&
++        offsetof(UdpAcceptanceStatus_t, camera) == 112U);
+     ACCEPT_CHECK(U1C_LegacyTestRun(15U) == 0U);
+     ACCEPT_CHECK(created_threads == RUNTIME_TARGET_COUNT &&
+         scheduled_stack_words == 768U && scheduled_priority == 2U);
+@@ -318,12 +328,20 @@ static uint32_t AcceptanceTest_CameraFailure(void)
+ 
+ static uint32_t AcceptanceTest_Revision(void)
+ {
++    uint32_t pending, terminals;
+     ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
+     ACCEPT_CHECK(AcceptanceTest_Command(2U, UDP_ACCEPTANCE_QUERY) == 0U);
++    pending = g_udp_acceptance_status.pending_id;
++    terminals = g_udp_acceptance_status.terminal_count;
+     g_udp_acceptance_command.revision = 1U;
+     ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
+         g_udp_acceptance_status.command_result == SYS_ERR_PROTOCOL);
++    ACCEPT_CHECK(g_udp_acceptance_status.pending_id == pending &&
++        g_udp_acceptance_status.pending_accepted == 1U);
+     ACCEPT_CHECK(AcceptanceTest_Command(3U, UDP_ACCEPTANCE_STOP) == 0U);
++    //STOP只登记优先意图，已入队QUERY必须等待真实终结。
++    ACCEPT_CHECK(g_udp_acceptance_status.pending_id == pending &&
++        g_udp_acceptance_status.terminal_count == terminals);
+     return AcceptanceTest_Until(UDP_ACCEPTANCE_DONE, 80U);
+ }
+ 
+@@ -509,6 +527,366 @@ static uint32_t AcceptanceTest_Abort(void)
+     return 0U;
+ }
+ 
++
++//只经公开控制入口推进QUERY，不清空或抢读控制器的私有pending。
++static uint32_t AcceptanceTest_AutoQuery(bool accepted)
++{
++    g_hardware.now_ms += 100U;
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U);
++    ACCEPT_CHECK(g_udp_acceptance_status.pending_id != 0U &&
++        g_udp_acceptance_status.pending_service == RUNTIME_TARGET_NETWORK &&
++        g_udp_acceptance_status.pending_operation == NETWORK_SERVICE_QUERY &&
++        g_udp_acceptance_status.pending_accepted == 0U);
++    if (accepted)
++    {
++        ACCEPT_CHECK(AcceptanceTest_Control() == 0U);
++        ACCEPT_CHECK(g_udp_acceptance_status.pending_accepted == 1U);
++    }
++    return 0U;
++}
++
++static uint32_t AcceptanceTest_QueueForeground(uint32_t revision, uint32_t operation,
++    uint32_t query)
++{
++    ACCEPT_CHECK(AcceptanceTest_Command(revision, operation) == 0U);
++    ACCEPT_CHECK(g_udp_acceptance_status.pending_id == query &&
++        g_udp_acceptance_status.pending_operation == NETWORK_SERVICE_QUERY &&
++        g_udp_acceptance_status.queued_revision == revision &&
++        g_udp_acceptance_status.queued_operation == operation &&
++        g_udp_acceptance_status.foreground_revision == revision &&
++        g_udp_acceptance_status.foreground_state == UDP_ACCEPTANCE_FOREGROUND_QUEUED &&
++        g_udp_acceptance_status.foreground_result == SYS_OK);
++    return 0U;
++}
++
++static uint32_t AcceptanceTest_DispatchAfterQuery(uint32_t query, uint32_t revision)
++{
++    uint32_t i;
++    for (i = 0U; i < 20U && g_udp_acceptance_status.pending_id == query; ++i)
++        ACCEPT_CHECK(AcceptanceTest_Step(10U) == 0U);
++    ACCEPT_CHECK(g_udp_acceptance_status.pending_id != query &&
++        g_udp_acceptance_status.queued_revision == 0U &&
++        g_udp_acceptance_status.foreground_revision == revision &&
++        g_udp_acceptance_status.foreground_state == UDP_ACCEPTANCE_FOREGROUND_DISPATCHED);
++    return 0U;
++}
++
++static uint32_t AcceptanceTest_QueryForeground(bool restart, bool streaming)
++{
++    uint32_t query, revision = streaming ? 3U : 2U, starts, stops, terminals;
++    ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
++    if (streaming)
++        ACCEPT_CHECK(AcceptanceTest_Stream(2U) == 0U);
++    starts = g_network_start_calls;
++    stops = g_network_stop_calls;
++    terminals = g_udp_acceptance_status.terminal_count;
++    ACCEPT_CHECK(AcceptanceTest_AutoQuery(true) == 0U);
++    query = g_udp_acceptance_status.pending_id;
++    ACCEPT_CHECK(AcceptanceTest_QueueForeground(revision,
++        restart ? UDP_ACCEPTANCE_RESTART : UDP_ACCEPTANCE_STREAM_START, query) == 0U);
++    ACCEPT_CHECK(g_udp_acceptance_status.terminal_count == terminals &&
++        g_network_start_calls == starts && g_hardware.capture_start_calls == (streaming ? 1U : 0U));
++    //发布槽修改不能改变前台配置副本或重发QUERY。
++    g_udp_acceptance_command.config = (NetworkServiceConfig_t){0};
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.pending_id == query &&
++        g_udp_acceptance_status.pending_accepted == 1U);
++    ACCEPT_CHECK(AcceptanceTest_DispatchAfterQuery(query, revision) == 0U);
++    if (!restart)
++        g_hardware.frame_ready = true;
++    ACCEPT_CHECK(AcceptanceTest_Until(restart && !streaming ? UDP_ACCEPTANCE_H0_READY :
++        UDP_ACCEPTANCE_STREAMING, 80U) == 0U);
++    ACCEPT_CHECK(g_udp_acceptance_status.first_fault == SYS_OK &&
++        g_network_status.flags == 0x13U && g_network_status.udp_pcb.used == 1U);
++    ACCEPT_CHECK(g_network_start_calls == starts + (restart ? 1U : 0U) &&
++        g_network_stop_calls == stops + (restart ? 1U : 0U) &&
++        g_hardware.capture_start_calls == (restart && !streaming ? 0U : 1U));
++    return AcceptanceTest_Stop(revision + 1U);
++}
++
++static uint32_t AcceptanceTest_StopQueued(void)
++{
++    uint32_t query;
++    ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
++    ACCEPT_CHECK(AcceptanceTest_AutoQuery(true) == 0U);
++    query = g_udp_acceptance_status.pending_id;
++    ACCEPT_CHECK(AcceptanceTest_QueueForeground(2U, UDP_ACCEPTANCE_STREAM_START, query) == 0U);
++    ACCEPT_CHECK(AcceptanceTest_Command(3U, UDP_ACCEPTANCE_STOP) == 0U);
++    ACCEPT_CHECK(g_udp_acceptance_status.pending_id == query &&
++        g_udp_acceptance_status.pending_accepted == 1U &&
++        g_udp_acceptance_status.queued_revision == 0U &&
++        g_udp_acceptance_status.foreground_revision == 2U &&
++        g_udp_acceptance_status.foreground_state == UDP_ACCEPTANCE_FOREGROUND_CANCELLED &&
++        g_udp_acceptance_status.foreground_result == SYS_ERR_INVALID_STATE &&
++        g_udp_acceptance_status.first_fault == SYS_OK);
++    ACCEPT_CHECK(AcceptanceTest_Until(UDP_ACCEPTANCE_DONE, 80U) == 0U);
++    ACCEPT_CHECK(g_hardware.capture_start_calls == 0U && g_network_stop_calls == 1U &&
++        g_udp_acceptance_status.network_owned == 0U && g_network_status.udp_pcb.used == 0U);
++    return 0U;
++}
++
++static uint32_t AcceptanceTest_BusyRevision(void)
++{
++    uint32_t query, i;
++    ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
++    ACCEPT_CHECK(AcceptanceTest_AutoQuery(true) == 0U);
++    query = g_udp_acceptance_status.pending_id;
++    ACCEPT_CHECK(AcceptanceTest_QueueForeground(2U, UDP_ACCEPTANCE_STREAM_START, query) == 0U);
++    g_udp_acceptance_command.config = UdpAcceptance_DefaultConfig();
++    g_udp_acceptance_command.operation = UDP_ACCEPTANCE_RESTART;
++    g_udp_acceptance_command.revision = 3U;
++    for (i = 0U; i < 4U; ++i)
++    {
++        ACCEPT_CHECK(AcceptanceTest_Control() == 0U);
++        ACCEPT_CHECK(g_udp_acceptance_status.command_result == SYS_ERR_BUSY &&
++            g_udp_acceptance_status.busy_revision == 3U &&
++            g_udp_acceptance_status.accepted_revision == 2U &&
++            g_udp_acceptance_status.queued_revision == 2U &&
++            g_udp_acceptance_status.pending_id == query);
++    }
++    //同一发布保持不变，真实终结后自动重试，不依赖断点清pending。
++    for (i = 0U; i < 150U && (g_udp_acceptance_status.accepted_revision != 3U ||
++        g_network_start_calls != 2U || g_udp_acceptance_status.state != UDP_ACCEPTANCE_STREAMING); ++i)
++    {
++        g_hardware.frame_ready = true;
++        ACCEPT_CHECK(AcceptanceTest_Step(10U) == 0U);
++    }
++    ACCEPT_CHECK(i < 150U && g_udp_acceptance_status.accepted_revision == 3U &&
++        g_udp_acceptance_status.command_result == SYS_OK &&
++        g_network_start_calls == 2U && g_network_stop_calls == 1U &&
++        g_hardware.capture_start_calls == 1U && g_udp_acceptance_status.first_fault == SYS_OK);
++    for (i = 0U; i < 20U; ++i)
++        ACCEPT_CHECK(AcceptanceTest_Step(10U) == 0U);
++    ACCEPT_CHECK(g_network_start_calls == 2U && g_hardware.capture_start_calls == 1U);
++    return AcceptanceTest_Stop(4U);
++}
++
++static uint32_t AcceptanceTest_InvalidForeground(void)
++{
++    uint32_t query;
++    ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
++    ACCEPT_CHECK(AcceptanceTest_AutoQuery(true) == 0U);
++    query = g_udp_acceptance_status.pending_id;
++    g_udp_acceptance_command.operation = UINT32_MAX;
++    g_udp_acceptance_command.revision = 2U;
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.command_result == SYS_ERR_INVALID_ARG &&
++        g_udp_acceptance_status.queued_revision == 0U &&
++        g_udp_acceptance_status.pending_id == query);
++    g_udp_acceptance_command.operation = UDP_ACCEPTANCE_STREAM_START;
++    g_udp_acceptance_command.config.peer_port = 0U;
++    g_udp_acceptance_command.revision = 3U;
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.command_result == SYS_ERR_INVALID_ARG &&
++        g_udp_acceptance_status.accepted_revision == 1U &&
++        g_udp_acceptance_status.pending_id == query);
++    ACCEPT_CHECK(AcceptanceTest_QueueForeground(4U, UDP_ACCEPTANCE_STREAM_START, query) == 0U);
++    g_udp_acceptance_command.revision = 3U;
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.command_result == SYS_ERR_PROTOCOL &&
++        g_udp_acceptance_status.queued_revision == 4U &&
++        g_udp_acceptance_status.pending_id == query &&
++        g_udp_acceptance_status.first_fault == SYS_OK);
++    ACCEPT_CHECK(AcceptanceTest_Command(5U, UDP_ACCEPTANCE_STOP) == 0U);
++    ACCEPT_CHECK(AcceptanceTest_Until(UDP_ACCEPTANCE_DONE, 80U) == 0U);
++    ACCEPT_CHECK(g_hardware.capture_start_calls == 0U);
++    return 0U;
++}
++
++static uint32_t AcceptanceTest_QueryFault(uint32_t scenario)
++{
++    uint32_t query;
++    ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
++    ACCEPT_CHECK(AcceptanceTest_AutoQuery(true) == 0U);
++    query = g_udp_acceptance_status.pending_id;
++    ACCEPT_CHECK(AcceptanceTest_QueueForeground(2U, UDP_ACCEPTANCE_STREAM_START, query) == 0U);
++    if (scenario == 228U)
++    {
++        g_network_fault_result = ETH_IO;
++        g_network_fault_samples = 1U;
++        Test_NetworkTick(10U);
++        ACCEPT_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
++        Test_PollHardware(RUNTIME_TARGET_NETWORK);
++        ACCEPT_CHECK(AcceptanceTest_Control() == 0U);
++        //QUERY本身成功，但真实硬件首故障必须取消暂存命令。
++        ACCEPT_CHECK(g_udp_acceptance_status.network.command_id == query &&
++            g_udp_acceptance_status.network.result == SYS_OK &&
++            g_udp_acceptance_status.network.hardware.first_fault == SYS_ERR_IO &&
++            g_udp_acceptance_status.foreground_state == UDP_ACCEPTANCE_FOREGROUND_FAILED);
++    }
++    else if (scenario == 234U)
++        UdpAcceptance_Abort(SYS_ERR_PROTOCOL);
++    else
++    {
++        if (scenario == 233U)
++        {
++            ACCEPT_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
++            Test_PollHardware(RUNTIME_TARGET_NETWORK);
++        }
++        g_hardware.now_ms += 5000U;
++        ACCEPT_CHECK(AcceptanceTest_Control() == 0U);
++        if (scenario == 229U)
++            ACCEPT_CHECK(g_udp_acceptance_status.pending_id == query &&
++                g_udp_acceptance_status.pending_accepted == 1U &&
++                g_udp_acceptance_status.state == UDP_ACCEPTANCE_UNCERTAIN);
++    }
++    ACCEPT_CHECK(AcceptanceTest_Until(UDP_ACCEPTANCE_FAULT, 120U) == 0U);
++    ACCEPT_CHECK(g_udp_acceptance_status.first_fault == (scenario == 228U ? SYS_ERR_IO :
++        scenario == 234U ? SYS_ERR_PROTOCOL : SYS_ERR_TIMEOUT));
++    ACCEPT_CHECK(g_udp_acceptance_status.queued_revision == 0U &&
++        g_udp_acceptance_status.foreground_revision == 2U &&
++        g_udp_acceptance_status.foreground_state == UDP_ACCEPTANCE_FOREGROUND_FAILED &&
++        g_udp_acceptance_status.foreground_result == g_udp_acceptance_status.first_fault &&
++        g_hardware.capture_start_calls == 0U &&
++        g_udp_acceptance_status.network_owned == 0U && g_network_status.udp_pcb.used == 0U);
++    return 0U;
++}
++
++static uint32_t AcceptanceTest_FullMailbox(bool stop_before_submission)
++{
++    static const RuntimeEventTarget_t callers[] = {RUNTIME_TARGET_CONTROL,
++        RUNTIME_TARGET_USB, RUNTIME_TARGET_STORAGE, RUNTIME_TARGET_NETWORK};
++    AppV3ServiceEvent_t result;
++    uint32_t query, pending, i;
++    ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
++    ACCEPT_CHECK(AcceptanceTest_AutoQuery(true) == 0U);
++    query = g_udp_acceptance_status.pending_id;
++    for (i = 0U; i < 4U; ++i)
++    {
++        owner = callers[i];
++        ACCEPT_CHECK(CameraService_Request(i == 0U ? query : 1000U,
++            CAMERA_SERVICE_HARDWARE_QUERY, 0U) == SYS_OK);
++    }
++    owner = RUNTIME_TARGET_CONTROL;
++    ACCEPT_CHECK(CameraService_Request(query + 1U, CAMERA_SERVICE_HARDWARE_QUERY, 0U) == SYS_ERR_BUSY);
++    ACCEPT_CHECK(AcceptanceTest_QueueForeground(2U, UDP_ACCEPTANCE_STREAM_START, query) == 0U);
++    //仅推进Network QUERY，Camera命令队列仍保持四槽满。
++    ACCEPT_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
++    Test_PollHardware(RUNTIME_TARGET_NETWORK);
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.foreground_state == UDP_ACCEPTANCE_FOREGROUND_DISPATCHED);
++    pending = g_udp_acceptance_status.pending_id;
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.pending_id == pending &&
++        g_udp_acceptance_status.pending_accepted == 0U && g_hardware.capture_start_calls == 0U);
++    if (stop_before_submission)
++    {
++        //STOP只取消未派发槽。这里已有服务命令身份，不以清pending假装撤销。
++        ACCEPT_CHECK(AcceptanceTest_Command(3U, UDP_ACCEPTANCE_STOP) == 0U);
++        ACCEPT_CHECK(g_udp_acceptance_status.pending_id == pending &&
++            g_udp_acceptance_status.pending_accepted == 0U &&
++            g_udp_acceptance_status.foreground_state == UDP_ACCEPTANCE_FOREGROUND_DISPATCHED &&
++            g_hardware.capture_start_calls == 0U);
++    }
++    ACCEPT_CHECK(Test_ServiceStep(RUNTIME_TARGET_CAMERA) == SYS_OK);
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.pending_id == pending &&
++        g_udp_acceptance_status.pending_accepted == 1U);
++    for (i = 1U; i < 4U; ++i)
++    {
++        owner = callers[i];
++        ACCEPT_CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_CAMERA, 1000U, &result) == SYS_OK &&
++            result.command_id == 1000U && result.result == SYS_OK);
++    }
++    g_hardware.frame_ready = true;
++    if (stop_before_submission)
++    {
++        ACCEPT_CHECK(AcceptanceTest_Until(UDP_ACCEPTANCE_DONE, 80U) == 0U);
++        ACCEPT_CHECK(g_hardware.capture_start_calls == 1U && g_hardware.capture_stop_calls == 1U &&
++            g_network_stop_calls == 1U && s_network_stopped_at_camera_stop == 1U &&
++            g_udp_acceptance_status.pending_id == 0U &&
++            g_udp_acceptance_status.network_owned == 0U && g_udp_acceptance_status.camera_owned == 0U &&
++            g_udp_acceptance_status.uncertain == 0U && g_udp_acceptance_status.first_fault == SYS_OK &&
++            g_network_status.udp_pcb.used == 0U && g_network_status.pbuf.used == 0U &&
++            g_network_status.heap.used == 0U);
++        return 0U;
++    }
++    ACCEPT_CHECK(AcceptanceTest_Until(UDP_ACCEPTANCE_STREAMING, 80U) == 0U);
++    ACCEPT_CHECK(g_hardware.capture_start_calls == 1U &&
++        g_udp_acceptance_status.first_fault == SYS_OK);
++    return AcceptanceTest_Stop(3U);
++}
++
++static uint32_t AcceptanceTest_ResultBackpressure(void)
++{
++    AppMessage_t filler = {.type = APP_MESSAGE_ACK, .source = RUNTIME_TARGET_CAMERA,
++        .frame_id = APP_V3_HW_READY, .timestamp_ms = RUNTIME_TARGET_CONTROL,
++        .frame = {.size_bytes = APP_V3_HARDWARE_RESULT_TAG}};
++    AppV3ServiceEvent_t result;
++    uint32_t query, terminals, i;
++    ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
++    ACCEPT_CHECK(AcceptanceTest_AutoQuery(true) == 0U);
++    query = g_udp_acceptance_status.pending_id;
++    terminals = g_udp_acceptance_status.terminal_count;
++    ACCEPT_CHECK(AcceptanceTest_QueueForeground(2U, UDP_ACCEPTANCE_STREAM_START, query) == 0U);
++    owner = RUNTIME_TARGET_CAMERA;
++    for (i = 0U; i < 4U; ++i)
++    {
++        filler.command_id = 10000U + i;
++        filler.stream_epoch = 10000U + i;
++        ACCEPT_CHECK(App_MessagesSend(APP_CHANNEL_CONTROL, &filler) == SYS_OK);
++    }
++    ACCEPT_CHECK(App_MessagesSend(APP_CHANNEL_CONTROL, &filler) == SYS_ERR_NO_RESOURCE);
++    ACCEPT_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
++    Test_PollHardware(RUNTIME_TARGET_NETWORK);
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.pending_id == query &&
++        g_udp_acceptance_status.terminal_count == terminals &&
++        g_udp_acceptance_status.queued_revision == 2U);
++    //公开请求触发Mailbox重试旧终结，不访问其私有pending。
++    owner = RUNTIME_TARGET_USB;
++    ACCEPT_CHECK(NetworkService_Request(1000U, NETWORK_SERVICE_QUERY, 0U) == SYS_OK);
++    ACCEPT_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
++    Test_PollHardware(RUNTIME_TARGET_NETWORK);
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.queued_revision == 0U &&
++        g_udp_acceptance_status.foreground_state == UDP_ACCEPTANCE_FOREGROUND_DISPATCHED);
++    owner = RUNTIME_TARGET_USB;
++    ACCEPT_CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 1000U, &result) == SYS_OK &&
++        result.result == SYS_OK);
++    g_hardware.frame_ready = true;
++    ACCEPT_CHECK(AcceptanceTest_Until(UDP_ACCEPTANCE_STREAMING, 80U) == 0U);
++    ACCEPT_CHECK(g_hardware.capture_start_calls == 1U &&
++        g_udp_acceptance_status.first_fault == SYS_OK);
++    return AcceptanceTest_Stop(3U);
++}
++
++static uint32_t AcceptanceTest_ForegroundExhaustion(void)
++{
++    uint32_t query;
++    ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
++    ACCEPT_CHECK(AcceptanceTest_AutoQuery(true) == 0U);
++    query = g_udp_acceptance_status.pending_id;
++    (void)AcceptanceTest_SeedGate();
++    ACCEPT_CHECK(AcceptanceTest_QueueForeground(2U, UDP_ACCEPTANCE_STREAM_START, query) == 0U);
++    ACCEPT_CHECK(AcceptanceTest_Until(UDP_ACCEPTANCE_FAULT, 80U) == 0U);
++    ACCEPT_CHECK(g_udp_acceptance_status.first_fault == SYS_ERR_NO_RESOURCE &&
++        g_udp_acceptance_status.foreground_state == UDP_ACCEPTANCE_FOREGROUND_FAILED &&
++        g_udp_acceptance_status.foreground_result == SYS_ERR_NO_RESOURCE &&
++        g_udp_acceptance_status.network_owned == 0U && g_network_status.udp_pcb.used == 0U &&
++        g_hardware.capture_start_calls == 0U && g_udp_acceptance_status.uncertain == 0U);
++    return 0U;
++}
++
++static uint32_t AcceptanceTest_UnacceptedQuery(void)
++{
++    uint32_t query;
++    ACCEPT_CHECK(AcceptanceTest_Boot(true) == 0U && AcceptanceTest_H0() == 0U);
++    ACCEPT_CHECK(AcceptanceTest_AutoQuery(false) == 0U);
++    query = g_udp_acceptance_status.pending_id;
++    reject_next_queue_send = true;
++    ACCEPT_CHECK(AcceptanceTest_QueueForeground(2U, UDP_ACCEPTANCE_STREAM_START, query) == 0U);
++    ACCEPT_CHECK(g_udp_acceptance_status.pending_accepted == 0U && rejected_queue_sends == 1U);
++    ACCEPT_CHECK(AcceptanceTest_Control() == 0U &&
++        g_udp_acceptance_status.pending_id == query &&
++        g_udp_acceptance_status.pending_accepted == 1U);
++    ACCEPT_CHECK(AcceptanceTest_DispatchAfterQuery(query, 2U) == 0U);
++    g_hardware.frame_ready = true;
++    ACCEPT_CHECK(AcceptanceTest_Until(UDP_ACCEPTANCE_STREAMING, 80U) == 0U);
++    ACCEPT_CHECK(g_hardware.capture_start_calls == 1U);
++    return AcceptanceTest_Stop(3U);
++}
++
+ uint32_t Acceptance_TestRun(uint32_t scenario)
+ {
+     uint32_t result;
+@@ -535,7 +913,20 @@ uint32_t Acceptance_TestRun(uint32_t scenario)
+     case 219U: result = AcceptanceTest_ReadyLate(); break;
+     case 220U: result = AcceptanceTest_SubmitLate(); break;
+     case 221U: result = AcceptanceTest_StopFailure(); break;
+-    default: result = AcceptanceTest_Abort(); break;
++    case 222U: result = AcceptanceTest_Abort(); break;
++    case 223U: result = AcceptanceTest_QueryForeground(false, false); break;
++    case 224U: result = AcceptanceTest_QueryForeground(true, false); break;
++    case 225U: result = AcceptanceTest_StopQueued(); break;
++    case 226U: result = AcceptanceTest_BusyRevision(); break;
++    case 227U: result = AcceptanceTest_InvalidForeground(); break;
++    case 228U: case 229U: case 233U: case 234U:
++        result = AcceptanceTest_QueryFault(scenario); break;
++    case 230U: result = AcceptanceTest_FullMailbox(false); break;
++    case 231U: result = AcceptanceTest_ResultBackpressure(); break;
++    case 232U: result = AcceptanceTest_ForegroundExhaustion(); break;
++    case 235U: result = AcceptanceTest_QueryForeground(true, true); break;
++    case 236U: result = AcceptanceTest_UnacceptedQuery(); break;
++    default: result = AcceptanceTest_FullMailbox(true); break;
+     }
+     g_acceptance_metrics[0] = s_requests;
+     g_acceptance_metrics[1] = s_refused_offers;
+diff --git a/Tests/Ethernet/UdpVideo/Acceptance/run_tests.py b/Tests/Ethernet/UdpVideo/Acceptance/run_tests.py
+index 35e4c11f2a25bce9f3507c5fa0a44684a6af3aaa..af7b6dd1386a87b6bee28dd692f61e7473f9dd9d 100644
+--- a/Tests/Ethernet/UdpVideo/Acceptance/run_tests.py
++++ b/Tests/Ethernet/UdpVideo/Acceptance/run_tests.py
+@@ -36,6 +36,21 @@ SCENARIOS = {
+     220: "late first resubmission cannot enqueue beyond the submission budget",
+     221: "failed Network STOP retains ownership until explicit successful retry",
+     222: "dispatch abort waits accepted terminal before ordered cleanup",
++    223: 'automatic QUERY admits STREAM_START and preserves real pending identity',
++    224: 'automatic QUERY queues RESTART by value despite caller mutation',
++    225: 'STOP cancels queued foreground while retaining accepted QUERY',
++    226: 'full foreground slot BUSY retries identical revision exactly once',
++    227: 'invalid operation configuration and revision replay cannot replace queued intent',
++    228: 'real Network hardware fault cancels foreground and retires resources',
++    229: 'QUERY timeout keeps accepted identity until late terminal and discards foreground',
++    230: 'actual four-slot Camera Mailbox backpressure preserves foreground command identity',
++    231: 'actual Control result queue backpressure cannot bypass QUERY terminal',
++    232: 'foreground command ID exhaustion reserves final ID for real cleanup',
++    233: 'QUERY terminal queued before first late drain cannot dispatch foreground',
++    234: 'Abort cancels queued foreground before ordered cleanup',
++    235: 'STREAMING QUERY RESTART preserves complete configuration and active Camera',
++    236: 'foreground queues behind unaccepted QUERY and original Mailbox ID retries',
++    237: "STOP preserves dispatched but unsubmitted Mailbox intent until ordered retirement",
+ }
+ 
+ 
+@@ -156,7 +171,7 @@ def main():
+ 
+             def observe(cpu, symbols):
+                 captured.update(cpu=cpu, symbols=symbols, packets=[])
+-                if scenario in (216, 217):
++                if scenario in (216, 217, 232):
+                     from unicorn import UC_HOOK_CODE
+ 
+                     def seed_exhaustion(emulator, address, size, context):
+@@ -189,6 +204,11 @@ def main():
+                       "frames_sent", "datagrams_sent", "terminal_count", "state")
+             row["metrics"] = {key: int.from_bytes(data[i*4:i*4+4], "little")
+                               for i, key in enumerate(fields)}
++            if scenario == 201:
++                abi = cpu.mem_read(symbols["g_acceptance_abi"], 20)
++                fields_abi = ("command_bytes", "status_bytes", "pending_id_offset", "network_offset", "camera_offset")
++                row["abi"] = {key: int.from_bytes(abi[i*4:i*4+4], "little")
++                              for i, key in enumerate(fields_abi)}
+             if scenario == 213 and row["pass"]:
+                 receiver = peer.Receiver(peer_ip=peer.BOARD_IP)
+                 complete = []
+diff --git a/Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.c b/Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.c
+index 99149de7042844cd79b182fed208d12be5140da2..e9fd7c0e7067664e865b69ef4188a8aea8f6cae8 100644
+--- a/Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.c
++++ b/Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.c
+@@ -47,9 +47,17 @@ typedef struct
+     bool event_ready;
+ } AcceptancePending_t;
+ 
++typedef struct
++{
++    UdpAcceptanceCommand_t command;//固定按值副本，不保存调试发布区或调用者指针
++    uint32_t started_ms;
++    bool active;
++} AcceptanceForeground_t;
++
+ static struct
+ {
+     AcceptancePending_t pending;
++    AcceptanceForeground_t foreground;//仅验收Control拥有，不新增任务或队列
+     NetworkServiceConfig_t config;//接纳时锁存，后续调试修改不能改变在途载荷
+     uint32_t ticket;
+     uint32_t observed_revision;
+@@ -94,6 +102,25 @@ static void Acceptance_ClearPending(void)
+ 
+ static void Acceptance_Cleanup(void);
+ 
++static void Acceptance_ClearForeground(void)
++{
++    s_acceptance.foreground = (AcceptanceForeground_t){.active = false};
++    g_udp_acceptance_status.queued_revision = 0U;
++    g_udp_acceptance_status.queued_operation = 0U;
++    g_udp_acceptance_status.queued_started_ms = 0U;
++}
++
++//未派发意图没有生产命令ID。撤销它不能清除正在等待真实终结的pending。
++static void Acceptance_CancelForeground(SysResult_t reason, bool stopped)
++{
++    if (!s_acceptance.foreground.active)
++        return;
++    g_udp_acceptance_status.foreground_state = stopped ?
++        UDP_ACCEPTANCE_FOREGROUND_CANCELLED : UDP_ACCEPTANCE_FOREGROUND_FAILED;
++    g_udp_acceptance_status.foreground_result = reason;
++    Acceptance_ClearForeground();
++}
++
+ static bool Acceptance_Begin(RuntimeEventTarget_t service, uint32_t operation,
+     AcceptanceStep_t step, uint32_t budget, UdpAcceptanceState_t state)
+ {
+@@ -141,6 +168,9 @@ static bool Acceptance_Begin(RuntimeEventTarget_t service, uint32_t operation,
+ 
+ static void Acceptance_Cleanup(void)
+ {
++    Acceptance_CancelForeground(g_udp_acceptance_status.first_fault != SYS_OK ?
++        g_udp_acceptance_status.first_fault : SYS_ERR_INVALID_STATE,
++        s_acceptance.stop_requested && g_udp_acceptance_status.first_fault == SYS_OK);
+     if (g_udp_acceptance_status.network_owned != 0U)
+     {
+         (void)Acceptance_Begin(RUNTIME_TARGET_NETWORK, NETWORK_SERVICE_STOP,
+@@ -166,6 +196,7 @@ void UdpAcceptance_Abort(SysResult_t reason)
+     if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL) || reason >= SYS_OK)
+         return;
+     Acceptance_RecordFault(reason);
++    Acceptance_CancelForeground(reason, false);
+     if (!s_acceptance.initialized)
+     {
+         g_udp_acceptance_status.state = UDP_ACCEPTANCE_FAULT;
+@@ -356,6 +387,7 @@ static void Acceptance_AdvancePending(void)
+     if (ready_expired || (pending->accepted && now - pending->started >= pending->budget))
+     {
+         Acceptance_RecordFault(SYS_ERR_TIMEOUT);
++        Acceptance_CancelForeground(SYS_ERR_TIMEOUT, false);
+         if (!pending->accepted)
+         {
+             Acceptance_ClearPending();
+@@ -412,13 +444,18 @@ static SysResult_t Acceptance_Command(uint32_t operation, const NetworkServiceCo
+ {
+     NetworkServiceConfig_t fixed = UdpAcceptance_DefaultConfig();
+     uint32_t state = g_udp_acceptance_status.state;
+-    if (s_acceptance.pending.active)
++    if (operation < UDP_ACCEPTANCE_H0_START || operation > UDP_ACCEPTANCE_QUERY)
++        return SYS_ERR_INVALID_ARG;
++    if (operation == UDP_ACCEPTANCE_STOP)
+     {
+-        if (operation != UDP_ACCEPTANCE_STOP)
+-            return SYS_ERR_BUSY;
++        Acceptance_CancelForeground(SYS_ERR_INVALID_STATE, true);
+         s_acceptance.stop_requested = true;
++        if (!s_acceptance.pending.active)
++            Acceptance_Cleanup();
+         return SYS_OK;
+     }
++    if (s_acceptance.pending.active)
++        return SYS_ERR_BUSY;
+     if (operation == UDP_ACCEPTANCE_H0_START)
+     {
+         if ((state != UDP_ACCEPTANCE_IDLE && state != UDP_ACCEPTANCE_DONE) ||
+@@ -433,18 +470,14 @@ static SysResult_t Acceptance_Command(uint32_t operation, const NetworkServiceCo
+     }
+     if (operation == UDP_ACCEPTANCE_STREAM_START)
+     {
+-        if (state != UDP_ACCEPTANCE_H0_READY)
++        if (state != UDP_ACCEPTANCE_H0_READY ||
++            g_udp_acceptance_status.first_fault != SYS_OK ||
++            memcmp(config, &fixed, sizeof(fixed)) != 0)
+             return SYS_ERR_INVALID_STATE;
+         return Acceptance_Begin(RUNTIME_TARGET_CAMERA, CAMERA_SERVICE_START,
+             ACCEPTANCE_CAMERA_START, ACCEPTANCE_CAMERA_START_MS, UDP_ACCEPTANCE_CAMERA_START_WAIT) ?
+             SYS_OK : SYS_ERR_NO_RESOURCE;
+     }
+-    if (operation == UDP_ACCEPTANCE_STOP)
+-    {
+-        s_acceptance.stop_requested = true;
+-        Acceptance_Cleanup();
+-        return SYS_OK;
+-    }
+     if (operation == UDP_ACCEPTANCE_RESTART)
+     {
+         if ((state != UDP_ACCEPTANCE_H0_READY && state != UDP_ACCEPTANCE_STREAMING) ||
+@@ -470,6 +503,63 @@ static SysResult_t Acceptance_Command(uint32_t operation, const NetworkServiceCo
+     return SYS_ERR_INVALID_ARG;
+ }
+ 
++static SysResult_t Acceptance_DispatchForeground(void)
++{
++    UdpAcceptanceCommand_t command = s_acceptance.foreground.command;
++    SysResult_t result;
++    if (!s_acceptance.foreground.active || s_acceptance.pending.active)
++        return SYS_ERR_BUSY;
++    //先移出槽，再进入原生命周期入口。入口失败可启动清理，但不能重派同一意图。
++    Acceptance_ClearForeground();
++    if (s_acceptance.stop_requested || g_udp_acceptance_status.first_fault != SYS_OK ||
++        g_udp_acceptance_status.uncertain != 0U)
++        result = g_udp_acceptance_status.first_fault != SYS_OK ?
++            g_udp_acceptance_status.first_fault : SYS_ERR_INVALID_STATE;
++    else
++        result = Acceptance_Command(command.operation, &command.config);
++    g_udp_acceptance_status.foreground_state = result == SYS_OK ?
++        UDP_ACCEPTANCE_FOREGROUND_DISPATCHED : UDP_ACCEPTANCE_FOREGROUND_FAILED;
++    g_udp_acceptance_status.foreground_result = result;
++    if (result != SYS_OK)
++    {
++        Acceptance_RecordFault(result);
++        if (!s_acceptance.pending.active)
++            Acceptance_Cleanup();
++    }
++    return result;
++}
++
++static SysResult_t Acceptance_AdmitForeground(const UdpAcceptanceCommand_t *command)
++{
++    NetworkServiceConfig_t fixed = UdpAcceptance_DefaultConfig();
++    uint32_t state = g_udp_acceptance_status.state;
++    if (memcmp(&command->config, &fixed, sizeof(fixed)) != 0)
++        return SYS_ERR_INVALID_ARG;
++    if (s_acceptance.stop_requested || g_udp_acceptance_status.first_fault != SYS_OK ||
++        g_udp_acceptance_status.uncertain != 0U)
++        return SYS_ERR_INVALID_STATE;
++    if (s_acceptance.foreground.active)
++        return SYS_ERR_BUSY;
++    if (s_acceptance.pending.active && s_acceptance.pending.step != ACCEPTANCE_QUERY_ONLY)
++        return SYS_ERR_BUSY;
++    if ((command->operation == UDP_ACCEPTANCE_STREAM_START && state != UDP_ACCEPTANCE_H0_READY) ||
++        (command->operation == UDP_ACCEPTANCE_RESTART &&
++         state != UDP_ACCEPTANCE_H0_READY && state != UDP_ACCEPTANCE_STREAMING))
++        return SYS_ERR_INVALID_STATE;
++
++    s_acceptance.foreground.command = *command;
++    s_acceptance.foreground.started_ms = Platform_TimeGetMs();
++    s_acceptance.foreground.active = true;
++    g_udp_acceptance_status.queued_revision = command->revision;
++    g_udp_acceptance_status.queued_operation = command->operation;
++    g_udp_acceptance_status.queued_started_ms = s_acceptance.foreground.started_ms;
++    g_udp_acceptance_status.foreground_revision = command->revision;
++    g_udp_acceptance_status.foreground_operation = command->operation;
++    g_udp_acceptance_status.foreground_state = UDP_ACCEPTANCE_FOREGROUND_QUEUED;
++    g_udp_acceptance_status.foreground_result = SYS_OK;
++    return s_acceptance.pending.active ? SYS_OK : Acceptance_DispatchForeground();
++}
++
+ static void Acceptance_ReadCommand(void)
+ {
+     uint32_t revision = g_udp_acceptance_command.revision;
+@@ -477,18 +567,30 @@ static void Acceptance_ReadCommand(void)
+     SysResult_t result;
+     if (revision == 0U || revision == s_acceptance.observed_revision)
+         return;
+-    s_acceptance.observed_revision = revision;
+     if (revision <= s_acceptance.revision_watermark)
+         result = SYS_ERR_PROTOCOL;
+     else
+     {
+-        s_acceptance.revision_watermark = revision;
+         command = g_udp_acceptance_command;
+         //调试写入须在 CPU 暂停时完成，revision 作为最后发布字段。
+-        result = command.revision == revision ?
+-            Acceptance_Command(command.operation, &command.config) : SYS_ERR_BUSY;
++        if (command.revision != revision || g_udp_acceptance_command.revision != revision)
++            result = SYS_ERR_BUSY;
++        else if (command.operation == UDP_ACCEPTANCE_STREAM_START ||
++                 command.operation == UDP_ACCEPTANCE_RESTART)
++            result = Acceptance_AdmitForeground(&command);
++        else
++            result = Acceptance_Command(command.operation, &command.config);
+     }
+     g_udp_acceptance_status.command_result = result;
++    if (result == SYS_ERR_BUSY)
++    {
++        //没有接纳或终结，发布区保持不变时会自动重试，不能提前燃烧revision。
++        g_udp_acceptance_status.busy_revision = revision;
++        return;
++    }
++    s_acceptance.observed_revision = revision;
++    if (revision > s_acceptance.revision_watermark)
++        s_acceptance.revision_watermark = revision;
+     if (result == SYS_OK)
+         g_udp_acceptance_status.accepted_revision = revision;
+     else
+@@ -505,6 +607,13 @@ void UdpAcceptance_Poll(void)
+     if (s_acceptance.pending.active)
+     {
+         Acceptance_AdvancePending();
++        if (!s_acceptance.pending.active && s_acceptance.foreground.active)
++            (void)Acceptance_DispatchForeground();
++        return;
++    }
++    if (s_acceptance.foreground.active)
++    {
++        (void)Acceptance_DispatchForeground();
+         return;
+     }
+     now = Platform_TimeGetMs();
+diff --git a/Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.h b/Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.h
+index 52c125baf05011b8cad4dd636379750c5fcc9b7d..ea1fef59dd30df2ac300bee91447e71d2f29a2ff 100644
+--- a/Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.h
++++ b/Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.h
+@@ -3,7 +3,9 @@
+ 
+ #include "../../../../CM7/ApplicationV3/Services/Network/network_service.h"
+ 
+-//验收专用命令，revision 最后发布；CPU 暂停时修改载荷，恢复后由 Control 按值锁存。
++//验收专用命令，revision最后发布；CPU暂停时修改载荷，恢复后由Control按值锁存。
++//发布区保持不变，直到同编号出现在accepted_revision或rejected_revision；BUSY不是终结。
++//BUSY不需要新revision，后续轮询自动重试；已接纳后再改发布区不影响固定前台副本。
+ typedef enum
+ {
+     UDP_ACCEPTANCE_H0_START = 1,
+@@ -36,13 +38,23 @@ typedef struct
+     NetworkServiceConfig_t config;//固定静态 UDP Video 配置的按值输入
+ } UdpAcceptanceCommand_t;
+ 
++//前台意图与生产命令分开记账。DISPATCHED只证明已创建实际命令身份，不代表硬件完成。
++typedef enum
++{
++    UDP_ACCEPTANCE_FOREGROUND_NONE,
++    UDP_ACCEPTANCE_FOREGROUND_QUEUED,
++    UDP_ACCEPTANCE_FOREGROUND_DISPATCHED,
++    UDP_ACCEPTANCE_FOREGROUND_CANCELLED,
++    UDP_ACCEPTANCE_FOREGROUND_FAILED
++} UdpAcceptanceForegroundState_t;
++
+ typedef struct
+ {
+     uint32_t state;//UdpAcceptanceState_t，只描述验收进度
+     uint32_t heartbeat;//Control 已完成的验收轮询次数
+-    uint32_t accepted_revision;//最近接纳的调试命令
+-    uint32_t rejected_revision;//最近拒绝的调试命令
+-    SysResult_t command_result;//最近调试命令的接纳结果
++    uint32_t accepted_revision;//最近已接纳的调试意图，可能仍在等待QUERY终结
++    uint32_t rejected_revision;//最近终结拒绝的调试命令，不包含可重试BUSY
++    SysResult_t command_result;//最近接纳结果；SYS_OK不等于生产服务已入队或硬件完成
+     SysResult_t first_fault;//本次启动以来首个验收故障，不被清理覆盖
+     SysResult_t cleanup_result;//最近完整清理或清理失败结果
+     uint32_t pending_service;//RuntimeEventTarget_t
+@@ -57,9 +69,19 @@ typedef struct
+     uint32_t callback_foreign;//不属于当前命令的合法结果
+     AppV3ServiceEvent_t network;//最近匹配的 Network 硬件终结副本
+     AppV3ServiceEvent_t camera;//最近匹配的 Camera 硬件终结副本
++    //尾部追加诊断，旧状态字段偏移保持不变。
++    uint32_t queued_revision;//固定前台槽的发布编号，零表示槽空
++    uint32_t queued_operation;//等待QUERY终结的START或RESTART，槽空时为零
++    uint32_t queued_started_ms;//前台按值接纳时刻，槽空时为零
++    uint32_t foreground_revision;//最近接纳的前台意图编号，派发或取消后仍保留
++    uint32_t foreground_operation;//最近前台操作，不代表在途生产操作
++    uint32_t foreground_state;//UdpAcceptanceForegroundState_t
++    SysResult_t foreground_result;//派发接纳结果或取消原因，不替代异步硬件终结
++    uint32_t busy_revision;//最近暂态BUSY的发布编号；该编号未消耗且会自动重试
+ } UdpAcceptanceStatus_t;
+ 
+ extern volatile UdpAcceptanceCommand_t g_udp_acceptance_command;
++//只读验收快照；不得通过修改pending字段或清除首次故障改变控制流程。
+ extern volatile UdpAcceptanceStatus_t g_udp_acceptance_status;
+ 
+ //返回唯一允许配置，192.168.50.2 -> 192.168.50.10:5600，Profile 1。
+@@ -69,6 +91,9 @@ NetworkServiceConfig_t UdpAcceptance_DefaultConfig(void);
+ SysResult_t UdpAcceptance_Init(void);
+ //仅 Control 调用，先由调用者 Drain 业务结果，再推进本状态机。
+ //本函数不阻塞、不调用 Raw API，不直接持有 Frame Lease、PCB 或 DMA 资源。
++//QUERY在途时，单个合法START/RESTART可按值排队；必须等原身份真实终结后才派发。
++//SYS_ERR_BUSY不消耗revision，保留同一发布则后续轮询自动重试；STOP优先取消未派发意图。
++//非法载荷、状态或重放为终结拒绝。停止、故障、QUERY超时或Abort后不会偷偷派发旧意图。
+ void UdpAcceptance_Poll(void);
+ //仅 Control 记录外层错误并请求有序清理；在途命令身份保留至真实终结。
+ //未初始化时只登记失败，不初始化或访问生产资源。

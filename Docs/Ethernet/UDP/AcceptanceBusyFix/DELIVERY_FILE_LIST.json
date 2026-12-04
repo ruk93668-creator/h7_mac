@@ -1,0 +1,1068 @@
+{
+  "parent_sha": "29ae20f4cb521a121610d4be38939b0d7ea7efa7",
+  "branch": "codex/ethernet-udp-acceptance-busy-fix",
+  "paths_total_including_manifests": 214,
+  "hash_scope": "Exact bytes; .gitattributes -text. Manifests omit their own hashes to avoid recursion.",
+  "files": [
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/BUILD_REGRESSION.md",
+      "bytes": 5694,
+      "sha256": "6b295d1e5c70c45136366612cd194b521ccc9073457f84986c7c234c7ad4de33"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/CHANGE_LIST.md",
+      "bytes": 1640,
+      "sha256": "ac7e8e6820af03e4184079b98244036d7b47a573f09a97fa47e7d95e23c22f0c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/CODE_REVIEW.md",
+      "bytes": 2363,
+      "sha256": "a16fef4228c8dd05d17e16a022a12085a181bc576bab3d820d992d61a9a9d59b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/COMMAND_CONTRACT.md",
+      "bytes": 3536,
+      "sha256": "1351ee4a3bc8a4cd7c3a826918bb78f8eae63ceb6576cb7a090095a5b23d6739"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/ARCHIVE_INDEX.json",
+      "bytes": 491874,
+      "sha256": "5a8d517efb36a8825e030d8ccaa856471c42e5fa79864b7899b047ed5b19c94f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01.console.log",
+      "bytes": 1760,
+      "sha256": "e711627515a6eb3d5f3f4942799f345481460a1ded10249464aadfd0426df9fe"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/FAIL_HELPER_RECORD.json",
+      "bytes": 1011,
+      "sha256": "40cf9b413c0941e5d061286668c315523c28fc7f3fabb3d585be0d59e1635e41"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/RTE_During_Build/LIVE_RTE_CAPTURE.json",
+      "bytes": 5332,
+      "sha256": "22303b3ce3a1e76cc79cf711c64a4efd2a8104fdc662d470824697dd98e7f633"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/RTE_During_Build/MDK-ARM__RTE___UDP_Acceptance_BUSY_FIX_CM7__RTE_Components.h.during.h",
+      "bytes": 304,
+      "sha256": "856e119a8b2f556cb229aca8586cc10ef08f0bfe102a7ff1ee039af96f452c0f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/RTE_During_Build/MDK-ARM__RTE___h7_mac_CM4__RTE_Components.h.before.h",
+      "bytes": 263,
+      "sha256": "dad3c26754079b14c307bcc01d6f15ae73d162f966e866d38c280333c823dd34"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/RTE_During_Build/MDK-ARM__RTE___h7_mac_CM4__RTE_Components.h.during.h",
+      "bytes": 263,
+      "sha256": "dad3c26754079b14c307bcc01d6f15ae73d162f966e866d38c280333c823dd34"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/RTE_During_Build/MDK-ARM__RTE___h7_mac_CM7__RTE_Components.h.before.h",
+      "bytes": 263,
+      "sha256": "6681d5f7c1dc8b3eb7821a2a087dda3d8205e064043957ba6f538a398c0d3079"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/RTE_During_Build/MDK-ARM__RTE___h7_mac_CM7__RTE_Components.h.during.h",
+      "bytes": 263,
+      "sha256": "6681d5f7c1dc8b3eb7821a2a087dda3d8205e064043957ba6f538a398c0d3079"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/RTE_During_Build/MDK-ARM__RTE___qwe__RTE_Components.h.before.h",
+      "bytes": 256,
+      "sha256": "4171a2ad9f4aeab9ce290915e8f82aa610a6f53dd7412a91045486a7d1e2f248"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/RTE_During_Build/MDK-ARM__RTE___qwe__RTE_Components.h.during.h",
+      "bytes": 256,
+      "sha256": "4171a2ad9f4aeab9ce290915e8f82aa610a6f53dd7412a91045486a7d1e2f248"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/acceptance_control_tasks.__i",
+      "bytes": 1632,
+      "sha256": "2fd3dcd76d7379f78b1ba3351de6655a1dfba2633616143bc79bf80e881cb626"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/acd.__i",
+      "bytes": 1543,
+      "sha256": "16473befc8bacaad2e92b95d46b42345db0f6d92ac9114452792d9b929b9a5d3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/app_events.__i",
+      "bytes": 1564,
+      "sha256": "7d0d85d35cbf292ae61c22c2ebf8d8370a4e17f6d6d352a801ad74b16659df38"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/app_main_1.__i",
+      "bytes": 1562,
+      "sha256": "03b4c36ef76b2836a4b04ba1e28aaa7ba3ea049df5b9d7eae9de46df9a3871f6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/app_messages.__i",
+      "bytes": 1572,
+      "sha256": "602997f48da852047e07322e82e9b37422755143a5326f5ab1fa9a14b67234a6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/app_services.__i",
+      "bytes": 1572,
+      "sha256": "aab809bd43d25891f99a59e78ab81a73a3297b7ba5ca8d0f8151260fb600a0b3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/app_status.__i",
+      "bytes": 1564,
+      "sha256": "f359285039dd36f673ca86c66b43d7a312c1ac70368ab507896ead67376687c5"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/app_tasks.__i",
+      "bytes": 1560,
+      "sha256": "cd42ab0911feaf48277b1bc24405a2b4935e1a3ae0509961f302e58f81cdc692"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/bsp_camera.__i",
+      "bytes": 1549,
+      "sha256": "6772269bd82bcd2a5c0cd55dcd793d8b45ff6639772f6f15ea333f8eaf37fbab"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/bsp_dcmi.__i",
+      "bytes": 1541,
+      "sha256": "8a5b038e702b8415c251ac13d1180649add313e94531c7964c6d651a96897e0d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/bsp_sdmmc.__i",
+      "bytes": 1545,
+      "sha256": "9284b5721ee413ba990866ccbb823fe22bb4b633c0c8b12dee4de9851d7ae099"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/bsp_sdmmc_memory.__i",
+      "bytes": 1573,
+      "sha256": "adce5305f71c456fee7ba04536b0e972d1bd98a1b2678a1f073f1ed5a4d99f62"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/bsp_sdram.__i",
+      "bytes": 1545,
+      "sha256": "3305557cfa01703a793cd2bd6ffcffe8f192a5dc6fdbc78391b329a70863eff9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/bsp_usb.__i",
+      "bytes": 1537,
+      "sha256": "1251b45b9737def610431bfdd644b9983ec7a22f542fb34c3f3bb6864c0424e0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/build.log",
+      "bytes": 7489,
+      "sha256": "7ccef48b343649356a372341fdc6bd6f9aa54ea0c198c96baa419560d6874a4f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/camera_capture.__i",
+      "bytes": 1571,
+      "sha256": "71bf72ea0fcfd99626d208d1dcf4af90745e035f190df3bae36f6caf05509327"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/camera_mjpeg_fifo.__i",
+      "bytes": 1583,
+      "sha256": "1158c47dc551a64d4f634f6c5b2c27e00e3518b2be98c234968f069d043360f0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/camera_service.__i",
+      "bytes": 1591,
+      "sha256": "8d06d13378efd88eb9a2ba0142a2405f7000f24f88d99ae0cc91baaf411ba26d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/def.__i",
+      "bytes": 1538,
+      "sha256": "cf28fb05e1a3313f324d19614452ae0fa6ec06e99b1d2e7b9379b0bfcf08dbcf"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/device_1.__i",
+      "bytes": 1546,
+      "sha256": "333014903e26ad8b976016733b866db52edf028f2e7bef3e3d66fdeec53a2ed1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/dhcp.__i",
+      "bytes": 1547,
+      "sha256": "19d479a88dabef9564b615336cd632fea68d308c43e64dd963104c6b3692f9e9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/diskio.__i",
+      "bytes": 1538,
+      "sha256": "3d85142774329c050a2e8b5acff6cf43c1012649e3734085729809e73a9eaad5"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_board_stm32h747.__i",
+      "bytes": 1595,
+      "sha256": "95f72da9d23e9f802993957106c4cf1ed7a256380c9b3c6610e03e987df4a087"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_dma.__i",
+      "bytes": 1547,
+      "sha256": "e3c15af536979365ceb8e3f0bc9faec7b77689d5b86bd95641f50092b7c7732f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_execution.__i",
+      "bytes": 1571,
+      "sha256": "981a6531bdf5dce8b656ce18ceb3bb0503ef8f6a60d2fd0439ebee3c49af5963"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_http.__i",
+      "bytes": 1554,
+      "sha256": "fa606be96919861cfc54ca238f4fabdb237e7b22011bee5483e0f409fffa9825"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_jpeg_copy.__i",
+      "bytes": 1574,
+      "sha256": "f1965bf36269b8da29db60c8e42aa61d8fad6156ee67fb4eba2f30bf10298184"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_lwip_assert.__i",
+      "bytes": 1579,
+      "sha256": "75a28ff950898161c5585f01d6445a40d269c5ef8255052385d157ef80417e70"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_lwip_time.__i",
+      "bytes": 1571,
+      "sha256": "27e2665268cbbdbaf7298e4e6b9dc0ee97bd7dfd46c4fbba63fa9230abdb53c8"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_mac.__i",
+      "bytes": 1547,
+      "sha256": "b588a0de11f39faf019e3304d2d2523dbec030e1640c82c484cf2395e32f2eef"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_memory.__i",
+      "bytes": 1559,
+      "sha256": "301286cefa821fc6b6364c408e136ae03213f5ecad90956e1b6dd9a1ffbe6e9a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_mjpeg.__i",
+      "bytes": 1558,
+      "sha256": "37f176f87ef49f882e89ba9448c0bca9f35dfa0e8f69ed8ceea6d556bc9b6439"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_netif.__i",
+      "bytes": 1555,
+      "sha256": "f4e61106034fd168598d365767dd5022e3f17ed174031c65f5f039a4d5303a77"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_network.__i",
+      "bytes": 1563,
+      "sha256": "a10bd49a0d26e415cfb05bee3ee5575b0d7a450e9738b43f99059cf403527cbd"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_phy.__i",
+      "bytes": 1547,
+      "sha256": "6e91f2a625c21ed5396e818429534bf96ead627bcc9e7ab01b7a18625782abdf"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_tcp.__i",
+      "bytes": 1547,
+      "sha256": "f559f415a26e2196b6e560078b07116c71364541b70a7957ac41503e30af1e00"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_transport.__i",
+      "bytes": 1571,
+      "sha256": "ef60e13093e405073595fb12f36b25057fb5e1cff797ca2b57e39640edae0a18"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_udp.__i",
+      "bytes": 1547,
+      "sha256": "5940ec1b093c8940ad8d6354671302981920a30afffe5bf1d1de733ab3f70432"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_udp_tx.__i",
+      "bytes": 1559,
+      "sha256": "82567b2cd87329215ae5de2620d82bcb4d0714940111f26cc9c1ad1528c1da2a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/eth_udp_video.__i",
+      "bytes": 1574,
+      "sha256": "a42abdab4ea5ad5bfc4ffd95e713ec027a3522ecefb74be4bcffc81fd9b9377f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/etharp.__i",
+      "bytes": 1555,
+      "sha256": "b58500dea4258265dd6a671e8eafa2eb758ff7686f9de0eacbc348402cada808"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ethernet.__i",
+      "bytes": 1559,
+      "sha256": "2ce866e7f6e3162f508ff9c8d3ed005707d47d39f4a5eddf978ea1fc59b8523d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ff.__i",
+      "bytes": 1539,
+      "sha256": "f3db53ff8fd03e16cc3a9b0435909ea7a63911b9c894d2ea0fdf650172503c20"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/framework_event_1.__i",
+      "bytes": 1581,
+      "sha256": "a3c038d44e42363517af11e0ada76b2f2624f080a0185f9df80ba1cefe2a4949"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/framework_init_1.__i",
+      "bytes": 1577,
+      "sha256": "64d8e6058d330cad6752d96c68add277966f6c036c95059630f2b8bfd464a712"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/framework_runtime_1.__i",
+      "bytes": 1589,
+      "sha256": "9e175128d0d176c33b946f2bc63565deba1c46406ec395555514c12ef12a316a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/framework_timer_1.__i",
+      "bytes": 1581,
+      "sha256": "8eb7ae50756aa45ab176eb2c37f504b7f186a35be54a07211dc651975d09e98a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/icmp.__i",
+      "bytes": 1547,
+      "sha256": "0c2ff024c5cb594e1c2a0061b9fd11b8ff54e56505e8800044aff78e64b9e38c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/inet_chksum.__i",
+      "bytes": 1570,
+      "sha256": "d34e422dfcbebc3d5cb70e689f9d067087925d9fbaa7061a26063848a2a74ffb"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/init.__i",
+      "bytes": 1542,
+      "sha256": "91eb1777485b0512fe8ae938f887934fe3ca5b2bf56627f94a5c17a4067c88d6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ip.__i",
+      "bytes": 1534,
+      "sha256": "7652543f5b54375756610aa0afd98cc03b925594dbfce3eca7a92bcbdaf65185"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ip4.__i",
+      "bytes": 1543,
+      "sha256": "6978bd53a1f83e5dd4907a0576cda5357eea3f838082fa9575fd263004f312ba"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ip4_addr.__i",
+      "bytes": 1563,
+      "sha256": "a9faeb048d3a8b0ea9ef05bb036188a99b85089d9d0178a8632486d0f1ee873e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ipc_application.__i",
+      "bytes": 1572,
+      "sha256": "7c2fc616de081f14442796e5a5ed28798d7f5487a19f798d7ec7d9a79528ce64"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ipc_core.__i",
+      "bytes": 1544,
+      "sha256": "404002486c372b35ba13062b01558bae24cce59df652ef5097f66cea6455f344"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ipc_platform_1.__i",
+      "bytes": 1568,
+      "sha256": "21757b26aaef35e000c624f07c0a9db6fa94fe75de39bb3749e8f3c4b1c88fb1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ipc_runtime.__i",
+      "bytes": 1556,
+      "sha256": "b11f3da634032054470bb474aa4e6e84ef8f60eb3ec88b51868cc6330438f4d1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ipc_service_1.__i",
+      "bytes": 1563,
+      "sha256": "e371f806d467ac167f86539bec6179111dfb51ccfd90b28f8405db58473bb830"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ipc_shared.__i",
+      "bytes": 1552,
+      "sha256": "7806240ad909411bec6d1cf27124822208756888f0c4ec61bd38798ae518c6b1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ipc_task.__i",
+      "bytes": 1557,
+      "sha256": "4412c33e62dfb4f3c2b41cffd7b4ba052fc8d149a97cdf9f538edf55e8a19fe9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/jpeg_frame.__i",
+      "bytes": 1553,
+      "sha256": "6d8bb5211b48c66b8a61e78664d5c41dbd315dfe5d8b916f4c83cb8a3885e28c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/list.__i",
+      "bytes": 1557,
+      "sha256": "6c458356d733e5f661d055d51a074d426a2338069fe301aea2ab1ee6ca1b6ce1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/main_1.__i",
+      "bytes": 1536,
+      "sha256": "95d85439a6f4beb0e06281b911b09a9a5c39a76f1d290ca314f2aa23acab04d0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/mem.__i",
+      "bytes": 1538,
+      "sha256": "8244929bc452f9896a94356d39da4c41a53169991c7ee7068685f526b7cbc1a6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/memp.__i",
+      "bytes": 1542,
+      "sha256": "94878ce9d81b76cb0b23796f8efc81370488f58d3b19931950d2f3b35a5ce9bc"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/mjpeg_avi.__i",
+      "bytes": 1549,
+      "sha256": "7a748619eb7d2d4978f7d3aacf439aad1dda94be5df3d6ec65711d79d1104dbc"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/netif.__i",
+      "bytes": 1546,
+      "sha256": "cd4b768ff5f415647bb76a75bb3d7366e294c9b8aa9dc46820e1e81829972006"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/network_frames.__i",
+      "bytes": 1592,
+      "sha256": "bfa5b46cdbdb0781a2422014ee2d97d6c7bf82f798acae293215fce52d3452ce"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/network_service.__i",
+      "bytes": 1596,
+      "sha256": "b203d9eaab85d9913f2d4a3ad48fb55525056fe0cd2c8b12a799a7eae08a9459"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ov5640.__i",
+      "bytes": 1554,
+      "sha256": "903463858614259031a7fbccd7f7effe32e7dcbe777bfa0c0ec25a399213ff82"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ov5640_device.__i",
+      "bytes": 1568,
+      "sha256": "403843a7f0784039e360c588854639e8f9304ea1a3e55afa9a3c6ca188c179e8"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/ov5640_reg.__i",
+      "bytes": 1570,
+      "sha256": "d21cb0dacfb5b1c888ef986e5ae3d3bfae78dbbb4e524b41054f97f167b25082"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/pbuf.__i",
+      "bytes": 1542,
+      "sha256": "46750d4a80ab45a6a97a0c0843a821d3eddaa8304f91bb593d7b4d5c5833848f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/platform_hal_timebase.__i",
+      "bytes": 1598,
+      "sha256": "6c48d2c22109e723db873fe78609c1416a1bd03087c01f9dda9dd2402aaafeac"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/platform_rtos.__i",
+      "bytes": 1566,
+      "sha256": "f7fee0992c04729250770de3721d9894a0eab45b1e886c0a61c58acc7a5573b9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/platform_sync.__i",
+      "bytes": 1566,
+      "sha256": "b7072e039866ebf0efe8778b9c2c74bba000c534bc06d00dbb50defad294e4b2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/platform_time_1.__i",
+      "bytes": 1572,
+      "sha256": "727ea6c9bac3b47d5474152828fa1e79ccad0d191700152b01a3485bb81e079a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/port.__i",
+      "bytes": 1584,
+      "sha256": "edca8d48d8a214ad58f96991398e9db8be8dc73520163057660b376b48fe3d27"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/queue.__i",
+      "bytes": 1561,
+      "sha256": "c9e5c53e000d55f16788acfdb6722ba5876bf151f4110dafc6d24bbb1c7af1cd"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/queue_pool.__i",
+      "bytes": 1567,
+      "sha256": "52c2a1e5f5861b5a395b3a754561474d9d0d50daf8a5edc5a5a94b04ab4fc05a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/raw.__i",
+      "bytes": 1538,
+      "sha256": "e3c6d859a6b8531b436c392ac9aaaacc6ab4003f08545131e69cc600ad8b8977"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/runtime_event.__i",
+      "bytes": 1564,
+      "sha256": "df9fa18a42ad1b8d985d643ec1900b308218c7588cdc3b50c9e17357aad50bfe"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/sd_block.__i",
+      "bytes": 1546,
+      "sha256": "c1a540b2759d21b49fabc843c9bca4e2403ec8209dbcdf40fea6b74fab2d3562"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/service_event_loop.__i",
+      "bytes": 1599,
+      "sha256": "09555c77f083e306eeccfb5a718bfbb5d33172e94e606b54dfe0df06865abe2e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/service_events.__i",
+      "bytes": 1583,
+      "sha256": "d1ef18ed1754f64ebf4c1dbf318d617880dba019dc982be1247087941aac4814"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/service_mailbox.__i",
+      "bytes": 1587,
+      "sha256": "edeb53ca8c58f80041bc5eb658c6eaae2a201e2b41519195d101b90b67f4eeb7"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/service_record.__i",
+      "bytes": 1583,
+      "sha256": "2b58fb86d4f7aa163f43c66838635e9c61d99959ad6dbbc2cb63a5cb3e6dc56e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/service_tasks.__i",
+      "bytes": 1639,
+      "sha256": "fd27c6b2b956da1d7b4a6bc63b923eb418872ca639bcc811135a1b38c50d35e2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stats.__i",
+      "bytes": 1546,
+      "sha256": "959b8d8b522dda39ae358a8dc526e4854b213ff6b7987810f2ccb17c5963b3f2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal.__i",
+      "bytes": 1586,
+      "sha256": "3f4c8c93918ca46f0faba484a33f2201d73a4c7f6c68312657829f1d1bc82e03"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_cortex.__i",
+      "bytes": 1614,
+      "sha256": "43b1848bc3db1f377c303af8ea4526d6ed6ad0178696c16d2221baf0ef7521e0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_dcmi.__i",
+      "bytes": 1606,
+      "sha256": "1622e8b3f9ec786aebef76fa9c231ab7e81cc240a05214c15c24f8c5e2319575"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_dma.__i",
+      "bytes": 1602,
+      "sha256": "bb8257b381b44df5dcf98345948331c77cb74cd56ada7260572803547bd5e280"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_dma_ex.__i",
+      "bytes": 1614,
+      "sha256": "f020221c9977ca8c319d8ef1df1b0a40327be06bb8bca2c94dc9a491f766e0f5"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_exti.__i",
+      "bytes": 1606,
+      "sha256": "9ee24894b5af1410692067a85aaa14aa5198c31b4bf3b035159955dc8dcbaac8"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_flash.__i",
+      "bytes": 1610,
+      "sha256": "cdfcbfd03c1fc4e90aed7e7414f97f7d33d1a4d3f2f587a6e3d99b6758a3ebce"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_flash_ex.__i",
+      "bytes": 1622,
+      "sha256": "e52bacdf77fda4826634dcfa5abb9a84d032aeac34f489af083d0237eac61d39"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_gpio.__i",
+      "bytes": 1606,
+      "sha256": "d72e9feb8fb854a6ed9346296013c7d8e91bb7eecd5defb8f6e5691481bccae6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_hsem.__i",
+      "bytes": 1606,
+      "sha256": "6362abdefa0c181122b27e5a481d6dfb1bdd85a6f7663286ab8757357e2bf541"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_i2c.__i",
+      "bytes": 1602,
+      "sha256": "8e89b418174879cc4593353f310f3a9c68df394ec9057f53d0084664fe50e677"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_i2c_ex.__i",
+      "bytes": 1614,
+      "sha256": "748735d3f928eeace345665a0b4a370b50b0612fa8b293ebf065add172ec1d80"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_mdma.__i",
+      "bytes": 1606,
+      "sha256": "de449f20b26cc9cc79fa672da9290f002eeb30c80eea8acd97214460a27059ed"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_msp_1.__i",
+      "bytes": 1588,
+      "sha256": "9e46aaa125398ad97127ed81e6d6a1099002359ed421df6cb269c649c27ac873"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_pcd.__i",
+      "bytes": 1602,
+      "sha256": "1209cf2516c4c515f25640b99aefaf15820526f88b2b55141df95a2b84003925"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_pcd_ex.__i",
+      "bytes": 1614,
+      "sha256": "e16911505f5d5f074b18903df7e7ad5b1da3addfbec431fb05751c9d71b563a1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_pwr.__i",
+      "bytes": 1602,
+      "sha256": "3d8412fe5c97c6ee65fef267f4f986ad865357821550c655dd48c26a8bc9f197"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_pwr_ex.__i",
+      "bytes": 1614,
+      "sha256": "946d1ae80cdb84a51c59dc25e5b0c4f12893efa8cf15a803c19cebcacd6952a7"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_rcc.__i",
+      "bytes": 1602,
+      "sha256": "d90e95b98a4f35824816f95adf317c0b1ced4b1c96a670273b575cce2e4ba30d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_rcc_ex.__i",
+      "bytes": 1614,
+      "sha256": "1d29149ca88eaf3c473d6569e8f7521d9d8cbe4ed0c72dffc803c927c72a2d97"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_sd.__i",
+      "bytes": 1598,
+      "sha256": "8edff66db778a06ea8ab4da34ae043a4f35771b2e5a9e5a3a12fbee3d2f67058"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_hal_sdram.__i",
+      "bytes": 1610,
+      "sha256": "9a60925ee3114708715ddb917c24d8e0850ba390b04da34632ce827656225acc"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_it_1.__i",
+      "bytes": 1568,
+      "sha256": "59d8a138a420ac2fb37e70cb0798ca119b504f93e8a6e427a916c385fb226f1b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_ll_fmc.__i",
+      "bytes": 1598,
+      "sha256": "7c2da079863b5aa5eadc1ed8c25c1eda83ff1b93d24322d668f1951fc7d19952"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_ll_sdmmc.__i",
+      "bytes": 1606,
+      "sha256": "6089f421bbb837ad7962b5e318918d6c000dd823a5434ad0bb27adcbe9db8cf1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/stm32h7xx_ll_usb.__i",
+      "bytes": 1598,
+      "sha256": "a9d49cc775dfe6ffa0770dab27427d0bfd71ddad671ba54f044064f22f22d3d1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/storage_fs.__i",
+      "bytes": 1554,
+      "sha256": "2d481d87321fc06ae444dfea10746e376741b14e38c02d0f42595157fad9746e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/storage_service.__i",
+      "bytes": 1596,
+      "sha256": "718a7d9d06bddf4ebcb53164ea7755bfb48fce8cf4e7eaa52d998a00d1765b38"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/sys.__i",
+      "bytes": 1538,
+      "sha256": "3dedd770fde45714658e1d966fca3463d0b99ef89e896abd3f6767ac74db2c9e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/system_stm32h7xx_dualcore_boot_cm4_cm7.__i",
+      "bytes": 1664,
+      "sha256": "721a9336c257a17b490f4b6d46d45839776bb0bc9e4534303fa487da42aaf0e8"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/tasks.__i",
+      "bytes": 1561,
+      "sha256": "b0c240879b32b1b7bfe1dcc96b1b3bc4cd05b1731ac8c27cf5b60b5c448357d1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/tcp.__i",
+      "bytes": 1538,
+      "sha256": "d08b6a0b8faec3ff53e0bc124b00fb97424784a361a20d7e481178749cbc1447"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/tcp_in.__i",
+      "bytes": 1550,
+      "sha256": "a4aec99b02727f67ee221224786e2607a865f3907a1b75269ce911758e5bfa9d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/tcp_out.__i",
+      "bytes": 1554,
+      "sha256": "806d4ceb16b15c17a25a819418dc46e1ff8a65f343dbe251be493eb8743c8963"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/timeouts.__i",
+      "bytes": 1558,
+      "sha256": "db1a80cee829907cc46ee0f5f3f5c7db9456a8ef25585fb76c5278eeb6ac7806"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/udp.__i",
+      "bytes": 1538,
+      "sha256": "cf8cbef0bcdb8dabaa9ee00a7e44b635a83b51b3d4d9f89ad7a2cf7a92820556"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/udp_acceptance_controller.__i",
+      "bytes": 1636,
+      "sha256": "b89ba4594c3b86e30fa6c917bad9f7aed59b4918c0e3afca0c013e975ad62a1a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usb_device.__i",
+      "bytes": 1554,
+      "sha256": "e9f8c2d0651b3c519e1df6ca453fbce4b6eb7a62435dd9a77e68b3fc34cbcf9d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usb_mode.__i",
+      "bytes": 1545,
+      "sha256": "c576b306f1cdadbffdcaca53189aeed8d25cfdd5d0cb5892fc4033acf18a4104"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usb_service.__i",
+      "bytes": 1576,
+      "sha256": "8527145177ccd9016a1ade6d99a02c878d328a15e13bc10edda1a1074070c4a0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usb_test_device.__i",
+      "bytes": 1573,
+      "sha256": "5ac076ff3764a63aaf933b75d850f2ffe2e0ae27064b22d1be39ea7ba047ae27"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usb_uvc_class.__i",
+      "bytes": 1565,
+      "sha256": "b87b9395db1a4c6df377fd150de1f857341d06fb944203f875e2d399cbb62826"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usb_uvc_desc.__i",
+      "bytes": 1561,
+      "sha256": "e8351f1e86b040b03fe6572359cf08b8df7ed439272dd505b14d0047e540e10f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usb_uvc_payload.__i",
+      "bytes": 1573,
+      "sha256": "413b43794312dc0448b18a4e8004a46f549cfa5a14955062b7d68e044094f706"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usbd_core.__i",
+      "bytes": 1586,
+      "sha256": "2319783311bedf5164c3b8af68aa15e860f6f7c4404f0e88ed7f97273308128d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usbd_ctlreq.__i",
+      "bytes": 1594,
+      "sha256": "c6e32719b045dbe22e9a50bfc7239db03f21d0bbb1f92659362c86909d1cb57b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/usbd_ioreq.__i",
+      "bytes": 1590,
+      "sha256": "0a3d8503063a440411f475f035de0142148a9635840be0a694cf08fd0c6a2e14"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/artifacts/video_config.__i",
+      "bytes": 1572,
+      "sha256": "c37e3b84a26502e5868e60a10d62fd8aef38e10ada651f3e77a1fccb296c4e9f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/build_command.json",
+      "bytes": 514,
+      "sha256": "06c33433e4931a4c947813c390d52954b906143ae86de35e41b641f97e780bd9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/effective_project.json",
+      "bytes": 621585,
+      "sha256": "90c6363023843c1ded82a32390a41ec6cc44db2ccde7e55d4e3efa821bae433d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/input_manifest.json",
+      "bytes": 284721,
+      "sha256": "bdcc3ffce296c8866f0f0aa8237968091a9517613baa2c20b32344cf15934673"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_01/RTE_POST_BUILD_AUDIT.json",
+      "bytes": 43058,
+      "sha256": "71b58bba81437d2f2036ef1c95b127480dc7f3b27bf11323562ba0389612b86e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_01/compiled_inputs.json",
+      "bytes": 197699,
+      "sha256": "dbf1d113e5ba65edfec8ce4652de16e2f489da797f9ce156d028a7a75e743ac4"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_01/controller_budget.json",
+      "bytes": 8692,
+      "sha256": "bf4d02698fc19644293391be5b66ea48a42d3a9c546498f8cd129da0de6f2e42"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_01/post_audit_manifest.json",
+      "bytes": 5526,
+      "sha256": "7f3a415f356f2bc6b9a93591c4934822576e1ed8d0196c06a36bb0a00f64c920"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_01/production_sha256_1630.json",
+      "bytes": 217767,
+      "sha256": "3a8d498d117946b5a879a0869066d0ff8e71e3ed1fe8245b4016d13599dd0615"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_01/project_audit.json",
+      "bytes": 546807,
+      "sha256": "04875c324d5b940a7fe16707b46b100d27826bb33656fdfdfcf1f992fb5535de"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_02/compiled_inputs.json",
+      "bytes": 1764789,
+      "sha256": "76d65d6d43fa7f25f29ed0a7089c078ddd731d0f1489c2124f36fd3c65606545"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_02/controller_budget.json",
+      "bytes": 8692,
+      "sha256": "bf4d02698fc19644293391be5b66ea48a42d3a9c546498f8cd129da0de6f2e42"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_02/post_audit_manifest.json",
+      "bytes": 5526,
+      "sha256": "561a03f19211ed3d10428a5ab9bf2a6b8e2ed3691ea3069a3b79cee7ec5dabe3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_02/production_sha256_1630.json",
+      "bytes": 217767,
+      "sha256": "3a8d498d117946b5a879a0869066d0ff8e71e3ed1fe8245b4016d13599dd0615"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/post_audit_02/project_audit.json",
+      "bytes": 546807,
+      "sha256": "04875c324d5b940a7fe16707b46b100d27826bb33656fdfdfcf1f992fb5535de"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/production_sha256.json",
+      "bytes": 218146,
+      "sha256": "cdb361f30fc8cd1b4771117d06007dd797125c59178aa0b539e48db4f610ded2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/project_audit.json",
+      "bytes": 546807,
+      "sha256": "04875c324d5b940a7fe16707b46b100d27826bb33656fdfdfcf1f992fb5535de"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/protection_after.json",
+      "bytes": 1582,
+      "sha256": "e1e8e56f9e75b3578eec89d81938c570572f146114376dfe1759dfa81038f239"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_build_20261204_01/protection_before.json",
+      "bytes": 1582,
+      "sha256": "e1e8e56f9e75b3578eec89d81938c570572f146114376dfe1759dfa81038f239"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_software_20261204/build_tools_01/raw_test_log.txt",
+      "bytes": 1206,
+      "sha256": "69d2f243108a41cdfba0afb8548b87df73645e27b276ea2313c505afaecd590d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_software_20261204/build_tools_01/results.json",
+      "bytes": 1767,
+      "sha256": "448afcdafb2a7e0aca6d34feac076cb5c07ecb3af13b7e2c4cede4c8dcccd761"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_software_20261204/build_tools_02/raw_test_log.txt",
+      "bytes": 1597,
+      "sha256": "7a5f2a3dc84eed28dafd6a920ac6fee263faa33d7550ae0fbd3fb2134644cb52"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_software_20261204/build_tools_02/results.json",
+      "bytes": 2162,
+      "sha256": "d871cf2f013a928442702ad203b1c37b4103f795a288421d0f8bd2a5b172eee9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_software_20261204/build_tools_03/raw_test_log.txt",
+      "bytes": 3077,
+      "sha256": "a3dee2bcc26888a5ef9d145882fd486970f0d0b50c5141d107d827bcbc7c8e31"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_busy_fix_software_20261204/build_tools_03/results.json",
+      "bytes": 3844,
+      "sha256": "3a4143c2ccc4fd2ec4fb0eae69c3f0a929e6622b68396248bcc3cc7d951120e6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/acceptance_tools.json",
+      "bytes": 119,
+      "sha256": "750ca6f4336d3b57851fa51b3921b1173de127bb81d1f13ed77ea5a21ce05ee0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/application_v3/commands.json",
+      "bytes": 413367,
+      "sha256": "8119e1270b55ae77efec54a7601c5f8aa43dbd01957128a0fa72187dcb02f595"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/application_v3/results.json",
+      "bytes": 48297,
+      "sha256": "1b48181a24e497f6419d673438c6d7b5aad8e145af0615ffd09545f8b442b588"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_01/acceptance_jpeg_fixture.c",
+      "bytes": 6160,
+      "sha256": "1accb60a3b4457fed7062597e7e4c9329eac6e0830b8862dedab551c784f2e2e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_01/acceptance_network_fixture.c",
+      "bytes": 16557,
+      "sha256": "5a315a1a9ce2f425d3f2e4044be01a8234440b7b9a4e3649d4f00814a461ae59"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_01/commands.json",
+      "bytes": 458837,
+      "sha256": "287fc48efdb4f32a2f851407885d3109c899aeb5be0fc59d7af30ee124801043"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_01/results.json",
+      "bytes": 58738,
+      "sha256": "8b395a3e3e32cbc4342320b6dde1430fdff069a36a1c949e570a0924a535095d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_01/synthetic_320x240.jpg",
+      "bytes": 1829,
+      "sha256": "ee82a4784175ff6b5209db66258c3e19838b40a2ea6cd97271c46a2b47613a46"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_01_console.log",
+      "bytes": 35184,
+      "sha256": "4bfc9848a1ed66d6f35709b701e9e43719d8deb207a0e16572ccb326862b5da3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_01_exit.json",
+      "bytes": 76,
+      "sha256": "bcdfe14b9664e270e2d0bdff604a8f7bf456d8c53b7b6d8cecb1506023887eb2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_02/acceptance_jpeg_fixture.c",
+      "bytes": 6160,
+      "sha256": "1accb60a3b4457fed7062597e7e4c9329eac6e0830b8862dedab551c784f2e2e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_02/acceptance_network_fixture.c",
+      "bytes": 16557,
+      "sha256": "5a315a1a9ce2f425d3f2e4044be01a8234440b7b9a4e3649d4f00814a461ae59"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_02/commands.json",
+      "bytes": 458837,
+      "sha256": "c04bb50a320448771bc2149e09a4c0617f04210a43cb179b519243796c68e298"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_02/results.json",
+      "bytes": 60480,
+      "sha256": "cf0cdcae387e48a2437d3ba5888cd11af0a05a9569f80e66cb6441301c44360d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_02/synthetic_320x240.jpg",
+      "bytes": 1829,
+      "sha256": "ee82a4784175ff6b5209db66258c3e19838b40a2ea6cd97271c46a2b47613a46"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_02_console.log",
+      "bytes": 36392,
+      "sha256": "d64efcc273e52422291cf7855e1988bb54feeaf5f175b715d5ef8ae6a306b60f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_final_02_exit.json",
+      "bytes": 76,
+      "sha256": "69c7af4587ccaac548c256a3a1dcfe5f7fbc8bac13bac515a349c408fe141b9f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/controller_regression_summary.json",
+      "bytes": 462,
+      "sha256": "b82cb9166aa2172975d697072420b549416d29126a788a406fecc88190f76169"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/preservation_after.json",
+      "bytes": 2026,
+      "sha256": "aba1e30468f367a096e021ab32b106e9bb0d7a449b9e49a4eac0b69d82084159"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/preservation_before.json",
+      "bytes": 666685,
+      "sha256": "3d3606e2f3f8e1aea6a2e104cb3ce326b1f4d2518fa321fbddf0e81dd633fb0f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/production_performance/commands.json",
+      "bytes": 444179,
+      "sha256": "f1e0da138d17a6b881edc08d0131a77a5b68fa1ed716f823d1ca6284dc106057"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/production_performance/replayed_h2_jpeg_fixture.c",
+      "bytes": 34699,
+      "sha256": "c0f8a81a87db802c450f9b5dce0443aa6abe817dca2a3cf28e824362bc273144"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/production_performance/results.json",
+      "bytes": 23215,
+      "sha256": "503f2442c66856f2da31e5d459213923053f2eaee3de7860e6f4e53de8263820"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/Evidence/udp_controller_busy_run_20261204/production_regression_summary.json",
+      "bytes": 407,
+      "sha256": "e463c79ba945ea6a764ca381b13e127fa85e67b5bd63c687639c5d9ca38432a9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/FINAL_CHECKS.json",
+      "bytes": 479,
+      "sha256": "625e19fc3f02542b9f8457d6c3696a5aa1498dcc5e8281bed71bef4ad6ab05a5"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/FINAL_SUMMARY.json",
+      "bytes": 10890,
+      "sha256": "7a30bade1ecfd15107fba073af39e9df11a3021fc6ed93d2f6cdc279d904dd8b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/README.md",
+      "bytes": 2690,
+      "sha256": "b44cbd53e57527bec303980acf393755fbfa587e2382d47aca2f4efcad2e9b49"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/AcceptanceBusyFix/SOURCE_DIFF.patch",
+      "bytes": 85908,
+      "sha256": "6c8f2e33037f59bda0d894787e3c06a1f2eea1e17fb83937de3db1e1767fb45c"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/BUILD_DESIGN.md",
+      "bytes": 3623,
+      "sha256": "d1fac43dda5223a6b0eb06324a871ee3438d993ef0bdf148b116959a3a268bc5"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/audit_completed_build.py",
+      "bytes": 12843,
+      "sha256": "579dd57d3f1e7d14bc9ac54cb9ba6e2a579fedff99416dca3892002d9b0e69d2"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/build_busy_fix.py",
+      "bytes": 14047,
+      "sha256": "56b967b5076461e7bb4eae421534f66d54589b57a7284c4b1ff75fb781b22ff9"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/test_build_busy_fix.py",
+      "bytes": 12579,
+      "sha256": "23f6afe1a21f1cb4b5efb89ff5145660a020a8769c926b126376223b2a9de1ab"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/acceptance_controller_fixture.c",
+      "bytes": 44610,
+      "sha256": "0d1ec9df736ede198e9f909dc403652f98290c23ffdff5dd3433e86103736b31"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/run_tests.py",
+      "bytes": 14299,
+      "sha256": "8906458e84806ec4c7896a43f931857e9a7030529203d72b94f9db548e668045"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.c",
+      "bytes": 25022,
+      "sha256": "48ee4dff4d4ed977bd3db9c57bc201a6cbc065f23d28f0ff1fa509555dd52f6c"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/udp_acceptance_controller.h",
+      "bytes": 6115,
+      "sha256": "a8cc8117a0f78414784d95e5faa45ff7162ac1bffdb3589e333f26f45b690926"
+    }
+  ]
+}

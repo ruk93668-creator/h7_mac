@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "scope": "INDEPENDENT_POST_BUILD_AUDIT",
+  "source_head": "29ae20f4cb521a121610d4be38939b0d7ea7efa7",
+  "target": "UDP_Acceptance_BUSY_FIX_CM7",
+  "output_name": "h7_udp_acceptance_busy_fix_cm7",
+  "original_compile_diagnostics": "PASS",
+  "errors": 0,
+  "warnings": 0,
+  "original_orchestration": "FAIL_HELPER_POST_AUDIT_DOCS_FIXTURE_MISCLASSIFICATION",
+  "original_wrapper_exit": 1,
+  "original_native_uv4_exit": "NOT_RECORDED_BEFORE_HELPER_EXCEPTION",
+  "helper_remediation": "Docs evidence fixtures excluded; real production/formal project guards retained; no recompilation",
+  "actual_compiled_inputs_match_current": true,
+  "production_input_count": 1630,
+  "production_unchanged": true,
+  "prior_artifacts_unchanged": true,
+  "captured_snapshot_unchanged": true,
+  "uncompiled_test_and_tool_changes_since_snapshot": [
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/build_busy_fix.py",
+      "snapshot_sha256": "7edb7da64af87275880d17d647ffb5248922beb015e96066d9a896e23eb9d7e0",
+      "current_candidate_sha256": "56b967b5076461e7bb4eae421534f66d54589b57a7284c4b1ff75fb781b22ff9"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/BusyFix/test_build_busy_fix.py",
+      "snapshot_sha256": "1361da8075e12e2e1b4b0e8b080f0e2e715e3ba918ba31d57823a648818d29c5",
+      "current_candidate_sha256": "09ae25cd50e48d0ffa021499b576660dc901d57718dd4e4537acc012a424199e"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/acceptance_controller_fixture.c",
+      "snapshot_sha256": "ccc0bbe841b9ada669cd324a9ff3a2145d87b498395119849ed78eb46f2cee24",
+      "current_candidate_sha256": "0d1ec9df736ede198e9f909dc403652f98290c23ffdff5dd3433e86103736b31"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Acceptance/run_tests.py",
+      "snapshot_sha256": "9e9f6bada893f1cd9165ce1bc9fd56613ad3c75a502a7d24a1a0ea86169803bd",
+      "current_candidate_sha256": "8906458e84806ec4c7896a43f931857e9a7030529203d72b94f9db548e668045"
+    }
+  ],
+  "map": {
+    "regions": {
+      "ER_IROM1": {
+        "base": 134217728,
+        "size": 225304,
+        "max": 1048576
+      },
+      "ER_FW_INIT": {
+        "base": 134443032,
+        "size": 168,
+        "max": 4294967295
+      },
+      "ER_DEVICE_EXPORT": {
+        "base": 134443200,
+        "size": 4,
+        "max": 4294967295
+      },
+      "RW_IRAM1": {
+        "base": 536870912,
+        "size": 88392,
+        "max": 131008
+      },
+      "RW_ETH_MDIO_FAULT": {
+        "base": 537001920,
+        "size": 44,
+        "max": 64
+      },
+      "RW_SDMMC_DMA": {
+        "base": 603979776,
+        "size": 32768,
+        "max": 32768
+      },
+      "RW_ETHERNET_CPU": {
+        "base": 604045312,
+        "size": 43232,
+        "max": 65536
+      },
+      "RW_NETWORK_JPEG": {
+        "base": 604110848,
+        "size": 61440,
+        "max": 61440
+      },
+      "RW_ETHERNET_DMA": {
+        "base": 604471296,
+        "size": 12544,
+        "max": 32768
+      },
+      "RW_SHARED": {
+        "base": 939524096,
+        "size": 320,
+        "max": 4096
+      }
+    },
+    "stacks": {
+      "s_camera_stack": {
+        "address": 536872200,
+        "bytes": 6144
+      },
+      "s_usb_stack": {
+        "address": 536878344,
+        "bytes": 8192
+      },
+      "s_storage_stack": {
+        "address": 536886536,
+        "bytes": 8192
+      },
+      "s_network_stack": {
+        "address": 536894728,
+        "bytes": 8192
+      },
+      "s_ipc_stack": {
+        "address": 536913232,
+        "bytes": 2048
+      },
+      "s_control_stack": {
+        "address": 536915304,
+        "bytes": 3072
+      },
+      "s_task_controls": {
+        "address": 536918376,
+        "bytes": 456
+      },
+      "s_idle_stack": {
+        "address": 536948064,
+        "bytes": 1024
+      },
+      "s_udp_acceptance_control_stack": {
+        "address": 536951168,
+        "bytes": 3072
+      }
+    },
+    "control_creators": [
+      [
+        "0x08008b09",
+        "acceptance_control_tasks.o(i.ControlTask_Create)"
+      ]
+    ],
+    "jpeg_exact_61440_at_axi": true,
+    "fixed_layout_valid": true,
+    "single_acceptance_control_creator": true
+  },
+  "controller_budget_file": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\post_audit_01\\controller_budget.json",
+  "size": {
+    "code": 218978,
+    "ro": 6498,
+    "rw": 1668,
+    "zi": 237072
+  },
+  "artifacts": {
+    "axf": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\h7_udp_acceptance_busy_fix_cm7.axf",
+      "bytes": 4112812,
+      "sha256": "310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359"
+    },
+    "hex": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\h7_udp_acceptance_busy_fix_cm7.hex",
+      "bytes": 635928,
+      "sha256": "cf9b24930b7c30af2b257c0d171499c7f3302bd1687f588aadb027c2949a3a6e"
+    },
+    "map": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\h7_udp_acceptance_busy_fix_cm7.map",
+      "bytes": 1364500,
+      "sha256": "5a74e73a7c9f18b58558845a3f78476701b83107bab5ef71437b19c38d6b40ef"
+    }
+  },
+  "build_log_sha256": "7ccef48b343649356a372341fdc6bd6f9aa54ea0c198c96baa419560d6874a4f",
+  "rte_compiler_time_sampling": "NOT_SAMPLED_DURING_BUILD",
+  "hardware": "NOT_RUN",
+  "automatic_flash": false
+}
