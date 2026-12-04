@@ -1,0 +1,787 @@
+{
+  "status": "PASS",
+  "scope": "FILE_PRESERVATION_AND_OLD_RUN_PC_HELPER_EXIT_ONLY",
+  "created_utc": "2026-12-04T13:28:07.483170+00:00",
+  "run_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01",
+  "checks": {
+    "approved_software_head": true,
+    "software_repo_clean_before_after": true,
+    "nine_firmware_and_user_RTE_match": true,
+    "three_frame_sets_match": true,
+    "pre_reset_inventory_retained": true,
+    "source_tools_unchanged": true,
+    "old_run_PC_helpers_exited": true
+  },
+  "git": {
+    "repository": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204",
+    "head_before": "15cfc755967809430b4d7c5077b4df146b4b9845",
+    "head_after": "15cfc755967809430b4d7c5077b4df146b4b9845",
+    "status_before": "",
+    "status_after": ""
+  },
+  "protected_original_artifacts_and_user_RTE": [
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\h7_udp_acceptance_cm7.axf",
+      "bytes": 4149872,
+      "sha256": "087feb7ade0af696a256fff9bdff4c5f2a558c32e683cbf24cdab897f661493d",
+      "expected_sha256": "087feb7ade0af696a256fff9bdff4c5f2a558c32e683cbf24cdab897f661493d",
+      "matches_expected": true,
+      "sha256_after": "087feb7ade0af696a256fff9bdff4c5f2a558c32e683cbf24cdab897f661493d",
+      "unchanged_during_check": true
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\h7_udp_acceptance_cm7.hex",
+      "bytes": 632741,
+      "sha256": "753bc13340eb3d2310c911471b0dcf009b32d49903ea76270be70737b662f736",
+      "expected_sha256": "753bc13340eb3d2310c911471b0dcf009b32d49903ea76270be70737b662f736",
+      "matches_expected": true,
+      "sha256_after": "753bc13340eb3d2310c911471b0dcf009b32d49903ea76270be70737b662f736",
+      "unchanged_during_check": true
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\h7_udp_acceptance_cm7.map",
+      "bytes": 1356090,
+      "sha256": "1c4720dc7286a98ddd3c05359353de07caa94b3b8d56df5f4139af469525be5c",
+      "expected_sha256": "1c4720dc7286a98ddd3c05359353de07caa94b3b8d56df5f4139af469525be5c",
+      "matches_expected": true,
+      "sha256_after": "1c4720dc7286a98ddd3c05359353de07caa94b3b8d56df5f4139af469525be5c",
+      "unchanged_during_check": true
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.axf",
+      "bytes": 4099772,
+      "sha256": "f6bc2b33a145cd1e47434260bfc634508176d93f411b353671988faf82285afd",
+      "expected_sha256": "f6bc2b33a145cd1e47434260bfc634508176d93f411b353671988faf82285afd",
+      "matches_expected": true,
+      "sha256_after": "f6bc2b33a145cd1e47434260bfc634508176d93f411b353671988faf82285afd",
+      "unchanged_during_check": true
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.hex",
+      "bytes": 633866,
+      "sha256": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094",
+      "expected_sha256": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094",
+      "matches_expected": true,
+      "sha256_after": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094",
+      "unchanged_during_check": true
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.map",
+      "bytes": 1359394,
+      "sha256": "e9bb4360e43881c2f710de8bdc33f10898f2f997aeccaef9d93f609cb85ddc94",
+      "expected_sha256": "e9bb4360e43881c2f710de8bdc33f10898f2f997aeccaef9d93f609cb85ddc94",
+      "matches_expected": true,
+      "sha256_after": "e9bb4360e43881c2f710de8bdc33f10898f2f997aeccaef9d93f609cb85ddc94",
+      "unchanged_during_check": true
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\MDK-ARM\\RTE\\_h7_mac_CM7\\RTE_Components.h",
+      "bytes": 278,
+      "sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+      "expected_sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+      "matches_expected": true,
+      "sha256_after": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+      "unchanged_during_check": true
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\h7_udp_acceptance_busy_fix_cm7.axf",
+      "bytes": 4112812,
+      "sha256": "310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359",
+      "expected_sha256": "310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359",
+      "matches_expected": true,
+      "sha256_after": "310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359",
+      "unchanged_during_check": true
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\h7_udp_acceptance_busy_fix_cm7.hex",
+      "bytes": 635928,
+      "sha256": "cf9b24930b7c30af2b257c0d171499c7f3302bd1687f588aadb027c2949a3a6e",
+      "expected_sha256": "cf9b24930b7c30af2b257c0d171499c7f3302bd1687f588aadb027c2949a3a6e",
+      "matches_expected": true,
+      "sha256_after": "cf9b24930b7c30af2b257c0d171499c7f3302bd1687f588aadb027c2949a3a6e",
+      "unchanged_during_check": true
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\h7_udp_acceptance_busy_fix_cm7.map",
+      "bytes": 1364500,
+      "sha256": "5a74e73a7c9f18b58558845a3f78476701b83107bab5ef71437b19c38d6b40ef",
+      "expected_sha256": "5a74e73a7c9f18b58558845a3f78476701b83107bab5ef71437b19c38d6b40ef",
+      "matches_expected": true,
+      "sha256_after": "5a74e73a7c9f18b58558845a3f78476701b83107bab5ef71437b19c38d6b40ef",
+      "unchanged_during_check": true
+    }
+  ],
+  "prior_build_guard": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\protection_before.json",
+    "bytes": 1582,
+    "sha256": "e1e8e56f9e75b3578eec89d81938c570572f146114376dfe1759dfa81038f239"
+  },
+  "three_first_frame_evidence_sets": [
+    {
+      "directory": "H1_01",
+      "checks": {
+        "live_PASS": true,
+        "independent_PASS": true,
+        "pcap_hash_match": true,
+        "pcap_size_match": true,
+        "jpeg_hash_match": true,
+        "jpeg_byte_identical": true,
+        "metadata_match": true,
+        "independent_report_historical_hash_match": true
+      },
+      "all_checks_pass": true,
+      "files": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_FIRST_FRAME_01.pcapng",
+          "bytes": 2213160,
+          "sha256": "fc1ce987eff46ff3f0adbc7cca6f1614d78c6cc15ad3323133c16ed27484da21"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_FIRST_FRAME_01.jpg",
+          "bytes": 6690,
+          "sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_FIRST_FRAME_RESULT_01.json",
+          "bytes": 784,
+          "sha256": "f8d5a85df57790e7a16c479c3074f2d1dd95edfede8bbe4600c50d37c7759a14"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_PCAP_REASSEMBLY_01.json",
+          "bytes": 5041,
+          "sha256": "5cd67a20af23a9d4c219d6ca7d27d392fd150a2428568c4ee607c3661267e119"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_PCAP_FIRST_01.jpg",
+          "bytes": 6690,
+          "sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530"
+        }
+      ]
+    },
+    {
+      "directory": "H1_AFTER_RESTART_01",
+      "checks": {
+        "live_PASS": true,
+        "independent_PASS": true,
+        "pcap_hash_match": true,
+        "pcap_size_match": true,
+        "jpeg_hash_match": true,
+        "jpeg_byte_identical": true,
+        "metadata_match": true,
+        "independent_report_historical_hash_match": true
+      },
+      "all_checks_pass": true,
+      "files": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.pcapng",
+          "bytes": 2220432,
+          "sha256": "b6f5ac3b70eb0f366a8f0287adc091f3bd55db84b53c4d82c9f7ec27f5e81ad2"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.jpg",
+          "bytes": 2554,
+          "sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_RESULT_01.json",
+          "bytes": 789,
+          "sha256": "1885b8a59e4449ef7121323e26b390576cf0fbd249fbe566001d5da85a34ad46"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+          "bytes": 6061,
+          "sha256": "dbdfa2150ba5e18c384826f4ab8aa76d560ad47d21cade061607403efca2bba4"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_PCAP_FIRST_01.jpg",
+          "bytes": 2554,
+          "sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720"
+        }
+      ]
+    },
+    {
+      "directory": "RESET_RECOVERY_01/FRAME_01",
+      "checks": {
+        "live_PASS": true,
+        "independent_PASS": true,
+        "pcap_hash_match": true,
+        "pcap_size_match": true,
+        "jpeg_hash_match": true,
+        "jpeg_byte_identical": true,
+        "metadata_match": true
+      },
+      "all_checks_pass": true,
+      "files": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\FIRST_FRAME_01.pcapng",
+          "bytes": 2271516,
+          "sha256": "d65b2fec5bf25cd3d66bde745b26498751b3e1e63de14a891e08078234d3de7b"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\FIRST_FRAME_01.jpg",
+          "bytes": 10877,
+          "sha256": "d9e5ce198bfabca27c7629b5b027bee6f69b8bf7be279d7015930304aac3df2d"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\FIRST_FRAME_RESULT_01.json",
+          "bytes": 785,
+          "sha256": "69a7a1235cbbcd8c543f28127c8374eed1c49a1ca4c17e8cf5c63e9895ee3bef"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\PCAP_REASSEMBLY_01.json",
+          "bytes": 7064,
+          "sha256": "ab38d8fda419d4571b9012ea21a68ef3c9b6c5da7c88d12053ca265832f2b3f7"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\PCAP_FIRST_01.jpg",
+          "bytes": 10877,
+          "sha256": "d9e5ce198bfabca27c7629b5b027bee6f69b8bf7be279d7015930304aac3df2d"
+        }
+      ]
+    }
+  ],
+  "pre_reset_inventory": {
+    "manifest": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\PRE_RESET_FILE_INVENTORY_01.json",
+      "bytes": 12593,
+      "sha256": "c394de0a8ec561cc541f4b9f263faa1b47f4ec1d119c6a97a0ad3577bc7a39d6"
+    },
+    "checked_count": 43,
+    "checks": [
+      {
+        "relative_path": "ACCIDENTAL_RESET_RECORD_01.json",
+        "expected_sha256": "4c4cbb3140f53eb484f48586de5825488a3fd9e8f6564c4be74e31ee3e5a3712",
+        "actual_sha256": "4c4cbb3140f53eb484f48586de5825488a3fd9e8f6564c4be74e31ee3e5a3712",
+        "bytes": 843,
+        "unchanged": true
+      },
+      {
+        "relative_path": "AFTER_RESTART_FIRST_FRAME_RECORD_01.json",
+        "expected_sha256": "18c405764467236010065ed4a83752d6076b819b22d706953027d5598b81b8fa",
+        "actual_sha256": "18c405764467236010065ed4a83752d6076b819b22d706953027d5598b81b8fa",
+        "bytes": 1191,
+        "unchanged": true
+      },
+      {
+        "relative_path": "AFTER_RESTART_STREAM_CONTROL_RECORD_01.json",
+        "expected_sha256": "c3ef4a55ebf14546c1657cab9c2387a30cf5babcecdd6b5d796b24de5ece310e",
+        "actual_sha256": "c3ef4a55ebf14546c1657cab9c2387a30cf5babcecdd6b5d796b24de5ece310e",
+        "bytes": 442,
+        "unchanged": true
+      },
+      {
+        "relative_path": "AFTER_RESTART_STREAM_CONTROL_USER_TRANSCRIPT_01.txt",
+        "expected_sha256": "e500729e6a012ac1c2010a8ff54c812b6cc630a79ef4e7d16dd0e15deba3b88b",
+        "actual_sha256": "e500729e6a012ac1c2010a8ff54c812b6cc630a79ef4e7d16dd0e15deba3b88b",
+        "bytes": 137,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H0_IDLE_RECORD_01.json",
+        "expected_sha256": "0557afbad74c184d316ae793ed597086b52470c46ac73cd8e5add2e7445e5ec6",
+        "actual_sha256": "0557afbad74c184d316ae793ed597086b52470c46ac73cd8e5add2e7445e5ec6",
+        "bytes": 509,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H0_IDLE_USER_TRANSCRIPT_01.txt",
+        "expected_sha256": "87f192a2fb428f95a3ddda28ecdb9b8397ab7498cd1c8389d2e233d88adf9279",
+        "actual_sha256": "87f192a2fb428f95a3ddda28ecdb9b8397ab7498cd1c8389d2e233d88adf9279",
+        "bytes": 419,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H0_NETWORK_READY_RECORD_01.json",
+        "expected_sha256": "cfc31682d4a32b61e89fa7243dfd2a6623060425f82e06f019724ccbaf427aec",
+        "actual_sha256": "cfc31682d4a32b61e89fa7243dfd2a6623060425f82e06f019724ccbaf427aec",
+        "bytes": 556,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H0_NETWORK_READY_USER_TRANSCRIPT_01.txt",
+        "expected_sha256": "ba307b5670343578f67a26811f39cd28514d1b8adc147396f0a1d12de83ad8e9",
+        "actual_sha256": "ba307b5670343578f67a26811f39cd28514d1b8adc147396f0a1d12de83ad8e9",
+        "bytes": 393,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/capture_stderr_01.log",
+        "expected_sha256": "2a192faf2f5eb77b27fc66bcbbd57eb59d57846bab88f4bd2877242b51b846c8",
+        "actual_sha256": "2a192faf2f5eb77b27fc66bcbbd57eb59d57846bab88f4bd2877242b51b846c8",
+        "bytes": 1227,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/capture_stdout_01.log",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/H1_FIRST_FRAME_01.jpg",
+        "expected_sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530",
+        "actual_sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530",
+        "bytes": 6690,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/H1_FIRST_FRAME_01.pcapng",
+        "expected_sha256": "fc1ce987eff46ff3f0adbc7cca6f1614d78c6cc15ad3323133c16ed27484da21",
+        "actual_sha256": "fc1ce987eff46ff3f0adbc7cca6f1614d78c6cc15ad3323133c16ed27484da21",
+        "bytes": 2213160,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/H1_FIRST_FRAME_RESULT_01.json",
+        "expected_sha256": "f8d5a85df57790e7a16c479c3074f2d1dd95edfede8bbe4600c50d37c7759a14",
+        "actual_sha256": "f8d5a85df57790e7a16c479c3074f2d1dd95edfede8bbe4600c50d37c7759a14",
+        "bytes": 784,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/H1_PC_START_RECORD_01.json",
+        "expected_sha256": "ba8aa500aa73a11a0e18d6a72dc37f497f37e723bcef95d3da7c1b69842d5aaa",
+        "actual_sha256": "ba8aa500aa73a11a0e18d6a72dc37f497f37e723bcef95d3da7c1b69842d5aaa",
+        "bytes": 2522,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/H1_PCAP_FIRST_01.jpg",
+        "expected_sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530",
+        "actual_sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530",
+        "bytes": 6690,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/H1_PCAP_REASSEMBLY_01.json",
+        "expected_sha256": "5cd67a20af23a9d4c219d6ca7d27d392fd150a2428568c4ee607c3661267e119",
+        "actual_sha256": "5cd67a20af23a9d4c219d6ca7d27d392fd150a2428568c4ee607c3661267e119",
+        "bytes": 5041,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/receiver_stderr_01.log",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_01/receiver_stdout_01.log",
+        "expected_sha256": "1287b241f182cc0ab525983ae0525e1bbfb963a35eeae30408d7334376b77213",
+        "actual_sha256": "1287b241f182cc0ab525983ae0525e1bbfb963a35eeae30408d7334376b77213",
+        "bytes": 676,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.jpg",
+        "expected_sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720",
+        "actual_sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720",
+        "bytes": 2554,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.pcapng",
+        "expected_sha256": "b6f5ac3b70eb0f366a8f0287adc091f3bd55db84b53c4d82c9f7ec27f5e81ad2",
+        "actual_sha256": "b6f5ac3b70eb0f366a8f0287adc091f3bd55db84b53c4d82c9f7ec27f5e81ad2",
+        "bytes": 2220432,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_RESULT_01.json",
+        "expected_sha256": "1885b8a59e4449ef7121323e26b390576cf0fbd249fbe566001d5da85a34ad46",
+        "actual_sha256": "1885b8a59e4449ef7121323e26b390576cf0fbd249fbe566001d5da85a34ad46",
+        "bytes": 789,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_FIRST_01.jpg",
+        "expected_sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720",
+        "actual_sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720",
+        "bytes": 2554,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+        "expected_sha256": "dbdfa2150ba5e18c384826f4ab8aa76d560ad47d21cade061607403efca2bba4",
+        "actual_sha256": "dbdfa2150ba5e18c384826f4ab8aa76d560ad47d21cade061607403efca2bba4",
+        "bytes": 6061,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/capture_stderr_01.log",
+        "expected_sha256": "a616c9acfea7945de003dfb08fefb14ec49fa3301f969a447ba67212c6e77cf8",
+        "actual_sha256": "a616c9acfea7945de003dfb08fefb14ec49fa3301f969a447ba67212c6e77cf8",
+        "bytes": 1237,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/capture_stdout_01.log",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/PC_START_RECORD_01.json",
+        "expected_sha256": "cafc25a64bebff60c2b860000c132e327a6a9831af8bbdf978f482c3053232c2",
+        "actual_sha256": "cafc25a64bebff60c2b860000c132e327a6a9831af8bbdf978f482c3053232c2",
+        "bytes": 2543,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/receiver_stderr_01.log",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_AFTER_RESTART_01/receiver_stdout_01.log",
+        "expected_sha256": "032419445b1bd2a7b1a4ff78a9d065db5c99cad148f1166a0a34e07c4d07912a",
+        "actual_sha256": "032419445b1bd2a7b1a4ff78a9d065db5c99cad148f1166a0a34e07c4d07912a",
+        "bytes": 681,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_CONTROL_RECORD_01.json",
+        "expected_sha256": "07e33cd902d39359b792be3e6ace3f768d72d49e246ac49e4e6b29a4f9d4e4ba",
+        "actual_sha256": "07e33cd902d39359b792be3e6ace3f768d72d49e246ac49e4e6b29a4f9d4e4ba",
+        "bytes": 737,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_CONTROL_RECORD_02.json",
+        "expected_sha256": "63e465027bdcd1b7440ad1080af7e09b183b64c96d0a89abcd532ddfd62e7104",
+        "actual_sha256": "63e465027bdcd1b7440ad1080af7e09b183b64c96d0a89abcd532ddfd62e7104",
+        "bytes": 657,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_CONTROL_USER_TRANSCRIPT_01.txt",
+        "expected_sha256": "01c9963c2feddd2aa5472aeca63f414d440e084cfc9311e4f2214ee5e5426958",
+        "actual_sha256": "01c9963c2feddd2aa5472aeca63f414d440e084cfc9311e4f2214ee5e5426958",
+        "bytes": 441,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_CONTROL_USER_TRANSCRIPT_02.txt",
+        "expected_sha256": "f54026cf0d328d02f6d5de821c1f998742b4d3c7dde755bdd30ffa9a6b708cd8",
+        "actual_sha256": "f54026cf0d328d02f6d5de821c1f998742b4d3c7dde755bdd30ffa9a6b708cd8",
+        "bytes": 440,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_DOWNLOAD_RECORD_01.json",
+        "expected_sha256": "411c5e9fabfc903f7cf1172ec701e087174e59e83ad8b5582f3ff61c24415548",
+        "actual_sha256": "411c5e9fabfc903f7cf1172ec701e087174e59e83ad8b5582f3ff61c24415548",
+        "bytes": 1065,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_DOWNLOAD_USER_TRANSCRIPT_01.txt",
+        "expected_sha256": "f857abe879b383b87050989ad221cbe66e4cbd2571856ad76b77abd1e73f1610",
+        "actual_sha256": "f857abe879b383b87050989ad221cbe66e4cbd2571856ad76b77abd1e73f1610",
+        "bytes": 415,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_PRESTART_QUERY_RECORD_01.json",
+        "expected_sha256": "d188c81293a4a3ed70f9d8a140a62a31113c5454d124e5e9a5402ca3d168986d",
+        "actual_sha256": "d188c81293a4a3ed70f9d8a140a62a31113c5454d124e5e9a5402ca3d168986d",
+        "bytes": 678,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_PRESTART_QUERY_USER_TRANSCRIPT_01.txt",
+        "expected_sha256": "a1f6d3e1ccc04214399493fbe211ef78b89c8df30682e46709088396714c2c99",
+        "actual_sha256": "a1f6d3e1ccc04214399493fbe211ef78b89c8df30682e46709088396714c2c99",
+        "bytes": 302,
+        "unchanged": true
+      },
+      {
+        "relative_path": "H1_START_FIRST_FRAME_SUMMARY_01.json",
+        "expected_sha256": "11a579b3e9502fda817900f436a3c4092a505c9e687875d4e8028295bd6d41ab",
+        "actual_sha256": "11a579b3e9502fda817900f436a3c4092a505c9e687875d4e8028295bd6d41ab",
+        "bytes": 2561,
+        "unchanged": true
+      },
+      {
+        "relative_path": "RESTART_RECORD_01.json",
+        "expected_sha256": "fbff52d8d20239b18c9a01c7d30d1a6dd9159d6034cbef66ce39a575ff7869f6",
+        "actual_sha256": "fbff52d8d20239b18c9a01c7d30d1a6dd9159d6034cbef66ce39a575ff7869f6",
+        "bytes": 785,
+        "unchanged": true
+      },
+      {
+        "relative_path": "RESTART_USER_TRANSCRIPT_01.txt",
+        "expected_sha256": "54bb9e972885559496b6b6d2a98b67a249d8ad04e425c9d9b05265bbbcdfb999",
+        "actual_sha256": "54bb9e972885559496b6b6d2a98b67a249d8ad04e425c9d9b05265bbbcdfb999",
+        "bytes": 220,
+        "unchanged": true
+      },
+      {
+        "relative_path": "STOP_POOLS_AND_H0_RESTART_PREP_RECORD_01.json",
+        "expected_sha256": "7f2980084c7c9659d422a2a06996e12c3e10b14cc106d6542907dd32a5f52cb5",
+        "actual_sha256": "7f2980084c7c9659d422a2a06996e12c3e10b14cc106d6542907dd32a5f52cb5",
+        "bytes": 723,
+        "unchanged": true
+      },
+      {
+        "relative_path": "STOP_POOLS_AND_H0_RESTART_PREP_USER_TRANSCRIPT_01.txt",
+        "expected_sha256": "20d1372a5aaf6a3d86494fbe0e1d399a4387845f964fb6158d294986538726e5",
+        "actual_sha256": "20d1372a5aaf6a3d86494fbe0e1d399a4387845f964fb6158d294986538726e5",
+        "bytes": 188,
+        "unchanged": true
+      },
+      {
+        "relative_path": "STOP_RECORD_01.json",
+        "expected_sha256": "35238bb95d0f6be8f98c1578a03744d9559343f61b51430199c4ae5fce2d01ac",
+        "actual_sha256": "35238bb95d0f6be8f98c1578a03744d9559343f61b51430199c4ae5fce2d01ac",
+        "bytes": 678,
+        "unchanged": true
+      },
+      {
+        "relative_path": "STOP_USER_TRANSCRIPT_01.txt",
+        "expected_sha256": "90e7fda0f9db45653c58a3746decb8a6c7b64a2163a9b79b3fb2b8552f5c6806",
+        "actual_sha256": "90e7fda0f9db45653c58a3746decb8a6c7b64a2163a9b79b3fb2b8552f5c6806",
+        "bytes": 116,
+        "unchanged": true
+      }
+    ]
+  },
+  "source_tools": [
+    {
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_PCAP_REASSEMBLY_01.json",
+      "relative_path": "Tests/Ethernet/UdpVideo/udp_video_receiver.py",
+      "expected_sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+      "actual_sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+      "unchanged": true
+    },
+    {
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_PCAP_REASSEMBLY_01.json",
+      "relative_path": "Tests/Ethernet/UdpVideo/Acceptance/acceptance_peer.py",
+      "expected_sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+      "actual_sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+      "unchanged": true
+    },
+    {
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+      "relative_path": "Tests/Ethernet/UdpVideo/Acceptance/acceptance_peer.py",
+      "expected_sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+      "actual_sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+      "unchanged": true
+    },
+    {
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+      "relative_path": "Tests/Ethernet/UdpVideo/udp_video_receiver.py",
+      "expected_sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+      "actual_sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+      "unchanged": true
+    },
+    {
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\PCAP_REASSEMBLY_01.json",
+      "relative_path": "Tests/Ethernet/UdpVideo/Acceptance/acceptance_peer.py",
+      "expected_sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+      "actual_sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+      "unchanged": true
+    },
+    {
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\PCAP_REASSEMBLY_01.json",
+      "relative_path": "Tests/Ethernet/UdpVideo/udp_video_receiver.py",
+      "expected_sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+      "actual_sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+      "unchanged": true
+    }
+  ],
+  "original_PC_helpers": {
+    "query": "Get-CimInstance Win32_Process -Filter 'ProcessId=36112 OR ProcessId=107448 OR ProcessId=144048 OR ProcessId=156836 OR ProcessId=151756 OR ProcessId=168272' | Select-Object ProcessId,Name,CommandLine,@{Name='CreationDate';Expression={$_.CreationDate.ToString('o')}} | ConvertTo-Json -Depth 3",
+    "stdout": "",
+    "stderr": "",
+    "exit": 0,
+    "start_records": [
+      {
+        "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_PC_START_RECORD_01.json",
+        "bytes": 2522,
+        "sha256": "ba8aa500aa73a11a0e18d6a72dc37f497f37e723bcef95d3da7c1b69842d5aaa"
+      },
+      {
+        "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\PC_START_RECORD_01.json",
+        "bytes": 2543,
+        "sha256": "cafc25a64bebff60c2b860000c132e327a6a9831af8bbdf978f482c3053232c2"
+      },
+      {
+        "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\PC_START_RECORD_01.json",
+        "bytes": 2660,
+        "sha256": "ee458585901fb4da1946ac75e9a334f25df1ff0bd640e61492a37f83fd1d5d2d"
+      }
+    ],
+    "processes": [
+      {
+        "pid": 36112,
+        "expected_original": {
+          "role": "capture",
+          "pid": 36112,
+          "argv": [
+            "C:\\Program Files\\Wireshark\\dumpcap.exe",
+            "-i",
+            "\\Device\\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}",
+            "-f",
+            "arp or (ip and host 192.168.50.2)",
+            "-s",
+            "0",
+            "-a",
+            "duration:180",
+            "-c",
+            "1600",
+            "-w",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_FIRST_FRAME_01.pcapng"
+          ],
+          "stdout": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\capture_stdout_01.log",
+          "stderr": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\capture_stderr_01.log",
+          "exit_after_startup": null
+        },
+        "observed": null,
+        "status": "ORIGINAL_PROCESS_NOT_PRESENT",
+        "original_process_running": false
+      },
+      {
+        "pid": 107448,
+        "expected_original": {
+          "role": "receiver",
+          "pid": 107448,
+          "argv": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\Tests\\Ethernet\\UdpVideo\\Acceptance\\acceptance_peer.py",
+            "--output",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_FIRST_FRAME_RESULT_01.json",
+            "--jpeg",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_FIRST_FRAME_01.jpg",
+            "--timeout",
+            "180"
+          ],
+          "stdout": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\receiver_stdout_01.log",
+          "stderr": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\receiver_stderr_01.log",
+          "exit_after_startup": null
+        },
+        "observed": null,
+        "status": "ORIGINAL_PROCESS_NOT_PRESENT",
+        "original_process_running": false
+      },
+      {
+        "pid": 144048,
+        "expected_original": {
+          "role": "capture",
+          "pid": 144048,
+          "argv": [
+            "C:\\Program Files\\Wireshark\\dumpcap.exe",
+            "-i",
+            "\\Device\\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}",
+            "-f",
+            "arp or (ip and host 192.168.50.2)",
+            "-s",
+            "0",
+            "-a",
+            "duration:180",
+            "-c",
+            "1600",
+            "-w",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.pcapng"
+          ],
+          "stdout": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\capture_stdout_01.log",
+          "stderr": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\capture_stderr_01.log",
+          "exit_after_startup": null
+        },
+        "observed": null,
+        "status": "ORIGINAL_PROCESS_NOT_PRESENT",
+        "original_process_running": false
+      },
+      {
+        "pid": 156836,
+        "expected_original": {
+          "role": "receiver",
+          "pid": 156836,
+          "argv": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\Tests\\Ethernet\\UdpVideo\\Acceptance\\acceptance_peer.py",
+            "--output",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_RESULT_01.json",
+            "--jpeg",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.jpg",
+            "--timeout",
+            "180"
+          ],
+          "stdout": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\receiver_stdout_01.log",
+          "stderr": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\receiver_stderr_01.log",
+          "exit_after_startup": null
+        },
+        "observed": null,
+        "status": "ORIGINAL_PROCESS_NOT_PRESENT",
+        "original_process_running": false
+      },
+      {
+        "pid": 151756,
+        "expected_original": {
+          "role": "capture",
+          "pid": 151756,
+          "argv": [
+            "C:\\Program Files\\Wireshark\\dumpcap.exe",
+            "-i",
+            "\\Device\\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}",
+            "-f",
+            "arp or (ip and host 192.168.50.2)",
+            "-s",
+            "0",
+            "-a",
+            "duration:180",
+            "-c",
+            "1600",
+            "-w",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\FIRST_FRAME_01.pcapng"
+          ],
+          "stdout": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\capture_stdout_01.log",
+          "stderr": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\capture_stderr_01.log",
+          "exit_after_startup": null
+        },
+        "observed": null,
+        "status": "ORIGINAL_PROCESS_NOT_PRESENT",
+        "original_process_running": false
+      },
+      {
+        "pid": 168272,
+        "expected_original": {
+          "role": "receiver",
+          "pid": 168272,
+          "argv": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\Tests\\Ethernet\\UdpVideo\\Acceptance\\acceptance_peer.py",
+            "--output",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\FIRST_FRAME_RESULT_01.json",
+            "--jpeg",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\FIRST_FRAME_01.jpg",
+            "--timeout",
+            "180"
+          ],
+          "stdout": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\receiver_stdout_01.log",
+          "stderr": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\receiver_stderr_01.log",
+          "exit_after_startup": null
+        },
+        "observed": null,
+        "status": "ORIGINAL_PROCESS_NOT_PRESENT",
+        "original_process_running": false
+      }
+    ],
+    "no_process_terminated": true
+  },
+  "limits": [
+    "On-disk hashes do not constitute a new Flash readback; actual hardware image/symbol identity is not newly verified.",
+    "Existing failure records and hardware acceptance conclusions are unchanged.",
+    "Only old-run helper PIDs/commands are checked; independent H2 activity is outside scope and is not a residual process.",
+    "No H2/FPS/25FPS or new board PASS is inferred.",
+    "Only this new JSON was created. Firmware, RTE, source tools and all existing raw evidence were read only."
+  ]
+}

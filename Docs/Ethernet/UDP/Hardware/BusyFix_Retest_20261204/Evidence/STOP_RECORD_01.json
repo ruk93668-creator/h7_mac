@@ -1,0 +1,24 @@
+{
+  "status": "PASS_SAMPLED_ORDERLY_STOP",
+  "evidence_type": "USER_PROVIDED_STOP_RESULT_TEXT",
+  "state": 9,
+  "first_fault": 0,
+  "network_owned": 0,
+  "camera_owned": 0,
+  "uncertain": 0,
+  "cleanup_result": 0,
+  "mac_state": 1,
+  "mac_state_name": "READY",
+  "udp_pcb_used": 0,
+  "resource_pools": {
+    "tcp_pcb": "NOT_SAMPLED",
+    "tcp_seg": "NOT_SAMPLED",
+    "pbuf": "NOT_SAMPLED",
+    "heap": "NOT_SAMPLED"
+  },
+  "camera_dma_register_readback": "NOT_RUN",
+  "stop_wire_capture": "NOT_RUN",
+  "restart": "NOT_RUN",
+  "transcript_sha256": "90e7fda0f9db45653c58a3746decb8a6c7b64a2163a9b79b3fb2b8552f5c6806",
+  "assistant_board_operations": false
+}

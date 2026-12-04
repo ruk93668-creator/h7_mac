@@ -1,0 +1,5 @@
+User-provided Keil Command output. STOP diagnostic byte address derived independently from approved AXF SHA310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359.
+printf("fr=%u fo=%u\n",g_udp_acceptance_status.foreground_revision,g_udp_acceptance_status.foreground_operation)
+fr=4 fo=4
+printf("stop=%u\n",*((unsigned char*)0x200146E2))
+stop=0

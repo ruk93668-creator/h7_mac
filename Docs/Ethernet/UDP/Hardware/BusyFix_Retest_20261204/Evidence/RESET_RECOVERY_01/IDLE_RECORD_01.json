@@ -1,0 +1,36 @@
+{
+  "status": "PASS_SAMPLED_FRESH_SESSION_IDLE",
+  "evidence_type": "USER_PROVIDED_SUMMARIZED_KEIL_READINGS",
+  "state": 0,
+  "first_fault": 0,
+  "operation": 0,
+  "revision": 0,
+  "heartbeat_positive": true,
+  "exact_heartbeat": "NOT_SAMPLED",
+  "reset_event_reference": "../ACCIDENTAL_RESET_RECORD_01.json",
+  "prior_session_final_stop": "NOT_OBSERVED",
+  "plan": [
+    {
+      "operation": 1,
+      "revision": 1,
+      "expect": "H0_READY"
+    },
+    {
+      "operation": 4,
+      "revision": 2,
+      "expect": "H0_READY"
+    },
+    {
+      "operation": 2,
+      "revision": 3,
+      "expect": "STREAMING_AND_PC_FRAME"
+    },
+    {
+      "operation": 3,
+      "revision": 4,
+      "expect": "DONE_AND_ZERO_POOLS"
+    }
+  ],
+  "transcript_sha256": "fce16438f4fb4fe1bc083c182d8d824d301d8767ccc6d5bd1f904dacbefd8a7c",
+  "assistant_board_operations": false
+}

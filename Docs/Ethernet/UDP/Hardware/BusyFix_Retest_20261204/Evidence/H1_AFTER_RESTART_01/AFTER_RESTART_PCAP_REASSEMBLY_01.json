@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "scope": "FIRST_COMPLETE_FRAME_ONLY_AFTER_RESTART",
+  "hardware_source": "Original real board PCAP, offline reassembly only; no board operation",
+  "created_utc": "2026-12-04T12:42:34.462078+00:00",
+  "pcap": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.pcapng",
+    "bytes": 2220432,
+    "sha256_before": "b6f5ac3b70eb0f366a8f0287adc091f3bd55db84b53c4d82c9f7ec27f5e81ad2",
+    "sha256_after": "b6f5ac3b70eb0f366a8f0287adc091f3bd55db84b53c4d82c9f7ec27f5e81ad2",
+    "unchanged": true,
+    "total_packets": 1600,
+    "udp_packets": 1600,
+    "target_video_udp_packets": 1600,
+    "icmp_packets": 0,
+    "icmp_type_code_counts": [],
+    "udp_port_counts": [
+      {
+        "source_port": "49154",
+        "destination_port": "5600",
+        "count": 1600
+      }
+    ],
+    "truncated_packets": [],
+    "fragmented_target_packets": []
+  },
+  "tshark": {
+    "argv": [
+      "C:/Program Files/Wireshark/tshark.exe",
+      "-n",
+      "-r",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.pcapng",
+      "-T",
+      "fields",
+      "-E",
+      "separator=|",
+      "-E",
+      "occurrence=f",
+      "-e",
+      "frame.number",
+      "-e",
+      "frame.time_epoch",
+      "-e",
+      "ip.src",
+      "-e",
+      "ip.dst",
+      "-e",
+      "ip.proto",
+      "-e",
+      "udp.srcport",
+      "-e",
+      "udp.dstport",
+      "-e",
+      "udp.length",
+      "-e",
+      "udp.payload",
+      "-e",
+      "icmp.type",
+      "-e",
+      "icmp.code",
+      "-e",
+      "ip.flags.mf",
+      "-e",
+      "ip.frag_offset",
+      "-e",
+      "frame.cap_len",
+      "-e",
+      "frame.len"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  "first_frame": {
+    "status": "PASS",
+    "frame_id": 10774,
+    "timestamp_ms": 1611730,
+    "length": 2554,
+    "crc32": "b8d8a031",
+    "sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720",
+    "decoded_width": 320,
+    "decoded_height": 240
+  },
+  "first_frame_fragments": [
+    {
+      "packet": 1,
+      "time_epoch": "1796387952.383086900",
+      "frame_id": 10774,
+      "offset": 0,
+      "jpeg_payload_bytes": 1364,
+      "udp_length": 1400,
+      "source_port": 49154,
+      "ip_mf": "False",
+      "ip_fragment_offset": "0"
+    },
+    {
+      "packet": 2,
+      "time_epoch": "1796387952.383219600",
+      "frame_id": 10774,
+      "offset": 1364,
+      "jpeg_payload_bytes": 1190,
+      "udp_length": 1226,
+      "source_port": 49154,
+      "ip_mf": "False",
+      "ip_fragment_offset": "0"
+    }
+  ],
+  "first_complete_frame_packet": 2,
+  "receiver_prefix_stats": {
+    "datagrams_received": 2,
+    "invalid_datagrams": 0,
+    "foreign_datagrams": 0,
+    "duplicate_fragments": 0,
+    "retired_fragments": 0,
+    "conflicting_frames": 0,
+    "crc_errors": 0,
+    "timed_out_frames": 0,
+    "evicted_frames": 0,
+    "completed_frames": 1,
+    "completed_bytes": 2554
+  },
+  "live_receiver_comparison": {
+    "jpeg_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.jpg",
+    "json_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_RESULT_01.json",
+    "json_sha256": "1885b8a59e4449ef7121323e26b390576cf0fbd249fbe566001d5da85a34ad46",
+    "checks": {
+      "frame_id": true,
+      "timestamp_ms": true,
+      "length": true,
+      "crc32": true,
+      "sha256": true,
+      "decoded_width": true,
+      "decoded_height": true,
+      "byte_for_byte_jpeg": true,
+      "live_jpeg_sha256": true
+    },
+    "all_checks_pass": true
+  },
+  "initial_H1_comparison": {
+    "evidence_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_PCAP_REASSEMBLY_01.json",
+    "evidence_sha256": "5cd67a20af23a9d4c219d6ca7d27d392fd150a2428568c4ee607c3661267e119",
+    "initial_source_port": "49153",
+    "after_restart_source_port": 49154,
+    "source_port_changed": true,
+    "initial_frame_id": 1,
+    "after_restart_frame_id": 10774,
+    "initial_timestamp_ms": 475702,
+    "after_restart_timestamp_ms": 1611730,
+    "timestamp_delta_ms": 1136028,
+    "frame_id_restart_reset_expected": false,
+    "interpretation": "Sender frame counter is not reset by Network RESTART; changed port and later ID/timestamp are observations, not a wire session-ID guarantee."
+  },
+  "extracted_jpeg": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_PCAP_FIRST_01.jpg",
+    "bytes": 2554,
+    "sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720"
+  },
+  "source_tools": [
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\Tests\\Ethernet\\UdpVideo\\Acceptance\\acceptance_peer.py",
+      "sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\Tests\\Ethernet\\UdpVideo\\udp_video_receiver.py",
+      "sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd"
+    }
+  ],
+  "limits": [
+    "Only the first complete JPEG was reassembled and decoded; remaining packet count does not establish H2, video FPS, or 25FPS acceptance.",
+    "Live receiver elapsed_seconds=154.094 includes human operation waiting; it is not end-to-end video latency.",
+    "This report does not independently prove controller command acceptance, foreground state transitions, or complete RESTART/STOP lifecycle hardware acceptance.",
+    "Original PCAP and live receiver outputs were read only and left unchanged."
+  ]
+}

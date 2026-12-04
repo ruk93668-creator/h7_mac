@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "client_date": "2026-12-04",
+  "status": "READY_FOR_REVIEW",
+  "hardware_specialty_result": "PASS_SAMPLED_BUSY_FIX_SCOPE",
+  "scope": "Acceptance-controller BUSY admission, H0 readiness, three first-complete-JPEG wire closures, sampled STOP/RESTART and resource retirement. Not overall UDP Video hardware acceptance.",
+  "candidate": {
+    "branch": "codex/ethernet-udp-acceptance-busy-fix",
+    "sha": "15cfc755967809430b4d7c5077b4df146b4b9845",
+    "axf_sha256": "310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359",
+    "hex_sha256": "cf9b24930b7c30af2b257c0d171499c7f3302bd1687f588aadb027c2949a3a6e",
+    "map_sha256": "5a74e73a7c9f18b58558845a3f78476701b83107bab5ef71437b19c38d6b40ef",
+    "user_RTE_sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+    "firmware_binaries_copied_to_report": false
+  },
+  "environment": {
+    "board_ip": "192.168.50.2",
+    "PC_ip": "192.168.50.10",
+    "UDP_port": 5600,
+    "Profile": 1,
+    "address_mode": "STATIC",
+    "no_DHCP_acceptance_claim": true
+  },
+  "evidence_provenance": {
+    "debugger_readings": "User-provided Keil command text or summarized readings; original transcripts and source-type labels preserved.",
+    "download_log": "User-provided transcription, not native downloader export.",
+    "packet_capture": "Three original real-board PCAPNG files with complete first-JPEG offline reassembly and byte comparison.",
+    "assistant_board_operations": false
+  },
+  "download": {
+    "first_attempt": "FAIL_INTERNAL_DLL_ERROR_TARGET_DLL_CANCELLED",
+    "first_failure_cause": "NOT_PROVEN",
+    "second_attempt": "VERIFY_OK_USER_REPORTED",
+    "independent_flash_readback": "NOT_RUN",
+    "evidence": [
+      "Evidence/H1_DOWNLOAD_RECORD_01.json",
+      "Evidence/H1_DOWNLOAD_USER_TRANSCRIPT_01.txt"
+    ]
+  },
+  "session_A": {
+    "H0": "PASS_SAMPLED_H0_READY_STATE4_FLAGS0x13_STATIC_IP",
+    "query_start": {
+      "status": "PASS_SAMPLED_ADMISSION_AND_DISPATCH",
+      "query_id": 2177,
+      "query_service": 5,
+      "query_operation": 19,
+      "pending_accepted_before_start": 0,
+      "revision": 2,
+      "accepted_revision": 2,
+      "foreground_revision": 2,
+      "foreground_state": 2,
+      "private_pending_modified": false,
+      "Mailbox_accepted_QUERY_hardware_case": "NOT_RUN",
+      "evidence": [
+        "Evidence/H1_PRESTART_QUERY_RECORD_01.json",
+        "Evidence/H1_CONTROL_RECORD_02.json"
+      ]
+    },
+    "first_STOP": {
+      "status": "PASS_SAMPLED_DONE_AND_ZERO_RESOURCE_POOLS",
+      "STOP_revision_in_actual_STOP_record": "NOT_SAMPLED",
+      "state": 9,
+      "first_fault": 0,
+      "network_owned": 0,
+      "camera_owned": 0,
+      "uncertain": 0,
+      "cleanup_result": 0,
+      "mac_state": 1,
+      "udp_pcb_used": 0,
+      "tcp_pcb_used": 0,
+      "tcp_seg_used": 0,
+      "pbuf_used": 0,
+      "heap_used": 0,
+      "evidence": [
+        "Evidence/STOP_RECORD_01.json",
+        "Evidence/STOP_POOLS_AND_H0_RESTART_PREP_RECORD_01.json"
+      ]
+    },
+    "query_restart": {
+      "status": "PASS_SAMPLED_H0_READY_QUERY_WINDOW_RESTART",
+      "revision": 5,
+      "query_id_nonzero": true,
+      "exact_query_id": "NOT_SAMPLED",
+      "pending_accepted": "NOT_SAMPLED",
+      "state": 4,
+      "first_fault": 0,
+      "accepted_revision": 5,
+      "foreground_revision": 5,
+      "foreground_state": 2,
+      "streaming_RESTART": "NOT_RUN_IN_THIS_CONFIRMED_SAMPLE",
+      "evidence": "Evidence/RESTART_RECORD_01.json"
+    },
+    "subsequent_camera_START": {
+      "revision": 6,
+      "state": 6,
+      "first_fault": 0,
+      "accepted_revision": 6,
+      "foreground_state": 2,
+      "evidence": "Evidence/AFTER_RESTART_STREAM_CONTROL_RECORD_01.json"
+    },
+    "accidental_reset": {
+      "status": "USER_REPORTED",
+      "reset_method": "NOT_SPECIFIED",
+      "pre_reset_final_STOP_revision7": "NOT_RUN_OR_NOT_OBSERVED_BEFORE_RESET",
+      "post_reset_zeros_do_not_prove_previous_retirement": true,
+      "evidence": "Evidence/ACCIDENTAL_RESET_RECORD_01.json"
+    }
+  },
+  "session_B": {
+    "fresh_H0": "PASS_SAMPLED_STATE4_FLAGS0x13",
+    "RESTART_revision2": "PASS_SAMPLED_TO_H0_READY; QUERY window not sampled",
+    "camera_START_revision3": "PASS_SAMPLED_STREAMING",
+    "revision4": {
+      "status": "NOT_A_NEWLY_ADMITTED_STOP",
+      "observed_foreground_revision": 4,
+      "observed_foreground_operation": 4,
+      "observed_foreground_operation_name": "RESTART",
+      "observed_stop_requested": 0,
+      "subsequent_public_input_operation": 3,
+      "subsequent_public_input_revision": 4,
+      "incorrect_early_summary": "Evidence/RESET_RECOVERY_01/STOP_ADMISSION_RECORD_01.json",
+      "early_summary_interpretation_superseded": true,
+      "reason": "That early summary combined current intended operation3/revision4 with historical accepted_revision4/result0 and incorrectly inferred fresh STOP admission. Later foreground-operation and stop flag diagnostics supersede that interpretation. Raw files remain unchanged.",
+      "supported_cause": "Reuse of already observed revision while changing operation is compatible with the sampled fields and frozen source contract.",
+      "exact_operator_sequence_and_times": "NOT_PROVEN",
+      "diagnosis": "Evidence/RESET_RECOVERY_01/STOP_DIAGNOSIS_RECORD_01.json"
+    },
+    "new_STOP_revision5": {
+      "status": "PASS_SAMPLED_DONE_AND_RESOURCE_RETIREMENT",
+      "accepted_revision": 5,
+      "command_result": 0,
+      "state": 9,
+      "first_fault": 0,
+      "network_owned": 0,
+      "camera_owned": 0,
+      "uncertain": 0,
+      "cleanup_result": 0,
+      "mac_state": 1,
+      "mac_state_name": "READY",
+      "udp_pcb_used": 0,
+      "tcp_pcb_used": 0,
+      "tcp_seg_used": 0,
+      "pbuf_used": 0,
+      "heap_used": 0,
+      "camera_DMA_register_readback": "NOT_RUN",
+      "evidence": [
+        "Evidence/RESET_RECOVERY_01/STOP_REV5_DONE_RECORD_01.json",
+        "Evidence/RESET_RECOVERY_01/STOP_REV5_RESOURCES_RECORD_01.json"
+      ]
+    }
+  },
+  "first_complete_frames": [
+    {
+      "label": "A-首帧",
+      "session": "A",
+      "status": "PASS_FIRST_COMPLETE_FRAME",
+      "frame_id": 1,
+      "timestamp_ms": 475702,
+      "jpeg_bytes": 6690,
+      "width": 320,
+      "height": 240,
+      "crc32": "bb1e5b7c",
+      "jpeg_sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530",
+      "first_frame_datagrams": 5,
+      "live_jpeg": "Evidence/H1_01/H1_FIRST_FRAME_01.jpg",
+      "pcap": "Evidence/H1_01/H1_FIRST_FRAME_01.pcapng",
+      "pcap_bytes": 2213160,
+      "pcap_sha256": "fc1ce987eff46ff3f0adbc7cca6f1614d78c6cc15ad3323133c16ed27484da21",
+      "independent_report": "Evidence/H1_01/H1_PCAP_REASSEMBLY_01.json",
+      "live_matches_independent_reassembly": true,
+      "strict_single_wire_frame": false,
+      "scope": "First complete JPEG only; the original capture contains additional traffic and is preserved whole."
+    },
+    {
+      "label": "A-RESTART后首帧",
+      "session": "A",
+      "status": "PASS_FIRST_COMPLETE_FRAME",
+      "frame_id": 10774,
+      "timestamp_ms": 1611730,
+      "jpeg_bytes": 2554,
+      "width": 320,
+      "height": 240,
+      "crc32": "b8d8a031",
+      "jpeg_sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720",
+      "first_frame_datagrams": 2,
+      "live_jpeg": "Evidence/H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.jpg",
+      "pcap": "Evidence/H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.pcapng",
+      "pcap_bytes": 2220432,
+      "pcap_sha256": "b6f5ac3b70eb0f366a8f0287adc091f3bd55db84b53c4d82c9f7ec27f5e81ad2",
+      "independent_report": "Evidence/H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+      "live_matches_independent_reassembly": true,
+      "strict_single_wire_frame": false,
+      "scope": "First complete JPEG only; the original capture contains additional traffic and is preserved whole."
+    },
+    {
+      "label": "B-RESTART后首帧",
+      "session": "B",
+      "status": "PASS_FIRST_COMPLETE_FRAME",
+      "frame_id": 1,
+      "timestamp_ms": 328467,
+      "jpeg_bytes": 10877,
+      "width": 320,
+      "height": 240,
+      "crc32": "a84e4b1d",
+      "jpeg_sha256": "d9e5ce198bfabca27c7629b5b027bee6f69b8bf7be279d7015930304aac3df2d",
+      "first_frame_datagrams": 8,
+      "live_jpeg": "Evidence/RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_01.jpg",
+      "pcap": "Evidence/RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_01.pcapng",
+      "pcap_bytes": 2271516,
+      "pcap_sha256": "d65b2fec5bf25cd3d66bde745b26498751b3e1e63de14a891e08078234d3de7b",
+      "independent_report": "Evidence/RESET_RECOVERY_01/FRAME_01/PCAP_REASSEMBLY_01.json",
+      "live_matches_independent_reassembly": true,
+      "strict_single_wire_frame": false,
+      "scope": "First complete JPEG only; the original capture contains additional traffic and is preserved whole."
+    }
+  ],
+  "historical_ambiguities": [
+    {
+      "id": "INITIAL_CONTROL_SAMPLE",
+      "status": "PRESERVED_NOT_RESOLVED_IN_EXACT_TIME",
+      "observations": "accepted_revision1/result0, foreground0, later state6/fault0 were supplied in order without per-read timestamps.",
+      "exact_cause": "NOT_PROVEN",
+      "later_confirmation": "accepted_revision2/result0, foreground_revision2/state2 independently resampled.",
+      "evidence": [
+        "Evidence/H1_CONTROL_RECORD_01.json",
+        "Evidence/H1_CONTROL_RECORD_02.json"
+      ]
+    },
+    {
+      "id": "PRE_RESET_STOP7",
+      "status": "NOT_OBSERVED",
+      "cannot_be_replaced_by": "Reset zeros or new session STOP5"
+    },
+    {
+      "id": "REVISION4_STOP_MISINTERPRETATION",
+      "status": "EARLY_DERIVED_SUMMARY_SUPERSEDED_BY_LATER_DIAGNOSIS",
+      "production_retirement_failure": "NOT_ESTABLISHED_BY_THESE_SAMPLES"
+    }
+  ],
+  "preservation": {
+    "status": "PASS",
+    "report": "Evidence/FIRMWARE_AND_TOOL_PRESERVATION_01.json",
+    "nine_firmware_plus_user_RTE_unchanged": true,
+    "source_tools_unchanged": true,
+    "software_repo_clean_at_preservation_check": true,
+    "old_run_PC_helpers_exited_at_check": true,
+    "original_pre_reset_inventory_entries_unchanged": 43,
+    "native_debugger_log_export": "NOT_AVAILABLE_IN_THIS_PACKAGE"
+  },
+  "archive": {
+    "raw_original_count": 79,
+    "raw_original_bytes": 6857468,
+    "archive_count_including_index": 80,
+    "PCAPNG_count": 3,
+    "JPEG_count": 6,
+    "raw_index": "Evidence/ARCHIVE_INDEX.json",
+    "raw_index_sha256": "bdda2c845ea1330bafcf2eed95f314cbbddade4f9767d5b544e9d3ceffceffa1",
+    "empty_logs_preserved": true,
+    "gitignore_exclusions": 0,
+    "source_to_archive_byte_identical": true,
+    "transcript_hash_pairs_verified": 21
+  },
+  "not_claimed": {
+    "hardware_accepted_pending_QUERY_START": "NOT_RUN",
+    "queued_foreground_CANCEL_hardware_case": "NOT_RUN",
+    "100_cycle_lifecycle": "NOT_RUN",
+    "hardware_DMA_register_retirement_proof": "NOT_RUN",
+    "independent_flash_readback": "NOT_RUN",
+    "strict_single_frame_on_wire": "NOT_RUN",
+    "hardware_25FPS": "NOT_PROVEN",
+    "H2_in_this_package": "NOT_RUN",
+    "H3_H4_H5": "NOT_RUN_BY_THIS_PACKAGE"
+  },
+  "next_phase": {
+    "phase": "H2 continuous 100 frames",
+    "user_authorized": true,
+    "status": "AUTHORIZED_SEPARATE_RUN_IN_PROGRESS_OR_PREPARATION",
+    "independent_output_directory_required": true,
+    "report_separate": true,
+    "H1_report_review_remains_required_for_this_document": "Does not revoke or block the user authorization to proceed with H2."
+  },
+  "changes_this_reporting_round": "Four derived reports only; no production source, firmware, RTE, existing raw evidence, hardware operation, Git commit or push by this report author."
+}

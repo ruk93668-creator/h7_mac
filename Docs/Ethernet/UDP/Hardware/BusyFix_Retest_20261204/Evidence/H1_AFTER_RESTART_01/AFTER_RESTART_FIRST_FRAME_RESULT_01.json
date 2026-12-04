@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "first_complete_received_jpeg",
+  "local_ip": "192.168.50.10",
+  "board_ip": "192.168.50.2",
+  "port": 5600,
+  "strict_single_wire_frame": false,
+  "frame_id": 10774,
+  "timestamp_ms": 1611730,
+  "length": 2554,
+  "crc32": "b8d8a031",
+  "sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720",
+  "decoded_width": 320,
+  "decoded_height": 240,
+  "elapsed_seconds": 154.09399999998277,
+  "receiver": {
+    "datagrams_received": 2,
+    "invalid_datagrams": 0,
+    "foreign_datagrams": 0,
+    "duplicate_fragments": 0,
+    "retired_fragments": 0,
+    "conflicting_frames": 0,
+    "crc_errors": 0,
+    "timed_out_frames": 0,
+    "evicted_frames": 0,
+    "completed_frames": 1,
+    "completed_bytes": 2554
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "status": "REVISION_REUSE_WITH_CHANGED_OPERATION_SUPPORTED_BY_SAMPLES",
+  "evidence_type": "USER_PROVIDED_KEIL_COMMAND_TEXT",
+  "foreground_revision": 4,
+  "foreground_operation": 4,
+  "foreground_operation_name": "RESTART",
+  "stop_requested": 0,
+  "stop_flag_address": "0x200146E2",
+  "address_binding_axf_sha256": "310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359",
+  "prior_public_command_sample": {
+    "operation": 3,
+    "revision": 4
+  },
+  "prior_admission_sample": {
+    "accepted_revision": 4,
+    "command_result": 0
+  },
+  "source_contract": "Acceptance_ReadCommand skips unchanged observed revision. Historical accepted_revision does not bind to currently edited operation.",
+  "conclusion": "Revision4 was used for a foreground RESTART; no STOP intent is latched. Current op3/rev4 does not constitute a newly admitted STOP.",
+  "exact_operator_sequence_and_times": "NOT_PROVEN; inferred protocol path fits observed state",
+  "earlier_stop_wait_records": "Preserved; cannot classify as production retirement failure based on these samples",
+  "next_proposed_command": {
+    "operation": 3,
+    "revision": 5,
+    "publication": "Verify operation3 while paused, then write revision5 last"
+  },
+  "final_stop": "NOT_RUN",
+  "independent_flash_readback": "NOT_RUN",
+  "transcript_sha256": "2a0e9ca18803fb78addd0db7739187adc26e7bcd4ae851345e7fa95e79af6d80",
+  "assistant_board_operations": false
+}

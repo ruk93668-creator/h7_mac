@@ -1,0 +1,5 @@
+User-provided Keil Command text; CPU paused; no native debugger export.
+printf("ps=%u po=%u\n",g_udp_acceptance_status.pending_service,g_udp_acceptance_status.pending_operation)
+ps=5 po=19
+printf("id=%u in=%u\n",g_udp_acceptance_status.pending_id,g_udp_acceptance_status.pending_accepted)
+id=2177 in=0

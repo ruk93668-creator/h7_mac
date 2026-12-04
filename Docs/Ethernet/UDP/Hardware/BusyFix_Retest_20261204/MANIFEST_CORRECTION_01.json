@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "event": "FAILED_PRECOMMIT_CHECK",
+  "cause": "PATH_RESOLUTION_WRONG_BASE",
+  "diagnosis": "VERIFIER_BUG_NOT_PACKAGE_CORRUPTION",
+  "created_local": "2026-12-04T21:57:31.262038+08:00",
+  "provenance_type": "Derived manifest/checker provenance, not original hardware data.",
+  "root_confirmed_cause": "The checker preferred repository_root / relative_entry when that file existed, instead of resolving every SHA entry relative to the H1 package base.",
+  "relative_entry": "README.md",
+  "expected_package_file": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\Docs\\Ethernet\\UDP\\Hardware\\BusyFix_Retest_20261204\\README.md",
+    "bytes": 6917,
+    "sha256": "323da61d3fb4b82a8331524cfbb7899551f0a1958b37814db0a7a7f972c0172e"
+  },
+  "wrongly_read_repository_file": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\README.md",
+    "bytes": 1641,
+    "sha256": "85cac5f574e6648568709b66253c7b271506edb4714f9ba8b73624bed8d814e6"
+  },
+  "specific_difference": "Two different README files were compared. The H1 README did not change or gain manifest links; the unrelated repository-root README supplied the reported 85cac5 hash.",
+  "hardware_evidence_modified": false,
+  "package_README_modified": false,
+  "manifest_v1_was_correct": true,
+  "v1_entries_verified_against_correct_package_base": 85,
+  "preserved_manifest_copies": [
+    {
+      "path": "Provenance/MANIFEST_V1/RUN_FILE_LIST.json",
+      "bytes": 17535,
+      "sha256": "6cf18ab712801e77f5adffdc36ba403b8576b381e264060c330ddf0db9086ca1"
+    },
+    {
+      "path": "Provenance/MANIFEST_V1/SHA256SUMS",
+      "bytes": 9778,
+      "sha256": "c59c6fe14e605b9e56a0c6e364323086f2849658b8b714a2ee4327c2d01d7ff6"
+    }
+  ],
+  "remediation": "Resolve each verification target as H1_package_base / relative_entry with no repository-root fallback. Regenerate final manifests only to include the additional provenance files and this correction record.",
+  "legacy_manifest_interpretation": "Archived MANIFEST_V1 files are immutable historical metadata copies. They are hashed as ordinary files in the new package and are not the current package verification entry point.",
+  "git_stage_commit_or_push": false,
+  "board_operations": false
+}

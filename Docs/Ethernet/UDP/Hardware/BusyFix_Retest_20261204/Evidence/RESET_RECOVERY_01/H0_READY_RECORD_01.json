@@ -1,0 +1,22 @@
+{
+  "status": "PASS_SAMPLED_FRESH_SESSION_NETWORK_READY",
+  "evidence_type": "USER_PROVIDED_SUMMARIZED_KEIL_READINGS",
+  "operation_instructed": 1,
+  "revision": 1,
+  "state": 4,
+  "first_fault": 0,
+  "accepted_revision": 1,
+  "command_result": 0,
+  "network_flags_hex": "13",
+  "board_ip_hex_little_endian": "0232A8C0",
+  "board_ip": "192.168.50.2",
+  "next": {
+    "operation": 4,
+    "revision": 2,
+    "expect_state": 4
+  },
+  "camera_start": "NOT_RUN",
+  "final_stop": "NOT_RUN",
+  "transcript_sha256": "17b4d4f8a84ca3e9d1baed4b2dc3d978795d90976325ec0255efe0a27d279533",
+  "assistant_board_operations": false
+}

@@ -1,0 +1,3 @@
+User-provided Keil Command output after final STOP instruction; actual command publication/acceptance not yet sampled.
+printf("state=%u fault=%d\n",g_udp_acceptance_status.state,g_udp_acceptance_status.first_fault)
+state=6 fault=0

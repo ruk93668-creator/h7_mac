@@ -1,0 +1,26 @@
+{
+  "candidate_sha": "15cfc755967809430b4d7c5077b4df146b4b9845",
+  "branch": "codex/ethernet-udp-acceptance-busy-fix",
+  "client_date": "2026-12-04",
+  "firmware": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\h7_udp_acceptance_busy_fix_cm7.axf",
+    "sha256": "310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359"
+  },
+  "download_evidence": "USER_PROVIDED_TEXT_TRANSCRIPTION; markdown escaping normalized; not native log export",
+  "attempt_01": {
+    "status": "FAIL",
+    "time_user_reported": "20:02:42",
+    "error": "Internal DLL Error / Target DLL cancelled",
+    "cause": "NOT_PROVEN"
+  },
+  "attempt_02": {
+    "status": "VERIFY_OK_USER_REPORTED",
+    "time_user_reported": "20:03:11"
+  },
+  "independent_flash_readback": "NOT_RUN",
+  "runtime_idle_check": "NOT_RUN",
+  "network_check": "NOT_RUN",
+  "stream_start_busy_retest": "NOT_RUN",
+  "assistant_board_operations": false,
+  "transcript_sha256": "f857abe879b383b87050989ad221cbe66e4cbd2571856ad76b77abd1e73f1610"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS_SAMPLED_QUERY_WINDOW_RESTART_TO_H0_READY",
+  "evidence_type": "USER_PROVIDED_SUMMARIZED_KEIL_READINGS",
+  "pre_query": {
+    "service": 5,
+    "operation": 19,
+    "pending_id_nonzero": true,
+    "exact_id": "NOT_SAMPLED",
+    "pending_accepted": "NOT_SAMPLED"
+  },
+  "operation_instructed": 4,
+  "revision": 5,
+  "state": 4,
+  "first_fault": 0,
+  "accepted_revision": 5,
+  "command_result": 0,
+  "foreground_revision": 5,
+  "foreground_state": 2,
+  "network_flags_hex": "13",
+  "udp_pcb_used": 1,
+  "camera_start_after_restart": "NOT_RUN",
+  "post_restart_video": "NOT_RUN",
+  "streaming_restart": "NOT_RUN",
+  "transcript_sha256": "54bb9e972885559496b6b6d2a98b67a249d8ad04e425c9d9b05265bbbcdfb999",
+  "assistant_board_operations": false
+}

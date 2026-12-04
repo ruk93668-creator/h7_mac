@@ -1,0 +1,6 @@
+User-provided Keil Command output; user instructed to run between samples.
+printf("ctl=%u net=%u tick=%u\n",g_udp_acceptance_status.heartbeat,g_network_status.heartbeat,uwTick)
+ctl=30902 net=252734 tick=1122442
+printf("ctl=%u net=%u tick=%u\n",g_udp_acceptance_status.heartbeat,g_network_status.heartbeat,uwTick)
+ctl=31250 net=255277 tick=1134453printf("state=%u fault=%d\n",g_udp_acceptance_status.state,g_udp_acceptance_status.first_fault)
+state=6 fault=0

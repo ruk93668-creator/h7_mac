@@ -1,0 +1,5 @@
+User-provided Keil Command output. STOP command admission only; final state/pools not yet re-read.
+printf("op=%u rev=%u\n",g_udp_acceptance_command.operation,g_udp_acceptance_command.revision)
+op=3 rev=4
+printf("ok=%u r=%d\n",g_udp_acceptance_status.accepted_revision,g_udp_acceptance_status.command_result)
+ok=4 r=0

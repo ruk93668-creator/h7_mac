@@ -1,0 +1,5 @@
+User-provided Keil Command output after instruction to allow STOP processing.
+printf("state=%u fault=%d\n",g_udp_acceptance_status.state,g_udp_acceptance_status.first_fault)
+state=6 fault=0
+printf("op=%u rev=%u\n",g_udp_acceptance_command.operation,g_udp_acceptance_command.revision)
+op=3 rev=4

@@ -1,0 +1,35 @@
+{
+  "status": "STOP_NOT_COMPLETED_DESPITE_TASK_AND_HAL_CLOCK_PROGRESS",
+  "evidence_type": "USER_PROVIDED_KEIL_COMMAND_TEXT",
+  "samples": [
+    {
+      "control_heartbeat": 30902,
+      "network_heartbeat": 252734,
+      "hal_tick": 1122442
+    },
+    {
+      "control_heartbeat": 31250,
+      "network_heartbeat": 255277,
+      "hal_tick": 1134453
+    }
+  ],
+  "deltas": {
+    "control_heartbeat": 348,
+    "network_heartbeat": 2543,
+    "hal_tick_ms": 12011
+  },
+  "state_after_interval": 6,
+  "first_fault_after_interval": 0,
+  "prior_stop_admission": {
+    "operation": 3,
+    "revision": 4,
+    "accepted_revision": 4,
+    "command_result": 0
+  },
+  "pending_identity": "NOT_SAMPLED",
+  "stop_intent": "NOT_SAMPLED",
+  "root_cause": "NOT_PROVEN",
+  "verdict": "INVESTIGATION_REQUIRED; not explained by CPU simply remaining paused",
+  "transcript_sha256": "d75f51d671bb9e082f553b3e436dbebd56d8ddd8784f193b1fd018e9f732fa3f",
+  "assistant_board_operations": false
+}

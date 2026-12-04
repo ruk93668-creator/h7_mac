@@ -1,0 +1,14 @@
+{
+  "event": "USER_REPORTED_ACCIDENTAL_CHIP_RESET",
+  "evidence_type": "USER_TEXT",
+  "reset_method": "NOT_SPECIFIED",
+  "boundary": "After post-RESTART STREAM_START revision6 and first-frame reception; before final STOP revision7 confirmation",
+  "previous_first_stop": "PASS_SAMPLED_WITH_ZERO_POOLS",
+  "previous_query_window_start": "PASS_SAMPLED",
+  "previous_h0_ready_restart": "PASS_SAMPLED",
+  "previous_post_restart_first_frame": "PASS_PC_TOOL; independent PCAP report separate",
+  "final_stop_revision7": "NOT_RUN_OR_NOT_OBSERVED_BEFORE_RESET",
+  "interpretation": "Post-reset IDLE/zero values cannot prove orderly retirement of the previous runtime session",
+  "next": "Fresh boot baseline, H0_START, Camera START and a new STOP; do not claim it is the unobserved pre-reset STOP",
+  "assistant_board_operations": false
+}

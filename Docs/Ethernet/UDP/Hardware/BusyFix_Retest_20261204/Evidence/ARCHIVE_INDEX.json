@@ -1,0 +1,824 @@
+{
+  "schema_version": 1,
+  "client_date": "2026-12-04",
+  "created_local": "2026-12-04T21:29:37.121490+08:00",
+  "candidate_sha": "15cfc755967809430b4d7c5077b4df146b4b9845",
+  "source_run_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01",
+  "scope": "Byte-exact archive of the completed BUSY-fix hardware retest raw evidence, including failures, earlier interpretations and accidental reset. This index is an integrity record, not a new hardware acceptance test.",
+  "raw_file_count": 79,
+  "raw_total_bytes": 6857468,
+  "files": [
+    {
+      "relative_path": "ACCIDENTAL_RESET_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\ACCIDENTAL_RESET_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/ACCIDENTAL_RESET_RECORD_01.json",
+      "bytes": 843,
+      "sha256": "4c4cbb3140f53eb484f48586de5825488a3fd9e8f6564c4be74e31ee3e5a3712",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "AFTER_RESTART_FIRST_FRAME_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\AFTER_RESTART_FIRST_FRAME_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/AFTER_RESTART_FIRST_FRAME_RECORD_01.json",
+      "bytes": 1191,
+      "sha256": "18c405764467236010065ed4a83752d6076b819b22d706953027d5598b81b8fa",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "AFTER_RESTART_STREAM_CONTROL_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\AFTER_RESTART_STREAM_CONTROL_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/AFTER_RESTART_STREAM_CONTROL_RECORD_01.json",
+      "bytes": 442,
+      "sha256": "c3ef4a55ebf14546c1657cab9c2387a30cf5babcecdd6b5d796b24de5ece310e",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "AFTER_RESTART_STREAM_CONTROL_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\AFTER_RESTART_STREAM_CONTROL_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/AFTER_RESTART_STREAM_CONTROL_USER_TRANSCRIPT_01.txt",
+      "bytes": 137,
+      "sha256": "e500729e6a012ac1c2010a8ff54c812b6cc630a79ef4e7d16dd0e15deba3b88b",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "FIRMWARE_AND_TOOL_PRESERVATION_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\FIRMWARE_AND_TOOL_PRESERVATION_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/FIRMWARE_AND_TOOL_PRESERVATION_01.json",
+      "bytes": 38310,
+      "sha256": "6988d3e0c94d7f05a27f780e8eabee9c1137df0451f780a894b02ab585f04f2f",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H0_IDLE_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H0_IDLE_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H0_IDLE_RECORD_01.json",
+      "bytes": 509,
+      "sha256": "0557afbad74c184d316ae793ed597086b52470c46ac73cd8e5add2e7445e5ec6",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H0_IDLE_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H0_IDLE_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H0_IDLE_USER_TRANSCRIPT_01.txt",
+      "bytes": 419,
+      "sha256": "87f192a2fb428f95a3ddda28ecdb9b8397ab7498cd1c8389d2e233d88adf9279",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H0_NETWORK_READY_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H0_NETWORK_READY_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H0_NETWORK_READY_RECORD_01.json",
+      "bytes": 556,
+      "sha256": "cfc31682d4a32b61e89fa7243dfd2a6623060425f82e06f019724ccbaf427aec",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H0_NETWORK_READY_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H0_NETWORK_READY_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H0_NETWORK_READY_USER_TRANSCRIPT_01.txt",
+      "bytes": 393,
+      "sha256": "ba307b5670343578f67a26811f39cd28514d1b8adc147396f0a1d12de83ad8e9",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/capture_stderr_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\capture_stderr_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/capture_stderr_01.log",
+      "bytes": 1227,
+      "sha256": "2a192faf2f5eb77b27fc66bcbbd57eb59d57846bab88f4bd2877242b51b846c8",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/capture_stdout_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\capture_stdout_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/capture_stdout_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/H1_FIRST_FRAME_01.jpg",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_FIRST_FRAME_01.jpg",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/H1_FIRST_FRAME_01.jpg",
+      "bytes": 6690,
+      "sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/H1_FIRST_FRAME_01.pcapng",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_FIRST_FRAME_01.pcapng",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/H1_FIRST_FRAME_01.pcapng",
+      "bytes": 2213160,
+      "sha256": "fc1ce987eff46ff3f0adbc7cca6f1614d78c6cc15ad3323133c16ed27484da21",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/H1_FIRST_FRAME_RESULT_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_FIRST_FRAME_RESULT_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/H1_FIRST_FRAME_RESULT_01.json",
+      "bytes": 784,
+      "sha256": "f8d5a85df57790e7a16c479c3074f2d1dd95edfede8bbe4600c50d37c7759a14",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/H1_PC_START_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_PC_START_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/H1_PC_START_RECORD_01.json",
+      "bytes": 2522,
+      "sha256": "ba8aa500aa73a11a0e18d6a72dc37f497f37e723bcef95d3da7c1b69842d5aaa",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/H1_PCAP_FIRST_01.jpg",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_PCAP_FIRST_01.jpg",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/H1_PCAP_FIRST_01.jpg",
+      "bytes": 6690,
+      "sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/H1_PCAP_REASSEMBLY_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\H1_PCAP_REASSEMBLY_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/H1_PCAP_REASSEMBLY_01.json",
+      "bytes": 5041,
+      "sha256": "5cd67a20af23a9d4c219d6ca7d27d392fd150a2428568c4ee607c3661267e119",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/receiver_stderr_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\receiver_stderr_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/receiver_stderr_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_01/receiver_stdout_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_01\\receiver_stdout_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_01/receiver_stdout_01.log",
+      "bytes": 676,
+      "sha256": "1287b241f182cc0ab525983ae0525e1bbfb963a35eeae30408d7334376b77213",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.jpg",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.jpg",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.jpg",
+      "bytes": 2554,
+      "sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.pcapng",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.pcapng",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.pcapng",
+      "bytes": 2220432,
+      "sha256": "b6f5ac3b70eb0f366a8f0287adc091f3bd55db84b53c4d82c9f7ec27f5e81ad2",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_RESULT_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_RESULT_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_RESULT_01.json",
+      "bytes": 789,
+      "sha256": "1885b8a59e4449ef7121323e26b390576cf0fbd249fbe566001d5da85a34ad46",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_FIRST_01.jpg",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_PCAP_FIRST_01.jpg",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_FIRST_01.jpg",
+      "bytes": 2554,
+      "sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+      "bytes": 6061,
+      "sha256": "dbdfa2150ba5e18c384826f4ab8aa76d560ad47d21cade061607403efca2bba4",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/capture_stderr_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\capture_stderr_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/capture_stderr_01.log",
+      "bytes": 1237,
+      "sha256": "a616c9acfea7945de003dfb08fefb14ec49fa3301f969a447ba67212c6e77cf8",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/capture_stdout_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\capture_stdout_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/capture_stdout_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/PC_START_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\PC_START_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/PC_START_RECORD_01.json",
+      "bytes": 2543,
+      "sha256": "cafc25a64bebff60c2b860000c132e327a6a9831af8bbdf978f482c3053232c2",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/receiver_stderr_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\receiver_stderr_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/receiver_stderr_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/receiver_stdout_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\receiver_stdout_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_AFTER_RESTART_01/receiver_stdout_01.log",
+      "bytes": 681,
+      "sha256": "032419445b1bd2a7b1a4ff78a9d065db5c99cad148f1166a0a34e07c4d07912a",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_CONTROL_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_CONTROL_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_CONTROL_RECORD_01.json",
+      "bytes": 737,
+      "sha256": "07e33cd902d39359b792be3e6ace3f768d72d49e246ac49e4e6b29a4f9d4e4ba",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_CONTROL_RECORD_02.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_CONTROL_RECORD_02.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_CONTROL_RECORD_02.json",
+      "bytes": 657,
+      "sha256": "63e465027bdcd1b7440ad1080af7e09b183b64c96d0a89abcd532ddfd62e7104",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_CONTROL_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_CONTROL_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_CONTROL_USER_TRANSCRIPT_01.txt",
+      "bytes": 441,
+      "sha256": "01c9963c2feddd2aa5472aeca63f414d440e084cfc9311e4f2214ee5e5426958",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_CONTROL_USER_TRANSCRIPT_02.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_CONTROL_USER_TRANSCRIPT_02.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_CONTROL_USER_TRANSCRIPT_02.txt",
+      "bytes": 440,
+      "sha256": "f54026cf0d328d02f6d5de821c1f998742b4d3c7dde755bdd30ffa9a6b708cd8",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_DOWNLOAD_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_DOWNLOAD_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_DOWNLOAD_RECORD_01.json",
+      "bytes": 1065,
+      "sha256": "411c5e9fabfc903f7cf1172ec701e087174e59e83ad8b5582f3ff61c24415548",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_DOWNLOAD_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_DOWNLOAD_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_DOWNLOAD_USER_TRANSCRIPT_01.txt",
+      "bytes": 415,
+      "sha256": "f857abe879b383b87050989ad221cbe66e4cbd2571856ad76b77abd1e73f1610",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_PRESTART_QUERY_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_PRESTART_QUERY_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_PRESTART_QUERY_RECORD_01.json",
+      "bytes": 678,
+      "sha256": "d188c81293a4a3ed70f9d8a140a62a31113c5454d124e5e9a5402ca3d168986d",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_PRESTART_QUERY_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_PRESTART_QUERY_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_PRESTART_QUERY_USER_TRANSCRIPT_01.txt",
+      "bytes": 302,
+      "sha256": "a1f6d3e1ccc04214399493fbe211ef78b89c8df30682e46709088396714c2c99",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "H1_START_FIRST_FRAME_SUMMARY_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_START_FIRST_FRAME_SUMMARY_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/H1_START_FIRST_FRAME_SUMMARY_01.json",
+      "bytes": 2561,
+      "sha256": "11a579b3e9502fda817900f436a3c4092a505c9e687875d4e8028295bd6d41ab",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "PRE_RESET_FILE_INVENTORY_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\PRE_RESET_FILE_INVENTORY_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/PRE_RESET_FILE_INVENTORY_01.json",
+      "bytes": 12593,
+      "sha256": "c394de0a8ec561cc541f4b9f263faa1b47f4ec1d119c6a97a0ad3577bc7a39d6",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/capture_stderr_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\capture_stderr_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/capture_stderr_01.log",
+      "bytes": 1259,
+      "sha256": "d4982f0f8f64a1b731a4a17a899f0d3ec34212edb7035a8d90a088e22086aa01",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/capture_stdout_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\capture_stdout_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/capture_stdout_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_01.jpg",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\FIRST_FRAME_01.jpg",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_01.jpg",
+      "bytes": 10877,
+      "sha256": "d9e5ce198bfabca27c7629b5b027bee6f69b8bf7be279d7015930304aac3df2d",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_01.pcapng",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\FIRST_FRAME_01.pcapng",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_01.pcapng",
+      "bytes": 2271516,
+      "sha256": "d65b2fec5bf25cd3d66bde745b26498751b3e1e63de14a891e08078234d3de7b",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_RESULT_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\FIRST_FRAME_RESULT_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_RESULT_01.json",
+      "bytes": 785,
+      "sha256": "69a7a1235cbbcd8c543f28127c8374eed1c49a1ca4c17e8cf5c63e9895ee3bef",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/PC_START_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\PC_START_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/PC_START_RECORD_01.json",
+      "bytes": 2660,
+      "sha256": "ee458585901fb4da1946ac75e9a334f25df1ff0bd640e61492a37f83fd1d5d2d",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/PCAP_FIRST_01.jpg",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\PCAP_FIRST_01.jpg",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/PCAP_FIRST_01.jpg",
+      "bytes": 10877,
+      "sha256": "d9e5ce198bfabca27c7629b5b027bee6f69b8bf7be279d7015930304aac3df2d",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/PCAP_REASSEMBLY_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\PCAP_REASSEMBLY_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/PCAP_REASSEMBLY_01.json",
+      "bytes": 7064,
+      "sha256": "ab38d8fda419d4571b9012ea21a68ef3c9b6c5da7c88d12053ca265832f2b3f7",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/receiver_stderr_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\receiver_stderr_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/receiver_stderr_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_01/receiver_stdout_01.log",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_01\\receiver_stdout_01.log",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_01/receiver_stdout_01.log",
+      "bytes": 677,
+      "sha256": "ed25cb90101380cfcc5df52c285a37acdad156cbcaac48dd1ee7ed4096bda4ce",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/FRAME_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\FRAME_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/FRAME_RECORD_01.json",
+      "bytes": 1255,
+      "sha256": "be4d24e28ff7c0d0daaa51f0b90be5fb23e576367a187ea22bfbddd5d30e4446",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/H0_READY_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\H0_READY_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/H0_READY_RECORD_01.json",
+      "bytes": 636,
+      "sha256": "e20cfb25ff18cd59ca91c7dd4c2ea62189fb154e7d873ec5f3b689adba02fba3",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/H0_READY_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\H0_READY_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/H0_READY_USER_TRANSCRIPT_01.txt",
+      "bytes": 124,
+      "sha256": "17b4d4f8a84ca3e9d1baed4b2dc3d978795d90976325ec0255efe0a27d279533",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/IDLE_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\IDLE_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/IDLE_RECORD_01.json",
+      "bytes": 894,
+      "sha256": "eee28fdc72798fc47fdc61fc9a604ad847ca9013e1209fdde8c256f6c5eacb99",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/IDLE_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\IDLE_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/IDLE_USER_TRANSCRIPT_01.txt",
+      "bytes": 128,
+      "sha256": "fce16438f4fb4fe1bc083c182d8d824d301d8767ccc6d5bd1f904dacbefd8a7c",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/RESTART_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\RESTART_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/RESTART_RECORD_01.json",
+      "bytes": 607,
+      "sha256": "77d76b060cd920df8e9b1f1cd34a74fa155efcef81fe1c846ea212545bd3eff8",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/RESTART_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\RESTART_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/RESTART_USER_TRANSCRIPT_01.txt",
+      "bytes": 136,
+      "sha256": "99d88dfae8955fb2cd096c7925286ecaf17201a67aadae77b9c42d4013077f92",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_ADMISSION_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_ADMISSION_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_ADMISSION_RECORD_01.json",
+      "bytes": 525,
+      "sha256": "c8e38873163fb785582a508637c8a757dd07cb4dd005dc74b4c024fb6d7be2f2",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_ADMISSION_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_ADMISSION_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_ADMISSION_USER_TRANSCRIPT_01.txt",
+      "bytes": 317,
+      "sha256": "a0a7831f0e3fc7f2aaf23ee384e80f65a0cf78c455a6ea2426dcbf4a797cfb2a",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_CLOCK_PROGRESS_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_CLOCK_PROGRESS_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_CLOCK_PROGRESS_RECORD_01.json",
+      "bytes": 1002,
+      "sha256": "95948c76c40d0f328a02a4a39ae8b920d1b42b92a79bff8e98dbae7abdbf3f7a",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_CLOCK_PROGRESS_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_CLOCK_PROGRESS_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_CLOCK_PROGRESS_USER_TRANSCRIPT_01.txt",
+      "bytes": 458,
+      "sha256": "d75f51d671bb9e082f553b3e436dbebd56d8ddd8784f193b1fd018e9f732fa3f",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_DIAGNOSIS_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_DIAGNOSIS_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_DIAGNOSIS_RECORD_01.json",
+      "bytes": 1457,
+      "sha256": "e622153addb1121a7abf57b4c2c24f3898dfd64c30336695b06eab84f9dae79a",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_DIAGNOSIS_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_DIAGNOSIS_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_DIAGNOSIS_USER_TRANSCRIPT_01.txt",
+      "bytes": 353,
+      "sha256": "2a0e9ca18803fb78addd0db7739187adc26e7bcd4ae851345e7fa95e79af6d80",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_PROGRESS_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_PROGRESS_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_PROGRESS_RECORD_01.json",
+      "bytes": 565,
+      "sha256": "4dfd5697ca039ae32c93c038267cfec3eeced4d340dddae82f7a8b2e38b58dff",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_PROGRESS_RECORD_02.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_PROGRESS_RECORD_02.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_PROGRESS_RECORD_02.json",
+      "bytes": 658,
+      "sha256": "37579f1a47cbb88cc74296030733d8e840fdbd5da54a574f9929e9796d4ce663",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_PROGRESS_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_PROGRESS_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_PROGRESS_USER_TRANSCRIPT_01.txt",
+      "bytes": 231,
+      "sha256": "4b9a26dff2d62a456a9eb063ebd79115d0c041fc10967fac369e934f83148a3d",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_PROGRESS_USER_TRANSCRIPT_02.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_PROGRESS_USER_TRANSCRIPT_02.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_PROGRESS_USER_TRANSCRIPT_02.txt",
+      "bytes": 295,
+      "sha256": "3b78eeda3b495ccd04b79a94bcf8822ce6b80d75ef07295b31b586319d0a9ebf",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_REV5_DONE_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_REV5_DONE_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_REV5_DONE_RECORD_01.json",
+      "bytes": 603,
+      "sha256": "c71462c0405ec44a55c40c4a6aaeaadb2c9772319af669a6dc8827e9266b3113",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_REV5_DONE_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_REV5_DONE_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_REV5_DONE_USER_TRANSCRIPT_01.txt",
+      "bytes": 104,
+      "sha256": "5e715a8ed38ee5a6d0fd38aa51a6583c4bb320939825b4db9d155a796b680f53",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_REV5_RESOURCES_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_REV5_RESOURCES_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_REV5_RESOURCES_RECORD_01.json",
+      "bytes": 908,
+      "sha256": "1b50fa15c37a336c2acb6fd3a07fc5149ffa260bc8fcaa0bdd068cb19a6280ba",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STOP_REV5_RESOURCES_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STOP_REV5_RESOURCES_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STOP_REV5_RESOURCES_USER_TRANSCRIPT_01.txt",
+      "bytes": 225,
+      "sha256": "5c5188f8e687a7246b1c9f94f70a10492fa66f1bb53dee90bd7ab6e8fbf7be83",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STREAM_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STREAM_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STREAM_RECORD_01.json",
+      "bytes": 443,
+      "sha256": "3f7239813d6a49e98933d5ca7e5ffae4a1aaebc98bc7f1843834fc9ae9c34428",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/STREAM_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\STREAM_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/STREAM_USER_TRANSCRIPT_01.txt",
+      "bytes": 118,
+      "sha256": "5777d56758837fe2a3d334d377c89ab1667915a9b3961e64b38ddb78b86f5941",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESET_RECOVERY_01/USER_REPEATED_RESTART_HINT_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESET_RECOVERY_01\\USER_REPEATED_RESTART_HINT_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESET_RECOVERY_01/USER_REPEATED_RESTART_HINT_01.json",
+      "bytes": 671,
+      "sha256": "59e8fcddde0fa21730fa483225779e706173c9d5dc7395240a1907515ba43ba9",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESTART_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESTART_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESTART_RECORD_01.json",
+      "bytes": 785,
+      "sha256": "fbff52d8d20239b18c9a01c7d30d1a6dd9159d6034cbef66ce39a575ff7869f6",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "RESTART_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\RESTART_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/RESTART_USER_TRANSCRIPT_01.txt",
+      "bytes": 220,
+      "sha256": "54bb9e972885559496b6b6d2a98b67a249d8ad04e425c9d9b05265bbbcdfb999",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "STOP_POOLS_AND_H0_RESTART_PREP_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\STOP_POOLS_AND_H0_RESTART_PREP_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/STOP_POOLS_AND_H0_RESTART_PREP_RECORD_01.json",
+      "bytes": 723,
+      "sha256": "7f2980084c7c9659d422a2a06996e12c3e10b14cc106d6542907dd32a5f52cb5",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "STOP_POOLS_AND_H0_RESTART_PREP_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\STOP_POOLS_AND_H0_RESTART_PREP_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/STOP_POOLS_AND_H0_RESTART_PREP_USER_TRANSCRIPT_01.txt",
+      "bytes": 188,
+      "sha256": "20d1372a5aaf6a3d86494fbe0e1d399a4387845f964fb6158d294986538726e5",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "STOP_RECORD_01.json",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\STOP_RECORD_01.json",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/STOP_RECORD_01.json",
+      "bytes": 678,
+      "sha256": "35238bb95d0f6be8f98c1578a03744d9559343f61b51430199c4ae5fce2d01ac",
+      "byte_identical": true
+    },
+    {
+      "relative_path": "STOP_USER_TRANSCRIPT_01.txt",
+      "original_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\STOP_USER_TRANSCRIPT_01.txt",
+      "archive_path": "Docs/Ethernet/UDP/Hardware/BusyFix_Retest_20261204/Evidence/STOP_USER_TRANSCRIPT_01.txt",
+      "bytes": 116,
+      "sha256": "90e7fda0f9db45653c58a3746decb8a6c7b64a2163a9b79b3fb2b8552f5c6806",
+      "byte_identical": true
+    }
+  ],
+  "self_hash_excluded": "ARCHIVE_INDEX.json",
+  "read_before_and_after_hash_check": true,
+  "source_file_set_unchanged_during_archive": true,
+  "pre_reset_inventory_verification": {
+    "inventory": "PRE_RESET_FILE_INVENTORY_01.json",
+    "entries_checked": 43,
+    "changed_or_missing": []
+  },
+  "existing_reassembly_integrity_checks": [
+    {
+      "report": "H1_01/H1_PCAP_REASSEMBLY_01.json",
+      "pcap": "H1_01/H1_FIRST_FRAME_01.pcapng",
+      "live_jpeg": "H1_01/H1_FIRST_FRAME_01.jpg",
+      "independent_jpeg": "H1_01/H1_PCAP_FIRST_01.jpg",
+      "existing_report_status": "PASS",
+      "pcap_size_and_sha_match_report": true,
+      "jpeg_bytes_identical": true,
+      "no_new_replay_or_decode": true
+    },
+    {
+      "report": "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+      "pcap": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.pcapng",
+      "live_jpeg": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.jpg",
+      "independent_jpeg": "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_FIRST_01.jpg",
+      "existing_report_status": "PASS",
+      "pcap_size_and_sha_match_report": true,
+      "jpeg_bytes_identical": true,
+      "no_new_replay_or_decode": true
+    },
+    {
+      "report": "RESET_RECOVERY_01/FRAME_01/PCAP_REASSEMBLY_01.json",
+      "pcap": "RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_01.pcapng",
+      "live_jpeg": "RESET_RECOVERY_01/FRAME_01/FIRST_FRAME_01.jpg",
+      "independent_jpeg": "RESET_RECOVERY_01/FRAME_01/PCAP_FIRST_01.jpg",
+      "existing_report_status": "PASS",
+      "pcap_size_and_sha_match_report": true,
+      "jpeg_bytes_identical": true,
+      "no_new_replay_or_decode": true
+    }
+  ],
+  "user_transcript_sidecar_checks": [
+    {
+      "record": "AFTER_RESTART_STREAM_CONTROL_RECORD_01.json",
+      "transcript": "AFTER_RESTART_STREAM_CONTROL_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "H0_IDLE_RECORD_01.json",
+      "transcript": "H0_IDLE_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "H0_NETWORK_READY_RECORD_01.json",
+      "transcript": "H0_NETWORK_READY_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "H1_CONTROL_RECORD_01.json",
+      "transcript": "H1_CONTROL_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "H1_CONTROL_RECORD_02.json",
+      "transcript": "H1_CONTROL_USER_TRANSCRIPT_02.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "H1_DOWNLOAD_RECORD_01.json",
+      "transcript": "H1_DOWNLOAD_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "H1_PRESTART_QUERY_RECORD_01.json",
+      "transcript": "H1_PRESTART_QUERY_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/H0_READY_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/H0_READY_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/IDLE_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/IDLE_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/RESTART_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/RESTART_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/STOP_ADMISSION_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/STOP_ADMISSION_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/STOP_CLOCK_PROGRESS_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/STOP_CLOCK_PROGRESS_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/STOP_DIAGNOSIS_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/STOP_DIAGNOSIS_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/STOP_PROGRESS_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/STOP_PROGRESS_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/STOP_PROGRESS_RECORD_02.json",
+      "transcript": "RESET_RECOVERY_01/STOP_PROGRESS_USER_TRANSCRIPT_02.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/STOP_REV5_DONE_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/STOP_REV5_DONE_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/STOP_REV5_RESOURCES_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/STOP_REV5_RESOURCES_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESET_RECOVERY_01/STREAM_RECORD_01.json",
+      "transcript": "RESET_RECOVERY_01/STREAM_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "RESTART_RECORD_01.json",
+      "transcript": "RESTART_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "STOP_POOLS_AND_H0_RESTART_PREP_RECORD_01.json",
+      "transcript": "STOP_POOLS_AND_H0_RESTART_PREP_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    },
+    {
+      "record": "STOP_RECORD_01.json",
+      "transcript": "STOP_USER_TRANSCRIPT_01.txt",
+      "sha256_match": true
+    }
+  ],
+  "gitignore_check": {
+    "command": "git check-ignore --no-index --stdin -z",
+    "excluded_count": 0,
+    "force_add": false,
+    "renamed_extensions": false
+  },
+  "preservation_report": {
+    "file": "FIRMWARE_AND_TOOL_PRESERVATION_01.json",
+    "sha256": "6988d3e0c94d7f05a27f780e8eabee9c1137df0451f780a894b02ab585f04f2f",
+    "note": "Original report preserves firmware/tool/user-RTE hashes and old-helper process checks. Firmware binaries are referenced by hash only, not copied."
+  },
+  "historical_boundaries": {
+    "session_A_pre_reset_STOP_revision7": "NOT_OBSERVED; post-reset zeros cannot prove the prior session STOP.",
+    "session_B_revision4": "Foreground RESTART was observed with stop_requested0. Editing operation to STOP while reusing revision4 did not admit a new STOP; earlier admission-only summaries remain historical and are not reclassified as STOP PASS.",
+    "session_B_new_STOP_revision5": "DONE and zero-resource samples are separate raw records STOP_REV5_DONE_RECORD_01 and STOP_REV5_RESOURCES_RECORD_01; MAC was sampled READY.",
+    "H2_in_this_source_run": "NOT_RUN; subsequent H2 uses a new output directory.",
+    "hardware_25fps": "NOT_PROVEN_BY_THIS_ARCHIVE"
+  },
+  "operations": {
+    "modified_existing_source_records": false,
+    "board_operations": false,
+    "new_test_or_decode": false,
+    "terminated_any_process": false,
+    "git_commit_or_push": false
+  },
+  "omitted_firmware_artifacts": [
+    "AXF",
+    "HEX",
+    "MAP",
+    "object files",
+    "dependency libraries"
+  ],
+  "empty_logs_preserved": true
+}

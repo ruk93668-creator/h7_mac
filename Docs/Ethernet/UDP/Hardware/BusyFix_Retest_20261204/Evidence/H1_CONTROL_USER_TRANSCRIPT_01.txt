@@ -1,0 +1,7 @@
+User-provided Keil Command output, order preserved; no timestamps supplied for individual reads.
+printf("ok=%u r=%d\n",g_udp_acceptance_status.accepted_revision,g_udp_acceptance_status.command_result)
+ok=1 r=0
+printf("fr=%u fs=%u\n",g_udp_acceptance_status.foreground_revision,g_udp_acceptance_status.foreground_state)
+fr=0 fs=0
+printf("state=%u fault=%d\n",g_udp_acceptance_status.state,g_udp_acceptance_status.first_fault)
+state=6 fault=0

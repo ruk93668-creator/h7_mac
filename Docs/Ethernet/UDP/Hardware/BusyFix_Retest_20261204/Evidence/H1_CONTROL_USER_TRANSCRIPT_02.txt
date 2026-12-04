@@ -1,0 +1,7 @@
+User-provided Keil Command output, current re-read. No command republished between confirmation reads.
+printf("op=%u rev=%u\n",g_udp_acceptance_command.operation,g_udp_acceptance_command.revision)
+op=2 rev=2
+printf("ok=%u r=%d\n",g_udp_acceptance_status.accepted_revision,g_udp_acceptance_status.command_result)
+ok=2 r=0
+printf("fr=%u fs=%u\n",g_udp_acceptance_status.foreground_revision,g_udp_acceptance_status.foreground_state)
+fr=2 fs=2

@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "client_date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "created_local": "2026-12-04T20:47:30.262516+08:00",
+  "run_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01",
+  "scope": "Read-only inventory of all files currently retained from the interrupted pre-reset acceptance session, created after the accidental-reset report. The filename does not assert this inventory existed before reset.",
+  "excluded_self": "PRE_RESET_FILE_INVENTORY_01.json",
+  "file_count": 43,
+  "total_bytes": 4488137,
+  "files": [
+    {
+      "relative_path": "ACCIDENTAL_RESET_RECORD_01.json",
+      "bytes": 843,
+      "sha256": "4c4cbb3140f53eb484f48586de5825488a3fd9e8f6564c4be74e31ee3e5a3712"
+    },
+    {
+      "relative_path": "AFTER_RESTART_FIRST_FRAME_RECORD_01.json",
+      "bytes": 1191,
+      "sha256": "18c405764467236010065ed4a83752d6076b819b22d706953027d5598b81b8fa"
+    },
+    {
+      "relative_path": "AFTER_RESTART_STREAM_CONTROL_RECORD_01.json",
+      "bytes": 442,
+      "sha256": "c3ef4a55ebf14546c1657cab9c2387a30cf5babcecdd6b5d796b24de5ece310e"
+    },
+    {
+      "relative_path": "AFTER_RESTART_STREAM_CONTROL_USER_TRANSCRIPT_01.txt",
+      "bytes": 137,
+      "sha256": "e500729e6a012ac1c2010a8ff54c812b6cc630a79ef4e7d16dd0e15deba3b88b"
+    },
+    {
+      "relative_path": "H0_IDLE_RECORD_01.json",
+      "bytes": 509,
+      "sha256": "0557afbad74c184d316ae793ed597086b52470c46ac73cd8e5add2e7445e5ec6"
+    },
+    {
+      "relative_path": "H0_IDLE_USER_TRANSCRIPT_01.txt",
+      "bytes": 419,
+      "sha256": "87f192a2fb428f95a3ddda28ecdb9b8397ab7498cd1c8389d2e233d88adf9279"
+    },
+    {
+      "relative_path": "H0_NETWORK_READY_RECORD_01.json",
+      "bytes": 556,
+      "sha256": "cfc31682d4a32b61e89fa7243dfd2a6623060425f82e06f019724ccbaf427aec"
+    },
+    {
+      "relative_path": "H0_NETWORK_READY_USER_TRANSCRIPT_01.txt",
+      "bytes": 393,
+      "sha256": "ba307b5670343578f67a26811f39cd28514d1b8adc147396f0a1d12de83ad8e9"
+    },
+    {
+      "relative_path": "H1_01/capture_stderr_01.log",
+      "bytes": 1227,
+      "sha256": "2a192faf2f5eb77b27fc66bcbbd57eb59d57846bab88f4bd2877242b51b846c8"
+    },
+    {
+      "relative_path": "H1_01/capture_stdout_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "H1_01/H1_FIRST_FRAME_01.jpg",
+      "bytes": 6690,
+      "sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530"
+    },
+    {
+      "relative_path": "H1_01/H1_FIRST_FRAME_01.pcapng",
+      "bytes": 2213160,
+      "sha256": "fc1ce987eff46ff3f0adbc7cca6f1614d78c6cc15ad3323133c16ed27484da21"
+    },
+    {
+      "relative_path": "H1_01/H1_FIRST_FRAME_RESULT_01.json",
+      "bytes": 784,
+      "sha256": "f8d5a85df57790e7a16c479c3074f2d1dd95edfede8bbe4600c50d37c7759a14"
+    },
+    {
+      "relative_path": "H1_01/H1_PC_START_RECORD_01.json",
+      "bytes": 2522,
+      "sha256": "ba8aa500aa73a11a0e18d6a72dc37f497f37e723bcef95d3da7c1b69842d5aaa"
+    },
+    {
+      "relative_path": "H1_01/H1_PCAP_FIRST_01.jpg",
+      "bytes": 6690,
+      "sha256": "eb3d5fc16ae321b15725daeb4bcf8b6e0d141d9d5e187f60d7250d729c735530"
+    },
+    {
+      "relative_path": "H1_01/H1_PCAP_REASSEMBLY_01.json",
+      "bytes": 5041,
+      "sha256": "5cd67a20af23a9d4c219d6ca7d27d392fd150a2428568c4ee607c3661267e119"
+    },
+    {
+      "relative_path": "H1_01/receiver_stderr_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "H1_01/receiver_stdout_01.log",
+      "bytes": 676,
+      "sha256": "1287b241f182cc0ab525983ae0525e1bbfb963a35eeae30408d7334376b77213"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.jpg",
+      "bytes": 2554,
+      "sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.pcapng",
+      "bytes": 2220432,
+      "sha256": "b6f5ac3b70eb0f366a8f0287adc091f3bd55db84b53c4d82c9f7ec27f5e81ad2"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_RESULT_01.json",
+      "bytes": 789,
+      "sha256": "1885b8a59e4449ef7121323e26b390576cf0fbd249fbe566001d5da85a34ad46"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_FIRST_01.jpg",
+      "bytes": 2554,
+      "sha256": "1a52161db9e5a2091b8d135e2ea564cf6578f5292bd48a0bffeaf5b09146a720"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+      "bytes": 6061,
+      "sha256": "dbdfa2150ba5e18c384826f4ab8aa76d560ad47d21cade061607403efca2bba4"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/capture_stderr_01.log",
+      "bytes": 1237,
+      "sha256": "a616c9acfea7945de003dfb08fefb14ec49fa3301f969a447ba67212c6e77cf8"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/capture_stdout_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/PC_START_RECORD_01.json",
+      "bytes": 2543,
+      "sha256": "cafc25a64bebff60c2b860000c132e327a6a9831af8bbdf978f482c3053232c2"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/receiver_stderr_01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "H1_AFTER_RESTART_01/receiver_stdout_01.log",
+      "bytes": 681,
+      "sha256": "032419445b1bd2a7b1a4ff78a9d065db5c99cad148f1166a0a34e07c4d07912a"
+    },
+    {
+      "relative_path": "H1_CONTROL_RECORD_01.json",
+      "bytes": 737,
+      "sha256": "07e33cd902d39359b792be3e6ace3f768d72d49e246ac49e4e6b29a4f9d4e4ba"
+    },
+    {
+      "relative_path": "H1_CONTROL_RECORD_02.json",
+      "bytes": 657,
+      "sha256": "63e465027bdcd1b7440ad1080af7e09b183b64c96d0a89abcd532ddfd62e7104"
+    },
+    {
+      "relative_path": "H1_CONTROL_USER_TRANSCRIPT_01.txt",
+      "bytes": 441,
+      "sha256": "01c9963c2feddd2aa5472aeca63f414d440e084cfc9311e4f2214ee5e5426958"
+    },
+    {
+      "relative_path": "H1_CONTROL_USER_TRANSCRIPT_02.txt",
+      "bytes": 440,
+      "sha256": "f54026cf0d328d02f6d5de821c1f998742b4d3c7dde755bdd30ffa9a6b708cd8"
+    },
+    {
+      "relative_path": "H1_DOWNLOAD_RECORD_01.json",
+      "bytes": 1065,
+      "sha256": "411c5e9fabfc903f7cf1172ec701e087174e59e83ad8b5582f3ff61c24415548"
+    },
+    {
+      "relative_path": "H1_DOWNLOAD_USER_TRANSCRIPT_01.txt",
+      "bytes": 415,
+      "sha256": "f857abe879b383b87050989ad221cbe66e4cbd2571856ad76b77abd1e73f1610"
+    },
+    {
+      "relative_path": "H1_PRESTART_QUERY_RECORD_01.json",
+      "bytes": 678,
+      "sha256": "d188c81293a4a3ed70f9d8a140a62a31113c5454d124e5e9a5402ca3d168986d"
+    },
+    {
+      "relative_path": "H1_PRESTART_QUERY_USER_TRANSCRIPT_01.txt",
+      "bytes": 302,
+      "sha256": "a1f6d3e1ccc04214399493fbe211ef78b89c8df30682e46709088396714c2c99"
+    },
+    {
+      "relative_path": "H1_START_FIRST_FRAME_SUMMARY_01.json",
+      "bytes": 2561,
+      "sha256": "11a579b3e9502fda817900f436a3c4092a505c9e687875d4e8028295bd6d41ab"
+    },
+    {
+      "relative_path": "RESTART_RECORD_01.json",
+      "bytes": 785,
+      "sha256": "fbff52d8d20239b18c9a01c7d30d1a6dd9159d6034cbef66ce39a575ff7869f6"
+    },
+    {
+      "relative_path": "RESTART_USER_TRANSCRIPT_01.txt",
+      "bytes": 220,
+      "sha256": "54bb9e972885559496b6b6d2a98b67a249d8ad04e425c9d9b05265bbbcdfb999"
+    },
+    {
+      "relative_path": "STOP_POOLS_AND_H0_RESTART_PREP_RECORD_01.json",
+      "bytes": 723,
+      "sha256": "7f2980084c7c9659d422a2a06996e12c3e10b14cc106d6542907dd32a5f52cb5"
+    },
+    {
+      "relative_path": "STOP_POOLS_AND_H0_RESTART_PREP_USER_TRANSCRIPT_01.txt",
+      "bytes": 188,
+      "sha256": "20d1372a5aaf6a3d86494fbe0e1d399a4387845f964fb6158d294986538726e5"
+    },
+    {
+      "relative_path": "STOP_RECORD_01.json",
+      "bytes": 678,
+      "sha256": "35238bb95d0f6be8f98c1578a03744d9559343f61b51430199c4ae5fce2d01ac"
+    },
+    {
+      "relative_path": "STOP_USER_TRANSCRIPT_01.txt",
+      "bytes": 116,
+      "sha256": "90e7fda0f9db45653c58a3746decb8a6c7b64a2163a9b79b3fb2b8552f5c6806"
+    }
+  ],
+  "retention_checks": {
+    "original_pcaps": {
+      "present": true,
+      "files": [
+        "H1_01/H1_FIRST_FRAME_01.pcapng",
+        "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.pcapng"
+      ]
+    },
+    "received_jpegs": {
+      "present": true,
+      "files": [
+        "H1_01/H1_FIRST_FRAME_01.jpg",
+        "H1_AFTER_RESTART_01/AFTER_RESTART_FIRST_FRAME_01.jpg"
+      ]
+    },
+    "independently_reassembled_jpegs": {
+      "present": true,
+      "files": [
+        "H1_01/H1_PCAP_FIRST_01.jpg",
+        "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_FIRST_01.jpg"
+      ]
+    },
+    "independent_reassembly_reports": {
+      "present": true,
+      "files": [
+        "H1_01/H1_PCAP_REASSEMBLY_01.json",
+        "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_REASSEMBLY_01.json"
+      ]
+    },
+    "original_inconsistent_reading": {
+      "present": true,
+      "files": [
+        "H1_CONTROL_RECORD_01.json",
+        "H1_CONTROL_USER_TRANSCRIPT_01.txt"
+      ]
+    },
+    "later_control_confirmation": {
+      "present": true,
+      "files": [
+        "H1_CONTROL_RECORD_02.json",
+        "H1_CONTROL_USER_TRANSCRIPT_02.txt"
+      ]
+    },
+    "first_dll_failure_and_later_download": {
+      "present": true,
+      "files": [
+        "H1_DOWNLOAD_RECORD_01.json",
+        "H1_DOWNLOAD_USER_TRANSCRIPT_01.txt"
+      ]
+    },
+    "accidental_reset": {
+      "present": true,
+      "files": [
+        "ACCIDENTAL_RESET_RECORD_01.json"
+      ]
+    }
+  },
+  "existing_sidecar_integrity_comparisons": [
+    {
+      "report": "H1_01/H1_PCAP_REASSEMBLY_01.json",
+      "existing_report_status": "PASS",
+      "pcap_sha_matches_existing_before_and_after_report": true,
+      "pcap_bytes_match_existing_report": true,
+      "live_and_saved_reassembly_jpeg_sha_match": true,
+      "jpeg_sha_matches_existing_report": true,
+      "check_scope": "File hash/size comparison only; no new packet replay, decoder or hardware test."
+    },
+    {
+      "report": "H1_AFTER_RESTART_01/AFTER_RESTART_PCAP_REASSEMBLY_01.json",
+      "existing_report_status": "PASS",
+      "pcap_sha_matches_existing_before_and_after_report": true,
+      "pcap_bytes_match_existing_report": true,
+      "live_and_saved_reassembly_jpeg_sha_match": true,
+      "jpeg_sha_matches_existing_report": true,
+      "check_scope": "File hash/size comparison only; no new packet replay, decoder or hardware test."
+    }
+  ],
+  "optional_frozen_input_hash_checks": [
+    {
+      "kind": "PC_TOOL",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\Tests\\Ethernet\\UdpVideo\\Acceptance\\acceptance_peer.py",
+      "expected_sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+      "actual_sha256": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+      "match": true
+    },
+    {
+      "kind": "PC_TOOL",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\Tests\\Ethernet\\UdpVideo\\udp_video_receiver.py",
+      "expected_sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+      "actual_sha256": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd",
+      "match": true
+    },
+    {
+      "kind": "FROZEN_AXF",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_busy_fix_build_20261204_01\\artifacts\\h7_udp_acceptance_busy_fix_cm7.axf",
+      "expected_sha256": "310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359",
+      "actual_sha256": "310fa6cd0ccf2e1b45dd34e01ddd2ac67c0dbe321af813e0775c799cacce3359",
+      "match": true,
+      "flash_readback": "NOT_RUN; file identity only"
+    }
+  ],
+  "acceptance_limits": {
+    "final_stop_revision7": "NOT_RUN_OR_NOT_OBSERVED_BEFORE_RESET",
+    "post_reset_zero_values": "Cannot prove orderly STOP or retirement of the previous session.",
+    "new_hardware_test": "NOT_RUN_BY_THIS_INVENTORY",
+    "h2_100frames": "NOT_RUN",
+    "hardware_25fps": "NOT_PROVEN",
+    "board_operations": false,
+    "packet_replay_or_decode_rerun": false,
+    "git_commit_or_push": false
+  },
+  "preservation": "Existing files were read and hashed only. Every original hash and the complete file set were rechecked before writing this new inventory. First DLL failure, inconsistent readings and accidental reset record remain unchanged."
+}

@@ -1,0 +1,6 @@
+User-provided Keil Command text; not a native debugger export.
+printf("state=%u fault=%d\n",g_udp_acceptance_status.state,g_udp_acceptance_status.first_fault)
+state=4 fault=0
+printf("flags=%X ip=%08X\n",g_network_status.flags,g_network_status.address.ip.addr)
+flags=13 ip=0232A8C0printf("ok=%u r=%d\n",g_udp_acceptance_status.accepted_revision,g_udp_acceptance_status.command_result)
+ok=1 r=0

@@ -1,0 +1,24 @@
+{
+  "evidence_type": "USER_PROVIDED_SUMMARIZED_KEIL_READINGS",
+  "stop_pools": {
+    "status": "PASS_SAMPLED_ZERO_BASELINE",
+    "tcp_pcb_used": 0,
+    "tcp_seg_used": 0,
+    "pbuf_used": 0,
+    "heap_used": 0
+  },
+  "h0_start_revision_4": {
+    "status": "PASS_SAMPLED_NETWORK_READY",
+    "state": 4,
+    "first_fault": 0,
+    "accepted_revision": 4,
+    "command_result": 0,
+    "network_flags_hex": "13",
+    "board_ip_hex_little_endian": "0232A8C0",
+    "board_ip": "192.168.50.2"
+  },
+  "restart_operation_4": "NOT_RUN",
+  "camera_stream_after_restart": "NOT_RUN",
+  "transcript_sha256": "20d1372a5aaf6a3d86494fbe0e1d399a4387845f964fb6158d294986538726e5",
+  "assistant_board_operations": false
+}

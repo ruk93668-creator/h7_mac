@@ -1,0 +1,55 @@
+{
+  "candidate_sha": "15cfc755967809430b4d7c5077b4df146b4b9845",
+  "scope": "First complete JPEG after H0_READY RESTART, before separate Camera START rev6",
+  "planned_command": {
+    "operation": 2,
+    "revision": 6
+  },
+  "source_sha256": {
+    "Tests\\Ethernet\\UdpVideo\\Acceptance\\acceptance_peer.py": "62a382f0cd65520f67b57d0ceb7e8a6be0ec24e0b17bdcd473f161058e28b08d",
+    "Tests\\Ethernet\\UdpVideo\\udp_video_receiver.py": "43b3ad78f02d97530fb6d5f381819bfe99d400bbb8100a8b93f59546b60a4edd"
+  },
+  "processes": [
+    {
+      "role": "capture",
+      "pid": 144048,
+      "argv": [
+        "C:\\Program Files\\Wireshark\\dumpcap.exe",
+        "-i",
+        "\\Device\\NPF_{49A4CFA7-7C47-4688-B99F-FAFE3E0A79FC}",
+        "-f",
+        "arp or (ip and host 192.168.50.2)",
+        "-s",
+        "0",
+        "-a",
+        "duration:180",
+        "-c",
+        "1600",
+        "-w",
+        "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.pcapng"
+      ],
+      "stdout": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\capture_stdout_01.log",
+      "stderr": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\capture_stderr_01.log",
+      "exit_after_startup": null
+    },
+    {
+      "role": "receiver",
+      "pid": 156836,
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204\\Tests\\Ethernet\\UdpVideo\\Acceptance\\acceptance_peer.py",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_RESULT_01.json",
+        "--jpeg",
+        "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\AFTER_RESTART_FIRST_FRAME_01.jpg",
+        "--timeout",
+        "180"
+      ],
+      "stdout": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\receiver_stdout_01.log",
+      "stderr": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_BUSY_FIX_RETEST_20261204_01\\H1_AFTER_RESTART_01\\receiver_stderr_01.log",
+      "exit_after_startup": null
+    }
+  ],
+  "assistant_board_operations": false
+}

@@ -1,0 +1,12 @@
+{
+  "evidence_type": "USER_UNCERTAIN_OPERATION_RECOLLECTION",
+  "user_text": "可能之前我重复发布了op=4 rev=3",
+  "operation": 4,
+  "revision": 3,
+  "certainty": "POSSIBLE_NOT_CONFIRMED",
+  "exact_timing": "NOT_PROVEN",
+  "session_of_occurrence": "NOT_CONFIRMED",
+  "interpretation": "op4 is RESTART. Same observed revision is ignored; backwards/replayed revisions can be rejected. This alone does not prove the cause of admitted STOP rev4 remaining STREAMING.",
+  "next_diagnostic": "Read Control/Network heartbeat and uwTick twice while running, then state/fault. No target function calls or private writes.",
+  "assistant_board_operations": false
+}

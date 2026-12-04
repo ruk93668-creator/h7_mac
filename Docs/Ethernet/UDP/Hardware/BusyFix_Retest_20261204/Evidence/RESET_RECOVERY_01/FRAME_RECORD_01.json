@@ -1,0 +1,38 @@
+{
+  "status": "PASS_PC_FIRST_FRAME_AFTER_FRESH_SESSION_RESTART",
+  "receiver_result": {
+    "status": "PASS",
+    "scope": "first_complete_received_jpeg",
+    "local_ip": "192.168.50.10",
+    "board_ip": "192.168.50.2",
+    "port": 5600,
+    "strict_single_wire_frame": false,
+    "frame_id": 1,
+    "timestamp_ms": 328467,
+    "length": 10877,
+    "crc32": "a84e4b1d",
+    "sha256": "d9e5ce198bfabca27c7629b5b027bee6f69b8bf7be279d7015930304aac3df2d",
+    "decoded_width": 320,
+    "decoded_height": 240,
+    "elapsed_seconds": 42.59299999999348,
+    "receiver": {
+      "datagrams_received": 8,
+      "invalid_datagrams": 0,
+      "foreign_datagrams": 0,
+      "duplicate_fragments": 0,
+      "retired_fragments": 0,
+      "conflicting_frames": 0,
+      "crc_errors": 0,
+      "timed_out_frames": 0,
+      "evicted_frames": 0,
+      "completed_frames": 1,
+      "completed_bytes": 10877
+    }
+  },
+  "pcap_reassembly": "PENDING_SEPARATE_REPORT",
+  "final_stop_revision4": "NOT_RUN",
+  "reset_boundary": "Previous pre-reset STOP rev7 remains NOT_OBSERVED",
+  "wait_time_interpretation": "Receiver elapsed includes manual publication and F5; not latency",
+  "h2_100frames": "NOT_RUN",
+  "hardware_25fps": "NOT_PROVEN"
+}

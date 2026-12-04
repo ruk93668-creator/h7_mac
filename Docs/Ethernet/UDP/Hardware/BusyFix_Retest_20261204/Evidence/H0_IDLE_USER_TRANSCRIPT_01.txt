@@ -1,0 +1,8 @@
+User-provided Keil Command text; not a native debugger log export.
+Load "D:\32\STM32H7\h7_mac_wk\output\udp_busy_fix_build_20261204_01\artifacts\h7_udp_acceptance_busy_fix_cm7.axf"
+printf("state=%u fault=%d\n",g_udp_acceptance_status.state,g_udp_acceptance_status.first_fault)
+state=0 fault=0
+printf("beat=%u\n",g_udp_acceptance_status.heartbeat)
+beat=156
+printf("beat=%u\n",g_udp_acceptance_status.heartbeat)
+beat=223

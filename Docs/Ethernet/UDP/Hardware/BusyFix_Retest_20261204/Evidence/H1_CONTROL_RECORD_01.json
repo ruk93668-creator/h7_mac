@@ -1,0 +1,24 @@
+{
+  "status": "NEEDS_CURRENT_READ_CONFIRMATION",
+  "evidence_type": "USER_PROVIDED_KEIL_COMMAND_TEXT",
+  "reads_in_supplied_order": [
+    {
+      "accepted_revision": 1,
+      "command_result": 0
+    },
+    {
+      "foreground_revision": 0,
+      "foreground_state": 0
+    },
+    {
+      "state": 6,
+      "first_fault": 0
+    }
+  ],
+  "temporal_consistency": "NOT_PROVEN; no per-read timestamps or F5/publication boundary supplied",
+  "cause": "NOT_PROVEN",
+  "transcript_sha256": "01c9963c2feddd2aa5472aeca63f414d440e084cfc9311e4f2214ee5e5426958",
+  "video_result": "PASS_FIRST_COMPLETE_FRAME_FROM_PC_TOOL",
+  "busy_fix_verdict": "NOT_YET_PROVEN_FROM_THIS_CONTROL_SAMPLE",
+  "assistant_board_operations": false
+}
