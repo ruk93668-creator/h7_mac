@@ -1,0 +1,22 @@
+Evidence type: transcription from the user message, paths normalized; not a native exported debugger log.
+Project: h7_mac_udp_acceptance
+Compiler: V5.06 update7 build960, D:\32\ARM\ARMCC\Bin
+Target: U1C_UDP_Acceptance_CM7
+Output: D:\32\STM32H7\h7_mac_wk\output\udp_25fps_build_20261203_02\artifacts\h7_udp_acceptance_cm7.axf
+Duplicate object-name notes were reported for main, stm32h7xx_it, stm32h7xx_hal_msp, app_main, framework_init, framework_runtime, framework_event, ipc_service, device, ipc_platform and platform_time.
+assembling startup_stm32h747xx_CM7.s...
+compiling main.c...
+linking...
+Program Size: Code=218282 RO-data=6466 RW-data=1668 ZI-data=237008
+FromELF: creating hex file...
+Project build/rebuild aborted.
+Build Time Elapsed: 00:00:06
+Load: the25FPSoutputAXFabove
+Internal DLL Error
+Error: Flash Download failed - Target DLL has been cancelled
+Flash Load finished at12:09:09
+Load: the25FPSoutputAXFabove
+Erase Done.
+Programming Done.
+Verify OK.
+Flash Load finished at12:09:41

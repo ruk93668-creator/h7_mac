@@ -1,0 +1,29 @@
+{
+  "status": "FAIL_WRONG_IMAGE",
+  "evidence_source": "User download transcript plus read-only host project/hash checks",
+  "candidate_hardware_acceptance": "NOT_RUN",
+  "user_reported_old_image_flash_verify": "Verify OK",
+  "independent_flash_readback": "NOT_RUN",
+  "reason": "Both Load paths select the frozen A3 image, not the25FPS candidate. Current Keil window title also points to the old A3 project.",
+  "projects": [
+    {
+      "project": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\source\\MDK-ARM\\h7_mac_udp_acceptance.uvprojx",
+      "target": "U1C_UDP_Acceptance_CM7",
+      "output_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\",
+      "output_name": "h7_udp_acceptance_cm7",
+      "axf": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\h7_udp_acceptance_cm7.axf",
+      "axf_sha256": "087feb7ade0af696a256fff9bdff4c5f2a558c32e683cbf24cdab897f661493d"
+    },
+    {
+      "project": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\MDK-ARM\\h7_mac_udp_acceptance.uvprojx",
+      "target": "U1C_UDP_Acceptance_CM7",
+      "output_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\",
+      "output_name": "h7_udp_acceptance_cm7",
+      "axf": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.axf",
+      "axf_sha256": "af9d63219814961cd19ee1bdfe431b63c10312f74d4e80e2a07784500b1b8d19"
+    }
+  ],
+  "production_modified": false,
+  "firmware_rebuilt": false,
+  "assistant_hardware_operations": false
+}

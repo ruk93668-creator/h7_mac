@@ -1,0 +1,23 @@
+{
+  "phase": "H0_IN_PROGRESS",
+  "artifact_identity": "CURRENT_AXF_RELINKED; not the frozen whole-file AXF hash",
+  "flash_load_data": "PASS_EQUIVALENT_TO_APPROVED_HEX",
+  "current_axf_sha256": "f6bc2b33a145cd1e47434260bfc634508176d93f411b353671988faf82285afd",
+  "approved_hex_sha256": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094",
+  "load_bytes": 225336,
+  "elf_entry": "0x08000299",
+  "missing_extra_different_bytes": [
+    0,
+    0,
+    0
+  ],
+  "manual_rebuild": "ABORTED; not labeled full rebuild PASS",
+  "first_download": "FAIL_DLL; preserved",
+  "second_download": "USER_REPORTED_VERIFY_OK12:09:41",
+  "independent_board_readback": "NOT_RUN",
+  "axf_file_hash_change_reason": "NOT_PROVEN",
+  "source_six_files": "MATCH_GIT7827896",
+  "old_A3_image": "UNCHANGED087feb7",
+  "next_step": "User run target normally; observe IDLE, heartbeat and first_fault; no network or stream command yet",
+  "whole_H0_result": "NOT_COMPLETE"
+}

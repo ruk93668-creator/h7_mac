@@ -1,0 +1,25 @@
+{
+  "status": "FLASH_LOAD_BYTES_EQUIVALENT",
+  "fromelf_command": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\fromelf.exe",
+    "--i32combined",
+    "--output",
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_25FPS_H0_20261204_01\\reflash_02\\CURRENT_AXF_EXTRACTED.hex",
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\UDP_25FPS_H0_20261204_01\\reflash_02\\h7_udp_acceptance_cm7.axf"
+  ],
+  "exit": 0,
+  "current_axf_sha256": "f6bc2b33a145cd1e47434260bfc634508176d93f411b353671988faf82285afd",
+  "approved_axf_sha256": "af9d63219814961cd19ee1bdfe431b63c10312f74d4e80e2a07784500b1b8d19",
+  "axf_file_hash_equal": false,
+  "reference_hex_sha256": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094",
+  "extracted_hex_sha256": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094",
+  "address_byte_pairs": 225336,
+  "first_flash_address": "0x8000000",
+  "last_flash_address": "0x8037037",
+  "entry_records_equal": true,
+  "all_programmed_address_bytes_equal": true,
+  "canonical_address_byte_sha256": "488a35c3a2801e032ecf56585bfeef1495056b1c01904eefa23a0ea286ac4223",
+  "board_readback": "NOT_RUN",
+  "flash_verify": "UserreportedVerifyOK12:09:41",
+  "note": "DifferentAXFfileidentitynotrelabeledasfrozenAXF. FreshlyextractedloadbytesmatchthefrozenapprovedHEXexactly; noassumptionaboutdebugmetadatareason."
+}

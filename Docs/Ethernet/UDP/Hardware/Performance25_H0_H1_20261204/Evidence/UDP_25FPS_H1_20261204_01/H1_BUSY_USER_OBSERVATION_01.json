@@ -1,0 +1,14 @@
+{
+  "evidence_source": "User Keil printf transcript",
+  "controller_state": 4,
+  "command_result": -5,
+  "intended_command_operation": 2,
+  "intended_revision": 2,
+  "interpretation": "SYS_ERR_BUSY; ordinary STREAM_START not admitted; Camera START not proven",
+  "H1": "BLOCKED_CONTROLLER_BUSY",
+  "UDP_video_data_path": "NOT_RUN",
+  "revision_replay": "NOT_ALLOWED_CONSUMED_REVISION",
+  "private_pending_modified": false,
+  "board_reset_or_stop_by_assistant": false,
+  "next_action": "Preserve state; no breakpoint/pending workaround; controller software fix and review required"
+}

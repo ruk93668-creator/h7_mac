@@ -1,0 +1,52 @@
+{
+  "status": "H0_SAMPLED_CHECKS_PASS__H1_BLOCKED_CONTROLLER_BUSY",
+  "review_status": "READY_FOR_REVIEW",
+  "software_delivery_commit": "dcdf1e60fa6ee69c6a7b3319dcfdb7906af69545",
+  "production_code_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "hardware_artifact": "CurrentAXFf6bc... full225336-byteFlashload equivalent to approvedHEXec254...; wholeAXFaf9 hash no longer matches after user relink",
+  "H0": {
+    "status": "PASS_SAMPLED_BASELINE_GATES",
+    "state": 4,
+    "first_fault": 0,
+    "flags_hex": "0x13",
+    "ip": "192.168.50.2",
+    "dcache": 1,
+    "memory_valid": 1,
+    "mac": 2,
+    "udp_pcbs": 1,
+    "mdio_stage": 0,
+    "mdio_timeouts": 0,
+    "dma_errors": 0,
+    "mac_errors": 0,
+    "ping": "4/4",
+    "pcap03": "4echoRequests+4matchingReplies+2ARP",
+    "full_raw_mpu_snapshot": "NOT_RUN",
+    "independent_board_flash_readback": "NOT_RUN",
+    "heartbeat": "Onlysample71reported; state transitions0→4→9 demonstrate progress, no numeric growth fabricated"
+  },
+  "H1": {
+    "status": "BLOCKED_CONTROLLER_BUSY",
+    "state": 4,
+    "command_result": -5,
+    "intended_operation": 2,
+    "intended_revision": 2,
+    "receiver": "RawFAILtimeout180.047s;0datagrams;0frames;preserved",
+    "pcap": "9ARP;0UDP",
+    "video_data_path": "NOT_RUN_NO_ADMITTED_CAMERA_START",
+    "25fps": "NOT_RUN"
+  },
+  "cleanup": {
+    "status": "PASS_SAMPLED_NORMAL_STOP",
+    "state": 9,
+    "result": 0,
+    "mac": 1,
+    "udp_pcbs": 0,
+    "other_pool_counters": "NOT_SAMPLED",
+    "H5_acceptance": "NOT_RUN"
+  },
+  "H2_H3_H4_H5": "NOT_RUN",
+  "assistant_board_debug_or_flash_operations": false,
+  "source_changes": false,
+  "private_pending_modified": false,
+  "next_step": "Independent acceptance-controller remediation, real software regressions and review; no further hardware video acceptance before fixing BUSY"
+}

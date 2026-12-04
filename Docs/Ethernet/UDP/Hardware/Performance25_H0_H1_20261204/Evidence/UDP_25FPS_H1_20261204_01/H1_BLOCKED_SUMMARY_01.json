@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED_CONTROLLER_BUSY",
+  "controller_state": 4,
+  "command_result": -5,
+  "H1_frame_transfer": "NOT_RUN_NO_ACCEPTED_START",
+  "PC_helpers": "Stopped only owned current H1 processes",
+  "receiver_result_json_exists": true,
+  "capture_bytes": 1212,
+  "capture_sha256": "e194e07a13e11c8253c96f478ed5b1c32d7d3e67e8f1905642cdc8eca9ea1ab6",
+  "capture_parse_exit": 0,
+  "capture_usable": true,
+  "capture_scope": "Aborted attempt; do not infer packet loss or CRC success from an empty/incomplete file",
+  "debugger_or_board_actions_by_assistant": false,
+  "private_pending_modified": false,
+  "next": "User normal STOP cleanup then separate acceptance-controller remediation and software review"
+}
