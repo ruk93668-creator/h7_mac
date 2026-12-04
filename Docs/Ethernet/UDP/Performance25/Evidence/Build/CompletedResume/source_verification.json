@@ -1,0 +1,8 @@
+{
+  "source_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "expected_count": 2170,
+  "mismatches": [],
+  "status": "PASS",
+  "hardware": "NOT_RUN",
+  "note": "Fresh snapshot avoids overwriting interrupted e42 logs; original generated acceptance XML and interrupted RTE are reconstructed ONLY in this new snapshot from exact committed bytes."
+}

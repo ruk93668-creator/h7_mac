@@ -1,0 +1,16 @@
+{
+  "baseline": "12f57ddc0f9cfac440de890ff7a78bde4f2417cf",
+  "status": "EXPECTED_FAIL",
+  "test_scenario": 305,
+  "compat_calls": 0,
+  "effective_source_sha256": {
+    "CM7/ApplicationV3/Services/Camera/camera_service.c": "c2894a77b0864e5bb24c05ed4c92cb7ff25bc3baf05a890f035f448884b6c916",
+    "CM7/ApplicationV3/Services/Network/network_frames.c": "1ffd13bd38efe78dde75d673709d875624a1fcbb47711dd7aa63727217450840",
+    "CM7/ApplicationV3/Services/Network/network_frames.h": "577be659bf67bd2704362c6547b18fdf3ab93a601f0dbb69630d1187227d677b",
+    "CM7/ApplicationV3/Services/Network/network_service.c": "0d300dfe965d2fb36a4a8505dc4e461017c70df4cc97b16a7bf096d5351103df",
+    "CM7/Service/Ethernet/eth_udp_video.c": "b53f740d5a049acb744f199a9e975afc75b760d6ad234263978db3d974794dbb",
+    "CM7/Service/Ethernet/eth_udp_video.h": "f7bdc2860637c452fe97bbba1d80db239a74070288c5f77d965d3438ecc5d38a"
+  },
+  "scope": "Baseline production code with the same event/returned-deadline scheduler. New APIs linked only for unreachable other scenarios; compatibility call counter must remain zero. The raw runner source list names current files; compile command log and this effective source map identify overridden baseline files.",
+  "hardware": "NOT_RUN"
+}

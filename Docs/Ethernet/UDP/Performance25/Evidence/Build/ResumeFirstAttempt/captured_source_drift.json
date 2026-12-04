@@ -1,0 +1,20 @@
+{
+  "source_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "scope": "Old interrupted snapshot read-only state; not an overall source_stable PASS",
+  "drift": [
+    {
+      "path": "MDK-ARM/RTE/_h7_mac_CM7/RTE_Components.h",
+      "expected_sha256": "6681d5f7c1dc8b3eb7821a2a087dda3d8205e064043957ba6f538a398c0d3079",
+      "actual_sha256": "0e4f69cf9d4bbac5027e7edf287b4232e96b65ba13815608fdd4b7f195efb508",
+      "classification": "INTERRUPTED_RTE_ENVIRONMENT"
+    },
+    {
+      "path": "MDK-ARM/h7_mac_udp_acceptance.uvprojx",
+      "expected_sha256": "13cff76bc1d586cea8692d9c7465bd94c284e3cb657b67a1b11c4acadc96c69a",
+      "actual_sha256": "cc8c824b69533a5297e6295a6da2f4e3533ffa6c082b358874443b1038771939",
+      "classification": "GENERATED_ACCEPTANCE_PROJECT"
+    }
+  ],
+  "unexpected_drift": 0,
+  "original_files_modified": false
+}

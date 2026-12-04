@@ -1,0 +1,315 @@
+{
+  "head": "78278968afafe881f8bda2584c490206ef9a191a",
+  "source_manifest": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\input_manifest.json",
+  "exit": 0,
+  "errors": 0,
+  "warnings": 0,
+  "source_stable": true,
+  "fresh_artifacts": true,
+  "generated_project_sha256": "cc8c824b69533a5297e6295a6da2f4e3533ffa6c082b358874443b1038771939",
+  "map": {
+    "regions": {
+      "ER_IROM1": {
+        "base": 134217728,
+        "size": 224576,
+        "max": 1048576
+      },
+      "ER_FW_INIT": {
+        "base": 134442304,
+        "size": 168,
+        "max": 4294967295
+      },
+      "ER_DEVICE_EXPORT": {
+        "base": 134442472,
+        "size": 4,
+        "max": 4294967295
+      },
+      "RW_IRAM1": {
+        "base": 536870912,
+        "size": 88328,
+        "max": 131008
+      },
+      "RW_ETH_MDIO_FAULT": {
+        "base": 537001920,
+        "size": 44,
+        "max": 64
+      },
+      "RW_SDMMC_DMA": {
+        "base": 603979776,
+        "size": 32768,
+        "max": 32768
+      },
+      "RW_ETHERNET_CPU": {
+        "base": 604045312,
+        "size": 43232,
+        "max": 65536
+      },
+      "RW_NETWORK_JPEG": {
+        "base": 604110848,
+        "size": 61440,
+        "max": 61440
+      },
+      "RW_ETHERNET_DMA": {
+        "base": 604471296,
+        "size": 12544,
+        "max": 32768
+      },
+      "RW_SHARED": {
+        "base": 939524096,
+        "size": 320,
+        "max": 4096
+      }
+    },
+    "stacks": {
+      "s_camera_stack": {
+        "address": 536872200,
+        "bytes": 6144
+      },
+      "s_usb_stack": {
+        "address": 536878344,
+        "bytes": 8192
+      },
+      "s_storage_stack": {
+        "address": 536886536,
+        "bytes": 8192
+      },
+      "s_network_stack": {
+        "address": 536894728,
+        "bytes": 8192
+      },
+      "s_ipc_stack": {
+        "address": 536913232,
+        "bytes": 2048
+      },
+      "s_control_stack": {
+        "address": 536915304,
+        "bytes": 3072
+      },
+      "s_task_controls": {
+        "address": 536918376,
+        "bytes": 456
+      },
+      "s_idle_stack": {
+        "address": 536948064,
+        "bytes": 1024
+      },
+      "s_udp_acceptance_control_stack": {
+        "address": 536951168,
+        "bytes": 3072
+      }
+    },
+    "control_creators": [
+      [
+        "0x08008881",
+        "acceptance_control_tasks.o(i.ControlTask_Create)"
+      ]
+    ],
+    "jpeg_exact_61440_at_axi": true,
+    "fixed_layout_valid": true,
+    "single_acceptance_control_creator": true
+  },
+  "baseline_map": {
+    "regions": {
+      "ER_IROM1": {
+        "base": 134217728,
+        "size": 224176,
+        "max": 1048576
+      },
+      "ER_FW_INIT": {
+        "base": 134441904,
+        "size": 168,
+        "max": 4294967295
+      },
+      "ER_DEVICE_EXPORT": {
+        "base": 134442072,
+        "size": 4,
+        "max": 4294967295
+      },
+      "RW_IRAM1": {
+        "base": 536870912,
+        "size": 88328,
+        "max": 131008
+      },
+      "RW_ETH_MDIO_FAULT": {
+        "base": 537001920,
+        "size": 44,
+        "max": 64
+      },
+      "RW_SDMMC_DMA": {
+        "base": 603979776,
+        "size": 32768,
+        "max": 32768
+      },
+      "RW_ETHERNET_CPU": {
+        "base": 604045312,
+        "size": 43232,
+        "max": 65536
+      },
+      "RW_NETWORK_JPEG": {
+        "base": 604110848,
+        "size": 61440,
+        "max": 61440
+      },
+      "RW_ETHERNET_DMA": {
+        "base": 604471296,
+        "size": 12544,
+        "max": 32768
+      },
+      "RW_SHARED": {
+        "base": 939524096,
+        "size": 320,
+        "max": 4096
+      }
+    },
+    "stacks": {
+      "s_camera_stack": {
+        "address": 536872200,
+        "bytes": 6144
+      },
+      "s_usb_stack": {
+        "address": 536878344,
+        "bytes": 8192
+      },
+      "s_storage_stack": {
+        "address": 536886536,
+        "bytes": 8192
+      },
+      "s_network_stack": {
+        "address": 536894728,
+        "bytes": 8192
+      },
+      "s_ipc_stack": {
+        "address": 536913224,
+        "bytes": 2048
+      },
+      "s_control_stack": {
+        "address": 536915296,
+        "bytes": 3072
+      },
+      "s_task_controls": {
+        "address": 536918368,
+        "bytes": 456
+      },
+      "s_idle_stack": {
+        "address": 536948064,
+        "bytes": 1024
+      },
+      "s_udp_acceptance_control_stack": {
+        "address": 536951168,
+        "bytes": 3072
+      }
+    },
+    "control_creators": [
+      [
+        "0x0800880d",
+        "acceptance_control_tasks.o(i.ControlTask_Create)"
+      ]
+    ],
+    "jpeg_exact_61440_at_axi": true,
+    "fixed_layout_valid": true,
+    "single_acceptance_control_creator": true
+  },
+  "callgraph": {
+    "functions": {
+      "AppV3_NetworkAdvance": {
+        "local_stack_bytes": 56,
+        "max_depth_text": "1320 + Unknown Stack Size",
+        "call_chain": "AppV3_NetworkAdvance ⇒ NetworkService_HttpPoll ⇒ eth_http_poll ⇒ EthHttp_Request ⇒ EthHttp_Respond ⇒ EthHttp_Abort ⇒ eth_tcp_abort ⇒ EthTcp_Abort ⇒ tcp_abort ⇒ tcp_abandon ⇒ tcp_pcb_remove ⇒ tcp_output ⇒ tcp_send_empty_ack ⇒ tcp_output_control_segment ⇒ tcp_output_control_segment_netif ⇒ ip4_output_if ⇒ ip4_output_if_src ⇒ pbuf_add_header ⇒ pbuf_add_header_impl ⇒ eth_lwip_assert"
+      },
+      "NetworkService_Observe": {
+        "local_stack_bytes": 16,
+        "max_depth_text": "56",
+        "call_chain": "NetworkService_Observe ⇒ eth_transport_get_statistics ⇒ eth_tcp_get_statistics ⇒ eth_execution_allowed"
+      },
+      "CameraFrame_AdvanceSlot": {
+        "local_stack_bytes": 32,
+        "max_depth_text": "172",
+        "call_chain": "CameraFrame_AdvanceSlot ⇒ CameraFrame_Acquire ⇒ CameraCapture_StreamAcquire ⇒ CameraStream_Acquire ⇒ CameraStream_OwnershipValid"
+      },
+      "eth_udp_video_poll": {
+        "local_stack_bytes": 24,
+        "max_depth_text": "304",
+        "call_chain": "eth_udp_video_poll ⇒ eth_udp_tx_send ⇒ EthUdpTx_Submit ⇒ udp_sendto_if ⇒ udp_sendto_if_src ⇒ pbuf_alloc ⇒ pbuf_free ⇒ mem_free ⇒ plug_holes ⇒ eth_lwip_assert"
+      },
+      "NetworkFrames_RequestNext": {
+        "local_stack_bytes": 8,
+        "max_depth_text": "288",
+        "call_chain": "NetworkFrames_RequestNext ⇒ NetworkFrames_SubmitRequest ⇒ App_MessagesSend ⇒ AppV3Queue_Put ⇒ QueuePool_TaskTransfer ⇒ xQueueGenericSend ⇒ vTaskPlaceOnEventList ⇒ prvAddCurrentTaskToDelayedList ⇒ vListInsert"
+      }
+    },
+    "reported_maximum_bytes": 1320,
+    "complete_task_stack_bound": false,
+    "limitations": "Linker callgraph contains Unknown/function-pointer paths; hardware stack watermark NOT_RUN"
+  },
+  "baseline_callgraph": {
+    "functions": {
+      "AppV3_NetworkAdvance": {
+        "local_stack_bytes": 16,
+        "max_depth_text": "1280 + Unknown Stack Size",
+        "call_chain": "AppV3_NetworkAdvance ⇒ NetworkService_HttpPoll ⇒ eth_http_poll ⇒ EthHttp_Request ⇒ EthHttp_Respond ⇒ EthHttp_Abort ⇒ eth_tcp_abort ⇒ EthTcp_Abort ⇒ tcp_abort ⇒ tcp_abandon ⇒ tcp_pcb_remove ⇒ tcp_output ⇒ tcp_send_empty_ack ⇒ tcp_output_control_segment ⇒ tcp_output_control_segment_netif ⇒ ip4_output_if ⇒ ip4_output_if_src ⇒ pbuf_add_header ⇒ pbuf_add_header_impl ⇒ eth_lwip_assert"
+      },
+      "NetworkService_Observe": {
+        "local_stack_bytes": 16,
+        "max_depth_text": "56",
+        "call_chain": "NetworkService_Observe ⇒ eth_transport_get_statistics ⇒ eth_tcp_get_statistics ⇒ eth_execution_allowed"
+      },
+      "CameraFrame_AdvanceSlot": {
+        "local_stack_bytes": 24,
+        "max_depth_text": "164",
+        "call_chain": "CameraFrame_AdvanceSlot ⇒ CameraFrame_Acquire ⇒ CameraCapture_StreamAcquire ⇒ CameraStream_Acquire ⇒ CameraStream_FindReady"
+      },
+      "eth_udp_video_poll": {
+        "local_stack_bytes": 24,
+        "max_depth_text": "304",
+        "call_chain": "eth_udp_video_poll ⇒ eth_udp_tx_send ⇒ EthUdpTx_Submit ⇒ udp_sendto_if ⇒ udp_sendto_if_src ⇒ pbuf_alloc ⇒ pbuf_free ⇒ mem_free ⇒ plug_holes ⇒ eth_lwip_assert"
+      },
+      "NetworkFrames_RequestNext": null
+    },
+    "reported_maximum_bytes": 1280,
+    "complete_task_stack_bound": false,
+    "limitations": "Linker callgraph contains Unknown/function-pointer paths; hardware stack watermark NOT_RUN"
+  },
+  "stack_sizes_unchanged": true,
+  "size": {
+    "code": 218282,
+    "ro": 6466,
+    "rw": 1668,
+    "zi": 237008
+  },
+  "baseline_size": {
+    "code": 217882,
+    "ro": 6466,
+    "rw": 1668,
+    "zi": 237008
+  },
+  "artifacts": {
+    "axf": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.axf",
+      "bytes": 4099772,
+      "sha256": "af9d63219814961cd19ee1bdfe431b63c10312f74d4e80e2a07784500b1b8d19"
+    },
+    "hex": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.hex",
+      "bytes": 633866,
+      "sha256": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094"
+    },
+    "map": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.map",
+      "bytes": 1359394,
+      "sha256": "e9bb4360e43881c2f710de8bdc33f10898f2f997aeccaef9d93f609cb85ddc94"
+    }
+  },
+  "hardware": "NOT_RUN",
+  "fps25_hardware": "NOT_RUN",
+  "automatic_flash": false,
+  "controller_busy_fix": "OUT_OF_SCOPE; original controller retained byte-for-byte",
+  "size_delta_bytes": {
+    "code": 400,
+    "ro": 0,
+    "rw": 0,
+    "zi": 0
+  },
+  "flash_code_ro_delta_bytes": 400,
+  "ram_rw_zi_delta_bytes": 0,
+  "status": "PASS"
+}

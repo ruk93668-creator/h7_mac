@@ -1,0 +1,1024 @@
+{
+  "status": "READY_FOR_REVIEW",
+  "code_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "client_date": "2026-12-04",
+  "files": [
+    {
+      "path": "CM7/ApplicationV3/Services/Camera/camera_service.c",
+      "bytes": 26394,
+      "sha256": "b55995865ef280eafdd4d381594ec88a3fc02f16e326b9430717a9c4f1a04509"
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_frames.c",
+      "bytes": 11777,
+      "sha256": "32e6a3b911447357aed462b2122f8624be6aa1335affda7d826c2492e2697a37"
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_frames.h",
+      "bytes": 2752,
+      "sha256": "5c3427103cc2ccfc55d59d13073f62c8fe6467cc313e9da185f8ed7d762b92f4"
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_service.c",
+      "bytes": 31455,
+      "sha256": "6629db2a04fca7b2564b3542dd7a6c465ae63abb9c2d2b6646de209b75e77350"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_udp_video.c",
+      "bytes": 9393,
+      "sha256": "bd2d58cc00ee244c67edae11309f239fbcca9b01f46c0135cc8bcd6ee284c3af"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_udp_video.h",
+      "bytes": 3124,
+      "sha256": "22fdfb70feae3eec7c890ff3852690fb72b80176698c0949a1ae633f9dbc51d1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/BUILD_REGRESSION.md",
+      "bytes": 4726,
+      "sha256": "8b28c048e9de7998193ec1ac5b38c06313673df795acccddf6e86656174a70b5"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/DESIGN.md",
+      "bytes": 5239,
+      "sha256": "688c27b5fef02a43c561a66108ee8c67f4d2d259cac10095ecd143d99a8730e7"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/ARCHIVE_INDEX.json",
+      "bytes": 513111,
+      "sha256": "947590fdcc2b8776905389274df738ec70062473b8882000e34c2bf7b555a4a9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/ARCHIVE_INDEX.json",
+      "bytes": 20559,
+      "sha256": "fbb1ce73317940d0fadf7073cb9620b661d4a74574283e00111900cd65920936"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/Acceptance/build_command.json",
+      "bytes": 491,
+      "sha256": "2c75ea277760c37cf1da4cb3065c4c9489e071b5da4f35868f408d7bfbcb43e9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/Acceptance/build_manifest.json",
+      "bytes": 9938,
+      "sha256": "d63fd5124314dd7d0f42cc5022f1dcd78d8e546f4d5e22f182ffab04229dff14"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/Acceptance/input_manifest.json",
+      "bytes": 283808,
+      "sha256": "94e8e625ea0a7d74c4e85935be6c2ac18d9752f521997265a54b02506c20cc9b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/Acceptance/map_object_delta.json",
+      "bytes": 1641,
+      "sha256": "1b4a9d355c1a577c24a78887785af7e1791e5f529a7522f046ac16aa2482dc77"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/Acceptance/matrix_stdout.log",
+      "bytes": 475,
+      "sha256": "c3e6e782b448f9595fb2c5205d466e07fbaa1bf89ce39929b17bdcdbbfa6bbb0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/Acceptance/project_audit.json",
+      "bytes": 546581,
+      "sha256": "e4c50ce6a10476a2fcdabb80287f24d7a03050f1fd68e4aebdc766a4ec61fd03"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/Acceptance/project_effective_configuration.json",
+      "bytes": 621565,
+      "sha256": "d9f5247423e52a5401aadcda824dd19021a02542f1bf04c418b24a316de6625c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/FINAL_PRESERVATION_CHECK.json",
+      "bytes": 3258,
+      "sha256": "859b713f0d4795d8118f7cc6e073ec704d183940f35e9af2a86b464705ed1cf3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/aggregate_build_results.json",
+      "bytes": 100660,
+      "sha256": "1cf33297caa1707ffa88b5a83c69accdcfae69aff9943f539b0da089700ac527"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/commands_01.json",
+      "bytes": 395,
+      "sha256": "1dc93d17938d8ae937b2840a7b32c54e5a1df34d7f968f3cac7e10755b1e5513"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/commands_02.json",
+      "bytes": 784,
+      "sha256": "60d91ba63352efa829f020127d847511e15f3e9a00c131ae5955b72a112763cf"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/commands_03.json",
+      "bytes": 1173,
+      "sha256": "646fc989730f1d2b568139dc009148f7881a355da807b7255d12baf1dc4547b8"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/commands_04.json",
+      "bytes": 1561,
+      "sha256": "6ca6391b4882425421852da40ee845e0885b44f7549873c34be0b95a72386ed0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/commands_05.json",
+      "bytes": 1952,
+      "sha256": "b8cb39a904794062aa1ce6b866bc6dc82dd1870b6f5580e0d5ff3fb7f90d17a2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/commands_06.json",
+      "bytes": 2347,
+      "sha256": "528dd1e99f7831fb7a32288bd77d27e54dbf7d56cf7f3f0fff5e304bc40b3b4d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/commands_07.json",
+      "bytes": 2743,
+      "sha256": "c6330bb377317a48f9e7b3088d9389d5e2e1ab8919278559fe1673da0106b004"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/commands_08.json",
+      "bytes": 3257,
+      "sha256": "bc004592685bd5df028a91235dc1c18bd529387a32948e1cdac4a883dccf346e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/commands_09.json",
+      "bytes": 3796,
+      "sha256": "a991e5d4ba7bfd7755ac64a1bdeca37640fb999cc19271cce2456cec71af1d49"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/completed_targets_manifest.json",
+      "bytes": 22182,
+      "sha256": "9806b0c5051483a1f6ad725c5c7b9f942abd0974205bda2f40f8215c5ceb5372"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_build.py",
+      "bytes": 6455,
+      "sha256": "357b1ebc60dce953b314adbccf4e4653fd50361b26b7ca208f4f14ce1c6b962d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_console.log",
+      "bytes": 3267,
+      "sha256": "322e20dba1a05a75be921b36ac6640791cdea7aebc38e8ae26b0e4216bc58e8e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_results_01.json",
+      "bytes": 569,
+      "sha256": "bb78cc3597082f500cc2be38f148b5389017c51c1431ed43a11a352465a1b911"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_results_02.json",
+      "bytes": 1046,
+      "sha256": "55e41ba7f41b660ad104cf26e681d22564a9e0368b899b8c26b0598aedab65ab"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_results_03.json",
+      "bytes": 1524,
+      "sha256": "ea1b9ca9c84deb69e0d7f1076c8bd0129c51b02b7d6f545273c70591383ef955"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_results_04.json",
+      "bytes": 2003,
+      "sha256": "c204de67b2bbaca756f5fe989c2bf5540c52a0e5bb0285565596a7e757d8b16b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_results_05.json",
+      "bytes": 2488,
+      "sha256": "59ca03ac82bcd15b4f9195e6d42c3faec116fa1bf08b23ad6a8fc2dca9cd939a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_results_06.json",
+      "bytes": 2981,
+      "sha256": "68c1dbc7573efe05041862af1af947ea41eb3b2887756f6ad69040dda3f4731c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_results_07.json",
+      "bytes": 3476,
+      "sha256": "fadc37ba92d7d1c9d700edb36e02a36cc8af42b8ba16763f38eeee82ea2da412"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_results_08.json",
+      "bytes": 3861,
+      "sha256": "de28b565126e5e5df15acd3566d8db0273e0afc21896c0bde6bce04ba091f663"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/resume_results_09.json",
+      "bytes": 4248,
+      "sha256": "5c397165bee01cb5fcbb5802df9c5fd8e2cc4c501ecde940b9ae93aae5f64fce"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/CompletedResume/source_verification.json",
+      "bytes": 360,
+      "sha256": "17bd0498a396c0e1e567e859f7c94c4f2db26844a719efdeccc21abe34ef0563"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/InterruptedMatrix/build-results.json",
+      "bytes": 981,
+      "sha256": "0dc7447353bcaecb55bfc6d22bd0ab0e9be03fe62c2b1e5bad73c87467afc976"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/InterruptedMatrix/firmware_e42.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/InterruptedMatrix/source-sha256.json",
+      "bytes": 105611,
+      "sha256": "2e6bca4e4412c473a0075bcc01bc319877c944acccdf8dd9e49d538172bb92b8"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/ResumeFirstAttempt/RESUME_FAILURE.json",
+      "bytes": 984,
+      "sha256": "e76b379e27310478f7827355109132b8032b8e051a02bf61ea7d1291c39e78c4"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/ResumeFirstAttempt/additional_original_evidence_hashes.json",
+      "bytes": 1468,
+      "sha256": "0651ce34eff53598c561a6b54aeba813c98e06ccb5e35004a635ba8f708ee0f9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/ResumeFirstAttempt/captured_source_drift.json",
+      "bytes": 870,
+      "sha256": "8aadeac413d7d42b0660df6e9416f01c689236096ab3fb68c5ceed253a7340a6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/ResumeFirstAttempt/resume_build.py",
+      "bytes": 5674,
+      "sha256": "f13640363af349fa3346b27a9c93b907ef92cc77b48707abf0565988072ee2ce"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/ResumeFirstAttempt/resume_console.log",
+      "bytes": 380,
+      "sha256": "01e3eb37daa64519114cb2a8f8dcdaf82e9f96437951a93a60313130689c1afa"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/ResumeFirstAttempt/source_verification.json",
+      "bytes": 367,
+      "sha256": "15bb489f624ffc90af0811ff90a166775db84fd9d32f03c10c9fd90f75c50231"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/cm4.log",
+      "bytes": 1953,
+      "sha256": "8a237d71bcd5f738d4f37500a2d6557543851c8d9bac2c01e402f7b6483e45f2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/cm7_jpeg.log",
+      "bytes": 7413,
+      "sha256": "e79f7acd62d962f847f1abb70ffb880b91c4db6ec7feb5da69bc59209dbd44ed"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/cm7_raw.log",
+      "bytes": 7388,
+      "sha256": "bb157e67e73095a2defc9605e0b9cdcaa9b2e0bc6f093fa05144497947776347"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/firmware_e35.log",
+      "bytes": 1473,
+      "sha256": "d9f72ac8e75ff516398f28525d982d50ac929d07cfe722c5f961e16cd7bb05ba"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/firmware_e4.log",
+      "bytes": 1437,
+      "sha256": "545f261dc9acc78348cc69f120594343dd965dd094e1d3b082d82343f57457ec"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/firmware_e42.log",
+      "bytes": 1525,
+      "sha256": "e2b0a6f03ed373fba743ab695b1a8bcad5ff2f79ca04310d811d79183611577c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/firmware_e5.log",
+      "bytes": 1752,
+      "sha256": "39e122040147a14473894752ec049768e62b2481a8c57674f50c432e79d378a3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/firmware_e6.log",
+      "bytes": 1814,
+      "sha256": "09ee8442dc3d4c0d28191daa0462869227dc5db9138b22b067a159724f563875"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/firmware_e7.log",
+      "bytes": 2344,
+      "sha256": "46eb8a07eac680a5c508a5148530c7f95db2e961c4a3163393a91fe5085603a2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/firmware_e7_v1.log",
+      "bytes": 2350,
+      "sha256": "f7b72dccaca2ff8510d26a2fe73ca27cf62382d67d6eab59693577bdddcdee45"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/firmware_e7_v1_axi.log",
+      "bytes": 2358,
+      "sha256": "911185882e0dc36d4cd8c1140f547c9f398487429d1c7cab4d17b000b1693aa9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/firmware_e7_v1_qvga.log",
+      "bytes": 2360,
+      "sha256": "21ac0601b5aea8bf355f558a9bf8607b38af79dabf951d23ccc6960422bad81f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/hardware_acceptance.log",
+      "bytes": 8221,
+      "sha256": "b1ae3e5a039aae80138b8f6d038e54022b6aab0085c4f1840a3b034b5bf9ddb2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/production_network.log",
+      "bytes": 8144,
+      "sha256": "31115493f57a07ac301c238146907437519cbb0cbbdff7fb0dc79b21cddd714c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Build/TargetLogs/udp_acceptance_25fps.log",
+      "bytes": 7400,
+      "sha256": "c50fe236c03b19dcc8cdc4e733bbf20e60b3afb007da66fccad511fb58fb40aa"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Provenance/ARCHIVE_INDEX.json",
+      "bytes": 2199,
+      "sha256": "66ddc2241f3a0b201527bbb3546142d5ac46a929890604d0146cd54410b948ce"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Provenance/BASELINE_PROTECTION.json",
+      "bytes": 59826,
+      "sha256": "d22b64966a425348245b286d7f71677836cb58003fd25d8538a5165ee314f318"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Provenance/CODE_FREEZE.json",
+      "bytes": 3597,
+      "sha256": "85e5fb7307a676c5641f2593375649a455c39a7a33624e290fdc032335d3b70f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Provenance/CODE_INPUT_ASSOCIATION.json",
+      "bytes": 1525,
+      "sha256": "b870bb2ab6df41ff9f8dcc2047d3416c076b033f472c5f842319dde996324678"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Provenance/MAP_EXCERPT.json",
+      "bytes": 5621,
+      "sha256": "a9c63d408f9b04f9d6762717f2701ad06bd949b153d62e37785524be546c6ea5"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Provenance/PRODUCTION_DIFF.patch",
+      "bytes": 12369,
+      "sha256": "cf6ac3249cb57cbee3111e11e1e1081fb325af792e34affd801994de7e479950"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Provenance/SOURCE_PROTECTION_FINAL.json",
+      "bytes": 2145,
+      "sha256": "21d9446683e901ac85ab09321202c5e8a4cee7b5bd616cfe0c1f641a71c25845"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Provenance/code_commit_diff.patch",
+      "bytes": 91990,
+      "sha256": "c80ff673257041abc4db4b1fbee82f8638194e07d19dfedf152a18ca7c2eac48"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/Provenance/code_commit_diff_stat.txt",
+      "bytes": 1075,
+      "sha256": "b25e43dd82caa1a43241cf5fbe49237cfa6a973cc41198d1229063f25e8d2994"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_build_20261203_01/SNAPSHOT_FAILURE.json",
+      "bytes": 699,
+      "sha256": "9e112da9aa4c1c734052a5509c22d8c069db876162608a3533f6796b95877c33"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/acceptance_01/commands.json",
+      "bytes": 424917,
+      "sha256": "2501d290beef3c7e5cabb352a42e1368865213d1bff266048b65978bad46cbc4"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/acceptance_01/results.json",
+      "bytes": 39648,
+      "sha256": "a8c61dfc57de25a0c4730ea2381c5a1c540c081d14b99cf5fab638d9bb3c0e10"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/acceptance_02/commands.json",
+      "bytes": 424917,
+      "sha256": "110342772e4193f0dd7ba6fe5049f1b2e509bae5718d670e28e7831321c7935c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/acceptance_02/results.json",
+      "bytes": 39648,
+      "sha256": "a8c61dfc57de25a0c4730ea2381c5a1c540c081d14b99cf5fab638d9bb3c0e10"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/baseline_ready_probe_01/baseline_probe_manifest.json",
+      "bytes": 1262,
+      "sha256": "c8fc6145a59728398a301539edb48da5e6a3e3f3e404044d76b05018bc8f2fb9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/baseline_ready_probe_01/run/commands.json",
+      "bytes": 210984,
+      "sha256": "b13484b7d38169f5ff14c83beaccdf4f7ec6f64546ceead33cbbe44547b63ce5"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/baseline_ready_probe_01/run/results.json",
+      "bytes": 7624,
+      "sha256": "7016df517e9e1aab85eaf9645a53f1ffafb0993136192fa1ec153ab2474b3083"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/baseline_ready_probe_01/unused_api_link_compat.c",
+      "bytes": 193,
+      "sha256": "8fb60f8f948ea3e5c6b4e3fba6cf7f1ba0b1d38344138b0f8944788f185d3bc3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/ethernet_legacy_02/e41.log",
+      "bytes": 555,
+      "sha256": "513e44be7bbdbcb34811489d184596cb3741630a3934281d03cf815cdfbffea7"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/ethernet_legacy_02/e42.log",
+      "bytes": 935,
+      "sha256": "92e31a8a56a32ad05f14c88985d027934f7dc06976dc369969f066c55f581367"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/ethernet_legacy_02/e5.log",
+      "bytes": 988,
+      "sha256": "7ce98d872be26ec0511925324fa1c9003490aa04db7afb2e90a90d5e153d5371"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/ethernet_legacy_02/e6.log",
+      "bytes": 915,
+      "sha256": "03eb6e9ba1549a10fb87e693f0dd84f1ca2d3ab6f9411bbb0aebb1e7c3d9f7e6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/ethernet_legacy_02/e7.log",
+      "bytes": 2186,
+      "sha256": "036174e52eb65e2774ecc635b19181c44e985e867d03bd82ee94ad1e9f4626d3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/ethernet_legacy_02/e7_qvga.log",
+      "bytes": 2186,
+      "sha256": "036174e52eb65e2774ecc635b19181c44e985e867d03bd82ee94ad1e9f4626d3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/ethernet_legacy_02/phy_dma_mac.log",
+      "bytes": 1125,
+      "sha256": "c97fc117f9b68c0aee94a0264b5c226f26f64b4d7268b6aab4487d33a0fe7b47"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/ethernet_legacy_02/results.json",
+      "bytes": 507,
+      "sha256": "c511c22849148a4bc9f92d2cfbd62ce1dad34c020a0749acd23a782b8d381d5f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/application_v3.log",
+      "bytes": 34182,
+      "sha256": "140bca0ab6b61041a16f3a8034f7c0301ad1f90de09f25ce29c88c1d58aca670"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/camera_i2c_O0.log",
+      "bytes": 1105,
+      "sha256": "ffc9537df9bb34fe9bfef7c65ea66c2d1326f8582b7f5d6448d744faed6fc7bf"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/camera_i2c_O2.log",
+      "bytes": 1105,
+      "sha256": "ffc9537df9bb34fe9bfef7c65ea66c2d1326f8582b7f5d6448d744faed6fc7bf"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/dispatcher/commands.json",
+      "bytes": 10615,
+      "sha256": "28af0d095e1dc9f1a08ad86a0f2171008b027dca9deac765de7f533c9a7a4f27"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/dispatcher/results.json",
+      "bytes": 917,
+      "sha256": "9ea958822cd207181c7153a9f8e4ddde9eda7bf370d79c87844d021ea3c5eb0a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/e41.log",
+      "bytes": 1021,
+      "sha256": "f740388570722d5b20966a412cd7d01ba324b1e4cf5e44fabb419fdee736455f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/e42.log",
+      "bytes": 1021,
+      "sha256": "f740388570722d5b20966a412cd7d01ba324b1e4cf5e44fabb419fdee736455f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/e5.log",
+      "bytes": 1027,
+      "sha256": "b99e15b1346268a2e4a79c9efdef1e2ca2762b65ad78adf7ec3ada4493de1e34"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/e6.log",
+      "bytes": 1027,
+      "sha256": "eb32a5728b98eeb0703a03c15996cda1fdc89751b044c70bf75c68611cab16da"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/e7.log",
+      "bytes": 1027,
+      "sha256": "eb32a5728b98eeb0703a03c15996cda1fdc89751b044c70bf75c68611cab16da"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/e7_qvga.log",
+      "bytes": 1027,
+      "sha256": "eb32a5728b98eeb0703a03c15996cda1fdc89751b044c70bf75c68611cab16da"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/frame_dispatcher.log",
+      "bytes": 682,
+      "sha256": "a4bb50173a956011497464eee1209f8e0c559fccc3e018639f02cfd70be0ea3c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/generated/Tests/IpcStatus/commands.json",
+      "bytes": 1538,
+      "sha256": "0b81e6ff2b886f40b712b20c2be41354e244914db4f18fd651b64185b2f00830"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/generated/Tests/IpcV2/commands.json",
+      "bytes": 17339,
+      "sha256": "63f7786c7821773f128046dda2cf2653a6fff57cdd639b957ae5a9c13c539ca3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/generated/Tests/OledAsyncAcceptance/commands.json",
+      "bytes": 1446,
+      "sha256": "cb811743a25cfeb9145cda3c7325fc83ce618a52c9766dcb540090ac7f1cebdc"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/generated/Tests/OledAsyncAcceptance/results.md",
+      "bytes": 13821,
+      "sha256": "66e55480b43ec3f968c14f32d292f0dc1427b322a58af93f4fc1117ad5edc0ca"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/generated/Tests/OledAsyncAcceptance/source_integrity.json",
+      "bytes": 1622,
+      "sha256": "5f549a6e2b62b485ca9ef51798b8f04bd702d5b31d91d71cfe84165b2272e483"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/host-results.json",
+      "bytes": 1385,
+      "sha256": "9523a83eb6ec680d35611df9c14e5d0c46fbdfcebddac1c2dde31f253b0082fc"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/i2c_O0/commands.json",
+      "bytes": 1131,
+      "sha256": "82362f9dac7690622e44e8298e7072889233720d0a7610b6b31f10f8cf7e683b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/i2c_O0/results.json",
+      "bytes": 1625,
+      "sha256": "951676bce245110ceb01084bf431059ed828e64eb34801028554cc441a47c656"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/i2c_O2/commands.json",
+      "bytes": 1131,
+      "sha256": "57bf4614b10801e9e2816679cf83dd8cbd56588ae142bd9b09ef77323f588050"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/i2c_O2/results.json",
+      "bytes": 1625,
+      "sha256": "951676bce245110ceb01084bf431059ed828e64eb34801028554cc441a47c656"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/ipc_status_legacy.log",
+      "bytes": 886,
+      "sha256": "42814c2eab17990365c0a46ee433dcc27a50b221ab9b06ae9bdac698a2ba1f7b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/ipc_v2.log",
+      "bytes": 136,
+      "sha256": "01e618d76772b7392cd4a6d4cbe7cb665870073dd1e04343b08339539e0bf05b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/media/commands.json",
+      "bytes": 6679,
+      "sha256": "06563677f1d0b29550b6f78749b344140ff4e92b5b2bcc02cc61388b148ee9e0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/media/results.json",
+      "bytes": 21858,
+      "sha256": "d93cd2c820432157869bf3dcc1217a4564f80e234da4867dee723d9e126ba0ba"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/media_lease.log",
+      "bytes": 15134,
+      "sha256": "6e5dcbd1e13002a76b1bb3eb6a207cd838baf99021996c670b5ba820c6e292eb"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/oled.log",
+      "bytes": 8011,
+      "sha256": "2451438bead8cf9781117db98ad148ee314bc8c43de84382b2ff44428191687b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/phy_dma_mac.log",
+      "bytes": 57,
+      "sha256": "89342f6f2b52c9fcbcf08e8ee6a6b187c3cc64a32f7d029b375bca6ba4d220df"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/source-sha256.json",
+      "bytes": 105611,
+      "sha256": "8897680f724f0d70137ae700dadd0927dd949eb994963a84a1198779a15ed659"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/storage/commands.json",
+      "bytes": 16193,
+      "sha256": "713c006bed7f4ff82c8f045743a0b3ee88639df7050259560cba36a4f113dccf"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/storage/results.json",
+      "bytes": 603,
+      "sha256": "13f18bd06f1d912d71eb08b5a35f5e33c8a9594264f36e07b566a3b988deb740"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/storage_fs.log",
+      "bytes": 428,
+      "sha256": "8c23dccf5a8cb3e3f12fccbfa70f6f88ff7a6d166cb7a9a39e27db755997a84d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/uvc/O0/reader_commands.json",
+      "bytes": 20091,
+      "sha256": "0e9aa5d890603f500bfcb346b2e0c0fcd51581388f17c7af7110ead41a5bfb9b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/uvc/O0/reader_results.json",
+      "bytes": 1219,
+      "sha256": "636bf733f1fa8d3953eb748a4dd979da277c9a0b1fcb022624ac3544f55d4d1f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/uvc/O2/reader_commands.json",
+      "bytes": 20091,
+      "sha256": "c9d47f3a1443f9bcc9b4cf0f8ffb4b6798161d1a8cad57cbb7784df629498ec1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/uvc/O2/reader_results.json",
+      "bytes": 1219,
+      "sha256": "636bf733f1fa8d3953eb748a4dd979da277c9a0b1fcb022624ac3544f55d4d1f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/uvc_reader.log",
+      "bytes": 570,
+      "sha256": "5f8bf1f61d84dd9934fb559c4f8e07d79c3db5f9dd83e113c2fc3a08f4dee678"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/v3/commands.json",
+      "bytes": 385139,
+      "sha256": "f2ca6497428756e41c0259cf9afde66da19feeb4dde602bb3001113d45f43572"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_01/v3/results.json",
+      "bytes": 48311,
+      "sha256": "4686e88ee0f1c5176651fce46315e0d710561dd237f3efb3e3d82d7975f52644"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/application_v3.log",
+      "bytes": 34168,
+      "sha256": "1284376aa4618f573d729989aefbb429659687c21318296975cdbf53ddb1f274"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/camera_i2c_O0.log",
+      "bytes": 1105,
+      "sha256": "ffc9537df9bb34fe9bfef7c65ea66c2d1326f8582b7f5d6448d744faed6fc7bf"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/camera_i2c_O2.log",
+      "bytes": 1105,
+      "sha256": "ffc9537df9bb34fe9bfef7c65ea66c2d1326f8582b7f5d6448d744faed6fc7bf"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/dispatcher/commands.json",
+      "bytes": 10615,
+      "sha256": "589e4e5442d43d5e13623d086f4caa1bd3f3a0fcfe2e165727445249a6122d71"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/dispatcher/results.json",
+      "bytes": 917,
+      "sha256": "9ea958822cd207181c7153a9f8e4ddde9eda7bf370d79c87844d021ea3c5eb0a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/e41.log",
+      "bytes": 555,
+      "sha256": "513e44be7bbdbcb34811489d184596cb3741630a3934281d03cf815cdfbffea7"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/e42.log",
+      "bytes": 935,
+      "sha256": "92e31a8a56a32ad05f14c88985d027934f7dc06976dc369969f066c55f581367"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/e5.log",
+      "bytes": 988,
+      "sha256": "7ce98d872be26ec0511925324fa1c9003490aa04db7afb2e90a90d5e153d5371"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/e6.log",
+      "bytes": 915,
+      "sha256": "03eb6e9ba1549a10fb87e693f0dd84f1ca2d3ab6f9411bbb0aebb1e7c3d9f7e6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/e7.log",
+      "bytes": 2186,
+      "sha256": "036174e52eb65e2774ecc635b19181c44e985e867d03bd82ee94ad1e9f4626d3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/e7_qvga.log",
+      "bytes": 2186,
+      "sha256": "036174e52eb65e2774ecc635b19181c44e985e867d03bd82ee94ad1e9f4626d3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/frame_dispatcher.log",
+      "bytes": 682,
+      "sha256": "a4bb50173a956011497464eee1209f8e0c559fccc3e018639f02cfd70be0ea3c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/generated/Tests/IpcStatus/commands.json",
+      "bytes": 1538,
+      "sha256": "0b81e6ff2b886f40b712b20c2be41354e244914db4f18fd651b64185b2f00830"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/generated/Tests/IpcV2/commands.json",
+      "bytes": 17339,
+      "sha256": "63f7786c7821773f128046dda2cf2653a6fff57cdd639b957ae5a9c13c539ca3"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/generated/Tests/OledAsyncAcceptance/commands.json",
+      "bytes": 1446,
+      "sha256": "cb811743a25cfeb9145cda3c7325fc83ce618a52c9766dcb540090ac7f1cebdc"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/generated/Tests/OledAsyncAcceptance/results.md",
+      "bytes": 13821,
+      "sha256": "66e55480b43ec3f968c14f32d292f0dc1427b322a58af93f4fc1117ad5edc0ca"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/generated/Tests/OledAsyncAcceptance/source_integrity.json",
+      "bytes": 1622,
+      "sha256": "5f549a6e2b62b485ca9ef51798b8f04bd702d5b31d91d71cfe84165b2272e483"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/host-results.json",
+      "bytes": 1385,
+      "sha256": "ecee2e6233cbe61be7f1935a811668e2b5caaf57b0278b7c6bb378c461108088"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/i2c_O0/commands.json",
+      "bytes": 1131,
+      "sha256": "584659927aae6620e6ddc9cee71d3ac064de962ff8120806e15a3f4e808624cd"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/i2c_O0/results.json",
+      "bytes": 1625,
+      "sha256": "951676bce245110ceb01084bf431059ed828e64eb34801028554cc441a47c656"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/i2c_O2/commands.json",
+      "bytes": 1131,
+      "sha256": "4942af648e7e3d59f62405cfb52df70602f8596d997afa84042eed4db837031b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/i2c_O2/results.json",
+      "bytes": 1625,
+      "sha256": "951676bce245110ceb01084bf431059ed828e64eb34801028554cc441a47c656"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/ipc_status_legacy.log",
+      "bytes": 886,
+      "sha256": "42814c2eab17990365c0a46ee433dcc27a50b221ab9b06ae9bdac698a2ba1f7b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/ipc_v2.log",
+      "bytes": 136,
+      "sha256": "01e618d76772b7392cd4a6d4cbe7cb665870073dd1e04343b08339539e0bf05b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/media/commands.json",
+      "bytes": 6679,
+      "sha256": "a5417af027407da994aad0f55408d3b39e13e020933a20d445fa6a7817888ff6"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/media/results.json",
+      "bytes": 21858,
+      "sha256": "d93cd2c820432157869bf3dcc1217a4564f80e234da4867dee723d9e126ba0ba"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/media_lease.log",
+      "bytes": 15134,
+      "sha256": "6e5dcbd1e13002a76b1bb3eb6a207cd838baf99021996c670b5ba820c6e292eb"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/oled.log",
+      "bytes": 8011,
+      "sha256": "2451438bead8cf9781117db98ad148ee314bc8c43de84382b2ff44428191687b"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/phy_dma_mac.log",
+      "bytes": 1125,
+      "sha256": "a17fb47655039f485d5dc004ecf75b409e381178b4cd7f1c33f598c9d9618d4c"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/source-sha256.json",
+      "bytes": 105611,
+      "sha256": "2e6bca4e4412c473a0075bcc01bc319877c944acccdf8dd9e49d538172bb92b8"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/storage/commands.json",
+      "bytes": 16193,
+      "sha256": "db3131a89536fef139e8521f7ca2726cd5c04474a6511c6571626a0f9ee58fd2"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/storage/results.json",
+      "bytes": 603,
+      "sha256": "13f18bd06f1d912d71eb08b5a35f5e33c8a9594264f36e07b566a3b988deb740"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/storage_fs.log",
+      "bytes": 428,
+      "sha256": "8c23dccf5a8cb3e3f12fccbfa70f6f88ff7a6d166cb7a9a39e27db755997a84d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/uvc/O0/reader_commands.json",
+      "bytes": 20091,
+      "sha256": "2c3099c7688d1f939c8e0d35684202980f89b35863b3a33e30a8c42e439a437d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/uvc/O0/reader_results.json",
+      "bytes": 1219,
+      "sha256": "636bf733f1fa8d3953eb748a4dd979da277c9a0b1fcb022624ac3544f55d4d1f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/uvc/O2/reader_commands.json",
+      "bytes": 20091,
+      "sha256": "2d289481b6afed7c83b82d2090fed896e060e36e3d8317957087bf17009c8f8f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/uvc/O2/reader_results.json",
+      "bytes": 1219,
+      "sha256": "636bf733f1fa8d3953eb748a4dd979da277c9a0b1fcb022624ac3544f55d4d1f"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/uvc_reader.log",
+      "bytes": 570,
+      "sha256": "5f8bf1f61d84dd9934fb559c4f8e07d79c3db5f9dd83e113c2fc3a08f4dee678"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/v3/commands.json",
+      "bytes": 385139,
+      "sha256": "e764dc302e7b5650b2588b903ca2983ef7d34641bebfd4e46dc4ab33ef5eb3f8"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/host_matrix_02/v3/results.json",
+      "bytes": 48297,
+      "sha256": "1b48181a24e497f6419d673438c6d7b5aad8e145af0615ffd09545f8b442b588"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/performance_01/commands.json",
+      "bytes": 205429,
+      "sha256": "3d72f28fb43e04899a24898bec2bea6e75d9da17f5ed261b0a4c46e61c89cfb1"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/performance_01/results.json",
+      "bytes": 12992,
+      "sha256": "3de77e32589575b383032e2573364f9e2646952f20d6b5aab3babbe919410560"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/performance_02/commands.json",
+      "bytes": 410969,
+      "sha256": "d1916992c4b2f2bb1bfec8131485d3017c34fe2c1722e32d0c79523b1fe6135e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/performance_02/results.json",
+      "bytes": 21831,
+      "sha256": "b84193ba883601e603cfbc75b0688c5bc32834b83dff146120236cf696bcb3fe"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/performance_03/commands.json",
+      "bytes": 410969,
+      "sha256": "3f87c28950f90d4faf6b3d07ea0d7f4d115c873e6015143c9fbbf5416757bb7e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/performance_03/results.json",
+      "bytes": 23215,
+      "sha256": "1e2df631921a336471a455b1f1abef4aca25d272872e26c3dc0deeb570c29d38"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/performance_04/commands.json",
+      "bytes": 410969,
+      "sha256": "06cc285dc7e7378db744c5f30b6dceb58e62eb0e16051944d21d72d86f13c59e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_software_20261203/performance_04/results.json",
+      "bytes": 23215,
+      "sha256": "503f2442c66856f2da31e5d459213923053f2eaee3de7860e6f4e53de8263820"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_tests_20261203/camera_advance_01/commands.json",
+      "bytes": 10973,
+      "sha256": "d92283f4d68959f9a0e90252a07f016f81262350ffce1a5767c622fdc5608e49"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_tests_20261203/camera_advance_01/results.json",
+      "bytes": 5648,
+      "sha256": "6124ac2ee94c03f690335dcef74fbcfdc7f8697c755e0ddeaf24938203b2ff4d"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_tests_20261203/camera_advance_02/commands.json",
+      "bytes": 10973,
+      "sha256": "edff04b2cc48e736dc56a8c48fe12ed2b2b412542edbae0ea9e6afd6314e71f5"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_tests_20261203/camera_advance_02/results.json",
+      "bytes": 7020,
+      "sha256": "c3b7eed089c061330b0416dfdc682b3f4d9866d26af1d8d0d50f2577bf2ff8f9"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_tests_20261203/frame_dispatcher_01/commands.json",
+      "bytes": 10515,
+      "sha256": "8a534942e65a22550603acb6bf5215fa2e09fabeb0bd981cbaa65b2123562a51"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_tests_20261203/frame_dispatcher_01/results.json",
+      "bytes": 917,
+      "sha256": "9ea958822cd207181c7153a9f8e4ddde9eda7bf370d79c87844d021ea3c5eb0a"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_tests_20261203/media_lease_01/commands.json",
+      "bytes": 6559,
+      "sha256": "44254af9d03b58577ed3e8136adbf062f25eb37be79207ab6d69343be3b31135"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/Evidence/udp_25fps_tests_20261203/media_lease_01/results.json",
+      "bytes": 21858,
+      "sha256": "d93cd2c820432157869bf3dcc1217a4564f80e234da4867dee723d9e126ba0ba"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/FAILURE_HISTORY.md",
+      "bytes": 6392,
+      "sha256": "725834c78aa3208749b85aad25f7ee1a6dbe216ca148f37a01440d12b05332bb"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/FINAL_DIFF.md",
+      "bytes": 2531,
+      "sha256": "dcab87df87c3579f07a96623671e41f22180682b1e3b37f4673e8430775656ac"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/FINAL_REPORT.md",
+      "bytes": 5018,
+      "sha256": "1571589132d8668f493c13b1209e76a3a3443e229642ece8f615cdfdc5c5e3a8"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/FINAL_SUMMARY.json",
+      "bytes": 4288,
+      "sha256": "988bc8a5eb48c85f3b0eccaf87a64d1232909b5a04663740486ff4ec796d1466"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/REMAINING_RISKS.md",
+      "bytes": 1985,
+      "sha256": "66f46b7abe0ae59359d67c803d822a1b2b91ce134f55c6c7c9a4a2d287f3a3b0"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/REVIEW.md",
+      "bytes": 4950,
+      "sha256": "ef61096ae8dc4ed3ca511ef8406bca1e7a13405f52c6a421fa3a9b598d55c02e"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Performance25/VALIDATION.md",
+      "bytes": 3801,
+      "sha256": "46305662da6a44c6cac26312420b1d11ecbd6d8a30aaface046e3467775e830c"
+    },
+    {
+      "path": "Tests/ApplicationV3/NetworkCameraAdvance/README.md",
+      "bytes": 870,
+      "sha256": "57f756e6047eb3a2b133a5a6e224e68da96b846eed36c39fe57bd7bd6e35751a"
+    },
+    {
+      "path": "Tests/ApplicationV3/NetworkCameraAdvance/camera_network_advance_test.c",
+      "bytes": 13374,
+      "sha256": "af5fd15e5270f8556ff3cab8c2a33e76e8682f8e1de0d4bed5aef05a793265b7"
+    },
+    {
+      "path": "Tests/ApplicationV3/NetworkCameraAdvance/run_tests.py",
+      "bytes": 4248,
+      "sha256": "20e6c428d572b9e0be5988d85b2425a43cf915f412e9fdfeb2823b9ece5700e2"
+    },
+    {
+      "path": "Tests/ApplicationV3/startup_test.c",
+      "bytes": 239724,
+      "sha256": "723c0b7bf15abad3a76480a7a43c157ca2a137280ab4940cbc8c4504fc937c71"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Performance25/README.md",
+      "bytes": 3877,
+      "sha256": "7f4bb0115d86f4f1edaf4eae5fc8e11b673dfc0f92fc28d11e63a2cd6438196d"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Performance25/build_candidate.py",
+      "bytes": 12442,
+      "sha256": "39c8b2657f7f94f30d012bd574aaa70c9479099cc3ba99df14bd3625ae346904"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Performance25/performance_fixture.c",
+      "bytes": 19130,
+      "sha256": "e342a70e5369a6748340cc33b0a3af0ce45d57a6aebccfe3e7148f4ebbe0fb7a"
+    },
+    {
+      "path": "Tests/Ethernet/UdpVideo/Performance25/run_tests.py",
+      "bytes": 11368,
+      "sha256": "b4f9fa6201e0764942d26247c0815cf6d573b7ac69dfa3bd556a35242206cda0"
+    }
+  ],
+  "excluded_self_indexes": [
+    "RUN_FILE_LIST.json",
+    "SHA256SUMS"
+  ],
+  "raw_archive_pairs_verified": 174,
+  "protected_old_files_verified": 205,
+  "generated_artifacts_policy": "AXF/HEX/MAP/objects and dependencies stay local; precise original paths and SHA are in build evidence."
+}

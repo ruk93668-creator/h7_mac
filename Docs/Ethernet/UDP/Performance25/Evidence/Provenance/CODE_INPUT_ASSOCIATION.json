@@ -1,0 +1,35 @@
+{
+  "code_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "records": [
+    {
+      "manifest": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_software_20261203\\performance_04\\results.json",
+      "sha256": "503f2442c66856f2da31e5d459213923053f2eaee3de7860e6f4e53de8263820",
+      "git_commit_matches": 58,
+      "non_git_inputs": []
+    },
+    {
+      "manifest": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_software_20261203\\acceptance_02\\results.json",
+      "sha256": "a8c61dfc57de25a0c4730ea2381c5a1c540c081d14b99cf5fab638d9bb3c0e10",
+      "git_commit_matches": 61,
+      "non_git_inputs": [
+        {
+          "path": "acceptance_network_fixture.c",
+          "sha256": "5a315a1a9ce2f425d3f2e4044be01a8234440b7b9a4e3649d4f00814a461ae59",
+          "kind": "generated-or-external-test-input"
+        },
+        {
+          "path": "acceptance_jpeg_fixture.c",
+          "sha256": "1accb60a3b4457fed7062597e7e4c9329eac6e0830b8862dedab551c784f2e2e",
+          "kind": "generated-or-external-test-input"
+        }
+      ]
+    },
+    {
+      "manifest": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\input_manifest.json",
+      "sha256": "94e8e625ea0a7d74c4e85935be6c2ac18d9752f521997265a54b02506c20cc9b",
+      "git_commit_matches": 2170,
+      "non_git_inputs": []
+    }
+  ],
+  "note": "Normalized Windows separators only for Git object lookup. Generated fixtures are listed separately. Generated Keil project has independent audit. Hardware NOT_RUN."
+}

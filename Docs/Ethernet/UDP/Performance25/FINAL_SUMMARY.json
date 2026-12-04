@@ -1,0 +1,112 @@
+{
+  "status": "READY_FOR_REVIEW",
+  "client_delivery_date": "2026-12-04",
+  "branch": "codex/ethernet-udp-video-25fps",
+  "code_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "direct_parent": "12f57ddc0f9cfac440de890ff7a78bde4f2417cf",
+  "main_observed": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+  "target_fps": 25,
+  "hardware": "NOT_RUN",
+  "hardware_25fps": "NOT_PROVEN",
+  "automatic_flash": false,
+  "software": {
+    "performance": {
+      "pass": 20,
+      "total": 20,
+      "assertions": 25252
+    },
+    "camera_advance": {
+      "pass": 20,
+      "total": 20,
+      "assertions": 458
+    },
+    "acceptance_controller": {
+      "pass": 44,
+      "total": 44,
+      "assertions": 5476
+    },
+    "application_v3": {
+      "pass": 258,
+      "total": 258
+    },
+    "ethernet_suites": {
+      "pass": 6,
+      "total": 6
+    },
+    "related_regressions": "PASS",
+    "legacy_ipc_status": "FAIL / BASELINE_FAIL: app_status.h missing",
+    "performance_sample": "One archived real 9610-byte H2 JPEG reused for 100 independent software frame transactions per optimization; not 100 distinct captures",
+    "controlled_clock_fps": 30.229007633587788,
+    "hardware_performance_inference": false
+  },
+  "builds": {
+    "pass": 15,
+    "total": 15,
+    "errors": 0,
+    "warnings": 0,
+    "matrix_targets": 14,
+    "separate_udp_acceptance": 1,
+    "code_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+    "fresh_resume_source_files": 2170,
+    "fresh_resume_source_stable": true,
+    "old_interrupted_tree_source_stable": false,
+    "explanation": "RTE drift preserved; no overall source_stable claim. Inherited completed checkpoint passes are linked separately."
+  },
+  "memory_delta_bytes": {
+    "flash_code_ro": 400,
+    "total_static_ram": 0,
+    "network_frames_state_object": 4,
+    "network_advance_local_stack": 40,
+    "camera_advance_slot_local_stack": 8,
+    "allocated_task_stacks": 0
+  },
+  "new_udp_artifacts": {
+    "axf": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.axf",
+      "bytes": 4099772,
+      "sha256": "af9d63219814961cd19ee1bdfe431b63c10312f74d4e80e2a07784500b1b8d19"
+    },
+    "hex": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.hex",
+      "bytes": 633866,
+      "sha256": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094"
+    },
+    "map": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.map",
+      "bytes": 1359394,
+      "sha256": "e9bb4360e43881c2f710de8bdc33f10898f2f997aeccaef9d93f609cb85ddc94"
+    }
+  },
+  "old_frozen_protection": {
+    "files": 205,
+    "mismatches": [],
+    "rte_before": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+    "rte_after": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+    "tracked_diff_unchanged": true,
+    "index_diff_unchanged": true,
+    "untracked_status": {
+      "identical": false,
+      "new_task_output_entries": 482,
+      "other_new_entries": [
+        "?? output/udp_a3_build_final_comment_20261202_200851_644579/artifacts/ExtDll.iex"
+      ],
+      "removed_or_changed_prior_status_entries": [],
+      "note": "Original tracked/index diffs are unchanged. New local output is untracked, not submitted from original workspace. Extra ExtDll.iex is untracked debug metadata; not attributed, not deleted, not a protected firmware image."
+    }
+  },
+  "remaining_gates": [
+    "Real 25 FPS, long soak, parallel peripherals and stack watermarks: NOT_RUN",
+    "Original acceptance controller QUERY/BUSY: NEEDS_FIX; H5: BLOCKED",
+    "25 FPS for every maximum-size 61440-byte frame is not guaranteed by the 400-attempt/s budget"
+  ],
+  "scope": {
+    "production_files_modified": 6,
+    "production_files_added_moved_deleted": 0,
+    "tests_legacy_case113": "Changedfaultinjectionboundary;alloldassertionsretainedandnewcheckadded",
+    "new_tasks_queues_pcbs_buffers": 0,
+    "main_modified": false,
+    "branches_merged": false,
+    "pr_created": false,
+    "old_firmware_or_H0_H1_H2_overwritten": false
+  }
+}

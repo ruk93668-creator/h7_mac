@@ -1,0 +1,56 @@
+{
+  "source_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "old_acceptance_firmware": {
+    "h7_udp_acceptance_cm7.axf": {
+      "expected_sha256": "087feb7ade0af696a256fff9bdff4c5f2a558c32e683cbf24cdab897f661493d",
+      "actual_sha256": "087feb7ade0af696a256fff9bdff4c5f2a558c32e683cbf24cdab897f661493d"
+    },
+    "h7_udp_acceptance_cm7.hex": {
+      "expected_sha256": "753bc13340eb3d2310c911471b0dcf009b32d49903ea76270be70737b662f736",
+      "actual_sha256": "753bc13340eb3d2310c911471b0dcf009b32d49903ea76270be70737b662f736"
+    },
+    "h7_udp_acceptance_cm7.map": {
+      "expected_sha256": "1c4720dc7286a98ddd3c05359353de07caa94b3b8d56df5f4139af469525be5c",
+      "actual_sha256": "1c4720dc7286a98ddd3c05359353de07caa94b3b8d56df5f4139af469525be5c"
+    }
+  },
+  "six_production_files": {
+    "CM7/ApplicationV3/Services/Camera/camera_service.c": {
+      "frozen_sha256": "b55995865ef280eafdd4d381594ec88a3fc02f16e326b9430717a9c4f1a04509",
+      "current_candidate_sha256": "b55995865ef280eafdd4d381594ec88a3fc02f16e326b9430717a9c4f1a04509",
+      "fresh_resume_sha256": "b55995865ef280eafdd4d381594ec88a3fc02f16e326b9430717a9c4f1a04509"
+    },
+    "CM7/ApplicationV3/Services/Network/network_frames.c": {
+      "frozen_sha256": "32e6a3b911447357aed462b2122f8624be6aa1335affda7d826c2492e2697a37",
+      "current_candidate_sha256": "32e6a3b911447357aed462b2122f8624be6aa1335affda7d826c2492e2697a37",
+      "fresh_resume_sha256": "32e6a3b911447357aed462b2122f8624be6aa1335affda7d826c2492e2697a37"
+    },
+    "CM7/ApplicationV3/Services/Network/network_frames.h": {
+      "frozen_sha256": "5c3427103cc2ccfc55d59d13073f62c8fe6467cc313e9da185f8ed7d762b92f4",
+      "current_candidate_sha256": "5c3427103cc2ccfc55d59d13073f62c8fe6467cc313e9da185f8ed7d762b92f4",
+      "fresh_resume_sha256": "5c3427103cc2ccfc55d59d13073f62c8fe6467cc313e9da185f8ed7d762b92f4"
+    },
+    "CM7/ApplicationV3/Services/Network/network_service.c": {
+      "frozen_sha256": "6629db2a04fca7b2564b3542dd7a6c465ae63abb9c2d2b6646de209b75e77350",
+      "current_candidate_sha256": "6629db2a04fca7b2564b3542dd7a6c465ae63abb9c2d2b6646de209b75e77350",
+      "fresh_resume_sha256": "6629db2a04fca7b2564b3542dd7a6c465ae63abb9c2d2b6646de209b75e77350"
+    },
+    "CM7/Service/Ethernet/eth_udp_video.c": {
+      "frozen_sha256": "bd2d58cc00ee244c67edae11309f239fbcca9b01f46c0135cc8bcd6ee284c3af",
+      "current_candidate_sha256": "bd2d58cc00ee244c67edae11309f239fbcca9b01f46c0135cc8bcd6ee284c3af",
+      "fresh_resume_sha256": "bd2d58cc00ee244c67edae11309f239fbcca9b01f46c0135cc8bcd6ee284c3af"
+    },
+    "CM7/Service/Ethernet/eth_udp_video.h": {
+      "frozen_sha256": "22fdfb70feae3eec7c890ff3852690fb72b80176698c0949a1ae633f9dbc51d1",
+      "current_candidate_sha256": "22fdfb70feae3eec7c890ff3852690fb72b80176698c0949a1ae633f9dbc51d1",
+      "fresh_resume_sha256": "22fdfb70feae3eec7c890ff3852690fb72b80176698c0949a1ae633f9dbc51d1"
+    }
+  },
+  "original_user_rte": {
+    "expected_sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+    "actual_sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d"
+  },
+  "hardware": "NOT_RUN",
+  "automatic_flash": false,
+  "status": "PASS"
+}

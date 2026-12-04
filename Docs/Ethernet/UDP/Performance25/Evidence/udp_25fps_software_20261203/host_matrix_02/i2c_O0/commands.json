@@ -1,0 +1,35 @@
+[
+  {
+    "command": [
+      "D:/32/ARM/ARMCC/Bin/armcc.exe",
+      "--cpu",
+      "Cortex-M7.fp.sp",
+      "--c99",
+      "-O0",
+      "-I",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\Tests\\CameraPowerV1",
+      "-I",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\Common\\Inc",
+      "-c",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\Tests\\CameraPowerV1\\power_test.c",
+      "-o",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_software_20261203\\host_matrix_02\\i2c_O0\\test.o"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "D:/32/ARM/ARMCC/Bin/armlink.exe",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_software_20261203\\host_matrix_02\\i2c_O0\\test.o",
+      "--entry",
+      "I2c_TestRun",
+      "--scatter",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_software_20261203\\host_matrix_02\\i2c_O0\\test.sct",
+      "-o",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_software_20261203\\host_matrix_02\\i2c_O0\\test.axf"
+    ],
+    "exit": 0,
+    "output": ""
+  }
+]

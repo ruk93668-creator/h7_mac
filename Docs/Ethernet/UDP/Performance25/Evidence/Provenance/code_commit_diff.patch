@@ -1,0 +1,1749 @@
+diff --git a/CM7/ApplicationV3/Services/Camera/camera_service.c b/CM7/ApplicationV3/Services/Camera/camera_service.c
+index 23ce7fa..4ec65b8 100644
+--- a/CM7/ApplicationV3/Services/Camera/camera_service.c
++++ b/CM7/ApplicationV3/Services/Camera/camera_service.c
+@@ -214,10 +214,12 @@ static void CameraFrame_Acquire(CameraTransfer_t *transfer, CameraFrameConsumer_
+     transfer->state = CAMERA_TRANSFER_OFFER_PENDING;
+ }
+ 
+-//按每轮一次推进，失败保留原物理身份和待提交回复
++//每轮最多一次物理借还和一次消息投递，背压时保留原身份及回复
+ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool admission, CameraFrameSend_t send)
+ {
+     CameraTransfer_t *transfer = &s_transfers[consumer];
++    const bool network_jpeg = consumer == CAMERA_FRAME_CONSUMER_ETHERNET &&
++        (transfer->jpeg || (s_camera.config != NULL && s_camera.config->format == CAMERA_PIXEL_FORMAT_JPEG));
+     SysResult_t result;
+ 
+     if (transfer->state == CAMERA_TRANSFER_REQUESTED)
+@@ -226,7 +228,10 @@ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool
+             CameraFrame_Acquire(transfer, consumer);
+         else
+             CameraFrame_Terminal(transfer, APP_MESSAGE_FRAME_OFFER, SYS_ERR_INVALID_STATE);
+-        return SYS_OK;
++        //网络JPEG的回复已经准备好时本轮投递，不等待下一次硬件轮询。
++        //其他消费者及Raw交接保持原有逐轮推进方式。
++        if (!network_jpeg || transfer->state != CAMERA_TRANSFER_OFFER_PENDING)
++            return SYS_OK;
+     }
+ 
+     if (transfer->state == CAMERA_TRANSFER_OFFER_PENDING)
+@@ -261,7 +266,8 @@ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool
+         }
+         else
+             CameraFrame_Terminal(transfer, APP_MESSAGE_RETURN_ACK, SYS_OK);
+-        return SYS_OK;
++        if (!network_jpeg)
++            return SYS_OK;
+     }
+ 
+     if (transfer->state == CAMERA_TRANSFER_TERMINAL_PENDING && send(consumer, &transfer->reply) == SYS_OK)
+@@ -269,7 +275,7 @@ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool
+     return SYS_OK;
+ }
+ 
+-//轮换扫描消费者，每个槽最多推进一次
++//轮换扫描消费者，每个槽调用一次；网络JPEG允许投递本轮已准备的回复
+ static SysResult_t CameraFrame_Advance(bool admission, CameraFrameSend_t send)
+ {
+     uint32_t offset;
+@@ -287,7 +293,8 @@ static SysResult_t CameraFrame_Advance(bool admission, CameraFrameSend_t send)
+ 
+         //空转不改变优先级；首个成功借出的消费者把下一轮优先级交给后继。
+         if (!priority_advanced && before == CAMERA_TRANSFER_REQUESTED &&
+-            s_transfers[consumer].state == CAMERA_TRANSFER_OFFER_PENDING)
++            (s_transfers[consumer].state == CAMERA_TRANSFER_OFFER_PENDING ||
++             s_transfers[consumer].state == CAMERA_TRANSFER_PUBLISHED))
+         {
+             s_next_consumer = (uint8_t)((consumer + 1U) % CAMERA_FRAME_CONSUMER_COUNT);
+             priority_advanced = true;
+diff --git a/CM7/ApplicationV3/Services/Network/network_frames.c b/CM7/ApplicationV3/Services/Network/network_frames.c
+index c0e269b..4801ef9 100644
+--- a/CM7/ApplicationV3/Services/Network/network_frames.c
++++ b/CM7/ApplicationV3/Services/Network/network_frames.c
+@@ -8,6 +8,7 @@
+ 
+ #define NETWORK_JPEG_CAPACITY 61440U
+ #define NETWORK_FRAME_WAIT_MS 2000U
++#define NETWORK_FRAME_RETRY_MS 10U
+ 
+ typedef enum
+ {
+@@ -32,6 +33,8 @@ static struct
+     NetworkFrameView_t frame;
+     uint32_t command;
+     uint32_t requested;
++    uint32_t retry_started; //负向 OFFER 后的本地冷却起点，不使用远端时间戳
++    bool retry_pending;
+     bool demand;
+     bool ready;
+     bool pinned;
+@@ -60,6 +63,7 @@ static void NetworkFrames_AdvanceStop(void)
+ static void NetworkFrames_Withdraw(void)
+ {
+     s_frames.demand = false;
++    s_frames.retry_pending = false;
+     s_frames.ready = false;
+     s_frames.copied = false;
+     if (!s_frames.pinned)
+@@ -73,6 +77,7 @@ SysResult_t NetworkFrames_Begin(void)
+     if (!NetworkFrames_Retired())
+         return SYS_ERR_INVALID_STATE;
+     s_frames.lifecycle = NETWORK_FRAMES_PAUSED;
++    s_frames.retry_pending = false;
+     return SYS_OK;
+ }
+ 
+@@ -205,7 +210,15 @@ static void NetworkFrames_ReceiveOffer(const AppMessage_t *message)
+     {
+         //取消或拒绝的终结回复没有原始租约，仍须提交 ACK_CONSUMED。
+         if (message->stream_epoch == 0U && message->lease_id == 0U)
++        {
+             s_frames.state = NETWORK_FRAME_CONSUMED_PENDING;
++            if (s_frames.lifecycle == NETWORK_FRAMES_ACTIVE && !s_frames.withdrawn)
++            {
++                //先完成终结消费确认，再按期限重试，避免 READY 拒绝形成消息忙循环。
++                s_frames.retry_started = Platform_TimeGetMs();
++                s_frames.retry_pending = true;
++            }
++        }
+         return;
+     }
+     if (message->stream_epoch == 0U || message->lease_id == 0U)
+@@ -242,6 +255,41 @@ static void NetworkFrames_Receive(const AppMessage_t *message)
+         s_frames.state = NETWORK_FRAME_CONSUMED_PENDING;
+ }
+ 
++//只提交一个按值帧请求；队列背压时保留需求，后续由所属任务重试。
++static void NetworkFrames_SubmitRequest(void)
++{
++    //记录提交前的时刻，消息通知可能先唤醒 CameraTask。
++    uint32_t requested = Platform_TimeGetMs();
++    AppMessage_t message = {.type = APP_MESSAGE_FRAME_REQUEST,
++        .source = RUNTIME_TARGET_NETWORK, .command_id = s_frames.command + 1U};
++    if (s_frames.retry_pending)
++    {
++        if (requested - s_frames.retry_started < NETWORK_FRAME_RETRY_MS)
++            return;
++        s_frames.retry_pending = false;
++    }
++    if (App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &message) == SYS_OK)
++    {
++        ++s_frames.command;
++        s_frames.identity = message;
++        s_frames.requested = requested;
++        s_frames.cancel_sent = false;
++        s_frames.withdrawn = false;
++        s_frames.demand = false;
++        s_frames.state = NETWORK_FRAME_WAIT_OFFER;
++    }
++}
++
++void NetworkFrames_RequestNext(void)
++{
++    if (!eth_execution_allowed() || s_frames.lifecycle != NETWORK_FRAMES_ACTIVE ||
++        !NetworkFrames_TransactionIdle() || s_frames.ready || s_frame_token == UINT32_MAX ||
++        s_frames.command == UINT32_MAX)
++        return;
++    s_frames.demand = true;
++    NetworkFrames_SubmitRequest();
++}
++
+ void NetworkFrames_Poll(void)
+ {
+     AppMessage_t message;
+@@ -263,20 +311,7 @@ void NetworkFrames_Poll(void)
+     if (s_frames.state == NETWORK_FRAME_IDLE && s_frames.lifecycle == NETWORK_FRAMES_ACTIVE &&
+         s_frames.demand && !s_frames.pinned && !s_frames.ready && s_frames.command != UINT32_MAX)
+     {
+-        //记录提交前的时刻，消息通知可能先唤醒 CameraTask。
+-        uint32_t requested = Platform_TimeGetMs();
+-        message = (AppMessage_t){.type = APP_MESSAGE_FRAME_REQUEST,
+-            .source = RUNTIME_TARGET_NETWORK, .command_id = s_frames.command + 1U};
+-        if (App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &message) == SYS_OK)
+-        {
+-            ++s_frames.command;
+-            s_frames.identity = message;
+-            s_frames.requested = requested;
+-            s_frames.cancel_sent = false;
+-            s_frames.withdrawn = false;
+-            s_frames.demand = false;
+-            s_frames.state = NETWORK_FRAME_WAIT_OFFER;
+-        }
++        NetworkFrames_SubmitRequest();
+     }
+     else if (s_frames.state == NETWORK_FRAME_WAIT_OFFER && s_frames.withdrawn && !s_frames.cancel_sent)
+     {
+diff --git a/CM7/ApplicationV3/Services/Network/network_frames.h b/CM7/ApplicationV3/Services/Network/network_frames.h
+index 1d492ac..f700a00 100644
+--- a/CM7/ApplicationV3/Services/Network/network_frames.h
++++ b/CM7/ApplicationV3/Services/Network/network_frames.h
+@@ -40,6 +40,9 @@ void NetworkFrames_Pause(void);
+ SysResult_t NetworkFrames_Resume(void);
+ //每轮限量推进 Camera 消息。仅 ACTIVE 可以发出新请求。
+ void NetworkFrames_Poll(void);
++//连续消费者归还私有视图后及时申请下一帧；仅 ACTIVE 且无借用、成品及旧事务时提交。
++//由 NetworkTask 调用，不等待 Camera；队列满时保留需求，不会覆盖正在发送的副本。
++void NetworkFrames_RequestNext(void);
+ //关闭当前会话。所有原始帧及私有借用归还后才进入 STOPPED。
+ void NetworkFrames_BeginStop(void);
+ //仅 STOPPED 且没有帧资源或待发需求时返回 true。
+diff --git a/CM7/ApplicationV3/Services/Network/network_service.c b/CM7/ApplicationV3/Services/Network/network_service.c
+index fbbd40c..1c230ef 100644
+--- a/CM7/ApplicationV3/Services/Network/network_service.c
++++ b/CM7/ApplicationV3/Services/Network/network_service.c
+@@ -736,7 +736,18 @@ uint32_t AppV3_NetworkAdvance(void)
+         NetworkService_HandleRequest();
+     //暂停时也推进已借帧的归还，只有 RUNNING 才生成新分片。
+     if (s_network.video_bound && !s_network.draining)
++    {
++        EthUdpVideoStats_t statistics;
++        uint32_t sent;
++        eth_udp_video_get_statistics(&statistics);
++        sent = statistics.frames_sent;
+         eth_udp_video_poll();
++        eth_udp_video_get_statistics(&statistics);
++        //仅成功发送后及时接续需求，READY 拒绝或错误路径不形成请求忙循环。
++        if (s_network.video_frames_active && statistics.frames_sent != sent)
++            NetworkFrames_RequestNext();
++        return eth_udp_video_wait_ms(NETWORK_POLL_MS);
++    }
+     return NETWORK_POLL_MS;
+ }
+ 
+diff --git a/CM7/Service/Ethernet/eth_udp_video.c b/CM7/Service/Ethernet/eth_udp_video.c
+index c33e805..17b28f5 100644
+--- a/CM7/Service/Ethernet/eth_udp_video.c
++++ b/CM7/Service/Ethernet/eth_udp_video.c
+@@ -10,8 +10,9 @@
+ #define UDP_VIDEO_VERSION         1U
+ #define UDP_VIDEO_FIRST           0x01U
+ #define UDP_VIDEO_LAST            0x02U
++//每轮和任意五毫秒滑动窗口均最多两次尝试，失败发送也占预算。
+ #define UDP_VIDEO_ATTEMPTS         2U
+-#define UDP_VIDEO_WINDOW_MS       10U
++#define UDP_VIDEO_WINDOW_MS        5U
+ #define UDP_VIDEO_LEASE_MS        250U
+ 
+ typedef char UdpVideoDatagramFits[
+@@ -248,6 +249,28 @@ void eth_udp_video_poll(void)
+     }
+ }
+ 
++uint32_t eth_udp_video_wait_ms(uint32_t maximum_ms)
++{
++    uint32_t elapsed;
++    uint32_t wait_ms;
++    uint32_t now;
++    if (!eth_execution_allowed() || s_video.state != UDP_VIDEO_RUNNING ||
++        !s_video.pinned || s_video.release_pending || maximum_ms == 0U)
++        return maximum_ms;
++
++    now = sys_now();
++    elapsed = now - s_attempt_ms[s_attempt_next];
++    wait_ms = s_attempt_history_full && elapsed < UDP_VIDEO_WINDOW_MS ?
++        UDP_VIDEO_WINDOW_MS - elapsed : 1U;
++    elapsed = now - s_video.borrowed_ms;
++    if (elapsed >= UDP_VIDEO_LEASE_MS)
++        wait_ms = 1U;
++    else if (wait_ms > UDP_VIDEO_LEASE_MS - elapsed)
++        wait_ms = UDP_VIDEO_LEASE_MS - elapsed;
++    //到期后至少让出一毫秒；消息通知仍可提前唤醒，不采用零等待忙轮询。
++    return wait_ms < maximum_ms ? wait_ms : maximum_ms;
++}
++
+ void eth_udp_video_begin_stop(void)
+ {
+     if (eth_execution_allowed() &&
+diff --git a/CM7/Service/Ethernet/eth_udp_video.h b/CM7/Service/Ethernet/eth_udp_video.h
+index 9e3a0a7..8f7b354 100644
+--- a/CM7/Service/Ethernet/eth_udp_video.h
++++ b/CM7/Service/Ethernet/eth_udp_video.h
+@@ -60,7 +60,10 @@ void eth_udp_video_resume(void);
+ //暂停新申请与发送，丢弃剩余分片并归还当前视图。
+ void eth_udp_video_pause(void);
+ //推进归还与限速发送，不等待网络或同步阻塞。
+-void eth_udp_video_poll(void);
++void eth_udp_video_poll(void);
++//NetworkTask 查询下一发送或借用期限，返回不大于 maximum_ms 的等待毫秒数。
++//不推进状态；上限非零且有待发送帧时至少返回 1 ms，暂停、停止及无帧时保留上限。
++uint32_t eth_udp_video_wait_ms(uint32_t maximum_ms);
+ 
+ //停止后不再接受 resume。finish_stop 等待视图归还后退休 TX PCB。
+ void eth_udp_video_begin_stop(void);
+diff --git a/Docs/Ethernet/UDP/Performance25/DESIGN.md b/Docs/Ethernet/UDP/Performance25/DESIGN.md
+new file mode 100644
+index 0000000..09b411e
+--- /dev/null
++++ b/Docs/Ethernet/UDP/Performance25/DESIGN.md
+@@ -0,0 +1,35 @@
++# UDP Video 25 FPS 软件优化设计
++
++本轮以验收分支提交 `12f57ddc0f9cfac440de890ff7a78bde4f2417cf` 为直接开发基线，新分支为 `codex/ethernet-udp-video-25fps`。只进行软件实施与回归，不烧录、复位或操作实板；正式结论为待审核的软件候选，25 FPS 实板性能尚未验证。
++
++## 目标与测量依据
++
++H2 真实抓包已经归档且不改写：100 帧 320×240 JPEG，964017 B，756 包，完成间隔帧率 13.078158 FPS。每帧平均 9640.17 B、7.56 包；首片至末片平均约 40.09 ms，前一帧末片至后一帧首片平均约 36.34 ms。抓包仅证明接收时序，不能把全部帧间空隙归因于某一 CPU 阶段。
++
++25 FPS 的平均周期为 40 ms；按本次样本需约 189 包/s、1.928034 Mbit/s JPEG 数据。旧两次/10 ms 的 200 次/s 预算几乎没有余量，因此同时缩短发送窗口与消息推进等待。目标不等于任意 61440 B 最大帧都保证 25 FPS，也不代表已经测到 25 FPS。
++
++## 生产调用顺序
++
++原路径仍由唯一 NetworkTask 调用 `AppV3_NetworkAdvance()`，先推进 MAC/PHY、收包和 lwIP 定时器，再处理服务状态、Camera 消息、停止及控制命令，最后进行有界 UDP 视频发送。其他任务不取得 Raw API 所有权，不增加任务、栈、队列、PCB 或 JPEG 缓冲。
++
++1. `eth_udp_video_poll()` 每轮最多两次发送尝试，滑动窗口由 10 ms 改为 5 ms，最多约 400 次/s。ERR_MEM 的一次后续重试也计入相同预算；250 ms 私有视图借用期限、数据报头、1364 B JPEG 分片、1392 B 应用数据报上限均不变。
++2. 新增 `eth_udp_video_wait_ms(maximum_ms)`，纯查询下一预算/借用期限；有待发帧时缩短 NetworkTask 常规 10 ms 等待。上限非零时返回至少 1 ms，不通过零等待忙循环占用 CPU。消息仍可提前唤醒。FreeRTOS tick 1000 Hz、任务优先级和原栈配置不变。
++3. 一帧成功提交之后，NetworkService 比较本轮 `frames_sent`，调用 `NetworkFrames_RequestNext()`。只有 ACTIVE、旧 Camera 事务 IDLE、无 pinned、无 ready 副本及编号未耗尽时，才按现有消息协议及时提交下一请求。队列满保留需求，由后续原 Poll 重试。释放失败仍 pinned 时不会发新请求。
++4. 仅成功发送后的连续接续采用新入口。负向 OFFER 先按原协议完成终结消费确认，再经过 10 ms 本地冷却才允许重试；冷却不阻塞任务，不延迟 STOP，不改变成功帧的快速路径。暂停/停止撤销冷却；新会话也清除旧冷却。该保护由 READY 有界唤醒回归发现并验证。
++5. Camera 的 Ethernet JPEG 消费者可在一次槽推进中完成一次成功物理借用并提交准备好的 OFFER，或完成一次物理归还并提交 RETURN_ACK。READY 拒绝、借用失败及尚无完整帧时保持原有逐轮行为。队列背压保留原身份，不重借、不重复归还。USB、Storage 以及 Ethernet Raw 保留原有逐轮行为。Ethernet JPEG 同时服务 HTTP/UDP，因此 HTTP 的消息交接时序可能更快，需保留 HTTP/MJPEG 回归；HTTP 的 50 ms 帧周期及对外 API 不变。
++
++## 所有权与停止约束
++
++只有一个 `s_jpeg`，固定 AXI SRAM `0x24020000`、61440 B。Camera 原始 FIFO、跨尾复制、最多八字节一次 DSB、CRC32 算法和内存布局不变。FRAME_RETURN → RETURN_ACK → RETURN_ACK_CONSUMED 完整保留；收到匹配 RETURN_ACK 且 RETURN_ACK_CONSUMED 成功入队后才发布 ready 副本；Camera 仍由原状态机消费终结确认。同一消息队列保留旧确认与下一请求的先后顺序。
++
++UDP 借用期间 pinned 门禁仍禁止复制新帧；全部分片同步拷入独立 PBUF 并被 lwIP 接纳后，才归还私有视图。ERR_OK 不代表 MAC 完成或 PC 收到；本轮没有新增协议重传。停止先关闭准入、取消剩余分片、归还视图，再退休 Camera 消息、PCB、netif 和 MAC/DMA。无第二套生命周期、无跨任务释放、无提前覆盖、无双缓冲或预取 Camera Lease。
++
++## 与冻结验收版本的关系
++
++旧 AXF/HEX/MAP、独立 Keil 工程快照和 H0–H2 原始证据保留，另建输出目录。本候选新固件不能继承旧固件 H0/H1 的硬件 PASS；H2 的独立审核状态也不因软件优化改变。验收控制器自动 QUERY/BUSY 缺陷未在本任务修复，控制器源码保持原样，H5 继续等待独立整改与审核，不使用断点清 pending 作为正式验收手段。
++
++旧协议文档和历史结果中的两次/10 ms 是历史预算，不回写删除。新候选以本文和生产代码的两次/5 ms 为当前预算；相关新测试直接验证真实生产 C 实现，不用 Python 模型代替。
++
++## 后续硬件验证
++
++审核通过后另行授权烧录。先复核新固件 SHA 与 MPU/DCache，随后重新执行首帧与连续接收、CRC/JPEG 解码、实际 FPS、丢失/乱序、MAC/DMA/MDIO、PBUF/MEM 峰值及任务栈水位。应确认当前并行负载下采集端也达到至少 25 FPS，不能仅沿用历史约 31 FPS。保持原分辨率和质量，对照相同场景；长期测试和异常恢复均需新固件实际执行，不以 Host 控制时钟结果代替。
+diff --git a/Docs/Ethernet/UDP/Performance25/FAILURE_HISTORY.md b/Docs/Ethernet/UDP/Performance25/FAILURE_HISTORY.md
+new file mode 100644
+index 0000000..f2db004
+--- /dev/null
++++ b/Docs/Ethernet/UDP/Performance25/FAILURE_HISTORY.md
+@@ -0,0 +1,31 @@
++# 本轮原始失败与修正记录
++
++历史硬件失败、H0/H1/H2 原始证据与旧固件不改写。本页仅追加当前软件优化发现的问题；最终通过结果不能替换失败记录。
++
++## PERF-001 / P1：Camera READY 负向消息热循环
++
++首次运行：`output/udp_25fps_software_20261203/performance_01`，ARMCC5 O2，新增场景305失败。7项中其余6项通过；失败断言为同一受控毫秒内最多32轮生产任务推进后必须静止。没有增大该阈值或删除断言。
++
++原始优化把 Ethernet JPEG 的 REQUESTED 分支同时推进到 OFFER/TERMINAL 回复。当 Camera READY 拒绝请求时，负向 OFFER、消费确认和下一次需求形成同一时刻的消息唤醒链。NetworkService 仅在 frames_sent 增长时调用 RequestNext 也不足以阻断这条旧 Acquire/demand 路径。
++
++修正位于 `CM7/ApplicationV3/Services/Camera/camera_service.c`：只有成功取得 JPEG 且当前状态为 OFFER_PENDING 时，才允许 REQUESTED 分支同轮投递。READY/停止拒绝、Acquire 错误保持旧逐轮节奏，空 FIFO BUSY 保持等待。成功归还后同轮提交 ACK 的路径仍保留，背压时不得再次物理释放。
++
++该项必须由新增 READY 无帧请求有界性测试、负向 Camera 测试和完整软件回归共同关闭。初次静态复审未发现该问题，随后被测试推翻；以实际失败和复测证据为准。
++
++## SNAPSHOT-001：构建输入复制期间变化
++
++首次候选构建快照 `output/udp_25fps_build_20261203_01` 在复制期间发现上述 Camera 修正，输入前后哈希不同，因此在任何 UV4 编译前中止。该目录保留，不作为最终候选构建证据。最终构建必须重新取得完整且稳定的输入快照。
++
++## 历史基线问题
++
++原 IPC Status 测试缺失 app_status.h 的失败继续保留，不修复、不标记 PASS。原 MediaLease 测试编译中的 ARMCC #111-D unreachable 警告来自已有 CHECK(false)，不删除断言或隐藏警告。正式固件构建仍要求零错误、零警告。
++
++验收控制器 QUERY/BUSY 问题不属于本轮性能整改，继续保留 NEEDS_FIX；后续 H5 仍须先单独整改、回归和审核。
++
++## PERF-002 / P1：READY 重试缺少期限，第一次修正不足
++
++`performance_02` 使用稳定源码，O0/O2 的场景305均再次失败，其余场景通过。进一步审计发现 CameraFrame_Receive 在 admission=false 时已经把拒绝回复置为 TERMINAL_PENDING，因此仅限制新 REQUESTED 快路径并不能关闭负向消息循环。先前将问题完全归因于新增快路径的判断不完整，正式结论以本次进一步定位为准。
++
++消费者在收到无原始 Lease 的负向 OFFER 后，仍须立即完成 RETURN_ACK_CONSUMED；但重新 FRAME_REQUEST 必须有明确本地期限。整改在 NetworkFrames 的共享 SubmitRequest 中加入 10 ms 非阻塞冷却，仅作用于负向 OFFER 重试；正常成功帧不增加该等待。暂停、STOP 与新会话清除旧冷却，取消/归还事务仍按原协议继续。
++
++必须以 O0/O2 场景305及新增 0/9/10 ms 边界、冷却中 STOP、tick 回绕和全部旧回归通过作为关闭依据，不能提高同一毫秒推进轮数阈值掩盖循环。旧基线是否也能由相同真实唤醒模型复现，需另列证据；源码可达性不冒充基线实测。
+diff --git a/Tests/ApplicationV3/NetworkCameraAdvance/README.md b/Tests/ApplicationV3/NetworkCameraAdvance/README.md
+new file mode 100644
+index 0000000..934bcd7
+--- /dev/null
++++ b/Tests/ApplicationV3/NetworkCameraAdvance/README.md
+@@ -0,0 +1,15 @@
++# Network JPEG Camera handoff regression
++
++此测试使用真实 `camera_service.c`、`camera_capture.c` 和 `camera_mjpeg_fifo.c`。
++复用 FrameDispatcher/MediaLease 的软件 DMA 夹具和 ARMCC5 Cortex-M7 执行器，
++在 O0/O2 各验证十个场景：网络 JPEG 同轮 OFFER/ACK、有界队列背压、失败归还、
++停止撤回、身份匹配、三消费者同轮公平性、否定回复分轮推进，
++以及 USB/Storage JPEG 和 Ethernet Raw 原有两轮交接。
++
++~~~powershell
++python -B Tests/ApplicationV3/NetworkCameraAdvance/run_tests.py <新的输出目录>
++~~~
++
++Python 运行环境需要原工程使用的 `unicorn` 和 `pyelftools`；编译器路径沿用既有
++MediaLease 测试配置。结果 JSON 记录每个场景的真实断言计数和生产源码 SHA-256。
++软件测试不证明实板帧率，也不代替真实 FreeRTOS 邮箱联合回归。
+diff --git a/Tests/ApplicationV3/NetworkCameraAdvance/camera_network_advance_test.c b/Tests/ApplicationV3/NetworkCameraAdvance/camera_network_advance_test.c
+new file mode 100644
+index 0000000..6d33ee9
+--- /dev/null
++++ b/Tests/ApplicationV3/NetworkCameraAdvance/camera_network_advance_test.c
+@@ -0,0 +1,272 @@
++//复用真实Media/FIFO及Dispatcher测试夹具，不向生产代码增加测试入口。
++#define A2_TestRun CameraNetworkAdvance_LegacyEntry
++#include "../FrameDispatcher/dispatch_test.c"
++#undef A2_TestRun
++
++static uint32_t s_send_attempts[CAMERA_FRAME_CONSUMER_COUNT];
++
++static SysResult_t NetworkAdvance_Send(CameraFrameConsumer_t consumer, const AppMessage_t *message)
++{
++    ++s_send_attempts[consumer];
++    return Test_Send(consumer, message);
++}
++
++static uint32_t NetworkAdvance_StartJpeg(bool publish)
++{
++    CHECK(CameraCapture_Init(&s_jpeg) == SYS_OK);
++    CHECK(CameraCapture_StartStream() == SYS_OK);
++    s_camera.config = &s_jpeg;
++    if (publish)
++        CHECK(JpegPublishForLease(0U) == 0U);
++    return 0U;
++}
++
++static uint32_t NetworkAdvance_Consume(CameraFrameConsumer_t consumer)
++{
++    const AppMessage_t reply = s_delivered[consumer];
++
++    CHECK(reply.type == APP_MESSAGE_RETURN_ACK && reply.frame.data == NULL);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_WAIT_CONSUMED);
++    CHECK(CameraFrame_Draining());
++    Test_Receive(consumer, APP_MESSAGE_RETURN_ACK_CONSUMED, reply.command_id,
++        reply.stream_epoch, reply.lease_id + 1U, true);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_WAIT_CONSUMED);
++    Test_Receive(consumer, APP_MESSAGE_RETURN_ACK_CONSUMED, reply.command_id,
++        reply.stream_epoch, reply.lease_id, true);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_EMPTY);
++    CHECK(!CameraFrame_Draining());
++    return 0U;
++}
++
++//一次调用只取得一个物理租约并投递一次OFFER；归还同样保持一次物理操作。
++static uint32_t NetworkAdvance_Immediate(void)
++{
++    const CameraFrameConsumer_t consumer = CAMERA_FRAME_CONSUMER_ETHERNET;
++    AppMessage_t offer;
++
++    CHECK(NetworkAdvance_StartJpeg(true) == 0U);
++    Test_Receive(consumer, APP_MESSAGE_FRAME_REQUEST, 1U, 0U, 0U, true);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_PUBLISHED);
++    CHECK(s_send_attempts[consumer] == 1U && CameraMjpegFifo_HasLoan());
++    CHECK(s_next_consumer == (uint8_t)(consumer + 1U));
++    offer = s_delivered[consumer];
++    CHECK(offer.type == APP_MESSAGE_FRAME_OFFER && offer.frame.data != NULL);
++    CHECK(memcmp(offer.frame.data, mjpeg_fixture, offer.frame.size_bytes) == 0);
++    Test_Receive(consumer, APP_MESSAGE_FRAME_RETURN, offer.command_id,
++        offer.stream_epoch + 1U, offer.lease_id, true);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_send_attempts[consumer] == 1U && CameraMjpegFifo_HasLoan());
++    Test_Receive(consumer, APP_MESSAGE_FRAME_RETURN, offer.command_id,
++        offer.stream_epoch, offer.lease_id, true);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_send_attempts[consumer] == 2U && !CameraMjpegFifo_HasLoan());
++    CHECK(NetworkAdvance_Consume(consumer) == 0U);
++    CHECK(CameraCapture_Stop() == SYS_OK && CameraCapture_IsStopped());
++    return 0U;
++}
++
++static uint32_t NetworkAdvance_OfferBackpressure(void)
++{
++    const CameraFrameConsumer_t consumer = CAMERA_FRAME_CONSUMER_ETHERNET;
++    CameraMjpegLease_t original;
++
++    CHECK(NetworkAdvance_StartJpeg(true) == 0U);
++    s_full[consumer] = true;
++    Test_Receive(consumer, APP_MESSAGE_FRAME_REQUEST, 1U, 0U, 0U, true);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_OFFER_PENDING);
++    original = s_transfers[consumer].lease.jpeg;
++    CHECK(s_send_attempts[consumer] == 1U && CameraMjpegFifo_HasLoan());
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_send_attempts[consumer] == 2U);
++    CHECK(memcmp(&original, &s_transfers[consumer].lease.jpeg, sizeof(original)) == 0);
++    //停止准入后，只撤回尚未公开的OFFER；物理归还后发送零租约拒绝。
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_RELEASING);
++    CHECK(CameraMjpegFifo_HasLoan());
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_TERMINAL_PENDING);
++    CHECK(!CameraMjpegFifo_HasLoan() && s_send_attempts[consumer] == 3U);
++    s_full[consumer] = false;
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_WAIT_CONSUMED);
++    CHECK(s_delivered[consumer].result == SYS_ERR_INVALID_STATE);
++    CHECK(s_delivered[consumer].stream_epoch == 0U && s_delivered[consumer].lease_id == 0U);
++    Test_Receive(consumer, APP_MESSAGE_RETURN_ACK_CONSUMED, 1U, 0U, 0U, false);
++    CHECK(!CameraFrame_Draining());
++    CHECK(CameraCapture_Stop() == SYS_OK);
++    return 0U;
++}
++
++static uint32_t NetworkAdvance_ReturnBackpressure(bool fail_release)
++{
++    const CameraFrameConsumer_t consumer = CAMERA_FRAME_CONSUMER_ETHERNET;
++    CameraMjpegLease_t original;
++    AppMessage_t offer;
++
++    CHECK(NetworkAdvance_StartJpeg(true) == 0U);
++    Test_Receive(consumer, APP_MESSAGE_FRAME_REQUEST, 1U, 0U, 0U, true);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    offer = s_delivered[consumer];
++    original = s_transfers[consumer].lease.jpeg;
++    Test_Receive(consumer, APP_MESSAGE_FRAME_RETURN, 1U,
++        offer.stream_epoch, offer.lease_id, true);
++    if (fail_release)
++    {
++        //故障仅损坏本次归还凭据，真实FIFO必须拒绝，不得发送成功ACK。
++        ++s_transfers[consumer].lease.jpeg.id;
++        CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_ERR_INVALID_STATE);
++        CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_RELEASING);
++        CHECK(CameraMjpegFifo_HasLoan() && s_send_attempts[consumer] == 1U);
++        s_transfers[consumer].lease.jpeg = original;
++    }
++    s_full[consumer] = true;
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(!CameraMjpegFifo_HasLoan());
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_TERMINAL_PENDING);
++    CHECK(s_send_attempts[consumer] == 2U);
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_send_attempts[consumer] == 3U);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_TERMINAL_PENDING);
++    s_full[consumer] = false;
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_send_attempts[consumer] == 4U);
++    CHECK(NetworkAdvance_Consume(consumer) == 0U);
++    CHECK(CameraCapture_Stop() == SYS_OK);
++    return 0U;
++}
++
++//USB和Storage的JPEG，以及Ethernet Raw仍保持原有两轮交接节奏。
++static uint32_t NetworkAdvance_Unchanged(CameraFrameConsumer_t consumer, bool jpeg)
++{
++    AppMessage_t offer;
++
++    if (jpeg)
++        CHECK(NetworkAdvance_StartJpeg(true) == 0U);
++    else
++    {
++        CHECK(StartRaw() == 0U);
++        s_camera.config = &s_raw;
++        CHECK(Complete(0U, 1U) == SYS_OK);
++    }
++    Test_Receive(consumer, APP_MESSAGE_FRAME_REQUEST, 1U, 0U, 0U, true);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_OFFER_PENDING);
++    CHECK(s_send_attempts[consumer] == 0U);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_PUBLISHED && s_send_attempts[consumer] == 1U);
++    offer = s_delivered[consumer];
++    Test_Receive(consumer, APP_MESSAGE_FRAME_RETURN, 1U,
++        offer.stream_epoch, offer.lease_id, true);
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_TERMINAL_PENDING);
++    CHECK(s_send_attempts[consumer] == 1U);
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(NetworkAdvance_Consume(consumer) == 0U);
++    CHECK(CameraCapture_Stop() == SYS_OK);
++    return 0U;
++}
++
++static uint32_t NetworkAdvance_WaitFrame(void)
++{
++    const CameraFrameConsumer_t consumer = CAMERA_FRAME_CONSUMER_ETHERNET;
++
++    CHECK(NetworkAdvance_StartJpeg(false) == 0U);
++    Test_Receive(consumer, APP_MESSAGE_FRAME_REQUEST, 1U, 0U, 0U, true);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_REQUESTED && s_send_attempts[consumer] == 0U);
++    CHECK(!CameraMjpegFifo_HasLoan());
++    CHECK(JpegPublishForLease(0U) == 0U);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_PUBLISHED && s_send_attempts[consumer] == 1U);
++    return 0U;
++}
++
++static uint32_t NetworkAdvance_SharedRound(void)
++{
++    const CameraFrameConsumer_t consumers[] = {CAMERA_FRAME_CONSUMER_USB,
++        CAMERA_FRAME_CONSUMER_ETHERNET, CAMERA_FRAME_CONSUMER_STORAGE};
++    uint32_t index;
++
++    CHECK(NetworkAdvance_StartJpeg(true) == 0U);
++    for (index = 0U; index < 3U; ++index)
++        Test_Receive(consumers[index], APP_MESSAGE_FRAME_REQUEST, 1U, 0U, 0U, true);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumers[0]].state == CAMERA_TRANSFER_OFFER_PENDING);
++    CHECK(s_transfers[consumers[1]].state == CAMERA_TRANSFER_REQUESTED);
++    CHECK(s_next_consumer == CAMERA_FRAME_CONSUMER_ETHERNET);
++    CHECK(JpegPublishForLease(1U) == 0U);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumers[0]].state == CAMERA_TRANSFER_PUBLISHED);
++    CHECK(s_transfers[consumers[1]].state == CAMERA_TRANSFER_PUBLISHED);
++    CHECK(s_transfers[consumers[2]].state == CAMERA_TRANSFER_REQUESTED);
++    CHECK(s_next_consumer == CAMERA_FRAME_CONSUMER_WIFI);
++    CHECK(s_send_attempts[consumers[0]] == 1U && s_send_attempts[consumers[1]] == 1U);
++    CHECK(JpegPublishForLease(0U) == 0U);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumers[2]].state == CAMERA_TRANSFER_OFFER_PENDING);
++    CHECK(s_next_consumer == CAMERA_FRAME_CONSUMER_USB && s_send_attempts[consumers[2]] == 0U);
++    CHECK(CameraFrame_Advance(true, NetworkAdvance_Send) == SYS_OK);
++    for (index = 0U; index < 3U; ++index)
++    {
++        const AppMessage_t offer = s_delivered[consumers[index]];
++        CHECK(offer.frame_id == index + 1U && s_send_attempts[consumers[index]] == 1U);
++        Test_Receive(consumers[index], APP_MESSAGE_FRAME_RETURN, 1U,
++            offer.stream_epoch, offer.lease_id, false);
++    }
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(!CameraMjpegFifo_HasLoan());
++    CHECK(s_transfers[consumers[0]].state == CAMERA_TRANSFER_TERMINAL_PENDING);
++    CHECK(s_transfers[consumers[1]].state == CAMERA_TRANSFER_WAIT_CONSUMED);
++    CHECK(s_transfers[consumers[2]].state == CAMERA_TRANSFER_TERMINAL_PENDING);
++    CHECK(s_send_attempts[consumers[0]] == 1U && s_send_attempts[consumers[1]] == 2U &&
++        s_send_attempts[consumers[2]] == 1U);
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    for (index = 0U; index < 3U; ++index)
++    {
++        const AppMessage_t reply = s_delivered[consumers[index]];
++        CHECK(reply.type == APP_MESSAGE_RETURN_ACK && reply.frame.data == NULL);
++        CHECK(s_send_attempts[consumers[index]] == 2U);
++        CHECK(s_transfers[consumers[index]].state == CAMERA_TRANSFER_WAIT_CONSUMED);
++        Test_Receive(consumers[index], APP_MESSAGE_RETURN_ACK_CONSUMED, 1U,
++            reply.stream_epoch, reply.lease_id, false);
++    }
++    CHECK(!CameraFrame_Draining());
++    CHECK(CameraCapture_Stop() == SYS_OK);
++    return 0U;
++}
++
++//否定结果保持原来的分轮回复，避免没有图像准入时加速请求/拒绝循环。
++static uint32_t NetworkAdvance_NegativeResult(void)
++{
++    const CameraFrameConsumer_t consumer = CAMERA_FRAME_CONSUMER_ETHERNET;
++
++    CHECK(NetworkAdvance_StartJpeg(false) == 0U);
++    Test_Receive(consumer, APP_MESSAGE_FRAME_REQUEST, 1U, 0U, 0U, true);
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_TERMINAL_PENDING);
++    CHECK(s_send_attempts[consumer] == 0U && !CameraMjpegFifo_HasLoan());
++    CHECK(CameraFrame_Advance(false, NetworkAdvance_Send) == SYS_OK);
++    CHECK(s_transfers[consumer].state == CAMERA_TRANSFER_WAIT_CONSUMED);
++    CHECK(s_send_attempts[consumer] == 1U && s_delivered[consumer].result == SYS_ERR_INVALID_STATE);
++    CHECK(s_delivered[consumer].stream_epoch == 0U && s_delivered[consumer].lease_id == 0U);
++    Test_Receive(consumer, APP_MESSAGE_RETURN_ACK_CONSUMED, 1U, 0U, 0U, false);
++    CHECK(!CameraFrame_Draining());
++    CHECK(CameraCapture_Stop() == SYS_OK);
++    return 0U;
++}
++
++uint32_t CameraNetworkAdvance_TestRun(uint32_t scenario)
++{
++    if (scenario == 0U) return NetworkAdvance_Immediate();
++    if (scenario == 1U) return NetworkAdvance_OfferBackpressure();
++    if (scenario == 2U || scenario == 3U) return NetworkAdvance_ReturnBackpressure(scenario == 3U);
++    if (scenario == 4U) return NetworkAdvance_Unchanged(CAMERA_FRAME_CONSUMER_USB, true);
++    if (scenario == 5U) return NetworkAdvance_Unchanged(CAMERA_FRAME_CONSUMER_STORAGE, true);
++    if (scenario == 6U) return NetworkAdvance_Unchanged(CAMERA_FRAME_CONSUMER_ETHERNET, false);
++    if (scenario == 7U) return NetworkAdvance_WaitFrame();
++    if (scenario == 8U) return NetworkAdvance_SharedRound();
++    CHECK(scenario == 9U);
++    return NetworkAdvance_NegativeResult();
++}
+diff --git a/Tests/ApplicationV3/NetworkCameraAdvance/run_tests.py b/Tests/ApplicationV3/NetworkCameraAdvance/run_tests.py
+new file mode 100644
+index 0000000..d4c1bf1
+--- /dev/null
++++ b/Tests/ApplicationV3/NetworkCameraAdvance/run_tests.py
+@@ -0,0 +1,86 @@
++"""Run bounded Network JPEG handoff against real CameraCapture and JPEG FIFO."""
++
++import argparse
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++import sys
++
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++spec = importlib.util.spec_from_file_location("media_harness", HERE.parent / "MediaLease/run_tests.py")
++media = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(media)
++media.ENTRY = "CameraNetworkAdvance_TestRun"
++CASES = (
++    "Network JPEG OFFER and physical-return ACK complete in one call each",
++    "OFFER backpressure, stable identity and unpublished STOP withdrawal",
++    "RETURN_ACK backpressure does not repeat physical release",
++    "Physical release failure preserves lease and forbids successful ACK",
++    "USB JPEG retains original two-round handoff",
++    "Storage JPEG retains original two-round handoff",
++    "Ethernet Raw retains original two-round handoff",
++    "No frame remains REQUESTED without reply until actual FIFO publication",
++    "Shared USB, Ethernet and Storage round preserves rotation and bounded dispatch",
++    "Negative Network reply retains separate progress round without physical loan",
++)
++
++
++def build(out, optimization, journal):
++    options = ["--cpu", "Cortex-M7", "--c99", "--split_sections", "-" + optimization]
++    for include in (
++        "Common/Inc", "CM7/Media/Inc", "CM7/BSP", "CM7/Platform", "CM7/Device/Inc", "CM7/Framework",
++        "CM7/ApplicationV3/Core", "CM7/ApplicationV3/Runtime", "CM7/ApplicationV3/Tasks",
++        "CM7/Service", "CM7/Core/Inc", "Board/Inc", "Middlewares/Third_Party/FreeRTOS/Source/include",
++        "Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1",
++    ):
++        options.extend(("-I", ROOT / include))
++    objects = []
++    sources = (HERE / "camera_network_advance_test.c", ROOT / "CM7/Media/Src/camera_mjpeg_fifo.c")
++    for index, source in enumerate(sources):
++        stub = "CameraStreamState" if index == 0 else "MjpegSdramFifo"
++        seam = [] if index == 0 else ["-D__disable_irq=Test_FifoDisableIrq"]
++        obj = out / (source.stem + "-" + optimization + ".o")
++        media.run([media.ARMCC / "armcc.exe", *options, *seam, "-I", ROOT / "Tests" / stub / "stubs",
++                   "-c", source, "-o", obj], out, journal)
++        objects.append(obj)
++    image = out / (optimization + ".axf")
++    media.run([media.ARMCC / "armlink.exe", *objects, "--entry", media.ENTRY, "--scatter",
++               ROOT / "Tests/CameraStreamState/test.sct", "--map", "--list", out / (optimization + ".map"),
++               "-o", image], out, journal)
++    with image.open("rb") as binary:
++        elf = media.ELFFile(binary)
++        symbols = {symbol.name: symbol["st_value"]
++                   for symbol in elf.get_section_by_name(".symtab").iter_symbols()}
++        sections = [(section["sh_addr"], section.data()) for section in elf.iter_sections()
++                    if section["sh_flags"] & 2 and section["sh_type"] == "SHT_PROGBITS"]
++    return symbols, sections
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("output", type=Path)
++    out = parser.parse_args().output.resolve()
++    out.mkdir(parents=True, exist_ok=False)
++    journal, results = [], []
++    for optimization in ("O0", "O2"):
++        image = build(out, optimization, journal)
++        for scenario, name in enumerate(CASES):
++            row = {"optimization": optimization, "id": scenario, "name": name,
++                   **media.execute(image, scenario)}
++            results.append(row)
++            print(row, flush=True)
++    sources = ("CM7/ApplicationV3/Services/Camera/camera_service.c",
++               "CM7/Media/Src/camera_capture.c", "CM7/Media/Src/camera_mjpeg_fifo.c")
++    payload = {"status": "PASS" if all(row["pass"] for row in results) else "FAIL",
++               "cases": results, "assertions": sum(row["g_checks"] for row in results),
++               "hardware": "NOT_RUN", "source_sha256": {
++                   name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in sources}}
++    (out / "results.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
++    return any(not row["pass"] for row in results)
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/Tests/ApplicationV3/startup_test.c b/Tests/ApplicationV3/startup_test.c
+index ea73528..15c3b5b 100644
+--- a/Tests/ApplicationV3/startup_test.c
++++ b/Tests/ApplicationV3/startup_test.c
+@@ -3385,19 +3385,26 @@ static uint32_t Test_NetworkFrames(const AppV3Context_t *context, uint32_t scena
+         g_network_frame_ready = 1U;
+     if (scenario == 114U)
+         g_network_release_fail = 1U;
++    if (scenario == 113U)
++    {
++        AppMessage_t stale = {.type = APP_MESSAGE_RETURN_ACK,
++            .source = RUNTIME_TARGET_CAMERA, .command_id = 1U,
++            .stream_epoch = UINT32_MAX, .lease_id = UINT32_MAX};
++        //先处理真实 OFFER 并排队归还，暂不让 Camera 执行物理释放。
++        //按协议边界注入旧身份 ACK，不再依赖第几轮才会发送 OFFER。
++        Test_PollHardware(RUNTIME_TARGET_CAMERA);
++        owner = RUNTIME_TARGET_NETWORK;
++        NetworkFrames_Poll();
++        CHECK(!NetworkFrames_Drained() && g_network_frame_releases == 0U);
++        owner = RUNTIME_TARGET_CAMERA;
++        CHECK(App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, &stale) == SYS_OK);
++        owner = RUNTIME_TARGET_NETWORK;
++        NetworkFrames_Poll();
++        CHECK(!NetworkFrames_Drained() && g_network_frame_releases == 0U);
++        CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
++    }
+     for (i = 0U; i < 12U; ++i)
+     {
+-        if (scenario == 113U && i == 2U)
+-        {
+-            AppMessage_t stale = {.type = APP_MESSAGE_RETURN_ACK,
+-                .source = RUNTIME_TARGET_CAMERA, .command_id = 1U,
+-                .stream_epoch = UINT32_MAX, .lease_id = UINT32_MAX};
+-            owner = RUNTIME_TARGET_CAMERA;
+-            CHECK(App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, &stale) == SYS_OK);
+-            owner = RUNTIME_TARGET_NETWORK;
+-            NetworkFrames_Poll();
+-            CHECK(!NetworkFrames_Drained() && g_network_frame_releases == 0U);
+-        }
+         Test_PollHardware(RUNTIME_TARGET_CAMERA);
+         owner = RUNTIME_TARGET_NETWORK;
+         if (scenario == 112U && i == 1U)
+diff --git a/Tests/Ethernet/UdpVideo/Performance25/README.md b/Tests/Ethernet/UdpVideo/Performance25/README.md
+new file mode 100644
+index 0000000..93a68db
+--- /dev/null
++++ b/Tests/Ethernet/UdpVideo/Performance25/README.md
+@@ -0,0 +1,40 @@
++# UDP Video 25 FPS 软件回归
++
++这些测试执行 ARMCC5 编译的真实 CameraService、NetworkFrames、NetworkService、Mailbox、FreeRTOS Queue/List、lwIP 和 UDP Video。设备、任务调度及时间由 Cortex-M 软件夹具控制，不访问调试器、网卡或开发板。
++
++在仓库根目录运行：
++
++~~~powershell
++python -B Tests/Ethernet/UdpVideo/Performance25/run_tests.py <新的输出目录>
++~~~
++
++需要 ARMCC5、Unicorn、pyelftools 和 Pillow。输出目录必须不存在；不覆盖旧运行结果。`--optimization O0`、`--optimization O2` 和 `--case <编号>` 可缩小定位范围，默认执行两种优化级别的全部用例。
++
++## 执行边界
++
++- `performance_fixture.c` 只包含原测试夹具 `Tests/ApplicationV3/startup_test.c`，不包含任何生产 `.c` 文件。生产文件各自编译，测试文件不会进入产品工程。
++- 不修改原测试用例、断言和历史结果。队列发送及事件订阅故障接缝沿用原夹具；新增 MAC Busy 只表示明确没有提交的数据包。
++- 调度器记录真实消息代码发出的 `RuntimeEvent_Post`，按消息唤醒或生产 Advance 返回的等待期限执行对应任务。不是每毫秒无条件调用两个任务。
++- 每个模拟毫秒最多允许 32 轮同时间推进；耗尽预算立即 FAIL，不能靠增大阈值隐藏拒绝帧反馈循环。每次 Network Advance 最多两次发送尝试。
++- JPEG 输入是 H2 原始证据中 SHA-256 已冻结的 9,610 B、320×240 帧。复制横跨模拟 Camera FIFO 尾部，经过生产 CRC 和私有缓冲区，再由真实 lwIP 提交分片。该场景属于历史帧的软件回放，不属于新实拍。
++- 100 帧场景模拟每 33 ms 才有一帧可供 Camera 借出，并检验完成帧间隔支持至少 25 FPS。它验证协议和等待预算，不模拟 CPU 指令耗时、总线仲裁或真实任务抢占，不能证明实板达到 25 FPS。
++- 捕获 MAC 提交的每个分片，检验任意相邻第三次发送与第一次间隔至少 5 ms。失败尝试也计入预算，不只检查成功包。
++
++## 新用例
++
++| 编号 | 断言重点 |
++|---|---|
++| 301 | 2 次/5 ms，重复同一时间调用不能增加发送；4 ms 拒绝、5 ms 允许；空闲不积攒突发额度 |
++| 302 | 完整 JPEG 容量 61,440 B、46 包重组一致、250 ms 内结束，STOP 完整退休 |
++| 303 | 自适应等待不改变发送状态；保留调用者上限及所有者检查；暂停归还视图 |
++| 304 | 100 张 H2 JPEG 回放、800 包、逐帧 CRC/字节/320×240 解码、零残帧与完整退休 |
++| 305 | Camera READY 拒绝申请，不借出帧、不发送数据、不出现同时间消息空转，STOP 排空 |
++| 306 | 私有副本 pinned 时不能申请下一帧；错误 token 不归还；成功归还后立即申请，队列满可重试且无重复请求 |
++| 307 | 5 ms 发送节拍仍严格执行 250 ms 私有视图期限，超时丢弃并归还 |
++| 308 | `uint32_t` 毫秒时钟回绕前后，4/5 ms 边界、预算与视图归还正确 |
++| 309 | 未提交 MAC Busy 的一次重试消耗同一 2 次/5 ms 预算，不能重复提交或绕过限速 |
++| 310 | 拒绝 OFFER 后立即完成消费确认，0/9 ms 不重试、10 ms 才重试；覆盖时钟回绕和冷却期间 STOP |
++
++报告 `results.json` 保存每项 C 断言数量、实际源文件 SHA-256、接收端统计、发送数据报及受控时钟结果。构建命令与编译输出另存 `commands.json`；相关场景保存完整软件数据报 `*_wire.json`。
++
++历史硬件 H0–H2、旧验收 AXF/HEX/MAP 和 PCAPNG 均不由此工具改写。实板帧率、CPU/总线占用、资源峰值、长稳和并行外设验收保持 `NOT_RUN` / `NOT_PROVEN`，由后续人工批准的验收执行。
+diff --git a/Tests/Ethernet/UdpVideo/Performance25/build_candidate.py b/Tests/Ethernet/UdpVideo/Performance25/build_candidate.py
+new file mode 100644
+index 0000000..d152758
+--- /dev/null
++++ b/Tests/Ethernet/UdpVideo/Performance25/build_candidate.py
+@@ -0,0 +1,231 @@
++"""Snapshot current candidate bytes and compile isolated projects; never access a board."""
++
++import argparse
++import hashlib
++import html
++import json
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import sys
++import time
++import xml.etree.ElementTree as ET
++
++
++ROOT = Path(__file__).resolve().parents[4]
++sys.path.insert(0, str(ROOT / "Tests/Ethernet/UdpVideo/Acceptance"))
++from prepare_acceptance import build_project, ORIGINAL_PROJECT, PROJECT_NAME
++from audit_project import TARGET_NAME, OUTPUT_NAME, parse_project
++
++UV4 = Path("D:/32/UV4/UV4.exe")
++SOURCE_SUFFIXES = {".c", ".h", ".s", ".sct", ".py", ".uvprojx", ".uvoptx", ".ini"}
++EXPECTED_REGIONS = {
++    "RW_IRAM1": (0x20000000, 0x1FFC0),
++    "RW_ETH_MDIO_FAULT": (0x2001FFC0, 0x40),
++    "RW_SDMMC_DMA": (0x24000000, 0x8000),
++    "RW_ETHERNET_CPU": (0x24010000, 0x10000),
++    "RW_NETWORK_JPEG": (0x24020000, 0xF000),
++    "RW_ETHERNET_DMA": (0x24078000, 0x8000),
++}
++
++
++def sha(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def git(*args, cwd=ROOT):
++    return subprocess.check_output(["git", "-c", "safe.directory=" + Path(cwd).as_posix(), *args],
++                                   cwd=cwd).decode("utf-8").strip()
++
++
++def write_json(path, value):
++    Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++
++
++def snapshot(destination):
++    """Clone history, then copy actual indexed/untracked bytes; record the dirty overlay explicitly."""
++    names = sorted(set(git("ls-files", "--cached", "--others", "--exclude-standard", "-z").split("\0")))
++    # Raw evidence archives remain in the original repository; they are not build inputs.
++    names = [name for name in names if name and not name.startswith("Docs/")]
++    expected = {}
++    for name in names:
++        path = ROOT / name
++        if path.is_file() and path.suffix.lower() in SOURCE_SUFFIXES:
++            expected[name] = sha(path)
++    source = destination / "source"
++    subprocess.run(["git", "clone", "--shared", "--no-checkout", str(ROOT), str(source)], check=True,
++                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
++    git("read-tree", "HEAD", cwd=source)
++    source_base = source.resolve()
++    for name in names:
++        original, target = ROOT / name, source / name
++        target.resolve().relative_to(source_base)
++        if original.is_file():
++            target.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(original, target)
++        elif not original.exists() and target.is_file():
++            target.unlink()
++    if any(sha(ROOT / name) != digest or sha(source / name) != digest for name, digest in expected.items()):
++        raise RuntimeError("Source inputs changed during snapshot; retain this run and retry separately")
++    manifest = {
++        "head": git("rev-parse", "HEAD"), "branch": git("branch", "--show-current"),
++        "status_porcelain": git("status", "--porcelain=v1"),
++        "working_diff": git("diff", "HEAD", "--stat"),
++        "source_sha256": expected,
++        "source_identity": "HEAD plus exact source_sha256 working-tree overlay; not HEAD alone",
++        "snapshot_excluded": "Docs/ raw historical archives; original files unchanged and not build dependencies",
++    }
++    write_json(destination / "input_manifest.json", manifest)
++    return source, manifest
++
++
++def map_report(path):
++    text = Path(path).read_text(errors="replace")
++    regions = {}
++    for name, base, size, maximum in re.findall(
++        r"Execution Region (\S+) \(Exec base: (0x[\da-f]+).*?Size: (0x[\da-f]+), Max: (0x[\da-f]+)",
++        text, flags=re.I,
++    ):
++        regions[name] = {"base": int(base, 16), "size": int(size, 16), "max": int(maximum, 16)}
++    stacks = {name: {"address": int(address, 16), "bytes": int(size)}
++              for name, address, size in re.findall(
++                  r"^\s*(s_\w*stack|s_task_controls)\s+(0x[\da-f]+)\s+Data\s+(\d+)\s+", text, re.M | re.I)}
++    creators = re.findall(r"^\s*ControlTask_Create\s+(0x[\da-f]+)\s+Thumb Code\s+\d+\s+([^\s]+)",
++                          text, re.M | re.I)
++    jpeg = re.findall(r"^\s*s_jpeg\s+0x24020000\s+Data\s+61440\s+network_frames\.o\(\.network_jpeg\)",
++                      text, re.M | re.I)
++    layout = all(name in regions and regions[name]["base"] == base and
++                 regions[name]["max"] == maximum and regions[name]["size"] <= maximum
++                 for name, (base, maximum) in EXPECTED_REGIONS.items())
++    return {"regions": regions, "stacks": stacks, "control_creators": creators,
++            "jpeg_exact_61440_at_axi": len(jpeg) == 1,
++            "fixed_layout_valid": layout,
++            "single_acceptance_control_creator": len(creators) == 1 and
++            creators[0][1].startswith("acceptance_control_tasks.o(")}
++
++
++def callgraph_report(path):
++    text = Path(path).read_text(errors="replace")
++    functions = {}
++    for name in ("AppV3_NetworkAdvance", "NetworkService_Observe", "CameraFrame_AdvanceSlot",
++                 "eth_udp_video_poll", "NetworkFrames_RequestNext"):
++        match = re.search(r'<P><STRONG><a name="[^"]*"></a>' + re.escape(name) + r'</STRONG>[^\n]*', text)
++        if match is None:
++            functions[name] = None
++            continue
++        end = text.find("<P><STRONG>", match.end())
++        section = text[match.start():end if end != -1 else len(text)]
++        frame = re.search(r"Stack size (\d+) bytes", section)
++        depth = re.search(r"Max Depth = ([^<\r\n]+)", section)
++        chain = re.search(r"Call Chain = ([^\r\n]+)", section)
++        functions[name] = {
++            "local_stack_bytes": int(frame[1]) if frame else None,
++            "max_depth_text": html.unescape(depth[1]).strip() if depth else None,
++            "call_chain": html.unescape(re.sub(r"<[^>]*>", "", chain[1])).strip() if chain else None,
++        }
++    maximum = re.search(r"Maximum Stack Usage =\s*(\d+) bytes", text)
++    return {"functions": functions,
++            "reported_maximum_bytes": int(maximum[1]) if maximum else None,
++            "complete_task_stack_bound": False,
++            "limitations": "Linker callgraph contains Unknown/function-pointer paths; hardware stack watermark NOT_RUN"}
++
++
++def build_acceptance(source, destination, inputs, baseline):
++    artifacts = destination / "artifacts"
++    artifacts.mkdir()
++    project = source / "MDK-ARM" / PROJECT_NAME
++    # The frozen template is replaced only in this fresh generated source snapshot.
++    if project.exists():
++        project.unlink()
++    audit = build_project(source / ORIGINAL_PROJECT, project, artifacts)
++    write_json(destination / "project_audit.json", audit)
++    write_json(destination / "project_effective_configuration.json", parse_project(project))
++    rte = {path: path.read_bytes() for path in (source / "MDK-ARM/RTE").rglob("RTE_Components.h")}
++    before = {name: sha(source / name) for name in inputs["source_sha256"]
++              if name != "MDK-ARM/" + PROJECT_NAME}
++    startup = subprocess.STARTUPINFO()
++    startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
++    startup.wShowWindow = 0
++    command = [str(UV4), "-j0", "-r", str(project), "-t", TARGET_NAME, "-o", str(artifacts / "build.log")]
++    write_json(destination / "build_command.json", {"argv": command, "cwd": str(project.parent),
++                                                  "automatic_flash": False, "hardware": "NOT_RUN"})
++    started = time.time()
++    try:
++        completed = subprocess.run(command, cwd=project.parent, startupinfo=startup,
++                                   creationflags=subprocess.CREATE_NO_WINDOW, timeout=900)
++    finally:
++        for path, content in rte.items():
++            if path.read_bytes() != content:
++                path.write_bytes(content)
++    log = (artifacts / "build.log").read_text(errors="replace")
++    diagnostics = re.search(r"(\d+) Error\(s\), (\d+) Warning\(s\)", log)
++    size = re.search(r"Program Size: Code=(\d+) RO-data=(\d+) RW-data=(\d+) ZI-data=(\d+)", log)
++    files = {kind: artifacts / (OUTPUT_NAME + "." + kind) for kind in ("axf", "hex", "map")}
++    fresh = all(path.is_file() and path.stat().st_mtime >= started - 1 for path in files.values())
++    layout = map_report(files["map"]) if files["map"].is_file() else {}
++    previous = map_report(baseline / (OUTPUT_NAME + ".map"))
++    callgraph = callgraph_report(artifacts / (OUTPUT_NAME + ".htm"))
++    old_callgraph = callgraph_report(baseline / (OUTPUT_NAME + ".htm"))
++    original_log = (baseline / "build.log").read_text(errors="replace")
++    old_size = re.search(r"Program Size: Code=(\d+) RO-data=(\d+) RW-data=(\d+) ZI-data=(\d+)", original_log)
++    unchanged = before == {name: sha(source / name) for name in before}
++    result = {
++        "head": inputs["head"], "source_manifest": str(destination / "input_manifest.json"),
++        "exit": completed.returncode,
++        "errors": int(diagnostics[1]) if diagnostics else None,
++        "warnings": int(diagnostics[2]) if diagnostics else None,
++        "source_stable": unchanged, "fresh_artifacts": fresh,
++        "generated_project_sha256": sha(project), "map": layout,
++        "baseline_map": previous,
++        "callgraph": callgraph, "baseline_callgraph": old_callgraph,
++        "stack_sizes_unchanged": {key: row["bytes"] for key, row in layout.get("stacks", {}).items()} ==
++                                 {key: row["bytes"] for key, row in previous["stacks"].items()},
++        "size": dict(zip(("code", "ro", "rw", "zi"), map(int, size.groups()))) if size else None,
++        "baseline_size": dict(zip(("code", "ro", "rw", "zi"), map(int, old_size.groups()))) if old_size else None,
++        "artifacts": {kind: {"path": str(path), "bytes": path.stat().st_size, "sha256": sha(path)}
++                      for kind, path in files.items() if path.is_file()},
++        "hardware": "NOT_RUN", "fps25_hardware": "NOT_RUN", "automatic_flash": False,
++        "controller_busy_fix": "OUT_OF_SCOPE; original controller retained byte-for-byte",
++    }
++    if result["size"] is not None and result["baseline_size"] is not None:
++        result["size_delta_bytes"] = {key: result["size"][key] - result["baseline_size"][key]
++                                      for key in result["size"]}
++        result["flash_code_ro_delta_bytes"] = sum(result["size_delta_bytes"][key] for key in ("code", "ro"))
++        result["ram_rw_zi_delta_bytes"] = sum(result["size_delta_bytes"][key] for key in ("rw", "zi"))
++    result["status"] = "PASS" if completed.returncode == 0 and diagnostics and diagnostics.groups() == ("0", "0") and fresh and unchanged and all(
++        layout.get(key) for key in ("fixed_layout_valid", "jpeg_exact_61440_at_axi", "single_acceptance_control_creator")) and result["stack_sizes_unchanged"] else "FAIL"
++    write_json(destination / "build_manifest.json", result)
++    return result
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("output", type=Path)
++    parser.add_argument("--baseline-build", type=Path, default=ROOT.parent /
++                        "udp_a3_build_final_comment_20261202_200851_644579/artifacts")
++    parser.add_argument("--matrix", action="store_true", help="Also compile formal CM7 JPEG/Raw, CM4 and nine independent targets")
++    parser.add_argument("--deps", type=Path)
++    args = parser.parse_args()
++    destination = args.output.resolve()
++    destination.mkdir(parents=True, exist_ok=False)
++    source, inputs = snapshot(destination)
++    report = build_acceptance(source, destination, inputs, args.baseline_build.resolve())
++    if args.matrix:
++        command = [sys.executable, "-B", "Tests/Ethernet/run_production_matrix.py", "--section", "build",
++                   "--output", str(destination / "matrix")]
++        if args.deps:
++            command.extend(("--deps", str(args.deps.resolve())))
++        with (destination / "matrix_stdout.log").open("wb") as output:
++            completed = subprocess.run(command, cwd=source, stdout=output, stderr=subprocess.STDOUT)
++        report["matrix_exit"] = completed.returncode
++        report["matrix_results"] = str(destination / "matrix/build-results.json")
++        if completed.returncode:
++            report["status"] = "FAIL"
++        write_json(destination / "build_manifest.json", report)
++    print(json.dumps({key: report.get(key) for key in ("status", "errors", "warnings", "source_stable", "matrix_exit", "hardware")}))
++    return int(report["status"] != "PASS")
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tests/Ethernet/UdpVideo/Performance25/performance_fixture.c b/Tests/Ethernet/UdpVideo/Performance25/performance_fixture.c
+new file mode 100644
+index 0000000..53c7a3f
+--- /dev/null
++++ b/Tests/Ethernet/UdpVideo/Performance25/performance_fixture.c
+@@ -0,0 +1,471 @@
++//复用原软件夹具，生产任务、Mailbox、帧交接及 lwIP 仍分别编译。
++#define AppV3_TestRun Performance25_ArchivedRun
++#define RuntimeEvent_Post Performance25_BasePost
++#include "../../../ApplicationV3/startup_test.c"
++#undef RuntimeEvent_Post
++#undef AppV3_TestRun
++
++volatile uint32_t g_performance25_assertions;
++volatile uint32_t g_performance25_metrics[16];
++static uint32_t s_wake;
++static uint32_t s_camera_due, s_network_due;
++static uint32_t s_max_same_ms, s_max_attempts;
++static uint32_t s_force_tx_busy;
++#define PERF_CHECK(condition) do { ++g_performance25_assertions; CHECK(condition); } while (0)
++
++EthResult_t Performance25_BaseTxSubmit(const void *data, size_t length, uint32_t *ticket);
++
++//只注入明确未提交的 MAC Busy，生产 UDP 重试和发送预算不替换。
++EthResult_t eth_mac_tx_submit(const void *data, size_t length, uint32_t *ticket)
++{
++    const uint8_t *frame = data;
++    if (s_force_tx_busy != 0U && length >= 71U && frame[12] == 8U && frame[13] == 0U &&
++        frame[23] == 17U && frame[36] == 0x13U && frame[37] == 0x8eU)
++    {
++        --s_force_tx_busy;
++        return ETH_BUSY;
++    }
++    return Performance25_BaseTxSubmit(data, length, ticket);
++}
++
++//只记录真实消息路径产生的唤醒。设备和内核时间由本夹具控制，不代表实板执行时间。
++SysResult_t RuntimeEvent_Post(RuntimeEventTarget_t target, uint32_t events)
++{
++    SysResult_t result = Performance25_BasePost(target, events);
++    if (result == SYS_OK && (events & RUNTIME_EVENT_WAKE) != 0U)
++        s_wake |= 1UL << target;
++    return result;
++}
++
++static EthUdpVideoStats_t Performance25_Stats(void)
++{
++    EthUdpVideoStats_t stats = {0};
++    RuntimeEventTarget_t saved = owner;
++    owner = RUNTIME_TARGET_NETWORK;
++    eth_udp_video_get_statistics(&stats);
++    owner = saved;
++    return stats;
++}
++
++static uint32_t Performance25_At(uint32_t now)
++{
++    uint32_t round, advances = 0U;
++    g_hardware.now_ms = now;
++    test_tick = pdMS_TO_TICKS(now);
++    for (round = 0U; round < 32U; ++round)
++    {
++        bool progressed = false;
++        uint32_t wait_ms;
++        if ((s_wake & (1UL << RUNTIME_TARGET_CAMERA)) != 0U ||
++            (int32_t)(now - s_camera_due) >= 0)
++        {
++            s_wake &= ~(1UL << RUNTIME_TARGET_CAMERA);
++            owner = RUNTIME_TARGET_CAMERA;
++            wait_ms = AppV3_CameraAdvance();
++            PERF_CHECK(wait_ms != 0U);
++            s_camera_due = now + wait_ms;
++            ++advances;
++            progressed = true;
++        }
++        if ((s_wake & (1UL << RUNTIME_TARGET_NETWORK)) != 0U ||
++            (int32_t)(now - s_network_due) >= 0)
++        {
++            EthUdpVideoStats_t before = Performance25_Stats(), after;
++            s_wake &= ~(1UL << RUNTIME_TARGET_NETWORK);
++            owner = RUNTIME_TARGET_NETWORK;
++            wait_ms = AppV3_NetworkAdvance();
++            after = Performance25_Stats();
++            PERF_CHECK(wait_ms != 0U && wait_ms <= 10U);
++            PERF_CHECK(after.send_attempts - before.send_attempts <= 2U);
++            if (after.send_attempts - before.send_attempts > s_max_attempts)
++                s_max_attempts = after.send_attempts - before.send_attempts;
++            s_network_due = now + wait_ms;
++            ++advances;
++            progressed = true;
++        }
++        if (!progressed)
++            break;
++    }
++    PERF_CHECK(round < 32U);
++    if (advances > s_max_same_ms)
++        s_max_same_ms = advances;
++    owner = RUNTIME_TARGET_CONTROL;
++    return 0U;
++}
++
++static uint32_t Performance25_Start(const AppV3Context_t *context, bool camera_active)
++{
++    NetworkServiceConfig_t config = Test_NetworkConfig(NETWORK_SERVICE_MODE_UDP_VIDEO,
++        ETH_ADDRESS_STATIC);
++    uint32_t i;
++    PERF_CHECK((camera_active ? Test_NetworkViewBoot(context, false) :
++        Test_HardwareBoot(context)) == 0U);
++    g_network_link = 1U;
++    g_network_dhcp_server = 1U; //原 MAC 夹具用此标志回复静态同网段 ARP。
++    config.peer_ipv4 = UINT32_C(0xC0A83201);
++    config.peer_port = 5006U;
++    config.profile = NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1;
++    owner = RUNTIME_TARGET_CONTROL;
++    PERF_CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_START, config) == SYS_OK);
++    PERF_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
++    s_camera_due = s_network_due = g_hardware.now_ms;
++    for (i = 0U; i < 1000U &&
++        (g_network_status.flags & NETWORK_SERVICE_UDP_VIDEO_READY) == 0U; ++i)
++        PERF_CHECK(Performance25_At(g_hardware.now_ms + 1U) == 0U);
++    PERF_CHECK(g_network_status.flags == (3U | NETWORK_SERVICE_UDP_VIDEO_READY));
++    PERF_CHECK(g_network_status.tcp_listen.used == 0U && g_network_status.tcp_pcb.used == 0U);
++    PERF_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
++    return 0U;
++}
++
++static uint32_t Performance25_Stop(void)
++{
++    uint32_t i;
++    EthUdpVideoStats_t before = Performance25_Stats(), after;
++    owner = RUNTIME_TARGET_CONTROL;
++    PERF_CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
++    PERF_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
++    s_wake |= (1UL << RUNTIME_TARGET_NETWORK) | (1UL << RUNTIME_TARGET_CAMERA);
++    for (i = 0U; i < 1000U && netif_list != NULL; ++i)
++        PERF_CHECK(Performance25_At(g_hardware.now_ms + 1U) == 0U);
++    PERF_CHECK(netif_list == NULL);
++    PERF_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
++    owner = RUNTIME_TARGET_NETWORK;
++    (void)AppV3_NetworkAdvance();
++    after = Performance25_Stats();
++    PERF_CHECK(NetworkFrames_Retired() && !after.frame_pinned);
++    PERF_CHECK(after.datagrams_sent == before.datagrams_sent);
++    PERF_CHECK(g_network_status.udp_pcb.used == 0U && g_network_status.pbuf.used == 0U &&
++        g_network_status.heap.used == 0U);
++    PERF_CHECK(g_network_frame_releases == g_hardware.frame_acquire_calls);
++    owner = RUNTIME_TARGET_CONTROL;
++    return 0U;
++}
++
++static uint32_t Performance25_UntilPinned(void)
++{
++    uint32_t i;
++    for (i = 0U; i < 1000U && Performance25_Stats().datagrams_sent == 0U; ++i)
++        PERF_CHECK(Performance25_At(g_hardware.now_ms + 1U) == 0U);
++    PERF_CHECK(Performance25_Stats().frame_pinned &&
++        Performance25_Stats().datagrams_sent == 2U);
++    return 0U;
++}
++
++static uint32_t Performance25_Budget(const AppV3Context_t *context, uint32_t scenario)
++{
++    EthUdpVideoStats_t stats;
++    uint32_t i, now, before;
++    PERF_CHECK(Performance25_Start(context, true) == 0U);
++    g_network_frame_bytes = 61440U;
++    g_network_frame_ready = 1U;
++    PERF_CHECK(Performance25_UntilPinned() == 0U);
++    owner = RUNTIME_TARGET_NETWORK;
++    stats = Performance25_Stats();
++    now = g_hardware.now_ms;
++    if (scenario == 301U)
++    {
++        before = stats.send_attempts;
++        PERF_CHECK(eth_udp_video_wait_ms(10U) == 5U);
++        for (i = 0U; i < 10U; ++i)
++            eth_udp_video_poll();
++        PERF_CHECK(Performance25_Stats().send_attempts == before);
++        g_hardware.now_ms = now + 4U;
++        eth_udp_video_poll();
++        PERF_CHECK(Performance25_Stats().send_attempts == before &&
++            eth_udp_video_wait_ms(10U) == 1U);
++        g_hardware.now_ms = now + 5U;
++        eth_udp_video_poll();
++        PERF_CHECK(Performance25_Stats().send_attempts == before + 2U);
++        g_hardware.now_ms = now + 105U;
++        {
++            uint32_t ticket;
++            while (eth_mac_tx_reclaim(&ticket) == ETH_OK)
++            {
++            }
++        }
++        before = Performance25_Stats().send_attempts;
++        eth_udp_video_poll();
++        PERF_CHECK(Performance25_Stats().send_attempts == before + 2U);
++    }
++    else if (scenario == 309U)
++    {
++        before = stats.send_attempts;
++        g_hardware.now_ms = now + 5U;
++        s_force_tx_busy = 1U;
++        eth_udp_video_poll();
++        stats = Performance25_Stats();
++        PERF_CHECK(stats.send_attempts == before + 1U && stats.send_errors == 1U &&
++            stats.send_retries == 0U && stats.datagrams_sent == 2U && stats.frame_pinned);
++        eth_udp_video_poll();
++        stats = Performance25_Stats();
++        PERF_CHECK(stats.send_attempts == before + 2U && stats.send_retries == 1U &&
++            stats.datagrams_sent == 3U && stats.frame_pinned);
++        eth_udp_video_poll();
++        PERF_CHECK(Performance25_Stats().send_attempts == before + 2U &&
++            eth_udp_video_wait_ms(10U) == 5U);
++    }
++    else if (scenario == 303U)
++    {
++        before = stats.send_attempts;
++        PERF_CHECK(eth_udp_video_wait_ms(0U) == 0U && eth_udp_video_wait_ms(2U) == 2U);
++        owner = RUNTIME_TARGET_CONTROL;
++        PERF_CHECK(eth_udp_video_wait_ms(10U) == 10U);
++        owner = RUNTIME_TARGET_NETWORK;
++        PERF_CHECK(Performance25_Stats().send_attempts == before);
++        eth_udp_video_pause();
++        PERF_CHECK(eth_udp_video_wait_ms(10U) == 10U &&
++            !Performance25_Stats().frame_pinned);
++    }
++    else
++    {
++        g_hardware.now_ms = now + 250U;
++        eth_udp_video_poll();
++        stats = Performance25_Stats();
++        PERF_CHECK(stats.frame_timeouts == 1U && stats.frames_dropped == 1U &&
++            stats.frames_sent == 0U && stats.datagrams_sent == 2U && !stats.frame_pinned);
++    }
++    return Performance25_Stop();
++}
++
++static uint32_t Performance25_Continuous(const AppV3Context_t *context, bool maximum)
++{
++    uint32_t start, now, capture_due, first_complete = 0U, i;
++    uint32_t goal = maximum ? 1U : 100U;
++    EthUdpVideoStats_t stats;
++    PERF_CHECK(Performance25_Start(context, true) == 0U);
++    start = capture_due = g_hardware.now_ms;
++    g_performance25_metrics[0] = start;
++    for (i = 0U; i < 5000U; ++i)
++    {
++        now = start + i;
++        if ((int32_t)(now - capture_due) >= 0 && g_network_frame_ready == 0U)
++        {
++            if (maximum)
++                g_network_frame_bytes = 61440U;
++            else
++                Test_UseNetworkJpegFixture();
++            g_network_frame_ready = 1U;
++            capture_due = now + 33U;
++        }
++        PERF_CHECK(Performance25_At(now) == 0U);
++        stats = Performance25_Stats();
++        if (stats.frames_sent != 0U && first_complete == 0U)
++            first_complete = now;
++        if (stats.frames_sent >= goal)
++            break;
++    }
++    stats = Performance25_Stats();
++    PERF_CHECK(i < 5000U && stats.frames_sent == goal && stats.frames_dropped == 0U);
++    PERF_CHECK(stats.frame_timeouts == 0U && stats.send_errors == 0U &&
++        stats.release_errors == 0U);
++    if (maximum)
++        PERF_CHECK(stats.datagrams_sent == 46U && g_hardware.now_ms - start < 250U);
++    else
++        PERF_CHECK(stats.datagrams_sent == 800U && g_hardware.now_ms - first_complete <= 3960U);
++    g_performance25_metrics[1] = g_hardware.now_ms - start;
++    g_performance25_metrics[2] = first_complete;
++    g_performance25_metrics[3] = g_hardware.now_ms;
++    g_performance25_metrics[4] = stats.frames_sent;
++    g_performance25_metrics[5] = stats.datagrams_sent;
++    PERF_CHECK(Performance25_Stop() == 0U);
++    return 0U;
++}
++
++static uint32_t Performance25_Ready(const AppV3Context_t *context)
++{
++    uint32_t now, start;
++    PERF_CHECK(Performance25_Start(context, false) == 0U);
++    start = g_hardware.now_ms;
++    for (now = start; now - start < 1000U; ++now)
++        PERF_CHECK(Performance25_At(now) == 0U);
++    PERF_CHECK(Performance25_Stats().send_attempts == 0U &&
++        g_hardware.frame_acquire_calls == 0U && s_max_same_ms <= 16U);
++    return Performance25_Stop();
++}
++
++static uint32_t Performance25_Demand(const AppV3Context_t *context)
++{
++    AppMessage_t request, response;
++    NetworkFrameView_t view;
++    uint32_t token;
++    uint32_t i;
++    PERF_CHECK(Test_NetworkViewBoot(context, false) == 0U);
++    owner = RUNTIME_TARGET_NETWORK;
++    PERF_CHECK(NetworkFrames_Begin() == SYS_OK && NetworkFrames_Resume() == SYS_OK);
++    PERF_CHECK(Test_NetworkViewProduce(77U) == 0U);
++    PERF_CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_ACQUIRED);
++    for (i = 0U; i < 8U; ++i)
++        NetworkFrames_RequestNext();
++    owner = RUNTIME_TARGET_CAMERA;
++    PERF_CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &request));
++    owner = RUNTIME_TARGET_NETWORK;
++    PERF_CHECK(NetworkFrames_ReleaseView(token + 1U) == SYS_ERR_INVALID_ARG);
++    PERF_CHECK(NetworkFrames_ReleaseView(token) == SYS_OK);
++    reject_next_queue_send = true;
++    NetworkFrames_RequestNext();
++    PERF_CHECK(rejected_queue_sends == 1U);
++    NetworkFrames_RequestNext();
++    for (i = 0U; i < 8U; ++i)
++        NetworkFrames_RequestNext();
++    owner = RUNTIME_TARGET_CAMERA;
++    PERF_CHECK(App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &request) &&
++        request.type == APP_MESSAGE_FRAME_REQUEST);
++    PERF_CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &response));
++    response = request;
++    response.type = APP_MESSAGE_FRAME_OFFER;
++    response.source = RUNTIME_TARGET_CAMERA;
++    response.result = SYS_ERR_INVALID_STATE;
++    PERF_CHECK(App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, &response) == SYS_OK);
++    owner = RUNTIME_TARGET_NETWORK;
++    NetworkFrames_Poll();
++    NetworkFrames_BeginStop();
++    NetworkFrames_RequestNext();
++    PERF_CHECK(NetworkFrames_Retired());
++    owner = RUNTIME_TARGET_CAMERA;
++    PERF_CHECK(App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &response) &&
++        response.type == APP_MESSAGE_RETURN_ACK_CONSUMED);
++    PERF_CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &response));
++    return 0U;
++}
++
++typedef struct
++{
++    bool offered, pinned;
++    uint32_t releases;
++} Performance25_Source_t;
++
++static EthUdpVideoAcquire_t Performance25_Acquire(void *context, EthUdpVideoFrame_t *frame,
++    uint32_t *token)
++{
++    static const uint8_t data[4097] = {0xffU, 0xd8U};
++    Performance25_Source_t *source = context;
++    if (source->offered)
++        return ETH_UDP_VIDEO_UNAVAILABLE;
++    source->offered = source->pinned = true;
++    *frame = (EthUdpVideoFrame_t){data, sizeof(data), 0U, g_hardware.now_ms};
++    *token = 1U;
++    return ETH_UDP_VIDEO_ACQUIRED;
++}
++
++static err_t Performance25_Release(void *context, uint32_t token)
++{
++    Performance25_Source_t *source = context;
++    if (!source->pinned || token != 1U)
++        return ERR_ARG;
++    source->pinned = false;
++    ++source->releases;
++    return ERR_OK;
++}
++
++static uint32_t Performance25_Wrap(const AppV3Context_t *context)
++{
++    Performance25_Source_t source = {false, false, 0U};
++    EthUdpVideoSource_t callbacks = {&source, Performance25_Acquire, Performance25_Release};
++    ip4_addr_t peer;
++    uint32_t attempts;
++    PERF_CHECK(Performance25_Start(context, true) == 0U);
++    owner = RUNTIME_TARGET_NETWORK;
++    //仅用公开入口替换本次软件夹具的数据源，实际 TX PCB、lwIP 和限速器不替换。
++    eth_udp_video_begin_stop();
++    PERF_CHECK(eth_udp_video_finish_stop() == ERR_OK);
++    IP4_ADDR(&peer, 192, 168, 50, 1);
++    PERF_CHECK(eth_udp_video_init(netif_list, &peer, 5006U, &callbacks) == ERR_OK);
++    eth_udp_video_resume();
++    g_hardware.now_ms = UINT32_MAX - 2U;
++    eth_udp_video_poll();
++    attempts = Performance25_Stats().send_attempts;
++    PERF_CHECK(attempts == 2U && source.pinned && eth_udp_video_wait_ms(10U) == 5U);
++    g_hardware.now_ms = 1U;
++    eth_udp_video_poll();
++    PERF_CHECK(Performance25_Stats().send_attempts == attempts &&
++        eth_udp_video_wait_ms(10U) == 1U);
++    g_hardware.now_ms = 2U;
++    eth_udp_video_poll();
++    PERF_CHECK(Performance25_Stats().send_attempts == attempts + 2U &&
++        source.releases == 1U && !source.pinned);
++    PERF_CHECK(Performance25_Stop() == 0U);
++    return 0U;
++}
++
++static uint32_t Performance25_NegativeCooldown(const AppV3Context_t *context)
++{
++    AppMessage_t request, response, next;
++    uint32_t start = UINT32_MAX - 5U;
++    PERF_CHECK(Test_NetworkViewBoot(context, false) == 0U);
++    owner = RUNTIME_TARGET_NETWORK;
++    PERF_CHECK(NetworkFrames_Begin() == SYS_OK && NetworkFrames_Resume() == SYS_OK);
++    g_hardware.now_ms = start;
++    NetworkFrames_RequestNext();
++    owner = RUNTIME_TARGET_CAMERA;
++    PERF_CHECK(App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &request));
++    response = request;
++    response.type = APP_MESSAGE_FRAME_OFFER;
++    response.source = RUNTIME_TARGET_CAMERA;
++    response.result = SYS_ERR_INVALID_STATE;
++    PERF_CHECK(App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, &response) == SYS_OK);
++    owner = RUNTIME_TARGET_NETWORK;
++    NetworkFrames_Poll();
++    NetworkFrames_RequestNext();
++    owner = RUNTIME_TARGET_CAMERA;
++    PERF_CHECK(App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &response) &&
++        response.type == APP_MESSAGE_RETURN_ACK_CONSUMED);
++    PERF_CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &next));
++    g_hardware.now_ms = start + 9U;
++    owner = RUNTIME_TARGET_NETWORK;
++    NetworkFrames_Poll();
++    NetworkFrames_RequestNext();
++    owner = RUNTIME_TARGET_CAMERA;
++    PERF_CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &next));
++    g_hardware.now_ms = start + 10U;
++    owner = RUNTIME_TARGET_NETWORK;
++    NetworkFrames_Poll();
++    owner = RUNTIME_TARGET_CAMERA;
++    PERF_CHECK(App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &next) &&
++        next.type == APP_MESSAGE_FRAME_REQUEST && next.command_id == request.command_id + 1U);
++    PERF_CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &response));
++    response = next;
++    response.type = APP_MESSAGE_FRAME_OFFER;
++    response.source = RUNTIME_TARGET_CAMERA;
++    response.result = SYS_ERR_INVALID_STATE;
++    PERF_CHECK(App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, &response) == SYS_OK);
++    owner = RUNTIME_TARGET_NETWORK;
++    NetworkFrames_Poll();
++    NetworkFrames_RequestNext();
++    NetworkFrames_BeginStop();
++    NetworkFrames_RequestNext();
++    PERF_CHECK(NetworkFrames_Retired());
++    owner = RUNTIME_TARGET_CAMERA;
++    PERF_CHECK(App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &response) &&
++        response.type == APP_MESSAGE_RETURN_ACK_CONSUMED);
++    PERF_CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &response));
++    return 0U;
++}
++
++uint32_t Performance25_TestRun(uint32_t scenario)
++{
++    const AppV3Context_t *context;
++    uint32_t result;
++    fixture_video.output = VIDEO_OUTPUT_USB_UVC;
++    fixture_video.camera = (CameraConfig_t){320U, 240U, CAMERA_PIXEL_FORMAT_JPEG};
++    fixture_storage.record_fps = 25U;
++    PERF_CHECK(App_Init() == SYS_OK && App_MessagesInit() == SYS_OK);
++    context = AppV3_GetContext();
++    if (scenario == 301U || scenario == 303U || scenario == 307U || scenario == 309U)
++        result = Performance25_Budget(context, scenario);
++    else if (scenario == 302U || scenario == 304U)
++        result = Performance25_Continuous(context, scenario == 302U);
++    else if (scenario == 305U)
++        result = Performance25_Ready(context);
++    else if (scenario == 308U)
++        result = Performance25_Wrap(context);
++    else if (scenario == 310U)
++        result = Performance25_NegativeCooldown(context);
++    else
++        result = Performance25_Demand(context);
++    g_performance25_metrics[6] = s_max_same_ms;
++    g_performance25_metrics[7] = s_max_attempts;
++    g_performance25_metrics[8] = g_network_frame_releases;
++    g_performance25_metrics[9] = g_hardware.frame_acquire_calls;
++    return result;
++}
+diff --git a/Tests/Ethernet/UdpVideo/Performance25/run_tests.py b/Tests/Ethernet/UdpVideo/Performance25/run_tests.py
+new file mode 100644
+index 0000000..5a6fb62
+--- /dev/null
++++ b/Tests/Ethernet/UdpVideo/Performance25/run_tests.py
+@@ -0,0 +1,199 @@
++"""Controlled-clock tests of the production UDP video path; never access hardware."""
++
++import argparse
++from dataclasses import asdict
++import hashlib
++import importlib.util
++from io import BytesIO
++import json
++import os
++from pathlib import Path
++import sys
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[3]
++V3 = ROOT / "CM7/ApplicationV3"
++CASES = {
++    301: "two attempts per five milliseconds, no same-clock burst or accrued credit",
++    302: "maximum 61440-byte frame, 46 datagrams and resource retirement",
++    303: "pure owner-checked adaptive wait and paused lease release",
++    304: "100 archived 320x240 JPEG replays through event-driven production pipeline",
++    305: "Camera READY refusal remains bounded and STOP retires pending requests",
++    306: "immediate frame demand, real queue backpressure and no duplicate request",
++    307: "250ms private-view timeout remains enforced after faster pacing",
++    308: "five millisecond budget and private view release across uint32 clock wrap",
++    309: "unsubmitted MAC Busy retry consumes the same two-per-five-ms budget",
++    310: "negative OFFER cooldown at 0/9/10ms, uint32 wrap and STOP during cooldown",
++}
++
++
++def load_module(name, path):
++    spec = importlib.util.spec_from_file_location(name, path)
++    module = importlib.util.module_from_spec(spec)
++    sys.modules[name] = module
++    spec.loader.exec_module(module)
++    return module
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("output", type=Path)
++    parser.add_argument("--optimization", choices=("both", "O0", "O2"), default="both")
++    parser.add_argument("--case", type=int, choices=tuple(CASES))
++    args = parser.parse_args()
++    output = args.output.resolve()
++    output.mkdir(parents=True, exist_ok=False)
++    os.environ["C1_TEST_OUTPUT_ROOT"] = str(output)
++    harness = load_module("performance25_cortex", ROOT / "Tests/CameraLifecycleC1/run_tests.py")
++    harness.EXTRA_REGIONS = [(0xD0000000, 0x800000), (0x24020000, 0x10000)]
++    harness.sc.write_text(harness.sc.read_text().replace(
++        "RW_TEST 0x20000000",
++        "RW_NETWORK_JPEG 0x24020000 UNINIT 0xF000 { *(.network_jpeg) } RW_TEST 0x20000000"))
++    legacy = {ROOT / "CM7/Application", ROOT / "CM7/Application/Tasks"}
++    harness.cc = [flag for i, flag in enumerate(harness.cc) if flag not in legacy and
++                  not (flag == "-I" and harness.cc[i + 1] in legacy)]
++    for include in ("Platform/Ethernet", "ThirdParty/lwip/src/include", "CM7/Service/Ethernet",
++                    "CM7/ApplicationV3/Core", "CM7/ApplicationV3/Tasks", "CM7/ApplicationV3/Runtime",
++                    "Tests/ApplicationV3", "Tests/ApplicationV3/BoardProfiles",
++                    "Tests/Ethernet/e6_jpeg_fixtures"):
++        harness.cc.extend(("-I", ROOT / include))
++    harness.cc.extend(("-DETH_NETWORK_SERVICE", "-DAPP_V3_VERIFY_PRODUCT=1",
++                       "-DAPP_V3_BOARD_SMOKE=0", "-DAPP_V3_BOARD_STRESS=0", "--split_sections"))
++    sys.path.insert(0, str(ROOT / "Tests/Ethernet"))
++    from e4_sources import PORT, TRANSPORT, SERVICE, LWIP, LWIP_DHCP, LWIP_TCP, UDP_VIDEO
++
++    # This is an unchanged H2 capture replay in a simulated DMA fixture, not a new board run.
++    jpeg_path = ROOT / ("Docs/Ethernet/UDP/Hardware/H2_20261203_01/Evidence/frames/"
++                        "frame_00000001_00009339.jpg")
++    jpeg = jpeg_path.read_bytes()
++    if len(jpeg) != 9610 or sha(jpeg_path) != "8da0edba1210ac8e879442f9aa81ece8011742790e3a88389107b651268a9263":
++        raise ValueError("Frozen H2 JPEG differs from its archived identity")
++    jpeg_source = output / "replayed_h2_jpeg_fixture.c"
++    jpeg_source.write_text(
++        '#include "e6_jpeg_fixtures.h"\nstatic const unsigned char image[]={' +
++        ",".join(map(str, jpeg)) + '};\nconst EthMjpegFrame_t e6_jpeg_frames[E6_FRAME_COUNT]={' +
++        ",".join("{image,sizeof(image),0}" for _ in range(8)) + "};\n", encoding="utf-8")
++    kernel = ROOT / "Middlewares/Third_Party/FreeRTOS/Source"
++    real_run = harness.run
++
++    def run(command):
++        if kernel / "queue.c" in command:
++            command = [*command, "-DxQueueGenericSend=Test_RealQueueSend"]
++        if V3 / "Runtime/service_event_loop.c" in command:
++            command = [*command, "-DAppV3EventLoop_Subscribe=Test_RealEventSubscribe"]
++        if ROOT / "Tests/ApplicationV3/network_fixture.c" in command:
++            command = [*command, "-Deth_mac_tx_submit=Performance25_BaseTxSubmit"]
++        return real_run(command)
++
++    harness.run = run
++    sources = [
++        HERE / "performance_fixture.c", ROOT / "Tests/ApplicationV3/hardware_fixture.c",
++        V3 / "Core/app_main.c", V3 / "Core/app_tasks.c", V3 / "Core/app_services.c",
++        V3 / "Core/app_messages.c", V3 / "Services/Camera/camera_service.c",
++        V3 / "Services/Storage/storage_service.c", V3 / "Services/USB/usb_service.c",
++        V3 / "Services/Network/network_service.c", V3 / "Services/Network/network_frames.c",
++        *[ROOT / name for name in PORT + TRANSPORT + SERVICE + LWIP + LWIP_DHCP + LWIP_TCP + UDP_VIDEO],
++        ROOT / "Tests/ApplicationV3/network_fixture.c", jpeg_source,
++        ROOT / "Tests/Ethernet/network_board_acceptance.c", V3 / "Tasks/service_tasks.c",
++        *sorted((V3 / "Runtime").glob("*.c")), kernel / "queue.c", kernel / "list.c",
++    ]
++    watched = [p for p in sources if p.is_relative_to(ROOT)] + [
++        ROOT / "Tests/ApplicationV3/startup_test.c", Path(__file__), jpeg_path]
++    before = {p.relative_to(ROOT).as_posix(): sha(p) for p in watched}
++    sys.path.insert(0, str(ROOT / "Tests/Ethernet/UdpVideo"))
++    from udp_video_receiver import Receiver, parse_datagram
++    from PIL import Image
++    rows = []
++    for optimization in (("O0", "O2") if args.optimization == "both" else (args.optimization,)):
++        harness.cc = ["-" + optimization if flag in ("-O0", "-O2") else flag for flag in harness.cc]
++        name = "performance25_" + optimization
++        harness.build(name, sources, "Performance25_TestRun")
++        for scenario, title in CASES.items():
++            if args.case is not None and scenario != args.case:
++                continue
++            observed = {}
++
++            def observe(cpu, symbols):
++                from unicorn import UC_HOOK_CODE
++                from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_R1
++                observed.update(cpu=cpu, symbols=symbols, datagrams=[])
++
++                def collect(emulator, address, size, context):
++                    length = emulator.reg_read(UC_ARM_REG_R1)
++                    if not 71 <= length <= 1434:
++                        return
++                    data = bytes(emulator.mem_read(emulator.reg_read(UC_ARM_REG_R0), length))
++                    if data[12:14] != b"\x08\x00" or data[23] != 17 or data[36:38] != (5006).to_bytes(2, "big"):
++                        return
++                    now = int.from_bytes(emulator.mem_read(symbols["g_hardware"], 4), "little")
++                    observed["datagrams"].append((now, data[42:]))
++
++                address = symbols["eth_mac_tx_submit"] & ~1
++                cpu.hook_add(UC_HOOK_CODE, collect, begin=address, end=address)
++
++            row = harness.execute(name, "Performance25_TestRun", scenario, observe=observe,
++                                  instruction_limit=180_000_000 if scenario == 304 else 30_000_000)
++            cpu, symbols = observed["cpu"], observed["symbols"]
++            row["assertions"] = int.from_bytes(cpu.mem_read(symbols["g_performance25_assertions"], 4), "little")
++            raw = cpu.mem_read(symbols["g_performance25_metrics"], 64)
++            metrics = [int.from_bytes(raw[i:i + 4], "little") for i in range(0, 64, 4)]
++            row["metrics"] = dict(zip(("start_ms", "elapsed_ms", "first_complete_ms", "last_complete_ms",
++                                       "frames_sent", "datagrams_sent", "max_same_ms_advances",
++                                       "max_attempts_per_network_advance", "camera_releases", "camera_acquires"), metrics))
++            datagrams = observed["datagrams"]
++            # Every rolling five millisecond interval must contain at most two attempts.
++            pacing = all(i < 2 or ((now - datagrams[i - 2][0]) & 0xFFFFFFFF) >= 5
++                         for i, (now, _) in enumerate(datagrams))
++            row["wire_pacing_pass"] = pacing
++            row["wire_datagrams"] = len(datagrams)
++            row["pass"] = row["pass"] and pacing
++            if scenario in (302, 304):
++                receiver = Receiver()
++                completed = []
++                for now, data in datagrams:
++                    if (frame := receiver.feed(data, ("192.168.50.2", 49153), now / 1000)) is not None:
++                        completed.append(frame)
++                expected = jpeg if scenario == 304 else b"\xff\xd8" + b"\x55" * (61440 - 4) + b"\xff\xd9"
++                exact = all(frame.jpeg == expected for frame in completed)
++                decoded = 0
++                if scenario == 304:
++                    for frame in completed:
++                        with Image.open(BytesIO(frame.jpeg)) as image:
++                            image.verify()
++                        with Image.open(BytesIO(frame.jpeg)) as image:
++                            image.load()
++                            decoded += int(image.format == "JPEG" and image.size == (320, 240))
++                count = 100 if scenario == 304 else 1
++                envelope = all(parse_datagram(data).info.length == len(expected) for _, data in datagrams)
++                passed = len(completed) == count and exact and envelope and receiver.pending_count == 0
++                if scenario == 304:
++                    passed = passed and decoded == 100
++                row["receiver"] = {"pass": passed, "frames": len(completed), "exact_bytes": exact,
++                                   "decoded_320x240": decoded, "pending": receiver.pending_count,
++                                   "stats": asdict(receiver.stats)}
++                row["pass"] = row["pass"] and passed
++                if scenario == 304 and len(completed) == 100:
++                    span = metrics[3] - metrics[2]
++                    row["controlled_clock_fps"] = 99000 / span if span else None
++                    row["pass"] = row["pass"] and span <= 3960
++                (output / f"{optimization}_{scenario}_wire.json").write_text(
++                    json.dumps([{"ms": now, "datagram_hex": data.hex()} for now, data in datagrams], indent=2),
++                    encoding="utf-8")
++            row.update(optimization=optimization, id=scenario, title=title)
++            rows.append(row)
++            print(json.dumps(row), flush=True)
++    stable = before == {p.relative_to(ROOT).as_posix(): sha(p) for p in watched}
++    report = {"status": "PASS" if stable and all(x["pass"] for x in rows) else "FAIL",
++              "source_stable": stable, "source_sha256": before, "cases": rows,
++              "hardware": "NOT_RUN", "hardware_25fps": "NOT_PROVEN",
++              "time_model": "Actual queue wake events plus returned production task deadlines; mocked devices, no cycle timing"}
++    (output / "results.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
++    return int(report["status"] != "PASS")
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

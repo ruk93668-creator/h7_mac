@@ -1,0 +1,500 @@
+{
+  "status": "PASS",
+  "source_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "matrix_targets": 14,
+  "separate_udp_acceptance_targets": 1,
+  "total_targets": 15,
+  "cases": [
+    {
+      "target": "cm7_jpeg",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm7_jpeg\\build.log",
+      "raw_log_sha256": "e79f7acd62d962f847f1abb70ffb880b91c4db6ec7feb5da69bc59209dbd44ed",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm7_jpeg\\h7_mac_CM7.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 215318,
+        "ro": 6218,
+        "rw": 1640,
+        "zi": 233636
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm7_jpeg\\h7_mac_CM7.axf",
+          "bytes": 4057344,
+          "sha256": "beb789f750a0073032af99ee38211f034d2f202b6cc49abada2233107be96bc3"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm7_jpeg\\h7_mac_CM7.map",
+          "bytes": 1335285,
+          "sha256": "26eb01b44bdb0e947131bdfaf0c9020f2a479ff9ce4933948c82c1be1c77f9a4"
+        }
+      },
+      "source_association": "completed original checkpoint"
+    },
+    {
+      "target": "cm7_raw",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm7_raw\\build.log",
+      "raw_log_sha256": "bb157e67e73095a2defc9605e0b9cdcaa9b2e0bc6f093fa05144497947776347",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm7_raw\\h7_mac_CM7.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 215318,
+        "ro": 6218,
+        "rw": 1640,
+        "zi": 233636
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm7_raw\\h7_mac_CM7.axf",
+          "bytes": 4056876,
+          "sha256": "e1f9cf4dd70978797dd0a6f98e8b76fb4b26bbdd66e30705d01f23424a4a8320"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm7_raw\\h7_mac_CM7.map",
+          "bytes": 1335285,
+          "sha256": "26eb01b44bdb0e947131bdfaf0c9020f2a479ff9ce4933948c82c1be1c77f9a4"
+        }
+      },
+      "source_association": "completed original checkpoint"
+    },
+    {
+      "target": "cm4",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm4\\build.log",
+      "raw_log_sha256": "8a237d71bcd5f738d4f37500a2d6557543851c8d9bac2c01e402f7b6483e45f2",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm4\\h7_mac_CM4.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 41578,
+        "ro": 20474,
+        "rw": 1040,
+        "zi": 3712
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm4\\h7_mac_CM4.axf",
+          "bytes": 1756292,
+          "sha256": "2adaba605f4332ed1fea95b2b3cc3d34c1636a817bd477f94a856ffb1f754b29"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm4\\h7_mac_CM4.map",
+          "bytes": 327933,
+          "sha256": "fac8fd535805c758b2a6575141bec65f0b47d46eb8a45555a61197691e1810d7"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\matrix\\cm4\\h7_mac_CM4.hex",
+          "bytes": 174717,
+          "sha256": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7"
+        }
+      },
+      "source_association": "completed original checkpoint"
+    },
+    {
+      "target": "firmware_e35",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\output\\Ethernet\\e35_build.log",
+      "raw_log_sha256": "d9f72ac8e75ff516398f28525d982d50ac929d07cfe722c5f961e16cd7bb05ba",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\output\\Ethernet\\e35\\eth_e35.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 13970,
+        "ro": 782,
+        "rw": 35984,
+        "zi": 18616
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\output\\Ethernet\\e35\\eth_e35.axf",
+          "bytes": 1683772,
+          "sha256": "fcbc5c6ac5149176c0c7d073c20b02d2a003e478c1b5bbe4db214b12a9232a9e"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\output\\Ethernet\\e35\\eth_e35.map",
+          "bytes": 271632,
+          "sha256": "70e92379204dd560f1921d5719d97bc563f21ed3926714832690285cf0bd48c0"
+        }
+      },
+      "source_association": "completed original checkpoint"
+    },
+    {
+      "target": "firmware_e4",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\output\\Ethernet\\e4_build.log",
+      "raw_log_sha256": "545f261dc9acc78348cc69f120594343dd965dd094e1d3b082d82343f57457ec",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\output\\Ethernet\\e4\\eth_e4.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 27522,
+        "ro": 1110,
+        "rw": 168,
+        "zi": 38532
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\output\\Ethernet\\e4\\eth_e4.axf",
+          "bytes": 1837832,
+          "sha256": "70561b0b4d536a324138806d5e71d42995686babc76cd63404d692fda83251a6"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\output\\Ethernet\\e4\\eth_e4.map",
+          "bytes": 236671,
+          "sha256": "a90f872bf91a9347c1b391d28a512ddc81ff073f9a4988e3787060f16a3b9f40"
+        }
+      },
+      "source_association": "completed original checkpoint"
+    },
+    {
+      "target": "firmware_e42",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e42_build.log",
+      "raw_log_sha256": "e2b0a6f03ed373fba743ab695b1a8bcad5ff2f79ca04310d811d79183611577c",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e42\\eth_e42.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 38710,
+        "ro": 1242,
+        "rw": 224,
+        "zi": 38872
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e42\\eth_e42.axf",
+          "bytes": 1955280,
+          "sha256": "2ed2a28b69a0814e6877a421838c93f6c402dcd6f4e7050b76be7851c87b145a"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e42\\eth_e42.map",
+          "bytes": 285671,
+          "sha256": "772175223fdd2131689bf98993fc793be72ce3dc71e439340bfe46ebe0a357cc"
+        }
+      },
+      "source_association": "fresh resumed snapshot2170/2170"
+    },
+    {
+      "target": "firmware_e5",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e5_build.log",
+      "raw_log_sha256": "39e122040147a14473894752ec049768e62b2481a8c57674f50c432e79d378a3",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e5\\eth_e5.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 68718,
+        "ro": 1622,
+        "rw": 360,
+        "zi": 68736
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e5\\eth_e5.axf",
+          "bytes": 2175444,
+          "sha256": "cdb9916628080e333b81d94f78bca7f414feee0b24ddda83c633301965fbe1bf"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e5\\eth_e5.map",
+          "bytes": 390658,
+          "sha256": "469da9ce99b470e796be0f816c7f55f5b7c9fc65fe3c91cadb74e08f775c5ff2"
+        }
+      },
+      "source_association": "fresh resumed snapshot2170/2170"
+    },
+    {
+      "target": "firmware_e6",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e6_build.log",
+      "raw_log_sha256": "09ee8442dc3d4c0d28191daa0462869227dc5db9138b22b067a159724f563875",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e6\\eth_e6.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 71258,
+        "ro": 51454,
+        "rw": 344,
+        "zi": 64528
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e6\\eth_e6.axf",
+          "bytes": 2240852,
+          "sha256": "d855a5e3c5c98c8a95d8e41a83c7bc4f01d8b3c7f2f3062d1c5a672e81310d8b"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e6\\eth_e6.map",
+          "bytes": 416990,
+          "sha256": "6cd0091cc36a998a40989f41efb8885557e46abf01d5b7f16342810899acfe9b"
+        }
+      },
+      "source_association": "fresh resumed snapshot2170/2170"
+    },
+    {
+      "target": "firmware_e7",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_build.log",
+      "raw_log_sha256": "46eb8a07eac680a5c508a5148530c7f95db2e961c4a3163393a91fe5085603a2",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7\\eth_e7.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 113606,
+        "ro": 4202,
+        "rw": 532,
+        "zi": 128236
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7\\eth_e7.axf",
+          "bytes": 2656188,
+          "sha256": "712f87932b89915d35609789d160861b488704cbf643211611a3aaceac649532"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7\\eth_e7.map",
+          "bytes": 623523,
+          "sha256": "d98ed15b151fa74d0cb2338e51a075fa3dc32ec3cacdc20a9352db656282b190"
+        }
+      },
+      "source_association": "fresh resumed snapshot2170/2170"
+    },
+    {
+      "target": "firmware_e7_v1",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1_build.log",
+      "raw_log_sha256": "f7b72dccaca2ff8510d26a2fe73ca27cf62382d67d6eab59693577bdddcdee45",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1\\eth_e7_v1.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 113606,
+        "ro": 4202,
+        "rw": 532,
+        "zi": 128236
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1\\eth_e7_v1.axf",
+          "bytes": 2659280,
+          "sha256": "d2de87183f548b100c6214970c45ff2f31ef2bc81a074e8fcf6fca61cb574b6e"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1\\eth_e7_v1.map",
+          "bytes": 623523,
+          "sha256": "d59ff100be8d26b9ee95a8743cfc5adf074406f832d9d75741abab12442c3542"
+        }
+      },
+      "source_association": "fresh resumed snapshot2170/2170"
+    },
+    {
+      "target": "firmware_e7_v1_axi",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1_axi_build.log",
+      "raw_log_sha256": "911185882e0dc36d4cd8c1140f547c9f398487429d1c7cab4d17b000b1693aa9",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1_axi\\eth_e7_v1_axi.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 113650,
+        "ro": 4202,
+        "rw": 532,
+        "zi": 128236
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1_axi\\eth_e7_v1_axi.axf",
+          "bytes": 2661592,
+          "sha256": "1288f1ca0ab617fbe27704ec6637286dea2b6a0f03cd98b06ddedc38636b219c"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1_axi\\eth_e7_v1_axi.map",
+          "bytes": 623523,
+          "sha256": "0ea58ff3613d085ee9b79571ca44344c25f929b396f7fd7478dcabbdde4f6227"
+        }
+      },
+      "source_association": "fresh resumed snapshot2170/2170"
+    },
+    {
+      "target": "firmware_e7_v1_qvga",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1_qvga_build.log",
+      "raw_log_sha256": "21ac0601b5aea8bf355f558a9bf8607b38af79dabf951d23ccc6960422bad81f",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1_qvga\\eth_e7_v1_qvga.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 113654,
+        "ro": 4202,
+        "rw": 532,
+        "zi": 128236
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1_qvga\\eth_e7_v1_qvga.axf",
+          "bytes": 2663280,
+          "sha256": "0b7d0bcbaebdc15f906da243f1c865a1a53d084f54d5955ff3fa7706b0f9f023"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\source\\output\\Ethernet\\e7_v1_qvga\\eth_e7_v1_qvga.map",
+          "bytes": 623571,
+          "sha256": "4152acc2cedf703598df095451a090641fdc3acabd3988ab06d4ab94fdc4d843"
+        }
+      },
+      "source_association": "fresh resumed snapshot2170/2170"
+    },
+    {
+      "target": "production_network",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\production_network\\build.log",
+      "raw_log_sha256": "31115493f57a07ac301c238146907437519cbb0cbbdff7fb0dc79b21cddd714c",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\production_network\\h7_network.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 215338,
+        "ro": 6218,
+        "rw": 1640,
+        "zi": 233636
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\production_network\\h7_network.axf",
+          "bytes": 4120988,
+          "sha256": "fc06e78f4ba3dafaa4d7e28ee962bf95a5da7707374db92e30fd5402a061d235"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\production_network\\h7_network.map",
+          "bytes": 1335399,
+          "sha256": "16505066b272eaf3477b1b793770cb4803c61953d8c1116e39fca1fe4165ee7b"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\production_network\\h7_network.hex",
+          "bytes": 624858,
+          "sha256": "44841f514172a0a2fdbb01015cf1c98a51f4bd3359bb214e7e1b4830501f7fa3"
+        }
+      },
+      "source_association": "fresh resumed snapshot2170/2170"
+    },
+    {
+      "target": "hardware_acceptance",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\hardware_acceptance\\build.log",
+      "raw_log_sha256": "b1ae3e5a039aae80138b8f6d038e54022b6aab0085c4f1840a3b034b5bf9ddb2",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\hardware_acceptance\\h7_network_acceptance.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 215922,
+        "ro": 6350,
+        "rw": 1676,
+        "zi": 233688
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\hardware_acceptance\\h7_network_acceptance.axf",
+          "bytes": 4136884,
+          "sha256": "41e7b89fb6ab75276ff2db5ff58af184c30ff0f233a57cdd9c8618d6ba609e44"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\hardware_acceptance\\h7_network_acceptance.map",
+          "bytes": 1340640,
+          "sha256": "57c41c1e7f373fa2f2a32109abf7167091c3bec3d278c3d0c318129b66c569c9"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\retry_02\\hardware_acceptance\\h7_network_acceptance.hex",
+          "bytes": 626907,
+          "sha256": "7e0cf69bd68d5c0a04c1692091b7eced76b3344d520283207471f509b7199b6c"
+        }
+      },
+      "source_association": "fresh resumed snapshot2170/2170"
+    },
+    {
+      "target": "udp_acceptance_25fps",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "raw_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\build.log",
+      "raw_log_sha256": "c50fe236c03b19dcc8cdc4e733bbf20e60b3afb007da66fccad511fb58fb40aa",
+      "diagnostic_lines": [
+        "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.axf\" - 0 Error(s), 0 Warning(s)."
+      ],
+      "tool_errors": [],
+      "size": {
+        "code": 218282,
+        "ro": 6466,
+        "rw": 1668,
+        "zi": 237008
+      },
+      "artifacts": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.axf",
+          "bytes": 4099772,
+          "sha256": "af9d63219814961cd19ee1bdfe431b63c10312f74d4e80e2a07784500b1b8d19"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.map",
+          "bytes": 1359394,
+          "sha256": "e9bb4360e43881c2f710de8bdc33f10898f2f997aeccaef9d93f609cb85ddc94"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.hex",
+          "bytes": 633866,
+          "sha256": "ec254a6cc9ec51ceca850c1a99f7afd8555333ae234c953e03751c570047c094"
+        }
+      },
+      "source_association": "completed original acceptance checkpoint"
+    }
+  ],
+  "old_interrupted_source_poststate": "RTE drift preserved; no overall source_stable claim. Inherited completed checkpoint passes are linked separately.",
+  "fresh_resume_source_stable": true,
+  "original_evidence_preserved": true,
+  "hardware": "NOT_RUN",
+  "automatic_flash": false,
+  "hardware_25fps": "NOT_PROVEN"
+}

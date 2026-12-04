@@ -1,0 +1,136 @@
+{
+  "original_map": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\artifacts\\h7_udp_acceptance_cm7.map",
+  "original_sha256": "e9bb4360e43881c2f710de8bdc33f10898f2f997aeccaef9d93f609cb85ddc94",
+  "derived_excerpt_only": true,
+  "notes": "Original MAP is a local generated artifact and is not committed. Excerpt records exact lines; complete layout/callgraph in build manifest.",
+  "lines": [
+    {
+      "line": 1735,
+      "text": "    network_frames.o(i.NetworkFrames_AcquireView) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1738,
+      "text": "    network_frames.o(i.NetworkFrames_AdvanceStop) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1740,
+      "text": "    network_frames.o(i.NetworkFrames_Begin) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1744,
+      "text": "    network_frames.o(i.NetworkFrames_BeginStop) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1750,
+      "text": "    network_frames.o(i.NetworkFrames_Matches) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1753,
+      "text": "    network_frames.o(i.NetworkFrames_Pause) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1763,
+      "text": "    network_frames.o(i.NetworkFrames_Poll) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1767,
+      "text": "    network_frames.o(i.NetworkFrames_Receive) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1770,
+      "text": "    network_frames.o(i.NetworkFrames_ReceiveOffer) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1775,
+      "text": "    network_frames.o(i.NetworkFrames_ReleaseView) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1781,
+      "text": "    network_frames.o(i.NetworkFrames_RequestNext) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1785,
+      "text": "    network_frames.o(i.NetworkFrames_Resume) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1788,
+      "text": "    network_frames.o(i.NetworkFrames_Retired) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1795,
+      "text": "    network_frames.o(i.NetworkFrames_SubmitRequest) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1796,
+      "text": "    network_frames.o(i.NetworkFrames_TransactionIdle) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 1797,
+      "text": "    network_frames.o(i.NetworkFrames_Withdraw) refers to network_frames.o(.bss) for s_frames"
+    },
+    {
+      "line": 9809,
+      "text": "    s_camera_stack                           0x20000508   Data        6144  app_services.o(.bss)"
+    },
+    {
+      "line": 9812,
+      "text": "    s_network_stack                          0x20005d08   Data        8192  app_services.o(.bss)"
+    },
+    {
+      "line": 9841,
+      "text": "    s_frames                                 0x2000a4a0   Data          92  network_frames.o(.bss)"
+    },
+    {
+      "line": 9930,
+      "text": "    s_udp_acceptance_control_stack           0x20013980   Data        3072  acceptance_control_tasks.o(.bss)"
+    },
+    {
+      "line": 10031,
+      "text": "    s_jpeg                                   0x24020000   Data       61440  network_frames.o(.network_jpeg)"
+    },
+    {
+      "line": 10485,
+      "text": "    ControlTask_Create                       0x08008881   Thumb Code    10  acceptance_control_tasks.o(i.ControlTask_Create)"
+    },
+    {
+      "line": 11268,
+      "text": "    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00036d40, Max: 0x00100000, ABSOLUTE)"
+    },
+    {
+      "line": 13054,
+      "text": "    Execution Region ER_FW_INIT (Exec base: 0x08036d40, Load base: 0x08036d40, Size: 0x000000a8, Max: 0xffffffff, ABSOLUTE)"
+    },
+    {
+      "line": 13072,
+      "text": "    Execution Region ER_DEVICE_EXPORT (Exec base: 0x08036de8, Load base: 0x08036de8, Size: 0x00000004, Max: 0xffffffff, ABSOLUTE)"
+    },
+    {
+      "line": 13079,
+      "text": "    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08036ebc, Size: 0x00015908, Max: 0x0001ffc0, ABSOLUTE, COMPRESSED[0x0000017c])"
+    },
+    {
+      "line": 13202,
+      "text": "    Execution Region RW_ETH_MDIO_FAULT (Exec base: 0x2001ffc0, Load base: 0x08036ebc, Size: 0x0000002c, Max: 0x00000040, ABSOLUTE, UNINIT)"
+    },
+    {
+      "line": 13209,
+      "text": "    Execution Region RW_SDMMC_DMA (Exec base: 0x24000000, Load base: 0x08036df0, Size: 0x00008000, Max: 0x00008000, ABSOLUTE, UNINIT)"
+    },
+    {
+      "line": 13216,
+      "text": "    Execution Region RW_ETHERNET_CPU (Exec base: 0x24010000, Load base: 0x08036df0, Size: 0x0000a8e0, Max: 0x00010000, ABSOLUTE)"
+    },
+    {
+      "line": 13250,
+      "text": "    Execution Region RW_NETWORK_JPEG (Exec base: 0x24020000, Load base: 0x08036ebc, Size: 0x0000f000, Max: 0x0000f000, ABSOLUTE, UNINIT)"
+    },
+    {
+      "line": 13257,
+      "text": "    Execution Region RW_ETHERNET_DMA (Exec base: 0x24078000, Load base: 0x08036df0, Size: 0x00003100, Max: 0x00008000, ABSOLUTE, UNINIT)"
+    },
+    {
+      "line": 13264,
+      "text": "    Execution Region RW_SHARED (Exec base: 0x38000000, Load base: 0x08036dec, Size: 0x00000140, Max: 0x00001000, ABSOLUTE, UNINIT, COMPRESSED[0x00000004])"
+    }
+  ]
+}

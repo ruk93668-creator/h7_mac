@@ -1,0 +1,17 @@
+{
+  "status": "FAIL_ENV",
+  "stage": "SNAPSHOT_SHA256_VERIFICATION",
+  "compiler_invoked": false,
+  "hardware": "NOT_RUN",
+  "rte_expected": "6681d5f7c1dc8b3eb7821a2a087dda3d8205e064043957ba6f538a398c0d3079",
+  "rte_interrupted_source_actual": "0e4f69cf9d4bbac5027e7edf287b4232e96b65ba13815608fdd4b7f195efb508",
+  "old_interrupted_e42_log": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\source\\output\\Ethernet\\e42_build.log",
+    "bytes": 685,
+    "sha256": "307c63e8f4ebbc2b893b10b43045759c5b3dcf694dbcc1fc645e38246ffd1be6"
+  },
+  "original_files_modified": false,
+  "raw_failure_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\resume_console.log",
+  "source_verification": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_02\\resume_20261204\\source_verification.json",
+  "decision": "Retain failed resume and reconstruct only new retry snapshot RTE from frozen Git SHA."
+}

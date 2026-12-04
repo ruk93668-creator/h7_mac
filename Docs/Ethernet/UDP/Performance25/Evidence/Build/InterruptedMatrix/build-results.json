@@ -1,0 +1,52 @@
+{
+  "source_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "section": "build",
+  "results": {
+    "cm7_jpeg": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "status": "PASS",
+      "size": {
+        "code": 215318,
+        "ro": 6218,
+        "rw": 1640,
+        "zi": 233636
+      }
+    },
+    "cm7_raw": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "status": "PASS",
+      "size": {
+        "code": 215318,
+        "ro": 6218,
+        "rw": 1640,
+        "zi": 233636
+      }
+    },
+    "cm4": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "status": "PASS",
+      "size": {
+        "code": 41578,
+        "ro": 20474,
+        "rw": 1040,
+        "zi": 3712
+      }
+    },
+    "firmware_e35": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "firmware_e4": {
+      "exit": 0,
+      "status": "PASS"
+    }
+  },
+  "source_stable": true,
+  "hardware": "NOT_RUN"
+}

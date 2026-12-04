@@ -1,0 +1,12 @@
+[
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --vsn",
+    "exit_code": 0,
+    "output": "Product: MDK Plus 5.32\r\nComponent: ARM Compiler 5.06 update 7 (build 960)\r\nTool: armcc [4d365d]\r\nFor support see http://www.arm.com/support\r\nSoftware supplied by: ARM Limited\r\n"
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M7 --c99 -O0 -DCORE_CM7 -DIPC_CORE_TEST --preinclude D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\Tests\\IpcStatus\\stubs\\app_events.h -I D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\Tests\\IpcV2\\stubs -I D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\CM7\\Application -I D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\CM7\\Platform -I D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\CM7\\Service -c D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\Tests\\IpcStatus\\status_test.c -o D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\output\\IpcStatus\\CM7_O0\\status_test.o",
+    "exit_code": 1,
+    "output": "\"D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\Tests\\IpcStatus\\status_test.c\", line 6: Error:  #5: cannot open source input file \"app_status.h\": No such file or directory\r\n  #include \"app_status.h\"\r\n                         ^\r\nD:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_work_20261203\\Tests\\IpcStatus\\status_test.c: 0 warnings, 1 error\r\n"
+  }
+]

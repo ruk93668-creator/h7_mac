@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "stage": "SNAPSHOT_INPUT_SHA256_GUARD",
+  "source": "exec session 3367 completed with exit 1; recorded after completion",
+  "error": "RuntimeError: Source inputs changed during snapshot; retain this run and retry separately",
+  "compiler_invoked": false,
+  "firmware_created": false,
+  "reason": "Camera positive-only admission fix was made while the initial snapshot was being copied; its before/after SHA guard rejected mixed inputs.",
+  "existing_partial_source_retained": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_25fps_build_20261203_01\\source",
+  "hardware": "NOT_RUN",
+  "next_action": "Use a fresh run directory after all production inputs are frozen."
+}

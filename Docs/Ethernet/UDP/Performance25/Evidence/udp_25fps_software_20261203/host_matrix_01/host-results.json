@@ -1,0 +1,77 @@
+{
+  "source_commit": "12f57ddc0f9cfac440de890ff7a78bde4f2417cf",
+  "section": "host",
+  "results": {
+    "e41": {
+      "exit": 1,
+      "status": "FAIL"
+    },
+    "e42": {
+      "exit": 1,
+      "status": "FAIL"
+    },
+    "e5": {
+      "exit": 1,
+      "status": "FAIL"
+    },
+    "e6": {
+      "exit": 1,
+      "status": "FAIL"
+    },
+    "e7": {
+      "exit": 1,
+      "status": "FAIL"
+    },
+    "e7_qvga": {
+      "exit": 1,
+      "status": "FAIL"
+    },
+    "application_v3": {
+      "exit": 1,
+      "status": "FAIL"
+    },
+    "media_lease": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "frame_dispatcher": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "storage_fs": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "uvc_reader": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "camera_i2c_O0": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "camera_i2c_O2": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "oled": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "ipc_v2": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "ipc_status_legacy": {
+      "exit": 1,
+      "status": "FAIL",
+      "classification": "BASELINE_FAIL"
+    },
+    "phy_dma_mac": {
+      "exit": 2,
+      "status": "FAIL"
+    }
+  },
+  "source_stable": true,
+  "hardware": "NOT_RUN"
+}

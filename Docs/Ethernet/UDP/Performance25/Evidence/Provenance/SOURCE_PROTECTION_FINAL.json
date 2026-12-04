@@ -1,0 +1,45 @@
+{
+  "code_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "protected_files": 205,
+  "protected_mismatches": [],
+  "original_git_snapshots_unchanged": {
+    "original_status_before.txt": false,
+    "original_diff_before.patch": true,
+    "original_index_before.patch": true
+  },
+  "rte_before": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+  "rte_after": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+  "hardware": "NOT_RUN",
+  "protected_old_artifacts": [
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\h7_udp_acceptance_cm7.axf",
+      "bytes": 4149872,
+      "sha256": "087feb7ade0af696a256fff9bdff4c5f2a558c32e683cbf24cdab897f661493d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\h7_udp_acceptance_cm7.hex",
+      "bytes": 632741,
+      "sha256": "753bc13340eb3d2310c911471b0dcf009b32d49903ea76270be70737b662f736"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\artifacts\\h7_udp_acceptance_cm7.map",
+      "bytes": 1356090,
+      "sha256": "1c4720dc7286a98ddd3c05359353de07caa94b3b8d56df5f4139af469525be5c"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_a3_build_final_comment_20261202_200851_644579\\source\\MDK-ARM\\h7_mac_udp_acceptance.uvprojx",
+      "bytes": 94220,
+      "sha256": "bc4db1739d8c0e796fc1f6bb3bc0b5b5dfd050f55f9252a8a2c1551175a55546"
+    }
+  ],
+  "original_untracked_status": {
+    "identical": false,
+    "new_task_output_entries": 482,
+    "other_new_entries": [
+      "?? output/udp_a3_build_final_comment_20261202_200851_644579/artifacts/ExtDll.iex"
+    ],
+    "removed_or_changed_prior_status_entries": [],
+    "note": "Original tracked/index diffs are unchanged. New local output is untracked, not submitted from original workspace. Extra ExtDll.iex is untracked debug metadata; not attributed, not deleted, not a protected firmware image."
+  },
+  "protected_verdict": "PASS"
+}

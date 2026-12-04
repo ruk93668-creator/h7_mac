@@ -1,0 +1,10 @@
+{
+  "source_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "expected_count": 2170,
+  "mismatches": [
+    "MDK-ARM/RTE/_h7_mac_CM7/RTE_Components.h"
+  ],
+  "status": "FAIL",
+  "hardware": "NOT_RUN",
+  "note": "Fresh snapshot avoids overwriting interrupted e42 logs; original generated acceptance XML is restored from its exact committed template."
+}

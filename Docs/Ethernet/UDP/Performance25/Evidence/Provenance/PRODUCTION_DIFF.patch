@@ -1,0 +1,273 @@
+diff --git a/CM7/ApplicationV3/Services/Camera/camera_service.c b/CM7/ApplicationV3/Services/Camera/camera_service.c
+index 23ce7fa..4ec65b8 100644
+--- a/CM7/ApplicationV3/Services/Camera/camera_service.c
++++ b/CM7/ApplicationV3/Services/Camera/camera_service.c
+@@ -214,10 +214,12 @@ static void CameraFrame_Acquire(CameraTransfer_t *transfer, CameraFrameConsumer_
+     transfer->state = CAMERA_TRANSFER_OFFER_PENDING;
+ }
+ 
+-//按每轮一次推进，失败保留原物理身份和待提交回复
++//每轮最多一次物理借还和一次消息投递，背压时保留原身份及回复
+ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool admission, CameraFrameSend_t send)
+ {
+     CameraTransfer_t *transfer = &s_transfers[consumer];
++    const bool network_jpeg = consumer == CAMERA_FRAME_CONSUMER_ETHERNET &&
++        (transfer->jpeg || (s_camera.config != NULL && s_camera.config->format == CAMERA_PIXEL_FORMAT_JPEG));
+     SysResult_t result;
+ 
+     if (transfer->state == CAMERA_TRANSFER_REQUESTED)
+@@ -226,7 +228,10 @@ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool
+             CameraFrame_Acquire(transfer, consumer);
+         else
+             CameraFrame_Terminal(transfer, APP_MESSAGE_FRAME_OFFER, SYS_ERR_INVALID_STATE);
+-        return SYS_OK;
++        //网络JPEG的回复已经准备好时本轮投递，不等待下一次硬件轮询。
++        //其他消费者及Raw交接保持原有逐轮推进方式。
++        if (!network_jpeg || transfer->state != CAMERA_TRANSFER_OFFER_PENDING)
++            return SYS_OK;
+     }
+ 
+     if (transfer->state == CAMERA_TRANSFER_OFFER_PENDING)
+@@ -261,7 +266,8 @@ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool
+         }
+         else
+             CameraFrame_Terminal(transfer, APP_MESSAGE_RETURN_ACK, SYS_OK);
+-        return SYS_OK;
++        if (!network_jpeg)
++            return SYS_OK;
+     }
+ 
+     if (transfer->state == CAMERA_TRANSFER_TERMINAL_PENDING && send(consumer, &transfer->reply) == SYS_OK)
+@@ -269,7 +275,7 @@ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool
+     return SYS_OK;
+ }
+ 
+-//轮换扫描消费者，每个槽最多推进一次
++//轮换扫描消费者，每个槽调用一次；网络JPEG允许投递本轮已准备的回复
+ static SysResult_t CameraFrame_Advance(bool admission, CameraFrameSend_t send)
+ {
+     uint32_t offset;
+@@ -287,7 +293,8 @@ static SysResult_t CameraFrame_Advance(bool admission, CameraFrameSend_t send)
+ 
+         //空转不改变优先级；首个成功借出的消费者把下一轮优先级交给后继。
+         if (!priority_advanced && before == CAMERA_TRANSFER_REQUESTED &&
+-            s_transfers[consumer].state == CAMERA_TRANSFER_OFFER_PENDING)
++            (s_transfers[consumer].state == CAMERA_TRANSFER_OFFER_PENDING ||
++             s_transfers[consumer].state == CAMERA_TRANSFER_PUBLISHED))
+         {
+             s_next_consumer = (uint8_t)((consumer + 1U) % CAMERA_FRAME_CONSUMER_COUNT);
+             priority_advanced = true;
+diff --git a/CM7/ApplicationV3/Services/Network/network_frames.c b/CM7/ApplicationV3/Services/Network/network_frames.c
+index c0e269b..4801ef9 100644
+--- a/CM7/ApplicationV3/Services/Network/network_frames.c
++++ b/CM7/ApplicationV3/Services/Network/network_frames.c
+@@ -8,6 +8,7 @@
+ 
+ #define NETWORK_JPEG_CAPACITY 61440U
+ #define NETWORK_FRAME_WAIT_MS 2000U
++#define NETWORK_FRAME_RETRY_MS 10U
+ 
+ typedef enum
+ {
+@@ -32,6 +33,8 @@ static struct
+     NetworkFrameView_t frame;
+     uint32_t command;
+     uint32_t requested;
++    uint32_t retry_started; //负向 OFFER 后的本地冷却起点，不使用远端时间戳
++    bool retry_pending;
+     bool demand;
+     bool ready;
+     bool pinned;
+@@ -60,6 +63,7 @@ static void NetworkFrames_AdvanceStop(void)
+ static void NetworkFrames_Withdraw(void)
+ {
+     s_frames.demand = false;
++    s_frames.retry_pending = false;
+     s_frames.ready = false;
+     s_frames.copied = false;
+     if (!s_frames.pinned)
+@@ -73,6 +77,7 @@ SysResult_t NetworkFrames_Begin(void)
+     if (!NetworkFrames_Retired())
+         return SYS_ERR_INVALID_STATE;
+     s_frames.lifecycle = NETWORK_FRAMES_PAUSED;
++    s_frames.retry_pending = false;
+     return SYS_OK;
+ }
+ 
+@@ -205,7 +210,15 @@ static void NetworkFrames_ReceiveOffer(const AppMessage_t *message)
+     {
+         //取消或拒绝的终结回复没有原始租约，仍须提交 ACK_CONSUMED。
+         if (message->stream_epoch == 0U && message->lease_id == 0U)
++        {
+             s_frames.state = NETWORK_FRAME_CONSUMED_PENDING;
++            if (s_frames.lifecycle == NETWORK_FRAMES_ACTIVE && !s_frames.withdrawn)
++            {
++                //先完成终结消费确认，再按期限重试，避免 READY 拒绝形成消息忙循环。
++                s_frames.retry_started = Platform_TimeGetMs();
++                s_frames.retry_pending = true;
++            }
++        }
+         return;
+     }
+     if (message->stream_epoch == 0U || message->lease_id == 0U)
+@@ -242,6 +255,41 @@ static void NetworkFrames_Receive(const AppMessage_t *message)
+         s_frames.state = NETWORK_FRAME_CONSUMED_PENDING;
+ }
+ 
++//只提交一个按值帧请求；队列背压时保留需求，后续由所属任务重试。
++static void NetworkFrames_SubmitRequest(void)
++{
++    //记录提交前的时刻，消息通知可能先唤醒 CameraTask。
++    uint32_t requested = Platform_TimeGetMs();
++    AppMessage_t message = {.type = APP_MESSAGE_FRAME_REQUEST,
++        .source = RUNTIME_TARGET_NETWORK, .command_id = s_frames.command + 1U};
++    if (s_frames.retry_pending)
++    {
++        if (requested - s_frames.retry_started < NETWORK_FRAME_RETRY_MS)
++            return;
++        s_frames.retry_pending = false;
++    }
++    if (App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &message) == SYS_OK)
++    {
++        ++s_frames.command;
++        s_frames.identity = message;
++        s_frames.requested = requested;
++        s_frames.cancel_sent = false;
++        s_frames.withdrawn = false;
++        s_frames.demand = false;
++        s_frames.state = NETWORK_FRAME_WAIT_OFFER;
++    }
++}
++
++void NetworkFrames_RequestNext(void)
++{
++    if (!eth_execution_allowed() || s_frames.lifecycle != NETWORK_FRAMES_ACTIVE ||
++        !NetworkFrames_TransactionIdle() || s_frames.ready || s_frame_token == UINT32_MAX ||
++        s_frames.command == UINT32_MAX)
++        return;
++    s_frames.demand = true;
++    NetworkFrames_SubmitRequest();
++}
++
+ void NetworkFrames_Poll(void)
+ {
+     AppMessage_t message;
+@@ -263,20 +311,7 @@ void NetworkFrames_Poll(void)
+     if (s_frames.state == NETWORK_FRAME_IDLE && s_frames.lifecycle == NETWORK_FRAMES_ACTIVE &&
+         s_frames.demand && !s_frames.pinned && !s_frames.ready && s_frames.command != UINT32_MAX)
+     {
+-        //记录提交前的时刻，消息通知可能先唤醒 CameraTask。
+-        uint32_t requested = Platform_TimeGetMs();
+-        message = (AppMessage_t){.type = APP_MESSAGE_FRAME_REQUEST,
+-            .source = RUNTIME_TARGET_NETWORK, .command_id = s_frames.command + 1U};
+-        if (App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &message) == SYS_OK)
+-        {
+-            ++s_frames.command;
+-            s_frames.identity = message;
+-            s_frames.requested = requested;
+-            s_frames.cancel_sent = false;
+-            s_frames.withdrawn = false;
+-            s_frames.demand = false;
+-            s_frames.state = NETWORK_FRAME_WAIT_OFFER;
+-        }
++        NetworkFrames_SubmitRequest();
+     }
+     else if (s_frames.state == NETWORK_FRAME_WAIT_OFFER && s_frames.withdrawn && !s_frames.cancel_sent)
+     {
+diff --git a/CM7/ApplicationV3/Services/Network/network_frames.h b/CM7/ApplicationV3/Services/Network/network_frames.h
+index 1d492ac..f700a00 100644
+--- a/CM7/ApplicationV3/Services/Network/network_frames.h
++++ b/CM7/ApplicationV3/Services/Network/network_frames.h
+@@ -40,6 +40,9 @@ void NetworkFrames_Pause(void);
+ SysResult_t NetworkFrames_Resume(void);
+ //每轮限量推进 Camera 消息。仅 ACTIVE 可以发出新请求。
+ void NetworkFrames_Poll(void);
++//连续消费者归还私有视图后及时申请下一帧；仅 ACTIVE 且无借用、成品及旧事务时提交。
++//由 NetworkTask 调用，不等待 Camera；队列满时保留需求，不会覆盖正在发送的副本。
++void NetworkFrames_RequestNext(void);
+ //关闭当前会话。所有原始帧及私有借用归还后才进入 STOPPED。
+ void NetworkFrames_BeginStop(void);
+ //仅 STOPPED 且没有帧资源或待发需求时返回 true。
+diff --git a/CM7/ApplicationV3/Services/Network/network_service.c b/CM7/ApplicationV3/Services/Network/network_service.c
+index fbbd40c..1c230ef 100644
+--- a/CM7/ApplicationV3/Services/Network/network_service.c
++++ b/CM7/ApplicationV3/Services/Network/network_service.c
+@@ -736,7 +736,18 @@ uint32_t AppV3_NetworkAdvance(void)
+         NetworkService_HandleRequest();
+     //暂停时也推进已借帧的归还，只有 RUNNING 才生成新分片。
+     if (s_network.video_bound && !s_network.draining)
++    {
++        EthUdpVideoStats_t statistics;
++        uint32_t sent;
++        eth_udp_video_get_statistics(&statistics);
++        sent = statistics.frames_sent;
+         eth_udp_video_poll();
++        eth_udp_video_get_statistics(&statistics);
++        //仅成功发送后及时接续需求，READY 拒绝或错误路径不形成请求忙循环。
++        if (s_network.video_frames_active && statistics.frames_sent != sent)
++            NetworkFrames_RequestNext();
++        return eth_udp_video_wait_ms(NETWORK_POLL_MS);
++    }
+     return NETWORK_POLL_MS;
+ }
+ 
+diff --git a/CM7/Service/Ethernet/eth_udp_video.c b/CM7/Service/Ethernet/eth_udp_video.c
+index c33e805..17b28f5 100644
+--- a/CM7/Service/Ethernet/eth_udp_video.c
++++ b/CM7/Service/Ethernet/eth_udp_video.c
+@@ -10,8 +10,9 @@
+ #define UDP_VIDEO_VERSION         1U
+ #define UDP_VIDEO_FIRST           0x01U
+ #define UDP_VIDEO_LAST            0x02U
++//每轮和任意五毫秒滑动窗口均最多两次尝试，失败发送也占预算。
+ #define UDP_VIDEO_ATTEMPTS         2U
+-#define UDP_VIDEO_WINDOW_MS       10U
++#define UDP_VIDEO_WINDOW_MS        5U
+ #define UDP_VIDEO_LEASE_MS        250U
+ 
+ typedef char UdpVideoDatagramFits[
+@@ -248,6 +249,28 @@ void eth_udp_video_poll(void)
+     }
+ }
+ 
++uint32_t eth_udp_video_wait_ms(uint32_t maximum_ms)
++{
++    uint32_t elapsed;
++    uint32_t wait_ms;
++    uint32_t now;
++    if (!eth_execution_allowed() || s_video.state != UDP_VIDEO_RUNNING ||
++        !s_video.pinned || s_video.release_pending || maximum_ms == 0U)
++        return maximum_ms;
++
++    now = sys_now();
++    elapsed = now - s_attempt_ms[s_attempt_next];
++    wait_ms = s_attempt_history_full && elapsed < UDP_VIDEO_WINDOW_MS ?
++        UDP_VIDEO_WINDOW_MS - elapsed : 1U;
++    elapsed = now - s_video.borrowed_ms;
++    if (elapsed >= UDP_VIDEO_LEASE_MS)
++        wait_ms = 1U;
++    else if (wait_ms > UDP_VIDEO_LEASE_MS - elapsed)
++        wait_ms = UDP_VIDEO_LEASE_MS - elapsed;
++    //到期后至少让出一毫秒；消息通知仍可提前唤醒，不采用零等待忙轮询。
++    return wait_ms < maximum_ms ? wait_ms : maximum_ms;
++}
++
+ void eth_udp_video_begin_stop(void)
+ {
+     if (eth_execution_allowed() &&
+diff --git a/CM7/Service/Ethernet/eth_udp_video.h b/CM7/Service/Ethernet/eth_udp_video.h
+index 9e3a0a7..8f7b354 100644
+--- a/CM7/Service/Ethernet/eth_udp_video.h
++++ b/CM7/Service/Ethernet/eth_udp_video.h
+@@ -60,7 +60,10 @@ void eth_udp_video_resume(void);
+ //暂停新申请与发送，丢弃剩余分片并归还当前视图。
+ void eth_udp_video_pause(void);
+ //推进归还与限速发送，不等待网络或同步阻塞。
+-void eth_udp_video_poll(void);
++void eth_udp_video_poll(void);
++//NetworkTask 查询下一发送或借用期限，返回不大于 maximum_ms 的等待毫秒数。
++//不推进状态；上限非零且有待发送帧时至少返回 1 ms，暂停、停止及无帧时保留上限。
++uint32_t eth_udp_video_wait_ms(uint32_t maximum_ms);
+ 
+ //停止后不再接受 resume。finish_stop 等待视图归还后退休 TX PCB。
+ void eth_udp_video_begin_stop(void);

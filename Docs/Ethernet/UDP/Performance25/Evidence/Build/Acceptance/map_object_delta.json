@@ -1,0 +1,31 @@
+{
+  "source_commit": "78278968afafe881f8bda2584c490206ef9a191a",
+  "evidence": "Exact Data symbol lines from old/new linker MAP; RAM layout totals in build_manifest.json",
+  "map_sha256": {
+    "old": "1c4720dc7286a98ddd3c05359353de07caa94b3b8d56df5f4139af469525be5c",
+    "new": "e9bb4360e43881c2f710de8bdc33f10898f2f997aeccaef9d93f609cb85ddc94"
+  },
+  "objects": {
+    "old": [
+      "s_network                                0x20000040   Data           8  app_services.o(.data)",
+      "s_network                                0x200093e0   Data         252  network_service.o(.bss)",
+      "s_frames                                 0x2000a4a0   Data          88  network_frames.o(.bss)",
+      "s_video                                  0x200133a0   Data          48  eth_udp_video.o(.bss)",
+      "s_network                                0x2401002c   Data           4  eth_transport.o(.data)"
+    ],
+    "new": [
+      "s_network                                0x20000040   Data           8  app_services.o(.data)",
+      "s_network                                0x200093e0   Data         252  network_service.o(.bss)",
+      "s_frames                                 0x2000a4a0   Data          92  network_frames.o(.bss)",
+      "s_video                                  0x200133a0   Data          48  eth_udp_video.o(.bss)",
+      "s_network                                0x2401002c   Data           4  eth_transport.o(.data)"
+    ]
+  },
+  "network_frames_state_bytes": {
+    "old": 88,
+    "new": 92,
+    "delta": 4
+  },
+  "total_static_ram_delta_bytes": 0,
+  "hardware_stack_watermark": "NOT_RUN"
+}
