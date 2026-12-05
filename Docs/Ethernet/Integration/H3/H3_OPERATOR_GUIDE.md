@@ -46,13 +46,13 @@ python -B Tests/Ethernet/MainH3/Host/h3_live.py `
 
 两个输出路径必须全新，不能覆盖旧运行；接收器自行创建RUN目录。出现 `RECEIVER_ARMED` 后才继续。默认固定首300帧，判据仍为至少100帧且全窗口平均≥25FPS，不挑最快子窗。
 
-START前，在Keil Command手动执行只读快照：
+START前先停止CPU运行（不复位、不退出Debug），再在Keil Command执行只读快照。Keil INCLUDE要求程序停止；原说明遗漏该条件，首次error56已保留，尚不能断言其唯一原因。文件已核对存在，使用短路径、正斜杠和无引号形式：
 
 ```text
-INCLUDE "D:\32\STM32H7\h7_mac_wk\output\h3_operator_20261205_01\INIT_READ_ONLY.ini"
+INCLUDE D:/32/STM32H7/h7_mac_wk/output/H3_INIT_01.ini
 ```
 
-把真实输出保存为INIT原始文本。该文件只有printf，不会初始化或改写板卡。
+把真实输出保存为INIT原始文本，随后按F5恢复运行。该文件只有printf，不会初始化或改写板卡。短路径副本与冻结INIT文件字节完全相同。
 
 随后在Keil Command按顺序发布：
 
@@ -65,10 +65,17 @@ g_h3_command.revision = 1
 
 START完成的辅助读数为 `g_h3_status.completed_revision=1`、`command_result=0`、`first_fault=0`、`phase=7`。还须查看 `g_h3_status.supervisor.network_config.ready=1` 和真实活动位Camera+Network，不能只凭phase判断硬件成功。
 
-保持CPU运行，执行：
+保持CPU运行，逐条执行以下普通printf，不使用INCLUDE，也不在视频窗口暂停CPU：
 
 ```text
-INCLUDE "D:\32\STM32H7\h7_mac_wk\output\h3_operator_20261205_01\ACTIVE_READ_ONLY.ini"
+printf("H3RAW network_terminal_sequence_start=%u\n",g_h3_status.supervisor.network.sequence)
+printf("H3RAW network_terminal_command_id_start=%u\n",g_h3_status.supervisor.network.command_id)
+printf("H3RAW network_terminal_hardware_state_start=%u\n",g_h3_status.supervisor.network.hardware.state)
+printf("H3RAW network_terminal_real_hardware_start=%u\n",g_h3_status.supervisor.network.real_hardware)
+printf("H3RAW camera_terminal_sequence_start=%u\n",g_h3_status.supervisor.camera.sequence)
+printf("H3RAW camera_terminal_command_id_start=%u\n",g_h3_status.supervisor.camera.command_id)
+printf("H3RAW camera_terminal_hardware_state_start=%u\n",g_h3_status.supervisor.camera.hardware.state)
+printf("H3RAW camera_terminal_real_hardware_start=%u\n",g_h3_status.supervisor.camera.real_hardware)
 ```
 
 保存真实ACTIVE输出，记录Camera/Network真实公共终结基线。ACTIVE采样不假称早于首个UDP包；MDIO/DMA/MAC初值取自START前INIT。
@@ -84,7 +91,7 @@ g_h3_command.revision = 2
 
 等待真实 `completed_revision=2`、`command_result=0`、`first_fault=0`，并核对Supervisor `active=0/uncertain=0`、无planning/pending、网络和Camera真实READY终结。MAC READY、UDP/TCP PCB、PBUF、TCP Segment及heap都必须已经退休。不要清pending来制造这些零值。
 
-保存原始console，使用 `Host/generate_keil_snapshot.py --phase end` 及本轮实际INIT日志生成新的STOP只读printf文件，再手动Include并保存真实输出。生成目录必须先存在，输出文件必须不存在。完整字段来源和命令见Host README。
+保存原始console，使用 `Host/generate_keil_snapshot.py --phase end` 及本轮实际INIT日志生成新的STOP只读printf文件。确认真实STOP已完成后可停止CPU运行，再手动Include并保存真实输出；这一暂停不得发生在视频数据窗口内。生成目录必须先存在，输出文件必须不存在。完整字段来源和命令见Host README。
 
 在**已经实际观察正常STOP之后**，可以在另一个PowerShell窗口创建未审核的PC观察回执，让接收器完成原始文件写入：
 

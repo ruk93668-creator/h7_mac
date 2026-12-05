@@ -98,7 +98,7 @@ python -B Tests/Ethernet/MainH3/Host/h3_live.py `
 
 ## STOP 和硬件原始证据
 
-先准备三份只读printf文件。生成器不会连接Keil，不含LOAD、Go、RST或赋值。操作者只在本轮正确符号的Keil会话执行；保持核心运行，不在数据窗口打断点。先保存原始console日志，再交由软件核对。
+先准备三份只读printf文件。生成器不会连接Keil，不含LOAD、Go、RST或赋值。Keil INCLUDE要求程序先停止：INIT可在视频START前停止CPU后执行，随后恢复运行；STOP文件只可在真实STOP已完成后停止CPU执行。ACTIVE阶段保持核心运行，必须逐条执行文件内的普通printf，不用INCLUDE，不在数据窗口打断点。先保存原始console日志，再交由软件核对。
 
 ```powershell
 python -B Tests/Ethernet/MainH3/Host/generate_keil_snapshot.py `
