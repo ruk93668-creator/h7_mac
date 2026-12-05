@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "ordinary_comments",
+      "expected_equivalent": true,
+      "actual_equivalent": true,
+      "status": "PASS"
+    },
+    {
+      "name": "literal_comment_markers",
+      "expected_equivalent": true,
+      "actual_equivalent": true,
+      "status": "PASS"
+    },
+    {
+      "name": "phase2_identifier_splice",
+      "expected_equivalent": true,
+      "actual_equivalent": true,
+      "status": "PASS"
+    },
+    {
+      "name": "pp_number_maximal_munch",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "punctuator_maximal_munch",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "function_macro_adjacency",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "directive_boundary",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "angle_header_payload",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "stringification_gap",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "multiline_directive_comment_fail_closed",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "unterminated_comment_fail_closed",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "literal_payload_change",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    }
+  ]
+}

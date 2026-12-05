@@ -1,18 +1,16 @@
-"""离线核对正式镜像的Flash装载字节；不构建、下载或修改输入。"""
-import argparse
-import datetime
-import hashlib
-import json
-import pathlib
-import re
-import struct
-import sys
+"""Pure offline parser; no repository, hardware or historical CLI side effects."""
 
-BASE = '85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb'
-PROFILES = ('cm7_jpeg', 'cm7_raw', 'cm4')
+
+import hashlib
+
+
+import re
+
+
+import struct
+
+
 FLASH_START, FLASH_END = 0x08000000, 0x08200000
-ROOT = pathlib.Path(__file__).resolve().parents[4]
-DEFAULT_TOKEN = ROOT/'Docs/Ethernet/CommentReview_20261205/Evidence/TOKEN_EQUIVALENCE_FINAL.json'
 
 
 def require(condition, message):
@@ -22,10 +20,6 @@ def require(condition, message):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
-
-
-def load(path):
-    return json.loads(path.read_text(encoding='utf-8'))
 
 
 def merge_bytes(image, address, data, context):
@@ -156,191 +150,3 @@ def compare_images(left, right):
             'different_bytes': changed_count, 'left_only_examples': only_left,
             'right_only_examples': only_right, 'different_examples': different,
             'missing_bytes_filled_or_ignored': False}
-
-
-def parse_map(data, profile):
-    text = data.decode('utf-8', errors='replace')
-    regions = {}
-    pattern = re.compile(r'^\s*Execution Region (\S+) \(Exec base: (0x[0-9a-f]+), '
-                         r'Load base: (0x[0-9a-f]+), Size: (0x[0-9a-f]+), '
-                         r'Max: (0x[0-9a-f]+), (.+)\)\s*$', re.I | re.M)
-    for item in pattern.finditer(text):
-        name = item[1]
-        value = dict(zip(('exec_base', 'load_base', 'size', 'maximum'),
-                         (int(item[x], 16) for x in range(2, 6))))
-        value['attributes'] = item[6]
-        require(name not in regions or regions[name] == value, 'MAP: conflicting execution region ' + name)
-        regions[name] = value
-    require(bool(regions), 'MAP: no execution regions parsed')
-    stacks = {}
-    for item in re.finditer(r'^\s*(\S+)\s+(0x[0-9a-f]+)\s+Data\s+(\d+)\s+(\S+)\s*$', text, re.I | re.M):
-        name, size = item[1], int(item[3])
-        if 'stack' not in name.lower() or size == 0:
-            continue
-        key = name + '@' + item[4]
-        value = {'name': name, 'address': int(item[2], 16), 'bytes': size, 'owner': item[4]}
-        require(key not in stacks or stacks[key] == value, 'MAP: conflicting stack symbol ' + key)
-        stacks[key] = value
-    require(bool(stacks), 'MAP: no allocated stack symbols parsed')
-    names = {value['name'] for value in stacks.values()}
-    if profile.startswith('cm7_'):
-        required = {'s_camera_stack', 's_usb_stack', 's_storage_stack', 's_network_stack',
-                    's_control_stack', 's_ipc_stack', 's_idle_stack'}
-        require(required <= names, 'MAP: missing formal CM7 task stacks: ' + str(sorted(required - names)))
-    require('Stack_Mem' in names, 'MAP: missing startup stack')
-    return {'execution_regions': regions, 'allocated_stack_symbols': stacks,
-            'task_stack_note': 'MAP Data symbol sizes are bytes, not task runtime high-water marks.'}
-
-
-def artifact(record, kind, directory):
-    item = record['artifacts'][kind]
-    require(item['exists'] is True and item['fresh'] is True,
-            str(directory) + ': artifact not recorded as fresh: ' + kind)
-    path = pathlib.Path(item['path']).resolve()
-    require(path.parent == directory.resolve() and path.is_file(), 'Artifact path not in profile directory: ' + str(path))
-    data = path.read_bytes()
-    require(sha(data) == item['sha256'], 'Artifact changed after build: ' + str(path))
-    return path, data
-
-
-def build_gate(directory, profile):
-    path = directory/'BUILD_RESULT.json'; record = load(path)
-    require(record['status'] == 'PASS' and record['native_exit'] == 0 and
-            record['errors'] == 0 and record['warnings'] == 0 and record['exception'] is None and
-            record['snapshot_inputs_unchanged'] is True and record['changed_inputs'] == [],
-            str(path) + ': build did not pass strict native/error/warning/input gate')
-    require(record['base'] == BASE and record['profile'] == profile and
-            record['target'] == ('h7_mac_CM4' if profile == 'cm4' else 'h7_mac_CM7'),
-            str(path) + ': unexpected source identity or target')
-    size = record['size']
-    require(set(size) == {'code', 'ro', 'rw', 'zi'} and all(type(x) is int and x >= 0 for x in size.values()),
-            str(path) + ': invalid ROM/RAM program size')
-    log_path = directory/'build.log'; log = log_path.read_text(errors='replace')
-    diagnostics = re.findall(r'(\d+) Error\(s\), (\d+) Warning\(s\)', log)
-    require(bool(diagnostics) and diagnostics[-1] == ('0', '0') and 'aborted' not in log.lower(),
-            str(log_path) + ': final log is not an uncancelled 0 Error / 0 Warning build')
-    parsed_size = re.findall(r'Program Size: Code=(\d+) RO-data=(\d+) RW-data=(\d+) ZI-data=(\d+)', log)
-    require(bool(parsed_size) and dict(zip(('code','ro','rw','zi'), map(int, parsed_size[-1]))) == size,
-            str(log_path) + ': program size disagrees with build result')
-    values = {kind: artifact(record, kind, directory) for kind in ('axf', 'hex', 'map')}
-    summary = {'build_result': str(path), 'build_result_sha256': sha(path.read_bytes()),
-               'native_exit': 0, 'errors': 0, 'warnings': 0, 'size': size,
-               'build_log_sha256': sha(log_path.read_bytes()),
-               'artifacts': {kind: {'path': str(value[0]), 'sha256': sha(value[1]), 'bytes': len(value[1])}
-                             for kind, value in values.items()}}
-    return summary, values
-
-
-def verify_sources(before, after, token_path):
-    token = load(token_path)
-    require(token['status'] == 'PASS' and token['baseline'] == BASE and not token['errors'],
-            'Token report is not a PASS for the frozen baseline')
-    rows = token['files']; expected = {row['path']: row for row in rows}
-    require(len(rows) == len(expected) == 54, 'Token report must enumerate exactly 54 source files')
-    for row in rows:
-        require(row['tokens_equal'] is True and row['preprocessing_directives_equal'] is True and
-                row['diagnostic_invocation_lines_equal'] is True,
-                'Token/directive/diagnostic identity failed: ' + row['path'])
-    result, manifests = {}, {}
-    for label, directory in (('before', before), ('after', after)):
-        path = directory/'SOURCE_MANIFEST.json'; manifest = load(path)
-        require(manifest['base'] == BASE and manifest['phase'] == label,
-                str(path) + ': wrong baseline or phase')
-        files = manifest['files']; mismatches = []
-        source = (directory/'source').resolve()
-        for name, wanted in files.items():
-            current = (source/name).resolve()
-            require(current.is_relative_to(source), 'Source manifest path escapes snapshot: ' + name)
-            if not current.is_file() or sha(current.read_bytes()) != wanted:
-                mismatches.append(name)
-        require(not mismatches, str(path) + ': snapshot input changes: ' + str(mismatches[:16]))
-        for name, row in expected.items():
-            require(files.get(name) == row[label+'_sha256'], str(path) + ': 54-file source mismatch: ' + name)
-        manifests[label] = files
-        result[label] = {'path': str(path), 'sha256': sha(path.read_bytes()),
-                         'all_manifest_files_verified': len(files),
-                         'source_54_sha256': {name: files[name] for name in sorted(expected)}}
-    require(set(manifests['before']) == set(manifests['after']), 'Snapshot source path sets changed')
-    changed = [name for name in manifests['before'] if manifests['before'][name] != manifests['after'][name]]
-    require(set(changed) <= set(expected), 'Non-allowlisted snapshot inputs differ: ' + str(sorted(set(changed)-set(expected))))
-    return {'token_report': str(token_path), 'token_report_sha256': sha(token_path.read_bytes()),
-            'source_changes_within_54': changed, 'manifests': result}
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--before', type=pathlib.Path, required=True)
-    parser.add_argument('--after', type=pathlib.Path, required=True)
-    parser.add_argument('--token-report', type=pathlib.Path, default=DEFAULT_TOKEN)
-    parser.add_argument('--output', type=pathlib.Path, required=True, help='新建JSON，不覆盖已有结果')
-    args = parser.parse_args()
-    output = args.output.resolve()
-    if output.exists(): parser.error('Output exists; preserve previous evidence')
-    output.parent.mkdir(parents=True, exist_ok=True)
-    report = {'status': 'NOT_COMPARABLE', 'scope': 'FORMAL_FLASH_LOAD_BYTE_EQUIVALENCE',
-              'baseline': BASE, 'generated_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              'tool_sha256': sha(pathlib.Path(__file__).read_bytes()), 'elf_parser': 'Strict stdlib ELF32 ARM PT_LOAD',
-              'flash_range': {'start': '0x08000000', 'end_exclusive': '0x08200000'},
-              'before': str(args.before.resolve()), 'after': str(args.after.resolve()), 'profiles': {},
-              'binary_equivalent': False, 'hardware': 'NOT_RUN', 'errors': []}
-    gates, inputs = {}, {}
-    # 所有六次正式构建都通过前，不解析任何镜像或制造局部二进制PASS。
-    for phase, directory in (('before', args.before.resolve()), ('after', args.after.resolve())):
-        gates[phase], inputs[phase] = {}, {}
-        for profile in PROFILES:
-            try:
-                gates[phase][profile], inputs[phase][profile] = build_gate(directory/profile, profile)
-            except Exception as error:
-                report['errors'].append({'stage': 'build_gate', 'phase': phase, 'profile': profile,
-                                         'error': type(error).__name__ + ': ' + str(error)})
-    report['build_gates'] = gates
-    if not report['errors']:
-        try:
-            report['source_identity'] = verify_sources(args.before.resolve(), args.after.resolve(), args.token_report.resolve())
-        except Exception as error:
-            report['errors'].append({'stage': 'source_identity', 'error': type(error).__name__ + ': ' + str(error)})
-    if not report['errors']:
-        for profile in PROFILES:
-            row = {'status': 'FAIL', 'errors': []}; report['profiles'][profile] = row
-            images = {}
-            try:
-                for phase in ('before', 'after'):
-                    data = inputs[phase][profile]
-                    hex_image, hex_meta = parse_hex(data['hex'][1])
-                    elf_image, elf_meta = parse_elf(data['axf'][1])
-                    maps = parse_map(data['map'][1], profile)
-                    cross = compare_images(hex_image, elf_image)
-                    row[phase] = {'hex': {**image_summary(hex_image), **hex_meta},
-                                  'elf': {**image_summary(elf_image), **elf_meta},
-                                  'hex_elf_crosscheck': cross, 'map': maps}
-                    require(cross['equal'], phase + ': HEX/PT_LOAD differ; padding and actual bytes are not ignored')
-                    images[phase] = hex_image
-                row['flash_comparison'] = compare_images(images['before'], images['after'])
-                row['program_size_equal'] = gates['before'][profile]['size'] == gates['after'][profile]['size']
-                row['execution_regions_equal'] = row['before']['map']['execution_regions'] == row['after']['map']['execution_regions']
-                row['static_stacks_equal'] = row['before']['map']['allocated_stack_symbols'] == row['after']['map']['allocated_stack_symbols']
-                row['elf_entry_equal'] = row['before']['elf']['entry'] == row['after']['elf']['entry']
-                row['hex_start_addresses_equal'] = row['before']['hex']['start_addresses'] == row['after']['hex']['start_addresses']
-                require(row['flash_comparison']['equal'] and all(row[k] for k in
-                    ('program_size_equal', 'execution_regions_equal', 'static_stacks_equal', 'elf_entry_equal', 'hex_start_addresses_equal')),
-                    'Flash bytes or load entry/resource layout changed')
-                row['status'] = 'BIN_EQUIVALENT'
-            except Exception as error:
-                row['errors'].append(type(error).__name__ + ': ' + str(error))
-                report['errors'].append({'stage': 'compare', 'profile': profile, 'errors': row['errors']})
-        report['binary_equivalent'] = len(report['profiles']) == 3 and all(
-            row['status'] == 'BIN_EQUIVALENT' for row in report['profiles'].values()) and not report['errors']
-        report['status'] = 'BIN_EQUIVALENT' if report['binary_equivalent'] else 'FAIL'
-    report['interpretation'] = ('All Flash code/constants/initial-data physical address bytes match in both formats; '
-        'debug-only ELF differences are not a runtime difference. This is not hardware acceptance.' if report['binary_equivalent'] else
-        'No binary-equivalence claim; inspect gates and differences. No padding/absent bytes are silently filled or ignored.')
-    with output.open('x', encoding='utf-8', newline='\n') as stream:
-        json.dump(report, stream, ensure_ascii=False, indent=2); stream.write('\n')
-    print(json.dumps({'status': report['status'], 'binary_equivalent': report['binary_equivalent'],
-                      'profiles': {name: row['status'] for name, row in report['profiles'].items()},
-                      'errors': report['errors'], 'output': str(output)}, ensure_ascii=False))
-    return 0 if report['binary_equivalent'] else 1
-
-
-if __name__ == '__main__':
-    raise SystemExit(main())
