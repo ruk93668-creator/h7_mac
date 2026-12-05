@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-12-05T04:42:43.051772+00:00",
+  "command": [
+    "git",
+    "-c",
+    "http.proxy=",
+    "ls-remote",
+    "origin",
+    "refs/heads/main",
+    "refs/heads/codex/ethernet-main-integration",
+    "refs/heads/codex/ethernet-main-integration-m0",
+    "refs/heads/codex/ethernet-udp-acceptance-busy-fix"
+  ],
+  "native_exit": 0,
+  "refs": {
+    "refs/heads/codex/ethernet-main-integration": "4830c60965f54041bc8adee08f7717c02c9e40ea",
+    "refs/heads/codex/ethernet-udp-acceptance-busy-fix": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+    "refs/heads/main": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71"
+  },
+  "new_m0_remote_absent": true
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "M0_REPORT_OFFLINE_VALIDATION_ONLY",
+  "main": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+  "candidate": "78278968afafe881f8bda2584c490206ef9a191a",
+  "evidence": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+  "head_at_verification": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+  "branch": "codex/ethernet-main-integration-m0",
+  "generated_at_utc": "2026-12-05T04:40:45.932825+00:00",
+  "build": "NOT_RUN",
+  "host_functional_regression": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "patch_applied": false,
+  "checks": [
+    {
+      "name": "frozen_refs",
+      "status": "PASS",
+      "actual": {
+        "main": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+        "candidate": "78278968afafe881f8bda2584c490206ef9a191a",
+        "evidence_baseline": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb"
+      }
+    },
+    {
+      "name": "all_git_paths",
+      "status": "PASS",
+      "actual": {
+        "git": 1348,
+        "manifest": 1348,
+        "statuses": {
+          "M": 18,
+          "A": 1330
+        }
+      }
+    },
+    {
+      "name": "categories",
+      "status": "PASS",
+      "actual": {
+        "PRODUCT_ADAPT": 5,
+        "REVIEW_REQUIRED": 18,
+        "PRODUCT_REQUIRED": 34,
+        "EVIDENCE_ONLY": 979,
+        "TEST_ONLY": 120,
+        "EXCLUDE": 1,
+        "THIRD_PARTY": 191
+      }
+    },
+    {
+      "name": "all_endpoint_blob_hashes",
+      "status": "PASS",
+      "actual": {
+        "unique_blobs": 1275,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "production_ch_exact",
+      "status": "PASS",
+      "actual": {
+        "actual": 54,
+        "manifest": 54
+      }
+    },
+    {
+      "name": "matrix_ARCHITECTURE_REVIEW.md",
+      "status": "PASS",
+      "actual": {
+        "covered": 54,
+        "missing": []
+      }
+    },
+    {
+      "name": "matrix_CODE_STYLE_REVIEW.md",
+      "status": "PASS",
+      "actual": {
+        "covered": 54,
+        "missing": []
+      }
+    },
+    {
+      "name": "matrix_COMMENT_REVIEW.md",
+      "status": "PASS",
+      "actual": {
+        "covered": 54,
+        "missing": []
+      }
+    },
+    {
+      "name": "matrix_PRODUCTION_FILE_LIST.md",
+      "status": "PASS",
+      "actual": {
+        "covered": 54,
+        "missing": []
+      }
+    },
+    {
+      "name": "production_patch_exact_bytes",
+      "status": "PASS",
+      "actual": {
+        "paths": 248,
+        "bytes": 2837782,
+        "sha256": "ed39778a9195081bc1b2a62e28d096242308401cc8e637f696da93e02ec5dee5",
+        "applied": false
+      }
+    },
+    {
+      "name": "complete_diff_exact_bytes",
+      "status": "PASS",
+      "actual": {
+        "bytes": 146205176,
+        "sha256": "34d6375fb028e05ff4c4c0989d0d88ccd55a90ff46c67ba15d82dc3feac99fa4"
+      }
+    },
+    {
+      "name": "candidate_to_evidence_docs_tests_only",
+      "status": "PASS",
+      "actual": {
+        "paths": 545,
+        "outside": []
+      }
+    },
+    {
+      "name": "keil_h7_mac_CM4",
+      "status": "PASS",
+      "actual": {
+        "compiled": 50,
+        "duplicates": {},
+        "tests_docs": [],
+        "missing_sources": [],
+        "test_defines": [],
+        "saved_paths_equal": true,
+        "disabled_group_override": []
+      }
+    },
+    {
+      "name": "keil_h7_mac_CM7",
+      "status": "PASS",
+      "actual": {
+        "compiled": 135,
+        "duplicates": {},
+        "tests_docs": [],
+        "missing_sources": [],
+        "test_defines": [],
+        "saved_paths_equal": true,
+        "disabled_group_override": []
+      }
+    },
+    {
+      "name": "keil_frozen_configuration",
+      "status": "PASS",
+      "actual": {
+        "cm4_semantic_equal": true,
+        "rte_equal": true,
+        "main_sha256": "3b21814d555b8ff911c989ebffb688e3f7e0bca2f4577bcb5ea506c88fa8bea2",
+        "candidate_sha256": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305"
+      }
+    },
+    {
+      "name": "m0_docs_only_main_based_tree",
+      "status": "PASS",
+      "actual": {
+        "main_ancestor": true,
+        "branch": "codex/ethernet-main-integration-m0",
+        "changed_head_paths": 0,
+        "unstaged_paths": 0,
+        "staged_paths": 0,
+        "untracked_paths": 24,
+        "outside_docs": {
+          "head": [],
+          "working_tree": [],
+          "index": [],
+          "untracked_including_ignored": []
+        }
+      }
+    },
+    {
+      "name": "original_workspace_preserved",
+      "status": "PASS",
+      "actual": {
+        "raw_snapshots": [
+          {
+            "snapshot": "ORIGINAL_STATUS_BEFORE.z",
+            "sha256": "f068bc37cd4cda817b1115756d684611dae68c6eda99743feb1adeea7b9f1812",
+            "before_sha256": "f068bc37cd4cda817b1115756d684611dae68c6eda99743feb1adeea7b9f1812",
+            "same": true
+          },
+          {
+            "snapshot": "ORIGINAL_DIFF_BEFORE.patch",
+            "sha256": "179196a4089f4599d3ed279317c74153f10a8c1c6144e6014c499e5cb5d8191b",
+            "before_sha256": "179196a4089f4599d3ed279317c74153f10a8c1c6144e6014c499e5cb5d8191b",
+            "same": true
+          },
+          {
+            "snapshot": "ORIGINAL_CACHED_BEFORE.patch",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "same": true
+          }
+        ],
+        "modified_tracked": [
+          {
+            "path": "MDK-ARM/RTE/_h7_mac_CM7/RTE_Components.h",
+            "exists": true,
+            "sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+            "same": true
+          },
+          {
+            "path": "MDK-ARM/h7_mac.uvprojx",
+            "exists": true,
+            "sha256": "429d7166fed72883b051606a9827afb8853f5e3eca77f0b2ba572b3c4ec19bc0",
+            "same": true
+          },
+          {
+            "path": "MDK-ARM/h7_mac_CM7_custom.sct",
+            "exists": true,
+            "sha256": "32b84bead9252139cfc18890dd97c3227856477d3e854f2f8165b12028c4ed71",
+            "same": true
+          },
+          {
+            "path": "Platform/Ethernet/eth_http.c",
+            "exists": false,
+            "sha256": null,
+            "same": true
+          },
+          {
+            "path": "Platform/Ethernet/eth_http.h",
+            "exists": false,
+            "sha256": null,
+            "same": true
+          },
+          {
+            "path": "Platform/Ethernet/eth_mjpeg.c",
+            "exists": false,
+            "sha256": null,
+            "same": true
+          },
+          {
+            "path": "Platform/Ethernet/eth_mjpeg.h",
+            "exists": false,
+            "sha256": null,
+            "same": true
+          },
+          {
+            "path": "Tests/Ethernet/build_firmware.py",
+            "exists": true,
+            "sha256": "abbcd951bf4b208b73bf0dfdba976373c08de0d8e905c7f4fdef0d966db8bb00",
+            "same": true
+          },
+          {
+            "path": "Tests/Ethernet/e4_main.c",
+            "exists": true,
+            "sha256": "6f2aaa71702537f90e2cf679d7da54499f2141fbc1feb05960d5bebaf30f2824",
+            "same": true
+          },
+          {
+            "path": "Tests/Ethernet/e4_sources.py",
+            "exists": true,
+            "sha256": "b335caebcee60a3e52b939d6e8e21ea451122f3f9458b03e46ef75662c580e8c",
+            "same": true
+          },
+          {
+            "path": "Tests/Ethernet/eth_test_board.c",
+            "exists": true,
+            "sha256": "d59647d523ddf91f4ed65c8cb2a6404959bb93cc171aa17d166bf7e98e7a2bb8",
+            "same": true
+          },
+          {
+            "path": "Tests/Ethernet/run_e6_host.py",
+            "exists": true,
+            "sha256": "ea336dd8a8067aa3d51ae00b5f850d0f6822ad053fe722e84e4f1451c9f5f93f",
+            "same": true
+          }
+        ],
+        "untracked_scope": "Original porcelain --untracked-files=normal aggregates output/; not a recursive hash or preservation proof of all output contents."
+      }
+    },
+    {
+      "name": "user_rte_preserved",
+      "status": "PASS",
+      "actual": {
+        "sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d"
+      }
+    }
+  ],
+  "source_hashes": {
+    "Docs/Ethernet/Integration/Tools/m0_inventory.py": "0a1a92fc69b18d17e6d8910d20bbd8042065deab6186068ba950a7de65eed3e2",
+    "Docs/Ethernet/Integration/Tools/m0_project_audit.py": "b1506fe1f9e94ebb19f0ce5d1004ad4c9e58575a75888525a1bdda9356daf1b1",
+    "Docs/Ethernet/Integration/Tools/m0_verify.py": "86032b918006a395887d8467c3fa2813b4be24697cbad63ab72d7f492bc3a4f2"
+  },
+  "errors": [],
+  "actual_counts": {
+    "changed_paths": 1348,
+    "unique_endpoint_blobs": 1275,
+    "production_ch": 54,
+    "patch_paths": 248,
+    "candidate_to_evidence_paths": 545,
+    "categories": {
+      "PRODUCT_ADAPT": 5,
+      "REVIEW_REQUIRED": 18,
+      "PRODUCT_REQUIRED": 34,
+      "EVIDENCE_ONLY": 979,
+      "TEST_ONLY": 120,
+      "EXCLUDE": 1,
+      "THIRD_PARTY": 191
+    },
+    "projects": {
+      "h7_mac_CM4": {
+        "compiled": 50,
+        "duplicates": {},
+        "tests_docs": [],
+        "missing_sources": [],
+        "test_defines": [],
+        "saved_paths_equal": true,
+        "disabled_group_override": []
+      },
+      "h7_mac_CM7": {
+        "compiled": 135,
+        "duplicates": {},
+        "tests_docs": [],
+        "missing_sources": [],
+        "test_defines": [],
+        "saved_paths_equal": true,
+        "disabled_group_override": []
+      }
+    }
+  }
+}

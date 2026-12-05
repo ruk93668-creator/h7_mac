@@ -1,0 +1,76 @@
+{
+  "original_root": "D:\\32\\STM32H7\\h7_mac_wk",
+  "original_head": "67a4271dcb41e4c3d4075a23e786400ed0352cd5",
+  "original_branch": "codex/ethernet-bringup",
+  "status_sha256": "f068bc37cd4cda817b1115756d684611dae68c6eda99743feb1adeea7b9f1812",
+  "diff_sha256": "179196a4089f4599d3ed279317c74153f10a8c1c6144e6014c499e5cb5d8191b",
+  "cached_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "modified_tracked": [
+    {
+      "path": "MDK-ARM/RTE/_h7_mac_CM7/RTE_Components.h",
+      "exists": true,
+      "sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d"
+    },
+    {
+      "path": "MDK-ARM/h7_mac.uvprojx",
+      "exists": true,
+      "sha256": "429d7166fed72883b051606a9827afb8853f5e3eca77f0b2ba572b3c4ec19bc0"
+    },
+    {
+      "path": "MDK-ARM/h7_mac_CM7_custom.sct",
+      "exists": true,
+      "sha256": "32b84bead9252139cfc18890dd97c3227856477d3e854f2f8165b12028c4ed71"
+    },
+    {
+      "path": "Platform/Ethernet/eth_http.c",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "Platform/Ethernet/eth_http.h",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "Platform/Ethernet/eth_mjpeg.c",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "Platform/Ethernet/eth_mjpeg.h",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "Tests/Ethernet/build_firmware.py",
+      "exists": true,
+      "sha256": "abbcd951bf4b208b73bf0dfdba976373c08de0d8e905c7f4fdef0d966db8bb00"
+    },
+    {
+      "path": "Tests/Ethernet/e4_main.c",
+      "exists": true,
+      "sha256": "6f2aaa71702537f90e2cf679d7da54499f2141fbc1feb05960d5bebaf30f2824"
+    },
+    {
+      "path": "Tests/Ethernet/e4_sources.py",
+      "exists": true,
+      "sha256": "b335caebcee60a3e52b939d6e8e21ea451122f3f9458b03e46ef75662c580e8c"
+    },
+    {
+      "path": "Tests/Ethernet/eth_test_board.c",
+      "exists": true,
+      "sha256": "d59647d523ddf91f4ed65c8cb2a6404959bb93cc171aa17d166bf7e98e7a2bb8"
+    },
+    {
+      "path": "Tests/Ethernet/run_e6_host.py",
+      "exists": true,
+      "sha256": "ea336dd8a8067aa3d51ae00b5f850d0f6822ad053fe722e84e4f1451c9f5f93f"
+    }
+  ],
+  "user_rte": {
+    "path": "MDK-ARM/RTE/_h7_mac_CM7/RTE_Components.h",
+    "sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d"
+  },
+  "raw_snapshot_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m0_audit_20261205",
+  "untracked_scope": "Git porcelain normal grouping, output/ retained as aggregate; not a claim of recursively hashing all output files."
+}
