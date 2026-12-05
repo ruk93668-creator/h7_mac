@@ -1,0 +1,446 @@
+{
+  "status": "PASS",
+  "scope": "FINAL_54_SOURCE_TO_AFTER_02_SNAPSHOT_SHA256",
+  "checked_at_utc": "2026-12-05T05:32:46.791188+00:00",
+  "token_report": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_20261205\\Docs\\Ethernet\\CommentReview_20261205\\Evidence\\TOKEN_EQUIVALENCE_FINAL.json",
+  "token_report_sha256": "38684b6d0cdc30fb061275e4b587059285d31933b63fcfc4371f69021b9f786c",
+  "snapshot_manifest": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\SOURCE_MANIFEST.json",
+  "snapshot_manifest_sha256": "1e0d5ab7b77e95f6652266e92bab942ae0e4d69695274f660bc2f1ae987b20b9",
+  "tool_sha256": "ee42fb4972c30d0bde9e433878dcfa6e3652104d758ec0f77cd3de9807f90964",
+  "rows": [
+    {
+      "path": "CM7/ApplicationV3/Core/app_messages.c",
+      "current_sha256": "92cdd65f53dedc10fc3faf8baa7fa1427f9fb0f76f7c5a1b9cb7f42d2d951044",
+      "token_report_sha256": "92cdd65f53dedc10fc3faf8baa7fa1427f9fb0f76f7c5a1b9cb7f42d2d951044",
+      "snapshot_sha256": "92cdd65f53dedc10fc3faf8baa7fa1427f9fb0f76f7c5a1b9cb7f42d2d951044",
+      "snapshot_manifest_sha256": "92cdd65f53dedc10fc3faf8baa7fa1427f9fb0f76f7c5a1b9cb7f42d2d951044",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Core/app_messages.h",
+      "current_sha256": "9f2e218922b409943d75ea5165d71105115521d98af6e44c9f24e03c67d2bd27",
+      "token_report_sha256": "9f2e218922b409943d75ea5165d71105115521d98af6e44c9f24e03c67d2bd27",
+      "snapshot_sha256": "9f2e218922b409943d75ea5165d71105115521d98af6e44c9f24e03c67d2bd27",
+      "snapshot_manifest_sha256": "9f2e218922b409943d75ea5165d71105115521d98af6e44c9f24e03c67d2bd27",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Core/app_services.c",
+      "current_sha256": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+      "token_report_sha256": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+      "snapshot_sha256": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+      "snapshot_manifest_sha256": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/queue_pool.c",
+      "current_sha256": "5e9fc1aec272b07506e4908fa4f479de29e2e32d02286492d5658ae915ff8961",
+      "token_report_sha256": "5e9fc1aec272b07506e4908fa4f479de29e2e32d02286492d5658ae915ff8961",
+      "snapshot_sha256": "5e9fc1aec272b07506e4908fa4f479de29e2e32d02286492d5658ae915ff8961",
+      "snapshot_manifest_sha256": "5e9fc1aec272b07506e4908fa4f479de29e2e32d02286492d5658ae915ff8961",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/service_mailbox.c",
+      "current_sha256": "e9f15b56da1c06ba67df609e52dbdabddea087ec0be475ea2203e314b1176ba2",
+      "token_report_sha256": "e9f15b56da1c06ba67df609e52dbdabddea087ec0be475ea2203e314b1176ba2",
+      "snapshot_sha256": "e9f15b56da1c06ba67df609e52dbdabddea087ec0be475ea2203e314b1176ba2",
+      "snapshot_manifest_sha256": "e9f15b56da1c06ba67df609e52dbdabddea087ec0be475ea2203e314b1176ba2",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/service_mailbox.h",
+      "current_sha256": "a6fdfc04b9f9c2f3ed56e4cbade26ecfd6b313050c8d589639782256b3c4edca",
+      "token_report_sha256": "a6fdfc04b9f9c2f3ed56e4cbade26ecfd6b313050c8d589639782256b3c4edca",
+      "snapshot_sha256": "a6fdfc04b9f9c2f3ed56e4cbade26ecfd6b313050c8d589639782256b3c4edca",
+      "snapshot_manifest_sha256": "a6fdfc04b9f9c2f3ed56e4cbade26ecfd6b313050c8d589639782256b3c4edca",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Camera/camera_service.c",
+      "current_sha256": "203b50e8a49c51f668b43c179874e39e3923deab9efeab757cc3392982356e52",
+      "token_report_sha256": "203b50e8a49c51f668b43c179874e39e3923deab9efeab757cc3392982356e52",
+      "snapshot_sha256": "203b50e8a49c51f668b43c179874e39e3923deab9efeab757cc3392982356e52",
+      "snapshot_manifest_sha256": "203b50e8a49c51f668b43c179874e39e3923deab9efeab757cc3392982356e52",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_frames.c",
+      "current_sha256": "7eee88116cd8286ba3cb60b183c66d3b8d1652bda75db29340d2babe38bfcb2a",
+      "token_report_sha256": "7eee88116cd8286ba3cb60b183c66d3b8d1652bda75db29340d2babe38bfcb2a",
+      "snapshot_sha256": "7eee88116cd8286ba3cb60b183c66d3b8d1652bda75db29340d2babe38bfcb2a",
+      "snapshot_manifest_sha256": "7eee88116cd8286ba3cb60b183c66d3b8d1652bda75db29340d2babe38bfcb2a",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_frames.h",
+      "current_sha256": "fcdaf366a39b52988c63511bec0bea2388d267976543411ceb0763ad55f33eaf",
+      "token_report_sha256": "fcdaf366a39b52988c63511bec0bea2388d267976543411ceb0763ad55f33eaf",
+      "snapshot_sha256": "fcdaf366a39b52988c63511bec0bea2388d267976543411ceb0763ad55f33eaf",
+      "snapshot_manifest_sha256": "fcdaf366a39b52988c63511bec0bea2388d267976543411ceb0763ad55f33eaf",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_service.c",
+      "current_sha256": "e7645f870e58591f5b34464e1c6009e917d6f36a20e173fa7f6873db6140f2fe",
+      "token_report_sha256": "e7645f870e58591f5b34464e1c6009e917d6f36a20e173fa7f6873db6140f2fe",
+      "snapshot_sha256": "e7645f870e58591f5b34464e1c6009e917d6f36a20e173fa7f6873db6140f2fe",
+      "snapshot_manifest_sha256": "e7645f870e58591f5b34464e1c6009e917d6f36a20e173fa7f6873db6140f2fe",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_service.h",
+      "current_sha256": "db832930870aacf2f9b3809f8db81aef0c52821b9e07d8056972b8533090ac0b",
+      "token_report_sha256": "db832930870aacf2f9b3809f8db81aef0c52821b9e07d8056972b8533090ac0b",
+      "snapshot_sha256": "db832930870aacf2f9b3809f8db81aef0c52821b9e07d8056972b8533090ac0b",
+      "snapshot_manifest_sha256": "db832930870aacf2f9b3809f8db81aef0c52821b9e07d8056972b8533090ac0b",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Tasks/service_tasks.c",
+      "current_sha256": "66b7ba6593aebcb2388147f41f66ce86cbb8e366012ba5b841464c8c7bc4973f",
+      "token_report_sha256": "66b7ba6593aebcb2388147f41f66ce86cbb8e366012ba5b841464c8c7bc4973f",
+      "snapshot_sha256": "66b7ba6593aebcb2388147f41f66ce86cbb8e366012ba5b841464c8c7bc4973f",
+      "snapshot_manifest_sha256": "66b7ba6593aebcb2388147f41f66ce86cbb8e366012ba5b841464c8c7bc4973f",
+      "match": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Tasks/supervisor.h",
+      "current_sha256": "726754462eaf985106ac74c1652b031d51b027d0fdcf7ff0d639b5d6f86f52ec",
+      "token_report_sha256": "726754462eaf985106ac74c1652b031d51b027d0fdcf7ff0d639b5d6f86f52ec",
+      "snapshot_sha256": "726754462eaf985106ac74c1652b031d51b027d0fdcf7ff0d639b5d6f86f52ec",
+      "snapshot_manifest_sha256": "726754462eaf985106ac74c1652b031d51b027d0fdcf7ff0d639b5d6f86f52ec",
+      "match": true
+    },
+    {
+      "path": "CM7/Core/Src/main.c",
+      "current_sha256": "1d2ec8e6e5c3ee204f3c571e0e05f8983d4472af936965273d6ae41d5d2e8b24",
+      "token_report_sha256": "1d2ec8e6e5c3ee204f3c571e0e05f8983d4472af936965273d6ae41d5d2e8b24",
+      "snapshot_sha256": "1d2ec8e6e5c3ee204f3c571e0e05f8983d4472af936965273d6ae41d5d2e8b24",
+      "snapshot_manifest_sha256": "1d2ec8e6e5c3ee204f3c571e0e05f8983d4472af936965273d6ae41d5d2e8b24",
+      "match": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_http.c",
+      "current_sha256": "5e9dbc5be9d9dc3a7b21447d8598faea7b29ea7514b3f2bebf789d1c19467844",
+      "token_report_sha256": "5e9dbc5be9d9dc3a7b21447d8598faea7b29ea7514b3f2bebf789d1c19467844",
+      "snapshot_sha256": "5e9dbc5be9d9dc3a7b21447d8598faea7b29ea7514b3f2bebf789d1c19467844",
+      "snapshot_manifest_sha256": "5e9dbc5be9d9dc3a7b21447d8598faea7b29ea7514b3f2bebf789d1c19467844",
+      "match": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_http.h",
+      "current_sha256": "db312624e941025e0fc67d431117b8b415f1589129a6437ced69b50bedff47e0",
+      "token_report_sha256": "db312624e941025e0fc67d431117b8b415f1589129a6437ced69b50bedff47e0",
+      "snapshot_sha256": "db312624e941025e0fc67d431117b8b415f1589129a6437ced69b50bedff47e0",
+      "snapshot_manifest_sha256": "db312624e941025e0fc67d431117b8b415f1589129a6437ced69b50bedff47e0",
+      "match": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_jpeg_copy.c",
+      "current_sha256": "e881721a41ec97c35e2db7e7c06c18c145e2a873994cf93650b7db87d7b018c5",
+      "token_report_sha256": "e881721a41ec97c35e2db7e7c06c18c145e2a873994cf93650b7db87d7b018c5",
+      "snapshot_sha256": "e881721a41ec97c35e2db7e7c06c18c145e2a873994cf93650b7db87d7b018c5",
+      "snapshot_manifest_sha256": "e881721a41ec97c35e2db7e7c06c18c145e2a873994cf93650b7db87d7b018c5",
+      "match": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_jpeg_copy.h",
+      "current_sha256": "08fe8dfb0c264fdc245149ecfa7405f9271c2ea5afca1141cc26c87fcf1cde11",
+      "token_report_sha256": "08fe8dfb0c264fdc245149ecfa7405f9271c2ea5afca1141cc26c87fcf1cde11",
+      "snapshot_sha256": "08fe8dfb0c264fdc245149ecfa7405f9271c2ea5afca1141cc26c87fcf1cde11",
+      "snapshot_manifest_sha256": "08fe8dfb0c264fdc245149ecfa7405f9271c2ea5afca1141cc26c87fcf1cde11",
+      "match": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_mjpeg.c",
+      "current_sha256": "345910c3762297032204d4883edf8490276532ebdb6b5c96625c6a253eb52c81",
+      "token_report_sha256": "345910c3762297032204d4883edf8490276532ebdb6b5c96625c6a253eb52c81",
+      "snapshot_sha256": "345910c3762297032204d4883edf8490276532ebdb6b5c96625c6a253eb52c81",
+      "snapshot_manifest_sha256": "345910c3762297032204d4883edf8490276532ebdb6b5c96625c6a253eb52c81",
+      "match": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_mjpeg.h",
+      "current_sha256": "970ca403e3eecec3c68ed39a33c7277222e6ffd0987a2d871de791b18ea245b3",
+      "token_report_sha256": "970ca403e3eecec3c68ed39a33c7277222e6ffd0987a2d871de791b18ea245b3",
+      "snapshot_sha256": "970ca403e3eecec3c68ed39a33c7277222e6ffd0987a2d871de791b18ea245b3",
+      "snapshot_manifest_sha256": "970ca403e3eecec3c68ed39a33c7277222e6ffd0987a2d871de791b18ea245b3",
+      "match": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_udp_video.c",
+      "current_sha256": "88cc96fc62289025aa4a82d663246ed2899efcab9c0cc6a39cd5e827823d9e61",
+      "token_report_sha256": "88cc96fc62289025aa4a82d663246ed2899efcab9c0cc6a39cd5e827823d9e61",
+      "snapshot_sha256": "88cc96fc62289025aa4a82d663246ed2899efcab9c0cc6a39cd5e827823d9e61",
+      "snapshot_manifest_sha256": "88cc96fc62289025aa4a82d663246ed2899efcab9c0cc6a39cd5e827823d9e61",
+      "match": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_udp_video.h",
+      "current_sha256": "5017c64d0162d5fde526e8ac8b22abfbc46f3d614ae01361f06e4296756198c8",
+      "token_report_sha256": "5017c64d0162d5fde526e8ac8b22abfbc46f3d614ae01361f06e4296756198c8",
+      "snapshot_sha256": "5017c64d0162d5fde526e8ac8b22abfbc46f3d614ae01361f06e4296756198c8",
+      "snapshot_manifest_sha256": "5017c64d0162d5fde526e8ac8b22abfbc46f3d614ae01361f06e4296756198c8",
+      "match": true
+    },
+    {
+      "path": "Common/Inc/runtime_event.h",
+      "current_sha256": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979",
+      "token_report_sha256": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979",
+      "snapshot_sha256": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979",
+      "snapshot_manifest_sha256": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/arch/bpstruct.h",
+      "current_sha256": "c44f8ba9a3f99a2275f6cf891df222188e542a67ddfe985f3043c5bac4aa59ff",
+      "token_report_sha256": "c44f8ba9a3f99a2275f6cf891df222188e542a67ddfe985f3043c5bac4aa59ff",
+      "snapshot_sha256": "c44f8ba9a3f99a2275f6cf891df222188e542a67ddfe985f3043c5bac4aa59ff",
+      "snapshot_manifest_sha256": "c44f8ba9a3f99a2275f6cf891df222188e542a67ddfe985f3043c5bac4aa59ff",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/arch/cc.h",
+      "current_sha256": "fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a",
+      "token_report_sha256": "fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a",
+      "snapshot_sha256": "fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a",
+      "snapshot_manifest_sha256": "fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/arch/epstruct.h",
+      "current_sha256": "82e486a475d7fe9c985362558e16e213e36662fa016e6de4def50207bd42a10a",
+      "token_report_sha256": "82e486a475d7fe9c985362558e16e213e36662fa016e6de4def50207bd42a10a",
+      "snapshot_sha256": "82e486a475d7fe9c985362558e16e213e36662fa016e6de4def50207bd42a10a",
+      "snapshot_manifest_sha256": "82e486a475d7fe9c985362558e16e213e36662fa016e6de4def50207bd42a10a",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_board.h",
+      "current_sha256": "a29041bfc4aedbefb2d9848e9312de78d25eafd2c9459e3bab24aa6847c4c6d0",
+      "token_report_sha256": "a29041bfc4aedbefb2d9848e9312de78d25eafd2c9459e3bab24aa6847c4c6d0",
+      "snapshot_sha256": "a29041bfc4aedbefb2d9848e9312de78d25eafd2c9459e3bab24aa6847c4c6d0",
+      "snapshot_manifest_sha256": "a29041bfc4aedbefb2d9848e9312de78d25eafd2c9459e3bab24aa6847c4c6d0",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_board_stm32h747.c",
+      "current_sha256": "cbc62c98c5c6be9e4e7c837d82245f212263908f6c5b5b970c9758df0282e984",
+      "token_report_sha256": "cbc62c98c5c6be9e4e7c837d82245f212263908f6c5b5b970c9758df0282e984",
+      "snapshot_sha256": "cbc62c98c5c6be9e4e7c837d82245f212263908f6c5b5b970c9758df0282e984",
+      "snapshot_manifest_sha256": "cbc62c98c5c6be9e4e7c837d82245f212263908f6c5b5b970c9758df0282e984",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_dma.c",
+      "current_sha256": "b4fc1a7476d37dc914ec12ed61e9b01e7fb1e550ed784c1bbb37ddaec455f34a",
+      "token_report_sha256": "b4fc1a7476d37dc914ec12ed61e9b01e7fb1e550ed784c1bbb37ddaec455f34a",
+      "snapshot_sha256": "b4fc1a7476d37dc914ec12ed61e9b01e7fb1e550ed784c1bbb37ddaec455f34a",
+      "snapshot_manifest_sha256": "b4fc1a7476d37dc914ec12ed61e9b01e7fb1e550ed784c1bbb37ddaec455f34a",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_dma.h",
+      "current_sha256": "01f591273ddce80761ea4958b898536c2b342a535e33fb7116990e2df67a24c8",
+      "token_report_sha256": "01f591273ddce80761ea4958b898536c2b342a535e33fb7116990e2df67a24c8",
+      "snapshot_sha256": "01f591273ddce80761ea4958b898536c2b342a535e33fb7116990e2df67a24c8",
+      "snapshot_manifest_sha256": "01f591273ddce80761ea4958b898536c2b342a535e33fb7116990e2df67a24c8",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_execution.c",
+      "current_sha256": "40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4",
+      "token_report_sha256": "40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4",
+      "snapshot_sha256": "40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4",
+      "snapshot_manifest_sha256": "40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_execution.h",
+      "current_sha256": "cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c",
+      "token_report_sha256": "cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c",
+      "snapshot_sha256": "cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c",
+      "snapshot_manifest_sha256": "cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_lwip_assert.c",
+      "current_sha256": "11e003a7d5d5afa65fab16dadfc9730e82309912814e514653d8fa3024701ee5",
+      "token_report_sha256": "11e003a7d5d5afa65fab16dadfc9730e82309912814e514653d8fa3024701ee5",
+      "snapshot_sha256": "11e003a7d5d5afa65fab16dadfc9730e82309912814e514653d8fa3024701ee5",
+      "snapshot_manifest_sha256": "11e003a7d5d5afa65fab16dadfc9730e82309912814e514653d8fa3024701ee5",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_lwip_time.c",
+      "current_sha256": "04062cba4afc887217231494ffb774fa07ca003195b35c8ece1065aa77de5916",
+      "token_report_sha256": "04062cba4afc887217231494ffb774fa07ca003195b35c8ece1065aa77de5916",
+      "snapshot_sha256": "04062cba4afc887217231494ffb774fa07ca003195b35c8ece1065aa77de5916",
+      "snapshot_manifest_sha256": "04062cba4afc887217231494ffb774fa07ca003195b35c8ece1065aa77de5916",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_mac.c",
+      "current_sha256": "9397c4841bc72a99fbbb6578b055dfc1061f08eb7dfb1cb004c6a485dbf63dd6",
+      "token_report_sha256": "9397c4841bc72a99fbbb6578b055dfc1061f08eb7dfb1cb004c6a485dbf63dd6",
+      "snapshot_sha256": "9397c4841bc72a99fbbb6578b055dfc1061f08eb7dfb1cb004c6a485dbf63dd6",
+      "snapshot_manifest_sha256": "9397c4841bc72a99fbbb6578b055dfc1061f08eb7dfb1cb004c6a485dbf63dd6",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_mac.h",
+      "current_sha256": "164f9028cfba32d950006abb50ee3b6cc2a4d459e99dbba66ac8fa7870acef0e",
+      "token_report_sha256": "164f9028cfba32d950006abb50ee3b6cc2a4d459e99dbba66ac8fa7870acef0e",
+      "snapshot_sha256": "164f9028cfba32d950006abb50ee3b6cc2a4d459e99dbba66ac8fa7870acef0e",
+      "snapshot_manifest_sha256": "164f9028cfba32d950006abb50ee3b6cc2a4d459e99dbba66ac8fa7870acef0e",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_memory.c",
+      "current_sha256": "2e6e54aab6658fdab63ab3fdc1fe079a9ad47c683dd229d6127059169a0d2700",
+      "token_report_sha256": "2e6e54aab6658fdab63ab3fdc1fe079a9ad47c683dd229d6127059169a0d2700",
+      "snapshot_sha256": "2e6e54aab6658fdab63ab3fdc1fe079a9ad47c683dd229d6127059169a0d2700",
+      "snapshot_manifest_sha256": "2e6e54aab6658fdab63ab3fdc1fe079a9ad47c683dd229d6127059169a0d2700",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_memory.h",
+      "current_sha256": "a3cf91738385f311d06b8424ea0e437dab71b62ba8682fb8884fc0fdab4d6b40",
+      "token_report_sha256": "a3cf91738385f311d06b8424ea0e437dab71b62ba8682fb8884fc0fdab4d6b40",
+      "snapshot_sha256": "a3cf91738385f311d06b8424ea0e437dab71b62ba8682fb8884fc0fdab4d6b40",
+      "snapshot_manifest_sha256": "a3cf91738385f311d06b8424ea0e437dab71b62ba8682fb8884fc0fdab4d6b40",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_netif.c",
+      "current_sha256": "f722bc308213e6b80df66247d3c5088078a59d7ecfc67e1c8e2da25f2ceb23e1",
+      "token_report_sha256": "f722bc308213e6b80df66247d3c5088078a59d7ecfc67e1c8e2da25f2ceb23e1",
+      "snapshot_sha256": "f722bc308213e6b80df66247d3c5088078a59d7ecfc67e1c8e2da25f2ceb23e1",
+      "snapshot_manifest_sha256": "f722bc308213e6b80df66247d3c5088078a59d7ecfc67e1c8e2da25f2ceb23e1",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_netif.h",
+      "current_sha256": "3dd757856fe555054daf34b18126c226cfe41f32e8a664d8a2478ade248aec4e",
+      "token_report_sha256": "3dd757856fe555054daf34b18126c226cfe41f32e8a664d8a2478ade248aec4e",
+      "snapshot_sha256": "3dd757856fe555054daf34b18126c226cfe41f32e8a664d8a2478ade248aec4e",
+      "snapshot_manifest_sha256": "3dd757856fe555054daf34b18126c226cfe41f32e8a664d8a2478ade248aec4e",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_network.c",
+      "current_sha256": "a2313042ebf69c97eb91da30a21a75eacb19ce1868e91fe05ec37a50a10bf905",
+      "token_report_sha256": "a2313042ebf69c97eb91da30a21a75eacb19ce1868e91fe05ec37a50a10bf905",
+      "snapshot_sha256": "a2313042ebf69c97eb91da30a21a75eacb19ce1868e91fe05ec37a50a10bf905",
+      "snapshot_manifest_sha256": "a2313042ebf69c97eb91da30a21a75eacb19ce1868e91fe05ec37a50a10bf905",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_network.h",
+      "current_sha256": "3079d73d7d8cce88c292ddab6acb70bc38f928aa08ea7d7b4627b18fcc5b44cb",
+      "token_report_sha256": "3079d73d7d8cce88c292ddab6acb70bc38f928aa08ea7d7b4627b18fcc5b44cb",
+      "snapshot_sha256": "3079d73d7d8cce88c292ddab6acb70bc38f928aa08ea7d7b4627b18fcc5b44cb",
+      "snapshot_manifest_sha256": "3079d73d7d8cce88c292ddab6acb70bc38f928aa08ea7d7b4627b18fcc5b44cb",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_phy.c",
+      "current_sha256": "b635f636801d72e38b644835f6ef3c0b8adef3bd8091e6316c244f216feef461",
+      "token_report_sha256": "b635f636801d72e38b644835f6ef3c0b8adef3bd8091e6316c244f216feef461",
+      "snapshot_sha256": "b635f636801d72e38b644835f6ef3c0b8adef3bd8091e6316c244f216feef461",
+      "snapshot_manifest_sha256": "b635f636801d72e38b644835f6ef3c0b8adef3bd8091e6316c244f216feef461",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_phy.h",
+      "current_sha256": "f414b13fb392ddc0dba6760a1eece852f0c4e79297f3c61b6c79b4c7e5a8d0a9",
+      "token_report_sha256": "f414b13fb392ddc0dba6760a1eece852f0c4e79297f3c61b6c79b4c7e5a8d0a9",
+      "snapshot_sha256": "f414b13fb392ddc0dba6760a1eece852f0c4e79297f3c61b6c79b4c7e5a8d0a9",
+      "snapshot_manifest_sha256": "f414b13fb392ddc0dba6760a1eece852f0c4e79297f3c61b6c79b4c7e5a8d0a9",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_tcp.c",
+      "current_sha256": "684080b577bece5d28bf74d155128e353a6d6d52ef42d91390a46c32dec6d787",
+      "token_report_sha256": "684080b577bece5d28bf74d155128e353a6d6d52ef42d91390a46c32dec6d787",
+      "snapshot_sha256": "684080b577bece5d28bf74d155128e353a6d6d52ef42d91390a46c32dec6d787",
+      "snapshot_manifest_sha256": "684080b577bece5d28bf74d155128e353a6d6d52ef42d91390a46c32dec6d787",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_tcp.h",
+      "current_sha256": "8331e87fc4e6d7a7b5b4ba48579c326e68ff9d6546a64cda5aef1d93282b3833",
+      "token_report_sha256": "8331e87fc4e6d7a7b5b4ba48579c326e68ff9d6546a64cda5aef1d93282b3833",
+      "snapshot_sha256": "8331e87fc4e6d7a7b5b4ba48579c326e68ff9d6546a64cda5aef1d93282b3833",
+      "snapshot_manifest_sha256": "8331e87fc4e6d7a7b5b4ba48579c326e68ff9d6546a64cda5aef1d93282b3833",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_transport.c",
+      "current_sha256": "b1b8b1e6c1be45a7ae0d5e47e4674048938de45ba47d741e328f924015f180f9",
+      "token_report_sha256": "b1b8b1e6c1be45a7ae0d5e47e4674048938de45ba47d741e328f924015f180f9",
+      "snapshot_sha256": "b1b8b1e6c1be45a7ae0d5e47e4674048938de45ba47d741e328f924015f180f9",
+      "snapshot_manifest_sha256": "b1b8b1e6c1be45a7ae0d5e47e4674048938de45ba47d741e328f924015f180f9",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_transport.h",
+      "current_sha256": "b9e90f5e0df75eb560e82ccae75e48c9bbf856a8d0c8d2412a7b7569fcf01c9b",
+      "token_report_sha256": "b9e90f5e0df75eb560e82ccae75e48c9bbf856a8d0c8d2412a7b7569fcf01c9b",
+      "snapshot_sha256": "b9e90f5e0df75eb560e82ccae75e48c9bbf856a8d0c8d2412a7b7569fcf01c9b",
+      "snapshot_manifest_sha256": "b9e90f5e0df75eb560e82ccae75e48c9bbf856a8d0c8d2412a7b7569fcf01c9b",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_types.h",
+      "current_sha256": "6b3d253514da0759ff8d0a171fc06df2f3dd755c7a69d49377fc08844f80e105",
+      "token_report_sha256": "6b3d253514da0759ff8d0a171fc06df2f3dd755c7a69d49377fc08844f80e105",
+      "snapshot_sha256": "6b3d253514da0759ff8d0a171fc06df2f3dd755c7a69d49377fc08844f80e105",
+      "snapshot_manifest_sha256": "6b3d253514da0759ff8d0a171fc06df2f3dd755c7a69d49377fc08844f80e105",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp.c",
+      "current_sha256": "b127ea30b20356cdb6f829bf512e0ba6e8305d87c1b49ac51e832fd3c11565ab",
+      "token_report_sha256": "b127ea30b20356cdb6f829bf512e0ba6e8305d87c1b49ac51e832fd3c11565ab",
+      "snapshot_sha256": "b127ea30b20356cdb6f829bf512e0ba6e8305d87c1b49ac51e832fd3c11565ab",
+      "snapshot_manifest_sha256": "b127ea30b20356cdb6f829bf512e0ba6e8305d87c1b49ac51e832fd3c11565ab",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp.h",
+      "current_sha256": "1c96cf0248899a3a624d52e033b649a53af88fd3b84973674adefa1188f0532f",
+      "token_report_sha256": "1c96cf0248899a3a624d52e033b649a53af88fd3b84973674adefa1188f0532f",
+      "snapshot_sha256": "1c96cf0248899a3a624d52e033b649a53af88fd3b84973674adefa1188f0532f",
+      "snapshot_manifest_sha256": "1c96cf0248899a3a624d52e033b649a53af88fd3b84973674adefa1188f0532f",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp_tx.c",
+      "current_sha256": "37a7153f5584dd6adc9a9ac4e06fe5d132530dcad82dc09497e8f7b96f31a306",
+      "token_report_sha256": "37a7153f5584dd6adc9a9ac4e06fe5d132530dcad82dc09497e8f7b96f31a306",
+      "snapshot_sha256": "37a7153f5584dd6adc9a9ac4e06fe5d132530dcad82dc09497e8f7b96f31a306",
+      "snapshot_manifest_sha256": "37a7153f5584dd6adc9a9ac4e06fe5d132530dcad82dc09497e8f7b96f31a306",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp_tx.h",
+      "current_sha256": "e18ef2a7524f72b4b0315df6f3bec5f8f14b8cb615371a955c5bc91e280f5695",
+      "token_report_sha256": "e18ef2a7524f72b4b0315df6f3bec5f8f14b8cb615371a955c5bc91e280f5695",
+      "snapshot_sha256": "e18ef2a7524f72b4b0315df6f3bec5f8f14b8cb615371a955c5bc91e280f5695",
+      "snapshot_manifest_sha256": "e18ef2a7524f72b4b0315df6f3bec5f8f14b8cb615371a955c5bc91e280f5695",
+      "match": true
+    },
+    {
+      "path": "Platform/Ethernet/lwipopts.h",
+      "current_sha256": "efdc8a9bc8fcee0f1c12aea2017f7fd8e123cc55dd0780d5a32024c04819a775",
+      "token_report_sha256": "efdc8a9bc8fcee0f1c12aea2017f7fd8e123cc55dd0780d5a32024c04819a775",
+      "snapshot_sha256": "efdc8a9bc8fcee0f1c12aea2017f7fd8e123cc55dd0780d5a32024c04819a775",
+      "snapshot_manifest_sha256": "efdc8a9bc8fcee0f1c12aea2017f7fd8e123cc55dd0780d5a32024c04819a775",
+      "match": true
+    }
+  ],
+  "build": "NOT_RUN_BY_THIS_CHECK",
+  "hardware": "NOT_RUN"
+}

@@ -23,6 +23,7 @@ typedef enum
 
 typedef struct
 {
+    //监听接入和主动连接分开占用角色，句柄只在对应代次内有效
     EthTcpRole_t role;
     //连接分配时更新，旧句柄不能操作新连接
     uint32_t generation;
@@ -39,6 +40,7 @@ enum
 
 //在 TCP 轮询末尾交付事件位，回调不得递归轮询。
 typedef void (*EthTcpEvent_t)(EthTcpHandle_t handle, unsigned events, void *arg);
+//同一角色的开机累计与当前环占用快照，累计字节数允许自然回绕
 typedef struct
 {
     uint32_t opens;
@@ -50,6 +52,7 @@ typedef struct
     uint32_t queued_lwip; //已复制到 lwIP 的累计字节数
     //对端确认的累计字节数
     uint32_t acked;
+    //接收进应用环与应用读出的累计字节，窗口在读出后归还
     uint32_t received;
     uint32_t read;
     uint32_t send_full;
@@ -59,26 +62,29 @@ typedef struct
     uint32_t output_errors;
     //应用发送环待提交字节数
     uint16_t tx_pending;
+    //应用尚未读出的接收环字节数
     uint16_t rx_pending;
     //已交给lwIP但仍待确认的字节数
     uint16_t unacked;
     uint16_t tx_peak;
     uint16_t rx_peak;
     uint16_t unacked_peak;
+    //最近终结错误和当前连接状态，不表示底层TIME_WAIT是否已退休
     err_t last_error;
     EthTcpState_t state;
 } EthTcpStats_t;
 
-//配置连接事件回调和空闲超时，超时单位ms
+//无活动PCB时配置连接事件回调和空闲超时，单位ms，0禁用空闲策略。
+//callback与arg不复制其指向对象，调用者保证所有连接退出前仍有效。
 err_t eth_tcp_configure(EthTcpEvent_t callback, void *arg, uint32_t idle_timeout_ms);
 
-//在当前IPv4地址上建立监听
+//在当前IPv4地址上建立监听，netif须存续至监听和连接全部退休
 err_t eth_tcp_server_start(struct netif *netif, uint16_t port);
 
 //发起异步连接。ERR_OK 表示已发起，结果以 OPEN 或关闭事件为准。
 err_t eth_tcp_client_connect(struct netif *netif, const ip4_addr_t *peer, uint16_t port);
 
-//停止监听并终止现有连接
+//停止监听并立即终止现有连接；不等同于TIME_WAIT等全栈PCB已退休
 void eth_tcp_stop(void);
 
 //推进发送、关闭及超时，在网口轮询的同一上下文调用

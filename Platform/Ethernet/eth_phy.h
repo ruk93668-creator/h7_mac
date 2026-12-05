@@ -9,7 +9,9 @@ typedef struct
 {
 	//回调上下文，由调用者管理
 	void *context;
+	//同步读取一个16位寄存器，仅成功时输出数据
 	int (*read)(void *context, uint8_t address, uint8_t reg, uint16_t *value);
+	//同步提交一个寄存器写操作，内部等待由硬件适配限定
 	int (*write)(void *context, uint8_t address, uint8_t reg, uint16_t value);
 	//板级 PHY 地址
 	uint8_t address;
@@ -30,7 +32,7 @@ typedef struct
 	uint8_t autoneg_complete;
 } EthPhyLink_t;
 
-//只探测板级指定地址，不自动选择其他 PHY
+//只探测板级指定地址，成功输出器件ID；IO与器件型号不符分别返回
 EthPhyResult_t eth_phy_probe(
 	const EthPhy_t *phy,
 	uint32_t *id
@@ -39,6 +41,7 @@ EthPhyResult_t eth_phy_probe(
 //仅执行软件复位，硬件复位时序及 strap 由板级负责
 EthPhyResult_t eth_phy_reset_begin(const EthPhy_t *phy);
 
+//每次只读一次复位位，未完成返回WAIT，等待期限由调用者管理
 EthPhyResult_t eth_phy_reset_poll(const EthPhy_t *phy);
 
 //双读 BSR 清除锁存低位，不推断协商速率或双工模式

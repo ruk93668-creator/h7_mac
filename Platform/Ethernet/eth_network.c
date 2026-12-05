@@ -1,5 +1,5 @@
 #include "eth_execution.h"
-//NO_SYS：同一个循环管理 MAC 和 lwIP 定时器
+//由同一执行上下文串行推进MAC、IPv4地址和lwIP定时器
 #include "eth_network.h"
 #include <string.h>
 #include "lwip/init.h"
@@ -14,7 +14,9 @@
 
 #define ETH_NETWORK_SERVICE_MS 10U
 
+//lwIP全局初始化只执行一次，接口停止不会销毁全局定时器
 static uint8_t s_lwip_initialized;
+//占用中的唯一接口实例，初始化失败后也保留到停止确认
 static EthNetwork_t *s_owner;
 static uint8_t s_mac_initialized;
 static uint8_t s_mac_attempted;
@@ -22,11 +24,13 @@ static uint8_t s_mac_attempted;
 #if LWIP_DHCP
 #define ETH_DHCP_RETRY_MS 1000U
 
+//清除接口地址，防止旧租约在链路断开后继续对外可见
 static void EthNetwork_ClearAddress(EthNetwork_t *network)
 {
 	netif_set_addr(&network->interface, IP4_ADDR_ANY4, IP4_ADDR_ANY4, IP4_ADDR_ANY4);
 }
 
+//停止并释放当前接口的DHCP状态，不重置诊断累计计数
 static void EthNetwork_StopDhcp(EthNetwork_t *network)
 {
 	if (netif_dhcp_data(&network->interface) != NULL)
@@ -37,6 +41,7 @@ static void EthNetwork_StopDhcp(EthNetwork_t *network)
 	network->dhcp_running = 0U;
 }
 
+//把lwIP内部状态映射为对外诊断状态
 static EthNetworkDhcpState_t EthNetwork_DhcpState(uint8_t state)
 {
 	switch (state)
@@ -61,6 +66,7 @@ static EthNetworkDhcpState_t EthNetwork_DhcpState(uint8_t state)
 	}
 }
 
+//推进租约申请及显式回退策略，最后刷新同轮地址快照
 static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
 {
 	struct netif *interface = &network->interface;
@@ -80,6 +86,7 @@ static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
 		}
 		if (network->dhcp_running && (dhcp == NULL || dhcp->state == DHCP_STATE_OFF))
 			network->dhcp_running = 0U;
+		//同一获取窗口只报告一次超时，纯DHCP模式仍由上游继续申请
 		if (!valid && !network->timeout_reported &&
 			(uint32_t)(now - network->acquisition_tick) >= config->timeout_ms)
 		{
@@ -97,6 +104,7 @@ static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
 		}
 		if (status->state != ETH_DHCP_FALLBACK)
 		{
+			//只重试尚未启动的DHCP实例，已运行的报文重传交给lwIP
 			if (!network->dhcp_running && (!network->dhcp_attempted ||
 				(uint32_t)(now - network->last_start_tick) >= ETH_DHCP_RETRY_MS))
 			{
@@ -111,6 +119,7 @@ static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
 			status->state = network->dhcp_running ? EthNetwork_DhcpState(dhcp->state) : ETH_DHCP_ERROR;
 		}
 	}
+	//只有有效租约才发布服务器和T0/T1/T2，地址字段保留接口实值
 	dhcp = netif_dhcp_data(interface);
 	status->lease_valid = valid;
 	status->lwip_state = dhcp ? dhcp->state : DHCP_STATE_OFF;
@@ -124,6 +133,7 @@ static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
 }
 #endif
 
+//撤销链路、动态地址和ARP队列，静态地址配置保留
 static void EthNetwork_LinkDown(EthNetwork_t *network)
 {
 	if (netif_is_link_up(&network->interface))
@@ -143,6 +153,7 @@ static void EthNetwork_LinkDown(EthNetwork_t *network)
 	}
 }
 
+//采样驱动状态，协商完成后才开放协议接口
 static void EthNetwork_Service(EthNetwork_t *network)
 {
 	EthStatistics_t statistics;
@@ -177,6 +188,7 @@ static void EthNetwork_Service(EthNetwork_t *network)
 		else if (result == ETH_OK)
 			result = ETH_LINK_DOWN;
 	}
+	//瞬时MDIO失败保留上次链路状态，由上层按连续失败决定升级
 	else if (result != ETH_MDIO && (result != ETH_OK || statistics.state != ETH_MAC_RUNNING))
 	{
 		EthNetwork_LinkDown(network);
@@ -184,6 +196,7 @@ static void EthNetwork_Service(EthNetwork_t *network)
 		if (result == ETH_OK)
 			result = ETH_STATE;
 	}
+	//仅连续的实际MDIO失败累计，正常或其他结果打断该序列
 	if (result != ETH_MDIO)
 		network->mdio_streak = 0U;
 	else if (network->mdio_streak < UINT8_MAX)
@@ -191,6 +204,7 @@ static void EthNetwork_Service(EthNetwork_t *network)
 	network->last_driver_result = result;
 }
 
+//建立唯一接口；失败时保留实例身份，交由同一拥有者停止清理
 static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
 	const ip4_addr_t *ip, const ip4_addr_t *mask, const ip4_addr_t *gateway)
 {
@@ -199,6 +213,7 @@ static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
 	if (s_owner != NULL)
 		return ERR_USE;
 
+    //先占用实例，首次初始化与失败后的恢复使用不同硬件入口
     s_owner = network;
     if (!s_mac_initialized)
     {
@@ -209,6 +224,7 @@ static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
     }
     else
     {
+        //复用已初始化MAC前核对READY状态和地址，避免接管活动硬件
         EthStatistics_t state;
         uint8_t current[6];
         if (eth_mac_get_statistics(&state) != ETH_OK || state.state != ETH_MAC_READY ||
@@ -219,6 +235,7 @@ static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
     }
     if (network->last_driver_result != ETH_OK)
         return ERR_IF;
+	//实例可以重新建立，但lwIP全局内存池和定时器不能重复初始化
 	if (!s_lwip_initialized)
 	{
 		lwip_init();
@@ -237,6 +254,7 @@ static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
 }
 
 #if LWIP_DHCP
+//校验显式回退地址，普通子网拒绝网络地址和定向广播地址
 static int EthNetwork_FallbackValid(const EthNetworkAddressConfig_t *config)
 {
 	uint32_t ip = lwip_ntohl(ip4_addr_get_u32(&config->ip));
@@ -249,6 +267,7 @@ static int EthNetwork_FallbackValid(const EthNetworkAddressConfig_t *config)
 		(~mask < 3U || (host != 0U && host != ~mask));
 }
 
+//按值保存地址策略，DHCP模式先以零地址等待链路
 err_t eth_network_init_address(EthNetwork_t *network, const uint8_t mac[6],
 	const EthNetworkAddressConfig_t *config)
 {
@@ -262,6 +281,7 @@ err_t eth_network_init_address(EthNetwork_t *network, const uint8_t mac[6],
 		config->mode != ETH_ADDRESS_DHCP && config->mode != ETH_ADDRESS_DHCP_FALLBACK))
 		return ERR_ARG;
 	use_static = config->mode == ETH_ADDRESS_STATIC;
+	//等待窗口限制在半个时钟周期内，避免回绕判定歧义
 	if ((!use_static && (!config->timeout_ms || config->timeout_ms > UINT32_C(0x7FFFFFFF))) ||
 		(config->mode == ETH_ADDRESS_DHCP_FALLBACK && !EthNetwork_FallbackValid(config)))
 		return ERR_ARG;
@@ -276,6 +296,7 @@ err_t eth_network_init_address(EthNetwork_t *network, const uint8_t mac[6],
 }
 #endif
 
+//静态IPv4兼容入口，启用DHCP构建时仍复用统一地址初始化
 err_t eth_network_init(EthNetwork_t *network, const uint8_t mac[6],
 	const ip4_addr_t *ip, const ip4_addr_t *mask, const ip4_addr_t *gateway)
 {
@@ -295,6 +316,7 @@ err_t eth_network_init(EthNetwork_t *network, const uint8_t mac[6],
 #endif
 }
 
+//轮询当前接口，链路采样限频，收发和协议定时器每轮推进
 void eth_network_poll(EthNetwork_t *network)
 {
     if (!eth_execution_allowed())
@@ -310,6 +332,7 @@ void eth_network_poll(EthNetwork_t *network)
 		network->service_tick = now;
 		EthNetwork_Service(network);
 	}
+	//协议输入和定时器均留在唯一拥有者上下文
 	eth_netif_poll(&network->interface);
 	sys_check_timeouts();
 #if LWIP_DHCP
@@ -317,6 +340,7 @@ void eth_network_poll(EthNetwork_t *network)
 #endif
 }
 
+//停止排空期间只推进已有收发和定时器，禁止再次启动MAC
 void eth_network_drain_poll(EthNetwork_t *network)
 {
 	if (!eth_execution_allowed() || network == NULL || network != s_owner)
@@ -333,6 +357,7 @@ void eth_network_timers_poll(void)
         sys_check_timeouts();
 }
 
+//在上层PCB退休后停止接口，硬件未确认停止时保留实例身份
 err_t eth_network_stop(EthNetwork_t *network)
 {
     if (!eth_execution_allowed())
@@ -354,6 +379,7 @@ err_t eth_network_stop(EthNetwork_t *network)
 #endif
         etharp_cleanup_netif(&network->interface);
     }
+    //只有硬件停止成功，才允许移除netif并开放下一实例
     {
         EthStatistics_t statistics;
         network->last_driver_result = eth_mac_get_statistics(&statistics);

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "base": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+  "phase": "before_02",
+  "profile": "cm7_jpeg",
+  "target": "h7_mac_CM7",
+  "native_exit": 0,
+  "exception": null,
+  "errors": 0,
+  "warnings": 0,
+  "size": {
+    "code": 215318,
+    "ro": 6218,
+    "rw": 1640,
+    "zi": 233636
+  },
+  "artifacts": {
+    "axf": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\h7_mac_CM7.axf",
+      "exists": true,
+      "fresh": true,
+      "sha256": "6e0585b5b9e08a8f036b7e8e2a86274541ab22e0ab4ea01a8158fa4a39fc8d11"
+    },
+    "hex": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\h7_mac_CM7.hex",
+      "exists": true,
+      "fresh": true,
+      "sha256": "93e896f78e8b25ff45798721402fc481d971029c181bc310d6200b8370e39ed6"
+    },
+    "map": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\h7_mac_CM7.map",
+      "exists": true,
+      "fresh": true,
+      "sha256": "127a13bf8f95e5a013a6af66fba2b04dce52acbe7e0bd82ee03a37bfb3d93917"
+    }
+  },
+  "snapshot_inputs_unchanged": true,
+  "changed_inputs": [],
+  "hardware": "NOT_RUN"
+}

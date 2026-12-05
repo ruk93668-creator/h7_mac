@@ -18,6 +18,7 @@ EthPhyResult_t eth_phy_probe(
 
 	if (!EthPhy_Valid(phy) || id == NULL)
 		return ETH_PHY_ARGUMENT;
+	//先清输出；只有两个标识寄存器均读取成功才组合器件ID
 	*id = 0U;
 	if (phy->read(phy->context, phy->address, 2U, &identifier_high) != 0 ||
 		phy->read(phy->context, phy->address, 3U, &identifier_low) != 0)
@@ -32,6 +33,7 @@ EthPhyResult_t eth_phy_reset_begin(const EthPhy_t *phy)
 {
 	if (!EthPhy_Valid(phy))
 		return ETH_PHY_ARGUMENT;
+	//只发起软件复位，完成状态由后续轮询取得
 	return phy->write(phy->context, phy->address, 0U, 0x8000U) == 0 ? ETH_PHY_OK : ETH_PHY_IO;
 }
 
@@ -44,6 +46,7 @@ EthPhyResult_t eth_phy_reset_poll(const EthPhy_t *phy)
 		return ETH_PHY_ARGUMENT;
 	if (phy->read(phy->context, phy->address, 0U, &value) != 0)
 		return ETH_PHY_IO;
+	//复位位未清时返回WAIT，不在本次调用中持续等待
 	return (value & 0x8000U) != 0U ? ETH_PHY_WAIT : ETH_PHY_OK;
 }
 
@@ -57,8 +60,10 @@ EthPhyResult_t eth_phy_read_link(
 
 	if (!EthPhy_Valid(phy) || link == NULL)
 		return ETH_PHY_ARGUMENT;
+	//读取失败时保留明确的无效快照，不沿用调用者旧值
 	link->up = 0U;
 	link->autoneg_complete = 0U;
+	//第一次读清除链路锁存低位，第二次结果才表示当前状态
 	if (phy->read(phy->context, phy->address, 1U, &value) != 0 ||
 		phy->read(phy->context, phy->address, 1U, &value) != 0)
 		return ETH_PHY_IO;

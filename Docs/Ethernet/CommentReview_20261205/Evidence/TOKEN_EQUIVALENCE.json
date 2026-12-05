@@ -1,0 +1,2764 @@
+{
+  "status": "PASS",
+  "scope": "COMMENT_ONLY_OFFLINE_LEXICAL_VERIFICATION",
+  "baseline": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+  "generated_at_utc": "2026-12-05T05:23:06.772352+00:00",
+  "checks": [
+    {
+      "name": "lexer_selftests",
+      "status": "PASS",
+      "actual": {
+        "cases": 12,
+        "passed": 12
+      }
+    },
+    {
+      "name": "frozen_54_file_allowlist",
+      "status": "PASS",
+      "actual": {
+        "files": 54
+      }
+    },
+    {
+      "name": "all_54_effective_tokens",
+      "status": "PASS",
+      "actual": 54
+    },
+    {
+      "name": "all_directive_boundaries_and_macro_adjacency",
+      "status": "PASS",
+      "actual": 54
+    },
+    {
+      "name": "diagnostic_invocation_lines_preserved",
+      "status": "PASS",
+      "actual": []
+    },
+    {
+      "name": "encoding_and_eol_preserved",
+      "status": "PASS",
+      "actual": 54
+    },
+    {
+      "name": "no_forbidden_tracked_changes",
+      "status": "PASS",
+      "actual": []
+    },
+    {
+      "name": "correct_worktree_branch",
+      "status": "PASS",
+      "actual": "codex/ethernet-network-comments"
+    },
+    {
+      "name": "user_rte_preserved",
+      "status": "PASS",
+      "actual": {
+        "path": "D:\\32\\STM32H7\\h7_mac_wk\\MDK-ARM\\RTE\\_h7_mac_CM7\\RTE_Components.h",
+        "sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d"
+      }
+    },
+    {
+      "name": "frozen_source_branches_preserved",
+      "status": "PASS",
+      "actual": [
+        {
+          "branch": "codex/ethernet-main-integration-m0",
+          "expected": "e7c4e2904418d652e4972f772b556ae71367b6d4",
+          "actual": "e7c4e2904418d652e4972f772b556ae71367b6d4",
+          "worktree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_main_integration_m0_20261205",
+          "status_porcelain": ""
+        },
+        {
+          "branch": "codex/ethernet-udp-acceptance-busy-fix",
+          "expected": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+          "actual": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+          "worktree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\udp_controller_busy_work_20261204",
+          "status_porcelain": ""
+        }
+      ]
+    },
+    {
+      "name": "source_stable_during_verification",
+      "status": "PASS",
+      "actual": 54
+    }
+  ],
+  "selftests": [
+    {
+      "name": "ordinary_comments",
+      "expected_equivalent": true,
+      "actual_equivalent": true,
+      "status": "PASS"
+    },
+    {
+      "name": "literal_comment_markers",
+      "expected_equivalent": true,
+      "actual_equivalent": true,
+      "status": "PASS"
+    },
+    {
+      "name": "phase2_identifier_splice",
+      "expected_equivalent": true,
+      "actual_equivalent": true,
+      "status": "PASS"
+    },
+    {
+      "name": "pp_number_maximal_munch",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "punctuator_maximal_munch",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "function_macro_adjacency",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "directive_boundary",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "angle_header_payload",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "stringification_gap",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "multiline_directive_comment_fail_closed",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "unterminated_comment_fail_closed",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    },
+    {
+      "name": "literal_payload_change",
+      "expected_equivalent": false,
+      "actual_equivalent": false,
+      "status": "PASS"
+    }
+  ],
+  "files": [
+    {
+      "path": "CM7/ApplicationV3/Core/app_messages.c",
+      "changed": true,
+      "before_sha256": "27de4c7a6bca99d4fca3487fc71e9923d2be1d80a594f016cf3dce749c5634c7",
+      "after_sha256": "92cdd65f53dedc10fc3faf8baa7fa1427f9fb0f76f7c5a1b9cb7f42d2d951044",
+      "tokens_equal": true,
+      "token_count": 851,
+      "before_token_sha256": "4dd55f0c72f079a996fd764dfc1e9b2a859f56fe7233f5fdee3450be9b04bd5d",
+      "after_token_sha256": "4dd55f0c72f079a996fd764dfc1e9b2a859f56fe7233f5fdee3450be9b04bd5d",
+      "preprocessing_directives_equal": true,
+      "directive_count": 8,
+      "before_directive_sha256": "7b5073603dee78b679446561bd1beaa103d378c3a46351bc782f6bddaac0039f",
+      "after_directive_sha256": "7b5073603dee78b679446561bd1beaa103d378c3a46351bc782f6bddaac0039f",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "27b209ead2d329d72d9b00a7e48ca82518dd5be08d8713e83abcfd40f5066abb",
+      "after_gap_sha256": "27b209ead2d329d72d9b00a7e48ca82518dd5be08d8713e83abcfd40f5066abb",
+      "before_comments": {
+        "line": 21
+      },
+      "after_comments": {
+        "line": 26
+      },
+      "before_comment_characters": 523,
+      "after_comment_characters": 668,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 183,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 188,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Core/app_messages.h",
+      "changed": true,
+      "before_sha256": "85c821d965e2337471f5d77bcac73ae616d1747b38745a728f42cb5c3104b01a",
+      "after_sha256": "9f2e218922b409943d75ea5165d71105115521d98af6e44c9f24e03c67d2bd27",
+      "tokens_equal": true,
+      "token_count": 144,
+      "before_token_sha256": "35113c196165e461f74149bf053bce3320d6ac5ecf5acbcf15adc0408a0fd81d",
+      "after_token_sha256": "35113c196165e461f74149bf053bce3320d6ac5ecf5acbcf15adc0408a0fd81d",
+      "preprocessing_directives_equal": true,
+      "directive_count": 6,
+      "before_directive_sha256": "2d3826b97e7436f94e2f283b7f867842b8a7f778d3291b6eee1dc1968e435b96",
+      "after_directive_sha256": "2d3826b97e7436f94e2f283b7f867842b8a7f778d3291b6eee1dc1968e435b96",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "5d717cf43f4647206def60735c0322862d7b3b5be658c6c01eef927fc765e8ea",
+      "after_gap_sha256": "5d717cf43f4647206def60735c0322862d7b3b5be658c6c01eef927fc765e8ea",
+      "before_comments": {
+        "line": 20
+      },
+      "after_comments": {
+        "line": 21
+      },
+      "before_comment_characters": 439,
+      "after_comment_characters": 475,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 82,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 83,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Core/app_services.c",
+      "changed": true,
+      "before_sha256": "657f978be09a8139056477f32198a79e9050d514d538786be9d043e78d2f2e51",
+      "after_sha256": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+      "tokens_equal": true,
+      "token_count": 1097,
+      "before_token_sha256": "0ba4d8cee9ea3451f28605a5be431c1dc91fe452228b69c2fe838cf043ca5858",
+      "after_token_sha256": "0ba4d8cee9ea3451f28605a5be431c1dc91fe452228b69c2fe838cf043ca5858",
+      "preprocessing_directives_equal": true,
+      "directive_count": 11,
+      "before_directive_sha256": "979f6aeec376a4fbdcba60911f81f82f339abd8aaaf2200ff9bf2e557fbdddac",
+      "after_directive_sha256": "979f6aeec376a4fbdcba60911f81f82f339abd8aaaf2200ff9bf2e557fbdddac",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "45a269109d0238683e586a67d27e0b54f302526f3338afc99652ae7c21527d7c",
+      "after_gap_sha256": "45a269109d0238683e586a67d27e0b54f302526f3338afc99652ae7c21527d7c",
+      "before_comments": {
+        "line": 41
+      },
+      "after_comments": {
+        "line": 42
+      },
+      "before_comment_characters": 961,
+      "after_comment_characters": 998,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 287,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 288,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/queue_pool.c",
+      "changed": true,
+      "before_sha256": "1384e121d1b2c56cc25e1057ee44ffeadd00517cd3fb5d22c6e45c6c1a3f3a54",
+      "after_sha256": "5e9fc1aec272b07506e4908fa4f479de29e2e32d02286492d5658ae915ff8961",
+      "tokens_equal": true,
+      "token_count": 1472,
+      "before_token_sha256": "7254b9f597b5e4a0a1895aa20d9f79f888bb28e18e49d93ad2cde741a5a9acf9",
+      "after_token_sha256": "7254b9f597b5e4a0a1895aa20d9f79f888bb28e18e49d93ad2cde741a5a9acf9",
+      "preprocessing_directives_equal": true,
+      "directive_count": 8,
+      "before_directive_sha256": "9b8aa903a465029f342bffac167831ee90746027dcf0a8a121c5a63381162182",
+      "after_directive_sha256": "9b8aa903a465029f342bffac167831ee90746027dcf0a8a121c5a63381162182",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "02e3feaa285aabd3ee256c29c6a2cdd3b38ce18e299e4f4507d974f1f1e0e0a0",
+      "after_gap_sha256": "02e3feaa285aabd3ee256c29c6a2cdd3b38ce18e299e4f4507d974f1f1e0e0a0",
+      "before_comments": {
+        "line": 54
+      },
+      "after_comments": {
+        "line": 54
+      },
+      "before_comment_characters": 1175,
+      "after_comment_characters": 1183,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 344,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 344,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/service_mailbox.c",
+      "changed": true,
+      "before_sha256": "f30ab9ed470955850a96f5c17cdf7e40ec4d8527a0d0608c18d4783a71013c33",
+      "after_sha256": "e9f15b56da1c06ba67df609e52dbdabddea087ec0be475ea2203e314b1176ba2",
+      "tokens_equal": true,
+      "token_count": 1608,
+      "before_token_sha256": "03f0064efbb72e8fb2c920159318460ac63f56846079000b8e542ddaf38dcaf4",
+      "after_token_sha256": "03f0064efbb72e8fb2c920159318460ac63f56846079000b8e542ddaf38dcaf4",
+      "preprocessing_directives_equal": true,
+      "directive_count": 6,
+      "before_directive_sha256": "a7e5afa8180155381ebc92788c043013412ddd6590542e01aee58ce9e6ca8d00",
+      "after_directive_sha256": "a7e5afa8180155381ebc92788c043013412ddd6590542e01aee58ce9e6ca8d00",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "61efe67fb56f42c35efb59acbdf9032c3848fb07881d2610283fd02ad7dcd284",
+      "after_gap_sha256": "61efe67fb56f42c35efb59acbdf9032c3848fb07881d2610283fd02ad7dcd284",
+      "before_comments": {
+        "line": 16
+      },
+      "after_comments": {
+        "line": 29
+      },
+      "before_comment_characters": 467,
+      "after_comment_characters": 812,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 282,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 286,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [
+        {
+          "symbol": "configASSERT",
+          "physical_line": 79,
+          "in_directive": false
+        },
+        {
+          "symbol": "configASSERT",
+          "physical_line": 82,
+          "in_directive": false
+        },
+        {
+          "symbol": "configASSERT",
+          "physical_line": 146,
+          "in_directive": false
+        }
+      ],
+      "after_diagnostics": [
+        {
+          "symbol": "configASSERT",
+          "physical_line": 79,
+          "in_directive": false
+        },
+        {
+          "symbol": "configASSERT",
+          "physical_line": 82,
+          "in_directive": false
+        },
+        {
+          "symbol": "configASSERT",
+          "physical_line": 146,
+          "in_directive": false
+        }
+      ],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/service_mailbox.h",
+      "changed": true,
+      "before_sha256": "4e082f96450343d7346ab374f21bd499af6508888d7712e62dba0e7277a00bb9",
+      "after_sha256": "a6fdfc04b9f9c2f3ed56e4cbade26ecfd6b313050c8d589639782256b3c4edca",
+      "tokens_equal": true,
+      "token_count": 283,
+      "before_token_sha256": "7d306689294f65189b3d250390ea34d85f9538724f498b94c463b82a500f38bc",
+      "after_token_sha256": "7d306689294f65189b3d250390ea34d85f9538724f498b94c463b82a500f38bc",
+      "preprocessing_directives_equal": true,
+      "directive_count": 9,
+      "before_directive_sha256": "239b177ab87a914c2c895785fe0864930d2e8656dfded6d4ffc42dbed7262afb",
+      "after_directive_sha256": "239b177ab87a914c2c895785fe0864930d2e8656dfded6d4ffc42dbed7262afb",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "c6a76e11ae73823cce4f57b45d3292e1296481b1eca9109e7e71a6e73131e684",
+      "after_gap_sha256": "c6a76e11ae73823cce4f57b45d3292e1296481b1eca9109e7e71a6e73131e684",
+      "before_comments": {
+        "line": 35
+      },
+      "after_comments": {
+        "line": 40
+      },
+      "before_comment_characters": 884,
+      "after_comment_characters": 983,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 102,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 102,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Camera/camera_service.c",
+      "changed": true,
+      "before_sha256": "b55995865ef280eafdd4d381594ec88a3fc02f16e326b9430717a9c4f1a04509",
+      "after_sha256": "203b50e8a49c51f668b43c179874e39e3923deab9efeab757cc3392982356e52",
+      "tokens_equal": true,
+      "token_count": 3226,
+      "before_token_sha256": "af24d14c920aa5d03303f397f1f0bca74e515c2e2674a3463aa6a865757dcdd6",
+      "after_token_sha256": "af24d14c920aa5d03303f397f1f0bca74e515c2e2674a3463aa6a865757dcdd6",
+      "preprocessing_directives_equal": true,
+      "directive_count": 12,
+      "before_directive_sha256": "b6fbbec1da5d9081d260dfc256bd654045901ed95f3dd1190c741670ba48a8a7",
+      "after_directive_sha256": "b6fbbec1da5d9081d260dfc256bd654045901ed95f3dd1190c741670ba48a8a7",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "020928c5b82a4f0f4d4dd4f9ae50b945cbb1fd7ef428427feb68fc71ab8c6370",
+      "after_gap_sha256": "020928c5b82a4f0f4d4dd4f9ae50b945cbb1fd7ef428427feb68fc71ab8c6370",
+      "before_comments": {
+        "line": 79
+      },
+      "after_comments": {
+        "line": 83
+      },
+      "before_comment_characters": 2048,
+      "after_comment_characters": 2183,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 675,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 679,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_frames.c",
+      "changed": true,
+      "before_sha256": "32e6a3b911447357aed462b2122f8624be6aa1335affda7d826c2492e2697a37",
+      "after_sha256": "7eee88116cd8286ba3cb60b183c66d3b8d1652bda75db29340d2babe38bfcb2a",
+      "tokens_equal": true,
+      "token_count": 1638,
+      "before_token_sha256": "e0593309ac51e39e0b1ffbe261833ba760b584920297d33a56647e52aa4b33b6",
+      "after_token_sha256": "e0593309ac51e39e0b1ffbe261833ba760b584920297d33a56647e52aa4b33b6",
+      "preprocessing_directives_equal": true,
+      "directive_count": 10,
+      "before_directive_sha256": "8c1ada0082ac21b36d7d3f6f25cfa95aea4ccebff5a9a9847117a8e572f9685f",
+      "after_directive_sha256": "8c1ada0082ac21b36d7d3f6f25cfa95aea4ccebff5a9a9847117a8e572f9685f",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "684a67893447a550d5f77822b6f676b39daf2d85abfa3d09d10818494e170a6e",
+      "after_gap_sha256": "684a67893447a550d5f77822b6f676b39daf2d85abfa3d09d10818494e170a6e",
+      "before_comments": {
+        "line": 11
+      },
+      "after_comments": {
+        "line": 62
+      },
+      "before_comment_characters": 366,
+      "after_comment_characters": 1652,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 342,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 382,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_frames.h",
+      "changed": true,
+      "before_sha256": "5c3427103cc2ccfc55d59d13073f62c8fe6467cc313e9da185f8ed7d762b92f4",
+      "after_sha256": "fcdaf366a39b52988c63511bec0bea2388d267976543411ceb0763ad55f33eaf",
+      "tokens_equal": true,
+      "token_count": 139,
+      "before_token_sha256": "f95ac87403bc40467986dc4ec04406ec7cf44817788d9b585fa684f57ee9d453",
+      "after_token_sha256": "f95ac87403bc40467986dc4ec04406ec7cf44817788d9b585fa684f57ee9d453",
+      "preprocessing_directives_equal": true,
+      "directive_count": 7,
+      "before_directive_sha256": "3186bf7a54c9c0454a4a94f779a59bfd11eafd8584596586cd146abeac2acf69",
+      "after_directive_sha256": "3186bf7a54c9c0454a4a94f779a59bfd11eafd8584596586cd146abeac2acf69",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "5d4e85cc6b4d6c85f260939e83657db27a6bacf836b016a664bb24b5092ca49f",
+      "after_gap_sha256": "5d4e85cc6b4d6c85f260939e83657db27a6bacf836b016a664bb24b5092ca49f",
+      "before_comments": {
+        "line": 22
+      },
+      "after_comments": {
+        "line": 25
+      },
+      "before_comment_characters": 776,
+      "after_comment_characters": 852,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 59,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 62,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_service.c",
+      "changed": true,
+      "before_sha256": "6629db2a04fca7b2564b3542dd7a6c465ae63abb9c2d2b6646de209b75e77350",
+      "after_sha256": "e7645f870e58591f5b34464e1c6009e917d6f36a20e173fa7f6873db6140f2fe",
+      "tokens_equal": true,
+      "token_count": 4339,
+      "before_token_sha256": "9d7219dc8e2337a0e72154f963e0d946d86e30abdede105191781ccc7854373a",
+      "after_token_sha256": "9d7219dc8e2337a0e72154f963e0d946d86e30abdede105191781ccc7854373a",
+      "preprocessing_directives_equal": true,
+      "directive_count": 26,
+      "before_directive_sha256": "c4c1833c310a2b20fb7323607fc45ec2925aceefa5b33a27067de799c2a5bd24",
+      "after_directive_sha256": "c4c1833c310a2b20fb7323607fc45ec2925aceefa5b33a27067de799c2a5bd24",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "e6db7d42e23be45f37c85930209935b89e95b1cd1e28535623091bcf75b54f8e",
+      "after_gap_sha256": "e6db7d42e23be45f37c85930209935b89e95b1cd1e28535623091bcf75b54f8e",
+      "before_comments": {
+        "line": 40
+      },
+      "after_comments": {
+        "line": 108
+      },
+      "before_comment_characters": 1133,
+      "after_comment_characters": 3122,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 776,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 844,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 4,
+      "after_line_splices": 4,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_service.h",
+      "changed": true,
+      "before_sha256": "a4f34e0a09a78091b3037670125be2704eb47691f788a21448a4f76b6dafc62a",
+      "after_sha256": "db832930870aacf2f9b3809f8db81aef0c52821b9e07d8056972b8533090ac0b",
+      "tokens_equal": true,
+      "token_count": 266,
+      "before_token_sha256": "92cbdb48e3d326a498775ad4e3468f7ae819668fac5e458a33aa072431bdc688",
+      "after_token_sha256": "92cbdb48e3d326a498775ad4e3468f7ae819668fac5e458a33aa072431bdc688",
+      "preprocessing_directives_equal": true,
+      "directive_count": 12,
+      "before_directive_sha256": "43da49796427656d7715049beb1f5e907a22f9852bf7ab4a4f9b587198872e13",
+      "after_directive_sha256": "43da49796427656d7715049beb1f5e907a22f9852bf7ab4a4f9b587198872e13",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "ddbdccb4e23e854ed35e0ce6daa41ecea9854f2cad2283aef2e66ae10a9a68e3",
+      "after_gap_sha256": "ddbdccb4e23e854ed35e0ce6daa41ecea9854f2cad2283aef2e66ae10a9a68e3",
+      "before_comments": {
+        "line": 64
+      },
+      "after_comments": {
+        "line": 66
+      },
+      "before_comment_characters": 1903,
+      "after_comment_characters": 1970,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 118,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 120,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Tasks/service_tasks.c",
+      "changed": true,
+      "before_sha256": "fe7f578902b23e5a80225fae126abe1727475d9aadbc543c6736a83d23898c05",
+      "after_sha256": "66b7ba6593aebcb2388147f41f66ce86cbb8e366012ba5b841464c8c7bc4973f",
+      "tokens_equal": true,
+      "token_count": 2509,
+      "before_token_sha256": "bc9f27fbece12db209a7c6e05dc8985b7b0b28a6ff22d051265720dabd9b1bf6",
+      "after_token_sha256": "bc9f27fbece12db209a7c6e05dc8985b7b0b28a6ff22d051265720dabd9b1bf6",
+      "preprocessing_directives_equal": true,
+      "directive_count": 28,
+      "before_directive_sha256": "69b2b73c2f9a0282ee472c63176cd32df775a7f67e12ed837ebe2e08671f1335",
+      "after_directive_sha256": "69b2b73c2f9a0282ee472c63176cd32df775a7f67e12ed837ebe2e08671f1335",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "8437cdf178a319c346cfedec83f4eddae4c5d9dbaff0577244c996529f898427",
+      "after_gap_sha256": "8437cdf178a319c346cfedec83f4eddae4c5d9dbaff0577244c996529f898427",
+      "before_comments": {
+        "line": 66
+      },
+      "after_comments": {
+        "line": 67
+      },
+      "before_comment_characters": 1596,
+      "after_comment_characters": 1599,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 581,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 581,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [
+        {
+          "symbol": "configASSERT",
+          "physical_line": 63,
+          "in_directive": false
+        },
+        {
+          "symbol": "configASSERT",
+          "physical_line": 505,
+          "in_directive": false
+        },
+        {
+          "symbol": "configASSERT",
+          "physical_line": 535,
+          "in_directive": false
+        }
+      ],
+      "after_diagnostics": [
+        {
+          "symbol": "configASSERT",
+          "physical_line": 63,
+          "in_directive": false
+        },
+        {
+          "symbol": "configASSERT",
+          "physical_line": 505,
+          "in_directive": false
+        },
+        {
+          "symbol": "configASSERT",
+          "physical_line": 535,
+          "in_directive": false
+        }
+      ],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Tasks/supervisor.h",
+      "changed": true,
+      "before_sha256": "9ca3346dcdd6c2ad0b39bc47403097322971c0b48eb44f3779a81edbf1c3f00d",
+      "after_sha256": "726754462eaf985106ac74c1652b031d51b027d0fdcf7ff0d639b5d6f86f52ec",
+      "tokens_equal": true,
+      "token_count": 104,
+      "before_token_sha256": "0fe86960363e016120071be71205202a40ca06c476695849ed3bb6c4ca9f9b5d",
+      "after_token_sha256": "0fe86960363e016120071be71205202a40ca06c476695849ed3bb6c4ca9f9b5d",
+      "preprocessing_directives_equal": true,
+      "directive_count": 8,
+      "before_directive_sha256": "d4745d02adae2ba4792c08564e89920c53d3405f9ad463c9372162c4c8965888",
+      "after_directive_sha256": "d4745d02adae2ba4792c08564e89920c53d3405f9ad463c9372162c4c8965888",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "56a902ee231d6baeacc8f934cfb78437969830a6dce61d9b3745962308ef91d0",
+      "after_gap_sha256": "56a902ee231d6baeacc8f934cfb78437969830a6dce61d9b3745962308ef91d0",
+      "before_comments": {
+        "line": 21
+      },
+      "after_comments": {
+        "line": 21
+      },
+      "before_comment_characters": 457,
+      "after_comment_characters": 457,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 53,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 53,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/Core/Src/main.c",
+      "changed": true,
+      "before_sha256": "76d6f2598f9d6e3a0651376bbd135a897c00971ee6d118f28a20219409a3f251",
+      "after_sha256": "1d2ec8e6e5c3ee204f3c571e0e05f8983d4472af936965273d6ae41d5d2e8b24",
+      "tokens_equal": true,
+      "token_count": 837,
+      "before_token_sha256": "b8250d207f1cc7c338afb2bfdbc2ec18a8ef157b3854abd0a3abca793e717223",
+      "after_token_sha256": "b8250d207f1cc7c338afb2bfdbc2ec18a8ef157b3854abd0a3abca793e717223",
+      "preprocessing_directives_equal": true,
+      "directive_count": 18,
+      "before_directive_sha256": "03a0cbc6858d16238ed454d0f5463b814b626e79860ab7f08cd430413e13b4b4",
+      "after_directive_sha256": "03a0cbc6858d16238ed454d0f5463b814b626e79860ab7f08cd430413e13b4b4",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "2a15cffe8570e59961597aac5ee407093c235df48847c4690efc15cc8720bb54",
+      "after_gap_sha256": "2a15cffe8570e59961597aac5ee407093c235df48847c4690efc15cc8720bb54",
+      "before_comments": {
+        "block": 82,
+        "line": 15
+      },
+      "after_comments": {
+        "block": 81,
+        "line": 16
+      },
+      "before_comment_characters": 4781,
+      "after_comment_characters": 4749,
+      "before_encoding": "gb18030",
+      "after_encoding": "gb18030",
+      "before_eol": {
+        "crlf": 362,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 362,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_http.c",
+      "changed": true,
+      "before_sha256": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8",
+      "after_sha256": "5e9dbc5be9d9dc3a7b21447d8598faea7b29ea7514b3f2bebf789d1c19467844",
+      "tokens_equal": true,
+      "token_count": 2517,
+      "before_token_sha256": "044da1a9c559f59b083984af69a9fd424e8c54b4128b57df49d9f9f5d6b0b27d",
+      "after_token_sha256": "044da1a9c559f59b083984af69a9fd424e8c54b4128b57df49d9f9f5d6b0b27d",
+      "preprocessing_directives_equal": true,
+      "directive_count": 13,
+      "before_directive_sha256": "282be2ec07142e9f4ea1c53c8d61d52808afa4008142f7235533a494b0e7652d",
+      "after_directive_sha256": "282be2ec07142e9f4ea1c53c8d61d52808afa4008142f7235533a494b0e7652d",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "16e81f29b5eeb9e0be70706f5b406fa266a4520b60d3cb34a40335dc31c989bc",
+      "after_gap_sha256": "16e81f29b5eeb9e0be70706f5b406fa266a4520b60d3cb34a40335dc31c989bc",
+      "before_comments": {
+        "line": 9
+      },
+      "after_comments": {
+        "line": 42
+      },
+      "before_comment_characters": 263,
+      "after_comment_characters": 1148,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 444,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 477,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_http.h",
+      "changed": true,
+      "before_sha256": "b9a06e733b3d8bf05a7c35c989f19f04144d0af8d293e6fd8122f4f67f3410c3",
+      "after_sha256": "db312624e941025e0fc67d431117b8b415f1589129a6437ced69b50bedff47e0",
+      "tokens_equal": true,
+      "token_count": 163,
+      "before_token_sha256": "802e337c39e1612bdf0d9251c2810bb2f48ef67b747da6b4745325fbe1ce9583",
+      "after_token_sha256": "802e337c39e1612bdf0d9251c2810bb2f48ef67b747da6b4745325fbe1ce9583",
+      "preprocessing_directives_equal": true,
+      "directive_count": 8,
+      "before_directive_sha256": "ee920f738e62bf3890c17c23a6711e6c4df6585946bb5decdc794e74a3131dfa",
+      "after_directive_sha256": "ee920f738e62bf3890c17c23a6711e6c4df6585946bb5decdc794e74a3131dfa",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "7e4a5783a3065ac5e58e34d71c357646c0d1632dcd0a505ad8c9441e820fb0de",
+      "after_gap_sha256": "7e4a5783a3065ac5e58e34d71c357646c0d1632dcd0a505ad8c9441e820fb0de",
+      "before_comments": {
+        "line": 13
+      },
+      "after_comments": {
+        "line": 30
+      },
+      "before_comment_characters": 453,
+      "after_comment_characters": 659,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 71,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 71,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_jpeg_copy.c",
+      "changed": true,
+      "before_sha256": "381e0dce23af915d06ae4b865e545cd314a56afd769320ac555ba14e8e527589",
+      "after_sha256": "e881721a41ec97c35e2db7e7c06c18c145e2a873994cf93650b7db87d7b018c5",
+      "tokens_equal": true,
+      "token_count": 530,
+      "before_token_sha256": "53a79522d525f6a97f23c5e14397510855be001596de066f2a86f68203355971",
+      "after_token_sha256": "53a79522d525f6a97f23c5e14397510855be001596de066f2a86f68203355971",
+      "preprocessing_directives_equal": true,
+      "directive_count": 3,
+      "before_directive_sha256": "3a61344ea2fcb47ca7e9d2eeff35287bf7e4b6442b94f709aca63864a731fe47",
+      "after_directive_sha256": "3a61344ea2fcb47ca7e9d2eeff35287bf7e4b6442b94f709aca63864a731fe47",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "55cc234521b98134c655c4cd44ac5111667a8080b70eda16c6c1c80343d29cc4",
+      "after_gap_sha256": "55cc234521b98134c655c4cd44ac5111667a8080b70eda16c6c1c80343d29cc4",
+      "before_comments": {},
+      "after_comments": {
+        "line": 10
+      },
+      "before_comment_characters": 0,
+      "after_comment_characters": 272,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 67,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 77,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_jpeg_copy.h",
+      "changed": true,
+      "before_sha256": "49e35fa9e72caadc8ea6123f1651cb2d66c07e0f1dcbe6f1f92b3bd4c81e486f",
+      "after_sha256": "08fe8dfb0c264fdc245149ecfa7405f9271c2ea5afca1141cc26c87fcf1cde11",
+      "tokens_equal": true,
+      "token_count": 73,
+      "before_token_sha256": "296e7281122401584561589d017ec99709bbc99ae9c139c2ce93ba1c5624cbc7",
+      "after_token_sha256": "296e7281122401584561589d017ec99709bbc99ae9c139c2ce93ba1c5624cbc7",
+      "preprocessing_directives_equal": true,
+      "directive_count": 5,
+      "before_directive_sha256": "f7c9a84959dafd57d81284552e7109a095a181bd8e3d7b8c554d82cb573d611e",
+      "after_directive_sha256": "f7c9a84959dafd57d81284552e7109a095a181bd8e3d7b8c554d82cb573d611e",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "bbd2e0dca57e8f26456997b39ae389681b934e52c2e7b1ff359ae83fccb6e188",
+      "after_gap_sha256": "bbd2e0dca57e8f26456997b39ae389681b934e52c2e7b1ff359ae83fccb6e188",
+      "before_comments": {
+        "line": 8
+      },
+      "after_comments": {
+        "line": 8
+      },
+      "before_comment_characters": 263,
+      "after_comment_characters": 261,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 28,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 28,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_mjpeg.c",
+      "changed": true,
+      "before_sha256": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+      "after_sha256": "345910c3762297032204d4883edf8490276532ebdb6b5c96625c6a253eb52c81",
+      "tokens_equal": true,
+      "token_count": 1103,
+      "before_token_sha256": "9dc361327ab9e0a5196c81a5772dcb664eb7ed5a64022827ca9f814087904d4f",
+      "after_token_sha256": "9dc361327ab9e0a5196c81a5772dcb664eb7ed5a64022827ca9f814087904d4f",
+      "preprocessing_directives_equal": true,
+      "directive_count": 3,
+      "before_directive_sha256": "c54f8ba90846f0748c7f0ac843b17d279f202fbe17b36829aa9a64a4a2142272",
+      "after_directive_sha256": "c54f8ba90846f0748c7f0ac843b17d279f202fbe17b36829aa9a64a4a2142272",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "b3631a8fad9f7fe321fd24d4bb5179c797739437adb1f54d4da2eed086c1c847",
+      "after_gap_sha256": "b3631a8fad9f7fe321fd24d4bb5179c797739437adb1f54d4da2eed086c1c847",
+      "before_comments": {
+        "line": 5
+      },
+      "after_comments": {
+        "line": 25
+      },
+      "before_comment_characters": 163,
+      "after_comment_characters": 657,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 209,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 229,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_mjpeg.h",
+      "changed": true,
+      "before_sha256": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+      "after_sha256": "970ca403e3eecec3c68ed39a33c7277222e6ffd0987a2d871de791b18ea245b3",
+      "tokens_equal": true,
+      "token_count": 294,
+      "before_token_sha256": "bb345e9e822c94c6fd60e64e497f2baadfe18b6413a11739d5b007fc0dbd9613",
+      "after_token_sha256": "bb345e9e822c94c6fd60e64e497f2baadfe18b6413a11739d5b007fc0dbd9613",
+      "preprocessing_directives_equal": true,
+      "directive_count": 4,
+      "before_directive_sha256": "f121d213c945afea0bac4b7786fd73f79bf69f84a7de7d81b49a24f4c6c02817",
+      "after_directive_sha256": "f121d213c945afea0bac4b7786fd73f79bf69f84a7de7d81b49a24f4c6c02817",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "686d440b610169eb3d6d664b60732e5631aaea54b2df51ed47209c415f94e45e",
+      "after_gap_sha256": "686d440b610169eb3d6d664b60732e5631aaea54b2df51ed47209c415f94e45e",
+      "before_comments": {
+        "line": 19
+      },
+      "after_comments": {
+        "line": 44
+      },
+      "before_comment_characters": 466,
+      "after_comment_characters": 903,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 116,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 116,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_udp_video.c",
+      "changed": true,
+      "before_sha256": "bd2d58cc00ee244c67edae11309f239fbcca9b01f46c0135cc8bcd6ee284c3af",
+      "after_sha256": "88cc96fc62289025aa4a82d663246ed2899efcab9c0cc6a39cd5e827823d9e61",
+      "tokens_equal": true,
+      "token_count": 1428,
+      "before_token_sha256": "0d17031f34282c07ec66435fba9a5dc289be190ff6d6019c84bba1e79fa102d7",
+      "after_token_sha256": "0d17031f34282c07ec66435fba9a5dc289be190ff6d6019c84bba1e79fa102d7",
+      "preprocessing_directives_equal": true,
+      "directive_count": 13,
+      "before_directive_sha256": "e94f75f502caed5f573eb601b72f6be0c5edf6079c9505f45941d5ded349c687",
+      "after_directive_sha256": "e94f75f502caed5f573eb601b72f6be0c5edf6079c9505f45941d5ded349c687",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "e34e3c892460085a915e2110423b8ad3c6b8056a485f82526eeef25fcf605059",
+      "after_gap_sha256": "e34e3c892460085a915e2110423b8ad3c6b8056a485f82526eeef25fcf605059",
+      "before_comments": {
+        "line": 6
+      },
+      "after_comments": {
+        "line": 34
+      },
+      "before_comment_characters": 213,
+      "after_comment_characters": 921,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 309,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 337,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_udp_video.h",
+      "changed": true,
+      "before_sha256": "22fdfb70feae3eec7c890ff3852690fb72b80176698c0949a1ae633f9dbc51d1",
+      "after_sha256": "5017c64d0162d5fde526e8ac8b22abfbc46f3d614ae01361f06e4296756198c8",
+      "tokens_equal": true,
+      "token_count": 222,
+      "before_token_sha256": "9e3890a299ae37c2e4bf31027ff28bbfafad0110bab4cf9a265bac533cf1e125",
+      "after_token_sha256": "9e3890a299ae37c2e4bf31027ff28bbfafad0110bab4cf9a265bac533cf1e125",
+      "preprocessing_directives_equal": true,
+      "directive_count": 11,
+      "before_directive_sha256": "2b91046487180b22c2eda10ac81ff3b64bf4077ebc87c01aa160991a3dde374b",
+      "after_directive_sha256": "2b91046487180b22c2eda10ac81ff3b64bf4077ebc87c01aa160991a3dde374b",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "fcf2ad937c0333dc6e8a31a2ce464ee55068b64b5143b9e587f9a3acf9da0eea",
+      "after_gap_sha256": "fcf2ad937c0333dc6e8a31a2ce464ee55068b64b5143b9e587f9a3acf9da0eea",
+      "before_comments": {
+        "line": 29
+      },
+      "after_comments": {
+        "line": 33
+      },
+      "before_comment_characters": 696,
+      "after_comment_characters": 811,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 4,
+        "lf_only": 70,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 8,
+        "lf_only": 70,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Common/Inc/runtime_event.h",
+      "changed": true,
+      "before_sha256": "86c6241189db226ab88e4092939f0b26ba3f63b6c08e21f195a0ce34d37d3a5f",
+      "after_sha256": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979",
+      "tokens_equal": true,
+      "token_count": 154,
+      "before_token_sha256": "fcd0e8db3f1e9707249fa34a347b3b1c3eff0651ec8a0c0eb6887e08b3eef87e",
+      "after_token_sha256": "fcd0e8db3f1e9707249fa34a347b3b1c3eff0651ec8a0c0eb6887e08b3eef87e",
+      "preprocessing_directives_equal": true,
+      "directive_count": 11,
+      "before_directive_sha256": "ebd0bc9853687a8fe50b4e9c3fe230e336a9803b7c29c75b25f41c2fe19fe285",
+      "after_directive_sha256": "ebd0bc9853687a8fe50b4e9c3fe230e336a9803b7c29c75b25f41c2fe19fe285",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "38817da04aed81df3386097ee7006ea95b8a09afcceb64e323b7752b85560ff9",
+      "after_gap_sha256": "38817da04aed81df3386097ee7006ea95b8a09afcceb64e323b7752b85560ff9",
+      "before_comments": {
+        "line": 6
+      },
+      "after_comments": {
+        "line": 7
+      },
+      "before_comment_characters": 104,
+      "after_comment_characters": 129,
+      "before_encoding": "gb18030",
+      "after_encoding": "gb18030",
+      "before_eol": {
+        "crlf": 46,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 46,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/arch/bpstruct.h",
+      "changed": true,
+      "before_sha256": "6d3af1f7bbef1fb8800b805666e016771fc8fc10d435d019e111a9f733f305ed",
+      "after_sha256": "c44f8ba9a3f99a2275f6cf891df222188e542a67ddfe985f3043c5bac4aa59ff",
+      "tokens_equal": true,
+      "token_count": 8,
+      "before_token_sha256": "3bde8fc8cf91d78003f0d422cbb1fb894319544b802d7ffd6240771cce9d8b72",
+      "after_token_sha256": "3bde8fc8cf91d78003f0d422cbb1fb894319544b802d7ffd6240771cce9d8b72",
+      "preprocessing_directives_equal": true,
+      "directive_count": 1,
+      "before_directive_sha256": "d60d2fa407ffaba7004502305c6454432a5a91d5c78866abc7e99d070c3ef9c1",
+      "after_directive_sha256": "d60d2fa407ffaba7004502305c6454432a5a91d5c78866abc7e99d070c3ef9c1",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "5787047074772da3437861a01e71509aeccba682e67da3ebf27243b5adccfdaa",
+      "after_gap_sha256": "5787047074772da3437861a01e71509aeccba682e67da3ebf27243b5adccfdaa",
+      "before_comments": {
+        "line": 1
+      },
+      "after_comments": {
+        "line": 1
+      },
+      "before_comment_characters": 18,
+      "after_comment_characters": 31,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 2,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 2,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/arch/cc.h",
+      "changed": true,
+      "before_sha256": "64385a1da2c89836ee4ece2d434cf0dfe07e71011be9e8d7bf7e6b0087a4f63c",
+      "after_sha256": "fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a",
+      "tokens_equal": true,
+      "token_count": 81,
+      "before_token_sha256": "b207050cbf4b4dfd84d9972c42a50ae9db2e705e9f0c4bd9b3b756edc813b454",
+      "after_token_sha256": "b207050cbf4b4dfd84d9972c42a50ae9db2e705e9f0c4bd9b3b756edc813b454",
+      "preprocessing_directives_equal": true,
+      "directive_count": 10,
+      "before_directive_sha256": "691f01c4fa430c079fb39be93682bf5d44cf02959d8827ac0a81f8b0e1116a73",
+      "after_directive_sha256": "691f01c4fa430c079fb39be93682bf5d44cf02959d8827ac0a81f8b0e1116a73",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "d9697dba4b4c0736d2dccf2f716d4fc5e9ede676f3baa24f940050d5a7681e14",
+      "after_gap_sha256": "d9697dba4b4c0736d2dccf2f716d4fc5e9ede676f3baa24f940050d5a7681e14",
+      "before_comments": {
+        "line": 1
+      },
+      "after_comments": {
+        "line": 3
+      },
+      "before_comment_characters": 30,
+      "after_comment_characters": 84,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 15,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 17,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [
+        {
+          "symbol": "LWIP_PLATFORM_ASSERT",
+          "physical_line": 12,
+          "in_directive": true
+        },
+        {
+          "symbol": "__LINE__",
+          "physical_line": 12,
+          "in_directive": true
+        }
+      ],
+      "after_diagnostics": [
+        {
+          "symbol": "LWIP_PLATFORM_ASSERT",
+          "physical_line": 14,
+          "in_directive": true
+        },
+        {
+          "symbol": "__LINE__",
+          "physical_line": 14,
+          "in_directive": true
+        }
+      ],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/arch/epstruct.h",
+      "changed": true,
+      "before_sha256": "962c890c81ed4c2467086be787b5daa10023eac09a6d9953f25c28e7e2346f19",
+      "after_sha256": "82e486a475d7fe9c985362558e16e213e36662fa016e6de4def50207bd42a10a",
+      "tokens_equal": true,
+      "token_count": 6,
+      "before_token_sha256": "3373ec99403ba863a9fabb4e12b7cc419f963ad28257db4770306f08d8843dba",
+      "after_token_sha256": "3373ec99403ba863a9fabb4e12b7cc419f963ad28257db4770306f08d8843dba",
+      "preprocessing_directives_equal": true,
+      "directive_count": 1,
+      "before_directive_sha256": "396ae4c219e2c3de9ef24114ab8cfdc152705450c72435d1c2fb92828c4302f9",
+      "after_directive_sha256": "396ae4c219e2c3de9ef24114ab8cfdc152705450c72435d1c2fb92828c4302f9",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "e1b7188aeae9c8cf1556d77681f23109fc7ade460c82f3b04468c8f0c6a28743",
+      "after_gap_sha256": "e1b7188aeae9c8cf1556d77681f23109fc7ade460c82f3b04468c8f0c6a28743",
+      "before_comments": {},
+      "after_comments": {
+        "line": 1
+      },
+      "before_comment_characters": 0,
+      "after_comment_characters": 26,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 1,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 2,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_board.h",
+      "changed": true,
+      "before_sha256": "3e3096abf67e03d09726ae480593400137e62b8765f95482f1039eb7fddd2e89",
+      "after_sha256": "a29041bfc4aedbefb2d9848e9312de78d25eafd2c9459e3bab24aa6847c4c6d0",
+      "tokens_equal": true,
+      "token_count": 14,
+      "before_token_sha256": "523b221921cac8c35ee233a3898f8493911038f22a31b25f8679c182ee3ad966",
+      "after_token_sha256": "523b221921cac8c35ee233a3898f8493911038f22a31b25f8679c182ee3ad966",
+      "preprocessing_directives_equal": true,
+      "directive_count": 3,
+      "before_directive_sha256": "9573b0e0d87cdcfb276a0763d4493ecf59107a37d99b285bdc606b695faa54ec",
+      "after_directive_sha256": "9573b0e0d87cdcfb276a0763d4493ecf59107a37d99b285bdc606b695faa54ec",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "2f16fd102ba98ccbc9ef78ede5bd5b57598a79c52061fc2d47b14140b3e53a6f",
+      "after_gap_sha256": "2f16fd102ba98ccbc9ef78ede5bd5b57598a79c52061fc2d47b14140b3e53a6f",
+      "before_comments": {
+        "line": 3
+      },
+      "after_comments": {
+        "line": 3
+      },
+      "before_comment_characters": 102,
+      "after_comment_characters": 117,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 9,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 9,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_board_stm32h747.c",
+      "changed": true,
+      "before_sha256": "7ee21dff416eae52e98a2600b0c391228c03d81684eac914dd7d131ed3f9df4d",
+      "after_sha256": "cbc62c98c5c6be9e4e7c837d82245f212263908f6c5b5b970c9758df0282e984",
+      "tokens_equal": true,
+      "token_count": 221,
+      "before_token_sha256": "156b816351ddd113d7e049368f15b721f56d4c9d12b262f2130bc70d8b76d6a6",
+      "after_token_sha256": "156b816351ddd113d7e049368f15b721f56d4c9d12b262f2130bc70d8b76d6a6",
+      "preprocessing_directives_equal": true,
+      "directive_count": 6,
+      "before_directive_sha256": "054a26aba08049f5b7be92ce42f0101645d15fd83bb2e5a9cc8333ff1580fe6c",
+      "after_directive_sha256": "054a26aba08049f5b7be92ce42f0101645d15fd83bb2e5a9cc8333ff1580fe6c",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "d05d82cbd72923b580dab8a7411bfc96326dd1f19c2391b8b99a785c516d14e9",
+      "after_gap_sha256": "d05d82cbd72923b580dab8a7411bfc96326dd1f19c2391b8b99a785c516d14e9",
+      "before_comments": {
+        "line": 7
+      },
+      "after_comments": {
+        "line": 11
+      },
+      "before_comment_characters": 157,
+      "after_comment_characters": 262,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 55,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 59,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_dma.c",
+      "changed": true,
+      "before_sha256": "6735c8230574b7a6c5491b63f1b1a5e0078f01555fa53276ecb97ff7d2720a98",
+      "after_sha256": "b4fc1a7476d37dc914ec12ed61e9b01e7fb1e550ed784c1bbb37ddaec455f34a",
+      "tokens_equal": true,
+      "token_count": 1401,
+      "before_token_sha256": "4cb05a6c80fb419fa85a762f2fc3f869979e80e95efb983dec81ae7b20084e6b",
+      "after_token_sha256": "4cb05a6c80fb419fa85a762f2fc3f869979e80e95efb983dec81ae7b20084e6b",
+      "preprocessing_directives_equal": true,
+      "directive_count": 2,
+      "before_directive_sha256": "0fb54d8a0ff7df1a27837ed7f1d83a652bbc5c690ce3eefca1b148198f58d6fd",
+      "after_directive_sha256": "0fb54d8a0ff7df1a27837ed7f1d83a652bbc5c690ce3eefca1b148198f58d6fd",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "a507cee8bd4bd02ee239d4012bd31cba2c76f72763ec515275277596eebbe9e5",
+      "after_gap_sha256": "a507cee8bd4bd02ee239d4012bd31cba2c76f72763ec515275277596eebbe9e5",
+      "before_comments": {
+        "line": 17
+      },
+      "after_comments": {
+        "line": 34
+      },
+      "before_comment_characters": 306,
+      "after_comment_characters": 772,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 246,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 263,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_dma.h",
+      "changed": true,
+      "before_sha256": "ffe4733809d6dc01b386c84b6eccfbf98b88eceaaff45f5f19fe74b956a43885",
+      "after_sha256": "01f591273ddce80761ea4958b898536c2b342a535e33fb7116990e2df67a24c8",
+      "tokens_equal": true,
+      "token_count": 306,
+      "before_token_sha256": "9410117be53c469a6de916e10aeb99745734cb7b0cf6ae41844af3e27712db55",
+      "after_token_sha256": "9410117be53c469a6de916e10aeb99745734cb7b0cf6ae41844af3e27712db55",
+      "preprocessing_directives_equal": true,
+      "directive_count": 14,
+      "before_directive_sha256": "2b054eb4e746ff6d99bdd863d2853dfac7039843f40cc706182b1662c214966c",
+      "after_directive_sha256": "2b054eb4e746ff6d99bdd863d2853dfac7039843f40cc706182b1662c214966c",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "7a031139153f6a2aba991f9c03894d18fced0f3b52ca456f0e8bac5f0544c02b",
+      "after_gap_sha256": "7a031139153f6a2aba991f9c03894d18fced0f3b52ca456f0e8bac5f0544c02b",
+      "before_comments": {
+        "line": 32
+      },
+      "after_comments": {
+        "line": 36
+      },
+      "before_comment_characters": 583,
+      "after_comment_characters": 698,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 111,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 115,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_execution.c",
+      "changed": true,
+      "before_sha256": "8a2bc7449c7ea0d705a5be3fb67bda080565b96d9f016e2c4601b1f71fd6f280",
+      "after_sha256": "40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4",
+      "tokens_equal": true,
+      "token_count": 125,
+      "before_token_sha256": "926d1fa86124f779220b7d4fd2a62e70acdd239039d011063e44ae252fbfe9cb",
+      "after_token_sha256": "926d1fa86124f779220b7d4fd2a62e70acdd239039d011063e44ae252fbfe9cb",
+      "preprocessing_directives_equal": true,
+      "directive_count": 8,
+      "before_directive_sha256": "b0b3a99818ed53c7d1a79e6ca2dc1738b698f055a3395dbb71cbd65790f4ceb6",
+      "after_directive_sha256": "b0b3a99818ed53c7d1a79e6ca2dc1738b698f055a3395dbb71cbd65790f4ceb6",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "e433757f963d688b32e2a9e2988390ea03aff1b3bc16dc40496064b201c629d2",
+      "after_gap_sha256": "e433757f963d688b32e2a9e2988390ea03aff1b3bc16dc40496064b201c629d2",
+      "before_comments": {},
+      "after_comments": {
+        "line": 4
+      },
+      "before_comment_characters": 0,
+      "after_comment_characters": 115,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 33,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 33,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [
+        {
+          "symbol": "__LINE__",
+          "physical_line": 31,
+          "in_directive": false
+        }
+      ],
+      "after_diagnostics": [
+        {
+          "symbol": "__LINE__",
+          "physical_line": 31,
+          "in_directive": false
+        }
+      ],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_execution.h",
+      "changed": true,
+      "before_sha256": "ab7f16a4e0e89859b4540d5206133a1db669477361a4dd33a2c2480d3d0a087a",
+      "after_sha256": "cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c",
+      "tokens_equal": true,
+      "token_count": 37,
+      "before_token_sha256": "4a07ebf92e103b75a9a20fb218a08292da10b16f8f789d837b437d71a17dd2f9",
+      "after_token_sha256": "4a07ebf92e103b75a9a20fb218a08292da10b16f8f789d837b437d71a17dd2f9",
+      "preprocessing_directives_equal": true,
+      "directive_count": 3,
+      "before_directive_sha256": "a1b7d118b60b62a43e4d91dda2af505843d375ad902f3ae72af23cbb1f6b42f5",
+      "after_directive_sha256": "a1b7d118b60b62a43e4d91dda2af505843d375ad902f3ae72af23cbb1f6b42f5",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "c8a27e6087216e1c893318e94adc1335c4ade1499050e6128e8d7054b1f0bb7a",
+      "after_gap_sha256": "c8a27e6087216e1c893318e94adc1335c4ade1499050e6128e8d7054b1f0bb7a",
+      "before_comments": {
+        "line": 6
+      },
+      "after_comments": {
+        "line": 6
+      },
+      "before_comment_characters": 238,
+      "after_comment_characters": 237,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 16,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 16,
+        "lf_only": 0,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_lwip_assert.c",
+      "changed": true,
+      "before_sha256": "f666f49b4d9faf824a06c83730aab9ce5fe861cbcc1ceb885465bf4d34b75018",
+      "after_sha256": "11e003a7d5d5afa65fab16dadfc9730e82309912814e514653d8fa3024701ee5",
+      "tokens_equal": true,
+      "token_count": 43,
+      "before_token_sha256": "40267661de8174d0d48f0467bcaef3937c6447bb7f5d0f990e99895210138aa8",
+      "after_token_sha256": "40267661de8174d0d48f0467bcaef3937c6447bb7f5d0f990e99895210138aa8",
+      "preprocessing_directives_equal": true,
+      "directive_count": 2,
+      "before_directive_sha256": "cd118509fe5dc5c4b14e26bf9db7276d2ae6221e0fcc3b0380e4bf9383e7437a",
+      "after_directive_sha256": "cd118509fe5dc5c4b14e26bf9db7276d2ae6221e0fcc3b0380e4bf9383e7437a",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "4e44b6244f6f0eae1f5781b3e031222b28086bf9dc5b0d0cb7d6f76cc808b108",
+      "after_gap_sha256": "4e44b6244f6f0eae1f5781b3e031222b28086bf9dc5b0d0cb7d6f76cc808b108",
+      "before_comments": {
+        "line": 1
+      },
+      "after_comments": {
+        "line": 2
+      },
+      "before_comment_characters": 20,
+      "after_comment_characters": 46,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 11,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 12,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_lwip_time.c",
+      "changed": true,
+      "before_sha256": "b08ba49acbd13eac24d482c3b51c02259d86d2aa9b5b195c5f15752e23e86909",
+      "after_sha256": "04062cba4afc887217231494ffb774fa07ca003195b35c8ece1065aa77de5916",
+      "tokens_equal": true,
+      "token_count": 18,
+      "before_token_sha256": "42bea61c5ab044f200b0f71ab7a7798bdde79bd359fa2b90c755c20189be1bc0",
+      "after_token_sha256": "42bea61c5ab044f200b0f71ab7a7798bdde79bd359fa2b90c755c20189be1bc0",
+      "preprocessing_directives_equal": true,
+      "directive_count": 2,
+      "before_directive_sha256": "972b021cf6ee6e69a63a35a2f1b66e6bc6d694a5bc8fef83281dc14135fd2af7",
+      "after_directive_sha256": "972b021cf6ee6e69a63a35a2f1b66e6bc6d694a5bc8fef83281dc14135fd2af7",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "a467d3b97a78ce9afd1908aed8654d2d27d845c1186e3ea59ba8d2d7db560b5d",
+      "after_gap_sha256": "a467d3b97a78ce9afd1908aed8654d2d27d845c1186e3ea59ba8d2d7db560b5d",
+      "before_comments": {
+        "line": 1
+      },
+      "after_comments": {
+        "line": 2
+      },
+      "before_comment_characters": 24,
+      "after_comment_characters": 55,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 8,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 9,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_mac.c",
+      "changed": true,
+      "before_sha256": "9b9b956100d2609a8c1256dc579b1f509b0c143d03d5c65149761663bb6153c9",
+      "after_sha256": "9397c4841bc72a99fbbb6578b055dfc1061f08eb7dfb1cb004c6a485dbf63dd6",
+      "tokens_equal": true,
+      "token_count": 3012,
+      "before_token_sha256": "9e9be3f2c5dd733d2370c2f4e0496f7c56415d72d090cdd6bc03d3b00baf170f",
+      "after_token_sha256": "9e9be3f2c5dd733d2370c2f4e0496f7c56415d72d090cdd6bc03d3b00baf170f",
+      "preprocessing_directives_equal": true,
+      "directive_count": 19,
+      "before_directive_sha256": "05e0932cb9623d3bb2a1d5b6b21fbb7b85d29353e6bc3fc5962c0d3248aa0588",
+      "after_directive_sha256": "05e0932cb9623d3bb2a1d5b6b21fbb7b85d29353e6bc3fc5962c0d3248aa0588",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "13aeca91884749ec253025008140897b171af6f151da90e99a092c831a67d7bd",
+      "after_gap_sha256": "13aeca91884749ec253025008140897b171af6f151da90e99a092c831a67d7bd",
+      "before_comments": {
+        "line": 35
+      },
+      "after_comments": {
+        "line": 70
+      },
+      "before_comment_characters": 699,
+      "after_comment_characters": 1718,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 668,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 703,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 5,
+      "after_line_splices": 5,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_mac.h",
+      "changed": true,
+      "before_sha256": "41295d831c185031eecbaa80c178eece306df1bc1fdfc635f730ebaf101f811c",
+      "after_sha256": "164f9028cfba32d950006abb50ee3b6cc2a4d459e99dbba66ac8fa7870acef0e",
+      "tokens_equal": true,
+      "token_count": 279,
+      "before_token_sha256": "6f79939559725ec6b0347bb62000e5512254d72c58db9e844c03d8f7804b31ee",
+      "after_token_sha256": "6f79939559725ec6b0347bb62000e5512254d72c58db9e844c03d8f7804b31ee",
+      "preprocessing_directives_equal": true,
+      "directive_count": 5,
+      "before_directive_sha256": "8d11813f05731fe42971a2ec1e7ab43ab7952a96216691c196e31961a31a4a8c",
+      "after_directive_sha256": "8d11813f05731fe42971a2ec1e7ab43ab7952a96216691c196e31961a31a4a8c",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "28d4a52909a8ecb6a78dbf45523d24776d86101064547b36a8248f52a57438dc",
+      "after_gap_sha256": "28d4a52909a8ecb6a78dbf45523d24776d86101064547b36a8248f52a57438dc",
+      "before_comments": {
+        "line": 39
+      },
+      "after_comments": {
+        "line": 50
+      },
+      "before_comment_characters": 793,
+      "after_comment_characters": 1075,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 129,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 136,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_memory.c",
+      "changed": true,
+      "before_sha256": "b39fffeed6568a03d055d6eb72b96a91ac7842148b99d4dd91dd3137dfc1b674",
+      "after_sha256": "2e6e54aab6658fdab63ab3fdc1fe079a9ad47c683dd229d6127059169a0d2700",
+      "tokens_equal": true,
+      "token_count": 484,
+      "before_token_sha256": "b16734ef828e2cad8e8f0d3912d0b2fe8e534eb3222815390e5ef224916c0f7a",
+      "after_token_sha256": "b16734ef828e2cad8e8f0d3912d0b2fe8e534eb3222815390e5ef224916c0f7a",
+      "preprocessing_directives_equal": true,
+      "directive_count": 7,
+      "before_directive_sha256": "a9810f52ae409ac6c258711ccc0ea72820d61d6759a705f52d750dd2dc6e676a",
+      "after_directive_sha256": "a9810f52ae409ac6c258711ccc0ea72820d61d6759a705f52d750dd2dc6e676a",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "572510ee30cbf2d23bbe0b7a805a3b8d18696cf1d1080c8399fbada5af01067b",
+      "after_gap_sha256": "572510ee30cbf2d23bbe0b7a805a3b8d18696cf1d1080c8399fbada5af01067b",
+      "before_comments": {
+        "line": 7
+      },
+      "after_comments": {
+        "line": 12
+      },
+      "before_comment_characters": 191,
+      "after_comment_characters": 328,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 95,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 100,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_memory.h",
+      "changed": true,
+      "before_sha256": "9aff2d643580ea16cf0dad291448c0d8805090ae4ec4a603ca8458d0133d25c0",
+      "after_sha256": "a3cf91738385f311d06b8424ea0e437dab71b62ba8682fb8884fc0fdab4d6b40",
+      "tokens_equal": true,
+      "token_count": 41,
+      "before_token_sha256": "09b149d0ca0535a760b44fb7dd5211f13a4c889a76c3d64c06a48374dd3abe93",
+      "after_token_sha256": "09b149d0ca0535a760b44fb7dd5211f13a4c889a76c3d64c06a48374dd3abe93",
+      "preprocessing_directives_equal": true,
+      "directive_count": 6,
+      "before_directive_sha256": "3815ddfae070bd2f1f1bd9e06452dd266299f40c09ac1b42e0af9f7c66ecdbdd",
+      "after_directive_sha256": "3815ddfae070bd2f1f1bd9e06452dd266299f40c09ac1b42e0af9f7c66ecdbdd",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "068e9415168a7d93dd8cae23ee10fa0faf9752ef51700fd4e36ced3d0a9b338d",
+      "after_gap_sha256": "068e9415168a7d93dd8cae23ee10fa0faf9752ef51700fd4e36ced3d0a9b338d",
+      "before_comments": {
+        "line": 2
+      },
+      "after_comments": {
+        "line": 5
+      },
+      "before_comment_characters": 55,
+      "after_comment_characters": 159,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 14,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 17,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_netif.c",
+      "changed": true,
+      "before_sha256": "5d6560baa74ff86530be905818c1bd02f0c3d4c2ea4e7744170b5775c03334cf",
+      "after_sha256": "f722bc308213e6b80df66247d3c5088078a59d7ecfc67e1c8e2da25f2ceb23e1",
+      "tokens_equal": true,
+      "token_count": 619,
+      "before_token_sha256": "d4feb20d599d8536989596dbbefb148b02c5d2ff580a608bb3ab2dc74bdaaa0b",
+      "after_token_sha256": "d4feb20d599d8536989596dbbefb148b02c5d2ff580a608bb3ab2dc74bdaaa0b",
+      "preprocessing_directives_equal": true,
+      "directive_count": 4,
+      "before_directive_sha256": "2f1bab209cea449069a703d7cdf10ebe95d2ebd8a40cb46f1c26730e7a8371bf",
+      "after_directive_sha256": "2f1bab209cea449069a703d7cdf10ebe95d2ebd8a40cb46f1c26730e7a8371bf",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "43ba3ff11849cc177f7b2ad02c4a9a6b07b638136aa51021679eb5d9e0531081",
+      "after_gap_sha256": "43ba3ff11849cc177f7b2ad02c4a9a6b07b638136aa51021679eb5d9e0531081",
+      "before_comments": {
+        "line": 4
+      },
+      "after_comments": {
+        "line": 13
+      },
+      "before_comment_characters": 102,
+      "after_comment_characters": 389,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 129,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 138,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_netif.h",
+      "changed": true,
+      "before_sha256": "174d541c970b421d1f98555f90cf00cf5380a0e2f20180f20a7d7a2939e6c9af",
+      "after_sha256": "3dd757856fe555054daf34b18126c226cfe41f32e8a664d8a2478ade248aec4e",
+      "tokens_equal": true,
+      "token_count": 166,
+      "before_token_sha256": "020f88825709e2a435e9df9d5daf81f741f36d9cb05a0b58f47ad64adb523989",
+      "after_token_sha256": "020f88825709e2a435e9df9d5daf81f741f36d9cb05a0b58f47ad64adb523989",
+      "preprocessing_directives_equal": true,
+      "directive_count": 12,
+      "before_directive_sha256": "9d3f905317221ab4625ea556d8246e04cdda5fc67e7c3985313616c3bc5c6fa3",
+      "after_directive_sha256": "9d3f905317221ab4625ea556d8246e04cdda5fc67e7c3985313616c3bc5c6fa3",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "d0939780531a630dd00f8e2b4e6792078a9186970f9451218450684b130a3bb8",
+      "after_gap_sha256": "d0939780531a630dd00f8e2b4e6792078a9186970f9451218450684b130a3bb8",
+      "before_comments": {
+        "line": 5
+      },
+      "after_comments": {
+        "line": 8
+      },
+      "before_comment_characters": 195,
+      "after_comment_characters": 295,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 45,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 48,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_network.c",
+      "changed": true,
+      "before_sha256": "27eb3f6938eb11f284c3a898d388db0fdfcd7d146781898a439dbc92d57d5f53",
+      "after_sha256": "a2313042ebf69c97eb91da30a21a75eacb19ce1868e91fe05ec37a50a10bf905",
+      "tokens_equal": true,
+      "token_count": 2109,
+      "before_token_sha256": "d29f740e906d6905ab97f82301c4946a756a377fd9db484885123bf01248445c",
+      "after_token_sha256": "d29f740e906d6905ab97f82301c4946a756a377fd9db484885123bf01248445c",
+      "preprocessing_directives_equal": true,
+      "directive_count": 31,
+      "before_directive_sha256": "87e10bf5e60755e4918faea343e21a3881338bde0f255744897c89bb2043595d",
+      "after_directive_sha256": "87e10bf5e60755e4918faea343e21a3881338bde0f255744897c89bb2043595d",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "bcee3fe30073b802d64ac27654b4b3215618ae0a03b844d4aa70bbb91b1d14e8",
+      "after_gap_sha256": "bcee3fe30073b802d64ac27654b4b3215618ae0a03b844d4aa70bbb91b1d14e8",
+      "before_comments": {
+        "line": 8
+      },
+      "after_comments": {
+        "line": 34
+      },
+      "before_comment_characters": 276,
+      "after_comment_characters": 1007,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 387,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 413,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_network.h",
+      "changed": true,
+      "before_sha256": "730f672a44139b047ee3bd2b49cb21830bb4aa5194c7802467b3c6253aad0cd5",
+      "after_sha256": "3079d73d7d8cce88c292ddab6acb70bc38f928aa08ea7d7b4627b18fcc5b44cb",
+      "tokens_equal": true,
+      "token_count": 270,
+      "before_token_sha256": "852c4347d93bba763adf07065428c197a4d5554207f96de3243274164a51c6cb",
+      "after_token_sha256": "852c4347d93bba763adf07065428c197a4d5554207f96de3243274164a51c6cb",
+      "preprocessing_directives_equal": true,
+      "directive_count": 10,
+      "before_directive_sha256": "13b3dcc292ce197c4763ece2a9119a96970503759c3b3d6cad6f074b998092c1",
+      "after_directive_sha256": "13b3dcc292ce197c4763ece2a9119a96970503759c3b3d6cad6f074b998092c1",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "71c80e1dba02d40ccaaed1fa058c1a0f2b7cb938dfc3c041229377e5ed60cf43",
+      "after_gap_sha256": "71c80e1dba02d40ccaaed1fa058c1a0f2b7cb938dfc3c041229377e5ed60cf43",
+      "before_comments": {
+        "line": 12
+      },
+      "after_comments": {
+        "line": 23
+      },
+      "before_comment_characters": 416,
+      "after_comment_characters": 748,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 103,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 114,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_phy.c",
+      "changed": true,
+      "before_sha256": "fc6bec82f9748acf2883b886f14c92656680a48709d564840d1df2839a3e5de2",
+      "after_sha256": "b635f636801d72e38b644835f6ef3c0b8adef3bd8091e6316c244f216feef461",
+      "tokens_equal": true,
+      "token_count": 398,
+      "before_token_sha256": "155d52c1ef28a1e86abf550e47991f2690032b4eeca732283a256b0258146c95",
+      "after_token_sha256": "155d52c1ef28a1e86abf550e47991f2690032b4eeca732283a256b0258146c95",
+      "preprocessing_directives_equal": true,
+      "directive_count": 2,
+      "before_directive_sha256": "f1e5f65748ff9d7bfc609d5c08a772212df1099540acb362caef2817b6a449d5",
+      "after_directive_sha256": "f1e5f65748ff9d7bfc609d5c08a772212df1099540acb362caef2817b6a449d5",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "c6ee6a035ccf97c7e15ed46378c95f4b8e448b08230d54e2be783394c3a036ea",
+      "after_gap_sha256": "c6ee6a035ccf97c7e15ed46378c95f4b8e448b08230d54e2be783394c3a036ea",
+      "before_comments": {
+        "line": 10
+      },
+      "after_comments": {
+        "line": 15
+      },
+      "before_comment_characters": 163,
+      "after_comment_characters": 290,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 76,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 81,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_phy.h",
+      "changed": true,
+      "before_sha256": "917353010eb1f6c7bcedf123f258af600d0604379e1c8abc52864b588e4e76c3",
+      "after_sha256": "f414b13fb392ddc0dba6760a1eece852f0c4e79297f3c61b6c79b4c7e5a8d0a9",
+      "tokens_equal": true,
+      "token_count": 161,
+      "before_token_sha256": "26e476a5096505c25128868c096a3314c1cb5f91f1efd70e7efc444783b1e7e9",
+      "after_token_sha256": "26e476a5096505c25128868c096a3314c1cb5f91f1efd70e7efc444783b1e7e9",
+      "preprocessing_directives_equal": true,
+      "directive_count": 4,
+      "before_directive_sha256": "203beb21a1ec0ccc47eaaea11d341dca1d32cfd89273839bdbf467391d58d5e1",
+      "after_directive_sha256": "203beb21a1ec0ccc47eaaea11d341dca1d32cfd89273839bdbf467391d58d5e1",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "625e5db0de3f3356b194e17a88560a446f08d2e6e7effa05510bbb52844259fb",
+      "after_gap_sha256": "625e5db0de3f3356b194e17a88560a446f08d2e6e7effa05510bbb52844259fb",
+      "before_comments": {
+        "line": 11
+      },
+      "after_comments": {
+        "line": 14
+      },
+      "before_comment_characters": 221,
+      "after_comment_characters": 313,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 55,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 58,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_tcp.c",
+      "changed": true,
+      "before_sha256": "b4b5e6bfd44749899432213e8fc9f6a7484e1db1bbae0b5c4cf284d0fdec7850",
+      "after_sha256": "684080b577bece5d28bf74d155128e353a6d6d52ef42d91390a46c32dec6d787",
+      "tokens_equal": true,
+      "token_count": 3018,
+      "before_token_sha256": "f6d1fbcb66614c8c04a22738eb4e395fe39fd1ad6547702895478d0ec0855609",
+      "after_token_sha256": "f6d1fbcb66614c8c04a22738eb4e395fe39fd1ad6547702895478d0ec0855609",
+      "preprocessing_directives_equal": true,
+      "directive_count": 13,
+      "before_directive_sha256": "0e561a38c723d7d3241c650e567a538812c42d0c8b4a3ca8d79045bd2d2f2a65",
+      "after_directive_sha256": "0e561a38c723d7d3241c650e567a538812c42d0c8b4a3ca8d79045bd2d2f2a65",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "937cabdbd6b9d4c230f37a4b64475df30cdafa4b8b41f6259fbefbb08849b702",
+      "after_gap_sha256": "937cabdbd6b9d4c230f37a4b64475df30cdafa4b8b41f6259fbefbb08849b702",
+      "before_comments": {
+        "line": 11
+      },
+      "after_comments": {
+        "line": 50
+      },
+      "before_comment_characters": 295,
+      "after_comment_characters": 1446,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 572,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 611,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_tcp.h",
+      "changed": true,
+      "before_sha256": "ec73b0a380cf716b534b5f34fa613d2f8fcda86a5db9d46635f61334136f9cdb",
+      "after_sha256": "8331e87fc4e6d7a7b5b4ba48579c326e68ff9d6546a64cda5aef1d93282b3833",
+      "tokens_equal": true,
+      "token_count": 327,
+      "before_token_sha256": "f0d1da1084c3ded426f8f18041348017f916472a18d339314aa3d25ed0f367c0",
+      "after_token_sha256": "f0d1da1084c3ded426f8f18041348017f916472a18d339314aa3d25ed0f367c0",
+      "preprocessing_directives_equal": true,
+      "directive_count": 7,
+      "before_directive_sha256": "b4cb17c76b116477829bd05478564f822f8c2245e50bd93c07c019cc92da8d74",
+      "after_directive_sha256": "b4cb17c76b116477829bd05478564f822f8c2245e50bd93c07c019cc92da8d74",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "4b0a56e6434ce2c6a37c66b9825847d009aecb48e474e2a0ce002f4bf7632c3d",
+      "after_gap_sha256": "4b0a56e6434ce2c6a37c66b9825847d009aecb48e474e2a0ce002f4bf7632c3d",
+      "before_comments": {
+        "line": 27
+      },
+      "after_comments": {
+        "line": 33
+      },
+      "before_comment_characters": 633,
+      "after_comment_characters": 867,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 124,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 130,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_transport.c",
+      "changed": true,
+      "before_sha256": "543ee9528f889ad0541c297746743fed0c6705803b2444a6952ffb36165916c0",
+      "after_sha256": "b1b8b1e6c1be45a7ae0d5e47e4674048938de45ba47d741e328f924015f180f9",
+      "tokens_equal": true,
+      "token_count": 771,
+      "before_token_sha256": "4afa44028d2c6ddc6e4b12bbb0ebf87fb335e8e71f0a3a4fed1c0c9388ffab55",
+      "after_token_sha256": "4afa44028d2c6ddc6e4b12bbb0ebf87fb335e8e71f0a3a4fed1c0c9388ffab55",
+      "preprocessing_directives_equal": true,
+      "directive_count": 3,
+      "before_directive_sha256": "d2e2225e19248f6e861d75191d64731fdebf8ad787bf959f57fcdc03084b68ac",
+      "after_directive_sha256": "d2e2225e19248f6e861d75191d64731fdebf8ad787bf959f57fcdc03084b68ac",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "58d0c7e636eac20506f29d747ebb095c51ea4e26e3b4d22e1ca7d0a84c9485d6",
+      "after_gap_sha256": "58d0c7e636eac20506f29d747ebb095c51ea4e26e3b4d22e1ca7d0a84c9485d6",
+      "before_comments": {
+        "line": 1
+      },
+      "after_comments": {
+        "line": 14
+      },
+      "before_comment_characters": 13,
+      "after_comment_characters": 387,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 156,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 169,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_transport.h",
+      "changed": true,
+      "before_sha256": "f12e787d7a34e539188e019c338b082d7302cb024339b6ff2be55043cdeab00b",
+      "after_sha256": "b9e90f5e0df75eb560e82ccae75e48c9bbf856a8d0c8d2412a7b7569fcf01c9b",
+      "tokens_equal": true,
+      "token_count": 129,
+      "before_token_sha256": "e8c47655ae4e0e1fb3270c247bf29b0e6a14ef8d86c97ccb60281ff5153038aa",
+      "after_token_sha256": "e8c47655ae4e0e1fb3270c247bf29b0e6a14ef8d86c97ccb60281ff5153038aa",
+      "preprocessing_directives_equal": true,
+      "directive_count": 6,
+      "before_directive_sha256": "ef2a84f5ad937edbc5875848d47bc03319b99d0bef630b93e70eb674371a4ddd",
+      "after_directive_sha256": "ef2a84f5ad937edbc5875848d47bc03319b99d0bef630b93e70eb674371a4ddd",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "0dc33d6e297db3b120b18b5aaef2fd85cbca1d434639277e94e03b188c17a456",
+      "after_gap_sha256": "0dc33d6e297db3b120b18b5aaef2fd85cbca1d434639277e94e03b188c17a456",
+      "before_comments": {
+        "line": 7
+      },
+      "after_comments": {
+        "line": 14
+      },
+      "before_comment_characters": 236,
+      "after_comment_characters": 464,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 41,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 48,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_types.h",
+      "changed": true,
+      "before_sha256": "de42d063bc02cdbc16661a85034d9d8516560ff32eb6801fc3a03575be041caf",
+      "after_sha256": "6b3d253514da0759ff8d0a171fc06df2f3dd755c7a69d49377fc08844f80e105",
+      "tokens_equal": true,
+      "token_count": 123,
+      "before_token_sha256": "8ec58ab45094797d5204db74f384f5fd5b01e3d49b421cebdbf1433d2f7741ca",
+      "after_token_sha256": "8ec58ab45094797d5204db74f384f5fd5b01e3d49b421cebdbf1433d2f7741ca",
+      "preprocessing_directives_equal": true,
+      "directive_count": 4,
+      "before_directive_sha256": "04aed145ff8fd3bcb063a38130fc4e9e8094e1d414898d67e56f26d59b9fddd1",
+      "after_directive_sha256": "04aed145ff8fd3bcb063a38130fc4e9e8094e1d414898d67e56f26d59b9fddd1",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "43cef012a0a8cbdf4ac5e5c843723e10ac95d43f1a1d6cbbfc0eddeb35ba2ba4",
+      "after_gap_sha256": "43cef012a0a8cbdf4ac5e5c843723e10ac95d43f1a1d6cbbfc0eddeb35ba2ba4",
+      "before_comments": {
+        "line": 13
+      },
+      "after_comments": {
+        "line": 13
+      },
+      "before_comment_characters": 203,
+      "after_comment_characters": 221,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 50,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 50,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp.c",
+      "changed": true,
+      "before_sha256": "b161f9265f7eba1d26fae4b63b44b1135c43ca9dbb0ea21651015981365d1cdc",
+      "after_sha256": "b127ea30b20356cdb6f829bf512e0ba6e8305d87c1b49ac51e832fd3c11565ab",
+      "tokens_equal": true,
+      "token_count": 623,
+      "before_token_sha256": "052da4f1e3db7202b44bf47a8a10c5cf4704f83d3e41523224cd2f58ddb8e91b",
+      "after_token_sha256": "052da4f1e3db7202b44bf47a8a10c5cf4704f83d3e41523224cd2f58ddb8e91b",
+      "preprocessing_directives_equal": true,
+      "directive_count": 4,
+      "before_directive_sha256": "a4817e3d1fa9172a7b82ec264e990f80139e52e0614df1f7203dff7b42cddb34",
+      "after_directive_sha256": "a4817e3d1fa9172a7b82ec264e990f80139e52e0614df1f7203dff7b42cddb34",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "e5b66cdc34f8e9bc5dbab18563001ff20fa50e409bd24b2f5e7a9e412865de73",
+      "after_gap_sha256": "e5b66cdc34f8e9bc5dbab18563001ff20fa50e409bd24b2f5e7a9e412865de73",
+      "before_comments": {},
+      "after_comments": {
+        "line": 11
+      },
+      "before_comment_characters": 0,
+      "after_comment_characters": 293,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 136,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 147,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp.h",
+      "changed": true,
+      "before_sha256": "3fa91d4eb8edd5c10ec05cb0c62929192daae75970679115bd331a00fba624d8",
+      "after_sha256": "1c96cf0248899a3a624d52e033b649a53af88fd3b84973674adefa1188f0532f",
+      "tokens_equal": true,
+      "token_count": 124,
+      "before_token_sha256": "cbe8be4dc27dfeb88b4dd07423a3f2aade186f160fa19131b1997db63669e59d",
+      "after_token_sha256": "cbe8be4dc27dfeb88b4dd07423a3f2aade186f160fa19131b1997db63669e59d",
+      "preprocessing_directives_equal": true,
+      "directive_count": 5,
+      "before_directive_sha256": "fbcf73db82ab5ae178d8f73f3273f13d57397042a5a2b47cda2a1a65c26d8c8b",
+      "after_directive_sha256": "fbcf73db82ab5ae178d8f73f3273f13d57397042a5a2b47cda2a1a65c26d8c8b",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "86be25eccccb54998a73ed745a5768636bf8926703914624bf767b24469443ea",
+      "after_gap_sha256": "86be25eccccb54998a73ed745a5768636bf8926703914624bf767b24469443ea",
+      "before_comments": {
+        "line": 5
+      },
+      "after_comments": {
+        "line": 9
+      },
+      "before_comment_characters": 174,
+      "after_comment_characters": 289,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 27,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 31,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp_tx.c",
+      "changed": true,
+      "before_sha256": "f113e53994e78afd4edaa1536dc5d325eddbd0f93d0250e15404fdef2f4dcbf4",
+      "after_sha256": "37a7153f5584dd6adc9a9ac4e06fe5d132530dcad82dc09497e8f7b96f31a306",
+      "tokens_equal": true,
+      "token_count": 883,
+      "before_token_sha256": "c81ed9c1449a080c828b2d69c9d4a32686a7f17bf4aff1d521fcb4c2d080d6ce",
+      "after_token_sha256": "c81ed9c1449a080c828b2d69c9d4a32686a7f17bf4aff1d521fcb4c2d080d6ce",
+      "preprocessing_directives_equal": true,
+      "directive_count": 8,
+      "before_directive_sha256": "f47767a6a5f5ff260cd7368a6eae8717e78e983c2115a42cffa6418508b7dc84",
+      "after_directive_sha256": "f47767a6a5f5ff260cd7368a6eae8717e78e983c2115a42cffa6418508b7dc84",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "bbadd8875788bbce997e05f7b553082602e6d8fb51c0182484223ca8ab3d0b82",
+      "after_gap_sha256": "bbadd8875788bbce997e05f7b553082602e6d8fb51c0182484223ca8ab3d0b82",
+      "before_comments": {
+        "line": 4
+      },
+      "after_comments": {
+        "line": 19
+      },
+      "before_comment_characters": 168,
+      "after_comment_characters": 610,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 1,
+        "lf_only": 170,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 1,
+        "lf_only": 185,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp_tx.h",
+      "changed": true,
+      "before_sha256": "fee2075ff24f9cf414001a2d36e749f08c5e1de3c576e2875d84bb4439b87988",
+      "after_sha256": "e18ef2a7524f72b4b0315df6f3bec5f8f14b8cb615371a955c5bc91e280f5695",
+      "tokens_equal": true,
+      "token_count": 91,
+      "before_token_sha256": "84030dda0a93e43bfaddaa3a844b561e5528733bf3716cbb048a1b8b00daaa45",
+      "after_token_sha256": "84030dda0a93e43bfaddaa3a844b561e5528733bf3716cbb048a1b8b00daaa45",
+      "preprocessing_directives_equal": true,
+      "directive_count": 5,
+      "before_directive_sha256": "d2cbc4d4c12d576d1785e0e02b207299a8ee9fbc242189afec4b5d66bfee03c4",
+      "after_directive_sha256": "d2cbc4d4c12d576d1785e0e02b207299a8ee9fbc242189afec4b5d66bfee03c4",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "f4cb8ce4abd7b7ffc6b805daf679452f7992996b581ae8ed22ec2f1072a612fd",
+      "after_gap_sha256": "f4cb8ce4abd7b7ffc6b805daf679452f7992996b581ae8ed22ec2f1072a612fd",
+      "before_comments": {
+        "line": 15
+      },
+      "after_comments": {
+        "line": 17
+      },
+      "before_comment_characters": 464,
+      "after_comment_characters": 541,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 1,
+        "lf_only": 32,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 1,
+        "lf_only": 34,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/lwipopts.h",
+      "changed": true,
+      "before_sha256": "2a5b441e2444e4b8a057c34cbc65a4a995fb06d2cdfd1f7232aaf2addfc85278",
+      "after_sha256": "efdc8a9bc8fcee0f1c12aea2017f7fd8e123cc55dd0780d5a32024c04819a775",
+      "tokens_equal": true,
+      "token_count": 305,
+      "before_token_sha256": "d0b391341eab64cc7a8631f3253b70e4838a529a8f4f9fccf6fb2ea3ccaafafc",
+      "after_token_sha256": "d0b391341eab64cc7a8631f3253b70e4838a529a8f4f9fccf6fb2ea3ccaafafc",
+      "preprocessing_directives_equal": true,
+      "directive_count": 68,
+      "before_directive_sha256": "09e1ee707c9e32777df3b264291f3d65b44ed3f0f1ef2b870d31849276d1bc28",
+      "after_directive_sha256": "09e1ee707c9e32777df3b264291f3d65b44ed3f0f1ef2b870d31849276d1bc28",
+      "intertoken_whitespace_equal": true,
+      "before_gap_sha256": "e605c03c7ac56d64fc0b9dfe6eae72741b3e5f3f3d884161c0bb1c9aef63169a",
+      "after_gap_sha256": "e605c03c7ac56d64fc0b9dfe6eae72741b3e5f3f3d884161c0bb1c9aef63169a",
+      "before_comments": {
+        "line": 2
+      },
+      "after_comments": {
+        "line": 9
+      },
+      "before_comment_characters": 77,
+      "after_comment_characters": 310,
+      "before_encoding": "utf-8",
+      "after_encoding": "utf-8",
+      "before_eol": {
+        "crlf": 0,
+        "lf_only": 74,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "after_eol": {
+        "crlf": 0,
+        "lf_only": 81,
+        "cr_only": 0,
+        "trailing_newline": true
+      },
+      "eol_style_preserved": true,
+      "before_line_splices": 0,
+      "after_line_splices": 0,
+      "before_diagnostics": [],
+      "after_diagnostics": [],
+      "diagnostic_invocation_lines_equal": true
+    }
+  ],
+  "errors": [],
+  "build": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "limitations": [
+    "This is a fail-closed C99 preprocessing-token checker, not a compiler or full C parser.",
+    "Trigraphs, #line, multiline directive comments and unsupported non-ASCII tokens fail closed.",
+    "Macro-definition __LINE__ positions are recorded; expansion uses the invocation location.",
+    "Root must separately compare actual compiler preprocessing and Flash load data."
+  ],
+  "allowlist": {
+    "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_main_integration_m0_20261205\\Docs\\Ethernet\\Integration\\M0_FILE_CLASSIFICATION.json",
+    "sha256": "28f938ffa80d2e482e733f2cf5e22d6407f87e0464c3d996ea8c46e65487d285",
+    "production_files": 54
+  },
+  "changed_production_files": [
+    "CM7/ApplicationV3/Core/app_messages.c",
+    "CM7/ApplicationV3/Core/app_messages.h",
+    "CM7/ApplicationV3/Core/app_services.c",
+    "CM7/ApplicationV3/Runtime/queue_pool.c",
+    "CM7/ApplicationV3/Runtime/service_mailbox.c",
+    "CM7/ApplicationV3/Runtime/service_mailbox.h",
+    "CM7/ApplicationV3/Services/Camera/camera_service.c",
+    "CM7/ApplicationV3/Services/Network/network_frames.c",
+    "CM7/ApplicationV3/Services/Network/network_frames.h",
+    "CM7/ApplicationV3/Services/Network/network_service.c",
+    "CM7/ApplicationV3/Services/Network/network_service.h",
+    "CM7/ApplicationV3/Tasks/service_tasks.c",
+    "CM7/ApplicationV3/Tasks/supervisor.h",
+    "CM7/Core/Src/main.c",
+    "CM7/Service/Ethernet/eth_http.c",
+    "CM7/Service/Ethernet/eth_http.h",
+    "CM7/Service/Ethernet/eth_jpeg_copy.c",
+    "CM7/Service/Ethernet/eth_jpeg_copy.h",
+    "CM7/Service/Ethernet/eth_mjpeg.c",
+    "CM7/Service/Ethernet/eth_mjpeg.h",
+    "CM7/Service/Ethernet/eth_udp_video.c",
+    "CM7/Service/Ethernet/eth_udp_video.h",
+    "Common/Inc/runtime_event.h",
+    "Platform/Ethernet/arch/bpstruct.h",
+    "Platform/Ethernet/arch/cc.h",
+    "Platform/Ethernet/arch/epstruct.h",
+    "Platform/Ethernet/eth_board.h",
+    "Platform/Ethernet/eth_board_stm32h747.c",
+    "Platform/Ethernet/eth_dma.c",
+    "Platform/Ethernet/eth_dma.h",
+    "Platform/Ethernet/eth_execution.c",
+    "Platform/Ethernet/eth_execution.h",
+    "Platform/Ethernet/eth_lwip_assert.c",
+    "Platform/Ethernet/eth_lwip_time.c",
+    "Platform/Ethernet/eth_mac.c",
+    "Platform/Ethernet/eth_mac.h",
+    "Platform/Ethernet/eth_memory.c",
+    "Platform/Ethernet/eth_memory.h",
+    "Platform/Ethernet/eth_netif.c",
+    "Platform/Ethernet/eth_netif.h",
+    "Platform/Ethernet/eth_network.c",
+    "Platform/Ethernet/eth_network.h",
+    "Platform/Ethernet/eth_phy.c",
+    "Platform/Ethernet/eth_phy.h",
+    "Platform/Ethernet/eth_tcp.c",
+    "Platform/Ethernet/eth_tcp.h",
+    "Platform/Ethernet/eth_transport.c",
+    "Platform/Ethernet/eth_transport.h",
+    "Platform/Ethernet/eth_types.h",
+    "Platform/Ethernet/eth_udp.c",
+    "Platform/Ethernet/eth_udp.h",
+    "Platform/Ethernet/eth_udp_tx.c",
+    "Platform/Ethernet/eth_udp_tx.h",
+    "Platform/Ethernet/lwipopts.h"
+  ],
+  "summary": {
+    "scope_files": 54,
+    "changed_files": 54,
+    "tokens": 41190,
+    "directives": 515,
+    "before_comments": 969,
+    "after_comments": 1510,
+    "diagnostic_line_change_files": []
+  },
+  "tool_sha256": "ee42fb4972c30d0bde9e433878dcfa6e3652104d758ec0f77cd3de9807f90964"
+}

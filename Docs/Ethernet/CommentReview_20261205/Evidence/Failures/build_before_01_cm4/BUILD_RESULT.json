@@ -1,0 +1,35 @@
+{
+  "status": "FAIL",
+  "base": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+  "phase": "before",
+  "profile": "cm4",
+  "target": "h7_mac_CM4",
+  "native_exit": 2,
+  "exception": null,
+  "errors": 34,
+  "warnings": 0,
+  "size": null,
+  "artifacts": {
+    "axf": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before\\cm4\\h7_mac_CM4.axf",
+      "exists": false,
+      "fresh": false,
+      "sha256": null
+    },
+    "hex": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before\\cm4\\h7_mac_CM4.hex",
+      "exists": false,
+      "fresh": false,
+      "sha256": null
+    },
+    "map": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before\\cm4\\h7_mac_CM4.map",
+      "exists": false,
+      "fresh": false,
+      "sha256": null
+    }
+  },
+  "snapshot_inputs_unchanged": true,
+  "changed_inputs": [],
+  "hardware": "NOT_RUN"
+}

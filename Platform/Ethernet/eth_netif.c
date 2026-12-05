@@ -6,6 +6,7 @@
 
 typedef char eth_header_size_check[(sizeof(struct eth_hdr) == 14U) ? 1 : -1];
 
+//将一条pbuf链复制给MAC，返回提交结果，不等待DMA完成
 static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
 {
     if (!eth_execution_allowed())
@@ -15,6 +16,7 @@ static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
 	uint32_t ticket;
 	u16_t length;
 
+	//接口或链路关闭时拒绝新提交，避免停止期间继续占用发送槽
 	if (!netif_is_up(netif) || !netif_is_link_up(netif))
 		return ERR_RTE;
 	if (packet == NULL || packet->tot_len < 14U || packet->tot_len > ETH_NETIF_FRAME_MAX)
@@ -22,6 +24,7 @@ static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
 		++context->statistics.tx_rejected;
 		return ERR_BUF;
 	}
+	//先把分段pbuf整理到端口暂存区，原pbuf所有权仍属于lwIP
 	length = packet->tot_len;
 	if (pbuf_copy_partial(packet, context->tx_frame, length, 0U) != length)
 	{
@@ -35,6 +38,7 @@ static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
 		++context->statistics.tx_accepted;
 		return ERR_OK;
 	}
+	//发送环暂时无槽时向lwIP返回背压，不把忙当成永久硬件错误
 	if (result == ETH_BUSY)
 	{
 		++context->statistics.tx_busy;
@@ -44,6 +48,7 @@ static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
 	return result == ETH_LINK_DOWN ? ERR_RTE : ERR_IF;
 }
 
+//由netif_add建立回调和接口属性，调用者负责上下文存续
 err_t eth_netif_init(struct netif *netif)
 {
     if (!eth_execution_allowed())
@@ -53,6 +58,7 @@ err_t eth_netif_init(struct netif *netif)
 		return ERR_ARG;
 	if (eth_mac_get_address(netif->hwaddr) != ETH_OK)
 		return ERR_IF;
+	//以ARP封装IPv4数据，完整以太网帧统一从linkoutput提交
 	netif->name[0] = 'e';
 	netif->name[1] = 'n';
 	netif->hwaddr_len = 6U;
@@ -63,6 +69,7 @@ err_t eth_netif_init(struct netif *netif)
 	return ERR_OK;
 }
 
+//按固定预算回收发送并接收，协议输入成功后转移pbuf所有权
 void eth_netif_poll(struct netif *netif)
 {
     if (!eth_execution_allowed())
@@ -90,6 +97,7 @@ void eth_netif_poll(struct netif *netif)
 				break;
 		}
 	}
+	//接收也受单轮预算限制，避免连续来包独占NetworkTask
 	for (index = 0U; index < ETH_NETIF_BUDGET; ++index)
 	{
 		struct pbuf *packet;
@@ -110,6 +118,7 @@ void eth_netif_poll(struct netif *netif)
 			++context->statistics.rx_rejected;
 			continue;
 		}
+		//MAC已复制到端口暂存区，再申请协议栈自己的pbuf副本
 		packet = pbuf_alloc(PBUF_RAW, (u16_t)length, PBUF_POOL);
 		if (packet == NULL)
 		{

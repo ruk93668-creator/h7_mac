@@ -7,6 +7,7 @@
 
 //每个业务通道独占的消息槽数量
 #define APP_MESSAGE_QUEUE_LENGTH 4U
+//网络双向帧消息使用额外物理槽，不复用录像的租约归还队列
 #define APP_MESSAGE_PHYSICAL_CHANNELS (APP_CHANNEL_COUNT + 2U)
 
 //通道只保存池句柄，队列控制块与数据区集中由固定池管理。
@@ -55,6 +56,7 @@ static AppChannel_t AppMessages_Slot(AppChannel_t channel)
         return APP_CHANNEL_CAMERA_COMMAND;
     if (channel == APP_CHANNEL_CAMERA_TO_STORAGE)
         return APP_CHANNEL_USB_COMMAND;
+    //网络通道编号与物理槽分开映射，保留旧业务通道编号
     if (channel == APP_CHANNEL_NETWORK_TO_CAMERA)
         return (AppChannel_t)APP_CHANNEL_COUNT;
     if (channel == APP_CHANNEL_CAMERA_TO_NETWORK)
@@ -88,6 +90,7 @@ static bool AppMessages_IsActive(AppChannel_t channel)
 //数据通道校验发送任务和方向，其他业务类型不得挤占租约归还通道
 static SysResult_t AppMessages_CheckFrameRoute(AppChannel_t channel, const AppMessage_t *message)
 {
+    //请求、取消和归还只能由该通道对应的消费者发送
     if (channel == APP_CHANNEL_TO_CAMERA || channel == APP_CHANNEL_STORAGE_TO_CAMERA ||
         channel == APP_CHANNEL_NETWORK_TO_CAMERA)
     {
@@ -99,6 +102,7 @@ static SysResult_t AppMessages_CheckFrameRoute(AppChannel_t channel, const AppMe
         if (message->source != sender)
             return SYS_ERR_INVALID_STATE;
     }
+    //帧视图与归还确认只能由Camera发布，消费者不能伪造下行结果
     if (channel == APP_CHANNEL_TO_USB || channel == APP_CHANNEL_CAMERA_TO_STORAGE ||
         channel == APP_CHANNEL_CAMERA_TO_NETWORK)
     {
@@ -131,6 +135,7 @@ SysResult_t App_MessagesSend(AppChannel_t channel, const AppMessage_t *message)
         (channel == APP_CHANNEL_STARTUP && AppV3_FindService(message->source) == NULL))
         return SYS_ERR_INVALID_STATE;
 
+    //队列按值保存消息；帧中的指针仍受原租约保护，入队不代表归还完成
     //成功入队就是消息已提交，通知位只负责唤醒，不作为交付凭据
     if (AppV3Queue_Put(s_message_handles[AppMessages_Slot(channel)], message, 0U) != SYS_OK)
         return SYS_ERR_NO_RESOURCE;

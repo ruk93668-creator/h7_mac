@@ -29,11 +29,11 @@ typedef struct
 //Network 私有命令按固定宽度入队，payload 的版本和内容由 NetworkService 校验。
 typedef struct
 {
-    uint32_t command_id;
-    uint32_t operation;
-    uint32_t argument;
-    uint32_t requester;
-    uint8_t payload[APP_V3_MAILBOX_NETWORK_PAYLOAD_BYTES];
+    uint32_t command_id; //由请求任务分配，配合requester识别终结
+    uint32_t operation; //NetworkService公开操作编号
+    uint32_t argument; //旧命令参数或类型化配置标记
+    uint32_t requester; //由Mailbox填写的登记任务身份
+    uint8_t payload[APP_V3_MAILBOX_NETWORK_PAYLOAD_BYTES]; //按值复制的配置，不保存调用者指针
 } AppV3MailboxNetworkCommand_t;
 
 //保存正在推进的单个命令；硬件状态仍由各Service拥有

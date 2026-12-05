@@ -1,3 +1,4 @@
+//NetworkTask独占网络协议栈，沿用现有Mailbox和Service生命周期
 #include "network_service.h"
 #include "network_frames.h"
 #include "../../Core/app_messages.h"
@@ -74,7 +75,7 @@ static struct
     bool stop_pending;//本次有界 STOP 仍在推进
     bool recovery_available;//每个显式 START/RESTART 最多一次自动重建
     bool recovery_pending;//已触发自动重建，先等资源退休与冷却
-    bool recovery_wait_ready;//已开始重建，等待 Link、IPv4 与 Listener
+    bool recovery_wait_ready;//已开始重建，等待Link、IPv4和当前模式端点就绪
 } s_network;
 
 static EthNetwork_t s_interface __attribute__((aligned(32)));
@@ -90,6 +91,7 @@ static int NetworkService_IsOwner(void *context)
         Platform_SyncGetPrimask() == 0U && Platform_SyncGetBasepri() == 0U;
 }
 
+//Echo接收回调同步提交一份回送副本，不保存接收缓冲
 static err_t NetworkService_Udp(const ip4_addr_t *ip, uint16_t port,
     const uint8_t *data, uint16_t length, void *arg)
 {
@@ -97,9 +99,11 @@ static err_t NetworkService_Udp(const ip4_addr_t *ip, uint16_t port,
     return eth_udp_send(ip, port, data, length);
 }
 
+//由唯一拥有者汇总真实状态，业务完成与只读调试镜像分开发布
 static void NetworkService_Observe(void)
 {
     uint16_t flags = 0U;
+    //未启动时不把旧地址当作当前业务地址
     s_network.hardware.primary = 0U;
     if (s_network.started)
     {
@@ -132,10 +136,12 @@ static void NetworkService_Observe(void)
     g_network_status.draining = s_network.draining;
     g_network_status.recovering = s_network.recovery_pending || s_network.recovery_wait_ready;
     (void)eth_mac_get_statistics((EthStatistics_t *)&g_network_status.driver);
+    //lwIP全局初始化前不能读取尚未建立的池统计
     if (!s_network.stack_observable)
         return;
     eth_transport_get_statistics((EthTransportStats_t *)&g_network_status.transport);
     eth_http_get_statistics((EthHttpStats_t *)&g_network_status.http);
+    //独立视频统计只在首次建立实例后读取，停止后仍保留累计值
     if (s_network.video_observable)
     {
         eth_udp_video_get_statistics((EthUdpVideoStats_t *)&g_network_status.udp_video);
@@ -169,21 +175,25 @@ static bool NetworkService_VideoPeerValid(uint32_t peer, uint32_t local, uint32_
         peer_host != 0U && peer_host != host && local_host != 0U && local_host != host;
 }
 
+//校验按值配置结构和模式参数，不创建资源或停止旧实例
 static SysResult_t NetworkService_ValidateConfig(const NetworkServiceConfig_t *config)
 {
     static const uint8_t reserved[5] = {0};
     uint32_t first_octet;
+    //先拒绝未知版本、长度和保留位，防止不同ABI被当作有效配置
     if (config->version != NETWORK_SERVICE_CONFIG_VERSION ||
         config->size != NETWORK_SERVICE_CONFIG_BYTES ||
         config->address_mode > ETH_ADDRESS_DHCP_FALLBACK ||
         config->service_mode > NETWORK_SERVICE_MODE_UDP_VIDEO ||
         memcmp(config->reserved, reserved, sizeof(reserved)) != 0)
         return SYS_ERR_INVALID_ARG;
+    //Echo和HTTP不接受视频目标，防止模式参数被静默忽略
     if (config->service_mode != NETWORK_SERVICE_MODE_UDP_VIDEO)
     {
         return config->peer_ipv4 == 0U && config->peer_port == 0U && config->profile == 0U ?
             SYS_OK : SYS_ERR_INVALID_ARG;
     }
+    //此处先排除非法单播地址，动态同网段检查等本机地址就绪后完成
     first_octet = config->peer_ipv4 >> 24;
     if (first_octet == 0U || first_octet == 127U || first_octet >= 224U ||
         config->peer_port == 0U || config->profile != NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1)
@@ -194,6 +204,7 @@ static SysResult_t NetworkService_ValidateConfig(const NetworkServiceConfig_t *c
     return SYS_OK;
 }
 
+//把旧参数或类型化载荷解码为同一种配置快照
 static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_t *command,
     NetworkServiceConfig_t *config)
 {
@@ -202,6 +213,7 @@ static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_
     bool typed = memcmp(command->payload, empty, sizeof(empty)) != 0;
     if (command->operation != NETWORK_SERVICE_START && command->operation != NETWORK_SERVICE_RESTART)
         return typed ? SYS_ERR_INVALID_ARG : SYS_OK;
+    //类型化命令不与旧argument混用，复制后再做完整校验
     if (typed)
     {
         if (mode != 0U)
@@ -215,6 +227,7 @@ static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_
         //旧 START 保留原生命周期检查顺序，非法 RESTART 在 BeginStop 前拒绝。
         return command->operation == NETWORK_SERVICE_RESTART ? SYS_ERR_INVALID_ARG : SYS_OK;
     }
+    //旧入口保留静态或DHCP及HTTP选择语义，不自动进入视频模式
     config->version = NETWORK_SERVICE_CONFIG_VERSION;
     config->size = NETWORK_SERVICE_CONFIG_BYTES;
     config->address_mode = (uint8_t)(mode & NETWORK_LEGACY_ADDRESS_MASK);
@@ -223,6 +236,7 @@ static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_
     return SYS_OK;
 }
 
+//将统一私有帧视图映射为UDP源，沿用同一归还token
 static EthUdpVideoAcquire_t NetworkService_VideoAcquire(void *context,
     EthUdpVideoFrame_t *frame, uint32_t *token)
 {
@@ -235,16 +249,19 @@ static EthUdpVideoAcquire_t NetworkService_VideoAcquire(void *context,
     frame->data = view.data;
     frame->length = view.length;
     frame->crc32 = view.crc32;
+    //发送端时间戳沿用Camera OFFER，不能代替曝光或PC接收时刻
     frame->offer_ms = view.offer_ms;
     return ETH_UDP_VIDEO_ACQUIRED;
 }
 
+//归还失败向UDP层保留错误，让其继续持有原token重试
 static err_t NetworkService_VideoRelease(void *context, uint32_t token)
 {
     (void)context;
     return NetworkFrames_ReleaseView(token) == SYS_OK ? ERR_OK : ERR_IF;
 }
 
+//按互斥模式绑定端点，UDP Video不会落入Echo创建路径
 static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
 {
     EthTransportConfig_t transport = {0};
@@ -254,10 +271,12 @@ static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
     case NETWORK_SERVICE_MODE_HTTP:
         if (NetworkFrames_Begin() != SYS_OK)
             return ERR_IF;
+        //HTTP先建立暂停帧源，收到实际流请求后才恢复帧准入
         result = eth_http_init_source(&s_interface, NetworkFrames_Source(), NETWORK_FRAME_PERIOD_MS);
         s_network.http_bound = result == ERR_OK;
         return result;
     case NETWORK_SERVICE_MODE_ECHO:
+        //Echo模式独占TCP控制监听和UDP回送端口
         transport.listen_port = 5003U;
         transport.udp_port = 5005U;
         transport.udp_receive = NetworkService_Udp;
@@ -269,6 +288,7 @@ static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
         ip4_addr_t peer;
         if (NetworkFrames_Begin() != SYS_OK)
             return ERR_IF;
+        //配置中的目标地址是主机序，交给lwIP前转成网络序
         ip4_addr_set_u32(&peer, lwip_htonl(config->peer_ipv4));
         result = eth_udp_video_init(&s_interface.interface, &peer, config->peer_port, &source);
         s_network.video_bound = result == ERR_OK;
@@ -280,15 +300,18 @@ static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
     }
 }
 
+//建立接口和模式资源，失败保留已取得资源供统一STOP退休
 static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bool automatic)
 {
     EthNetworkAddressConfig_t address = {.mode = ETH_ADDRESS_STATIC};
     err_t result;
+    //先校验配置和旧实例状态，非法请求不能覆盖活动配置
     SysResult_t validated = NetworkService_ValidateConfig(config);
     if (validated != SYS_OK)
         return validated;
     if (s_network.started || s_network.interface_owned)
         return SYS_ERR_ALREADY_EXISTS;
+    //启用硬件前核对DMA窗口，不能把此结果当作全部MPU和Cache验证
     g_network_status.memory_valid = (uint32_t)eth_memory_valid();
     if (!g_network_status.memory_valid)
         return SYS_ERR_INVALID_STATE;
@@ -302,18 +325,21 @@ static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bo
     }
     else
         s_network.hardware.state = APP_V3_HW_STARTING;
+    //活动配置由NetworkTask按值拥有，调用者后续修改不会影响本实例
     s_network.active_config = *config;
     address.mode = (EthNetworkAddressMode_t)config->address_mode;
     ip4_addr_set_u32(&address.ip, lwip_htonl(NETWORK_STATIC_IP));
     ip4_addr_set_u32(&address.mask, lwip_htonl(NETWORK_STATIC_MASK));
     ip4_addr_set_zero(&address.gateway);
     address.timeout_ms = 30000U;
+    //初始化中途失败也可能取得硬件资源，先登记清理责任
     s_network.interface_owned = true;
     result = eth_network_init_address(&s_interface, s_mac, &address);
     if (result != ERR_OK)
         return SYS_ERR_IO;
     s_network.stack_observable = true;
     s_network.started = true;
+    //链路与地址可稍后就绪，此处只建立当前模式的生命周期绑定
     result = NetworkService_BindMode(config);
     s_network.transport_bound = result == ERR_OK && !s_network.video_bound;
     if (result != ERR_OK)
@@ -334,6 +360,7 @@ static SysResult_t NetworkService_DataPoll(void)
         eth_tcp_get_statistics((EthTcpRole_t)role, &stats);
         if (stats.state != ETH_TCP_OPEN || stats.rx_pending == 0U)
             continue;
+        //只读取当前发送环可容纳的数据，避免读出后无法回送
         available = (uint16_t)(ETH_TCP_QUEUE_BYTES - stats.tx_pending);
         amount = stats.rx_pending < sizeof(data) ? stats.rx_pending : sizeof(data);
         if (amount > available)
@@ -348,10 +375,12 @@ static SysResult_t NetworkService_DataPoll(void)
     return SYS_OK;
 }
 
+//统一关闭新帧和业务准入，只建立一次本轮退休截止
 static void NetworkService_BeginStop(void)
 {
     if (s_network.stop_pending)
         return;
+    //先停止原始帧需求，再让各发送方归还已持有的私有视图
     NetworkFrames_BeginStop();
     s_network.http_frames_active = false;
     s_network.video_frames_active = false;
@@ -362,15 +391,18 @@ static void NetworkService_BeginStop(void)
     if (s_network.transport_bound)
         eth_transport_begin_stop();
     s_network.stop_started = Platform_TimeGetMs();
+    //排空期间禁止正常链路管理重新启动MAC
     s_network.draining = true;
     s_network.stop_pending = true;
     s_network.stop_result = SYS_ERR_BUSY;
     s_network.hardware.state = APP_V3_HW_QUIESCING;
 }
 
+//按实际资源顺序退休，任何未确认退出的资源继续保留拥有权
 static SysResult_t NetworkService_Stop(void)
 {
     err_t result;
+    //UDP必须先归还私有帧再移除TX PCB，进行中不撤销绑定
     if (s_network.video_bound)
     {
         result = eth_udp_video_finish_stop();
@@ -380,6 +412,7 @@ static SysResult_t NetworkService_Stop(void)
             return SYS_ERR_IO;
         s_network.video_bound = false;
     }
+    //TCP有序关闭及TIME_WAIT退休由Transport逐轮推进
     if (s_network.transport_bound)
     {
         result = eth_transport_finish_stop();
@@ -395,8 +428,10 @@ static SysResult_t NetworkService_Stop(void)
             return SYS_ERR_BUSY;
         s_network.http_bound = false;
     }
+    //Camera原事务和网络私有借用都退出后才能停止接口
     if (!NetworkFrames_Retired())
         return SYS_ERR_BUSY;
+    //接口最后清理DHCP、ARP和MAC/DMA，不让上层状态掩盖旧硬件引用
     if (s_network.interface_owned)
     {
         if (eth_network_stop(&s_interface) != ERR_OK)
@@ -411,6 +446,7 @@ static SysResult_t NetworkService_Stop(void)
     return SYS_OK;
 }
 
+//只锁存当前运行事务首错，后续清理失败不能覆盖原始原因
 static void NetworkService_RecordFault(SysResult_t result, EthResult_t driver)
 {
     if (s_network.hardware.first_fault == SYS_OK)
@@ -421,6 +457,7 @@ static void NetworkService_RecordFault(SysResult_t result, EthResult_t driver)
     }
 }
 
+//先保存完整活动配置，再进入统一退休流程
 static void NetworkService_Fault(SysResult_t result, EthResult_t driver)
 {
     NetworkService_RecordFault(result, driver);
@@ -434,6 +471,7 @@ static void NetworkService_Fault(SysResult_t result, EthResult_t driver)
     NetworkService_BeginStop();
 }
 
+//持续推进主动或自动STOP，整体截止不因每轮重试而延长
 static void NetworkService_AdvanceStop(uint32_t now)
 {
     SysResult_t result;
@@ -442,6 +480,7 @@ static void NetworkService_AdvanceStop(uint32_t now)
     result = NetworkService_Stop();
     if (result == SYS_ERR_BUSY && now - s_network.stop_started < NETWORK_STOP_TIMEOUT_MS)
         return;
+    //本轮达到终结点；若失败仍保留draining和未退出的资源
     s_network.stop_pending = false;
     s_network.stop_result = result == SYS_ERR_BUSY ? SYS_ERR_TIMEOUT : result;
     if (s_network.stop_result != SYS_OK)
@@ -455,6 +494,7 @@ static void NetworkService_AdvanceStop(uint32_t now)
         APP_V3_HW_READY : APP_V3_HW_FAULT;
 }
 
+//只用首次故障快照自动重建一次，先退休再冷却并等待端点
 static void NetworkService_AdvanceRecovery(uint32_t now)
 {
     if (s_network.recovery_pending && !s_network.draining &&
@@ -463,6 +503,7 @@ static void NetworkService_AdvanceRecovery(uint32_t now)
         SysResult_t result;
         s_network.recovery_pending = false;
         ++g_network_status.recovery_attempts;
+        //自动恢复不清运行首错，启动后即撤销本次配置快照
         result = NetworkService_Start(&s_network.recovery_config, true);
         s_network.recovery_config = (NetworkServiceConfig_t){0};
         if (result != SYS_OK)
@@ -473,6 +514,7 @@ static void NetworkService_AdvanceRecovery(uint32_t now)
             s_network.recovery_tick = now;
         }
     }
+    //HTTP或Echo等待Listener，UDP Video等待地址、ARP与帧准入就绪
     if (s_network.recovery_wait_ready)
     {
         if (netif_is_link_up(&s_interface.interface) &&
@@ -496,10 +538,12 @@ static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
     AppV3ServiceCommand_t command;
     SysResult_t result;
     (void)argument;
+    //只接受本任务当前Mailbox代次的可读通知
     if (!NetworkService_IsOwner(NULL) ||
         queue.index != s_network.mailbox.queue.index ||
         queue.generation != s_network.mailbox.queue.generation)
         return SYS_ERR_INVALID_STATE;
+    //已有业务事务尚未终结时不覆盖命令和配置快照
     if (s_network.request.pending)
         return SYS_ERR_BUSY;
     result = AppV3Mailbox_ReceiveNetwork(&s_network.mailbox, &packet);
@@ -510,16 +554,19 @@ static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
     if (result == SYS_OK &&
         (command.operation < NETWORK_SERVICE_START || command.operation > NETWORK_SERVICE_CLOSE_CLIENT))
         result = SYS_ERR_NOT_SUPPORTED;
+    //配置在停止旧实例前完成校验，非法RESTART只返回失败回执
     if (result == SYS_OK)
         result = NetworkService_DecodeConfig(&packet, &config);
     if (result != SYS_OK)
         return AppV3Mailbox_CompleteHardware(&s_network.mailbox, &command, result, &s_network.hardware);
+    //命令和配置由本任务保存，后续邮箱请求不能修改本次事务
     s_network.request.command = command;
     s_network.pending_config = config;
     s_network.request.started_ms = Platform_TimeGetMs();
     s_network.request.pending = true;
     if (command.operation == NETWORK_SERVICE_STOP || command.operation == NETWORK_SERVICE_RESTART)
     {
+        //显式STOP或RESTART取消自动恢复，使用本次请求自己的配置
         s_network.recovery_pending = false;
         s_network.recovery_config = (NetworkServiceConfig_t){0};
         s_network.recovery_wait_ready = false;
@@ -529,6 +576,7 @@ static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
     return SYS_OK;
 }
 
+//在原BOOT屏障后登记邮箱和唯一协议栈拥有者，不启动硬件
 SysResult_t AppV3_NetworkInit(const AppV3Context_t *context)
 {
     SysResult_t result;
@@ -539,6 +587,7 @@ SysResult_t AppV3_NetworkInit(const AppV3Context_t *context)
     result = AppV3Mailbox_InitNetwork(&s_network.mailbox, NetworkService_Readable, &s_endpoint);
     if (result != SYS_OK)
         return result;
+    //绑定失败时先撤销邮箱，不能留下无合法拥有者的端点
     if (!eth_execution_bind(NetworkService_IsOwner, NULL))
     {
         AppV3Mailbox_Discard(&s_network.mailbox, &s_endpoint);
@@ -549,18 +598,21 @@ SysResult_t AppV3_NetworkInit(const AppV3Context_t *context)
     return SYS_OK;
 }
 
+//只回收Record发布前的邮箱初始化，不代替运行中STOP
 void AppV3_NetworkDiscard(void)
 {
     if (NetworkService_IsOwner(NULL))
         AppV3Mailbox_Discard(&s_network.mailbox, &s_endpoint);
 }
 
+//推进当前业务请求并发布匹配身份的真实终结结果
 static void NetworkService_HandleRequest(void)
 {
     SysResult_t result = SYS_OK;
     uint32_t operation = s_network.request.command.operation;
     if (operation == NETWORK_SERVICE_STOP || operation == NETWORK_SERVICE_RESTART)
     {
+        //STOP与RESTART等待同一退休结果，不能提前启动新实例
         if (s_network.stop_pending)
             return;
         result = s_network.stop_result;
@@ -583,6 +635,7 @@ static void NetworkService_HandleRequest(void)
     {
         ip4_addr_t peer;
         ip4_addr_set_u32(&peer, s_network.request.command.argument);
+        //主动TCP连接仅属于Echo模式，不占用HTTP或视频模式资源
         if (s_network.hardware.state != APP_V3_HW_ACTIVE ||
             s_network.active_config.service_mode != NETWORK_SERVICE_MODE_ECHO || !eth_transport_ready() || ip4_addr_isany(&peer) ||
             ip4_addr_ismulticast(&peer) || ip4_addr_isloopback(&peer))
@@ -613,12 +666,14 @@ static void NetworkService_HandleRequest(void)
     s_network.request.pending = false;
     s_network.pending_config = (NetworkServiceConfig_t){0};
     NetworkService_Observe();
+    //终结队列背压由Mailbox保留；无法保留终结且未排空时升级协议故障
     if (AppV3Mailbox_CompleteHardware(&s_network.mailbox, &s_network.request.command,
         result, &s_network.hardware) != SYS_OK && !s_network.mailbox.pending_valid &&
         !s_network.draining)
         NetworkService_Fault(SYS_ERR_PROTOCOL, ETH_OK);
 }
 
+//以真实HTTP流状态同步帧准入，旧流退出时先撤回需求
 static void NetworkService_HttpPoll(void)
 {
     //RX 或 Transport 可能已经切换 TCP 连接。先撤销旧流准入，再推进 HTTP。
@@ -642,6 +697,7 @@ static void NetworkService_HttpPoll(void)
     }
 }
 
+//同时关闭新帧需求和视频分片，原借用仍沿现有路径归还
 static void NetworkService_VideoPause(void)
 {
     NetworkFrames_Pause();
@@ -649,11 +705,13 @@ static void NetworkService_VideoPause(void)
     s_network.video_frames_active = false;
 }
 
+//实际Link、地址、子网及ARP都满足后才申请新的Camera帧
 static void NetworkService_VideoSync(void)
 {
     struct netif *interface = &s_interface.interface;
     uint32_t local = lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(interface)));
     uint32_t mask = lwip_ntohl(ip4_addr_get_u32(netif_ip4_netmask(interface)));
+    //链路或地址失效先停旧分片，保留归还路径并撤销旧地址记忆
     if (!netif_is_link_up(interface) || !netif_is_up(interface) || local == 0U)
     {
         NetworkService_VideoPause();
@@ -678,11 +736,13 @@ static void NetworkService_VideoSync(void)
         s_network.video_ip = local;
         s_network.video_mask = mask;
     }
+    //ARP等待时不借出JPEG，不重复排队实际视频数据
     if (eth_udp_tx_peer_ready() != ERR_OK)
     {
         NetworkService_VideoPause();
         return;
     }
+    //旧Camera事务排空后再同时恢复帧源和发送端
     if (!s_network.video_frames_active)
     {
         if (NetworkFrames_Resume() != SYS_OK)
@@ -692,11 +752,13 @@ static void NetworkService_VideoSync(void)
     }
 }
 
+//在唯一网络上下文推进协议、资源退休、业务结果和有界视频发送
 uint32_t AppV3_NetworkAdvance(void)
 {
     uint32_t now;
     if (!NetworkService_IsOwner(NULL))
         return NETWORK_POLL_MS;
+    //排空只处理接收与定时器，禁止正常链路轮询再次拉起MAC
     if (s_network.draining)
         eth_network_drain_poll(&s_interface);
     else if (s_network.started)
@@ -704,6 +766,7 @@ uint32_t AppV3_NetworkAdvance(void)
         EthResult_t driver;
         eth_network_poll(&s_interface);
         driver = s_interface.last_driver_result;
+        //瞬时MDIO失败保留旧链路事实，连续达到门槛才升级
         if (driver == ETH_MDIO)
         {
             if (s_interface.mdio_streak >= NETWORK_MDIO_FAULT_STREAK)
@@ -728,6 +791,7 @@ uint32_t AppV3_NetworkAdvance(void)
     //即使客户端断开或服务正在关闭，也继续推进 Camera 归还事务。
     NetworkFrames_Poll();
 
+    //所有资源和消息本轮推进后再核对整体截止与自动恢复
     now = Platform_TimeGetMs();
     NetworkService_AdvanceStop(now);
     NetworkService_AdvanceRecovery(now);
@@ -751,12 +815,14 @@ uint32_t AppV3_NetworkAdvance(void)
     return NETWORK_POLL_MS;
 }
 
+//兼容旧命令ABI，调用者只入队，不在其上下文执行Raw API
 SysResult_t NetworkService_Request(uint32_t command_id,
     NetworkServiceOperation_t operation, uint32_t argument)
 {
     return AppV3Mailbox_RequestNetwork(&s_endpoint, command_id, operation, argument, NULL);
 }
 
+//先同步校验类型化配置，再按值复制到Network邮箱
 SysResult_t NetworkService_RequestConfig(uint32_t command_id,
     NetworkServiceOperation_t operation, NetworkServiceConfig_t config)
 {
@@ -766,10 +832,12 @@ SysResult_t NetworkService_RequestConfig(uint32_t command_id,
     validated = NetworkService_ValidateConfig(&config);
     if (validated != SYS_OK)
         return validated;
+    //邮箱返回前完成载荷复制，不保存本函数局部配置的地址
     return AppV3Mailbox_RequestNetwork(&s_endpoint, command_id, operation, 0U,
         (const uint8_t *)&config);
 }
 
+//沿用Registry的任务、BOOT屏障和静态资源推进服务
 void AppV3_NetworkRun(void *argument)
 {
     AppV3_ServiceRun(argument, &s_network.mailbox, AppV3_NetworkAdvance);

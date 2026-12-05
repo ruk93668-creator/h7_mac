@@ -37,8 +37,11 @@ typedef struct
 {
 	//回调上下文，由调用者管理
 	void *context;
+	//确保数据、描述符和所有权的可见顺序
 	void (*barrier)(void *context);
+	//发布下一个发送尾指针，不在回调中修改软件索引
 	void (*tx_kick)(void *context, uint32_t tail);
+	//发布接收guard边界，使已归还的容量重新可用
 	void (*rx_kick)(void *context, uint32_t tail);
 } EthDmaOps_t;
 typedef struct
@@ -70,7 +73,8 @@ typedef struct
 } EthDmaRing_t;
 
 //仅在硬件停止并确认复位后重建；内存须 32 字节对齐、DMA 可达且非缓存
-//调用者串行使用，ISR 不操作软件环
+//ops在本次调用中按值复制；context及memory在环使用期间必须有效
+//调用者串行使用，ISR不操作软件环，失败不建立新环
 EthResult_t eth_ring_reset(
 	EthDmaRing_t *ring,
 	EthDmaMemory_t *memory,

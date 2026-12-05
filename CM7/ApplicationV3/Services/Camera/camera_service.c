@@ -102,6 +102,7 @@ static uint8_t s_next_consumer;
 //CameraTask将每路回复发往所属消费者，不共享下行队首。
 static SysResult_t CameraFrame_Send(CameraFrameConsumer_t consumer, const AppMessage_t *message)
 {
+    //网络独占下行队列，背压不会占住USB或Storage的队首
     if (consumer == CAMERA_FRAME_CONSUMER_ETHERNET)
         return App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, message);
     if (consumer == CAMERA_FRAME_CONSUMER_STORAGE)
@@ -218,6 +219,7 @@ static void CameraFrame_Acquire(CameraTransfer_t *transfer, CameraFrameConsumer_
 static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool admission, CameraFrameSend_t send)
 {
     CameraTransfer_t *transfer = &s_transfers[consumer];
+    //仅网络JPEG允许本轮交付已准备的回复，不增加本轮物理借还次数
     const bool network_jpeg = consumer == CAMERA_FRAME_CONSUMER_ETHERNET &&
         (transfer->jpeg || (s_camera.config != NULL && s_camera.config->format == CAMERA_PIXEL_FORMAT_JPEG));
     SysResult_t result;
@@ -266,6 +268,7 @@ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool 
         }
         else
             CameraFrame_Terminal(transfer, APP_MESSAGE_RETURN_ACK, SYS_OK);
+        //归还已经由Camera完成，网络JPEG可继续投递ACK；队满仍保留回复
         if (!network_jpeg)
             return SYS_OK;
     }
@@ -329,6 +332,7 @@ static SysResult_t CameraService_AdvanceFrames(bool admission)
     for (count = 0U; count < 4U && App_MessagesReceive(APP_CHANNEL_STORAGE_TO_CAMERA, &message); ++count)
         CameraFrame_Receive(CAMERA_FRAME_CONSUMER_STORAGE, &message, admission);
 
+    //每轮最多处理四条网络消息，避免持续入队饿死其他消费者和硬件推进
     for (count = 0U; count < 4U && App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &message); ++count)
         CameraFrame_Receive(CAMERA_FRAME_CONSUMER_ETHERNET, &message, admission);
 

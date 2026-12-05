@@ -125,6 +125,7 @@ EthResult_t eth_mac_init(const uint8_t mac[6])
 	unsigned index;
 	EthResult_t result;
 
+	//拒绝空地址、组播和全零地址，不改变已有硬件状态
 	if (mac == NULL || (mac[0] & 1U) != 0U)
 		return ETH_ARGUMENT;
 	for (index = 0U;
@@ -133,11 +134,13 @@ EthResult_t eth_mac_init(const uint8_t mac[6])
 		address_bits |= mac[index];
 	if (address_bits == 0U)
 		return ETH_ARGUMENT;
+	//只有OFF状态可初始化，DMA内存属性通过后才准备硬件
 	if (s_state != ETH_MAC_OFF)
 		return ETH_STATE;
 	if (!eth_memory_valid())
 		return ETH_MEMORY;
 	memcpy(s_mac_address, mac, 6U);
+	//按实际HCLK选择既有MDC分频，超出支持范围时拒绝初始化
 	hclk_hz = HAL_RCC_GetHCLKFreq();
 	if (hclk_hz < 20000000U || hclk_hz > 300000000U)
 		return ETH_ARGUMENT;
@@ -154,6 +157,7 @@ EthResult_t eth_mac_init(const uint8_t mac[6])
 	else
 		s_mdio_div = ETH_MACMDIOAR_CR_DIV124;
 
+	//先准备板级引脚和时钟，再复位MAC并探测指定PHY
 	EthBoard_Prepare();
 	result = EthMac_Reset();
 	if (result != ETH_OK)
@@ -172,6 +176,7 @@ EthResult_t eth_mac_init(const uint8_t mac[6])
 			return found == ETH_PHY_IO ? ETH_MDIO : ETH_PHY_MISSING;
 		}
 	}
+	//PHY标识确认后进入READY，尚未启动收发
 	s_state = ETH_MAC_READY;
 	return ETH_OK;
 }
@@ -188,12 +193,14 @@ EthResult_t eth_mac_recover(const uint8_t mac[6])
         address_bits |= mac[index];
     if (address_bits == 0U)
         return ETH_ARGUMENT;
+    //恢复前仍须证明旧DMA已停止；失败保留错误状态，不继续初始化
     if (s_state != ETH_MAC_OFF)
     {
         result = eth_mac_stop();
         if (result != ETH_OK)
             return result;
     }
+    //退回初始化入口只重建实例，不清除累计统计和首次MDIO现场
     s_state = ETH_MAC_OFF;
     return eth_mac_init(mac);
 }
@@ -207,6 +214,7 @@ EthResult_t eth_mac_get_link(EthLinkState_t *snapshot)
 
 	if (snapshot == NULL)
 		return ETH_ARGUMENT;
+	//先清输出，链路断开时只交付up标志，不沿用旧速率
 	memset(snapshot, 0, sizeof(*snapshot));
 	if (s_state == ETH_MAC_OFF)
 		return ETH_STATE;
@@ -218,6 +226,7 @@ EthResult_t eth_mac_get_link(EthLinkState_t *snapshot)
 		return ETH_OK;
 	if (EthMac_ReadPhyRegister(NULL, 0U, 0U, &control) != 0)
 		return ETH_MDIO;
+	//自动协商未结束或模式编码无效时，不能按旧配置启动MAC
 	if ((control & 0x1000U) != 0U)
 	{
 		if (!link.autoneg_complete)
@@ -237,6 +246,7 @@ EthResult_t eth_mac_get_link(EthLinkState_t *snapshot)
 	}
 	else
 	{
+		//强制模式直接使用控制寄存器中的速率与双工位
 		snapshot->speed_mbps = (control & 0x2000U) != 0U ? 100U : 10U;
 		snapshot->full_duplex = (uint8_t)((control & 0x100U) != 0U);
 	}
@@ -251,6 +261,7 @@ EthResult_t eth_mac_start(void)
 	EthRingStatistics_t old;
 	uint32_t sequence;
 
+	//拒绝重复启动及尚未处理的中断故障，启动前重新核对内存和PHY
 	if (s_state != ETH_MAC_READY || s_irq_fault)
 		return ETH_STATE;
 	if (!eth_memory_valid())
@@ -263,6 +274,7 @@ EthResult_t eth_mac_start(void)
 	result = eth_mac_get_link(&link);
 	if (result != ETH_OK || !link.up)
 		return result != ETH_OK ? result : ETH_LINK_DOWN;
+	//链路有效后先复位DMA，再重建软件环，避免旧描述符继续被访问
 	result = EthMac_Reset();
 	if (result != ETH_OK)
 	{
@@ -271,6 +283,7 @@ EthResult_t eth_mac_start(void)
 		return result;
 	}
 	EthMac_Configure();
+	//重建环时保留累计计数，发送ticket序号沿用上一轮进度
 	old = s_ring.statistics;
 	sequence = s_ring.sequence;
 	result = eth_ring_reset(&s_ring, &g_eth_dma_memory, &s_ops);
@@ -282,6 +295,7 @@ EthResult_t eth_mac_start(void)
 	}
 	s_ring.statistics = old;
 	s_ring.sequence = sequence;
+	//绑定描述符基址、环长度与初始guard，随后按确认的链路配置MAC
 	ETH->DMACTDLAR = (uint32_t)(uintptr_t)g_eth_dma_memory.tx;
 	ETH->DMACRDLAR = (uint32_t)(uintptr_t)g_eth_dma_memory.rx;
 	ETH->DMACTDRLR = ETH_RING_SIZE - 1U;
@@ -292,6 +306,7 @@ EthResult_t eth_mac_start(void)
 		ETH->MACCR |= ETH_MACCR_FES;
 	if (link.full_duplex)
 		ETH->MACCR |= ETH_MACCR_DM;
+	//发送FIFO清空必须在既有等待上限内完成，失败不进入RUNNING
 	ETH->MTLTQOMR |= ETH_MTLTQOMR_FTQ;
 	if (EthMac_WaitClear(&ETH->MTLTQOMR, ETH_MTLTQOMR_FTQ, ETH_MAC_FLUSH_TIMEOUT_MS) != 0)
 	{
@@ -301,6 +316,7 @@ EthResult_t eth_mac_start(void)
 	}
 	ETH->DMACSR = ETH_MAC_DMA_W1C;
 	__DSB();
+	//发布描述符配置后使能收发，并读回确认MAC与DMA确已运行
 	ETH->MACCR |= ETH_MACCR_TE | ETH_MACCR_RE;
 	ETH->DMACTCR |= ETH_DMACTCR_ST;
 	ETH->DMACRCR |= ETH_DMACRCR_SR;
@@ -327,6 +343,7 @@ EthResult_t eth_mac_stop(void)
 
 	if (s_state == ETH_MAC_OFF)
 		return ETH_STATE;
+	//必须先确认复位成功，才能把未完成发送计为中止并释放软件占用
 	result = EthMac_Reset();
 	if (result != ETH_OK)
 	{
@@ -335,6 +352,7 @@ EthResult_t eth_mac_stop(void)
 	}
 	s_ring.statistics.tx_aborted += s_ring.tx_count;
 	s_ring.tx_count = 0U;
+	//恢复READY仅表示硬件已停止并重新配置，不自动重启收发
 	EthMac_Configure();
 	s_state = ETH_MAC_READY;
 	return ETH_OK;
@@ -378,6 +396,7 @@ EthResult_t eth_mac_service(void)
 	EthLinkState_t link;
 	EthResult_t result;
 
+	//ISR只锁存故障；任务在此执行有界停止并保留FAULT
 	if (s_irq_fault)
 	{
 		result = eth_mac_stop();
@@ -391,6 +410,7 @@ EthResult_t eth_mac_service(void)
 	//MDIO 失败只表明本次读不到链路；保持上次确认的运行状态。
 	if (result == ETH_MDIO)
 		return result;
+	//链路断开或协商模式变化均先停止，后续重启交给上层生命周期
 	if (result != ETH_OK || !link.up || link.speed_mbps != s_active_link.speed_mbps ||
 		link.full_duplex != s_active_link.full_duplex)
 	{
@@ -411,6 +431,7 @@ EthResult_t eth_mac_get_address(uint8_t mac[6])
 	return ETH_OK;
 }
 
+//计算首故障记录校验值，不读取当前硬件
 static uint32_t EthMac_MdioCheck(const EthMdioFault_t *fault)
 {
 	return ~ETH_MDIO_FAULT_MAGIC ^ fault->stage ^ fault->tick_ms ^ fault->macmdioar ^
@@ -418,6 +439,7 @@ static uint32_t EthMac_MdioCheck(const EthMdioFault_t *fault)
 		fault->phy_register ^ fault->write;
 }
 
+//只接受完整发布且阶段有效的保留记录
 static int EthMac_MdioFaultValid(void)
 {
 	return s_mdio_first.magic == ETH_MDIO_FAULT_MAGIC &&
@@ -446,6 +468,7 @@ EthResult_t eth_mac_get_statistics(EthStatistics_t *snapshot)
 	snapshot->irq_mac_error = s_irq_mac_error;
 	snapshot->last_dma_status = s_last_dma;
 	snapshot->last_mac_status = s_last_mac;
+	//先恢复进入前的中断状态；首次MDIO现场由同一任务单独校验后读取
 	__set_PRIMASK(mask);
 	if (EthMac_MdioFaultValid())
 		snapshot->first_mdio_fault = s_mdio_first.fault;
@@ -458,6 +481,7 @@ void ETH_IRQHandler(void)
 	uint32_t dma_status = ETH->DMACSR;
 	uint32_t mac_status = ETH->MACISR;
 
+	//只记录本次中断快照与累计计数，不在ISR等待MDIO或回收环
 	s_last_dma = dma_status;
 	if (dma_status & ETH_DMACSR_TI)
 		++s_irq_tx;
@@ -481,6 +505,7 @@ void ETH_IRQHandler(void)
 		ETH->MACIER = 0U;
 		ETH->DMACIER = 0U;
 	}
+	//仅对已定义的写一清零状态应答，停止与资源退休留给任务
 	ETH->DMACSR = dma_status & ETH_MAC_DMA_W1C;
 	__DSB();
 }
@@ -497,6 +522,7 @@ static int EthMac_WaitClear(
 	uint32_t start = HAL_GetTick();
 	uint32_t spins = 0U;
 
+	//按无符号时间差处理时基回绕，自旋上限避免时基停滞时无限等待
 	while ((*reg & bits) != 0U)
 	{
 		if ((uint32_t)(HAL_GetTick() - start) >= timeout || ++spins >= ETH_MAC_WAIT_SPIN_LIMIT)
@@ -505,11 +531,13 @@ static int EthMac_WaitClear(
 	return 0;
 }
 
+//累计失败并在尚无有效首故障时保存现场
 static void EthMac_RecordMdioFault(EthMdioStage_t stage, uint8_t address, uint8_t reg, int write)
 {
 	uint32_t macmdioar = ETH->MACMDIOAR;
 	uint32_t macmdiodr = ETH->MACMDIODR;
 
+	//每次失败均累计分类计数，现场有效时不覆盖首次记录
 	++s_statistics.mdio_errors;
 	if (stage == ETH_MDIO_BUSY_ON_ENTRY)
 		++s_statistics.mdio_busy_on_entry;
@@ -520,6 +548,7 @@ static void EthMac_RecordMdioFault(EthMdioStage_t stage, uint8_t address, uint8_
 	if (EthMac_MdioFaultValid())
 		return;
 
+	//先撤销有效标记，再写现场和校验值；写完后最后发布有效标记
 	s_mdio_first.magic = 0U;
 	s_mdio_first.fault.stage = (uint32_t)stage;
 	s_mdio_first.fault.tick_ms = HAL_GetTick();
@@ -546,11 +575,13 @@ static int EthMac_AccessPhyRegister(
 )
 {
 	(void)context;
+	//入口忙与发起后等待超时分别记录，不覆盖仍在执行的命令
 	if ((ETH->MACMDIOAR & ETH_MACMDIOAR_MB) != 0U)
 	{
 		EthMac_RecordMdioFault(ETH_MDIO_BUSY_ON_ENTRY, address, reg, write);
 		return -1;
 	}
+	//写操作先装数据，再发布PHY地址、寄存器和读写命令
 	if (write)
 		ETH->MACMDIODR = *value;
 	ETH->MACMDIOAR = s_mdio_div | ((uint32_t)address << 21) | ((uint32_t)reg << 16) |
@@ -560,6 +591,7 @@ static int EthMac_AccessPhyRegister(
 		EthMac_RecordMdioFault(ETH_MDIO_WAIT_TIMEOUT, address, reg, write);
 		return -1;
 	}
+	//只有等待成功才回写读结果，失败时不能把MDIODR当作有效数据
 	if (!write)
 		*value = (uint16_t)ETH->MACMDIODR;
 	return 0;
@@ -617,6 +649,7 @@ static void EthMac_KickRx(
 //屏蔽中断并确认 MAC 和 DMA 已复位
 static EthResult_t EthMac_Reset(void)
 {
+	//先关闭中断源和NVIC，随后复位硬件，不依赖ISR推进停止
 	HAL_NVIC_DisableIRQ(ETH_IRQn);
 	ETH->DMACIER = 0U;
 	ETH->MACIER = 0U;
@@ -628,6 +661,7 @@ static EthResult_t EthMac_Reset(void)
 	ETH->DMAMR = ETH_DMAMR_SWR;
 	if (EthMac_WaitClear(&ETH->DMAMR, ETH_DMAMR_SWR, ETH_MAC_RESET_TIMEOUT_MS) != 0)
 		return ETH_TIMEOUT;
+	//复位位确认清除后才撤销软件故障锁存，首次MDIO记录保持不变
 	HAL_NVIC_ClearPendingIRQ(ETH_IRQn);
 	s_irq_fault = 0U;
 	return ETH_OK;
@@ -644,6 +678,7 @@ static void EthMac_Configure(void)
 	ETH->MACA0HR = ((uint32_t)s_mac_address[5] << 8) | s_mac_address[4];
 	ETH->MACA0LR = ((uint32_t)s_mac_address[3] << 24) | ((uint32_t)s_mac_address[2] << 16) |
 		((uint32_t)s_mac_address[1] << 8) | s_mac_address[0];
+	//收发FIFO使用完整帧存储转发，DMA只访问专用缓冲和固定步长描述符
 	ETH->MTLTQOMR |= ETH_MTLTQOMR_TSF;
 	ETH->MTLRQOMR |= ETH_MTLRQOMR_RSF;
 	ETH->DMASBMR = ETH_DMASBMR_AAL | ETH_DMASBMR_FB;

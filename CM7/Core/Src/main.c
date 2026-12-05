@@ -187,8 +187,8 @@ Error_Handler();
 		/*  System Fault Policy */
 	}	
 #ifdef ETH_NETWORK_SERVICE
-    //Framework 已完成 SDMMC Region 3，之后才允许开启 DCache。
-    //Camera、IPC、Ethernet DMA 继续使用各自的非缓存窗口。
+    //Framework完成SDMMC非缓存窗口配置后，才在网络配置下开启DCache
+    //相机、IPC和Ethernet DMA仍由各自MPU窗口约束，CPU私有区可缓存
     __DSB();
     SCB_EnableDCache();
     __DSB();
@@ -322,7 +322,7 @@ static void MPU_Config(void)
   MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE; 
   
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
-  /* Dedicated Ethernet DMA window; configured before DCache is enabled. */
+  //先建立Ethernet DMA窗口；正式网络配置还会建立CPU和JPEG缓存窗口
   eth_memory_configure();
   /* Enables the MPU */
   HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);

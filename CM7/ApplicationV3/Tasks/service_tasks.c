@@ -105,7 +105,7 @@ static SysResult_t AppV3_StartupReadable(AppV3Queue_t queue, void *context)
 }
 
 
-//由原ControlTask串行调度实际Service；表只描述当前已接入的依赖。
+//由原ControlTask串行调度Service；网络自动启动开关不取消静态任务登记
 #ifndef APP_NETWORK_BOOT
 #define APP_NETWORK_BOOT 0
 #endif
@@ -439,7 +439,7 @@ static SysResult_t Supervisor_Submit(void)
         case RUNTIME_TARGET_STORAGE:
             return StorageService_Request(id, (StorageServiceOperation_t)operation, s_supervisor.file_number);
         case RUNTIME_TARGET_NETWORK:
-            //该监督器组件提供 DHCP HTTP 视频，底层静态/TCP/UDP 可单独经 Service API 使用。
+            //此生产入口固定选择DHCP和HTTP，尚不携带UDP Video目标配置
             return NetworkService_Request(id, (NetworkServiceOperation_t)operation, 0x101U);
         default:
             return SYS_ERR_NOT_SUPPORTED;
@@ -458,7 +458,7 @@ void AppV3Supervisor_Poll(void)
     if (s_supervisor.pending == NULL)
         return;
 
-    //超时保留已到达Service队列的命令，停止后续调度并等待匹配的迟到结果。
+    //网络预留TCP退休等待；超时仍保留已提交命令身份，等待匹配的迟到结果
     if (xTaskGetTickCount() - s_supervisor.started >= pdMS_TO_TICKS(s_supervisor.pending->service == RUNTIME_TARGET_NETWORK ?
         140000U : SUPERVISOR_TIMEOUT_MS))
     {
@@ -489,7 +489,7 @@ static void AppV3_ControlRun(void *argument)
     AppV3Queue_t startup_queue;
     AppV3EventLoop_t loop = {.initialized = false};
 #if APP_NETWORK_BOOT
-    bool network_requested = false;
+    bool network_requested = false; //仅BUSY留待下一轮，其他结果不再自动发布
 #endif
     SysResult_t result = AppV3EventLoop_Init(&loop, RUNTIME_TARGET_CONTROL);
     (void)argument;

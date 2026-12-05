@@ -10,11 +10,12 @@ typedef char memory_fits[(sizeof(EthDmaMemory_t) <= ETH_DMA_WINDOW) ? 1 : -1];
 
 //对外接口实现
 
-//配置早期启动的专用非缓存 MPU 区域
+//配置DMA非缓存区，正式网络服务另配CPU缓存区
 void eth_memory_configure(void)
 {
 	MPU_Region_InitTypeDef region = {0};
 
+	//Region4覆盖专用DMA窗口，禁止执行且不经DCache
 	region.Enable = MPU_REGION_ENABLE;
 	region.Number = MPU_REGION_NUMBER4;
 	region.BaseAddress = ETH_DMA_BASE;
@@ -36,7 +37,7 @@ void eth_memory_configure(void)
     region.IsBufferable = MPU_ACCESS_BUFFERABLE;
     HAL_MPU_ConfigRegion(&region);
 
-    //仅 CPU 访问的 JPEG 私有副本，沿用 E7 AXI 对照版的 64 KiB 缓存属性。
+    //Region6供CPU保存JPEG私有副本，沿用前一CPU窗口的缓存属性。
     region.Number = MPU_REGION_NUMBER6;
     region.BaseAddress = 0x24020000U;
     HAL_MPU_ConfigRegion(&region);
@@ -55,14 +56,17 @@ int eth_memory_valid(void)
 	const uint32_t expected = MPU_RASR_ENABLE_Msk | MPU_RASR_XN_Msk | (3UL << MPU_RASR_AP_Pos) |
 		(1UL << MPU_RASR_TEX_Pos) | MPU_RASR_S_Msk | (MPU_REGION_SIZE_32KB << MPU_RASR_SIZE_Pos);
 
+	//同时检查链接位置和MPU使能，不能只凭编译期地址定义放行
 	if ((uintptr_t)&g_eth_dma_memory != ETH_DMA_BASE || (MPU->CTRL & MPU_CTRL_ENABLE_Msk) == 0U)
 		return 0;
+	//MPU区域选择寄存器是共享状态，检查期间保存并恢复原选择
 	primask = __get_PRIMASK();
 	__disable_irq();
 	previous_region = MPU->RNR;
 	MPU->RNR = 4U;
 	region_base = MPU->RBAR & MPU_RBAR_ADDR_Msk;
 	attributes = MPU->RASR;
+	//要求Region4的实际属性完全匹配DMA访问契约
 	if (region_base != ETH_DMA_BASE || attributes != expected)
 		memory_valid = 0;
 	//拒绝高优先级 MPU 区域覆盖专用 DMA 窗口
@@ -78,6 +82,7 @@ int eth_memory_valid(void)
 		if ((attributes & MPU_RASR_ENABLE_Msk) == 0U)
 			continue;
 		region_size = ((attributes & MPU_RASR_SIZE_Msk) >> MPU_RASR_SIZE_Pos) + 1U;
+		//无法用32位长度表示的覆盖范围按不安全处理
 		if (region_size >= 32U)
 		{
 			memory_valid = 0;

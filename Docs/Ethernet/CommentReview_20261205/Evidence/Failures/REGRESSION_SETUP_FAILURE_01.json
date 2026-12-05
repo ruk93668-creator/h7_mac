@@ -1,0 +1,9 @@
+{
+  "status": "FAIL_HELPER_SETUP",
+  "native_exit": 1,
+  "failed_operation": "cmd /d /c call VsDevCmd.bat then set",
+  "tests_started": false,
+  "production_test_failure": false,
+  "original_source_sha256": "5c5c5f024d6f6f56561e0fbb9c7499fb8a4dff2d2edbef01a3262b7759d7f680",
+  "cause": "Nested command quoting suspected; native batch invocation will be checked separately."
+}

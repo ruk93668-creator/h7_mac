@@ -27,7 +27,7 @@ static SysResult_t Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarg
     size_t command_size, AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
 {
     SysResult_t result;
-
+    //只在所属任务首次建立邮箱，不能覆盖已经公开的队列
     if (mailbox == NULL || endpoint == NULL)
         return SYS_ERR_INVALID_ARG;
     if (!App_MessagesIsOwner(owner) || mailbox->queue.generation != 0U)
@@ -35,7 +35,7 @@ static SysResult_t Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarg
     result = AppV3Queue_Alloc(command_size, APP_V3_SERVICE_DEPTH, &mailbox->queue);
     if (result != SYS_OK)
         return result;
-
+    //先建立可读订阅，失败由统一回退释放尚未公开的队列
     mailbox->owner = owner;
     result = AppV3EventLoop_Init(&mailbox->loop, owner);
     if (result == SYS_OK)
@@ -45,10 +45,10 @@ static SysResult_t Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarg
         AppV3Mailbox_Discard(mailbox, endpoint);
         return result;
     }
-    *endpoint = mailbox->queue;
+    *endpoint = mailbox->queue; //订阅成功后才向请求方公开句柄
     return SYS_OK;
 }
-
+//普通服务保持原命令尺寸，Network必须使用专用入口
 SysResult_t AppV3Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarget_t owner,
     AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
 {
@@ -56,7 +56,7 @@ SysResult_t AppV3Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarget
         return SYS_ERR_INVALID_ARG;
     return Mailbox_Init(mailbox, owner, sizeof(AppV3ServiceCommand_t), readable, endpoint);
 }
-
+//Network独占定长配置命令，不扩大其他服务的队列项
 SysResult_t AppV3Mailbox_InitNetwork(AppV3ServiceMailbox_t *mailbox,
     AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
 {
@@ -94,7 +94,7 @@ static SysResult_t Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_
     AppV3RecordRef_t reference = {0};
     RuntimeEventTarget_t requester;
     SysResult_t result, close_result;
-
+    //请求身份来自当前登记任务，零编号不能参与终结匹配
     if (endpoint == NULL || command_id == 0U)
         return SYS_ERR_INVALID_ARG;
     //调用者身份从已登记任务取得，命令载荷不参与身份选择。
@@ -136,7 +136,7 @@ static SysResult_t Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_
                 AppV3ServiceCommand_t command = {command_id, operation, argument, requester};
                 result = AppV3Queue_Put(*endpoint, &command, 0U);
             }
-
+            //只有实际入队才保留终结预留，队满时允许调用者原样重试
             if (result != SYS_OK && requester != RUNTIME_TARGET_CONTROL)
                 AppV3Business_CancelReservation(requester, owner, command_id);
         }
@@ -146,7 +146,7 @@ static SysResult_t Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_
     configASSERT(close_result == SYS_OK);
     return result;
 }
-
+//兼容普通服务请求，专用网络载荷不可经此入口截断
 SysResult_t AppV3Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_t *endpoint,
     uint32_t command_id, uint32_t operation, uint32_t argument)
 {
@@ -154,7 +154,7 @@ SysResult_t AppV3Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_t 
         return SYS_ERR_INVALID_ARG;
     return Mailbox_Request(owner, endpoint, command_id, operation, argument, NULL);
 }
-
+//在本次调用内复制配置，返回后不再引用调用者缓冲
 SysResult_t AppV3Mailbox_RequestNetwork(const AppV3Queue_t *endpoint,
     uint32_t command_id, uint32_t operation, uint32_t argument,
     const uint8_t payload[APP_V3_MAILBOX_NETWORK_PAYLOAD_BYTES])
@@ -185,12 +185,14 @@ static SysResult_t Mailbox_Get(AppV3ServiceMailbox_t *mailbox, void *command)
     if (!App_MessagesIsOwner(mailbox->owner) || !AppV3_BusinessReady() ||
         AppV3Record_Query(mailbox->owner, &recorded) != SYS_OK || recorded != SYS_OK)
         return SYS_ERR_INVALID_STATE;
+    //旧终结仍被队列背压阻塞时，禁止取下一命令覆盖其身份
     result = AppV3Mailbox_Flush(mailbox);
     if (result != SYS_OK)
         return result;
     return AppV3Queue_Get(mailbox->queue, command, 0U);
 }
 
+//取出后再校验来源和单调编号，拒绝重复执行旧事务
 static SysResult_t Mailbox_Accept(AppV3ServiceMailbox_t *mailbox, uint32_t requester, uint32_t command_id)
 {
     uint32_t *previous;
@@ -220,6 +222,7 @@ SysResult_t AppV3Mailbox_Receive(AppV3ServiceMailbox_t *mailbox, AppV3ServiceCom
     return result == SYS_OK ? Mailbox_Accept(mailbox, (uint32_t)command->requester, command->command_id) : result;
 }
 
+//仅NetworkTask读取网络命令，保留无效命令字段供所属服务终结
 SysResult_t AppV3Mailbox_ReceiveNetwork(AppV3ServiceMailbox_t *mailbox,
     AppV3MailboxNetworkCommand_t *command)
 {
@@ -263,6 +266,7 @@ static SysResult_t Mailbox_Complete(AppV3ServiceMailbox_t *mailbox,
         mailbox->pending.frame.size_bytes = APP_V3_HARDWARE_RESULT_TAG;
         mailbox->pending.frame.size_bytes2 = hardware->detail;
     }
+    //先保留完整终结再尝试发送，队满不能丢失本次事务结果
     mailbox->pending_valid = true;
     return AppV3Mailbox_Flush(mailbox);
 }

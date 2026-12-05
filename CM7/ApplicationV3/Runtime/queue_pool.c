@@ -3,7 +3,7 @@
 #include "platform_sync.h"
 #include "queue.h"
 
-//八条物理帧/业务通道与四个服务邮箱，共十二个静态队列
+//八条业务消息队列与四个服务邮箱使用十二个静态槽，记录通知另占信号配额
 #define MESSAGE_SLOTS 12U
 //每个业务队列可保存的最大消息条数
 #define MESSAGE_DEPTH 4U

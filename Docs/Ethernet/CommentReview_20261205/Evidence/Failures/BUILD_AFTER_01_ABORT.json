@@ -1,0 +1,31 @@
+{
+  "status": "ABORTED_HELPER_CONFIGURATION",
+  "reason": "Superseded multi-target verification helper; corrected single-target BEFORE_02/AFTER_02 runs remain active",
+  "processes": [
+    {
+      "ProcessId": 76244,
+      "ParentProcessId": 64288,
+      "Name": "python.exe",
+      "CommandLine": "\"C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" -B Docs/Ethernet/CommentReview_20261205/Tools/build_comment_snapshots.py --phase after --output D:/32/STM32H7/h7_mac_wk/output/network_comments_validation_20261205_01/after"
+    },
+    {
+      "ProcessId": 192776,
+      "ParentProcessId": 76244,
+      "Name": "UV4.exe",
+      "CommandLine": "D:\\32\\UV4\\UV4.exe -j0 -r D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after\\source\\MDK-ARM\\_comment_compare_cm7_raw.uvprojx -t h7_mac_CM7 -o D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after\\cm7_raw\\build.log"
+    },
+    {
+      "ProcessId": 139280,
+      "ParentProcessId": 192776,
+      "Name": "armcc.exe",
+      "CommandLine": "\"D:\\32\\ARM\\ARMCC\\Bin\\ArmCC\" --Via \"d:\\32\\stm32h7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after\\cm7_raw\\stm32h7xx_ll_sdmmc.__i\""
+    },
+    {
+      "ProcessId": 147188,
+      "ParentProcessId": 139280,
+      "Name": "conhost.exe",
+      "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    }
+  ],
+  "board_access": false
+}

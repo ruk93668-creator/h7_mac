@@ -27,7 +27,7 @@ typedef struct
 	uint32_t tx_submitted;
 	//成功回收的发送数
 	uint32_t tx_completed;
-	//对应操作的失败次数
+	//描述符报告发送失败的完成数
 	uint32_t tx_errors;
 	//内部发送槽耗尽次数
 	uint32_t tx_full;
@@ -35,11 +35,11 @@ typedef struct
 	uint32_t tx_aborted;
 	//已复制给调用者的接收帧数
 	uint32_t rx_delivered;
-	//对应操作的失败次数
+	//丢弃的错误或跨描述符接收片段数
 	uint32_t rx_errors;
 	//调用者接收容量不足次数
 	uint32_t rx_small;
-	//对应操作的失败次数
+	//软件占用与描述符OWN不一致的次数
 	uint32_t ownership_errors;
 } EthRingStatistics_t;
 

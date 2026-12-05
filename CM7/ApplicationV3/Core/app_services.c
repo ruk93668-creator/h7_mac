@@ -29,7 +29,7 @@ static StackType_t s_camera_stack[1536U] __attribute__((aligned(8)));
 static StackType_t s_usb_stack[2048U] __attribute__((aligned(8)));
 //Storage任务独占栈，按八字节对齐
 static StackType_t s_storage_stack[2048U] __attribute__((aligned(8)));
-//网络拥有者的静态栈，2048 个字，优先级不改变已有服务。
+//NetworkTask独占2048字静态栈，登记优先级不改变其他服务
 static StackType_t s_network_stack[2048U] __attribute__((aligned(8)));
 
 //四个服务的静态实例，由各自初始化流程维护
@@ -84,6 +84,7 @@ static const AppV3ServiceRecord_t s_services[] =
     },
     {
         {
+            //网络服务沿用公共任务创建和BOOT屏障，不在登记时启动MAC
             RUNTIME_TARGET_NETWORK, "Network", AppV3_NetworkRun,
             s_network_stack, STACK_WORDS(s_network_stack), 2U, RUNTIME_EVENT_BOOT_READY
         },

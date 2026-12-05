@@ -9,7 +9,7 @@
 #define APP_V3_PIPE_USB     2U
 //监督器中录像组件的活动位
 #define APP_V3_PIPE_RECORD  4U
-//HTTP 摄像头消费者依赖 Camera，启停顺序由原监督器统一管理。
+//HTTP网络消费者依赖Camera，启动先相机、停止先网络
 #define APP_V3_PIPE_NETWORK 8U
 
 //由Control发布的组件状态与当前业务进展
@@ -35,7 +35,7 @@ typedef struct
     AppV3ServiceEvent_t usb;
     //最近收到的Storage终结结果及真实卷状态
     AppV3ServiceEvent_t storage;
-    //最近收到的 Network 真实生命周期终结。
+    //最近收到的Network真实终结，不以命令入队代替资源退休
     AppV3ServiceEvent_t network;
 } AppV3SupervisorStatus_t;
 

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\network_comments_20261205\Tests\Ethernet\run_e6_host.py", line 46, in <module>
+    main()
+  File "D:\32\STM32H7\h7_mac_wk\output\network_comments_20261205\Tests\Ethernet\run_e6_host.py", line 25, in main
+    subprocess.run(['cl', *flags, warning, '/WX', '/c', *sources], cwd=root, check=True)
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] 系统找不到指定的文件。

@@ -17,15 +17,17 @@ typedef struct
     uint32_t arp_errors;   //应用 ARP 查询返回失败次数
 } EthUdpTxStats_t;
 
-//启动独立 IPv4 PCB 并申请本地临时端口。按值保存对端，netif 必须存续至 stop。
+//唯一拥有者启动独立IPv4 PCB并申请本地临时端口，禁止ISR调用。
+//按值保存对端，netif借用至stop；ERR_OK后仍须等待peer_ready。
 err_t eth_udp_tx_start(struct netif *netif, const ip4_addr_t *peer, uint16_t port);
 //有效直连且 ARP 已解析返回 ERR_OK，待解析返回 ERR_INPROGRESS。
 //链路或地址不可用时返回 ERR_RTE 并清除探测节奏，由 NetworkTask 继续轮询。
 err_t eth_udp_tx_peer_ready(void);
-//同步复制 UDP Payload，未解析时不分配 PBUF 或启动查询。
+//同步复制UDP Payload到PBUF_RAM，未解析时不分配PBUF或启动查询。
 //ERR_MEM 表示未提交。ERR_OK 仅表示 lwIP 接受，调用者可立即复用 data。
 err_t eth_udp_tx_send(const void *data, uint16_t length);
-//同一拥有者同步移除 PCB，允许重复调用。累计统计保留。
+//同一拥有者同步移除PCB，允许重复调用；累计统计保留，不销毁netif。
+//上层须先停止新分片和归还私有帧视图，再确认整个网络实例退休。
 void eth_udp_tx_stop(void);
 //同一拥有者读取累计统计，空指针时不写入。
 void eth_udp_tx_get_statistics(EthUdpTxStats_t *stats);

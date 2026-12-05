@@ -1,0 +1,1391 @@
+{
+  "status": "BIN_EQUIVALENT",
+  "scope": "FORMAL_FLASH_LOAD_BYTE_EQUIVALENCE",
+  "baseline": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+  "generated_at_utc": "2026-12-05T05:43:58.127454+00:00",
+  "tool_sha256": "9d0dd6bc8546a74e58098f17df5e9981fd3f029b099074f01531a325bb808cc9",
+  "elf_parser": "Strict stdlib ELF32 ARM PT_LOAD",
+  "flash_range": {
+    "start": "0x08000000",
+    "end_exclusive": "0x08200000"
+  },
+  "before": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02",
+  "after": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02",
+  "profiles": {
+    "cm7_jpeg": {
+      "status": "BIN_EQUIVALENT",
+      "errors": [],
+      "before": {
+        "hex": {
+          "bytes": 222112,
+          "address_byte_sha256": "d3f0d18a56d5504c49c231b65b862179bb7b83cb24c273cdfc04afa6a1405f9d",
+          "ranges": [
+            {
+              "start": "0x08000000",
+              "end_exclusive": "0x080363a0",
+              "bytes": 222112,
+              "data_sha256": "96b8643e20f1cd301524f190fb06991f1fe2d8488f506a687614629ca9049624"
+            }
+          ],
+          "records": 13888,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08000299"
+          }
+        },
+        "elf": {
+          "bytes": 222112,
+          "address_byte_sha256": "d3f0d18a56d5504c49c231b65b862179bb7b83cb24c273cdfc04afa6a1405f9d",
+          "ranges": [
+            {
+              "start": "0x08000000",
+              "end_exclusive": "0x080363a0",
+              "bytes": 222112,
+              "data_sha256": "96b8643e20f1cd301524f190fb06991f1fe2d8488f506a687614629ca9049624"
+            }
+          ],
+          "entry": "0x08000299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08000000",
+              "physical": "0x08000000",
+              "file_bytes": 222112,
+              "memory_bytes": 456812,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 234700
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex_elf_crosscheck": {
+          "equal": true,
+          "left_only_bytes": 0,
+          "right_only_bytes": 0,
+          "different_bytes": 0,
+          "left_only_examples": [],
+          "right_only_examples": [],
+          "different_examples": [],
+          "missing_bytes_filled_or_ignored": false
+        },
+        "map": {
+          "execution_regions": {
+            "ER_IROM1": {
+              "exec_base": 134217728,
+              "load_base": 134217728,
+              "size": 221364,
+              "maximum": 1048576,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_FW_INIT": {
+              "exec_base": 134439092,
+              "load_base": 134439092,
+              "size": 168,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_DEVICE_EXPORT": {
+              "exec_base": 134439260,
+              "load_base": 134439260,
+              "size": 4,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_IRAM1": {
+              "exec_base": 536870912,
+              "load_base": 134439472,
+              "size": 84928,
+              "maximum": 131008,
+              "attributes": "ABSOLUTE, COMPRESSED[0x00000170]"
+            },
+            "RW_ETH_MDIO_FAULT": {
+              "exec_base": 537001920,
+              "load_base": 134439472,
+              "size": 44,
+              "maximum": 64,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_SDMMC_DMA": {
+              "exec_base": 603979776,
+              "load_base": 134439268,
+              "size": 32768,
+              "maximum": 32768,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_ETHERNET_CPU": {
+              "exec_base": 604045312,
+              "load_base": 134439268,
+              "size": 43232,
+              "maximum": 65536,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_NETWORK_JPEG": {
+              "exec_base": 604110848,
+              "load_base": 134439472,
+              "size": 61440,
+              "maximum": 61440,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_ETHERNET_DMA": {
+              "exec_base": 604471296,
+              "load_base": 134439268,
+              "size": 12544,
+              "maximum": 32768,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_SHARED": {
+              "exec_base": 939524096,
+              "load_base": 134439264,
+              "size": 320,
+              "maximum": 4096,
+              "attributes": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+            }
+          },
+          "allocated_stack_symbols": {
+            "s_camera_stack@app_services.o(.bss)": {
+              "name": "s_camera_stack",
+              "address": 536872168,
+              "bytes": 6144,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_usb_stack@app_services.o(.bss)": {
+              "name": "s_usb_stack",
+              "address": 536878312,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_storage_stack@app_services.o(.bss)": {
+              "name": "s_storage_stack",
+              "address": 536886504,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_network_stack@app_services.o(.bss)": {
+              "name": "s_network_stack",
+              "address": 536894696,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_ipc_stack@ipc_task.o(.bss)": {
+              "name": "s_ipc_stack",
+              "address": 536913200,
+              "bytes": 2048,
+              "owner": "ipc_task.o(.bss)"
+            },
+            "s_control_stack@service_tasks.o(.bss)": {
+              "name": "s_control_stack",
+              "address": 536915272,
+              "bytes": 3072,
+              "owner": "service_tasks.o(.bss)"
+            },
+            "s_idle_stack@platform_rtos.o(.bss)": {
+              "name": "s_idle_stack",
+              "address": 536948032,
+              "bytes": 1024,
+              "owner": "platform_rtos.o(.bss)"
+            },
+            "Stack_Mem@startup_stm32h747xx_cm7.o(STACK)": {
+              "name": "Stack_Mem",
+              "address": 536951744,
+              "bytes": 4096,
+              "owner": "startup_stm32h747xx_cm7.o(STACK)"
+            }
+          },
+          "task_stack_note": "MAP Data symbol sizes are bytes, not task runtime high-water marks."
+        }
+      },
+      "after": {
+        "hex": {
+          "bytes": 222112,
+          "address_byte_sha256": "d3f0d18a56d5504c49c231b65b862179bb7b83cb24c273cdfc04afa6a1405f9d",
+          "ranges": [
+            {
+              "start": "0x08000000",
+              "end_exclusive": "0x080363a0",
+              "bytes": 222112,
+              "data_sha256": "96b8643e20f1cd301524f190fb06991f1fe2d8488f506a687614629ca9049624"
+            }
+          ],
+          "records": 13888,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08000299"
+          }
+        },
+        "elf": {
+          "bytes": 222112,
+          "address_byte_sha256": "d3f0d18a56d5504c49c231b65b862179bb7b83cb24c273cdfc04afa6a1405f9d",
+          "ranges": [
+            {
+              "start": "0x08000000",
+              "end_exclusive": "0x080363a0",
+              "bytes": 222112,
+              "data_sha256": "96b8643e20f1cd301524f190fb06991f1fe2d8488f506a687614629ca9049624"
+            }
+          ],
+          "entry": "0x08000299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08000000",
+              "physical": "0x08000000",
+              "file_bytes": 222112,
+              "memory_bytes": 456812,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 234700
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex_elf_crosscheck": {
+          "equal": true,
+          "left_only_bytes": 0,
+          "right_only_bytes": 0,
+          "different_bytes": 0,
+          "left_only_examples": [],
+          "right_only_examples": [],
+          "different_examples": [],
+          "missing_bytes_filled_or_ignored": false
+        },
+        "map": {
+          "execution_regions": {
+            "ER_IROM1": {
+              "exec_base": 134217728,
+              "load_base": 134217728,
+              "size": 221364,
+              "maximum": 1048576,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_FW_INIT": {
+              "exec_base": 134439092,
+              "load_base": 134439092,
+              "size": 168,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_DEVICE_EXPORT": {
+              "exec_base": 134439260,
+              "load_base": 134439260,
+              "size": 4,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_IRAM1": {
+              "exec_base": 536870912,
+              "load_base": 134439472,
+              "size": 84928,
+              "maximum": 131008,
+              "attributes": "ABSOLUTE, COMPRESSED[0x00000170]"
+            },
+            "RW_ETH_MDIO_FAULT": {
+              "exec_base": 537001920,
+              "load_base": 134439472,
+              "size": 44,
+              "maximum": 64,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_SDMMC_DMA": {
+              "exec_base": 603979776,
+              "load_base": 134439268,
+              "size": 32768,
+              "maximum": 32768,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_ETHERNET_CPU": {
+              "exec_base": 604045312,
+              "load_base": 134439268,
+              "size": 43232,
+              "maximum": 65536,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_NETWORK_JPEG": {
+              "exec_base": 604110848,
+              "load_base": 134439472,
+              "size": 61440,
+              "maximum": 61440,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_ETHERNET_DMA": {
+              "exec_base": 604471296,
+              "load_base": 134439268,
+              "size": 12544,
+              "maximum": 32768,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_SHARED": {
+              "exec_base": 939524096,
+              "load_base": 134439264,
+              "size": 320,
+              "maximum": 4096,
+              "attributes": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+            }
+          },
+          "allocated_stack_symbols": {
+            "s_camera_stack@app_services.o(.bss)": {
+              "name": "s_camera_stack",
+              "address": 536872168,
+              "bytes": 6144,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_usb_stack@app_services.o(.bss)": {
+              "name": "s_usb_stack",
+              "address": 536878312,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_storage_stack@app_services.o(.bss)": {
+              "name": "s_storage_stack",
+              "address": 536886504,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_network_stack@app_services.o(.bss)": {
+              "name": "s_network_stack",
+              "address": 536894696,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_ipc_stack@ipc_task.o(.bss)": {
+              "name": "s_ipc_stack",
+              "address": 536913200,
+              "bytes": 2048,
+              "owner": "ipc_task.o(.bss)"
+            },
+            "s_control_stack@service_tasks.o(.bss)": {
+              "name": "s_control_stack",
+              "address": 536915272,
+              "bytes": 3072,
+              "owner": "service_tasks.o(.bss)"
+            },
+            "s_idle_stack@platform_rtos.o(.bss)": {
+              "name": "s_idle_stack",
+              "address": 536948032,
+              "bytes": 1024,
+              "owner": "platform_rtos.o(.bss)"
+            },
+            "Stack_Mem@startup_stm32h747xx_cm7.o(STACK)": {
+              "name": "Stack_Mem",
+              "address": 536951744,
+              "bytes": 4096,
+              "owner": "startup_stm32h747xx_cm7.o(STACK)"
+            }
+          },
+          "task_stack_note": "MAP Data symbol sizes are bytes, not task runtime high-water marks."
+        }
+      },
+      "flash_comparison": {
+        "equal": true,
+        "left_only_bytes": 0,
+        "right_only_bytes": 0,
+        "different_bytes": 0,
+        "left_only_examples": [],
+        "right_only_examples": [],
+        "different_examples": [],
+        "missing_bytes_filled_or_ignored": false
+      },
+      "program_size_equal": true,
+      "execution_regions_equal": true,
+      "static_stacks_equal": true,
+      "elf_entry_equal": true,
+      "hex_start_addresses_equal": true
+    },
+    "cm7_raw": {
+      "status": "BIN_EQUIVALENT",
+      "errors": [],
+      "before": {
+        "hex": {
+          "bytes": 222112,
+          "address_byte_sha256": "e1f4af3a477494c253214810319bda7049671aef22b0165e30a336d7a1409c31",
+          "ranges": [
+            {
+              "start": "0x08000000",
+              "end_exclusive": "0x080363a0",
+              "bytes": 222112,
+              "data_sha256": "19d9df7ea55d833e7dc3402b64475b09a18711011a5f1565a7ab8f46e099889c"
+            }
+          ],
+          "records": 13888,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08000299"
+          }
+        },
+        "elf": {
+          "bytes": 222112,
+          "address_byte_sha256": "e1f4af3a477494c253214810319bda7049671aef22b0165e30a336d7a1409c31",
+          "ranges": [
+            {
+              "start": "0x08000000",
+              "end_exclusive": "0x080363a0",
+              "bytes": 222112,
+              "data_sha256": "19d9df7ea55d833e7dc3402b64475b09a18711011a5f1565a7ab8f46e099889c"
+            }
+          ],
+          "entry": "0x08000299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08000000",
+              "physical": "0x08000000",
+              "file_bytes": 222112,
+              "memory_bytes": 456812,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 234700
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex_elf_crosscheck": {
+          "equal": true,
+          "left_only_bytes": 0,
+          "right_only_bytes": 0,
+          "different_bytes": 0,
+          "left_only_examples": [],
+          "right_only_examples": [],
+          "different_examples": [],
+          "missing_bytes_filled_or_ignored": false
+        },
+        "map": {
+          "execution_regions": {
+            "ER_IROM1": {
+              "exec_base": 134217728,
+              "load_base": 134217728,
+              "size": 221364,
+              "maximum": 1048576,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_FW_INIT": {
+              "exec_base": 134439092,
+              "load_base": 134439092,
+              "size": 168,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_DEVICE_EXPORT": {
+              "exec_base": 134439260,
+              "load_base": 134439260,
+              "size": 4,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_IRAM1": {
+              "exec_base": 536870912,
+              "load_base": 134439472,
+              "size": 84928,
+              "maximum": 131008,
+              "attributes": "ABSOLUTE, COMPRESSED[0x00000170]"
+            },
+            "RW_ETH_MDIO_FAULT": {
+              "exec_base": 537001920,
+              "load_base": 134439472,
+              "size": 44,
+              "maximum": 64,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_SDMMC_DMA": {
+              "exec_base": 603979776,
+              "load_base": 134439268,
+              "size": 32768,
+              "maximum": 32768,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_ETHERNET_CPU": {
+              "exec_base": 604045312,
+              "load_base": 134439268,
+              "size": 43232,
+              "maximum": 65536,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_NETWORK_JPEG": {
+              "exec_base": 604110848,
+              "load_base": 134439472,
+              "size": 61440,
+              "maximum": 61440,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_ETHERNET_DMA": {
+              "exec_base": 604471296,
+              "load_base": 134439268,
+              "size": 12544,
+              "maximum": 32768,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_SHARED": {
+              "exec_base": 939524096,
+              "load_base": 134439264,
+              "size": 320,
+              "maximum": 4096,
+              "attributes": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+            }
+          },
+          "allocated_stack_symbols": {
+            "s_camera_stack@app_services.o(.bss)": {
+              "name": "s_camera_stack",
+              "address": 536872168,
+              "bytes": 6144,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_usb_stack@app_services.o(.bss)": {
+              "name": "s_usb_stack",
+              "address": 536878312,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_storage_stack@app_services.o(.bss)": {
+              "name": "s_storage_stack",
+              "address": 536886504,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_network_stack@app_services.o(.bss)": {
+              "name": "s_network_stack",
+              "address": 536894696,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_ipc_stack@ipc_task.o(.bss)": {
+              "name": "s_ipc_stack",
+              "address": 536913200,
+              "bytes": 2048,
+              "owner": "ipc_task.o(.bss)"
+            },
+            "s_control_stack@service_tasks.o(.bss)": {
+              "name": "s_control_stack",
+              "address": 536915272,
+              "bytes": 3072,
+              "owner": "service_tasks.o(.bss)"
+            },
+            "s_idle_stack@platform_rtos.o(.bss)": {
+              "name": "s_idle_stack",
+              "address": 536948032,
+              "bytes": 1024,
+              "owner": "platform_rtos.o(.bss)"
+            },
+            "Stack_Mem@startup_stm32h747xx_cm7.o(STACK)": {
+              "name": "Stack_Mem",
+              "address": 536951744,
+              "bytes": 4096,
+              "owner": "startup_stm32h747xx_cm7.o(STACK)"
+            }
+          },
+          "task_stack_note": "MAP Data symbol sizes are bytes, not task runtime high-water marks."
+        }
+      },
+      "after": {
+        "hex": {
+          "bytes": 222112,
+          "address_byte_sha256": "e1f4af3a477494c253214810319bda7049671aef22b0165e30a336d7a1409c31",
+          "ranges": [
+            {
+              "start": "0x08000000",
+              "end_exclusive": "0x080363a0",
+              "bytes": 222112,
+              "data_sha256": "19d9df7ea55d833e7dc3402b64475b09a18711011a5f1565a7ab8f46e099889c"
+            }
+          ],
+          "records": 13888,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08000299"
+          }
+        },
+        "elf": {
+          "bytes": 222112,
+          "address_byte_sha256": "e1f4af3a477494c253214810319bda7049671aef22b0165e30a336d7a1409c31",
+          "ranges": [
+            {
+              "start": "0x08000000",
+              "end_exclusive": "0x080363a0",
+              "bytes": 222112,
+              "data_sha256": "19d9df7ea55d833e7dc3402b64475b09a18711011a5f1565a7ab8f46e099889c"
+            }
+          ],
+          "entry": "0x08000299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08000000",
+              "physical": "0x08000000",
+              "file_bytes": 222112,
+              "memory_bytes": 456812,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 234700
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex_elf_crosscheck": {
+          "equal": true,
+          "left_only_bytes": 0,
+          "right_only_bytes": 0,
+          "different_bytes": 0,
+          "left_only_examples": [],
+          "right_only_examples": [],
+          "different_examples": [],
+          "missing_bytes_filled_or_ignored": false
+        },
+        "map": {
+          "execution_regions": {
+            "ER_IROM1": {
+              "exec_base": 134217728,
+              "load_base": 134217728,
+              "size": 221364,
+              "maximum": 1048576,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_FW_INIT": {
+              "exec_base": 134439092,
+              "load_base": 134439092,
+              "size": 168,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_DEVICE_EXPORT": {
+              "exec_base": 134439260,
+              "load_base": 134439260,
+              "size": 4,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_IRAM1": {
+              "exec_base": 536870912,
+              "load_base": 134439472,
+              "size": 84928,
+              "maximum": 131008,
+              "attributes": "ABSOLUTE, COMPRESSED[0x00000170]"
+            },
+            "RW_ETH_MDIO_FAULT": {
+              "exec_base": 537001920,
+              "load_base": 134439472,
+              "size": 44,
+              "maximum": 64,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_SDMMC_DMA": {
+              "exec_base": 603979776,
+              "load_base": 134439268,
+              "size": 32768,
+              "maximum": 32768,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_ETHERNET_CPU": {
+              "exec_base": 604045312,
+              "load_base": 134439268,
+              "size": 43232,
+              "maximum": 65536,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_NETWORK_JPEG": {
+              "exec_base": 604110848,
+              "load_base": 134439472,
+              "size": 61440,
+              "maximum": 61440,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_ETHERNET_DMA": {
+              "exec_base": 604471296,
+              "load_base": 134439268,
+              "size": 12544,
+              "maximum": 32768,
+              "attributes": "ABSOLUTE, UNINIT"
+            },
+            "RW_SHARED": {
+              "exec_base": 939524096,
+              "load_base": 134439264,
+              "size": 320,
+              "maximum": 4096,
+              "attributes": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+            }
+          },
+          "allocated_stack_symbols": {
+            "s_camera_stack@app_services.o(.bss)": {
+              "name": "s_camera_stack",
+              "address": 536872168,
+              "bytes": 6144,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_usb_stack@app_services.o(.bss)": {
+              "name": "s_usb_stack",
+              "address": 536878312,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_storage_stack@app_services.o(.bss)": {
+              "name": "s_storage_stack",
+              "address": 536886504,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_network_stack@app_services.o(.bss)": {
+              "name": "s_network_stack",
+              "address": 536894696,
+              "bytes": 8192,
+              "owner": "app_services.o(.bss)"
+            },
+            "s_ipc_stack@ipc_task.o(.bss)": {
+              "name": "s_ipc_stack",
+              "address": 536913200,
+              "bytes": 2048,
+              "owner": "ipc_task.o(.bss)"
+            },
+            "s_control_stack@service_tasks.o(.bss)": {
+              "name": "s_control_stack",
+              "address": 536915272,
+              "bytes": 3072,
+              "owner": "service_tasks.o(.bss)"
+            },
+            "s_idle_stack@platform_rtos.o(.bss)": {
+              "name": "s_idle_stack",
+              "address": 536948032,
+              "bytes": 1024,
+              "owner": "platform_rtos.o(.bss)"
+            },
+            "Stack_Mem@startup_stm32h747xx_cm7.o(STACK)": {
+              "name": "Stack_Mem",
+              "address": 536951744,
+              "bytes": 4096,
+              "owner": "startup_stm32h747xx_cm7.o(STACK)"
+            }
+          },
+          "task_stack_note": "MAP Data symbol sizes are bytes, not task runtime high-water marks."
+        }
+      },
+      "flash_comparison": {
+        "equal": true,
+        "left_only_bytes": 0,
+        "right_only_bytes": 0,
+        "different_bytes": 0,
+        "left_only_examples": [],
+        "right_only_examples": [],
+        "different_examples": [],
+        "missing_bytes_filled_or_ignored": false
+      },
+      "program_size_equal": true,
+      "execution_regions_equal": true,
+      "static_stacks_equal": true,
+      "elf_entry_equal": true,
+      "hex_start_addresses_equal": true
+    },
+    "cm4": {
+      "status": "BIN_EQUIVALENT",
+      "errors": [],
+      "before": {
+        "hex": {
+          "bytes": 62100,
+          "address_byte_sha256": "d50db6a789f25d349d27412d502d0407ea6c4d2fe13691006c0ac5afb049636a",
+          "ranges": [
+            {
+              "start": "0x08100000",
+              "end_exclusive": "0x0810f294",
+              "bytes": 62100,
+              "data_sha256": "dfd729f3fc882bf6ad7b738c34eb0c35298420f496c2cc91f1f70b49207c0ba9"
+            }
+          ],
+          "records": 3885,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08100299"
+          }
+        },
+        "elf": {
+          "bytes": 62100,
+          "address_byte_sha256": "d50db6a789f25d349d27412d502d0407ea6c4d2fe13691006c0ac5afb049636a",
+          "ranges": [
+            {
+              "start": "0x08100000",
+              "end_exclusive": "0x0810f294",
+              "bytes": 62100,
+              "data_sha256": "dfd729f3fc882bf6ad7b738c34eb0c35298420f496c2cc91f1f70b49207c0ba9"
+            }
+          ],
+          "entry": "0x08100299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08100000",
+              "physical": "0x08100000",
+              "file_bytes": 62100,
+              "memory_bytes": 66804,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 4704
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex_elf_crosscheck": {
+          "equal": true,
+          "left_only_bytes": 0,
+          "right_only_bytes": 0,
+          "different_bytes": 0,
+          "left_only_examples": [],
+          "right_only_examples": [],
+          "different_examples": [],
+          "missing_bytes_filled_or_ignored": false
+        },
+        "map": {
+          "execution_regions": {
+            "ER_IROM1": {
+              "exec_base": 135266304,
+              "load_base": 135266304,
+              "size": 61988,
+              "maximum": 1048576,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_FW_INIT": {
+              "exec_base": 135328292,
+              "load_base": 135328292,
+              "size": 60,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_DEVICE_EXPORT": {
+              "exec_base": 135328352,
+              "load_base": 135328352,
+              "size": 4,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_IRAM1": {
+              "exec_base": 268435456,
+              "load_base": 135328360,
+              "size": 4432,
+              "maximum": 294912,
+              "attributes": "ABSOLUTE, COMPRESSED[0x0000002c]"
+            },
+            "RW_SHARED": {
+              "exec_base": 939524096,
+              "load_base": 135328356,
+              "size": 320,
+              "maximum": 4096,
+              "attributes": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+            }
+          },
+          "allocated_stack_symbols": {
+            "Stack_Mem@startup_stm32h747xx_cm4.o(STACK)": {
+              "name": "Stack_Mem",
+              "address": 268438864,
+              "bytes": 1024,
+              "owner": "startup_stm32h747xx_cm4.o(STACK)"
+            }
+          },
+          "task_stack_note": "MAP Data symbol sizes are bytes, not task runtime high-water marks."
+        }
+      },
+      "after": {
+        "hex": {
+          "bytes": 62100,
+          "address_byte_sha256": "d50db6a789f25d349d27412d502d0407ea6c4d2fe13691006c0ac5afb049636a",
+          "ranges": [
+            {
+              "start": "0x08100000",
+              "end_exclusive": "0x0810f294",
+              "bytes": 62100,
+              "data_sha256": "dfd729f3fc882bf6ad7b738c34eb0c35298420f496c2cc91f1f70b49207c0ba9"
+            }
+          ],
+          "records": 3885,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08100299"
+          }
+        },
+        "elf": {
+          "bytes": 62100,
+          "address_byte_sha256": "d50db6a789f25d349d27412d502d0407ea6c4d2fe13691006c0ac5afb049636a",
+          "ranges": [
+            {
+              "start": "0x08100000",
+              "end_exclusive": "0x0810f294",
+              "bytes": 62100,
+              "data_sha256": "dfd729f3fc882bf6ad7b738c34eb0c35298420f496c2cc91f1f70b49207c0ba9"
+            }
+          ],
+          "entry": "0x08100299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08100000",
+              "physical": "0x08100000",
+              "file_bytes": 62100,
+              "memory_bytes": 66804,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 4704
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex_elf_crosscheck": {
+          "equal": true,
+          "left_only_bytes": 0,
+          "right_only_bytes": 0,
+          "different_bytes": 0,
+          "left_only_examples": [],
+          "right_only_examples": [],
+          "different_examples": [],
+          "missing_bytes_filled_or_ignored": false
+        },
+        "map": {
+          "execution_regions": {
+            "ER_IROM1": {
+              "exec_base": 135266304,
+              "load_base": 135266304,
+              "size": 61988,
+              "maximum": 1048576,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_FW_INIT": {
+              "exec_base": 135328292,
+              "load_base": 135328292,
+              "size": 60,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "ER_DEVICE_EXPORT": {
+              "exec_base": 135328352,
+              "load_base": 135328352,
+              "size": 4,
+              "maximum": 4294967295,
+              "attributes": "ABSOLUTE"
+            },
+            "RW_IRAM1": {
+              "exec_base": 268435456,
+              "load_base": 135328360,
+              "size": 4432,
+              "maximum": 294912,
+              "attributes": "ABSOLUTE, COMPRESSED[0x0000002c]"
+            },
+            "RW_SHARED": {
+              "exec_base": 939524096,
+              "load_base": 135328356,
+              "size": 320,
+              "maximum": 4096,
+              "attributes": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+            }
+          },
+          "allocated_stack_symbols": {
+            "Stack_Mem@startup_stm32h747xx_cm4.o(STACK)": {
+              "name": "Stack_Mem",
+              "address": 268438864,
+              "bytes": 1024,
+              "owner": "startup_stm32h747xx_cm4.o(STACK)"
+            }
+          },
+          "task_stack_note": "MAP Data symbol sizes are bytes, not task runtime high-water marks."
+        }
+      },
+      "flash_comparison": {
+        "equal": true,
+        "left_only_bytes": 0,
+        "right_only_bytes": 0,
+        "different_bytes": 0,
+        "left_only_examples": [],
+        "right_only_examples": [],
+        "different_examples": [],
+        "missing_bytes_filled_or_ignored": false
+      },
+      "program_size_equal": true,
+      "execution_regions_equal": true,
+      "static_stacks_equal": true,
+      "elf_entry_equal": true,
+      "hex_start_addresses_equal": true
+    }
+  },
+  "binary_equivalent": true,
+  "hardware": "NOT_RUN",
+  "errors": [],
+  "build_gates": {
+    "before": {
+      "cm7_jpeg": {
+        "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\BUILD_RESULT.json",
+        "build_result_sha256": "3cd13a918ab46eb10578236c063628a7d4c5c5ef3a27335c8321df507ef71641",
+        "native_exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 215318,
+          "ro": 6218,
+          "rw": 1640,
+          "zi": 233636
+        },
+        "build_log_sha256": "b3ee42201151f7aedef9a0417857358bdbd9eb85d6cf5a76bdff508a156d305a",
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\h7_mac_CM7.axf",
+            "sha256": "6e0585b5b9e08a8f036b7e8e2a86274541ab22e0ab4ea01a8158fa4a39fc8d11",
+            "bytes": 4106384
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\h7_mac_CM7.hex",
+            "sha256": "93e896f78e8b25ff45798721402fc481d971029c181bc310d6200b8370e39ed6",
+            "bytes": 624792
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\h7_mac_CM7.map",
+            "sha256": "127a13bf8f95e5a013a6af66fba2b04dce52acbe7e0bd82ee03a37bfb3d93917",
+            "bytes": 1335285
+          }
+        }
+      },
+      "cm7_raw": {
+        "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_raw\\BUILD_RESULT.json",
+        "build_result_sha256": "ba3dd274ebfb8fa42e6d52f1eee8032c2f14bba20d9cec3233d41b42faa09083",
+        "native_exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 215318,
+          "ro": 6218,
+          "rw": 1640,
+          "zi": 233636
+        },
+        "build_log_sha256": "ce072cef086f4ea8bcf12247eddb026bcdff913244af813ffc274e12b78bc687",
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_raw\\h7_mac_CM7.axf",
+            "sha256": "cac37aa1cc91d989a6ab6df06128332ec57a1b6846541733820f81260a1ce184",
+            "bytes": 4105916
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_raw\\h7_mac_CM7.hex",
+            "sha256": "75749826d20c083e68463986a7ddba4141e97a3a78e740c2ea197f52b0c4787e",
+            "bytes": 624792
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_raw\\h7_mac_CM7.map",
+            "sha256": "127a13bf8f95e5a013a6af66fba2b04dce52acbe7e0bd82ee03a37bfb3d93917",
+            "bytes": 1335285
+          }
+        }
+      },
+      "cm4": {
+        "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm4\\BUILD_RESULT.json",
+        "build_result_sha256": "def0e524a7f099a15826f4285dddbf1c336737562b7cb847ad14a8ec9cab83ff",
+        "native_exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 41578,
+          "ro": 20474,
+          "rw": 1040,
+          "zi": 3712
+        },
+        "build_log_sha256": "6ef295a48f67c8bfa1cd0e5e1a86fd807475e00172f6cd8402c55a43d198c2b2",
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm4\\h7_mac_CM4.axf",
+            "sha256": "0e8ec43d59172ff442543469ae38314621dbdc08b057568ccd42ff7b668581e5",
+            "bytes": 1766888
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm4\\h7_mac_CM4.hex",
+            "sha256": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+            "bytes": 174717
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm4\\h7_mac_CM4.map",
+            "sha256": "32ba3b52b0e43abf9024de43a72b0acfbe479b1106d236c5a8614c5acbd86fa3",
+            "bytes": 327933
+          }
+        }
+      }
+    },
+    "after": {
+      "cm7_jpeg": {
+        "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_jpeg\\BUILD_RESULT.json",
+        "build_result_sha256": "ba7d81db0dfd590b4228a69a16bbb6bb727c26d508a56f5d1231480ac352a17b",
+        "native_exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 215318,
+          "ro": 6218,
+          "rw": 1640,
+          "zi": 233636
+        },
+        "build_log_sha256": "c51bac1e14daa9d47c276a9a0b459ab8d01b0a81a24b0d9aa41e6db4419b8c30",
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_jpeg\\h7_mac_CM7.axf",
+            "sha256": "14b7f86f6645e2784cae05dafa27b51f2e5e1f72492e30b2728630b22502255c",
+            "bytes": 4104024
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_jpeg\\h7_mac_CM7.hex",
+            "sha256": "93e896f78e8b25ff45798721402fc481d971029c181bc310d6200b8370e39ed6",
+            "bytes": 624792
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_jpeg\\h7_mac_CM7.map",
+            "sha256": "f4669350b09b9e85268fa5b6abd3a1d02a16cd9049b31be13d59a5efc90204ec",
+            "bytes": 1335285
+          }
+        }
+      },
+      "cm7_raw": {
+        "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_raw\\BUILD_RESULT.json",
+        "build_result_sha256": "36c2bc20d35bf6e447d57871e21cdc62425fbd797b50760cfbd7def1ebb03b1c",
+        "native_exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 215318,
+          "ro": 6218,
+          "rw": 1640,
+          "zi": 233636
+        },
+        "build_log_sha256": "2c1c665e0963f0be72e445246694775ff3ccb3b43a42efe4a2f7ceb22f48aefc",
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_raw\\h7_mac_CM7.axf",
+            "sha256": "1cfd05542399bbfbea70bbf36da496bb92030b02985d9d1464336610a9806dbf",
+            "bytes": 4103532
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_raw\\h7_mac_CM7.hex",
+            "sha256": "75749826d20c083e68463986a7ddba4141e97a3a78e740c2ea197f52b0c4787e",
+            "bytes": 624792
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_raw\\h7_mac_CM7.map",
+            "sha256": "f4669350b09b9e85268fa5b6abd3a1d02a16cd9049b31be13d59a5efc90204ec",
+            "bytes": 1335285
+          }
+        }
+      },
+      "cm4": {
+        "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm4\\BUILD_RESULT.json",
+        "build_result_sha256": "64f1c4042409254aeabec1b8510dadbee5a5e130cd3fbc64587dc6b429088ab6",
+        "native_exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 41578,
+          "ro": 20474,
+          "rw": 1040,
+          "zi": 3712
+        },
+        "build_log_sha256": "e6495f949970d05d6db51deb09d52f8e69bece20ad3961f5db0bfa01b932a6fb",
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm4\\h7_mac_CM4.axf",
+            "sha256": "638fd56cfda99876825b9c6b7b7679888306bf9b7840a368f255cfa27a230e6c",
+            "bytes": 1766348
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm4\\h7_mac_CM4.hex",
+            "sha256": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+            "bytes": 174717
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm4\\h7_mac_CM4.map",
+            "sha256": "8c90b24799c54743354290d426ecbb623ee03f7834677400ebc35dbd0f048781",
+            "bytes": 327933
+          }
+        }
+      }
+    }
+  },
+  "source_identity": {
+    "token_report": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_20261205\\Docs\\Ethernet\\CommentReview_20261205\\Evidence\\TOKEN_EQUIVALENCE_DELIVERY.json",
+    "token_report_sha256": "ad4576c7d4d9017578441fb25cbec1849d94b9d7a19fc0e675670e1d62e17bf5",
+    "source_changes_within_54": [
+      "CM7/ApplicationV3/Core/app_messages.c",
+      "CM7/ApplicationV3/Core/app_messages.h",
+      "CM7/ApplicationV3/Core/app_services.c",
+      "CM7/ApplicationV3/Runtime/queue_pool.c",
+      "CM7/ApplicationV3/Runtime/service_mailbox.c",
+      "CM7/ApplicationV3/Runtime/service_mailbox.h",
+      "CM7/ApplicationV3/Services/Camera/camera_service.c",
+      "CM7/ApplicationV3/Services/Network/network_frames.c",
+      "CM7/ApplicationV3/Services/Network/network_frames.h",
+      "CM7/ApplicationV3/Services/Network/network_service.c",
+      "CM7/ApplicationV3/Services/Network/network_service.h",
+      "CM7/ApplicationV3/Tasks/service_tasks.c",
+      "CM7/ApplicationV3/Tasks/supervisor.h",
+      "CM7/Core/Src/main.c",
+      "CM7/Service/Ethernet/eth_http.c",
+      "CM7/Service/Ethernet/eth_http.h",
+      "CM7/Service/Ethernet/eth_jpeg_copy.c",
+      "CM7/Service/Ethernet/eth_jpeg_copy.h",
+      "CM7/Service/Ethernet/eth_mjpeg.c",
+      "CM7/Service/Ethernet/eth_mjpeg.h",
+      "CM7/Service/Ethernet/eth_udp_video.c",
+      "CM7/Service/Ethernet/eth_udp_video.h",
+      "Common/Inc/runtime_event.h",
+      "Platform/Ethernet/arch/bpstruct.h",
+      "Platform/Ethernet/arch/cc.h",
+      "Platform/Ethernet/arch/epstruct.h",
+      "Platform/Ethernet/eth_board.h",
+      "Platform/Ethernet/eth_board_stm32h747.c",
+      "Platform/Ethernet/eth_dma.c",
+      "Platform/Ethernet/eth_dma.h",
+      "Platform/Ethernet/eth_execution.c",
+      "Platform/Ethernet/eth_execution.h",
+      "Platform/Ethernet/eth_lwip_assert.c",
+      "Platform/Ethernet/eth_lwip_time.c",
+      "Platform/Ethernet/eth_mac.c",
+      "Platform/Ethernet/eth_mac.h",
+      "Platform/Ethernet/eth_memory.c",
+      "Platform/Ethernet/eth_memory.h",
+      "Platform/Ethernet/eth_netif.c",
+      "Platform/Ethernet/eth_netif.h",
+      "Platform/Ethernet/eth_network.c",
+      "Platform/Ethernet/eth_network.h",
+      "Platform/Ethernet/eth_phy.c",
+      "Platform/Ethernet/eth_phy.h",
+      "Platform/Ethernet/eth_tcp.c",
+      "Platform/Ethernet/eth_tcp.h",
+      "Platform/Ethernet/eth_transport.c",
+      "Platform/Ethernet/eth_transport.h",
+      "Platform/Ethernet/eth_types.h",
+      "Platform/Ethernet/eth_udp.c",
+      "Platform/Ethernet/eth_udp.h",
+      "Platform/Ethernet/eth_udp_tx.c",
+      "Platform/Ethernet/eth_udp_tx.h",
+      "Platform/Ethernet/lwipopts.h"
+    ],
+    "manifests": {
+      "before": {
+        "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\SOURCE_MANIFEST.json",
+        "sha256": "516903c76cf81e43663d8e3d8323bde86ecddfe004020178d2fc4095e7c91298",
+        "all_manifest_files_verified": 3564,
+        "source_54_sha256": {
+          "CM7/ApplicationV3/Core/app_messages.c": "27de4c7a6bca99d4fca3487fc71e9923d2be1d80a594f016cf3dce749c5634c7",
+          "CM7/ApplicationV3/Core/app_messages.h": "85c821d965e2337471f5d77bcac73ae616d1747b38745a728f42cb5c3104b01a",
+          "CM7/ApplicationV3/Core/app_services.c": "657f978be09a8139056477f32198a79e9050d514d538786be9d043e78d2f2e51",
+          "CM7/ApplicationV3/Runtime/queue_pool.c": "1384e121d1b2c56cc25e1057ee44ffeadd00517cd3fb5d22c6e45c6c1a3f3a54",
+          "CM7/ApplicationV3/Runtime/service_mailbox.c": "f30ab9ed470955850a96f5c17cdf7e40ec4d8527a0d0608c18d4783a71013c33",
+          "CM7/ApplicationV3/Runtime/service_mailbox.h": "4e082f96450343d7346ab374f21bd499af6508888d7712e62dba0e7277a00bb9",
+          "CM7/ApplicationV3/Services/Camera/camera_service.c": "b55995865ef280eafdd4d381594ec88a3fc02f16e326b9430717a9c4f1a04509",
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "32e6a3b911447357aed462b2122f8624be6aa1335affda7d826c2492e2697a37",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "5c3427103cc2ccfc55d59d13073f62c8fe6467cc313e9da185f8ed7d762b92f4",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "6629db2a04fca7b2564b3542dd7a6c465ae63abb9c2d2b6646de209b75e77350",
+          "CM7/ApplicationV3/Services/Network/network_service.h": "a4f34e0a09a78091b3037670125be2704eb47691f788a21448a4f76b6dafc62a",
+          "CM7/ApplicationV3/Tasks/service_tasks.c": "fe7f578902b23e5a80225fae126abe1727475d9aadbc543c6736a83d23898c05",
+          "CM7/ApplicationV3/Tasks/supervisor.h": "9ca3346dcdd6c2ad0b39bc47403097322971c0b48eb44f3779a81edbf1c3f00d",
+          "CM7/Core/Src/main.c": "76d6f2598f9d6e3a0651376bbd135a897c00971ee6d118f28a20219409a3f251",
+          "CM7/Service/Ethernet/eth_http.c": "505114e5c5110ce285ff64d16a499807875fba6594c11121ed0455c64c74b3f8",
+          "CM7/Service/Ethernet/eth_http.h": "b9a06e733b3d8bf05a7c35c989f19f04144d0af8d293e6fd8122f4f67f3410c3",
+          "CM7/Service/Ethernet/eth_jpeg_copy.c": "381e0dce23af915d06ae4b865e545cd314a56afd769320ac555ba14e8e527589",
+          "CM7/Service/Ethernet/eth_jpeg_copy.h": "49e35fa9e72caadc8ea6123f1651cb2d66c07e0f1dcbe6f1f92b3bd4c81e486f",
+          "CM7/Service/Ethernet/eth_mjpeg.c": "4dd86d653845f3a5c15b9f2e356856b2e0dc281849a12bb967b65b8e02ac362f",
+          "CM7/Service/Ethernet/eth_mjpeg.h": "8c169d706c4d1075294f768ddecadeded05c1c15eb49f90fff87c4b90a77ffe7",
+          "CM7/Service/Ethernet/eth_udp_video.c": "bd2d58cc00ee244c67edae11309f239fbcca9b01f46c0135cc8bcd6ee284c3af",
+          "CM7/Service/Ethernet/eth_udp_video.h": "22fdfb70feae3eec7c890ff3852690fb72b80176698c0949a1ae633f9dbc51d1",
+          "Common/Inc/runtime_event.h": "86c6241189db226ab88e4092939f0b26ba3f63b6c08e21f195a0ce34d37d3a5f",
+          "Platform/Ethernet/arch/bpstruct.h": "6d3af1f7bbef1fb8800b805666e016771fc8fc10d435d019e111a9f733f305ed",
+          "Platform/Ethernet/arch/cc.h": "64385a1da2c89836ee4ece2d434cf0dfe07e71011be9e8d7bf7e6b0087a4f63c",
+          "Platform/Ethernet/arch/epstruct.h": "962c890c81ed4c2467086be787b5daa10023eac09a6d9953f25c28e7e2346f19",
+          "Platform/Ethernet/eth_board.h": "3e3096abf67e03d09726ae480593400137e62b8765f95482f1039eb7fddd2e89",
+          "Platform/Ethernet/eth_board_stm32h747.c": "7ee21dff416eae52e98a2600b0c391228c03d81684eac914dd7d131ed3f9df4d",
+          "Platform/Ethernet/eth_dma.c": "6735c8230574b7a6c5491b63f1b1a5e0078f01555fa53276ecb97ff7d2720a98",
+          "Platform/Ethernet/eth_dma.h": "ffe4733809d6dc01b386c84b6eccfbf98b88eceaaff45f5f19fe74b956a43885",
+          "Platform/Ethernet/eth_execution.c": "8a2bc7449c7ea0d705a5be3fb67bda080565b96d9f016e2c4601b1f71fd6f280",
+          "Platform/Ethernet/eth_execution.h": "ab7f16a4e0e89859b4540d5206133a1db669477361a4dd33a2c2480d3d0a087a",
+          "Platform/Ethernet/eth_lwip_assert.c": "f666f49b4d9faf824a06c83730aab9ce5fe861cbcc1ceb885465bf4d34b75018",
+          "Platform/Ethernet/eth_lwip_time.c": "b08ba49acbd13eac24d482c3b51c02259d86d2aa9b5b195c5f15752e23e86909",
+          "Platform/Ethernet/eth_mac.c": "9b9b956100d2609a8c1256dc579b1f509b0c143d03d5c65149761663bb6153c9",
+          "Platform/Ethernet/eth_mac.h": "41295d831c185031eecbaa80c178eece306df1bc1fdfc635f730ebaf101f811c",
+          "Platform/Ethernet/eth_memory.c": "b39fffeed6568a03d055d6eb72b96a91ac7842148b99d4dd91dd3137dfc1b674",
+          "Platform/Ethernet/eth_memory.h": "9aff2d643580ea16cf0dad291448c0d8805090ae4ec4a603ca8458d0133d25c0",
+          "Platform/Ethernet/eth_netif.c": "5d6560baa74ff86530be905818c1bd02f0c3d4c2ea4e7744170b5775c03334cf",
+          "Platform/Ethernet/eth_netif.h": "174d541c970b421d1f98555f90cf00cf5380a0e2f20180f20a7d7a2939e6c9af",
+          "Platform/Ethernet/eth_network.c": "27eb3f6938eb11f284c3a898d388db0fdfcd7d146781898a439dbc92d57d5f53",
+          "Platform/Ethernet/eth_network.h": "730f672a44139b047ee3bd2b49cb21830bb4aa5194c7802467b3c6253aad0cd5",
+          "Platform/Ethernet/eth_phy.c": "fc6bec82f9748acf2883b886f14c92656680a48709d564840d1df2839a3e5de2",
+          "Platform/Ethernet/eth_phy.h": "917353010eb1f6c7bcedf123f258af600d0604379e1c8abc52864b588e4e76c3",
+          "Platform/Ethernet/eth_tcp.c": "b4b5e6bfd44749899432213e8fc9f6a7484e1db1bbae0b5c4cf284d0fdec7850",
+          "Platform/Ethernet/eth_tcp.h": "ec73b0a380cf716b534b5f34fa613d2f8fcda86a5db9d46635f61334136f9cdb",
+          "Platform/Ethernet/eth_transport.c": "543ee9528f889ad0541c297746743fed0c6705803b2444a6952ffb36165916c0",
+          "Platform/Ethernet/eth_transport.h": "f12e787d7a34e539188e019c338b082d7302cb024339b6ff2be55043cdeab00b",
+          "Platform/Ethernet/eth_types.h": "de42d063bc02cdbc16661a85034d9d8516560ff32eb6801fc3a03575be041caf",
+          "Platform/Ethernet/eth_udp.c": "b161f9265f7eba1d26fae4b63b44b1135c43ca9dbb0ea21651015981365d1cdc",
+          "Platform/Ethernet/eth_udp.h": "3fa91d4eb8edd5c10ec05cb0c62929192daae75970679115bd331a00fba624d8",
+          "Platform/Ethernet/eth_udp_tx.c": "f113e53994e78afd4edaa1536dc5d325eddbd0f93d0250e15404fdef2f4dcbf4",
+          "Platform/Ethernet/eth_udp_tx.h": "fee2075ff24f9cf414001a2d36e749f08c5e1de3c576e2875d84bb4439b87988",
+          "Platform/Ethernet/lwipopts.h": "2a5b441e2444e4b8a057c34cbc65a4a995fb06d2cdfd1f7232aaf2addfc85278"
+        }
+      },
+      "after": {
+        "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\SOURCE_MANIFEST.json",
+        "sha256": "1e0d5ab7b77e95f6652266e92bab942ae0e4d69695274f660bc2f1ae987b20b9",
+        "all_manifest_files_verified": 3564,
+        "source_54_sha256": {
+          "CM7/ApplicationV3/Core/app_messages.c": "92cdd65f53dedc10fc3faf8baa7fa1427f9fb0f76f7c5a1b9cb7f42d2d951044",
+          "CM7/ApplicationV3/Core/app_messages.h": "9f2e218922b409943d75ea5165d71105115521d98af6e44c9f24e03c67d2bd27",
+          "CM7/ApplicationV3/Core/app_services.c": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+          "CM7/ApplicationV3/Runtime/queue_pool.c": "5e9fc1aec272b07506e4908fa4f479de29e2e32d02286492d5658ae915ff8961",
+          "CM7/ApplicationV3/Runtime/service_mailbox.c": "e9f15b56da1c06ba67df609e52dbdabddea087ec0be475ea2203e314b1176ba2",
+          "CM7/ApplicationV3/Runtime/service_mailbox.h": "a6fdfc04b9f9c2f3ed56e4cbade26ecfd6b313050c8d589639782256b3c4edca",
+          "CM7/ApplicationV3/Services/Camera/camera_service.c": "203b50e8a49c51f668b43c179874e39e3923deab9efeab757cc3392982356e52",
+          "CM7/ApplicationV3/Services/Network/network_frames.c": "7eee88116cd8286ba3cb60b183c66d3b8d1652bda75db29340d2babe38bfcb2a",
+          "CM7/ApplicationV3/Services/Network/network_frames.h": "fcdaf366a39b52988c63511bec0bea2388d267976543411ceb0763ad55f33eaf",
+          "CM7/ApplicationV3/Services/Network/network_service.c": "e7645f870e58591f5b34464e1c6009e917d6f36a20e173fa7f6873db6140f2fe",
+          "CM7/ApplicationV3/Services/Network/network_service.h": "db832930870aacf2f9b3809f8db81aef0c52821b9e07d8056972b8533090ac0b",
+          "CM7/ApplicationV3/Tasks/service_tasks.c": "66b7ba6593aebcb2388147f41f66ce86cbb8e366012ba5b841464c8c7bc4973f",
+          "CM7/ApplicationV3/Tasks/supervisor.h": "726754462eaf985106ac74c1652b031d51b027d0fdcf7ff0d639b5d6f86f52ec",
+          "CM7/Core/Src/main.c": "1d2ec8e6e5c3ee204f3c571e0e05f8983d4472af936965273d6ae41d5d2e8b24",
+          "CM7/Service/Ethernet/eth_http.c": "5e9dbc5be9d9dc3a7b21447d8598faea7b29ea7514b3f2bebf789d1c19467844",
+          "CM7/Service/Ethernet/eth_http.h": "db312624e941025e0fc67d431117b8b415f1589129a6437ced69b50bedff47e0",
+          "CM7/Service/Ethernet/eth_jpeg_copy.c": "e881721a41ec97c35e2db7e7c06c18c145e2a873994cf93650b7db87d7b018c5",
+          "CM7/Service/Ethernet/eth_jpeg_copy.h": "08fe8dfb0c264fdc245149ecfa7405f9271c2ea5afca1141cc26c87fcf1cde11",
+          "CM7/Service/Ethernet/eth_mjpeg.c": "345910c3762297032204d4883edf8490276532ebdb6b5c96625c6a253eb52c81",
+          "CM7/Service/Ethernet/eth_mjpeg.h": "970ca403e3eecec3c68ed39a33c7277222e6ffd0987a2d871de791b18ea245b3",
+          "CM7/Service/Ethernet/eth_udp_video.c": "88cc96fc62289025aa4a82d663246ed2899efcab9c0cc6a39cd5e827823d9e61",
+          "CM7/Service/Ethernet/eth_udp_video.h": "5017c64d0162d5fde526e8ac8b22abfbc46f3d614ae01361f06e4296756198c8",
+          "Common/Inc/runtime_event.h": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979",
+          "Platform/Ethernet/arch/bpstruct.h": "c44f8ba9a3f99a2275f6cf891df222188e542a67ddfe985f3043c5bac4aa59ff",
+          "Platform/Ethernet/arch/cc.h": "fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a",
+          "Platform/Ethernet/arch/epstruct.h": "82e486a475d7fe9c985362558e16e213e36662fa016e6de4def50207bd42a10a",
+          "Platform/Ethernet/eth_board.h": "a29041bfc4aedbefb2d9848e9312de78d25eafd2c9459e3bab24aa6847c4c6d0",
+          "Platform/Ethernet/eth_board_stm32h747.c": "cbc62c98c5c6be9e4e7c837d82245f212263908f6c5b5b970c9758df0282e984",
+          "Platform/Ethernet/eth_dma.c": "b4fc1a7476d37dc914ec12ed61e9b01e7fb1e550ed784c1bbb37ddaec455f34a",
+          "Platform/Ethernet/eth_dma.h": "01f591273ddce80761ea4958b898536c2b342a535e33fb7116990e2df67a24c8",
+          "Platform/Ethernet/eth_execution.c": "40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4",
+          "Platform/Ethernet/eth_execution.h": "cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c",
+          "Platform/Ethernet/eth_lwip_assert.c": "11e003a7d5d5afa65fab16dadfc9730e82309912814e514653d8fa3024701ee5",
+          "Platform/Ethernet/eth_lwip_time.c": "04062cba4afc887217231494ffb774fa07ca003195b35c8ece1065aa77de5916",
+          "Platform/Ethernet/eth_mac.c": "9397c4841bc72a99fbbb6578b055dfc1061f08eb7dfb1cb004c6a485dbf63dd6",
+          "Platform/Ethernet/eth_mac.h": "164f9028cfba32d950006abb50ee3b6cc2a4d459e99dbba66ac8fa7870acef0e",
+          "Platform/Ethernet/eth_memory.c": "2e6e54aab6658fdab63ab3fdc1fe079a9ad47c683dd229d6127059169a0d2700",
+          "Platform/Ethernet/eth_memory.h": "a3cf91738385f311d06b8424ea0e437dab71b62ba8682fb8884fc0fdab4d6b40",
+          "Platform/Ethernet/eth_netif.c": "f722bc308213e6b80df66247d3c5088078a59d7ecfc67e1c8e2da25f2ceb23e1",
+          "Platform/Ethernet/eth_netif.h": "3dd757856fe555054daf34b18126c226cfe41f32e8a664d8a2478ade248aec4e",
+          "Platform/Ethernet/eth_network.c": "a2313042ebf69c97eb91da30a21a75eacb19ce1868e91fe05ec37a50a10bf905",
+          "Platform/Ethernet/eth_network.h": "3079d73d7d8cce88c292ddab6acb70bc38f928aa08ea7d7b4627b18fcc5b44cb",
+          "Platform/Ethernet/eth_phy.c": "b635f636801d72e38b644835f6ef3c0b8adef3bd8091e6316c244f216feef461",
+          "Platform/Ethernet/eth_phy.h": "f414b13fb392ddc0dba6760a1eece852f0c4e79297f3c61b6c79b4c7e5a8d0a9",
+          "Platform/Ethernet/eth_tcp.c": "684080b577bece5d28bf74d155128e353a6d6d52ef42d91390a46c32dec6d787",
+          "Platform/Ethernet/eth_tcp.h": "8331e87fc4e6d7a7b5b4ba48579c326e68ff9d6546a64cda5aef1d93282b3833",
+          "Platform/Ethernet/eth_transport.c": "b1b8b1e6c1be45a7ae0d5e47e4674048938de45ba47d741e328f924015f180f9",
+          "Platform/Ethernet/eth_transport.h": "b9e90f5e0df75eb560e82ccae75e48c9bbf856a8d0c8d2412a7b7569fcf01c9b",
+          "Platform/Ethernet/eth_types.h": "6b3d253514da0759ff8d0a171fc06df2f3dd755c7a69d49377fc08844f80e105",
+          "Platform/Ethernet/eth_udp.c": "b127ea30b20356cdb6f829bf512e0ba6e8305d87c1b49ac51e832fd3c11565ab",
+          "Platform/Ethernet/eth_udp.h": "1c96cf0248899a3a624d52e033b649a53af88fd3b84973674adefa1188f0532f",
+          "Platform/Ethernet/eth_udp_tx.c": "37a7153f5584dd6adc9a9ac4e06fe5d132530dcad82dc09497e8f7b96f31a306",
+          "Platform/Ethernet/eth_udp_tx.h": "e18ef2a7524f72b4b0315df6f3bec5f8f14b8cb615371a955c5bc91e280f5695",
+          "Platform/Ethernet/lwipopts.h": "efdc8a9bc8fcee0f1c12aea2017f7fd8e123cc55dd0780d5a32024c04819a775"
+        }
+      }
+    }
+  },
+  "interpretation": "All Flash code/constants/initial-data physical address bytes match in both formats; debug-only ELF differences are not a runtime difference. This is not hardware acceptance."
+}

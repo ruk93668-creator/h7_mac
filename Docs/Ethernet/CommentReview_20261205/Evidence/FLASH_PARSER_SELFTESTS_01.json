@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "scope": "SYNTHETIC_PARSER_TESTS_ONLY_NOT_FIRMWARE_EQUIVALENCE",
+  "generated_at_utc": "2026-12-05T05:40:09.400421+00:00",
+  "tool_sha256": "9d0dd6bc8546a74e58098f17df5e9981fd3f029b099074f01531a325bb808cc9",
+  "tests": [
+    {
+      "name": "HEX_valid_ELA_data_EOF",
+      "expected_reject": false,
+      "actual_reject": false,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_duplicate_identical_record_reported",
+      "expected_reject": false,
+      "actual_reject": false,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_conflicting_duplicate_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_checksum_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_missing_EOF_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_record_after_EOF_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_malformed_EOF_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_embedded_whitespace_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_outside_flash_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_unknown_type_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_wrong_byte_count_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "ELF_valid_PT_LOAD_physical_bytes",
+      "expected_reject": false,
+      "actual_reject": false,
+      "status": "PASS"
+    },
+    {
+      "name": "ELF_ZI_not_added_to_flash",
+      "expected_reject": false,
+      "actual_reject": false,
+      "status": "PASS"
+    },
+    {
+      "name": "ELF_truncated_segment_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "ELF_filesz_larger_than_memsz_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "ELF_bad_magic_rejected",
+      "expected_reject": true,
+      "actual_reject": true,
+      "status": "PASS"
+    },
+    {
+      "name": "HEX_ELF_address_byte_crosscheck",
+      "expected_reject": false,
+      "actual_reject": false,
+      "status": "PASS"
+    },
+    {
+      "name": "missing_padding_not_ignored",
+      "expected_reject": false,
+      "actual_reject": false,
+      "status": "PASS"
+    }
+  ],
+  "count": 18
+}

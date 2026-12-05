@@ -1,0 +1,278 @@
+{
+  "baseline": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+  "source": "M0 frozen production C/H scope; official libraries excluded",
+  "original_m0_commit": "e7c4e2904418d652e4972f772b556ae71367b6d4",
+  "original_m0_classification_sha256": "28f938ffa80d2e482e733f2cf5e22d6407f87e0464c3d996ea8c46e65487d285",
+  "records": [
+    {
+      "path": "CM7/ApplicationV3/Core/app_messages.c",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/ApplicationV3/Core/app_messages.h",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/ApplicationV3/Core/app_services.c",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/queue_pool.c",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/service_mailbox.c",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/service_mailbox.h",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Camera/camera_service.c",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_frames.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_frames.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_service.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_service.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/ApplicationV3/Tasks/service_tasks.c",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/ApplicationV3/Tasks/supervisor.h",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/Core/Src/main.c",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_http.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_http.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_jpeg_copy.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_jpeg_copy.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_mjpeg.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_mjpeg.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_udp_video.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_udp_video.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Common/Inc/runtime_event.h",
+      "production_ch": true,
+      "baseline_before_main_status": "M"
+    },
+    {
+      "path": "Platform/Ethernet/arch/bpstruct.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/arch/cc.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/arch/epstruct.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_board.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_board_stm32h747.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_dma.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_dma.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_execution.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_execution.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_lwip_assert.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_lwip_time.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_mac.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_mac.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_memory.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_memory.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_netif.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_netif.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_network.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_network.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_phy.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_phy.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_tcp.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_tcp.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_transport.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_transport.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_types.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp_tx.c",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp_tx.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    },
+    {
+      "path": "Platform/Ethernet/lwipopts.h",
+      "production_ch": true,
+      "baseline_before_main_status": "A"
+    }
+  ]
+}

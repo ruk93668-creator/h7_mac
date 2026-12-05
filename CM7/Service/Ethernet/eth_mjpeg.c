@@ -13,9 +13,11 @@ static const char s_response[] = "HTTP/1.1 200 OK\r\n"
     "Content-Type: multipart/x-mixed-replace; boundary=h7frame\r\n"
     "Cache-Control: no-cache, no-store\r\nPragma: no-cache\r\nConnection: close\r\n\r\n";
 
+//归还旧借用后建立新响应，保留开机累计统计
 void eth_mjpeg_start(EthMjpeg_t *stream, const EthMjpegFrame_t *frames, uint16_t count,
     uint16_t period_ms, uint32_t now, uint32_t ack_base)
 {
+    //调用者保证对象有效，先保存统计再清除旧会话状态
     EthMjpegStats_t stats = stream->stats;
     eth_mjpeg_release_frame(stream);
     memset(stream, 0, sizeof(*stream));
@@ -25,30 +27,37 @@ void eth_mjpeg_start(EthMjpeg_t *stream, const EthMjpegFrame_t *frames, uint16_t
     stream->count = count;
     stream->period_ms = period_ms;
     stream->state = ETH_MJPEG_RESPONSE_HEADER;
+    //本响应提交数从零计数，ACK按连接起点换算到同一域
     stream->ack_base = ack_base;
     stream->last_progress = now;
     stream->retry_due = now;
     stream->fps_started = now;
 }
 
+//绑定常驻动态帧源，回调和上下文由上层保持有效
 void eth_mjpeg_set_source(EthMjpeg_t *stream, const EthMjpegSource_t *source)
 {
     stream->source = source;
 }
 
+//只归还当前私有帧借用，不等待TCP对端确认
 void eth_mjpeg_release_frame(EthMjpeg_t *stream)
 {
     if (stream->borrowed)
     {
+        //先撤销本地持有标志，避免后续清理重复调用归还回调
         stream->borrowed = 0U;
         stream->source->release(stream->source->context, stream->lease);
     }
 }
 
+//按连接累计ACK推进整帧完成与帧率统计
 void eth_mjpeg_ack(EthMjpeg_t *stream, uint32_t now, uint32_t total_acked)
 {
+    //累计计数允许自然回绕，减去本响应的连接基准
     uint32_t ack = total_acked - stream->ack_base;
     uint32_t elapsed;
+    //ACK前进也算传输进展，避免正常背压被误判为停滞
     if (ack != stream->last_ack)
     {
         stream->last_ack = ack;
@@ -65,6 +74,7 @@ void eth_mjpeg_ack(EthMjpeg_t *stream, uint32_t now, uint32_t total_acked)
         ++stream->fps_frames;
         stream->waiting_ack = 0U;
     }
+    //只统计已确认的整帧，单位换算为帧每秒乘以1000
     elapsed = now - stream->fps_started;
     if (elapsed >= 1000U)
     {
@@ -80,8 +90,10 @@ static void EthMjpeg_BeginFrame(EthMjpeg_t *stream, uint32_t now)
     const EthMjpegFrame_t *frame = &stream->current;
     uint32_t skipped = (now - stream->next_frame) / stream->period_ms;
     int length;
+    //调度滞后时跳过过期时隙，不连续补发积压帧
     stream->stats.frame_skipped += skipped;
     stream->next_frame += (skipped + 1U) * stream->period_ms;
+    //动态源成功后才取得租约，暂时无帧不占用缓冲
     if (stream->source)
     {
         EthMjpegAcquire_t result = stream->source->acquire(
@@ -94,6 +106,7 @@ static void EthMjpeg_BeginFrame(EthMjpeg_t *stream, uint32_t now)
             return;
         }
         stream->borrowed = 1U;
+        //无效视图仍须归还已取得的租约，不能直接丢弃凭据
         if (!frame->data || frame->length < 4U)
         {
             eth_mjpeg_release_frame(stream);
@@ -106,6 +119,7 @@ static void EthMjpeg_BeginFrame(EthMjpeg_t *stream, uint32_t now)
         stream->current = stream->frames[stream->sequence % stream->count];
     stream->last_progress = now;
     stream->frame_started = now;
+    //分段头与当前JPEG长度和CRC绑定，数据在借用期间保持不变
     length = snprintf(stream->header, sizeof(stream->header),
         "--h7frame\r\nContent-Type: image/jpeg\r\nContent-Length: %u\r\n"
         "X-Frame-Sequence: %lu\r\nX-Frame-CRC32: %08lX\r\n\r\n",
@@ -120,12 +134,14 @@ static void EthMjpeg_BeginFrame(EthMjpeg_t *stream, uint32_t now)
     stream->state = ETH_MJPEG_FRAME_HEADER;
 }
 
+//每轮只向应用发送环提交一个有界片段
 void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
 {
     const void *data;
     uint16_t length;
     uint16_t amount;
     err_t result;
+    //持续无进展时交由HTTP中止连接，后续统一归还借用
     if ((uint32_t)(now - stream->last_progress) >= MJPEG_STALL_MS &&
         (stream->waiting_ack || stream->state != ETH_MJPEG_WAIT_NEXT_FRAME))
     {
@@ -133,6 +149,7 @@ void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
         stream->state = ETH_MJPEG_ERROR;
         return;
     }
+    //每个阶段保留自己的偏移，环背压时不跳到下一阶段
     switch (stream->state)
     {
     case ETH_MJPEG_RESPONSE_HEADER:
@@ -158,6 +175,7 @@ void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
     default:
         return;
     }
+    //重试截止前不重复提交，单次复制最多一个发送片段
     amount = (uint16_t)(length - stream->offset);
     if ((uint32_t)(now - stream->retry_due) >= UINT32_C(0x80000000))
         return;
@@ -179,6 +197,7 @@ void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
     }
     stream->last_progress = now;
     stream->retry_due = now;
+    //ERR_OK只表示已复制进应用环，尚未等到对端ACK
     stream->stats.bytes_submitted += amount;
     stream->submitted += amount;
     stream->offset += amount;
@@ -194,6 +213,7 @@ void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
     {
         ++stream->sequence;
         ++stream->stats.frames_submitted;
+        //分隔符也属于响应字节，ACK覆盖它后才确认整帧
         stream->frame_end = stream->submitted;
         stream->waiting_ack = 1U;
         stream->state = ETH_MJPEG_WAIT_NEXT_FRAME;

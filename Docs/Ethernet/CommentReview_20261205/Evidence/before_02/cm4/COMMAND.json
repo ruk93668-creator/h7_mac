@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "D:\\32\\UV4\\UV4.exe",
+    "-j0",
+    "-r",
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\source\\MDK-ARM\\_comment_compare_cm4.uvprojx",
+    "-t",
+    "h7_mac_CM4",
+    "-o",
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm4\\build.log"
+  ],
+  "cwd": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\source\\MDK-ARM",
+  "changes_to_generated_copy_only": {
+    "outputs": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm4",
+    "video_mode": "unchanged",
+    "all_external_hooks_disabled": true,
+    "disabled_hook_fields": [
+      {
+        "tag": "RunUserProg2",
+        "old": "1",
+        "new": "0"
+      }
+    ],
+    "CreateBatchFile": 1,
+    "CreateHexFile": 1,
+    "single_selected_target": true
+  },
+  "original_project_sha256": "7d1294c69414c665348da9f4516fb0e79d4cc96dae4fcc0d3500ede2fc1c4305",
+  "generated_project_sha256": "bed58810e3c183744401860b6134b77c62aacac9d1674d997ada9234a189e01e",
+  "board_access": false
+}

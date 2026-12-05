@@ -41,7 +41,7 @@ typedef struct
     SysResult_t stop_result;//最近一次资源退休的进行中或终结结果
     uint32_t mdio_streak;//连续失败的实际链路采样次数
     uint32_t recovery_attempts;//本次开机的自动重建次数
-    uint32_t recovery_successes;//达到 Link、IPv4 和 Listener 就绪的次数
+    uint32_t recovery_successes;//达到Link、IPv4和当前模式端点就绪的次数
     bool draining;//资源仍归本服务所有，禁止链路管理
     bool recovering;//等待退休、冷却或端点就绪
     EthUdpVideoStats_t udp_video;//视频分片与帧计数，以本机提交为准
@@ -84,6 +84,7 @@ typedef enum
 SysResult_t NetworkService_Request(uint32_t command_id,
     NetworkServiceOperation_t operation, uint32_t argument);
 
+//三个业务模式互斥，切换模式必须先完整STOP
 typedef enum
 {
     NETWORK_SERVICE_MODE_ECHO = 0, //TCP 控制与 UDP 回送
@@ -96,6 +97,7 @@ typedef enum
 #define NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1 1U
 #define NETWORK_SERVICE_UDP_VIDEO_READY 0x10U
 
+//配置属于NetworkTask；Active、Pending与Recovery各保存独立快照。
 //Network 邮箱按值保存的 V1 配置。字段宽度独立于编译器枚举大小。
 typedef struct
 {

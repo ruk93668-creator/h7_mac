@@ -33,13 +33,13 @@ typedef enum
 typedef struct
 {
 	uint32_t stage;//EthMdioStage_t，NONE 表示尚未记录
-	uint32_t tick_ms;//发生故障时的 HAL 时基，暖复位后属于前一轮启动
+	uint32_t tick_ms;//记录故障时的HAL时基，暖复位后可能保留前一轮值
 	uint32_t macmdioar;//失败现场，保留 MB、命令和时钟范围字段
 	uint32_t macmdiodr;//失败现场，访问失败时不可视为有效 PHY 数据
 	uint32_t hclk_hz;//失败时读取的 HCLK
 	uint32_t mdc_clock_range;//配置的 MACMDIOAR.CR 编码
-	uint32_t phy_address;
-	uint32_t phy_register;
+	uint32_t phy_address;//本次访问的PHY地址
+	uint32_t phy_register;//本次访问的PHY寄存器编号
 	uint32_t write;//0 读，1 写
 } EthMdioFault_t;
 
@@ -73,8 +73,8 @@ typedef struct
 	uint32_t mdio_errors;
 	//实际读取的 PHY 标识
 	uint32_t phy_id;
-	uint32_t mdio_busy_on_entry;
-	uint32_t mdio_wait_timeouts;
+	uint32_t mdio_busy_on_entry;//发布命令前MB已置位的次数
+	uint32_t mdio_wait_timeouts;//命令发出后达到时间或自旋上限的次数
 	uint32_t phy_register_read_errors;//MDIO 读失败，包含在 mdio_errors 中
 	uint32_t phy_status_errors;//寄存器读取成功，但协商结果不合法
 	EthMdioFault_t first_mdio_fault;//驱动复位前锁存，CM7 正式构建使用 UNINIT
@@ -85,29 +85,36 @@ typedef struct
 EthResult_t eth_mac_init(const uint8_t mac[6]);
 
 //同一串行调用者显式恢复初始化失败；先停止 DMA，失败保留 FAULT。
-//不得在 ISR 或仍有上层协议资源时调用；mac 生命周期与 init 相同。
+//不得在ISR或仍有上层协议资源时调用；mac在调用中复制，返回后无需保留输入。
 EthResult_t eth_mac_recover(const uint8_t mac[6]);
 
+//READY状态下核对PHY与链路后启动；失败返回具体错误，不自动重试
 EthResult_t eth_mac_start(void);
 
 //有界复位并确认 DMA 停止后才能归还内部缓冲区
 //未完成 ticket 计为中止，不计成功发送
 EthResult_t eth_mac_stop(void);
 
+//读取链路快照；协商未结束返回BUSY，断链成功返回时up为0
 EthResult_t eth_mac_get_link(EthLinkState_t *link_state);
 
+//复制已保存的本站地址，调用者提供6字节可写空间
 EthResult_t eth_mac_get_address(uint8_t mac[6]);
 
+//复制累计统计和有效首故障，读取不清计数，也不推进资源回收
 EthResult_t eth_mac_get_statistics(EthStatistics_t *snapshot);
 
+//运行时同步复制一帧到内部DMA缓冲；成功填写ticket，不代表对端已收到
 EthResult_t eth_mac_tx_submit(
 	const void *data,
 	size_t length,
 	uint32_t *ticket
 );
 
+//每次按序回收一个发送ticket，EMPTY表示暂无可回收完成
 EthResult_t eth_mac_tx_reclaim(uint32_t *ticket);
 
+//复制一个完整接收帧；容量不足返回所需长度并保留该帧
 EthResult_t eth_mac_rx_poll(
 	void *data,
 	size_t capacity,

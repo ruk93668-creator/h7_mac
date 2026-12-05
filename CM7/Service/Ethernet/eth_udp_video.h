@@ -8,11 +8,13 @@
 
 struct netif;
 
+//固定头与负载总长小于以太网MTU对应的UDP有效负载上限
 #define UDP_VIDEO_HEADER_SIZE       28U
 #define UDP_VIDEO_MAX_DATAGRAM      1392U
 #define UDP_VIDEO_MAX_JPEG_PAYLOAD  1364U
 #define UDP_VIDEO_MAX_JPEG_SIZE     61440U
 
+//数据源结果只描述私有视图借用，不代表网络交付
 typedef enum
 {
     ETH_UDP_VIDEO_ACQUIRED,    //本次取得 JPEG 视图及私有 token
@@ -22,6 +24,7 @@ typedef enum
 
 typedef struct
 {
+    //单帧只读视图，数据由上层保持至匹配token归还
     const uint8_t *data; //JPEG 私有副本，仅借用期间可读
     uint16_t length;    //完整 JPEG 字节数
     uint32_t crc32;     //完整 JPEG 的 CRC-32/ISO-HDLC
@@ -31,6 +34,7 @@ typedef struct
 typedef struct
 {
     void *context; //由提供方持有，必须在整个会话期间有效
+    //只有ACQUIRED交出有效视图和token，其他结果不取得所有权
     EthUdpVideoAcquire_t (*acquire)(void *context, EthUdpVideoFrame_t *frame, uint32_t *token);
     //只有 ERR_OK 确认归还，失败时仍由 UDP Video 保留原 token。
     err_t (*release)(void *context, uint32_t token);

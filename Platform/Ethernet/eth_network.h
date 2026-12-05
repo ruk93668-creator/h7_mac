@@ -28,24 +28,29 @@ typedef enum
 
 typedef struct
 {
+	//静态、纯DHCP或有显式静态回退的DHCP策略
 	EthNetworkAddressMode_t mode;
 	//STATIC 的配置，或 DHCP_FALLBACK 的显式静态地址
 	ip4_addr_t ip;
 	ip4_addr_t mask;
 	ip4_addr_t gateway;
+	//单次租约获取窗口；超时仅报告一次，纯DHCP仍继续申请
 	uint32_t timeout_ms;
 } EthNetworkAddressConfig_t;
 
 typedef struct
 {
 	EthNetworkDhcpState_t state;
+	//最近一次dhcp_start的同步返回，不代表租约已经有效
 	err_t start_result;
+	//链路有效且lwIP确认已有租约，不能只凭非零IP判断
 	uint8_t lease_valid;
 	uint8_t lwip_state;
 	ip4_addr_t ip;
 	ip4_addr_t mask;
 	ip4_addr_t gateway;
 	ip4_addr_t server;
+	//有效租约的lwIP T0/T1/T2，含缺省推导值，单位秒
 	uint32_t lease_seconds;
 	uint32_t t1_seconds;
 	uint32_t t2_seconds;
@@ -57,18 +62,22 @@ typedef struct
 
 typedef struct
 {
+	//协议接口和复制式端口上下文，与本对象一同存续
 	struct netif interface;
 	EthNetif_t port;
 	EthLinkState_t phy;
+	//最近实际驱动结果，MDIO连续失败单独累计而不直接改Link状态
 	EthResult_t last_driver_result;
 	uint32_t link_ups;
 	uint32_t link_downs;
+	//驱动链路采样的毫秒时刻，收发和协议定时器不按此限频
 	uint32_t service_tick;
 	uint8_t initialized;
 	uint8_t mdio_streak;//仅统计实际链路采样连续失败次数
 #if LWIP_DHCP
 	EthNetworkAddressConfig_t address_config;
 	EthNetworkAddressStatus_t address;
+	//当前DHCP获取窗口起点与上次启动尝试时刻，均使用平台毫秒
 	uint32_t acquisition_tick;
 	uint32_t last_start_tick;
 	uint8_t dhcp_running;
@@ -77,10 +86,12 @@ typedef struct
 #endif
 } EthNetwork_t;
 
-//系统只初始化一个默认接口。上下文需零初始化并在程序期间保持有效
+//仅唯一lwIP拥有者调用。系统只初始化一个默认接口，禁止ISR调用。
+//上下文需零初始化并在程序期间保持有效；ERR_OK只表示接口已建立。
 err_t eth_network_init(EthNetwork_t *network, const uint8_t mac[6],
 	const ip4_addr_t *ip, const ip4_addr_t *mask, const ip4_addr_t *gateway);
 #if LWIP_DHCP
+//配置按值复制；DHCP的实际租约结果通过address快照查询
 err_t eth_network_init_address(EthNetwork_t *network, const uint8_t mac[6],
 	const EthNetworkAddressConfig_t *config);
 #endif

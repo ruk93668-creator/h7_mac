@@ -9,25 +9,25 @@
 
 typedef struct
 {
-    uint32_t sessions;
-    uint32_t requests;
-    uint32_t home;
-    uint32_t health;
-    uint32_t streams;
-    uint32_t favicon;
-    uint32_t bad_request;
-    uint32_t method_rejected;
-    uint32_t not_found;
-    uint32_t headers_too_large;
-    uint32_t request_timeout;
-    uint32_t peer_fin;
-    uint32_t closed;
-    uint32_t connection_errors;
+    uint32_t sessions;//已接受的HTTP连接数
+    uint32_t requests;//已收到完整头部的请求数
+    uint32_t home;//首页请求数
+    uint32_t health;//健康检查请求数
+    uint32_t streams;//MJPEG流请求数
+    uint32_t favicon;//图标请求数
+    uint32_t bad_request;//语法错误请求数
+    uint32_t method_rejected;//不支持的方法请求数
+    uint32_t not_found;//未知路径请求数
+    uint32_t headers_too_large;//头部超过接收缓冲的次数
+    uint32_t request_timeout;//等待完整请求头超时的次数
+    uint32_t peer_fin;//收到对端FIN的次数
+    uint32_t closed;//已确认退出的连接数
+    uint32_t connection_errors;//连接退出时报告TCP错误的次数
     //响应提交时发送环空间不足的次数
     uint32_t response_busy;
-    uint32_t response_errors;
-    uint32_t extra_rx;
-    EthMjpegState_t stream_state;
+    uint32_t response_errors;//响应格式化或发送失败次数
+    uint32_t extra_rx;//首个请求头之后继续消费的接收字节数
+    EthMjpegState_t stream_state;//当前或最近一次MJPEG流状态
     //MJPEG发送和整帧确认计数
     EthMjpegStats_t stream;
 } EthHttpStats_t;

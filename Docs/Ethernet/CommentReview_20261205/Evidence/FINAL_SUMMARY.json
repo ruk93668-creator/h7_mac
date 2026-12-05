@@ -1,0 +1,426 @@
+{
+  "status": "COMMENT_REVIEW_READY",
+  "baseline": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+  "branch": "codex/ethernet-network-comments",
+  "source_files": 54,
+  "template": {
+    "path": "C:\\Users\\29062\\.codex\\attachments\\6c3fc865-b398-427a-9e33-a6cbe02acda2\\已粘贴的文本.txt",
+    "sha256": "810f744d18432b3f512e34518a1fd1ac2bf5d86174e018ae2d6e2f0d52ca020e",
+    "role": "Style reference only; CameraCapture file was not copied or edited"
+  },
+  "token": {
+    "scope_files": 54,
+    "changed_files": 54,
+    "tokens": 41190,
+    "directives": 515,
+    "before_comments": 969,
+    "after_comments": 1510,
+    "diagnostic_line_change_files": []
+  },
+  "flash_equivalence": {
+    "cm7_jpeg": "BIN_EQUIVALENT",
+    "cm7_raw": "BIN_EQUIVALENT",
+    "cm4": "BIN_EQUIVALENT"
+  },
+  "builds": {
+    "before_02": {
+      "cm7_jpeg": {
+        "status": "PASS",
+        "base": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+        "phase": "before_02",
+        "profile": "cm7_jpeg",
+        "target": "h7_mac_CM7",
+        "native_exit": 0,
+        "exception": null,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 215318,
+          "ro": 6218,
+          "rw": 1640,
+          "zi": 233636
+        },
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\h7_mac_CM7.axf",
+            "exists": true,
+            "fresh": true,
+            "sha256": "6e0585b5b9e08a8f036b7e8e2a86274541ab22e0ab4ea01a8158fa4a39fc8d11"
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\h7_mac_CM7.hex",
+            "exists": true,
+            "fresh": true,
+            "sha256": "93e896f78e8b25ff45798721402fc481d971029c181bc310d6200b8370e39ed6"
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_jpeg\\h7_mac_CM7.map",
+            "exists": true,
+            "fresh": true,
+            "sha256": "127a13bf8f95e5a013a6af66fba2b04dce52acbe7e0bd82ee03a37bfb3d93917"
+          }
+        },
+        "snapshot_inputs_unchanged": true,
+        "changed_inputs": [],
+        "hardware": "NOT_RUN"
+      },
+      "cm7_raw": {
+        "status": "PASS",
+        "base": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+        "phase": "before_02",
+        "profile": "cm7_raw",
+        "target": "h7_mac_CM7",
+        "native_exit": 0,
+        "exception": null,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 215318,
+          "ro": 6218,
+          "rw": 1640,
+          "zi": 233636
+        },
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_raw\\h7_mac_CM7.axf",
+            "exists": true,
+            "fresh": true,
+            "sha256": "cac37aa1cc91d989a6ab6df06128332ec57a1b6846541733820f81260a1ce184"
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_raw\\h7_mac_CM7.hex",
+            "exists": true,
+            "fresh": true,
+            "sha256": "75749826d20c083e68463986a7ddba4141e97a3a78e740c2ea197f52b0c4787e"
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm7_raw\\h7_mac_CM7.map",
+            "exists": true,
+            "fresh": true,
+            "sha256": "127a13bf8f95e5a013a6af66fba2b04dce52acbe7e0bd82ee03a37bfb3d93917"
+          }
+        },
+        "snapshot_inputs_unchanged": true,
+        "changed_inputs": [],
+        "hardware": "NOT_RUN"
+      },
+      "cm4": {
+        "status": "PASS",
+        "base": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+        "phase": "before_02",
+        "profile": "cm4",
+        "target": "h7_mac_CM4",
+        "native_exit": 0,
+        "exception": null,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 41578,
+          "ro": 20474,
+          "rw": 1040,
+          "zi": 3712
+        },
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm4\\h7_mac_CM4.axf",
+            "exists": true,
+            "fresh": true,
+            "sha256": "0e8ec43d59172ff442543469ae38314621dbdc08b057568ccd42ff7b668581e5"
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm4\\h7_mac_CM4.hex",
+            "exists": true,
+            "fresh": true,
+            "sha256": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7"
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\before_02\\cm4\\h7_mac_CM4.map",
+            "exists": true,
+            "fresh": true,
+            "sha256": "32ba3b52b0e43abf9024de43a72b0acfbe479b1106d236c5a8614c5acbd86fa3"
+          }
+        },
+        "snapshot_inputs_unchanged": true,
+        "changed_inputs": [],
+        "hardware": "NOT_RUN"
+      }
+    },
+    "after_02": {
+      "cm7_jpeg": {
+        "status": "PASS",
+        "base": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+        "phase": "after_02",
+        "profile": "cm7_jpeg",
+        "target": "h7_mac_CM7",
+        "native_exit": 0,
+        "exception": null,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 215318,
+          "ro": 6218,
+          "rw": 1640,
+          "zi": 233636
+        },
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_jpeg\\h7_mac_CM7.axf",
+            "exists": true,
+            "fresh": true,
+            "sha256": "14b7f86f6645e2784cae05dafa27b51f2e5e1f72492e30b2728630b22502255c"
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_jpeg\\h7_mac_CM7.hex",
+            "exists": true,
+            "fresh": true,
+            "sha256": "93e896f78e8b25ff45798721402fc481d971029c181bc310d6200b8370e39ed6"
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_jpeg\\h7_mac_CM7.map",
+            "exists": true,
+            "fresh": true,
+            "sha256": "f4669350b09b9e85268fa5b6abd3a1d02a16cd9049b31be13d59a5efc90204ec"
+          }
+        },
+        "snapshot_inputs_unchanged": true,
+        "changed_inputs": [],
+        "hardware": "NOT_RUN"
+      },
+      "cm7_raw": {
+        "status": "PASS",
+        "base": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+        "phase": "after_02",
+        "profile": "cm7_raw",
+        "target": "h7_mac_CM7",
+        "native_exit": 0,
+        "exception": null,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 215318,
+          "ro": 6218,
+          "rw": 1640,
+          "zi": 233636
+        },
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_raw\\h7_mac_CM7.axf",
+            "exists": true,
+            "fresh": true,
+            "sha256": "1cfd05542399bbfbea70bbf36da496bb92030b02985d9d1464336610a9806dbf"
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_raw\\h7_mac_CM7.hex",
+            "exists": true,
+            "fresh": true,
+            "sha256": "75749826d20c083e68463986a7ddba4141e97a3a78e740c2ea197f52b0c4787e"
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm7_raw\\h7_mac_CM7.map",
+            "exists": true,
+            "fresh": true,
+            "sha256": "f4669350b09b9e85268fa5b6abd3a1d02a16cd9049b31be13d59a5efc90204ec"
+          }
+        },
+        "snapshot_inputs_unchanged": true,
+        "changed_inputs": [],
+        "hardware": "NOT_RUN"
+      },
+      "cm4": {
+        "status": "PASS",
+        "base": "85353f47c2ded5f393ef2f3c9b7eeb5128d6b6eb",
+        "phase": "after_02",
+        "profile": "cm4",
+        "target": "h7_mac_CM4",
+        "native_exit": 0,
+        "exception": null,
+        "errors": 0,
+        "warnings": 0,
+        "size": {
+          "code": 41578,
+          "ro": 20474,
+          "rw": 1040,
+          "zi": 3712
+        },
+        "artifacts": {
+          "axf": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm4\\h7_mac_CM4.axf",
+            "exists": true,
+            "fresh": true,
+            "sha256": "638fd56cfda99876825b9c6b7b7679888306bf9b7840a368f255cfa27a230e6c"
+          },
+          "hex": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm4\\h7_mac_CM4.hex",
+            "exists": true,
+            "fresh": true,
+            "sha256": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7"
+          },
+          "map": {
+            "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\after_02\\cm4\\h7_mac_CM4.map",
+            "exists": true,
+            "fresh": true,
+            "sha256": "8c90b24799c54743354290d426ecbb623ee03f7834677400ebc35dbd0f048781"
+          }
+        },
+        "snapshot_inputs_unchanged": true,
+        "changed_inputs": [],
+        "hardware": "NOT_RUN"
+      }
+    }
+  },
+  "regression": {
+    "e41": {
+      "status": "PASS",
+      "native_exit": 0,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/Ethernet/run_e4_host.py"
+      ]
+    },
+    "e42": {
+      "status": "PASS",
+      "native_exit": 0,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/Ethernet/run_e4_host.py",
+        "--dhcp"
+      ]
+    },
+    "e5": {
+      "status": "PASS",
+      "native_exit": 0,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/Ethernet/run_e5_host.py"
+      ]
+    },
+    "e6": {
+      "status": "PASS",
+      "native_exit": 0,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/Ethernet/run_e6_host.py"
+      ]
+    },
+    "e7": {
+      "status": "PASS",
+      "native_exit": 0,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/Ethernet/run_e6_host.py",
+        "--dynamic"
+      ]
+    },
+    "e7_qvga": {
+      "status": "PASS",
+      "native_exit": 0,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/Ethernet/run_e6_host.py",
+        "--dynamic",
+        "--qvga"
+      ]
+    },
+    "application_v3": {
+      "status": "PASS",
+      "native_exit": 0,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/ApplicationV3/run_tests.py",
+        "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\regression_02\\v3",
+        "--production"
+      ],
+      "total": 258,
+      "passed": 258,
+      "failed": 0
+    },
+    "performance25": {
+      "status": "PASS",
+      "native_exit": 0,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/Ethernet/UdpVideo/Performance25/run_tests.py",
+        "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01\\regression_02\\performance25"
+      ],
+      "total": 20,
+      "passed": 20,
+      "assertions": 25252,
+      "source_stable": true
+    }
+  },
+  "old_regression_02_overall_status": "FAIL",
+  "old_failures_retained": true,
+  "functional_tests_changed": false,
+  "official_sources_changed": false,
+  "keil_project_changed": false,
+  "hardware": "NOT_RUN",
+  "main_merge": "NOT_RUN",
+  "M1": "NOT_STARTED",
+  "multi_target_cm4": "Original verifier run failed; corrected selected-target builds passed. Original multi-target project direct CM4 execution still requires separate review; no production project correction in this task.",
+  "source_sha256": {
+    "CM7/ApplicationV3/Core/app_messages.c": "92cdd65f53dedc10fc3faf8baa7fa1427f9fb0f76f7c5a1b9cb7f42d2d951044",
+    "CM7/ApplicationV3/Core/app_messages.h": "9f2e218922b409943d75ea5165d71105115521d98af6e44c9f24e03c67d2bd27",
+    "CM7/ApplicationV3/Core/app_services.c": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+    "CM7/ApplicationV3/Runtime/queue_pool.c": "5e9fc1aec272b07506e4908fa4f479de29e2e32d02286492d5658ae915ff8961",
+    "CM7/ApplicationV3/Runtime/service_mailbox.c": "e9f15b56da1c06ba67df609e52dbdabddea087ec0be475ea2203e314b1176ba2",
+    "CM7/ApplicationV3/Runtime/service_mailbox.h": "a6fdfc04b9f9c2f3ed56e4cbade26ecfd6b313050c8d589639782256b3c4edca",
+    "CM7/ApplicationV3/Services/Camera/camera_service.c": "203b50e8a49c51f668b43c179874e39e3923deab9efeab757cc3392982356e52",
+    "CM7/ApplicationV3/Services/Network/network_frames.c": "7eee88116cd8286ba3cb60b183c66d3b8d1652bda75db29340d2babe38bfcb2a",
+    "CM7/ApplicationV3/Services/Network/network_frames.h": "fcdaf366a39b52988c63511bec0bea2388d267976543411ceb0763ad55f33eaf",
+    "CM7/ApplicationV3/Services/Network/network_service.c": "e7645f870e58591f5b34464e1c6009e917d6f36a20e173fa7f6873db6140f2fe",
+    "CM7/ApplicationV3/Services/Network/network_service.h": "db832930870aacf2f9b3809f8db81aef0c52821b9e07d8056972b8533090ac0b",
+    "CM7/ApplicationV3/Tasks/service_tasks.c": "66b7ba6593aebcb2388147f41f66ce86cbb8e366012ba5b841464c8c7bc4973f",
+    "CM7/ApplicationV3/Tasks/supervisor.h": "726754462eaf985106ac74c1652b031d51b027d0fdcf7ff0d639b5d6f86f52ec",
+    "CM7/Core/Src/main.c": "1d2ec8e6e5c3ee204f3c571e0e05f8983d4472af936965273d6ae41d5d2e8b24",
+    "CM7/Service/Ethernet/eth_http.c": "5e9dbc5be9d9dc3a7b21447d8598faea7b29ea7514b3f2bebf789d1c19467844",
+    "CM7/Service/Ethernet/eth_http.h": "db312624e941025e0fc67d431117b8b415f1589129a6437ced69b50bedff47e0",
+    "CM7/Service/Ethernet/eth_jpeg_copy.c": "e881721a41ec97c35e2db7e7c06c18c145e2a873994cf93650b7db87d7b018c5",
+    "CM7/Service/Ethernet/eth_jpeg_copy.h": "08fe8dfb0c264fdc245149ecfa7405f9271c2ea5afca1141cc26c87fcf1cde11",
+    "CM7/Service/Ethernet/eth_mjpeg.c": "345910c3762297032204d4883edf8490276532ebdb6b5c96625c6a253eb52c81",
+    "CM7/Service/Ethernet/eth_mjpeg.h": "970ca403e3eecec3c68ed39a33c7277222e6ffd0987a2d871de791b18ea245b3",
+    "CM7/Service/Ethernet/eth_udp_video.c": "88cc96fc62289025aa4a82d663246ed2899efcab9c0cc6a39cd5e827823d9e61",
+    "CM7/Service/Ethernet/eth_udp_video.h": "5017c64d0162d5fde526e8ac8b22abfbc46f3d614ae01361f06e4296756198c8",
+    "Common/Inc/runtime_event.h": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979",
+    "Platform/Ethernet/arch/bpstruct.h": "c44f8ba9a3f99a2275f6cf891df222188e542a67ddfe985f3043c5bac4aa59ff",
+    "Platform/Ethernet/arch/cc.h": "fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a",
+    "Platform/Ethernet/arch/epstruct.h": "82e486a475d7fe9c985362558e16e213e36662fa016e6de4def50207bd42a10a",
+    "Platform/Ethernet/eth_board.h": "a29041bfc4aedbefb2d9848e9312de78d25eafd2c9459e3bab24aa6847c4c6d0",
+    "Platform/Ethernet/eth_board_stm32h747.c": "cbc62c98c5c6be9e4e7c837d82245f212263908f6c5b5b970c9758df0282e984",
+    "Platform/Ethernet/eth_dma.c": "b4fc1a7476d37dc914ec12ed61e9b01e7fb1e550ed784c1bbb37ddaec455f34a",
+    "Platform/Ethernet/eth_dma.h": "01f591273ddce80761ea4958b898536c2b342a535e33fb7116990e2df67a24c8",
+    "Platform/Ethernet/eth_execution.c": "40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4",
+    "Platform/Ethernet/eth_execution.h": "cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c",
+    "Platform/Ethernet/eth_lwip_assert.c": "11e003a7d5d5afa65fab16dadfc9730e82309912814e514653d8fa3024701ee5",
+    "Platform/Ethernet/eth_lwip_time.c": "04062cba4afc887217231494ffb774fa07ca003195b35c8ece1065aa77de5916",
+    "Platform/Ethernet/eth_mac.c": "9397c4841bc72a99fbbb6578b055dfc1061f08eb7dfb1cb004c6a485dbf63dd6",
+    "Platform/Ethernet/eth_mac.h": "164f9028cfba32d950006abb50ee3b6cc2a4d459e99dbba66ac8fa7870acef0e",
+    "Platform/Ethernet/eth_memory.c": "2e6e54aab6658fdab63ab3fdc1fe079a9ad47c683dd229d6127059169a0d2700",
+    "Platform/Ethernet/eth_memory.h": "a3cf91738385f311d06b8424ea0e437dab71b62ba8682fb8884fc0fdab4d6b40",
+    "Platform/Ethernet/eth_netif.c": "f722bc308213e6b80df66247d3c5088078a59d7ecfc67e1c8e2da25f2ceb23e1",
+    "Platform/Ethernet/eth_netif.h": "3dd757856fe555054daf34b18126c226cfe41f32e8a664d8a2478ade248aec4e",
+    "Platform/Ethernet/eth_network.c": "a2313042ebf69c97eb91da30a21a75eacb19ce1868e91fe05ec37a50a10bf905",
+    "Platform/Ethernet/eth_network.h": "3079d73d7d8cce88c292ddab6acb70bc38f928aa08ea7d7b4627b18fcc5b44cb",
+    "Platform/Ethernet/eth_phy.c": "b635f636801d72e38b644835f6ef3c0b8adef3bd8091e6316c244f216feef461",
+    "Platform/Ethernet/eth_phy.h": "f414b13fb392ddc0dba6760a1eece852f0c4e79297f3c61b6c79b4c7e5a8d0a9",
+    "Platform/Ethernet/eth_tcp.c": "684080b577bece5d28bf74d155128e353a6d6d52ef42d91390a46c32dec6d787",
+    "Platform/Ethernet/eth_tcp.h": "8331e87fc4e6d7a7b5b4ba48579c326e68ff9d6546a64cda5aef1d93282b3833",
+    "Platform/Ethernet/eth_transport.c": "b1b8b1e6c1be45a7ae0d5e47e4674048938de45ba47d741e328f924015f180f9",
+    "Platform/Ethernet/eth_transport.h": "b9e90f5e0df75eb560e82ccae75e48c9bbf856a8d0c8d2412a7b7569fcf01c9b",
+    "Platform/Ethernet/eth_types.h": "6b3d253514da0759ff8d0a171fc06df2f3dd755c7a69d49377fc08844f80e105",
+    "Platform/Ethernet/eth_udp.c": "b127ea30b20356cdb6f829bf512e0ba6e8305d87c1b49ac51e832fd3c11565ab",
+    "Platform/Ethernet/eth_udp.h": "1c96cf0248899a3a624d52e033b649a53af88fd3b84973674adefa1188f0532f",
+    "Platform/Ethernet/eth_udp_tx.c": "37a7153f5584dd6adc9a9ac4e06fe5d132530dcad82dc09497e8f7b96f31a306",
+    "Platform/Ethernet/eth_udp_tx.h": "e18ef2a7524f72b4b0315df6f3bec5f8f14b8cb615371a955c5bc91e280f5695",
+    "Platform/Ethernet/lwipopts.h": "efdc8a9bc8fcee0f1c12aea2017f7fd8e123cc55dd0780d5a32024c04819a775"
+  },
+  "run_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\network_comments_validation_20261205_01",
+  "source_patch_sha256": "48d322d85e658a4ef64c76ebc252ad62624c48e00c2ccf3ba43444ae244b2af6"
+}

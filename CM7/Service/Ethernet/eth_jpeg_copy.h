@@ -18,7 +18,7 @@ typedef struct
     uint32_t fifo_size;
 } EthJpegView_t;
 
-//成功表示完整副本、SOI/EOI 和 CRC 均已生成；失败不得公开 dst。
+//成功表示完成复制、验证已有SOI/EOI并计算CRC；失败不得公开dst。
 //dst 至少 capacity 字节，不能与源环重叠；crc 必须非空。
 //barrier 非空时每复制最多八字节调用一次；生产 SDRAM 调用者须提供 DSB。
 //仅由拥有源租约的任务串行调用，不获取或归还任何源资源。

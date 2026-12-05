@@ -1,0 +1,4088 @@
+diff --git a/CM7/ApplicationV3/Core/app_messages.c b/CM7/ApplicationV3/Core/app_messages.c
+index 6a1bc89234140203c324d193484ee53c10d9622e..f20a1acd7cbf580d97f56182021e51dde119364f 100644
+--- a/CM7/ApplicationV3/Core/app_messages.c
++++ b/CM7/ApplicationV3/Core/app_messages.c
+@@ -7,6 +7,7 @@
+ 
+ //每个业务通道独占的消息槽数量
+ #define APP_MESSAGE_QUEUE_LENGTH 4U
++//网络双向帧消息使用额外物理槽，不复用录像的租约归还队列
+ #define APP_MESSAGE_PHYSICAL_CHANNELS (APP_CHANNEL_COUNT + 2U)
+ 
+ //通道只保存池句柄，队列控制块与数据区集中由固定池管理。
+@@ -55,6 +56,7 @@ static AppChannel_t AppMessages_Slot(AppChannel_t channel)
+         return APP_CHANNEL_CAMERA_COMMAND;
+     if (channel == APP_CHANNEL_CAMERA_TO_STORAGE)
+         return APP_CHANNEL_USB_COMMAND;
++    //网络通道编号与物理槽分开映射，保留旧业务通道编号
+     if (channel == APP_CHANNEL_NETWORK_TO_CAMERA)
+         return (AppChannel_t)APP_CHANNEL_COUNT;
+     if (channel == APP_CHANNEL_CAMERA_TO_NETWORK)
+@@ -88,6 +90,7 @@ static bool AppMessages_IsActive(AppChannel_t channel)
+ //数据通道校验发送任务和方向，其他业务类型不得挤占租约归还通道
+ static SysResult_t AppMessages_CheckFrameRoute(AppChannel_t channel, const AppMessage_t *message)
+ {
++    //请求、取消和归还只能由该通道对应的消费者发送
+     if (channel == APP_CHANNEL_TO_CAMERA || channel == APP_CHANNEL_STORAGE_TO_CAMERA ||
+         channel == APP_CHANNEL_NETWORK_TO_CAMERA)
+     {
+@@ -99,6 +102,7 @@ static SysResult_t AppMessages_CheckFrameRoute(AppChannel_t channel, const AppMe
+         if (message->source != sender)
+             return SYS_ERR_INVALID_STATE;
+     }
++    //帧视图与归还确认只能由Camera发布，消费者不能伪造下行结果
+     if (channel == APP_CHANNEL_TO_USB || channel == APP_CHANNEL_CAMERA_TO_STORAGE ||
+         channel == APP_CHANNEL_CAMERA_TO_NETWORK)
+     {
+@@ -131,6 +135,7 @@ SysResult_t App_MessagesSend(AppChannel_t channel, const AppMessage_t *message)
+         (channel == APP_CHANNEL_STARTUP && AppV3_FindService(message->source) == NULL))
+         return SYS_ERR_INVALID_STATE;
+ 
++    //队列按值保存消息；帧中的指针仍受原租约保护，入队不代表归还完成
+     //成功入队就是消息已提交，通知位只负责唤醒，不作为交付凭据
+     if (AppV3Queue_Put(s_message_handles[AppMessages_Slot(channel)], message, 0U) != SYS_OK)
+         return SYS_ERR_NO_RESOURCE;
+diff --git a/CM7/ApplicationV3/Core/app_messages.h b/CM7/ApplicationV3/Core/app_messages.h
+index ef57cafba635cec166df3b73eef34af14eb10f70..7b13c77ed49e51bf83a6e9343c25976e872a779c 100644
+--- a/CM7/ApplicationV3/Core/app_messages.h
++++ b/CM7/ApplicationV3/Core/app_messages.h
+@@ -19,8 +19,9 @@ typedef enum
+     //录像使用旧禁用通道对应的静态槽，旧通道编号仍保持拒绝语义。
+     APP_CHANNEL_STORAGE_TO_CAMERA = APP_CHANNEL_COUNT,
+     APP_CHANNEL_CAMERA_TO_STORAGE,
+-    //独立网络帧通道；已有通道编号保持不变。
++    //网络请求、取消、归还及ACK消费确认，已有通道编号保持不变
+     APP_CHANNEL_NETWORK_TO_CAMERA,
++    //Camera向Network交付帧视图和归还确认
+     APP_CHANNEL_CAMERA_TO_NETWORK
+ } AppChannel_t;
+ 
+diff --git a/CM7/ApplicationV3/Core/app_services.c b/CM7/ApplicationV3/Core/app_services.c
+index e86318223986074c6cfc6c6ce89bab53bdfc8412..dabf8972e9c52d908375d1b4c472a0444d68902c 100644
+--- a/CM7/ApplicationV3/Core/app_services.c
++++ b/CM7/ApplicationV3/Core/app_services.c
+@@ -29,7 +29,7 @@ static StackType_t s_camera_stack[1536U] __attribute__((aligned(8)));
+ static StackType_t s_usb_stack[2048U] __attribute__((aligned(8)));
+ //Storage任务独占栈，按八字节对齐
+ static StackType_t s_storage_stack[2048U] __attribute__((aligned(8)));
+-//网络拥有者的静态栈，2048 个字，优先级不改变已有服务。
++//NetworkTask独占2048字静态栈，登记优先级不改变其他服务
+ static StackType_t s_network_stack[2048U] __attribute__((aligned(8)));
+ 
+ //四个服务的静态实例，由各自初始化流程维护
+@@ -84,6 +84,7 @@ static const AppV3ServiceRecord_t s_services[] =
+     },
+     {
+         {
++            //网络服务沿用公共任务创建和BOOT屏障，不在登记时启动MAC
+             RUNTIME_TARGET_NETWORK, "Network", AppV3_NetworkRun,
+             s_network_stack, STACK_WORDS(s_network_stack), 2U, RUNTIME_EVENT_BOOT_READY
+         },
+diff --git a/CM7/ApplicationV3/Runtime/queue_pool.c b/CM7/ApplicationV3/Runtime/queue_pool.c
+index c79978139ea6ffd75728e6612792ad1cf2d486da..94af73d82c17d38076ec9b771c9b8968f1b2abde 100644
+--- a/CM7/ApplicationV3/Runtime/queue_pool.c
++++ b/CM7/ApplicationV3/Runtime/queue_pool.c
+@@ -3,7 +3,7 @@
+ #include "platform_sync.h"
+ #include "queue.h"
+ 
+-//八条物理帧/业务通道与四个服务邮箱，共十二个静态队列
++//八条业务消息队列与四个服务邮箱使用十二个静态槽，记录通知另占信号配额
+ #define MESSAGE_SLOTS 12U
+ //每个业务队列可保存的最大消息条数
+ #define MESSAGE_DEPTH 4U
+diff --git a/CM7/ApplicationV3/Runtime/service_mailbox.c b/CM7/ApplicationV3/Runtime/service_mailbox.c
+index 5c6f8ee05d856a19af0242ceee68650ed1021d12..9c351f8ec16bdb55bf14fa37573000cba697e4ca 100644
+--- a/CM7/ApplicationV3/Runtime/service_mailbox.c
++++ b/CM7/ApplicationV3/Runtime/service_mailbox.c
+@@ -27,7 +27,7 @@ static SysResult_t Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarg
+     size_t command_size, AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
+ {
+     SysResult_t result;
+-
++    //只在所属任务首次建立邮箱，不能覆盖已经公开的队列
+     if (mailbox == NULL || endpoint == NULL)
+         return SYS_ERR_INVALID_ARG;
+     if (!App_MessagesIsOwner(owner) || mailbox->queue.generation != 0U)
+@@ -35,7 +35,7 @@ static SysResult_t Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarg
+     result = AppV3Queue_Alloc(command_size, APP_V3_SERVICE_DEPTH, &mailbox->queue);
+     if (result != SYS_OK)
+         return result;
+-
++    //先建立可读订阅，失败由统一回退释放尚未公开的队列
+     mailbox->owner = owner;
+     result = AppV3EventLoop_Init(&mailbox->loop, owner);
+     if (result == SYS_OK)
+@@ -45,10 +45,10 @@ static SysResult_t Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarg
+         AppV3Mailbox_Discard(mailbox, endpoint);
+         return result;
+     }
+-    *endpoint = mailbox->queue;
++    *endpoint = mailbox->queue; //订阅成功后才向请求方公开句柄
+     return SYS_OK;
+ }
+-
++//普通服务保持原命令尺寸，Network必须使用专用入口
+ SysResult_t AppV3Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarget_t owner,
+     AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
+ {
+@@ -56,7 +56,7 @@ SysResult_t AppV3Mailbox_Init(AppV3ServiceMailbox_t *mailbox, RuntimeEventTarget
+         return SYS_ERR_INVALID_ARG;
+     return Mailbox_Init(mailbox, owner, sizeof(AppV3ServiceCommand_t), readable, endpoint);
+ }
+-
++//Network独占定长配置命令，不扩大其他服务的队列项
+ SysResult_t AppV3Mailbox_InitNetwork(AppV3ServiceMailbox_t *mailbox,
+     AppV3QueueReadable_t readable, AppV3Queue_t *endpoint)
+ {
+@@ -94,7 +94,7 @@ static SysResult_t Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_
+     AppV3RecordRef_t reference = {0};
+     RuntimeEventTarget_t requester;
+     SysResult_t result, close_result;
+-
++    //请求身份来自当前登记任务，零编号不能参与终结匹配
+     if (endpoint == NULL || command_id == 0U)
+         return SYS_ERR_INVALID_ARG;
+     //调用者身份从已登记任务取得，命令载荷不参与身份选择。
+@@ -136,7 +136,7 @@ static SysResult_t Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_
+                 AppV3ServiceCommand_t command = {command_id, operation, argument, requester};
+                 result = AppV3Queue_Put(*endpoint, &command, 0U);
+             }
+-
++            //只有实际入队才保留终结预留，队满时允许调用者原样重试
+             if (result != SYS_OK && requester != RUNTIME_TARGET_CONTROL)
+                 AppV3Business_CancelReservation(requester, owner, command_id);
+         }
+@@ -146,7 +146,7 @@ static SysResult_t Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_
+     configASSERT(close_result == SYS_OK);
+     return result;
+ }
+-
++//兼容普通服务请求，专用网络载荷不可经此入口截断
+ SysResult_t AppV3Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_t *endpoint,
+     uint32_t command_id, uint32_t operation, uint32_t argument)
+ {
+@@ -154,7 +154,7 @@ SysResult_t AppV3Mailbox_Request(RuntimeEventTarget_t owner, const AppV3Queue_t
+         return SYS_ERR_INVALID_ARG;
+     return Mailbox_Request(owner, endpoint, command_id, operation, argument, NULL);
+ }
+-
++//在本次调用内复制配置，返回后不再引用调用者缓冲
+ SysResult_t AppV3Mailbox_RequestNetwork(const AppV3Queue_t *endpoint,
+     uint32_t command_id, uint32_t operation, uint32_t argument,
+     const uint8_t payload[APP_V3_MAILBOX_NETWORK_PAYLOAD_BYTES])
+@@ -185,12 +185,14 @@ static SysResult_t Mailbox_Get(AppV3ServiceMailbox_t *mailbox, void *command)
+     if (!App_MessagesIsOwner(mailbox->owner) || !AppV3_BusinessReady() ||
+         AppV3Record_Query(mailbox->owner, &recorded) != SYS_OK || recorded != SYS_OK)
+         return SYS_ERR_INVALID_STATE;
++    //旧终结仍被队列背压阻塞时，禁止取下一命令覆盖其身份
+     result = AppV3Mailbox_Flush(mailbox);
+     if (result != SYS_OK)
+         return result;
+     return AppV3Queue_Get(mailbox->queue, command, 0U);
+ }
+ 
++//取出后再校验来源和单调编号，拒绝重复执行旧事务
+ static SysResult_t Mailbox_Accept(AppV3ServiceMailbox_t *mailbox, uint32_t requester, uint32_t command_id)
+ {
+     uint32_t *previous;
+@@ -220,6 +222,7 @@ SysResult_t AppV3Mailbox_Receive(AppV3ServiceMailbox_t *mailbox, AppV3ServiceCom
+     return result == SYS_OK ? Mailbox_Accept(mailbox, (uint32_t)command->requester, command->command_id) : result;
+ }
+ 
++//仅NetworkTask读取网络命令，保留无效命令字段供所属服务终结
+ SysResult_t AppV3Mailbox_ReceiveNetwork(AppV3ServiceMailbox_t *mailbox,
+     AppV3MailboxNetworkCommand_t *command)
+ {
+@@ -263,6 +266,7 @@ static SysResult_t Mailbox_Complete(AppV3ServiceMailbox_t *mailbox,
+         mailbox->pending.frame.size_bytes = APP_V3_HARDWARE_RESULT_TAG;
+         mailbox->pending.frame.size_bytes2 = hardware->detail;
+     }
++    //先保留完整终结再尝试发送，队满不能丢失本次事务结果
+     mailbox->pending_valid = true;
+     return AppV3Mailbox_Flush(mailbox);
+ }
+diff --git a/CM7/ApplicationV3/Runtime/service_mailbox.h b/CM7/ApplicationV3/Runtime/service_mailbox.h
+index 7d6c2d86f4039f6281fab46ca2517019cbcf9aef..cd354e51f432ccf6d8acb393a1be641b1875504b 100644
+--- a/CM7/ApplicationV3/Runtime/service_mailbox.h
++++ b/CM7/ApplicationV3/Runtime/service_mailbox.h
+@@ -29,11 +29,11 @@ typedef struct
+ //Network 私有命令按固定宽度入队，payload 的版本和内容由 NetworkService 校验。
+ typedef struct
+ {
+-    uint32_t command_id;
+-    uint32_t operation;
+-    uint32_t argument;
+-    uint32_t requester;
+-    uint8_t payload[APP_V3_MAILBOX_NETWORK_PAYLOAD_BYTES];
++    uint32_t command_id; //由请求任务分配，配合requester识别终结
++    uint32_t operation; //NetworkService公开操作编号
++    uint32_t argument; //旧命令参数或类型化配置标记
++    uint32_t requester; //由Mailbox填写的登记任务身份
++    uint8_t payload[APP_V3_MAILBOX_NETWORK_PAYLOAD_BYTES]; //按值复制的配置，不保存调用者指针
+ } AppV3MailboxNetworkCommand_t;
+ 
+ //保存正在推进的单个命令；硬件状态仍由各Service拥有
+diff --git a/CM7/ApplicationV3/Services/Camera/camera_service.c b/CM7/ApplicationV3/Services/Camera/camera_service.c
+index 4ec65b857c947c6e2f5f7569eb202f51f8b47a90..02c532d8e0adfe53a2d428a1dc551080a55ed7b2 100644
+--- a/CM7/ApplicationV3/Services/Camera/camera_service.c
++++ b/CM7/ApplicationV3/Services/Camera/camera_service.c
+@@ -102,6 +102,7 @@ static uint8_t s_next_consumer;
+ //CameraTask将每路回复发往所属消费者，不共享下行队首。
+ static SysResult_t CameraFrame_Send(CameraFrameConsumer_t consumer, const AppMessage_t *message)
+ {
++    //网络独占下行队列，背压不会占住USB或Storage的队首
+     if (consumer == CAMERA_FRAME_CONSUMER_ETHERNET)
+         return App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, message);
+     if (consumer == CAMERA_FRAME_CONSUMER_STORAGE)
+@@ -218,6 +219,7 @@ static void CameraFrame_Acquire(CameraTransfer_t *transfer, CameraFrameConsumer_
+ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool admission, CameraFrameSend_t send)
+ {
+     CameraTransfer_t *transfer = &s_transfers[consumer];
++    //仅网络JPEG允许本轮交付已准备的回复，不增加本轮物理借还次数
+     const bool network_jpeg = consumer == CAMERA_FRAME_CONSUMER_ETHERNET &&
+         (transfer->jpeg || (s_camera.config != NULL && s_camera.config->format == CAMERA_PIXEL_FORMAT_JPEG));
+     SysResult_t result;
+@@ -266,6 +268,7 @@ static SysResult_t CameraFrame_AdvanceSlot(CameraFrameConsumer_t consumer, bool
+         }
+         else
+             CameraFrame_Terminal(transfer, APP_MESSAGE_RETURN_ACK, SYS_OK);
++        //归还已经由Camera完成，网络JPEG可继续投递ACK；队满仍保留回复
+         if (!network_jpeg)
+             return SYS_OK;
+     }
+@@ -329,6 +332,7 @@ static SysResult_t CameraService_AdvanceFrames(bool admission)
+     for (count = 0U; count < 4U && App_MessagesReceive(APP_CHANNEL_STORAGE_TO_CAMERA, &message); ++count)
+         CameraFrame_Receive(CAMERA_FRAME_CONSUMER_STORAGE, &message, admission);
+ 
++    //每轮最多处理四条网络消息，避免持续入队饿死其他消费者和硬件推进
+     for (count = 0U; count < 4U && App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &message); ++count)
+         CameraFrame_Receive(CAMERA_FRAME_CONSUMER_ETHERNET, &message, admission);
+ 
+diff --git a/CM7/ApplicationV3/Services/Network/network_frames.c b/CM7/ApplicationV3/Services/Network/network_frames.c
+index 4801ef96e061051ee94d9d719b31d3aa68ee6eb6..c0870484d4e269a69109a27c275391a37d4b5f6f 100644
+--- a/CM7/ApplicationV3/Services/Network/network_frames.c
++++ b/CM7/ApplicationV3/Services/Network/network_frames.c
+@@ -1,3 +1,4 @@
++//由NetworkTask推进Camera帧事务，并提供互斥借用的JPEG私有副本
+ #include "network_frames.h"
+ #include "../../Core/app_messages.h"
+ #include "eth_execution.h"
+@@ -6,10 +7,12 @@
+ #include "platform_time.h"
+ #include "stm32h7xx.h"
+ 
++//容量对应完整JPEG，不能把全部空间当作熵编码区
+ #define NETWORK_JPEG_CAPACITY 61440U
+ #define NETWORK_FRAME_WAIT_MS 2000U
+ #define NETWORK_FRAME_RETRY_MS 10U
+ 
++//Camera原始帧事务状态，与私有副本是否借出分开记录
+ typedef enum
+ {
+     NETWORK_FRAME_IDLE,
+@@ -27,19 +30,19 @@ static uint32_t s_frame_token;
+ 
+ static struct
+ {
+-    NetworkFramesLifecycle_t lifecycle;
+-    NetworkFrameState_t state;
++    NetworkFramesLifecycle_t lifecycle;//当前会话的准入与停止状态
++    NetworkFrameState_t state;//与Camera交接原始帧的阶段
+     AppMessage_t identity; //只保存 Camera 事务凭据，不保存 SDRAM 帧地址
+-    NetworkFrameView_t frame;
+-    uint32_t command;
+-    uint32_t requested;
++    NetworkFrameView_t frame;//私有副本视图，pinned期间保持不变
++    uint32_t command;//按来源单调递增的Camera请求编号
++    uint32_t requested;//当前请求实际入队前的本地时刻
+     uint32_t retry_started; //负向 OFFER 后的本地冷却起点，不使用远端时间戳
+-    bool retry_pending;
+-    bool demand;
+-    bool ready;
+-    bool pinned;
+-    bool copied;
+-    bool cancel_sent;
++    bool retry_pending;//已收到负向OFFER，终结消费后按冷却重试
++    bool demand;//消费者已提出但尚未成功提交的帧需求
++    bool ready;//原事务已终结且副本尚未借出
++    bool pinned;//当前私有视图仍由唯一消费者借用
++    bool copied;//已复制成功，等待原事务终结后发布
++    bool cancel_sent;//当前撤回请求的取消消息已经入队
+     bool withdrawn; //当前 Camera 请求已经撤回，迟到 OFFER 只做归还
+ } s_frames;
+ 
+@@ -49,29 +52,35 @@ static void NetworkFrames_Barrier(void)
+     __DSB();
+ }
+ 
++//只有原始事务结束且私有借用归还才允许复用副本
+ static bool NetworkFrames_TransactionIdle(void)
+ {
+     return s_frames.state == NETWORK_FRAME_IDLE && !s_frames.pinned;
+ }
+ 
++//停止时等待两类所有权都退出，不用清状态代替归还
+ static void NetworkFrames_AdvanceStop(void)
+ {
+     if (s_frames.lifecycle == NETWORK_FRAMES_STOPPING && NetworkFrames_TransactionIdle())
+         s_frames.lifecycle = NETWORK_FRAMES_STOPPED;
+ }
+ 
++//撤销需求和未借出的副本，已交给消费者的数据保持有效
+ static void NetworkFrames_Withdraw(void)
+ {
+     s_frames.demand = false;
+     s_frames.retry_pending = false;
+     s_frames.ready = false;
+     s_frames.copied = false;
++    //已有借用时保留视图，消费者仍须用原token归还
+     if (!s_frames.pinned)
+         s_frames.frame = (NetworkFrameView_t){0};
++    //在途事务不能丢弃，迟到OFFER转入归还路径
+     if (s_frames.state != NETWORK_FRAME_IDLE)
+         s_frames.withdrawn = true;
+ }
+ 
++//建立新帧会话，开始时关闭消费者准入
+ SysResult_t NetworkFrames_Begin(void)
+ {
+     if (!NetworkFrames_Retired())
+@@ -81,6 +90,7 @@ SysResult_t NetworkFrames_Begin(void)
+     return SYS_OK;
+ }
+ 
++//暂停新需求，保留旧Camera事务和私有借用的退休路径
+ void NetworkFrames_Pause(void)
+ {
+     if (!eth_execution_allowed() || s_frames.lifecycle != NETWORK_FRAMES_ACTIVE)
+@@ -89,6 +99,7 @@ void NetworkFrames_Pause(void)
+     NetworkFrames_Withdraw();
+ }
+ 
++//旧事务和借用都退出后才能重新开放消费
+ SysResult_t NetworkFrames_Resume(void)
+ {
+     if (!eth_execution_allowed() || s_frames.lifecycle != NETWORK_FRAMES_PAUSED)
+@@ -99,6 +110,7 @@ SysResult_t NetworkFrames_Resume(void)
+     return SYS_OK;
+ }
+ 
++//关闭当前会话并等待实际归还，不分配新帧
+ void NetworkFrames_BeginStop(void)
+ {
+     if (!eth_execution_allowed() || s_frames.lifecycle == NETWORK_FRAMES_STOPPED ||
+@@ -109,19 +121,23 @@ void NetworkFrames_BeginStop(void)
+     NetworkFrames_AdvanceStop();
+ }
+ 
++//同时核对生命周期、旧事务、借用和未发布需求
+ bool NetworkFrames_Retired(void)
+ {
+     return eth_execution_allowed() && s_frames.lifecycle == NETWORK_FRAMES_STOPPED &&
+         NetworkFrames_TransactionIdle() && !s_frames.demand && !s_frames.ready && !s_frames.copied;
+ }
+ 
++//只查询所有权是否排空，不改变会话准入状态
+ bool NetworkFrames_Drained(void)
+ {
+     return eth_execution_allowed() && NetworkFrames_TransactionIdle();
+ }
+ 
++//向唯一消费者借出只读副本，成功时才发放新token
+ NetworkFrameAcquire_t NetworkFrames_AcquireView(NetworkFrameView_t *view, uint32_t *token)
+ {
++    //失败路径也清空可用输出，避免调用者沿用旧视图
+     if (view != NULL)
+         *view = (NetworkFrameView_t){0};
+     if (token != NULL)
+@@ -130,13 +146,16 @@ NetworkFrameAcquire_t NetworkFrames_AcquireView(NetworkFrameView_t *view, uint32
+         return NETWORK_FRAME_INVALID;
+     if (s_frames.lifecycle != NETWORK_FRAMES_ACTIVE || s_frames.pinned)
+         return NETWORK_FRAME_UNAVAILABLE;
++    //不发放回绕后的token，防止旧归还凭据命中新借用
+     if (s_frame_token == UINT32_MAX)
+         return NETWORK_FRAME_INVALID;
++    //没有成品时只登记需求，由Poll完成Camera消息交接
+     if (!s_frames.ready)
+     {
+         s_frames.demand = true;
+         return NETWORK_FRAME_UNAVAILABLE;
+     }
++    //借出后撤销ready，当前副本在匹配token归还前不可覆盖
+     s_frames.pinned = true;
+     s_frames.ready = false;
+     *view = s_frames.frame;
+@@ -144,6 +163,7 @@ NetworkFrameAcquire_t NetworkFrames_AcquireView(NetworkFrameView_t *view, uint32
+     return NETWORK_FRAME_ACQUIRED;
+ }
+ 
++//验证唯一token后结束私有借用，并检查停止是否完成
+ SysResult_t NetworkFrames_ReleaseView(uint32_t token)
+ {
+     if (!eth_execution_allowed() || !s_frames.pinned)
+@@ -156,6 +176,7 @@ SysResult_t NetworkFrames_ReleaseView(uint32_t token)
+     return SYS_OK;
+ }
+ 
++//将统一帧视图映射为HTTP帧源，不再建立第二份副本
+ static EthMjpegAcquire_t NetworkFrames_HttpAcquire(void *context, EthMjpegFrame_t *frame, uint32_t *token)
+ {
+     NetworkFrameView_t view;
+@@ -168,6 +189,7 @@ static EthMjpegAcquire_t NetworkFrames_HttpAcquire(void *context, EthMjpegFrame_
+         return ETH_MJPEG_INVALID;
+     }
+     *frame = (EthMjpegFrame_t){0};
++    //底层成功后才填写HTTP视图，借用仍由同一token保护
+     result = NetworkFrames_AcquireView(&view, token);
+     if (result == NETWORK_FRAME_ACQUIRED)
+     {
+@@ -179,6 +201,7 @@ static EthMjpegAcquire_t NetworkFrames_HttpAcquire(void *context, EthMjpegFrame_
+     return result == NETWORK_FRAME_UNAVAILABLE ? ETH_MJPEG_UNAVAILABLE : ETH_MJPEG_INVALID;
+ }
+ 
++//帧复制到HTTP发送环后或中止时归还统一私有视图
+ static void NetworkFrames_HttpRelease(void *context, uint32_t token)
+ {
+     (void)context;
+@@ -190,11 +213,13 @@ static const EthMjpegSource_t s_source =
+     NULL, NetworkFrames_HttpAcquire, NetworkFrames_HttpRelease
+ };
+ 
++//返回常驻回调表，取得表本身不会申请Camera帧
+ const EthMjpegSource_t *NetworkFrames_Source(void)
+ {
+     return eth_execution_allowed() ? &s_source : NULL;
+ }
+ 
++//归还确认必须匹配命令、实例和租约三项身份
+ static bool NetworkFrames_Matches(const AppMessage_t *message)
+ {
+     return message->command_id == s_frames.identity.command_id &&
+@@ -202,6 +227,7 @@ static bool NetworkFrames_Matches(const AppMessage_t *message)
+         message->lease_id == s_frames.identity.lease_id;
+ }
+ 
++//先接管合法原租约的归还责任，再决定是否生成私有副本
+ static void NetworkFrames_ReceiveOffer(const AppMessage_t *message)
+ {
+     const CameraFrame_t *frame = &message->frame;
+@@ -221,14 +247,18 @@ static void NetworkFrames_ReceiveOffer(const AppMessage_t *message)
+         }
+         return;
+     }
++    //成功OFFER必须携带真实租约身份，缺失时不能读取帧地址
+     if (message->stream_epoch == 0U || message->lease_id == 0U)
+         return;
++    //只保存事务凭据，函数结束后不保留SDRAM帧指针
+     s_frames.identity.stream_epoch = message->stream_epoch;
+     s_frames.identity.lease_id = message->lease_id;
+     s_frames.state = NETWORK_FRAME_RETURN_PENDING;
++    //暂停、撤回或格式不符时不复制，仍继续归还有效原租约
+     if (s_frames.lifecycle != NETWORK_FRAMES_ACTIVE || s_frames.withdrawn ||
+         frame->format != CAMERA_PIXEL_FORMAT_JPEG)
+         return;
++    //复制器验证两段数据均在Camera FIFO内，跨尾第二段从FIFO首开始
+     view.data = frame->data;
+     view.data2 = frame->data2;
+     view.length = frame->size_bytes;
+@@ -239,11 +269,13 @@ static void NetworkFrames_ReceiveOffer(const AppMessage_t *message)
+     {
+         s_frames.frame.data = s_jpeg;
+         s_frames.frame.length = (uint16_t)frame->size_bytes;
++        //保留Camera发送OFFER的时刻，不将复制完成时间冒充采集时间
+         s_frames.frame.offer_ms = message->timestamp_ms;
+         s_frames.copied = true;
+     }
+ }
+ 
++//仅推进当前命令的预期回复，忽略旧事务或不匹配的确认
+ static void NetworkFrames_Receive(const AppMessage_t *message)
+ {
+     if (message->command_id != s_frames.command)
+@@ -262,12 +294,14 @@ static void NetworkFrames_SubmitRequest(void)
+     uint32_t requested = Platform_TimeGetMs();
+     AppMessage_t message = {.type = APP_MESSAGE_FRAME_REQUEST,
+         .source = RUNTIME_TARGET_NETWORK, .command_id = s_frames.command + 1U};
++    //负向回复的终结消费后仍留出冷却，不连续请求READY相机
+     if (s_frames.retry_pending)
+     {
+         if (requested - s_frames.retry_started < NETWORK_FRAME_RETRY_MS)
+             return;
+         s_frames.retry_pending = false;
+     }
++    //只有请求已入队才提交新命令身份，队满不消费编号
+     if (App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &message) == SYS_OK)
+     {
+         ++s_frames.command;
+@@ -280,6 +314,7 @@ static void NetworkFrames_SubmitRequest(void)
+     }
+ }
+ 
++//连续流完成一帧后及时接续需求，旧资源存在时不重复申请
+ void NetworkFrames_RequestNext(void)
+ {
+     if (!eth_execution_allowed() || s_frames.lifecycle != NETWORK_FRAMES_ACTIVE ||
+@@ -290,6 +325,7 @@ void NetworkFrames_RequestNext(void)
+     NetworkFrames_SubmitRequest();
+ }
+ 
++//限量接收回复并推进取消、归还和终结消费，不阻塞等待Camera
+ void NetworkFrames_Poll(void)
+ {
+     AppMessage_t message;
+@@ -301,6 +337,7 @@ void NetworkFrames_Poll(void)
+     if (s_frames.state == NETWORK_FRAME_WAIT_OFFER && !s_frames.withdrawn &&
+         Platform_TimeGetMs() - s_frames.requested >= NETWORK_FRAME_WAIT_MS)
+         s_frames.withdrawn = true;
++    //每轮最多处理四条消息，给网络和生命周期推进保留时间
+     for (count = 0U; count < 4U &&
+         App_MessagesReceive(APP_CHANNEL_CAMERA_TO_NETWORK, &message); ++count)
+     {
+@@ -313,6 +350,7 @@ void NetworkFrames_Poll(void)
+     {
+         NetworkFrames_SubmitRequest();
+     }
++    //请求已撤回时只发送一次取消，队满则保留状态再试
+     else if (s_frames.state == NETWORK_FRAME_WAIT_OFFER && s_frames.withdrawn && !s_frames.cancel_sent)
+     {
+         message = s_frames.identity;
+@@ -320,6 +358,7 @@ void NetworkFrames_Poll(void)
+         if (App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &message) == SYS_OK)
+             s_frames.cancel_sent = true;
+     }
++    //原帧归还和终结消费都按值重发，队满不跳过相应阶段
+     else if (s_frames.state == NETWORK_FRAME_RETURN_PENDING || s_frames.state == NETWORK_FRAME_CONSUMED_PENDING)
+     {
+         message = s_frames.identity;
+@@ -332,6 +371,7 @@ void NetworkFrames_Poll(void)
+             else
+             {
+                 s_frames.state = NETWORK_FRAME_IDLE;
++                //终结消费已入队后才发布副本，不能提前接受下一原始事务
+                 s_frames.ready = s_frames.copied;
+                 s_frames.copied = false;
+                 s_frames.identity = (AppMessage_t){.command_id = 0U};
+diff --git a/CM7/ApplicationV3/Services/Network/network_frames.h b/CM7/ApplicationV3/Services/Network/network_frames.h
+index f700a00cb8f2fac0fa0263ae7548765257f52381..ed09e84ae54f9a911a36ef50bd7f1c58376f7b70 100644
+--- a/CM7/ApplicationV3/Services/Network/network_frames.h
++++ b/CM7/ApplicationV3/Services/Network/network_frames.h
+@@ -7,6 +7,7 @@
+ #include <stdbool.h>
+ #include <stdint.h>
+ 
++//帧会话生命周期与Camera事务阶段分开管理
+ typedef enum
+ {
+     NETWORK_FRAMES_STOPPED,  //没有活动会话及未退休资源
+@@ -30,7 +31,8 @@ typedef struct
+     uint32_t offer_ms;  //Camera FRAME_OFFER.timestamp_ms，按 uint32_t 回绕
+ } NetworkFrameView_t;
+ 
+-//以下入口由 NetworkTask 串行调用。订阅常驻 HTTP 回调无需开启帧会话。
++//以下入口由NetworkTask串行调用，不能从ISR或其他任务直接借帧。
++//取得常驻HTTP回调表无需开启帧会话。
+ const EthMjpegSource_t *NetworkFrames_Source(void);
+ //仅在已退休时建立新会话，初始暂停。错误调用返回 SYS_ERR_INVALID_STATE。
+ SysResult_t NetworkFrames_Begin(void);
+@@ -50,7 +52,8 @@ bool NetworkFrames_Retired(void);
+ //仅检查 Camera 事务及私有借用是否归还，可在会话进行中查询。
+ bool NetworkFrames_Drained(void);
+ 
+-//仅 ACTIVE 可以借用。成功时返回单一只读视图及匹配 token。
++//仅ACTIVE可以借用，HTTP与UDP Video共用唯一副本，不能并发借用。
++//成功时返回单一只读视图及匹配token，归还前数据保持有效。
+ //失败清空可用输出。到达 UINT32_MAX 后拒绝新的借用，编号不会回绕。
+ NetworkFrameAcquire_t NetworkFrames_AcquireView(NetworkFrameView_t *view, uint32_t *token);
+ //归还当前匹配的 token。错值返回 SYS_ERR_INVALID_ARG，无借用时返回 SYS_ERR_INVALID_STATE。
+diff --git a/CM7/ApplicationV3/Services/Network/network_service.c b/CM7/ApplicationV3/Services/Network/network_service.c
+index 1c230ef4e13ef91519513da6f627f1dd4aa67dc5..e53fa50da4d2e635f735c4065f59ba864d2d2845 100644
+--- a/CM7/ApplicationV3/Services/Network/network_service.c
++++ b/CM7/ApplicationV3/Services/Network/network_service.c
+@@ -1,3 +1,4 @@
++//NetworkTask独占网络协议栈，沿用现有Mailbox和Service生命周期
+ #include "network_service.h"
+ #include "network_frames.h"
+ #include "../../Core/app_messages.h"
+@@ -74,7 +75,7 @@ static struct
+     bool stop_pending;//本次有界 STOP 仍在推进
+     bool recovery_available;//每个显式 START/RESTART 最多一次自动重建
+     bool recovery_pending;//已触发自动重建，先等资源退休与冷却
+-    bool recovery_wait_ready;//已开始重建，等待 Link、IPv4 与 Listener
++    bool recovery_wait_ready;//已开始重建，等待Link、IPv4和当前模式端点就绪
+ } s_network;
+ 
+ static EthNetwork_t s_interface __attribute__((aligned(32)));
+@@ -90,6 +91,7 @@ static int NetworkService_IsOwner(void *context)
+         Platform_SyncGetPrimask() == 0U && Platform_SyncGetBasepri() == 0U;
+ }
+ 
++//Echo接收回调同步提交一份回送副本，不保存接收缓冲
+ static err_t NetworkService_Udp(const ip4_addr_t *ip, uint16_t port,
+     const uint8_t *data, uint16_t length, void *arg)
+ {
+@@ -97,9 +99,11 @@ static err_t NetworkService_Udp(const ip4_addr_t *ip, uint16_t port,
+     return eth_udp_send(ip, port, data, length);
+ }
+ 
++//由唯一拥有者汇总真实状态，业务完成与只读调试镜像分开发布
+ static void NetworkService_Observe(void)
+ {
+     uint16_t flags = 0U;
++    //未启动时不把旧地址当作当前业务地址
+     s_network.hardware.primary = 0U;
+     if (s_network.started)
+     {
+@@ -132,10 +136,12 @@ static void NetworkService_Observe(void)
+     g_network_status.draining = s_network.draining;
+     g_network_status.recovering = s_network.recovery_pending || s_network.recovery_wait_ready;
+     (void)eth_mac_get_statistics((EthStatistics_t *)&g_network_status.driver);
++    //lwIP全局初始化前不能读取尚未建立的池统计
+     if (!s_network.stack_observable)
+         return;
+     eth_transport_get_statistics((EthTransportStats_t *)&g_network_status.transport);
+     eth_http_get_statistics((EthHttpStats_t *)&g_network_status.http);
++    //独立视频统计只在首次建立实例后读取，停止后仍保留累计值
+     if (s_network.video_observable)
+     {
+         eth_udp_video_get_statistics((EthUdpVideoStats_t *)&g_network_status.udp_video);
+@@ -169,21 +175,25 @@ static bool NetworkService_VideoPeerValid(uint32_t peer, uint32_t local, uint32_
+         peer_host != 0U && peer_host != host && local_host != 0U && local_host != host;
+ }
+ 
++//校验按值配置结构和模式参数，不创建资源或停止旧实例
+ static SysResult_t NetworkService_ValidateConfig(const NetworkServiceConfig_t *config)
+ {
+     static const uint8_t reserved[5] = {0};
+     uint32_t first_octet;
++    //先拒绝未知版本、长度和保留位，防止不同ABI被当作有效配置
+     if (config->version != NETWORK_SERVICE_CONFIG_VERSION ||
+         config->size != NETWORK_SERVICE_CONFIG_BYTES ||
+         config->address_mode > ETH_ADDRESS_DHCP_FALLBACK ||
+         config->service_mode > NETWORK_SERVICE_MODE_UDP_VIDEO ||
+         memcmp(config->reserved, reserved, sizeof(reserved)) != 0)
+         return SYS_ERR_INVALID_ARG;
++    //Echo和HTTP不接受视频目标，防止模式参数被静默忽略
+     if (config->service_mode != NETWORK_SERVICE_MODE_UDP_VIDEO)
+     {
+         return config->peer_ipv4 == 0U && config->peer_port == 0U && config->profile == 0U ?
+             SYS_OK : SYS_ERR_INVALID_ARG;
+     }
++    //此处先排除非法单播地址，动态同网段检查等本机地址就绪后完成
+     first_octet = config->peer_ipv4 >> 24;
+     if (first_octet == 0U || first_octet == 127U || first_octet >= 224U ||
+         config->peer_port == 0U || config->profile != NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1)
+@@ -194,6 +204,7 @@ static SysResult_t NetworkService_ValidateConfig(const NetworkServiceConfig_t *c
+     return SYS_OK;
+ }
+ 
++//把旧参数或类型化载荷解码为同一种配置快照
+ static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_t *command,
+     NetworkServiceConfig_t *config)
+ {
+@@ -202,6 +213,7 @@ static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_
+     bool typed = memcmp(command->payload, empty, sizeof(empty)) != 0;
+     if (command->operation != NETWORK_SERVICE_START && command->operation != NETWORK_SERVICE_RESTART)
+         return typed ? SYS_ERR_INVALID_ARG : SYS_OK;
++    //类型化命令不与旧argument混用，复制后再做完整校验
+     if (typed)
+     {
+         if (mode != 0U)
+@@ -215,6 +227,7 @@ static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_
+         //旧 START 保留原生命周期检查顺序，非法 RESTART 在 BeginStop 前拒绝。
+         return command->operation == NETWORK_SERVICE_RESTART ? SYS_ERR_INVALID_ARG : SYS_OK;
+     }
++    //旧入口保留静态或DHCP及HTTP选择语义，不自动进入视频模式
+     config->version = NETWORK_SERVICE_CONFIG_VERSION;
+     config->size = NETWORK_SERVICE_CONFIG_BYTES;
+     config->address_mode = (uint8_t)(mode & NETWORK_LEGACY_ADDRESS_MASK);
+@@ -223,6 +236,7 @@ static SysResult_t NetworkService_DecodeConfig(const AppV3MailboxNetworkCommand_
+     return SYS_OK;
+ }
+ 
++//将统一私有帧视图映射为UDP源，沿用同一归还token
+ static EthUdpVideoAcquire_t NetworkService_VideoAcquire(void *context,
+     EthUdpVideoFrame_t *frame, uint32_t *token)
+ {
+@@ -235,16 +249,19 @@ static EthUdpVideoAcquire_t NetworkService_VideoAcquire(void *context,
+     frame->data = view.data;
+     frame->length = view.length;
+     frame->crc32 = view.crc32;
++    //发送端时间戳沿用Camera OFFER，不能代替曝光或PC接收时刻
+     frame->offer_ms = view.offer_ms;
+     return ETH_UDP_VIDEO_ACQUIRED;
+ }
+ 
++//归还失败向UDP层保留错误，让其继续持有原token重试
+ static err_t NetworkService_VideoRelease(void *context, uint32_t token)
+ {
+     (void)context;
+     return NetworkFrames_ReleaseView(token) == SYS_OK ? ERR_OK : ERR_IF;
+ }
+ 
++//按互斥模式绑定端点，UDP Video不会落入Echo创建路径
+ static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
+ {
+     EthTransportConfig_t transport = {0};
+@@ -254,10 +271,12 @@ static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
+     case NETWORK_SERVICE_MODE_HTTP:
+         if (NetworkFrames_Begin() != SYS_OK)
+             return ERR_IF;
++        //HTTP先建立暂停帧源，收到实际流请求后才恢复帧准入
+         result = eth_http_init_source(&s_interface, NetworkFrames_Source(), NETWORK_FRAME_PERIOD_MS);
+         s_network.http_bound = result == ERR_OK;
+         return result;
+     case NETWORK_SERVICE_MODE_ECHO:
++        //Echo模式独占TCP控制监听和UDP回送端口
+         transport.listen_port = 5003U;
+         transport.udp_port = 5005U;
+         transport.udp_receive = NetworkService_Udp;
+@@ -269,6 +288,7 @@ static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
+         ip4_addr_t peer;
+         if (NetworkFrames_Begin() != SYS_OK)
+             return ERR_IF;
++        //配置中的目标地址是主机序，交给lwIP前转成网络序
+         ip4_addr_set_u32(&peer, lwip_htonl(config->peer_ipv4));
+         result = eth_udp_video_init(&s_interface.interface, &peer, config->peer_port, &source);
+         s_network.video_bound = result == ERR_OK;
+@@ -280,15 +300,18 @@ static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
+     }
+ }
+ 
++//建立接口和模式资源，失败保留已取得资源供统一STOP退休
+ static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bool automatic)
+ {
+     EthNetworkAddressConfig_t address = {.mode = ETH_ADDRESS_STATIC};
+     err_t result;
++    //先校验配置和旧实例状态，非法请求不能覆盖活动配置
+     SysResult_t validated = NetworkService_ValidateConfig(config);
+     if (validated != SYS_OK)
+         return validated;
+     if (s_network.started || s_network.interface_owned)
+         return SYS_ERR_ALREADY_EXISTS;
++    //启用硬件前核对DMA窗口，不能把此结果当作全部MPU和Cache验证
+     g_network_status.memory_valid = (uint32_t)eth_memory_valid();
+     if (!g_network_status.memory_valid)
+         return SYS_ERR_INVALID_STATE;
+@@ -302,18 +325,21 @@ static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bo
+     }
+     else
+         s_network.hardware.state = APP_V3_HW_STARTING;
++    //活动配置由NetworkTask按值拥有，调用者后续修改不会影响本实例
+     s_network.active_config = *config;
+     address.mode = (EthNetworkAddressMode_t)config->address_mode;
+     ip4_addr_set_u32(&address.ip, lwip_htonl(NETWORK_STATIC_IP));
+     ip4_addr_set_u32(&address.mask, lwip_htonl(NETWORK_STATIC_MASK));
+     ip4_addr_set_zero(&address.gateway);
+     address.timeout_ms = 30000U;
++    //初始化中途失败也可能取得硬件资源，先登记清理责任
+     s_network.interface_owned = true;
+     result = eth_network_init_address(&s_interface, s_mac, &address);
+     if (result != ERR_OK)
+         return SYS_ERR_IO;
+     s_network.stack_observable = true;
+     s_network.started = true;
++    //链路与地址可稍后就绪，此处只建立当前模式的生命周期绑定
+     result = NetworkService_BindMode(config);
+     s_network.transport_bound = result == ERR_OK && !s_network.video_bound;
+     if (result != ERR_OK)
+@@ -334,6 +360,7 @@ static SysResult_t NetworkService_DataPoll(void)
+         eth_tcp_get_statistics((EthTcpRole_t)role, &stats);
+         if (stats.state != ETH_TCP_OPEN || stats.rx_pending == 0U)
+             continue;
++        //只读取当前发送环可容纳的数据，避免读出后无法回送
+         available = (uint16_t)(ETH_TCP_QUEUE_BYTES - stats.tx_pending);
+         amount = stats.rx_pending < sizeof(data) ? stats.rx_pending : sizeof(data);
+         if (amount > available)
+@@ -348,10 +375,12 @@ static SysResult_t NetworkService_DataPoll(void)
+     return SYS_OK;
+ }
+ 
++//统一关闭新帧和业务准入，只建立一次本轮退休截止
+ static void NetworkService_BeginStop(void)
+ {
+     if (s_network.stop_pending)
+         return;
++    //先停止原始帧需求，再让各发送方归还已持有的私有视图
+     NetworkFrames_BeginStop();
+     s_network.http_frames_active = false;
+     s_network.video_frames_active = false;
+@@ -362,15 +391,18 @@ static void NetworkService_BeginStop(void)
+     if (s_network.transport_bound)
+         eth_transport_begin_stop();
+     s_network.stop_started = Platform_TimeGetMs();
++    //排空期间禁止正常链路管理重新启动MAC
+     s_network.draining = true;
+     s_network.stop_pending = true;
+     s_network.stop_result = SYS_ERR_BUSY;
+     s_network.hardware.state = APP_V3_HW_QUIESCING;
+ }
+ 
++//按实际资源顺序退休，任何未确认退出的资源继续保留拥有权
+ static SysResult_t NetworkService_Stop(void)
+ {
+     err_t result;
++    //UDP必须先归还私有帧再移除TX PCB，进行中不撤销绑定
+     if (s_network.video_bound)
+     {
+         result = eth_udp_video_finish_stop();
+@@ -380,6 +412,7 @@ static SysResult_t NetworkService_Stop(void)
+             return SYS_ERR_IO;
+         s_network.video_bound = false;
+     }
++    //TCP有序关闭及TIME_WAIT退休由Transport逐轮推进
+     if (s_network.transport_bound)
+     {
+         result = eth_transport_finish_stop();
+@@ -395,8 +428,10 @@ static SysResult_t NetworkService_Stop(void)
+             return SYS_ERR_BUSY;
+         s_network.http_bound = false;
+     }
++    //Camera原事务和网络私有借用都退出后才能停止接口
+     if (!NetworkFrames_Retired())
+         return SYS_ERR_BUSY;
++    //接口最后清理DHCP、ARP和MAC/DMA，不让上层状态掩盖旧硬件引用
+     if (s_network.interface_owned)
+     {
+         if (eth_network_stop(&s_interface) != ERR_OK)
+@@ -411,6 +446,7 @@ static SysResult_t NetworkService_Stop(void)
+     return SYS_OK;
+ }
+ 
++//只锁存当前运行事务首错，后续清理失败不能覆盖原始原因
+ static void NetworkService_RecordFault(SysResult_t result, EthResult_t driver)
+ {
+     if (s_network.hardware.first_fault == SYS_OK)
+@@ -421,6 +457,7 @@ static void NetworkService_RecordFault(SysResult_t result, EthResult_t driver)
+     }
+ }
+ 
++//先保存完整活动配置，再进入统一退休流程
+ static void NetworkService_Fault(SysResult_t result, EthResult_t driver)
+ {
+     NetworkService_RecordFault(result, driver);
+@@ -434,6 +471,7 @@ static void NetworkService_Fault(SysResult_t result, EthResult_t driver)
+     NetworkService_BeginStop();
+ }
+ 
++//持续推进主动或自动STOP，整体截止不因每轮重试而延长
+ static void NetworkService_AdvanceStop(uint32_t now)
+ {
+     SysResult_t result;
+@@ -442,6 +480,7 @@ static void NetworkService_AdvanceStop(uint32_t now)
+     result = NetworkService_Stop();
+     if (result == SYS_ERR_BUSY && now - s_network.stop_started < NETWORK_STOP_TIMEOUT_MS)
+         return;
++    //本轮达到终结点；若失败仍保留draining和未退出的资源
+     s_network.stop_pending = false;
+     s_network.stop_result = result == SYS_ERR_BUSY ? SYS_ERR_TIMEOUT : result;
+     if (s_network.stop_result != SYS_OK)
+@@ -455,6 +494,7 @@ static void NetworkService_AdvanceStop(uint32_t now)
+         APP_V3_HW_READY : APP_V3_HW_FAULT;
+ }
+ 
++//只用首次故障快照自动重建一次，先退休再冷却并等待端点
+ static void NetworkService_AdvanceRecovery(uint32_t now)
+ {
+     if (s_network.recovery_pending && !s_network.draining &&
+@@ -463,6 +503,7 @@ static void NetworkService_AdvanceRecovery(uint32_t now)
+         SysResult_t result;
+         s_network.recovery_pending = false;
+         ++g_network_status.recovery_attempts;
++        //自动恢复不清运行首错，启动后即撤销本次配置快照
+         result = NetworkService_Start(&s_network.recovery_config, true);
+         s_network.recovery_config = (NetworkServiceConfig_t){0};
+         if (result != SYS_OK)
+@@ -473,6 +514,7 @@ static void NetworkService_AdvanceRecovery(uint32_t now)
+             s_network.recovery_tick = now;
+         }
+     }
++    //HTTP或Echo等待Listener，UDP Video等待地址、ARP与帧准入就绪
+     if (s_network.recovery_wait_ready)
+     {
+         if (netif_is_link_up(&s_interface.interface) &&
+@@ -496,10 +538,12 @@ static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
+     AppV3ServiceCommand_t command;
+     SysResult_t result;
+     (void)argument;
++    //只接受本任务当前Mailbox代次的可读通知
+     if (!NetworkService_IsOwner(NULL) ||
+         queue.index != s_network.mailbox.queue.index ||
+         queue.generation != s_network.mailbox.queue.generation)
+         return SYS_ERR_INVALID_STATE;
++    //已有业务事务尚未终结时不覆盖命令和配置快照
+     if (s_network.request.pending)
+         return SYS_ERR_BUSY;
+     result = AppV3Mailbox_ReceiveNetwork(&s_network.mailbox, &packet);
+@@ -510,16 +554,19 @@ static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
+     if (result == SYS_OK &&
+         (command.operation < NETWORK_SERVICE_START || command.operation > NETWORK_SERVICE_CLOSE_CLIENT))
+         result = SYS_ERR_NOT_SUPPORTED;
++    //配置在停止旧实例前完成校验，非法RESTART只返回失败回执
+     if (result == SYS_OK)
+         result = NetworkService_DecodeConfig(&packet, &config);
+     if (result != SYS_OK)
+         return AppV3Mailbox_CompleteHardware(&s_network.mailbox, &command, result, &s_network.hardware);
++    //命令和配置由本任务保存，后续邮箱请求不能修改本次事务
+     s_network.request.command = command;
+     s_network.pending_config = config;
+     s_network.request.started_ms = Platform_TimeGetMs();
+     s_network.request.pending = true;
+     if (command.operation == NETWORK_SERVICE_STOP || command.operation == NETWORK_SERVICE_RESTART)
+     {
++        //显式STOP或RESTART取消自动恢复，使用本次请求自己的配置
+         s_network.recovery_pending = false;
+         s_network.recovery_config = (NetworkServiceConfig_t){0};
+         s_network.recovery_wait_ready = false;
+@@ -529,6 +576,7 @@ static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
+     return SYS_OK;
+ }
+ 
++//在原BOOT屏障后登记邮箱和唯一协议栈拥有者，不启动硬件
+ SysResult_t AppV3_NetworkInit(const AppV3Context_t *context)
+ {
+     SysResult_t result;
+@@ -539,6 +587,7 @@ SysResult_t AppV3_NetworkInit(const AppV3Context_t *context)
+     result = AppV3Mailbox_InitNetwork(&s_network.mailbox, NetworkService_Readable, &s_endpoint);
+     if (result != SYS_OK)
+         return result;
++    //绑定失败时先撤销邮箱，不能留下无合法拥有者的端点
+     if (!eth_execution_bind(NetworkService_IsOwner, NULL))
+     {
+         AppV3Mailbox_Discard(&s_network.mailbox, &s_endpoint);
+@@ -549,18 +598,21 @@ SysResult_t AppV3_NetworkInit(const AppV3Context_t *context)
+     return SYS_OK;
+ }
+ 
++//只回收Record发布前的邮箱初始化，不代替运行中STOP
+ void AppV3_NetworkDiscard(void)
+ {
+     if (NetworkService_IsOwner(NULL))
+         AppV3Mailbox_Discard(&s_network.mailbox, &s_endpoint);
+ }
+ 
++//推进当前业务请求并发布匹配身份的真实终结结果
+ static void NetworkService_HandleRequest(void)
+ {
+     SysResult_t result = SYS_OK;
+     uint32_t operation = s_network.request.command.operation;
+     if (operation == NETWORK_SERVICE_STOP || operation == NETWORK_SERVICE_RESTART)
+     {
++        //STOP与RESTART等待同一退休结果，不能提前启动新实例
+         if (s_network.stop_pending)
+             return;
+         result = s_network.stop_result;
+@@ -583,6 +635,7 @@ static void NetworkService_HandleRequest(void)
+     {
+         ip4_addr_t peer;
+         ip4_addr_set_u32(&peer, s_network.request.command.argument);
++        //主动TCP连接仅属于Echo模式，不占用HTTP或视频模式资源
+         if (s_network.hardware.state != APP_V3_HW_ACTIVE ||
+             s_network.active_config.service_mode != NETWORK_SERVICE_MODE_ECHO || !eth_transport_ready() || ip4_addr_isany(&peer) ||
+             ip4_addr_ismulticast(&peer) || ip4_addr_isloopback(&peer))
+@@ -613,12 +666,14 @@ static void NetworkService_HandleRequest(void)
+     s_network.request.pending = false;
+     s_network.pending_config = (NetworkServiceConfig_t){0};
+     NetworkService_Observe();
++    //终结队列背压由Mailbox保留；无法保留终结且未排空时升级协议故障
+     if (AppV3Mailbox_CompleteHardware(&s_network.mailbox, &s_network.request.command,
+         result, &s_network.hardware) != SYS_OK && !s_network.mailbox.pending_valid &&
+         !s_network.draining)
+         NetworkService_Fault(SYS_ERR_PROTOCOL, ETH_OK);
+ }
+ 
++//以真实HTTP流状态同步帧准入，旧流退出时先撤回需求
+ static void NetworkService_HttpPoll(void)
+ {
+     //RX 或 Transport 可能已经切换 TCP 连接。先撤销旧流准入，再推进 HTTP。
+@@ -642,6 +697,7 @@ static void NetworkService_HttpPoll(void)
+     }
+ }
+ 
++//同时关闭新帧需求和视频分片，原借用仍沿现有路径归还
+ static void NetworkService_VideoPause(void)
+ {
+     NetworkFrames_Pause();
+@@ -649,11 +705,13 @@ static void NetworkService_VideoPause(void)
+     s_network.video_frames_active = false;
+ }
+ 
++//实际Link、地址、子网及ARP都满足后才申请新的Camera帧
+ static void NetworkService_VideoSync(void)
+ {
+     struct netif *interface = &s_interface.interface;
+     uint32_t local = lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(interface)));
+     uint32_t mask = lwip_ntohl(ip4_addr_get_u32(netif_ip4_netmask(interface)));
++    //链路或地址失效先停旧分片，保留归还路径并撤销旧地址记忆
+     if (!netif_is_link_up(interface) || !netif_is_up(interface) || local == 0U)
+     {
+         NetworkService_VideoPause();
+@@ -678,11 +736,13 @@ static void NetworkService_VideoSync(void)
+         s_network.video_ip = local;
+         s_network.video_mask = mask;
+     }
++    //ARP等待时不借出JPEG，不重复排队实际视频数据
+     if (eth_udp_tx_peer_ready() != ERR_OK)
+     {
+         NetworkService_VideoPause();
+         return;
+     }
++    //旧Camera事务排空后再同时恢复帧源和发送端
+     if (!s_network.video_frames_active)
+     {
+         if (NetworkFrames_Resume() != SYS_OK)
+@@ -692,11 +752,13 @@ static void NetworkService_VideoSync(void)
+     }
+ }
+ 
++//在唯一网络上下文推进协议、资源退休、业务结果和有界视频发送
+ uint32_t AppV3_NetworkAdvance(void)
+ {
+     uint32_t now;
+     if (!NetworkService_IsOwner(NULL))
+         return NETWORK_POLL_MS;
++    //排空只处理接收与定时器，禁止正常链路轮询再次拉起MAC
+     if (s_network.draining)
+         eth_network_drain_poll(&s_interface);
+     else if (s_network.started)
+@@ -704,6 +766,7 @@ uint32_t AppV3_NetworkAdvance(void)
+         EthResult_t driver;
+         eth_network_poll(&s_interface);
+         driver = s_interface.last_driver_result;
++        //瞬时MDIO失败保留旧链路事实，连续达到门槛才升级
+         if (driver == ETH_MDIO)
+         {
+             if (s_interface.mdio_streak >= NETWORK_MDIO_FAULT_STREAK)
+@@ -728,6 +791,7 @@ uint32_t AppV3_NetworkAdvance(void)
+     //即使客户端断开或服务正在关闭，也继续推进 Camera 归还事务。
+     NetworkFrames_Poll();
+ 
++    //所有资源和消息本轮推进后再核对整体截止与自动恢复
+     now = Platform_TimeGetMs();
+     NetworkService_AdvanceStop(now);
+     NetworkService_AdvanceRecovery(now);
+@@ -751,12 +815,14 @@ uint32_t AppV3_NetworkAdvance(void)
+     return NETWORK_POLL_MS;
+ }
+ 
++//兼容旧命令ABI，调用者只入队，不在其上下文执行Raw API
+ SysResult_t NetworkService_Request(uint32_t command_id,
+     NetworkServiceOperation_t operation, uint32_t argument)
+ {
+     return AppV3Mailbox_RequestNetwork(&s_endpoint, command_id, operation, argument, NULL);
+ }
+ 
++//先同步校验类型化配置，再按值复制到Network邮箱
+ SysResult_t NetworkService_RequestConfig(uint32_t command_id,
+     NetworkServiceOperation_t operation, NetworkServiceConfig_t config)
+ {
+@@ -766,10 +832,12 @@ SysResult_t NetworkService_RequestConfig(uint32_t command_id,
+     validated = NetworkService_ValidateConfig(&config);
+     if (validated != SYS_OK)
+         return validated;
++    //邮箱返回前完成载荷复制，不保存本函数局部配置的地址
+     return AppV3Mailbox_RequestNetwork(&s_endpoint, command_id, operation, 0U,
+         (const uint8_t *)&config);
+ }
+ 
++//沿用Registry的任务、BOOT屏障和静态资源推进服务
+ void AppV3_NetworkRun(void *argument)
+ {
+     AppV3_ServiceRun(argument, &s_network.mailbox, AppV3_NetworkAdvance);
+diff --git a/CM7/ApplicationV3/Services/Network/network_service.h b/CM7/ApplicationV3/Services/Network/network_service.h
+index 9f4d9dc28c452e6374111820f7586aff947d8183..d6cd55cd0a86fb7f45c079654c3adf25f2ba2fae 100644
+--- a/CM7/ApplicationV3/Services/Network/network_service.h
++++ b/CM7/ApplicationV3/Services/Network/network_service.h
+@@ -41,7 +41,7 @@ typedef struct
+     SysResult_t stop_result;//最近一次资源退休的进行中或终结结果
+     uint32_t mdio_streak;//连续失败的实际链路采样次数
+     uint32_t recovery_attempts;//本次开机的自动重建次数
+-    uint32_t recovery_successes;//达到 Link、IPv4 和 Listener 就绪的次数
++    uint32_t recovery_successes;//达到Link、IPv4和当前模式端点就绪的次数
+     bool draining;//资源仍归本服务所有，禁止链路管理
+     bool recovering;//等待退休、冷却或端点就绪
+     EthUdpVideoStats_t udp_video;//视频分片与帧计数，以本机提交为准
+@@ -84,6 +84,7 @@ typedef enum
+ SysResult_t NetworkService_Request(uint32_t command_id,
+     NetworkServiceOperation_t operation, uint32_t argument);
+ 
++//三个业务模式互斥，切换模式必须先完整STOP
+ typedef enum
+ {
+     NETWORK_SERVICE_MODE_ECHO = 0, //TCP 控制与 UDP 回送
+@@ -96,6 +97,7 @@ typedef enum
+ #define NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1 1U
+ #define NETWORK_SERVICE_UDP_VIDEO_READY 0x10U
+ 
++//配置属于NetworkTask；Active、Pending与Recovery各保存独立快照。
+ //Network 邮箱按值保存的 V1 配置。字段宽度独立于编译器枚举大小。
+ typedef struct
+ {
+diff --git a/CM7/ApplicationV3/Tasks/service_tasks.c b/CM7/ApplicationV3/Tasks/service_tasks.c
+index 9f8409b200211fc45c9d26b6971d96e715d9a2d4..88d98edfde3b2a457cb92324697bfd9005df0812 100644
+--- a/CM7/ApplicationV3/Tasks/service_tasks.c
++++ b/CM7/ApplicationV3/Tasks/service_tasks.c
+@@ -105,7 +105,7 @@ static SysResult_t AppV3_StartupReadable(AppV3Queue_t queue, void *context)
+ }
+ 
+ 
+-//由原ControlTask串行调度实际Service；表只描述当前已接入的依赖。
++//由原ControlTask串行调度Service；网络自动启动开关不取消静态任务登记
+ #ifndef APP_NETWORK_BOOT
+ #define APP_NETWORK_BOOT 0
+ #endif
+@@ -439,7 +439,7 @@ static SysResult_t Supervisor_Submit(void)
+         case RUNTIME_TARGET_STORAGE:
+             return StorageService_Request(id, (StorageServiceOperation_t)operation, s_supervisor.file_number);
+         case RUNTIME_TARGET_NETWORK:
+-            //该监督器组件提供 DHCP HTTP 视频，底层静态/TCP/UDP 可单独经 Service API 使用。
++            //此生产入口固定选择DHCP和HTTP，尚不携带UDP Video目标配置
+             return NetworkService_Request(id, (NetworkServiceOperation_t)operation, 0x101U);
+         default:
+             return SYS_ERR_NOT_SUPPORTED;
+@@ -458,7 +458,7 @@ void AppV3Supervisor_Poll(void)
+     if (s_supervisor.pending == NULL)
+         return;
+ 
+-    //超时保留已到达Service队列的命令，停止后续调度并等待匹配的迟到结果。
++    //网络预留TCP退休等待；超时仍保留已提交命令身份，等待匹配的迟到结果
+     if (xTaskGetTickCount() - s_supervisor.started >= pdMS_TO_TICKS(s_supervisor.pending->service == RUNTIME_TARGET_NETWORK ?
+         140000U : SUPERVISOR_TIMEOUT_MS))
+     {
+@@ -489,7 +489,7 @@ static void AppV3_ControlRun(void *argument)
+     AppV3Queue_t startup_queue;
+     AppV3EventLoop_t loop = {.initialized = false};
+ #if APP_NETWORK_BOOT
+-    bool network_requested = false;
++    bool network_requested = false; //仅BUSY留待下一轮，其他结果不再自动发布
+ #endif
+     SysResult_t result = AppV3EventLoop_Init(&loop, RUNTIME_TARGET_CONTROL);
+     (void)argument;
+diff --git a/CM7/ApplicationV3/Tasks/supervisor.h b/CM7/ApplicationV3/Tasks/supervisor.h
+index 6b0a1c069258d107ef38e98d24ea0bb51dfa6f44..6d3cad6e6728e66f329e77879a42e87d786936b9 100644
+--- a/CM7/ApplicationV3/Tasks/supervisor.h
++++ b/CM7/ApplicationV3/Tasks/supervisor.h
+@@ -9,7 +9,7 @@
+ #define APP_V3_PIPE_USB     2U
+ //监督器中录像组件的活动位
+ #define APP_V3_PIPE_RECORD  4U
+-//HTTP 摄像头消费者依赖 Camera，启停顺序由原监督器统一管理。
++//HTTP网络消费者依赖Camera，启动先相机、停止先网络
+ #define APP_V3_PIPE_NETWORK 8U
+ 
+ //由Control发布的组件状态与当前业务进展
+@@ -35,7 +35,7 @@ typedef struct
+     AppV3ServiceEvent_t usb;
+     //最近收到的Storage终结结果及真实卷状态
+     AppV3ServiceEvent_t storage;
+-    //最近收到的 Network 真实生命周期终结。
++    //最近收到的Network真实终结，不以命令入队代替资源退休
+     AppV3ServiceEvent_t network;
+ } AppV3SupervisorStatus_t;
+ 
+diff --git a/CM7/Core/Src/main.c b/CM7/Core/Src/main.c
+index 7cdbcf0f0167a3d809b2d7204d9916ee39480c61..55c369825d892c81d1eff51c0ff2f6e393220506 100644
+--- a/CM7/Core/Src/main.c
++++ b/CM7/Core/Src/main.c
+@@ -187,8 +187,8 @@ Error_Handler();
+ 		/*  System Fault Policy */
+ 	}	
+ #ifdef ETH_NETWORK_SERVICE
+-    //Framework ����� SDMMC Region 3��֮����������� DCache��
+-    //Camera��IPC��Ethernet DMA ����ʹ�ø��Եķǻ��洰�ڡ�
++    //Framework���SDMMC�ǻ��洰�����ú󣬲������������¿���DCache
++    //�����IPC��Ethernet DMA���ɸ���MPU����Լ����CPU˽�����ɻ���
+     __DSB();
+     SCB_EnableDCache();
+     __DSB();
+@@ -322,7 +322,7 @@ static void MPU_Config(void)
+   MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE; 
+   
+   HAL_MPU_ConfigRegion(&MPU_InitStruct);
+-  /* Dedicated Ethernet DMA window; configured before DCache is enabled. */
++  //�Ƚ���Ethernet DMA���ڣ���ʽ�������û��Ὠ��CPU��JPEG���洰��
+   eth_memory_configure();
+   /* Enables the MPU */
+   HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
+diff --git a/CM7/Service/Ethernet/eth_http.c b/CM7/Service/Ethernet/eth_http.c
+index c77a961a2e6db1de061846806d7b1c5c8c62f025..11e1b192e6afa5a18cad94071931c0df8ceae84c 100644
+--- a/CM7/Service/Ethernet/eth_http.c
++++ b/CM7/Service/Ethernet/eth_http.c
+@@ -51,17 +51,20 @@ static const char s_home[] = "<!doctype html><html lang=en><meta charset=utf-8>"
+     "<img src=\"/stream.mjpg\" width=320 height=240 alt=\"MJPEG test stream\" "
+     "onerror=\"if((this.n=this.n+1||1)&lt;=3)setTimeout(()=>{this.removeAttribute('src');this.src='/stream.mjpg'},500)\">";
+ 
++//检查HTTP方法和字段名允许的单字节字符
+ static int EthHttp_Token(char ch)
+ {
+     return (ch >= '0' && ch <= '9') || (ch >= 'A' && ch <= 'Z') ||
+         (ch >= 'a' && ch <= 'z') || (ch && strchr("!#$%&'*+-.^_`|~", ch) != NULL);
+ }
+ 
++//按已知范围比较完整关键字，不依赖接收区以零结尾
+ static int EthHttp_Equal(const char *text, size_t len, const char *word)
+ {
+     return strlen(word) == len && memcmp(text, word, len) == 0;
+ }
+ 
++//只在已收取范围内查找CRLF，末尾不足两字节时返回空
+ static const char *EthHttp_LineEnd(const char *p, const char *end)
+ {
+     for (; end - p >= 2; ++p)
+@@ -73,21 +76,25 @@ static const char *EthHttp_LineEnd(const char *p, const char *end)
+ //request 到 end 是完整请求头，end 指向末尾后一字节。返回路由或 HTTP 状态码。
+ static unsigned EthHttp_Parse(const char *request, const char *end)
+ {
++    //先解析请求行，再逐行验证头字段，任何越界或语法错误均拒绝
+     const char *line = EthHttp_LineEnd(request, end);
+     const char *method, *path, *p, *next;
+     if (!line)
+         return 400U;
++    //请求方法和路径分别以空格分隔，禁止空方法
+     method = memchr(request, ' ', (size_t)(line - request));
+     if (!method || method == request)
+         return 400U;
+     for (p = request; p < method; ++p)
+         if (!EthHttp_Token(*p))
+             return 400U;
++    //只接受绝对路径以及HTTP/1.0或HTTP/1.1请求行
+     path = memchr(method + 1, ' ', (size_t)(line - method - 1));
+     if (!path || method[1] != '/' ||
+         (!EthHttp_Equal(path + 1, (size_t)(line - path - 1), "HTTP/1.1") &&
+          !EthHttp_Equal(path + 1, (size_t)(line - path - 1), "HTTP/1.0")))
+         return 400U;
++    //路径只开放本服务需要的字符，不处理转义或查询参数
+     for (p = method + 1; p < path; ++p)
+         if (!((*p >= '0' && *p <= '9') || (*p >= 'a' && *p <= 'z') ||
+             (*p >= 'A' && *p <= 'Z') || *p == '/' || *p == '.' || *p == '-' || *p == '_'))
+@@ -109,6 +116,7 @@ static unsigned EthHttp_Parse(const char *request, const char *end)
+             if (((unsigned char)*colon < 32U && *colon != '\t') || *colon == 127)
+                 return 400U;
+     }
++    //语法校验通过后分派GET路由，其他方法返回405
+     if (!EthHttp_Equal(request, (size_t)(method - request), "GET"))
+         return 405U;
+     ++method;
+@@ -127,11 +135,13 @@ static unsigned EthHttp_Parse(const char *request, const char *end)
+ static void EthHttp_Event(EthTcpHandle_t handle, unsigned events, void *arg)
+ {
+     (void)arg;
++    //拒绝旧连接代次的迟到事件，不能影响当前流
+     if (handle.role != ETH_TCP_SERVER || handle.generation != eth_tcp_handle(ETH_TCP_SERVER).generation)
+         return;
+     if (events & ETH_TCP_EVENT_OPEN)
+     {
+         eth_mjpeg_release_frame(&s_http.mjpeg);
++        //新连接覆盖状态前先归还上一连接持有的私有帧
+         s_http.handle = handle;
+         s_http.events = 0U;
+         s_http.used = 0U;
+@@ -144,12 +154,14 @@ static void EthHttp_Event(EthTcpHandle_t handle, unsigned events, void *arg)
+         s_http.events |= events;
+ }
+ 
++//登记80端口和连接回调，实际监听由Transport轮询建立
+ static err_t EthHttp_Init(EthNetwork_t *network, uint16_t frame_period_ms)
+ {
+     EthTransportConfig_t config = {0};
+     err_t result;
+     if (frame_period_ms < HTTP_FRAME_PERIOD_MIN_MS || frame_period_ms > HTTP_FRAME_PERIOD_MAX_MS)
+         return ERR_ARG;
++    //此模式只登记HTTP服务端，不启用UDP Echo或主动TCP Client
+     config.listen_port = 80U;
+     config.tcp_event = EthHttp_Event;
+     result = eth_transport_init(network, &config);
+@@ -163,6 +175,7 @@ static err_t EthHttp_Init(EthNetwork_t *network, uint16_t frame_period_ms)
+     return ERR_OK;
+ }
+ 
++//绑定常驻静态帧表，初始化失败时不发布新的帧配置
+ err_t eth_http_init(EthNetwork_t *network, const EthMjpegFrame_t *frames,
+     uint16_t frame_count, uint16_t frame_period_ms)
+ {
+@@ -173,6 +186,7 @@ err_t eth_http_init(EthNetwork_t *network, const EthMjpegFrame_t *frames,
+     err_t result;
+     if (!frames || !frame_count)
+         return ERR_ARG;
++    //先检查所有静态帧的基本视图，表和数据由调用者保持有效
+     for (i = 0U; i < frame_count; ++i)
+         if (!frames[i].data || frames[i].length < 4U)
+             return ERR_ARG;
+@@ -185,6 +199,7 @@ err_t eth_http_init(EthNetwork_t *network, const EthMjpegFrame_t *frames,
+     return result;
+ }
+ 
++//按值保存动态帧源回调，context仍由提供方持有
+ err_t eth_http_init_source(EthNetwork_t *network, const EthMjpegSource_t *source,
+     uint16_t frame_period_ms)
+ {
+@@ -192,6 +207,7 @@ err_t eth_http_init_source(EthNetwork_t *network, const EthMjpegSource_t *source
+         return ERR_IF;
+ 
+     err_t result;
++    //借出和归还接口必须同时存在，防止留下无法释放的帧
+     if (!source || !source->acquire || !source->release)
+         return ERR_ARG;
+     result = EthHttp_Init(network, frame_period_ms);
+@@ -200,6 +216,7 @@ err_t eth_http_init_source(EthNetwork_t *network, const EthMjpegSource_t *source
+     return result;
+ }
+ 
++//归还当前帧并中止TCP连接，HTTP状态继续等待退休
+ static void EthHttp_Abort(void)
+ {
+     eth_mjpeg_release_frame(&s_http.mjpeg);
+@@ -214,6 +231,7 @@ static void EthHttp_Respond(unsigned code)
+     char page[512];
+     char ip[16];
+     int length;
++    //普通路由和错误状态都使用同一个有界响应缓冲
+     switch (code)
+     {
+     case 200U:
+@@ -267,6 +285,7 @@ static void EthHttp_Respond(unsigned code)
+         body = "bad request\n";
+         break;
+     }
++    //204不发送正文，其余响应填写真实正文长度
+     if (code == 204U)
+         length = snprintf(s_http.response, sizeof(s_http.response),
+             "HTTP/1.1 204 No Content\r\nConnection: close\r\nCache-Control: no-store\r\n\r\n");
+@@ -275,6 +294,7 @@ static void EthHttp_Respond(unsigned code)
+             "HTTP/1.1 %s\r\nConnection: close\r\nCache-Control: no-store\r\n%s"
+             "Content-Type: %s\r\nContent-Length: %u\r\n\r\n%s",
+             status, allow, type, (unsigned)strlen(body), body);
++    //格式化失败或截断时中止，不能提交不完整的HTTP响应
+     if (length <= 0 || (size_t)length >= sizeof(s_http.response))
+     {
+         ++s_http.stats.response_errors;
+@@ -296,10 +316,12 @@ void eth_http_set_stream_fast_send(int enabled)
+ }
+ #endif
+ 
++//累计读取请求头，头部完整后只处理一次路由
+ static void EthHttp_Request(uint32_t now, uint32_t acked)
+ {
+     uint16_t old = s_http.used, i;
+     unsigned code;
++    //读取后由TCP层归还接收窗口，本缓冲只保存请求头
+     s_http.used += eth_tcp_read(s_http.handle, s_http.request + old,
+         (uint16_t)(sizeof(s_http.request) - old));
+     //回看三个字节，覆盖跨两次读取的头部结束符。
+@@ -317,6 +339,7 @@ static void EthHttp_Request(uint32_t now, uint32_t acked)
+             if (s_http.stream_fast_send)
+                 (void)eth_tcp_enable_fast_send(s_http.handle);
+ #endif
++            //确认流路由后建立响应ACK基准，再绑定可选动态帧源
+             eth_mjpeg_start(&s_http.mjpeg, s_http.frames, s_http.count, s_http.period, now, acked);
+             if (s_http.source.acquire)
+                 eth_mjpeg_set_source(&s_http.mjpeg, &s_http.source);
+@@ -326,12 +349,14 @@ static void EthHttp_Request(uint32_t now, uint32_t acked)
+             EthHttp_Respond(code);
+         return;
+     }
++    //没有结束符时，缓冲耗尽与等待超时分别返回431和408
+     if (s_http.used == sizeof(s_http.request))
+         EthHttp_Respond(431U);
+     else if ((uint32_t)(now - s_http.started) >= HTTP_REQUEST_TIMEOUT_MS)
+         EthHttp_Respond(408U);
+ }
+ 
++//由唯一Raw API上下文推进请求、响应与连接退休
+ void eth_http_poll(void)
+ {
+     if (!eth_execution_allowed())
+@@ -340,6 +365,7 @@ void eth_http_poll(void)
+     char discard[128];
+     EthTcpStats_t tcp;
+     err_t result;
++    //本轮取走已累计事件，回调后续产生的事件留到下一轮
+     unsigned events = s_http.events;
+     uint32_t now = sys_now();
+     s_http.events = 0U;
+@@ -348,6 +374,7 @@ void eth_http_poll(void)
+     eth_tcp_get_statistics(ETH_TCP_SERVER, &tcp);
+     if (s_http.mjpeg.state >= ETH_MJPEG_RESPONSE_HEADER && s_http.mjpeg.state <= ETH_MJPEG_STOPPING)
+         eth_mjpeg_ack(&s_http.mjpeg, now, tcp.acked);
++    //对端半关闭后停止新帧并归还借用，TCP继续有序排空
+     if (events & ETH_TCP_EVENT_FIN)
+     {
+         eth_mjpeg_release_frame(&s_http.mjpeg);
+@@ -356,6 +383,7 @@ void eth_http_poll(void)
+             s_http.mjpeg.state = ETH_MJPEG_STOPPING;
+         s_http.state = HTTP_DRAIN;
+     }
++    //连接已实际退出后再重置HTTP会话，保留累计统计
+     if ((events & ETH_TCP_EVENT_CLOSED) || eth_tcp_get_state(s_http.handle) == ETH_TCP_IDLE)
+     {
+         eth_mjpeg_release_frame(&s_http.mjpeg);
+@@ -380,6 +408,7 @@ void eth_http_poll(void)
+         result = eth_tcp_send(s_http.handle, s_http.response, s_http.response_length);
+         if (result == ERR_OK)
+         {
++            //响应已复制进应用环即可发起关闭，TCP仍负责发送和ACK
+             eth_tcp_close(s_http.handle);
+             s_http.state = HTTP_DRAIN;
+         }
+@@ -399,6 +428,7 @@ void eth_http_poll(void)
+     }
+ }
+ 
++//读取HTTP与MJPEG累计快照，不向调用者暴露内部缓冲
+ void eth_http_get_statistics(EthHttpStats_t *stats)
+ {
+     if (!eth_execution_allowed())
+@@ -412,6 +442,7 @@ void eth_http_get_statistics(EthHttpStats_t *stats)
+     }
+ }
+ 
++//停止新帧并归还当前借用，连接资源由Transport继续退休
+ void eth_http_begin_stop(void)
+ {
+     if (!eth_execution_allowed() || s_http.network == NULL)
+@@ -421,6 +452,7 @@ void eth_http_begin_stop(void)
+     s_http.state = HTTP_DRAIN;
+ }
+ 
++//确认TCP和私有借用都已退休后解除旧配置引用
+ err_t eth_http_finish_stop(void)
+ {
+     if (!eth_execution_allowed())
+@@ -437,6 +469,7 @@ err_t eth_http_finish_stop(void)
+     return ERR_OK;
+ }
+ 
++//只把当前已打开的MJPEG连接作为新的帧需求
+ int eth_http_stream_active(void)
+ {
+     return eth_execution_allowed() && s_http.state == HTTP_STREAM &&
+diff --git a/CM7/Service/Ethernet/eth_http.h b/CM7/Service/Ethernet/eth_http.h
+index b95e27f9afb90655cadda01483cdebfca0f1188c..ef19a3a635216e991c28a2300af3427ac4cc0c3e 100644
+--- a/CM7/Service/Ethernet/eth_http.h
++++ b/CM7/Service/Ethernet/eth_http.h
+@@ -9,25 +9,25 @@
+ 
+ typedef struct
+ {
+-    uint32_t sessions;
+-    uint32_t requests;
+-    uint32_t home;
+-    uint32_t health;
+-    uint32_t streams;
+-    uint32_t favicon;
+-    uint32_t bad_request;
+-    uint32_t method_rejected;
+-    uint32_t not_found;
+-    uint32_t headers_too_large;
+-    uint32_t request_timeout;
+-    uint32_t peer_fin;
+-    uint32_t closed;
+-    uint32_t connection_errors;
++    uint32_t sessions;//已接受的HTTP连接数
++    uint32_t requests;//已收到完整头部的请求数
++    uint32_t home;//首页请求数
++    uint32_t health;//健康检查请求数
++    uint32_t streams;//MJPEG流请求数
++    uint32_t favicon;//图标请求数
++    uint32_t bad_request;//语法错误请求数
++    uint32_t method_rejected;//不支持的方法请求数
++    uint32_t not_found;//未知路径请求数
++    uint32_t headers_too_large;//头部超过接收缓冲的次数
++    uint32_t request_timeout;//等待完整请求头超时的次数
++    uint32_t peer_fin;//收到对端FIN的次数
++    uint32_t closed;//已确认退出的连接数
++    uint32_t connection_errors;//连接退出时报告TCP错误的次数
+     //响应提交时发送环空间不足的次数
+     uint32_t response_busy;
+-    uint32_t response_errors;
+-    uint32_t extra_rx;
+-    EthMjpegState_t stream_state;
++    uint32_t response_errors;//响应格式化或发送失败次数
++    uint32_t extra_rx;//首个请求头之后继续消费的接收字节数
++    EthMjpegState_t stream_state;//当前或最近一次MJPEG流状态
+     //MJPEG发送和整帧确认计数
+     EthMjpegStats_t stream;
+ } EthHttpStats_t;
+diff --git a/CM7/Service/Ethernet/eth_jpeg_copy.c b/CM7/Service/Ethernet/eth_jpeg_copy.c
+index 25735fa03d2e2cdb56bb039a6f4894dd78755103..b83ad68769b6c3b1dd92165cd3aac95caeaa8c5f 100644
+--- a/CM7/Service/Ethernet/eth_jpeg_copy.c
++++ b/CM7/Service/Ethernet/eth_jpeg_copy.c
+@@ -2,14 +2,17 @@
+ #include <stddef.h>
+ #include <string.h>
+ 
++//复制单个连续片段，可由调用者在每段读取后插入屏障
+ static void EthJpeg_CopySpan(uint8_t *dst, const uint8_t *src,
+     uint32_t length, void (*barrier)(void))
+ {
++    //普通CPU内存可整段复制，SDRAM源由调用者提供屏障
+     if (barrier == NULL)
+     {
+         memcpy(dst, src, length);
+         return;
+     }
++    //分段读取限制连续总线占用，最后一段可以不足八字节
+     while (length != 0U)
+     {
+         uint32_t amount = length > 8U ? 8U : length;
+@@ -21,6 +24,7 @@ static void EthJpeg_CopySpan(uint8_t *dst, const uint8_t *src,
+     }
+ }
+ 
++//校验源环和目标范围，复制完整JPEG并计算同一长度的CRC
+ bool eth_jpeg_copy(const EthJpegView_t *view, uint8_t *dst,
+     uint32_t capacity, void (*barrier)(void), uint32_t *crc)
+ {
+@@ -33,6 +37,7 @@ bool eth_jpeg_copy(const EthJpegView_t *view, uint8_t *dst,
+     };
+     uintptr_t base, start, target;
+     uint32_t first, value = UINT32_MAX, index;
++    //先校验输出和总长度，失败不发布目标副本或CRC
+     if (view == NULL || dst == NULL || crc == NULL || view->fifo == NULL ||
+         view->data == NULL || view->length < 4U || view->length > capacity ||
+         view->length > UINT16_MAX || view->tail >= view->length)
+@@ -40,22 +45,27 @@ bool eth_jpeg_copy(const EthJpegView_t *view, uint8_t *dst,
+     base = (uintptr_t)view->fifo;
+     start = (uintptr_t)view->data;
+     target = (uintptr_t)dst;
++    //用减法校验地址范围，并禁止目标与整个源环重叠
+     if (view->fifo_size > UINTPTR_MAX - base || capacity > UINTPTR_MAX - target ||
+         start < base || start - base >= view->fifo_size ||
+         (target < base + view->fifo_size && target + capacity > base))
+         return false;
++    //跨尾第二段只能从FIFO首地址开始，且两段不能互相覆盖
+     first = view->length - view->tail;
+     if (first > view->fifo_size - (start - base) ||
+         (view->tail && (first != view->fifo_size - (start - base) ||
+             view->data2 != view->fifo || view->tail > start - base)) ||
+         (!view->tail && view->data2 != NULL))
+         return false;
++    //源租约在两段复制和屏障完成前一直由调用者保持
+     EthJpeg_CopySpan(dst, view->data, first, barrier);
+     if (view->tail)
+         EthJpeg_CopySpan(dst + first, view->data2, view->tail, barrier);
++    //只验证已有首尾标记，不生成标记，也不解析完整JPEG结构
+     if (dst[0] != 0xffU || dst[1] != 0xd8U ||
+         dst[view->length - 2U] != 0xffU || dst[view->length - 1U] != 0xd9U)
+         return false;
++    //CRC覆盖完整私有副本，初值和最终取反与接收工具一致
+     for (index = 0U; index < view->length; ++index)
+     {
+         value ^= dst[index];
+diff --git a/CM7/Service/Ethernet/eth_jpeg_copy.h b/CM7/Service/Ethernet/eth_jpeg_copy.h
+index c4207e3a08faea9f4b136aa47bd3bb6db1ed34ae..79745fe00f2e41bc437a1490bff7c1dc80dd8fd3 100644
+--- a/CM7/Service/Ethernet/eth_jpeg_copy.h
++++ b/CM7/Service/Ethernet/eth_jpeg_copy.h
+@@ -18,7 +18,7 @@ typedef struct
+     uint32_t fifo_size;
+ } EthJpegView_t;
+ 
+-//成功表示完整副本、SOI/EOI 和 CRC 均已生成；失败不得公开 dst。
++//成功表示完成复制、验证已有SOI/EOI并计算CRC；失败不得公开dst。
+ //dst 至少 capacity 字节，不能与源环重叠；crc 必须非空。
+ //barrier 非空时每复制最多八字节调用一次；生产 SDRAM 调用者须提供 DSB。
+ //仅由拥有源租约的任务串行调用，不获取或归还任何源资源。
+diff --git a/CM7/Service/Ethernet/eth_mjpeg.c b/CM7/Service/Ethernet/eth_mjpeg.c
+index b434a3978dc0ddba8688b2e092f30019b4565df3..4bd0c6455705ce27396fed269457cd0c5f74e18f 100644
+--- a/CM7/Service/Ethernet/eth_mjpeg.c
++++ b/CM7/Service/Ethernet/eth_mjpeg.c
+@@ -13,9 +13,11 @@ static const char s_response[] = "HTTP/1.1 200 OK\r\n"
+     "Content-Type: multipart/x-mixed-replace; boundary=h7frame\r\n"
+     "Cache-Control: no-cache, no-store\r\nPragma: no-cache\r\nConnection: close\r\n\r\n";
+ 
++//归还旧借用后建立新响应，保留开机累计统计
+ void eth_mjpeg_start(EthMjpeg_t *stream, const EthMjpegFrame_t *frames, uint16_t count,
+     uint16_t period_ms, uint32_t now, uint32_t ack_base)
+ {
++    //调用者保证对象有效，先保存统计再清除旧会话状态
+     EthMjpegStats_t stats = stream->stats;
+     eth_mjpeg_release_frame(stream);
+     memset(stream, 0, sizeof(*stream));
+@@ -25,30 +27,37 @@ void eth_mjpeg_start(EthMjpeg_t *stream, const EthMjpegFrame_t *frames, uint16_t
+     stream->count = count;
+     stream->period_ms = period_ms;
+     stream->state = ETH_MJPEG_RESPONSE_HEADER;
++    //本响应提交数从零计数，ACK按连接起点换算到同一域
+     stream->ack_base = ack_base;
+     stream->last_progress = now;
+     stream->retry_due = now;
+     stream->fps_started = now;
+ }
+ 
++//绑定常驻动态帧源，回调和上下文由上层保持有效
+ void eth_mjpeg_set_source(EthMjpeg_t *stream, const EthMjpegSource_t *source)
+ {
+     stream->source = source;
+ }
+ 
++//只归还当前私有帧借用，不等待TCP对端确认
+ void eth_mjpeg_release_frame(EthMjpeg_t *stream)
+ {
+     if (stream->borrowed)
+     {
++        //先撤销本地持有标志，避免后续清理重复调用归还回调
+         stream->borrowed = 0U;
+         stream->source->release(stream->source->context, stream->lease);
+     }
+ }
+ 
++//按连接累计ACK推进整帧完成与帧率统计
+ void eth_mjpeg_ack(EthMjpeg_t *stream, uint32_t now, uint32_t total_acked)
+ {
++    //累计计数允许自然回绕，减去本响应的连接基准
+     uint32_t ack = total_acked - stream->ack_base;
+     uint32_t elapsed;
++    //ACK前进也算传输进展，避免正常背压被误判为停滞
+     if (ack != stream->last_ack)
+     {
+         stream->last_ack = ack;
+@@ -65,6 +74,7 @@ void eth_mjpeg_ack(EthMjpeg_t *stream, uint32_t now, uint32_t total_acked)
+         ++stream->fps_frames;
+         stream->waiting_ack = 0U;
+     }
++    //只统计已确认的整帧，单位换算为帧每秒乘以1000
+     elapsed = now - stream->fps_started;
+     if (elapsed >= 1000U)
+     {
+@@ -80,8 +90,10 @@ static void EthMjpeg_BeginFrame(EthMjpeg_t *stream, uint32_t now)
+     const EthMjpegFrame_t *frame = &stream->current;
+     uint32_t skipped = (now - stream->next_frame) / stream->period_ms;
+     int length;
++    //调度滞后时跳过过期时隙，不连续补发积压帧
+     stream->stats.frame_skipped += skipped;
+     stream->next_frame += (skipped + 1U) * stream->period_ms;
++    //动态源成功后才取得租约，暂时无帧不占用缓冲
+     if (stream->source)
+     {
+         EthMjpegAcquire_t result = stream->source->acquire(
+@@ -94,6 +106,7 @@ static void EthMjpeg_BeginFrame(EthMjpeg_t *stream, uint32_t now)
+             return;
+         }
+         stream->borrowed = 1U;
++        //无效视图仍须归还已取得的租约，不能直接丢弃凭据
+         if (!frame->data || frame->length < 4U)
+         {
+             eth_mjpeg_release_frame(stream);
+@@ -106,6 +119,7 @@ static void EthMjpeg_BeginFrame(EthMjpeg_t *stream, uint32_t now)
+         stream->current = stream->frames[stream->sequence % stream->count];
+     stream->last_progress = now;
+     stream->frame_started = now;
++    //分段头与当前JPEG长度和CRC绑定，数据在借用期间保持不变
+     length = snprintf(stream->header, sizeof(stream->header),
+         "--h7frame\r\nContent-Type: image/jpeg\r\nContent-Length: %u\r\n"
+         "X-Frame-Sequence: %lu\r\nX-Frame-CRC32: %08lX\r\n\r\n",
+@@ -120,12 +134,14 @@ static void EthMjpeg_BeginFrame(EthMjpeg_t *stream, uint32_t now)
+     stream->state = ETH_MJPEG_FRAME_HEADER;
+ }
+ 
++//每轮只向应用发送环提交一个有界片段
+ void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
+ {
+     const void *data;
+     uint16_t length;
+     uint16_t amount;
+     err_t result;
++    //持续无进展时交由HTTP中止连接，后续统一归还借用
+     if ((uint32_t)(now - stream->last_progress) >= MJPEG_STALL_MS &&
+         (stream->waiting_ack || stream->state != ETH_MJPEG_WAIT_NEXT_FRAME))
+     {
+@@ -133,6 +149,7 @@ void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
+         stream->state = ETH_MJPEG_ERROR;
+         return;
+     }
++    //每个阶段保留自己的偏移，环背压时不跳到下一阶段
+     switch (stream->state)
+     {
+     case ETH_MJPEG_RESPONSE_HEADER:
+@@ -158,6 +175,7 @@ void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
+     default:
+         return;
+     }
++    //重试截止前不重复提交，单次复制最多一个发送片段
+     amount = (uint16_t)(length - stream->offset);
+     if ((uint32_t)(now - stream->retry_due) >= UINT32_C(0x80000000))
+         return;
+@@ -179,6 +197,7 @@ void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
+     }
+     stream->last_progress = now;
+     stream->retry_due = now;
++    //ERR_OK只表示已复制进应用环，尚未等到对端ACK
+     stream->stats.bytes_submitted += amount;
+     stream->submitted += amount;
+     stream->offset += amount;
+@@ -194,6 +213,7 @@ void eth_mjpeg_poll(EthMjpeg_t *stream, EthTcpHandle_t handle, uint32_t now)
+     {
+         ++stream->sequence;
+         ++stream->stats.frames_submitted;
++        //分隔符也属于响应字节，ACK覆盖它后才确认整帧
+         stream->frame_end = stream->submitted;
+         stream->waiting_ack = 1U;
+         stream->state = ETH_MJPEG_WAIT_NEXT_FRAME;
+diff --git a/CM7/Service/Ethernet/eth_mjpeg.h b/CM7/Service/Ethernet/eth_mjpeg.h
+index 1753bbd869089d9e79f2a891ff466cf1ef0611a4..85a88a4aa5115a03eb27666437fab32a45e9cec5 100644
+--- a/CM7/Service/Ethernet/eth_mjpeg.h
++++ b/CM7/Service/Ethernet/eth_mjpeg.h
+@@ -23,7 +23,7 @@ typedef enum
+ 
+ typedef struct
+ {
+-    void *context;
++    void *context;//回调上下文由提供方保持至停止和最后一次归还
+     //仅 ACQUIRED 交出可读的帧和租约，release 后不得访问帧数据。
+     EthMjpegAcquire_t (*acquire)(void *context, EthMjpegFrame_t *frame, uint32_t *lease);
+     void (*release)(void *context, uint32_t lease);
+@@ -48,9 +48,9 @@ typedef struct
+     uint32_t frames_submitted;
+     //收到整帧累计TCP确认的帧数
+     uint32_t frames_completed;
+-    uint32_t bytes_submitted;
+-    uint32_t send_busy;
+-    uint32_t send_errors;
++    uint32_t bytes_submitted;//累计复制到TCP应用环的响应字节数
++    uint32_t send_busy;//应用发送环空间不足的累计次数
++    uint32_t send_errors;//提交失败或传输停滞的累计次数
+     //因调度滞后或无可用帧跳过的次数
+     uint32_t frame_skipped;
+     //已确认帧率乘以1000
+@@ -61,32 +61,32 @@ typedef struct
+ 
+ typedef struct
+ {
+-    EthMjpegState_t state;
++    EthMjpegState_t state;//当前HTTP响应或分帧发送阶段
+     EthMjpegStats_t stats;
+-    const EthMjpegFrame_t *frames;
+-    const EthMjpegSource_t *source;
+-    EthMjpegFrame_t current;
+-    uint32_t lease;
+-    uint32_t ack_base;
+-    uint32_t submitted;
+-    uint32_t frame_end;
+-    uint32_t frame_started;
+-    uint32_t next_frame;
+-    uint32_t fps_started;
+-    uint32_t fps_frames;
+-    uint32_t last_progress;
+-    uint32_t last_ack;
+-    uint32_t sequence;
+-    uint32_t retry_due;
+-    uint16_t count;
+-    uint16_t period_ms;
+-    uint16_t offset;
+-    uint16_t header_length;
++    const EthMjpegFrame_t *frames;//借用的常驻静态帧表，动态源模式不使用
++    const EthMjpegSource_t *source;//借用的动态帧源回调表
++    EthMjpegFrame_t current;//当前只读视图；动态源受borrowed和lease保护
++    uint32_t lease;//当前动态源借用的归还凭据
++    uint32_t ack_base;//本响应开始时连接累计ACK值，按uint32_t回绕
++    uint32_t submitted;//本响应已提交到应用环的累计字节数
++    uint32_t frame_end;//当前帧尾在submitted计数域中的位置
++    uint32_t frame_started;//当前帧取得时刻，用于统计确认耗时
++    uint32_t next_frame;//下一选帧时隙，单位毫秒
++    uint32_t fps_started;//本次帧率统计窗口的起点
++    uint32_t fps_frames;//统计窗口内已收到帧尾ACK的帧数
++    uint32_t last_progress;//最近提交或ACK前进的时刻
++    uint32_t last_ack;//减去ack_base后的最近累计确认字节数
++    uint32_t sequence;//已提交帧的序号，允许自然回绕
++    uint32_t retry_due;//发送环背压后的最早重试时刻
++    uint16_t count;//静态帧表元素数
++    uint16_t period_ms;//选帧周期，调用者保证非零
++    uint16_t offset;//当前阶段已复制到应用环的字节数
++    uint16_t header_length;//当前分段头的有效字节数
+     //已提交整帧，等待帧尾字节确认
+     uint8_t waiting_ack;
+     //当前仍持有私有帧租约
+     uint8_t borrowed;
+-    char header[128];
++    char header[128];//当前帧的分段头，发送完前不得改写
+ } EthMjpeg_t;
+ 
+ //初次调用前清零 stream，由 HTTP 所在的同一上下文串行调用。
+diff --git a/CM7/Service/Ethernet/eth_udp_video.c b/CM7/Service/Ethernet/eth_udp_video.c
+index 17b28f5dd602f121eb435304c035c91b67ea4314..a78d8d809583e94e1f8c20fe1b5d4324ab3e2032 100644
+--- a/CM7/Service/Ethernet/eth_udp_video.c
++++ b/CM7/Service/Ethernet/eth_udp_video.c
+@@ -1,4 +1,4 @@
+-//基于 U1_C_UDP_Video_Protocol_Design.md 的完整 JPEG 分片，不解析 JPEG。
++//将完整JPEG按自定义UDP协议分片发送，不解析JPEG，也不保证可靠交付。
+ #include "eth_udp_video.h"
+ #include "eth_execution.h"
+ #include "eth_udp_tx.h"
+@@ -48,27 +48,32 @@ static uint32_t s_attempt_ms[UDP_VIDEO_ATTEMPTS];
+ static uint8_t s_attempt_next;
+ static bool s_attempt_history_full;
+ 
++//按网络字节序写入16位头字段
+ static void UdpVideo_Write16(uint8_t *dst, uint16_t value)
+ {
+     dst[0] = (uint8_t)(value >> 8);
+     dst[1] = (uint8_t)value;
+ }
+ 
++//按网络字节序写入32位头字段
+ static void UdpVideo_Write32(uint8_t *dst, uint32_t value)
+ {
+     UdpVideo_Write16(dst, (uint16_t)(value >> 16));
+     UdpVideo_Write16(dst + 2, (uint16_t)value);
+ }
+ 
++//从当前完整JPEG生成一包，帧编号、时间戳和CRC在同帧保持不变
+ static uint16_t UdpVideo_Format(void)
+ {
+     uint32_t remaining = s_video.frame.length - s_video.offset;
+     uint16_t payload = remaining > UDP_VIDEO_MAX_JPEG_PAYLOAD ?
+         UDP_VIDEO_MAX_JPEG_PAYLOAD : (uint16_t)remaining;
++    //首尾标志由当前偏移和有效负载确定，偏移以完整JPEG为基准
+     uint8_t flags = s_video.offset == 0U ? UDP_VIDEO_FIRST : 0U;
+     if (payload == remaining)
+         flags |= UDP_VIDEO_LAST;
+ 
++    //先构造固定头，再复制当前片段；发送接口不会借用原JPEG指针
+     UdpVideo_Write16(s_datagram, UDP_VIDEO_MAGIC);
+     s_datagram[2] = UDP_VIDEO_VERSION;
+     s_datagram[3] = flags;
+@@ -83,6 +88,7 @@ static uint16_t UdpVideo_Format(void)
+     return (uint16_t)(UDP_VIDEO_HEADER_SIZE + payload);
+ }
+ 
++//仅在源确认归还后清除token，失败保留原凭据供后续重试
+ static err_t UdpVideo_Release(void)
+ {
+     err_t result = s_video.source.release(s_video.source.context, s_video.token);
+@@ -98,6 +104,7 @@ static err_t UdpVideo_Release(void)
+     return ERR_OK;
+ }
+ 
++//对取得的帧只计一次终结结果，并推进私有视图归还
+ static void UdpVideo_EndFrame(bool sent)
+ {
+     //归还重试期间，帧已终结且统计只能记录一次。
+@@ -111,6 +118,7 @@ static void UdpVideo_EndFrame(bool sent)
+     (void)UdpVideo_Release();
+ }
+ 
++//取得唯一私有视图并建立借用截止，非法视图也必须归还
+ static bool UdpVideo_BeginFrame(uint32_t now)
+ {
+     EthUdpVideoAcquire_t result = s_video.source.acquire(s_video.source.context, &s_video.frame, &s_video.token);
+@@ -120,6 +128,7 @@ static bool UdpVideo_BeginFrame(uint32_t now)
+             ++s_stats.source_errors;
+         return false;
+     }
++    //ACQUIRED已经取得读取借用，先登记持有再验证数据范围
+     s_video.pinned = true;
+     s_video.borrowed_ms = now;
+     s_video.offset = 0U;
+@@ -135,12 +144,14 @@ static bool UdpVideo_BeginFrame(uint32_t now)
+     return true;
+ }
+ 
++//以最近两次尝试维护五毫秒滑动窗口，允许计时自然回绕
+ static bool UdpVideo_BudgetAvailable(uint32_t now)
+ {
+     return !s_attempt_history_full ||
+         now - s_attempt_ms[s_attempt_next] >= UDP_VIDEO_WINDOW_MS;
+ }
+ 
++//发送前消耗尝试预算，失败和成功占用相同窗口
+ static void UdpVideo_ChargeAttempt(uint32_t now)
+ {
+     s_attempt_ms[s_attempt_next] = now;
+@@ -152,17 +163,20 @@ static void UdpVideo_ChargeAttempt(uint32_t now)
+     ++s_stats.send_attempts;
+ }
+ 
++//创建独立TX PCB后保存回调表，等待上层地址和ARP就绪再恢复
+ err_t eth_udp_video_init(struct netif *netif, const ip4_addr_t *peer,
+     uint16_t port, const EthUdpVideoSource_t *source)
+ {
+     err_t result;
+     if (!eth_execution_allowed())
+         return ERR_IF;
++    //旧PCB或帧尚未退休时，禁止覆盖当前会话
+     if (s_video.state != UDP_VIDEO_IDLE)
+         return ERR_USE;
+     if (source == NULL || source->acquire == NULL || source->release == NULL)
+         return ERR_ARG;
+ 
++    //底层启动失败不发布新的源配置和会话状态
+     result = eth_udp_tx_start(netif, peer, port);
+     if (result != ERR_OK)
+         return result;
+@@ -171,12 +185,14 @@ err_t eth_udp_video_init(struct netif *netif, const ip4_addr_t *peer,
+     return ERR_OK;
+ }
+ 
++//仅由上层就绪门禁将暂停实例恢复为运行
+ void eth_udp_video_resume(void)
+ {
+     if (eth_execution_allowed() && s_video.state == UDP_VIDEO_PAUSED)
+         s_video.state = UDP_VIDEO_RUNNING;
+ }
+ 
++//暂停发送并终结当前帧，归还失败仍由后续轮询推进
+ void eth_udp_video_pause(void)
+ {
+     if (eth_execution_allowed() && s_video.state == UDP_VIDEO_RUNNING)
+@@ -186,6 +202,7 @@ void eth_udp_video_pause(void)
+     }
+ }
+ 
++//每轮最多两次发送尝试，不在网络任务内等待资源或对端
+ void eth_udp_video_poll(void)
+ {
+     unsigned attempt;
+@@ -207,14 +224,17 @@ void eth_udp_video_poll(void)
+         uint16_t length;
+         err_t result;
+         now = sys_now();
++        //租约超时优先于新分片，防止背压长期占用私有副本
+         if (s_video.pinned && now - s_video.borrowed_ms >= UDP_VIDEO_LEASE_MS)
+         {
+             ++s_stats.frame_timeouts;
+             UdpVideo_EndFrame(false);
+             return;
+         }
++        //没有预算时不申请新帧，避免无谓占用源缓冲
+         if (!UdpVideo_BudgetAvailable(now) || (!s_video.pinned && !UdpVideo_BeginFrame(now)))
+             return;
++        //格式化也消耗CPU时间，提交前再次检查借用期限
+         length = UdpVideo_Format();
+         now = sys_now();
+         if (now - s_video.borrowed_ms >= UDP_VIDEO_LEASE_MS)
+@@ -231,6 +251,7 @@ void eth_udp_video_poll(void)
+         if (result != ERR_OK)
+         {
+             ++s_stats.send_errors;
++            //仅对明确未接纳的ERR_MEM保留一次重试，其余失败结束该帧
+             if (result == ERR_MEM && !s_video.retry_pending)
+                 s_video.retry_pending = true;
+             else
+@@ -240,6 +261,7 @@ void eth_udp_video_poll(void)
+         s_video.retry_pending = false;
+         ++s_stats.datagrams_sent;
+         s_stats.bytes_sent += length;
++        //只有本机发送接口接纳后才前进偏移，不代表PC已收到
+         s_video.offset += length - UDP_VIDEO_HEADER_SIZE;
+         if (s_video.offset == s_video.frame.length)
+         {
+@@ -249,6 +271,7 @@ void eth_udp_video_poll(void)
+     }
+ }
+ 
++//只计算下一次有用推进的等待，不改发送状态或重新借帧
+ uint32_t eth_udp_video_wait_ms(uint32_t maximum_ms)
+ {
+     uint32_t elapsed;
+@@ -259,6 +282,7 @@ uint32_t eth_udp_video_wait_ms(uint32_t maximum_ms)
+         return maximum_ms;
+ 
+     now = sys_now();
++    //预算窗口和帧借用截止取较早者，避免默认10ms轮询拖慢分片
+     elapsed = now - s_attempt_ms[s_attempt_next];
+     wait_ms = s_attempt_history_full && elapsed < UDP_VIDEO_WINDOW_MS ?
+         UDP_VIDEO_WINDOW_MS - elapsed : 1U;
+@@ -271,6 +295,7 @@ uint32_t eth_udp_video_wait_ms(uint32_t maximum_ms)
+     return wait_ms < maximum_ms ? wait_ms : maximum_ms;
+ }
+ 
++//先进入停止态禁止恢复，再终结尚未发送完的帧
+ void eth_udp_video_begin_stop(void)
+ {
+     if (eth_execution_allowed() &&
+@@ -281,6 +306,7 @@ void eth_udp_video_begin_stop(void)
+     }
+ }
+ 
++//等私有视图归还后退休TX PCB，旧实例未退出前不能新建
+ err_t eth_udp_video_finish_stop(void)
+ {
+     if (!eth_execution_allowed())
+@@ -292,12 +318,14 @@ err_t eth_udp_video_finish_stop(void)
+     if (s_video.pinned && UdpVideo_Release() != ERR_OK)
+         return ERR_INPROGRESS;
+ 
++    //源已不再被发送路径引用，此时可解除回调表和PCB
+     eth_udp_tx_stop();
+     s_video.source = (EthUdpVideoSource_t){0};
+     s_video.state = UDP_VIDEO_IDLE;
+     return ERR_OK;
+ }
+ 
++//读取开机累计提交统计与当前借用状态
+ void eth_udp_video_get_statistics(EthUdpVideoStats_t *stats)
+ {
+     if (eth_execution_allowed() && stats != NULL)
+diff --git a/CM7/Service/Ethernet/eth_udp_video.h b/CM7/Service/Ethernet/eth_udp_video.h
+index 8f7b3549af5a561dfdba348c068ca3e2204d1271..217e42eb227153a101fea454c2a384455d1c7bd1 100644
+--- a/CM7/Service/Ethernet/eth_udp_video.h
++++ b/CM7/Service/Ethernet/eth_udp_video.h
+@@ -8,11 +8,13 @@
+ 
+ struct netif;
+ 
++//固定头与负载总长小于以太网MTU对应的UDP有效负载上限
+ #define UDP_VIDEO_HEADER_SIZE       28U
+ #define UDP_VIDEO_MAX_DATAGRAM      1392U
+ #define UDP_VIDEO_MAX_JPEG_PAYLOAD  1364U
+ #define UDP_VIDEO_MAX_JPEG_SIZE     61440U
+ 
++//数据源结果只描述私有视图借用，不代表网络交付
+ typedef enum
+ {
+     ETH_UDP_VIDEO_ACQUIRED,    //本次取得 JPEG 视图及私有 token
+@@ -22,6 +24,7 @@ typedef enum
+ 
+ typedef struct
+ {
++    //单帧只读视图，数据由上层保持至匹配token归还
+     const uint8_t *data; //JPEG 私有副本，仅借用期间可读
+     uint16_t length;    //完整 JPEG 字节数
+     uint32_t crc32;     //完整 JPEG 的 CRC-32/ISO-HDLC
+@@ -31,6 +34,7 @@ typedef struct
+ typedef struct
+ {
+     void *context; //由提供方持有，必须在整个会话期间有效
++    //只有ACQUIRED交出有效视图和token，其他结果不取得所有权
+     EthUdpVideoAcquire_t (*acquire)(void *context, EthUdpVideoFrame_t *frame, uint32_t *token);
+     //只有 ERR_OK 确认归还，失败时仍由 UDP Video 保留原 token。
+     err_t (*release)(void *context, uint32_t token);
+diff --git a/Common/Inc/runtime_event.h b/Common/Inc/runtime_event.h
+index 86545baff129a7c36876d26fd0cb79f91ea0403a..7d75ee363d92d6a0bcf72f39b172e93e3bfff5b4 100644
+--- a/Common/Inc/runtime_event.h
++++ b/Common/Inc/runtime_event.h
+@@ -11,7 +11,7 @@ typedef enum
+     RUNTIME_TARGET_CONTROL,
+     RUNTIME_TARGET_IPC,
+     RUNTIME_TARGET_STORAGE,
+-    RUNTIME_TARGET_NETWORK,
++    RUNTIME_TARGET_NETWORK, //ΨһlwIPִ������׷�����ݲ��ı��������
+     RUNTIME_TARGET_COUNT
+ } RuntimeEventTarget_t;
+ 
+diff --git a/Platform/Ethernet/arch/bpstruct.h b/Platform/Ethernet/arch/bpstruct.h
+index 43cd3ba02e51be36fa0eb17e79459628ce229cbd..183043dd228cd0b1f87a46e62fe59f1b68da5b94 100644
+--- a/Platform/Ethernet/arch/bpstruct.h
++++ b/Platform/Ethernet/arch/bpstruct.h
+@@ -1,2 +1,2 @@
+-//每次包结构定义都必须应用打包设置
++//开始当前包结构的1字节打包，必须与epstruct成对包含
+ #pragma pack(push, 1)
+diff --git a/Platform/Ethernet/arch/cc.h b/Platform/Ethernet/arch/cc.h
+index ae68db624b5442e63ab1150aa13ff64ac11ca55e..a743ea033d3510f120760a4a965111bd542b3337 100644
+--- a/Platform/Ethernet/arch/cc.h
++++ b/Platform/Ethernet/arch/cc.h
+@@ -2,12 +2,14 @@
+ #ifndef ETH_LWIP_ARCH_CC_H
+ #define ETH_LWIP_ARCH_CC_H
+ 
++//按编译器选择包结构对齐方式，不改变线上字段布局
+ #if defined(__CC_ARM)
+ #define PACK_STRUCT_BEGIN __packed
+ #elif defined(_MSC_VER) && !defined(__clang__)
+ #define PACK_STRUCT_USE_INCLUDES
+ #endif
+ 
++//把断言说明及调用位置交给平台处理，普通诊断宏不执行输出
+ void eth_lwip_assert(const char *message, const char *file, unsigned line);
+ #define LWIP_PLATFORM_ASSERT(message) eth_lwip_assert((message), __FILE__, __LINE__)
+ #define LWIP_PLATFORM_DIAG(message) do { } while (0)
+diff --git a/Platform/Ethernet/arch/epstruct.h b/Platform/Ethernet/arch/epstruct.h
+index 65898b54bb5bc6a13aaea905782c50fe85107d48..e7cf487edc6e961ea092d2c3cb5f39dbc3e8b85d 100644
+--- a/Platform/Ethernet/arch/epstruct.h
++++ b/Platform/Ethernet/arch/epstruct.h
+@@ -1 +1,2 @@
++//恢复进入前的打包设置，与bpstruct成对包含
+ #pragma pack(pop)
+diff --git a/Platform/Ethernet/eth_board.h b/Platform/Ethernet/eth_board.h
+index 3cc629ff376b42c7149a1cf2fe246c6ffd963319..024a09214c629e99ab336a17301e80c5d0e65429 100644
+--- a/Platform/Ethernet/eth_board.h
++++ b/Platform/Ethernet/eth_board.h
+@@ -3,7 +3,7 @@
+ #define ETH_BOARD_H
+ 
+ //任务上下文准备 RMII 时钟、GPIO 和 PHY 复位，HAL 时基必须正常运行
+-//不启动 MAC/DMA，不更改系统时钟树或现有中断优先级
++//会使用既有HAL延时完成PHY复位；不启动MAC/DMA，也不改系统时钟树或中断优先级
+ void EthBoard_Prepare(void);
+ 
+ #endif
+diff --git a/Platform/Ethernet/eth_board_stm32h747.c b/Platform/Ethernet/eth_board_stm32h747.c
+index 003dd65697995291f60b669c2265b77517f5c01e..84a7224b88cff144db13722976d265955379eb63 100644
+--- a/Platform/Ethernet/eth_board_stm32h747.c
++++ b/Platform/Ethernet/eth_board_stm32h747.c
+@@ -14,8 +14,10 @@ static void EthBoard_ConfigurePins(void);
+ //准备板级资源，不配置描述符或启动 MAC/DMA
+ void EthBoard_Prepare(void)
+ {
++	//先选择RMII接口，再开放MAC和收发时钟
+ 	__HAL_RCC_SYSCFG_CLK_ENABLE();
+ 	HAL_SYSCFG_ETHInterfaceSelect(SYSCFG_ETH_RMII);
++	//读回接口选择寄存器，后续GPIO配置沿用当前选择
+ 	(void)SYSCFG->PMCR;
+ 	__HAL_RCC_ETH1MAC_CLK_ENABLE();
+ 	__HAL_RCC_ETH1TX_CLK_ENABLE();
+@@ -40,6 +42,7 @@ static void EthBoard_ConfigurePins(void)
+ 	gpio.Pull = GPIO_NOPULL;
+ 	gpio.Speed = GPIO_SPEED_FREQ_LOW;
+ 	HAL_GPIO_Init(GPIOG, &gpio);
++	//复用RMII信号引脚，PHY复位脚继续由普通输出控制
+ 	gpio.Mode = GPIO_MODE_AF_PP;
+ 	gpio.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+ 	gpio.Alternate = GPIO_AF11_ETH;
+@@ -49,6 +52,7 @@ static void EthBoard_ConfigurePins(void)
+ 	HAL_GPIO_Init(GPIOC, &gpio);
+ 	gpio.Pin = GPIO_PIN_11 | GPIO_PIN_13 | GPIO_PIN_14;
+ 	HAL_GPIO_Init(GPIOG, &gpio);
++	//保持现有复位脉宽，释放后等待PHY稳定再访问MDIO
+ 	HAL_Delay(2U);
+ 	HAL_GPIO_WritePin(GPIOG, GPIO_PIN_9, GPIO_PIN_SET);
+ 	HAL_Delay(10U);
+diff --git a/Platform/Ethernet/eth_dma.c b/Platform/Ethernet/eth_dma.c
+index ebe79c816bd83fbb3f104c48e03f345ffd021b73..9cae95eb9f2cadd844b71f55632718e2ca16f22d 100644
+--- a/Platform/Ethernet/eth_dma.c
++++ b/Platform/Ethernet/eth_dma.c
+@@ -36,6 +36,7 @@ EthResult_t eth_ring_reset(
+ {
+ 	unsigned index;
+ 
++	//拒绝缺失的硬件适配及未对齐内存，尚不改写环状态
+ 	if (ring == NULL || memory == NULL || ops == NULL || ops->barrier == NULL ||
+ 		ops->tx_kick == NULL || ops->rx_kick == NULL || ((uintptr_t)memory & 31U) != 0U)
+ 		return ETH_ARGUMENT;
+@@ -44,6 +45,7 @@ EthResult_t eth_ring_reset(
+ 	ring->memory = memory;
+ 	ring->ops = *ops;
+ 	memset(memory, 0, sizeof(*memory));
++	//保留一个接收guard，其他槽先发布给DMA
+ 	ring->rx_guard = ETH_RING_CAPACITY;
+ 	for (index = 0U;
+ 		 index < ETH_RING_CAPACITY;
+@@ -66,9 +68,11 @@ EthResult_t eth_ring_tx(
+ 	if (ring == NULL || ring->memory == NULL || data == NULL || ticket == NULL || length < 14U ||
+ 		length > ETH_FRAME_MAX)
+ 		return ETH_ARGUMENT;
++	//输入和ticket不能覆盖专用DMA内存，防止复制或回写破坏描述符
+ 	if (EthDma_MemoryOverlaps(ring, data, length) ||
+ 		EthDma_MemoryOverlaps(ring, ticket, sizeof(*ticket)))
+ 		return ETH_ARGUMENT;
++	//环满只报告背压，不覆盖仍由DMA或回收路径持有的槽
+ 	if (ring->tx_count == ETH_RING_CAPACITY)
+ 	{
+ 		++ring->statistics.tx_full;
+@@ -76,16 +80,19 @@ EthResult_t eth_ring_tx(
+ 	}
+ 	index = ring->tx_head;
+ 	descriptor = &ring->memory->tx[index];
++	//软件和硬件都确认空闲后，才允许建立新的发送身份
+ 	if (ring->pending[index] || (descriptor->w[3] & ETH_DESC_OWN) != 0U)
+ 	{
+ 		++ring->statistics.ownership_errors;
+ 		return ETH_STATE;
+ 	}
+ 	EthDma_Barrier(ring);
++	//复制到内部缓冲，函数返回后调用者可复用原始输入
+ 	memcpy(ring->memory->tx_buffer[index], data, length);
+ 	descriptor->w[0] = EthDma_Address(ring->memory->tx_buffer[index]);
+ 	descriptor->w[1] = 0U;
+ 	descriptor->w[2] = UINT32_C(0x80000000) | (uint32_t)length; //使能完成中断并填写缓冲区长度
++	//先登记待回收槽和ticket，再把OWN交给DMA
+ 	ring->pending[index] = 1U;
+ 	ring->ticket[index] = ++ring->sequence;
+ 	*ticket = ring->ticket[index];
+@@ -93,6 +100,7 @@ EthResult_t eth_ring_tx(
+ 	ring->tx_head = EthDma_NextIndex(index);
+ 	++ring->statistics.tx_submitted;
+ 	EthDma_Barrier(ring);
++	//屏障保证帧数据与描述符地址先于OWN对DMA可见
+ 	descriptor->w[3] = ETH_DESC_OWN | ETH_DESC_FD | ETH_DESC_LD | (uint32_t)length;
+ 	EthDma_Barrier(ring);
+ 	//尾指针指向下一个描述符，OWN 仍限制 DMA 访问
+@@ -123,6 +131,7 @@ EthResult_t eth_ring_reclaim(
+ 		++ring->statistics.ownership_errors;
+ 		return ETH_STATE;
+ 	}
++	//未交还OWN时不读取完成字段，也不越过队头回收
+ 	if ((status & ETH_DESC_OWN) != 0U)
+ 		return ETH_EMPTY;
+ 	EthDma_Barrier(ring);
+@@ -134,6 +143,7 @@ EthResult_t eth_ring_reclaim(
+ 	}
+ 	else
+ 		++ring->statistics.tx_completed;
++	//错误完成同样归还ticket，调用者据返回值区分成功与失败
+ 	*ticket = ring->ticket[index];
+ 	ring->pending[index] = 0U;
+ 	--ring->tx_count;
+@@ -155,16 +165,19 @@ EthResult_t eth_ring_rx(
+ 	EthResult_t result;
+ 	if (ring == NULL || ring->memory == NULL || data == NULL || length == NULL)
+ 		return ETH_ARGUMENT;
++	//输出区不得覆盖专用DMA内存；容量不足时仍须能安全报告所需长度
+ 	if (EthDma_MemoryOverlaps(ring, data, capacity) ||
+ 		EthDma_MemoryOverlaps(ring, length, sizeof(*length)))
+ 		return ETH_ARGUMENT;
+ 	*length = 0U;
+ 	index = ring->rx_head;
+ 	status = ring->memory->rx[index].w[3];
++	//DMA持有的接收槽不可读，取得所有权后再检查帧状态
+ 	if ((status & ETH_DESC_OWN) != 0U)
+ 		return ETH_EMPTY;
+ 	EthDma_Barrier(ring);
+ 	frame_length = (size_t)(status & UINT32_C(0x7FFF));
++	//只交付单描述符完整帧；跨槽或错误帧丢弃到最后一段
+ 	if ((status & ETH_DESC_FD) != 0U)
+ 		ring->dropping = 0U;
+ 	if (ring->dropping || (status & (ETH_DESC_FD | ETH_DESC_LD)) != (ETH_DESC_FD | ETH_DESC_LD) ||
+@@ -180,6 +193,7 @@ EthResult_t eth_ring_rx(
+ 		*length = frame_length;
+ 		if (capacity < frame_length)
+ 		{
++			//保留当前接收槽，调用者可用足够容量再次读取
+ 			++ring->statistics.rx_small;
+ 			return ETH_CAPACITY;
+ 		}
+@@ -187,6 +201,7 @@ EthResult_t eth_ring_rx(
+ 		++ring->statistics.rx_delivered;
+ 		result = ETH_OK;
+ 	}
++	//先归还旧guard，再把已消费槽作为新边界，避免DMA追过消费者
+ 	EthDma_PostRx(ring, ring->rx_guard);
+ 	ring->rx_guard = index;
+ 	ring->rx_head = EthDma_NextIndex(index);
+@@ -219,6 +234,7 @@ static int EthDma_MemoryOverlaps(
+ 	uintptr_t caller_address = (uintptr_t)pointer;
+ 	uintptr_t dma_address = (uintptr_t)ring->memory;
+ 
++	//用地址差比较范围，避免先计算区间尾地址发生溢出
+ 	return caller_address <= dma_address ? dma_address - caller_address < length
+ 										 : caller_address - dma_address < sizeof(*ring->memory);
+ }
+@@ -241,6 +257,7 @@ static void EthDma_PostRx(
+ 	descriptor->w[1] = 0U;
+ 	descriptor->w[2] = 0U;
+ 	EthDma_Barrier(ring);
++	//地址写入完成后才发布接收OWN，调用者随后更新尾指针
+ 	descriptor->w[3] = ETH_RX_POST;
+ 	EthDma_Barrier(ring);
+ }
+diff --git a/Platform/Ethernet/eth_dma.h b/Platform/Ethernet/eth_dma.h
+index 3079def7778fa3e66c14108bd6967cbaa2f4174e..2d965d0be4ae5c6bcefac2914d1c926b64bd9546 100644
+--- a/Platform/Ethernet/eth_dma.h
++++ b/Platform/Ethernet/eth_dma.h
+@@ -37,8 +37,11 @@ typedef struct
+ {
+ 	//回调上下文，由调用者管理
+ 	void *context;
++	//确保数据、描述符和所有权的可见顺序
+ 	void (*barrier)(void *context);
++	//发布下一个发送尾指针，不在回调中修改软件索引
+ 	void (*tx_kick)(void *context, uint32_t tail);
++	//发布接收guard边界，使已归还的容量重新可用
+ 	void (*rx_kick)(void *context, uint32_t tail);
+ } EthDmaOps_t;
+ typedef struct
+@@ -70,7 +73,8 @@ typedef struct
+ } EthDmaRing_t;
+ 
+ //仅在硬件停止并确认复位后重建；内存须 32 字节对齐、DMA 可达且非缓存
+-//调用者串行使用，ISR 不操作软件环
++//ops在本次调用中按值复制；context及memory在环使用期间必须有效
++//调用者串行使用，ISR不操作软件环，失败不建立新环
+ EthResult_t eth_ring_reset(
+ 	EthDmaRing_t *ring,
+ 	EthDmaMemory_t *memory,
+diff --git a/Platform/Ethernet/eth_execution.c b/Platform/Ethernet/eth_execution.c
+index a77485f4ff53232a3789cd0d19087f4dab14113b..66d288363168023e8331c94104b27f0fb5b52a93 100644
+--- a/Platform/Ethernet/eth_execution.c
++++ b/Platform/Ethernet/eth_execution.c
+@@ -1,9 +1,9 @@
+ #include "eth_execution.h"
+ #include <stddef.h>
+-
++//由绑定者提供任务身份检查，平台不保存RTOS句柄。
+ static EthExecutionCheck_t s_check;
+ static void *s_context;
+-
++//只允许合法拥有者绑定一次，回调与上下文由绑定者常驻持有。
+ int eth_execution_bind(EthExecutionCheck_t check, void *context)
+ {
+     if (check == NULL || s_check != NULL || !check(context))
+@@ -12,7 +12,7 @@ int eth_execution_bind(EthExecutionCheck_t check, void *context)
+     s_check = check;
+     return 1;
+ }
+-
++//正式服务未绑定时拒绝调用，独立单循环保留未绑定入口。
+ int eth_execution_allowed(void)
+ {
+ #if defined(ETH_NETWORK_SERVICE)
+@@ -24,7 +24,7 @@ int eth_execution_allowed(void)
+ 
+ #ifdef ETH_NETWORK_SERVICE
+ #include "arch/cc.h"
+-
++//检查失败进入平台断言处理，不在此切换拥有者或执行协议操作
+ void eth_execution_assert(void)
+ {
+     if (!eth_execution_allowed())
+diff --git a/Platform/Ethernet/eth_execution.h b/Platform/Ethernet/eth_execution.h
+index 08ac780108fb4320d682251208e70671007346b3..d81ad552a5712596d64ac7ba8841549f03a48696 100644
+--- a/Platform/Ethernet/eth_execution.h
++++ b/Platform/Ethernet/eth_execution.h
+@@ -10,7 +10,7 @@ typedef int (*EthExecutionCheck_t)(void *context);
+ int eth_execution_bind(EthExecutionCheck_t check, void *context);
+ 
+ //绑定后必须由指定普通任务调用。回调同时拒绝 ISR 和禁止调度的上下文。
+-//未绑定供独立单循环固件使用，正式 Service 在发布前必须绑定。
++//未绑定时正式Service拒绝调用；独立单循环构建保留未绑定入口。
+ int eth_execution_allowed(void);
+ 
+ #endif
+diff --git a/Platform/Ethernet/eth_lwip_assert.c b/Platform/Ethernet/eth_lwip_assert.c
+index 9b35f74d4c242ac1fea7401077abe152bd522d43..0ea58115c9a3c88fc9dc2b9dd09f4baa92a59a92 100644
+--- a/Platform/Ethernet/eth_lwip_assert.c
++++ b/Platform/Ethernet/eth_lwip_assert.c
+@@ -4,6 +4,7 @@
+ //正式CM7统一使用已有的致命错误入口
+ void eth_lwip_assert(const char *message, const char *file, unsigned line)
+ {
++    //断言失败沿用系统致命故障策略，不在此恢复网络实例
+     (void)message;
+     (void)file;
+     (void)line;
+diff --git a/Platform/Ethernet/eth_lwip_time.c b/Platform/Ethernet/eth_lwip_time.c
+index d3caf793566c7af3be6374b0deae7e10986c42c4..7407a4192dea1dcde4e38ff1528e146071fe6c14 100644
+--- a/Platform/Ethernet/eth_lwip_time.c
++++ b/Platform/Ethernet/eth_lwip_time.c
+@@ -4,5 +4,6 @@
+ //lwIP定时器使用与CM7业务相同的毫秒时基
+ u32_t sys_now(void)
+ {
++    //沿用平台毫秒计数及其自然回绕，不另建RTOS或网络专用时钟
+     return Platform_TimeGetMs();
+ }
+diff --git a/Platform/Ethernet/eth_mac.c b/Platform/Ethernet/eth_mac.c
+index d823a66cde0621eb00f0bc2a4dc88dfddfe54462..a17b49b6f477ecaaa0e89e0f869281dd454faf33 100644
+--- a/Platform/Ethernet/eth_mac.c
++++ b/Platform/Ethernet/eth_mac.c
+@@ -125,6 +125,7 @@ EthResult_t eth_mac_init(const uint8_t mac[6])
+ 	unsigned index;
+ 	EthResult_t result;
+ 
++	//拒绝空地址、组播和全零地址，不改变已有硬件状态
+ 	if (mac == NULL || (mac[0] & 1U) != 0U)
+ 		return ETH_ARGUMENT;
+ 	for (index = 0U;
+@@ -133,11 +134,13 @@ EthResult_t eth_mac_init(const uint8_t mac[6])
+ 		address_bits |= mac[index];
+ 	if (address_bits == 0U)
+ 		return ETH_ARGUMENT;
++	//只有OFF状态可初始化，DMA内存属性通过后才准备硬件
+ 	if (s_state != ETH_MAC_OFF)
+ 		return ETH_STATE;
+ 	if (!eth_memory_valid())
+ 		return ETH_MEMORY;
+ 	memcpy(s_mac_address, mac, 6U);
++	//按实际HCLK选择既有MDC分频，超出支持范围时拒绝初始化
+ 	hclk_hz = HAL_RCC_GetHCLKFreq();
+ 	if (hclk_hz < 20000000U || hclk_hz > 300000000U)
+ 		return ETH_ARGUMENT;
+@@ -154,6 +157,7 @@ EthResult_t eth_mac_init(const uint8_t mac[6])
+ 	else
+ 		s_mdio_div = ETH_MACMDIOAR_CR_DIV124;
+ 
++	//先准备板级引脚和时钟，再复位MAC并探测指定PHY
+ 	EthBoard_Prepare();
+ 	result = EthMac_Reset();
+ 	if (result != ETH_OK)
+@@ -172,6 +176,7 @@ EthResult_t eth_mac_init(const uint8_t mac[6])
+ 			return found == ETH_PHY_IO ? ETH_MDIO : ETH_PHY_MISSING;
+ 		}
+ 	}
++	//PHY标识确认后进入READY，尚未启动收发
+ 	s_state = ETH_MAC_READY;
+ 	return ETH_OK;
+ }
+@@ -188,12 +193,14 @@ EthResult_t eth_mac_recover(const uint8_t mac[6])
+         address_bits |= mac[index];
+     if (address_bits == 0U)
+         return ETH_ARGUMENT;
++    //恢复前仍须证明旧DMA已停止；失败保留错误状态，不继续初始化
+     if (s_state != ETH_MAC_OFF)
+     {
+         result = eth_mac_stop();
+         if (result != ETH_OK)
+             return result;
+     }
++    //退回初始化入口只重建实例，不清除累计统计和首次MDIO现场
+     s_state = ETH_MAC_OFF;
+     return eth_mac_init(mac);
+ }
+@@ -207,6 +214,7 @@ EthResult_t eth_mac_get_link(EthLinkState_t *snapshot)
+ 
+ 	if (snapshot == NULL)
+ 		return ETH_ARGUMENT;
++	//先清输出，链路断开时只交付up标志，不沿用旧速率
+ 	memset(snapshot, 0, sizeof(*snapshot));
+ 	if (s_state == ETH_MAC_OFF)
+ 		return ETH_STATE;
+@@ -218,6 +226,7 @@ EthResult_t eth_mac_get_link(EthLinkState_t *snapshot)
+ 		return ETH_OK;
+ 	if (EthMac_ReadPhyRegister(NULL, 0U, 0U, &control) != 0)
+ 		return ETH_MDIO;
++	//自动协商未结束或模式编码无效时，不能按旧配置启动MAC
+ 	if ((control & 0x1000U) != 0U)
+ 	{
+ 		if (!link.autoneg_complete)
+@@ -237,6 +246,7 @@ EthResult_t eth_mac_get_link(EthLinkState_t *snapshot)
+ 	}
+ 	else
+ 	{
++		//强制模式直接使用控制寄存器中的速率与双工位
+ 		snapshot->speed_mbps = (control & 0x2000U) != 0U ? 100U : 10U;
+ 		snapshot->full_duplex = (uint8_t)((control & 0x100U) != 0U);
+ 	}
+@@ -251,6 +261,7 @@ EthResult_t eth_mac_start(void)
+ 	EthRingStatistics_t old;
+ 	uint32_t sequence;
+ 
++	//拒绝重复启动及尚未处理的中断故障，启动前重新核对内存和PHY
+ 	if (s_state != ETH_MAC_READY || s_irq_fault)
+ 		return ETH_STATE;
+ 	if (!eth_memory_valid())
+@@ -263,6 +274,7 @@ EthResult_t eth_mac_start(void)
+ 	result = eth_mac_get_link(&link);
+ 	if (result != ETH_OK || !link.up)
+ 		return result != ETH_OK ? result : ETH_LINK_DOWN;
++	//链路有效后先复位DMA，再重建软件环，避免旧描述符继续被访问
+ 	result = EthMac_Reset();
+ 	if (result != ETH_OK)
+ 	{
+@@ -271,6 +283,7 @@ EthResult_t eth_mac_start(void)
+ 		return result;
+ 	}
+ 	EthMac_Configure();
++	//重建环时保留累计计数，发送ticket序号沿用上一轮进度
+ 	old = s_ring.statistics;
+ 	sequence = s_ring.sequence;
+ 	result = eth_ring_reset(&s_ring, &g_eth_dma_memory, &s_ops);
+@@ -282,6 +295,7 @@ EthResult_t eth_mac_start(void)
+ 	}
+ 	s_ring.statistics = old;
+ 	s_ring.sequence = sequence;
++	//绑定描述符基址、环长度与初始guard，随后按确认的链路配置MAC
+ 	ETH->DMACTDLAR = (uint32_t)(uintptr_t)g_eth_dma_memory.tx;
+ 	ETH->DMACRDLAR = (uint32_t)(uintptr_t)g_eth_dma_memory.rx;
+ 	ETH->DMACTDRLR = ETH_RING_SIZE - 1U;
+@@ -292,6 +306,7 @@ EthResult_t eth_mac_start(void)
+ 		ETH->MACCR |= ETH_MACCR_FES;
+ 	if (link.full_duplex)
+ 		ETH->MACCR |= ETH_MACCR_DM;
++	//发送FIFO清空必须在既有等待上限内完成，失败不进入RUNNING
+ 	ETH->MTLTQOMR |= ETH_MTLTQOMR_FTQ;
+ 	if (EthMac_WaitClear(&ETH->MTLTQOMR, ETH_MTLTQOMR_FTQ, ETH_MAC_FLUSH_TIMEOUT_MS) != 0)
+ 	{
+@@ -301,6 +316,7 @@ EthResult_t eth_mac_start(void)
+ 	}
+ 	ETH->DMACSR = ETH_MAC_DMA_W1C;
+ 	__DSB();
++	//发布描述符配置后使能收发，并读回确认MAC与DMA确已运行
+ 	ETH->MACCR |= ETH_MACCR_TE | ETH_MACCR_RE;
+ 	ETH->DMACTCR |= ETH_DMACTCR_ST;
+ 	ETH->DMACRCR |= ETH_DMACRCR_SR;
+@@ -327,6 +343,7 @@ EthResult_t eth_mac_stop(void)
+ 
+ 	if (s_state == ETH_MAC_OFF)
+ 		return ETH_STATE;
++	//必须先确认复位成功，才能把未完成发送计为中止并释放软件占用
+ 	result = EthMac_Reset();
+ 	if (result != ETH_OK)
+ 	{
+@@ -335,6 +352,7 @@ EthResult_t eth_mac_stop(void)
+ 	}
+ 	s_ring.statistics.tx_aborted += s_ring.tx_count;
+ 	s_ring.tx_count = 0U;
++	//恢复READY仅表示硬件已停止并重新配置，不自动重启收发
+ 	EthMac_Configure();
+ 	s_state = ETH_MAC_READY;
+ 	return ETH_OK;
+@@ -378,6 +396,7 @@ EthResult_t eth_mac_service(void)
+ 	EthLinkState_t link;
+ 	EthResult_t result;
+ 
++	//ISR只锁存故障；任务在此执行有界停止并保留FAULT
+ 	if (s_irq_fault)
+ 	{
+ 		result = eth_mac_stop();
+@@ -391,6 +410,7 @@ EthResult_t eth_mac_service(void)
+ 	//MDIO 失败只表明本次读不到链路；保持上次确认的运行状态。
+ 	if (result == ETH_MDIO)
+ 		return result;
++	//链路断开或协商模式变化均先停止，后续重启交给上层生命周期
+ 	if (result != ETH_OK || !link.up || link.speed_mbps != s_active_link.speed_mbps ||
+ 		link.full_duplex != s_active_link.full_duplex)
+ 	{
+@@ -411,6 +431,7 @@ EthResult_t eth_mac_get_address(uint8_t mac[6])
+ 	return ETH_OK;
+ }
+ 
++//计算首故障记录校验值，不读取当前硬件
+ static uint32_t EthMac_MdioCheck(const EthMdioFault_t *fault)
+ {
+ 	return ~ETH_MDIO_FAULT_MAGIC ^ fault->stage ^ fault->tick_ms ^ fault->macmdioar ^
+@@ -418,6 +439,7 @@ static uint32_t EthMac_MdioCheck(const EthMdioFault_t *fault)
+ 		fault->phy_register ^ fault->write;
+ }
+ 
++//只接受完整发布且阶段有效的保留记录
+ static int EthMac_MdioFaultValid(void)
+ {
+ 	return s_mdio_first.magic == ETH_MDIO_FAULT_MAGIC &&
+@@ -446,6 +468,7 @@ EthResult_t eth_mac_get_statistics(EthStatistics_t *snapshot)
+ 	snapshot->irq_mac_error = s_irq_mac_error;
+ 	snapshot->last_dma_status = s_last_dma;
+ 	snapshot->last_mac_status = s_last_mac;
++	//先恢复进入前的中断状态；首次MDIO现场由同一任务单独校验后读取
+ 	__set_PRIMASK(mask);
+ 	if (EthMac_MdioFaultValid())
+ 		snapshot->first_mdio_fault = s_mdio_first.fault;
+@@ -458,6 +481,7 @@ void ETH_IRQHandler(void)
+ 	uint32_t dma_status = ETH->DMACSR;
+ 	uint32_t mac_status = ETH->MACISR;
+ 
++	//只记录本次中断快照与累计计数，不在ISR等待MDIO或回收环
+ 	s_last_dma = dma_status;
+ 	if (dma_status & ETH_DMACSR_TI)
+ 		++s_irq_tx;
+@@ -481,6 +505,7 @@ void ETH_IRQHandler(void)
+ 		ETH->MACIER = 0U;
+ 		ETH->DMACIER = 0U;
+ 	}
++	//仅对已定义的写一清零状态应答，停止与资源退休留给任务
+ 	ETH->DMACSR = dma_status & ETH_MAC_DMA_W1C;
+ 	__DSB();
+ }
+@@ -497,6 +522,7 @@ static int EthMac_WaitClear(
+ 	uint32_t start = HAL_GetTick();
+ 	uint32_t spins = 0U;
+ 
++	//按无符号时间差处理时基回绕，自旋上限避免时基停滞时无限等待
+ 	while ((*reg & bits) != 0U)
+ 	{
+ 		if ((uint32_t)(HAL_GetTick() - start) >= timeout || ++spins >= ETH_MAC_WAIT_SPIN_LIMIT)
+@@ -505,11 +531,13 @@ static int EthMac_WaitClear(
+ 	return 0;
+ }
+ 
++//累计失败并在尚无有效首故障时保存现场
+ static void EthMac_RecordMdioFault(EthMdioStage_t stage, uint8_t address, uint8_t reg, int write)
+ {
+ 	uint32_t macmdioar = ETH->MACMDIOAR;
+ 	uint32_t macmdiodr = ETH->MACMDIODR;
+ 
++	//每次失败均累计分类计数，现场有效时不覆盖首次记录
+ 	++s_statistics.mdio_errors;
+ 	if (stage == ETH_MDIO_BUSY_ON_ENTRY)
+ 		++s_statistics.mdio_busy_on_entry;
+@@ -520,6 +548,7 @@ static void EthMac_RecordMdioFault(EthMdioStage_t stage, uint8_t address, uint8_
+ 	if (EthMac_MdioFaultValid())
+ 		return;
+ 
++	//先撤销有效标记，再写现场和校验值；写完后最后发布有效标记
+ 	s_mdio_first.magic = 0U;
+ 	s_mdio_first.fault.stage = (uint32_t)stage;
+ 	s_mdio_first.fault.tick_ms = HAL_GetTick();
+@@ -546,11 +575,13 @@ static int EthMac_AccessPhyRegister(
+ )
+ {
+ 	(void)context;
++	//入口忙与发起后等待超时分别记录，不覆盖仍在执行的命令
+ 	if ((ETH->MACMDIOAR & ETH_MACMDIOAR_MB) != 0U)
+ 	{
+ 		EthMac_RecordMdioFault(ETH_MDIO_BUSY_ON_ENTRY, address, reg, write);
+ 		return -1;
+ 	}
++	//写操作先装数据，再发布PHY地址、寄存器和读写命令
+ 	if (write)
+ 		ETH->MACMDIODR = *value;
+ 	ETH->MACMDIOAR = s_mdio_div | ((uint32_t)address << 21) | ((uint32_t)reg << 16) |
+@@ -560,6 +591,7 @@ static int EthMac_AccessPhyRegister(
+ 		EthMac_RecordMdioFault(ETH_MDIO_WAIT_TIMEOUT, address, reg, write);
+ 		return -1;
+ 	}
++	//只有等待成功才回写读结果，失败时不能把MDIODR当作有效数据
+ 	if (!write)
+ 		*value = (uint16_t)ETH->MACMDIODR;
+ 	return 0;
+@@ -617,6 +649,7 @@ static void EthMac_KickRx(
+ //屏蔽中断并确认 MAC 和 DMA 已复位
+ static EthResult_t EthMac_Reset(void)
+ {
++	//先关闭中断源和NVIC，随后复位硬件，不依赖ISR推进停止
+ 	HAL_NVIC_DisableIRQ(ETH_IRQn);
+ 	ETH->DMACIER = 0U;
+ 	ETH->MACIER = 0U;
+@@ -628,6 +661,7 @@ static EthResult_t EthMac_Reset(void)
+ 	ETH->DMAMR = ETH_DMAMR_SWR;
+ 	if (EthMac_WaitClear(&ETH->DMAMR, ETH_DMAMR_SWR, ETH_MAC_RESET_TIMEOUT_MS) != 0)
+ 		return ETH_TIMEOUT;
++	//复位位确认清除后才撤销软件故障锁存，首次MDIO记录保持不变
+ 	HAL_NVIC_ClearPendingIRQ(ETH_IRQn);
+ 	s_irq_fault = 0U;
+ 	return ETH_OK;
+@@ -644,6 +678,7 @@ static void EthMac_Configure(void)
+ 	ETH->MACA0HR = ((uint32_t)s_mac_address[5] << 8) | s_mac_address[4];
+ 	ETH->MACA0LR = ((uint32_t)s_mac_address[3] << 24) | ((uint32_t)s_mac_address[2] << 16) |
+ 		((uint32_t)s_mac_address[1] << 8) | s_mac_address[0];
++	//收发FIFO使用完整帧存储转发，DMA只访问专用缓冲和固定步长描述符
+ 	ETH->MTLTQOMR |= ETH_MTLTQOMR_TSF;
+ 	ETH->MTLRQOMR |= ETH_MTLRQOMR_RSF;
+ 	ETH->DMASBMR = ETH_DMASBMR_AAL | ETH_DMASBMR_FB;
+diff --git a/Platform/Ethernet/eth_mac.h b/Platform/Ethernet/eth_mac.h
+index c9c5f4ce85a7c3bad42d4cf14b1be926bbb4ae75..fc7682a15caf4cd259f366bc900a400b05eef5d5 100644
+--- a/Platform/Ethernet/eth_mac.h
++++ b/Platform/Ethernet/eth_mac.h
+@@ -33,13 +33,13 @@ typedef enum
+ typedef struct
+ {
+ 	uint32_t stage;//EthMdioStage_t，NONE 表示尚未记录
+-	uint32_t tick_ms;//发生故障时的 HAL 时基，暖复位后属于前一轮启动
++	uint32_t tick_ms;//记录故障时的HAL时基，暖复位后可能保留前一轮值
+ 	uint32_t macmdioar;//失败现场，保留 MB、命令和时钟范围字段
+ 	uint32_t macmdiodr;//失败现场，访问失败时不可视为有效 PHY 数据
+ 	uint32_t hclk_hz;//失败时读取的 HCLK
+ 	uint32_t mdc_clock_range;//配置的 MACMDIOAR.CR 编码
+-	uint32_t phy_address;
+-	uint32_t phy_register;
++	uint32_t phy_address;//本次访问的PHY地址
++	uint32_t phy_register;//本次访问的PHY寄存器编号
+ 	uint32_t write;//0 读，1 写
+ } EthMdioFault_t;
+ 
+@@ -73,8 +73,8 @@ typedef struct
+ 	uint32_t mdio_errors;
+ 	//实际读取的 PHY 标识
+ 	uint32_t phy_id;
+-	uint32_t mdio_busy_on_entry;
+-	uint32_t mdio_wait_timeouts;
++	uint32_t mdio_busy_on_entry;//发布命令前MB已置位的次数
++	uint32_t mdio_wait_timeouts;//命令发出后达到时间或自旋上限的次数
+ 	uint32_t phy_register_read_errors;//MDIO 读失败，包含在 mdio_errors 中
+ 	uint32_t phy_status_errors;//寄存器读取成功，但协商结果不合法
+ 	EthMdioFault_t first_mdio_fault;//驱动复位前锁存，CM7 正式构建使用 UNINIT
+@@ -85,29 +85,36 @@ typedef struct
+ EthResult_t eth_mac_init(const uint8_t mac[6]);
+ 
+ //同一串行调用者显式恢复初始化失败；先停止 DMA，失败保留 FAULT。
+-//不得在 ISR 或仍有上层协议资源时调用；mac 生命周期与 init 相同。
++//不得在ISR或仍有上层协议资源时调用；mac在调用中复制，返回后无需保留输入。
+ EthResult_t eth_mac_recover(const uint8_t mac[6]);
+ 
++//READY状态下核对PHY与链路后启动；失败返回具体错误，不自动重试
+ EthResult_t eth_mac_start(void);
+ 
+ //有界复位并确认 DMA 停止后才能归还内部缓冲区
+ //未完成 ticket 计为中止，不计成功发送
+ EthResult_t eth_mac_stop(void);
+ 
++//读取链路快照；协商未结束返回BUSY，断链成功返回时up为0
+ EthResult_t eth_mac_get_link(EthLinkState_t *link_state);
+ 
++//复制已保存的本站地址，调用者提供6字节可写空间
+ EthResult_t eth_mac_get_address(uint8_t mac[6]);
+ 
++//复制累计统计和有效首故障，读取不清计数，也不推进资源回收
+ EthResult_t eth_mac_get_statistics(EthStatistics_t *snapshot);
+ 
++//运行时同步复制一帧到内部DMA缓冲；成功填写ticket，不代表对端已收到
+ EthResult_t eth_mac_tx_submit(
+ 	const void *data,
+ 	size_t length,
+ 	uint32_t *ticket
+ );
+ 
++//每次按序回收一个发送ticket，EMPTY表示暂无可回收完成
+ EthResult_t eth_mac_tx_reclaim(uint32_t *ticket);
+ 
++//复制一个完整接收帧；容量不足返回所需长度并保留该帧
+ EthResult_t eth_mac_rx_poll(
+ 	void *data,
+ 	size_t capacity,
+diff --git a/Platform/Ethernet/eth_memory.c b/Platform/Ethernet/eth_memory.c
+index 81fc1c33722307e51955a99d5dc489419f43d9c7..be7a74a579d03f3b6c358fbf43c284244018e38c 100644
+--- a/Platform/Ethernet/eth_memory.c
++++ b/Platform/Ethernet/eth_memory.c
+@@ -10,11 +10,12 @@ typedef char memory_fits[(sizeof(EthDmaMemory_t) <= ETH_DMA_WINDOW) ? 1 : -1];
+ 
+ //对外接口实现
+ 
+-//配置早期启动的专用非缓存 MPU 区域
++//配置DMA非缓存区，正式网络服务另配CPU缓存区
+ void eth_memory_configure(void)
+ {
+ 	MPU_Region_InitTypeDef region = {0};
+ 
++	//Region4覆盖专用DMA窗口，禁止执行且不经DCache
+ 	region.Enable = MPU_REGION_ENABLE;
+ 	region.Number = MPU_REGION_NUMBER4;
+ 	region.BaseAddress = ETH_DMA_BASE;
+@@ -36,7 +37,7 @@ void eth_memory_configure(void)
+     region.IsBufferable = MPU_ACCESS_BUFFERABLE;
+     HAL_MPU_ConfigRegion(&region);
+ 
+-    //仅 CPU 访问的 JPEG 私有副本，沿用 E7 AXI 对照版的 64 KiB 缓存属性。
++    //Region6供CPU保存JPEG私有副本，沿用前一CPU窗口的缓存属性。
+     region.Number = MPU_REGION_NUMBER6;
+     region.BaseAddress = 0x24020000U;
+     HAL_MPU_ConfigRegion(&region);
+@@ -55,14 +56,17 @@ int eth_memory_valid(void)
+ 	const uint32_t expected = MPU_RASR_ENABLE_Msk | MPU_RASR_XN_Msk | (3UL << MPU_RASR_AP_Pos) |
+ 		(1UL << MPU_RASR_TEX_Pos) | MPU_RASR_S_Msk | (MPU_REGION_SIZE_32KB << MPU_RASR_SIZE_Pos);
+ 
++	//同时检查链接位置和MPU使能，不能只凭编译期地址定义放行
+ 	if ((uintptr_t)&g_eth_dma_memory != ETH_DMA_BASE || (MPU->CTRL & MPU_CTRL_ENABLE_Msk) == 0U)
+ 		return 0;
++	//MPU区域选择寄存器是共享状态，检查期间保存并恢复原选择
+ 	primask = __get_PRIMASK();
+ 	__disable_irq();
+ 	previous_region = MPU->RNR;
+ 	MPU->RNR = 4U;
+ 	region_base = MPU->RBAR & MPU_RBAR_ADDR_Msk;
+ 	attributes = MPU->RASR;
++	//要求Region4的实际属性完全匹配DMA访问契约
+ 	if (region_base != ETH_DMA_BASE || attributes != expected)
+ 		memory_valid = 0;
+ 	//拒绝高优先级 MPU 区域覆盖专用 DMA 窗口
+@@ -78,6 +82,7 @@ int eth_memory_valid(void)
+ 		if ((attributes & MPU_RASR_ENABLE_Msk) == 0U)
+ 			continue;
+ 		region_size = ((attributes & MPU_RASR_SIZE_Msk) >> MPU_RASR_SIZE_Pos) + 1U;
++		//无法用32位长度表示的覆盖范围按不安全处理
+ 		if (region_size >= 32U)
+ 		{
+ 			memory_valid = 0;
+diff --git a/Platform/Ethernet/eth_memory.h b/Platform/Ethernet/eth_memory.h
+index 284499737c15298beb2ebfd7d2635c4e10b6d9c2..2ab5a65dbda739b8a1d73ec9f4eca9f0297eb1a4 100644
+--- a/Platform/Ethernet/eth_memory.h
++++ b/Platform/Ethernet/eth_memory.h
+@@ -5,10 +5,13 @@
+ #include "eth_dma.h"
+ #define ETH_DMA_BASE UINT32_C(0x24078000)
+ #define ETH_DMA_WINDOW UINT32_C(0x8000)
++//描述符和内部收发缓冲唯一实例，必须由Scatter放入专用DMA窗口
+ extern EthDmaMemory_t g_eth_dma_memory;
+ 
+-//仅在 CM7 早期启动、MPU 和 DCache 禁用时配置
++//仅在CM7早期启动、MPU和DCache禁用时配置，不负责启用它们
+ void eth_memory_configure(void);
+ 
++//返回1表示DMA窗口地址、Region4属性及高优先级区域覆盖检查通过
++//不校验全部CPU缓存窗口，也不代表外设并行访问已验证
+ int eth_memory_valid(void);
+ #endif
+diff --git a/Platform/Ethernet/eth_netif.c b/Platform/Ethernet/eth_netif.c
+index 54e90d08983bf93c2527636aee1f02fea7c03698..78cec27a416b0b69140d03d001683f33736c92de 100644
+--- a/Platform/Ethernet/eth_netif.c
++++ b/Platform/Ethernet/eth_netif.c
+@@ -6,6 +6,7 @@
+ 
+ typedef char eth_header_size_check[(sizeof(struct eth_hdr) == 14U) ? 1 : -1];
+ 
++//将一条pbuf链复制给MAC，返回提交结果，不等待DMA完成
+ static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
+ {
+     if (!eth_execution_allowed())
+@@ -15,6 +16,7 @@ static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
+ 	uint32_t ticket;
+ 	u16_t length;
+ 
++	//接口或链路关闭时拒绝新提交，避免停止期间继续占用发送槽
+ 	if (!netif_is_up(netif) || !netif_is_link_up(netif))
+ 		return ERR_RTE;
+ 	if (packet == NULL || packet->tot_len < 14U || packet->tot_len > ETH_NETIF_FRAME_MAX)
+@@ -22,6 +24,7 @@ static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
+ 		++context->statistics.tx_rejected;
+ 		return ERR_BUF;
+ 	}
++	//先把分段pbuf整理到端口暂存区，原pbuf所有权仍属于lwIP
+ 	length = packet->tot_len;
+ 	if (pbuf_copy_partial(packet, context->tx_frame, length, 0U) != length)
+ 	{
+@@ -35,6 +38,7 @@ static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
+ 		++context->statistics.tx_accepted;
+ 		return ERR_OK;
+ 	}
++	//发送环暂时无槽时向lwIP返回背压，不把忙当成永久硬件错误
+ 	if (result == ETH_BUSY)
+ 	{
+ 		++context->statistics.tx_busy;
+@@ -44,6 +48,7 @@ static err_t EthNetif_Output(struct netif *netif, struct pbuf *packet)
+ 	return result == ETH_LINK_DOWN ? ERR_RTE : ERR_IF;
+ }
+ 
++//由netif_add建立回调和接口属性，调用者负责上下文存续
+ err_t eth_netif_init(struct netif *netif)
+ {
+     if (!eth_execution_allowed())
+@@ -53,6 +58,7 @@ err_t eth_netif_init(struct netif *netif)
+ 		return ERR_ARG;
+ 	if (eth_mac_get_address(netif->hwaddr) != ETH_OK)
+ 		return ERR_IF;
++	//以ARP封装IPv4数据，完整以太网帧统一从linkoutput提交
+ 	netif->name[0] = 'e';
+ 	netif->name[1] = 'n';
+ 	netif->hwaddr_len = 6U;
+@@ -63,6 +69,7 @@ err_t eth_netif_init(struct netif *netif)
+ 	return ERR_OK;
+ }
+ 
++//按固定预算回收发送并接收，协议输入成功后转移pbuf所有权
+ void eth_netif_poll(struct netif *netif)
+ {
+     if (!eth_execution_allowed())
+@@ -90,6 +97,7 @@ void eth_netif_poll(struct netif *netif)
+ 				break;
+ 		}
+ 	}
++	//接收也受单轮预算限制，避免连续来包独占NetworkTask
+ 	for (index = 0U; index < ETH_NETIF_BUDGET; ++index)
+ 	{
+ 		struct pbuf *packet;
+@@ -110,6 +118,7 @@ void eth_netif_poll(struct netif *netif)
+ 			++context->statistics.rx_rejected;
+ 			continue;
+ 		}
++		//MAC已复制到端口暂存区，再申请协议栈自己的pbuf副本
+ 		packet = pbuf_alloc(PBUF_RAW, (u16_t)length, PBUF_POOL);
+ 		if (packet == NULL)
+ 		{
+diff --git a/Platform/Ethernet/eth_netif.h b/Platform/Ethernet/eth_netif.h
+index 099c7095aa08016ebfe45aad54864dab6161e26e..417cd9ead34c21ad25720b87314e8127cb03e790 100644
+--- a/Platform/Ethernet/eth_netif.h
++++ b/Platform/Ethernet/eth_netif.h
+@@ -9,8 +9,10 @@
+ #define ETH_NETIF_FRAME_MAX (ETH_NETIF_MTU + 14U)
+ //RX 可以先消费驱动支持的更长帧，再按本 netif 的边界丢弃
+ #define ETH_NETIF_RX_BUFFER 1536U
++//每轮分别限制TX回收与RX交付次数，不代表中断中的处理预算
+ #define ETH_NETIF_BUDGET 4U
+ 
++//当前端口上下文的累计统计；TX接纳、DMA完成与对端收到是不同事件
+ typedef struct
+ {
+ 	uint32_t tx_accepted;
+@@ -27,6 +29,7 @@ typedef struct
+ typedef struct
+ {
+ 	EthNetifStatistics_t statistics;
++	//暂存区由唯一协议上下文复用，不与pbuf或DMA描述符共享所有权
+ #if defined(_MSC_VER) && !defined(__clang__)
+ 	__declspec(align(32)) uint8_t tx_frame[ETH_NETIF_FRAME_MAX];
+ 	__declspec(align(32)) uint8_t rx_frame[ETH_NETIF_RX_BUFFER];
+diff --git a/Platform/Ethernet/eth_network.c b/Platform/Ethernet/eth_network.c
+index 5a17f8c156274e33606d58b04073ddbe1d19739c..dd2f7c32a4c157b26f115c11de83547f42263f42 100644
+--- a/Platform/Ethernet/eth_network.c
++++ b/Platform/Ethernet/eth_network.c
+@@ -1,5 +1,5 @@
+ #include "eth_execution.h"
+-//NO_SYS：同一个循环管理 MAC 和 lwIP 定时器
++//由同一执行上下文串行推进MAC、IPv4地址和lwIP定时器
+ #include "eth_network.h"
+ #include <string.h>
+ #include "lwip/init.h"
+@@ -14,7 +14,9 @@
+ 
+ #define ETH_NETWORK_SERVICE_MS 10U
+ 
++//lwIP全局初始化只执行一次，接口停止不会销毁全局定时器
+ static uint8_t s_lwip_initialized;
++//占用中的唯一接口实例，初始化失败后也保留到停止确认
+ static EthNetwork_t *s_owner;
+ static uint8_t s_mac_initialized;
+ static uint8_t s_mac_attempted;
+@@ -22,11 +24,13 @@ static uint8_t s_mac_attempted;
+ #if LWIP_DHCP
+ #define ETH_DHCP_RETRY_MS 1000U
+ 
++//清除接口地址，防止旧租约在链路断开后继续对外可见
+ static void EthNetwork_ClearAddress(EthNetwork_t *network)
+ {
+ 	netif_set_addr(&network->interface, IP4_ADDR_ANY4, IP4_ADDR_ANY4, IP4_ADDR_ANY4);
+ }
+ 
++//停止并释放当前接口的DHCP状态，不重置诊断累计计数
+ static void EthNetwork_StopDhcp(EthNetwork_t *network)
+ {
+ 	if (netif_dhcp_data(&network->interface) != NULL)
+@@ -37,6 +41,7 @@ static void EthNetwork_StopDhcp(EthNetwork_t *network)
+ 	network->dhcp_running = 0U;
+ }
+ 
++//把lwIP内部状态映射为对外诊断状态
+ static EthNetworkDhcpState_t EthNetwork_DhcpState(uint8_t state)
+ {
+ 	switch (state)
+@@ -61,6 +66,7 @@ static EthNetworkDhcpState_t EthNetwork_DhcpState(uint8_t state)
+ 	}
+ }
+ 
++//推进租约申请及显式回退策略，最后刷新同轮地址快照
+ static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
+ {
+ 	struct netif *interface = &network->interface;
+@@ -80,6 +86,7 @@ static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
+ 		}
+ 		if (network->dhcp_running && (dhcp == NULL || dhcp->state == DHCP_STATE_OFF))
+ 			network->dhcp_running = 0U;
++		//同一获取窗口只报告一次超时，纯DHCP模式仍由上游继续申请
+ 		if (!valid && !network->timeout_reported &&
+ 			(uint32_t)(now - network->acquisition_tick) >= config->timeout_ms)
+ 		{
+@@ -97,6 +104,7 @@ static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
+ 		}
+ 		if (status->state != ETH_DHCP_FALLBACK)
+ 		{
++			//只重试尚未启动的DHCP实例，已运行的报文重传交给lwIP
+ 			if (!network->dhcp_running && (!network->dhcp_attempted ||
+ 				(uint32_t)(now - network->last_start_tick) >= ETH_DHCP_RETRY_MS))
+ 			{
+@@ -111,6 +119,7 @@ static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
+ 			status->state = network->dhcp_running ? EthNetwork_DhcpState(dhcp->state) : ETH_DHCP_ERROR;
+ 		}
+ 	}
++	//只有有效租约才发布服务器和T0/T1/T2，地址字段保留接口实值
+ 	dhcp = netif_dhcp_data(interface);
+ 	status->lease_valid = valid;
+ 	status->lwip_state = dhcp ? dhcp->state : DHCP_STATE_OFF;
+@@ -124,6 +133,7 @@ static void EthNetwork_AddressPoll(EthNetwork_t *network, uint32_t now)
+ }
+ #endif
+ 
++//撤销链路、动态地址和ARP队列，静态地址配置保留
+ static void EthNetwork_LinkDown(EthNetwork_t *network)
+ {
+ 	if (netif_is_link_up(&network->interface))
+@@ -143,6 +153,7 @@ static void EthNetwork_LinkDown(EthNetwork_t *network)
+ 	}
+ }
+ 
++//采样驱动状态，协商完成后才开放协议接口
+ static void EthNetwork_Service(EthNetwork_t *network)
+ {
+ 	EthStatistics_t statistics;
+@@ -177,6 +188,7 @@ static void EthNetwork_Service(EthNetwork_t *network)
+ 		else if (result == ETH_OK)
+ 			result = ETH_LINK_DOWN;
+ 	}
++	//瞬时MDIO失败保留上次链路状态，由上层按连续失败决定升级
+ 	else if (result != ETH_MDIO && (result != ETH_OK || statistics.state != ETH_MAC_RUNNING))
+ 	{
+ 		EthNetwork_LinkDown(network);
+@@ -184,6 +196,7 @@ static void EthNetwork_Service(EthNetwork_t *network)
+ 		if (result == ETH_OK)
+ 			result = ETH_STATE;
+ 	}
++	//仅连续的实际MDIO失败累计，正常或其他结果打断该序列
+ 	if (result != ETH_MDIO)
+ 		network->mdio_streak = 0U;
+ 	else if (network->mdio_streak < UINT8_MAX)
+@@ -191,6 +204,7 @@ static void EthNetwork_Service(EthNetwork_t *network)
+ 	network->last_driver_result = result;
+ }
+ 
++//建立唯一接口；失败时保留实例身份，交由同一拥有者停止清理
+ static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
+ 	const ip4_addr_t *ip, const ip4_addr_t *mask, const ip4_addr_t *gateway)
+ {
+@@ -199,6 +213,7 @@ static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
+ 	if (s_owner != NULL)
+ 		return ERR_USE;
+ 
++    //先占用实例，首次初始化与失败后的恢复使用不同硬件入口
+     s_owner = network;
+     if (!s_mac_initialized)
+     {
+@@ -209,6 +224,7 @@ static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
+     }
+     else
+     {
++        //复用已初始化MAC前核对READY状态和地址，避免接管活动硬件
+         EthStatistics_t state;
+         uint8_t current[6];
+         if (eth_mac_get_statistics(&state) != ETH_OK || state.state != ETH_MAC_READY ||
+@@ -219,6 +235,7 @@ static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
+     }
+     if (network->last_driver_result != ETH_OK)
+         return ERR_IF;
++	//实例可以重新建立，但lwIP全局内存池和定时器不能重复初始化
+ 	if (!s_lwip_initialized)
+ 	{
+ 		lwip_init();
+@@ -237,6 +254,7 @@ static err_t EthNetwork_Init(EthNetwork_t *network, const uint8_t mac[6],
+ }
+ 
+ #if LWIP_DHCP
++//校验显式回退地址，普通子网拒绝网络地址和定向广播地址
+ static int EthNetwork_FallbackValid(const EthNetworkAddressConfig_t *config)
+ {
+ 	uint32_t ip = lwip_ntohl(ip4_addr_get_u32(&config->ip));
+@@ -249,6 +267,7 @@ static int EthNetwork_FallbackValid(const EthNetworkAddressConfig_t *config)
+ 		(~mask < 3U || (host != 0U && host != ~mask));
+ }
+ 
++//按值保存地址策略，DHCP模式先以零地址等待链路
+ err_t eth_network_init_address(EthNetwork_t *network, const uint8_t mac[6],
+ 	const EthNetworkAddressConfig_t *config)
+ {
+@@ -262,6 +281,7 @@ err_t eth_network_init_address(EthNetwork_t *network, const uint8_t mac[6],
+ 		config->mode != ETH_ADDRESS_DHCP && config->mode != ETH_ADDRESS_DHCP_FALLBACK))
+ 		return ERR_ARG;
+ 	use_static = config->mode == ETH_ADDRESS_STATIC;
++	//等待窗口限制在半个时钟周期内，避免回绕判定歧义
+ 	if ((!use_static && (!config->timeout_ms || config->timeout_ms > UINT32_C(0x7FFFFFFF))) ||
+ 		(config->mode == ETH_ADDRESS_DHCP_FALLBACK && !EthNetwork_FallbackValid(config)))
+ 		return ERR_ARG;
+@@ -276,6 +296,7 @@ err_t eth_network_init_address(EthNetwork_t *network, const uint8_t mac[6],
+ }
+ #endif
+ 
++//静态IPv4兼容入口，启用DHCP构建时仍复用统一地址初始化
+ err_t eth_network_init(EthNetwork_t *network, const uint8_t mac[6],
+ 	const ip4_addr_t *ip, const ip4_addr_t *mask, const ip4_addr_t *gateway)
+ {
+@@ -295,6 +316,7 @@ err_t eth_network_init(EthNetwork_t *network, const uint8_t mac[6],
+ #endif
+ }
+ 
++//轮询当前接口，链路采样限频，收发和协议定时器每轮推进
+ void eth_network_poll(EthNetwork_t *network)
+ {
+     if (!eth_execution_allowed())
+@@ -310,6 +332,7 @@ void eth_network_poll(EthNetwork_t *network)
+ 		network->service_tick = now;
+ 		EthNetwork_Service(network);
+ 	}
++	//协议输入和定时器均留在唯一拥有者上下文
+ 	eth_netif_poll(&network->interface);
+ 	sys_check_timeouts();
+ #if LWIP_DHCP
+@@ -317,6 +340,7 @@ void eth_network_poll(EthNetwork_t *network)
+ #endif
+ }
+ 
++//停止排空期间只推进已有收发和定时器，禁止再次启动MAC
+ void eth_network_drain_poll(EthNetwork_t *network)
+ {
+ 	if (!eth_execution_allowed() || network == NULL || network != s_owner)
+@@ -333,6 +357,7 @@ void eth_network_timers_poll(void)
+         sys_check_timeouts();
+ }
+ 
++//在上层PCB退休后停止接口，硬件未确认停止时保留实例身份
+ err_t eth_network_stop(EthNetwork_t *network)
+ {
+     if (!eth_execution_allowed())
+@@ -354,6 +379,7 @@ err_t eth_network_stop(EthNetwork_t *network)
+ #endif
+         etharp_cleanup_netif(&network->interface);
+     }
++    //只有硬件停止成功，才允许移除netif并开放下一实例
+     {
+         EthStatistics_t statistics;
+         network->last_driver_result = eth_mac_get_statistics(&statistics);
+diff --git a/Platform/Ethernet/eth_network.h b/Platform/Ethernet/eth_network.h
+index 7e9f6cb981048b986599fb187d64e7f6725608b1..680257ab1060ef790274880eb9fc031d187972eb 100644
+--- a/Platform/Ethernet/eth_network.h
++++ b/Platform/Ethernet/eth_network.h
+@@ -28,24 +28,29 @@ typedef enum
+ 
+ typedef struct
+ {
++	//静态、纯DHCP或有显式静态回退的DHCP策略
+ 	EthNetworkAddressMode_t mode;
+ 	//STATIC 的配置，或 DHCP_FALLBACK 的显式静态地址
+ 	ip4_addr_t ip;
+ 	ip4_addr_t mask;
+ 	ip4_addr_t gateway;
++	//单次租约获取窗口；超时仅报告一次，纯DHCP仍继续申请
+ 	uint32_t timeout_ms;
+ } EthNetworkAddressConfig_t;
+ 
+ typedef struct
+ {
+ 	EthNetworkDhcpState_t state;
++	//最近一次dhcp_start的同步返回，不代表租约已经有效
+ 	err_t start_result;
++	//链路有效且lwIP确认已有租约，不能只凭非零IP判断
+ 	uint8_t lease_valid;
+ 	uint8_t lwip_state;
+ 	ip4_addr_t ip;
+ 	ip4_addr_t mask;
+ 	ip4_addr_t gateway;
+ 	ip4_addr_t server;
++	//有效租约的lwIP T0/T1/T2，含缺省推导值，单位秒
+ 	uint32_t lease_seconds;
+ 	uint32_t t1_seconds;
+ 	uint32_t t2_seconds;
+@@ -57,18 +62,22 @@ typedef struct
+ 
+ typedef struct
+ {
++	//协议接口和复制式端口上下文，与本对象一同存续
+ 	struct netif interface;
+ 	EthNetif_t port;
+ 	EthLinkState_t phy;
++	//最近实际驱动结果，MDIO连续失败单独累计而不直接改Link状态
+ 	EthResult_t last_driver_result;
+ 	uint32_t link_ups;
+ 	uint32_t link_downs;
++	//驱动链路采样的毫秒时刻，收发和协议定时器不按此限频
+ 	uint32_t service_tick;
+ 	uint8_t initialized;
+ 	uint8_t mdio_streak;//仅统计实际链路采样连续失败次数
+ #if LWIP_DHCP
+ 	EthNetworkAddressConfig_t address_config;
+ 	EthNetworkAddressStatus_t address;
++	//当前DHCP获取窗口起点与上次启动尝试时刻，均使用平台毫秒
+ 	uint32_t acquisition_tick;
+ 	uint32_t last_start_tick;
+ 	uint8_t dhcp_running;
+@@ -77,10 +86,12 @@ typedef struct
+ #endif
+ } EthNetwork_t;
+ 
+-//系统只初始化一个默认接口。上下文需零初始化并在程序期间保持有效
++//仅唯一lwIP拥有者调用。系统只初始化一个默认接口，禁止ISR调用。
++//上下文需零初始化并在程序期间保持有效；ERR_OK只表示接口已建立。
+ err_t eth_network_init(EthNetwork_t *network, const uint8_t mac[6],
+ 	const ip4_addr_t *ip, const ip4_addr_t *mask, const ip4_addr_t *gateway);
+ #if LWIP_DHCP
++//配置按值复制；DHCP的实际租约结果通过address快照查询
+ err_t eth_network_init_address(EthNetwork_t *network, const uint8_t mac[6],
+ 	const EthNetworkAddressConfig_t *config);
+ #endif
+diff --git a/Platform/Ethernet/eth_phy.c b/Platform/Ethernet/eth_phy.c
+index a12669d495891d46f1f87f16e0a7aea4ca4d32f9..36137fcaa3d964283e73af40588f814012128174 100644
+--- a/Platform/Ethernet/eth_phy.c
++++ b/Platform/Ethernet/eth_phy.c
+@@ -18,6 +18,7 @@ EthPhyResult_t eth_phy_probe(
+ 
+ 	if (!EthPhy_Valid(phy) || id == NULL)
+ 		return ETH_PHY_ARGUMENT;
++	//先清输出；只有两个标识寄存器均读取成功才组合器件ID
+ 	*id = 0U;
+ 	if (phy->read(phy->context, phy->address, 2U, &identifier_high) != 0 ||
+ 		phy->read(phy->context, phy->address, 3U, &identifier_low) != 0)
+@@ -32,6 +33,7 @@ EthPhyResult_t eth_phy_reset_begin(const EthPhy_t *phy)
+ {
+ 	if (!EthPhy_Valid(phy))
+ 		return ETH_PHY_ARGUMENT;
++	//只发起软件复位，完成状态由后续轮询取得
+ 	return phy->write(phy->context, phy->address, 0U, 0x8000U) == 0 ? ETH_PHY_OK : ETH_PHY_IO;
+ }
+ 
+@@ -44,6 +46,7 @@ EthPhyResult_t eth_phy_reset_poll(const EthPhy_t *phy)
+ 		return ETH_PHY_ARGUMENT;
+ 	if (phy->read(phy->context, phy->address, 0U, &value) != 0)
+ 		return ETH_PHY_IO;
++	//复位位未清时返回WAIT，不在本次调用中持续等待
+ 	return (value & 0x8000U) != 0U ? ETH_PHY_WAIT : ETH_PHY_OK;
+ }
+ 
+@@ -57,8 +60,10 @@ EthPhyResult_t eth_phy_read_link(
+ 
+ 	if (!EthPhy_Valid(phy) || link == NULL)
+ 		return ETH_PHY_ARGUMENT;
++	//读取失败时保留明确的无效快照，不沿用调用者旧值
+ 	link->up = 0U;
+ 	link->autoneg_complete = 0U;
++	//第一次读清除链路锁存低位，第二次结果才表示当前状态
+ 	if (phy->read(phy->context, phy->address, 1U, &value) != 0 ||
+ 		phy->read(phy->context, phy->address, 1U, &value) != 0)
+ 		return ETH_PHY_IO;
+diff --git a/Platform/Ethernet/eth_phy.h b/Platform/Ethernet/eth_phy.h
+index 542822240dee059fd26d8402e2c6fed2f618eb8b..a91d75ed79efa16946e19b7ecae273a785086ab6 100644
+--- a/Platform/Ethernet/eth_phy.h
++++ b/Platform/Ethernet/eth_phy.h
+@@ -9,7 +9,9 @@ typedef struct
+ {
+ 	//回调上下文，由调用者管理
+ 	void *context;
++	//同步读取一个16位寄存器，仅成功时输出数据
+ 	int (*read)(void *context, uint8_t address, uint8_t reg, uint16_t *value);
++	//同步提交一个寄存器写操作，内部等待由硬件适配限定
+ 	int (*write)(void *context, uint8_t address, uint8_t reg, uint16_t value);
+ 	//板级 PHY 地址
+ 	uint8_t address;
+@@ -30,7 +32,7 @@ typedef struct
+ 	uint8_t autoneg_complete;
+ } EthPhyLink_t;
+ 
+-//只探测板级指定地址，不自动选择其他 PHY
++//只探测板级指定地址，成功输出器件ID；IO与器件型号不符分别返回
+ EthPhyResult_t eth_phy_probe(
+ 	const EthPhy_t *phy,
+ 	uint32_t *id
+@@ -39,6 +41,7 @@ EthPhyResult_t eth_phy_probe(
+ //仅执行软件复位，硬件复位时序及 strap 由板级负责
+ EthPhyResult_t eth_phy_reset_begin(const EthPhy_t *phy);
+ 
++//每次只读一次复位位，未完成返回WAIT，等待期限由调用者管理
+ EthPhyResult_t eth_phy_reset_poll(const EthPhy_t *phy);
+ 
+ //双读 BSR 清除锁存低位，不推断协商速率或双工模式
+diff --git a/Platform/Ethernet/eth_tcp.c b/Platform/Ethernet/eth_tcp.c
+index 86fda3eb9b3f41dc4532cfb8f82bb43895076c7b..3aa2dc9db9edb39b00d2a7e5cc9f77f187d1f8d1 100644
+--- a/Platform/Ethernet/eth_tcp.c
++++ b/Platform/Ethernet/eth_tcp.c
+@@ -12,7 +12,9 @@
+ 
+ typedef struct
+ {
++    //PCB由本角色持有，错误回调时lwIP已释放，不再解引用
+     struct tcp_pcb *pcb;
++    //应用尚未读取的数据保存在本地接收环，读出后才归还接收窗口
+     uint8_t rx[ETH_TCP_QUEUE_BYTES];
+     //待复制给 lwIP 的应用发送环。
+     uint8_t tx[ETH_TCP_QUEUE_BYTES];
+@@ -23,6 +25,7 @@ typedef struct
+     //连接或排空的截止时间，以及允许再次尝试发送的时间。
+     uint32_t deadline;
+     uint32_t attempt;
++    //事件位由回调累计，仅在eth_tcp_poll末尾通知上层
+     unsigned events;
+     uint8_t peer_fin;
+     uint8_t output_pending;
+@@ -36,6 +39,7 @@ static EthTcpEvent_t s_notify;
+ static void *s_notify_arg;
+ static uint32_t s_idle_ms;
+ 
++//按半个无符号时钟周期判断截止时间，允许毫秒计数自然回绕
+ static int EthTcp_Due(uint32_t now, uint32_t due)
+ {
+     return (uint32_t)(now - due) < UINT32_C(0x80000000);
+@@ -50,6 +54,7 @@ static EthTcpConnection_t *EthTcp_Connection(EthTcpHandle_t handle)
+     return &s_connections[handle.role];
+ }
+ 
++//PCB退出后清除本地排队与句柄状态，保留累计诊断并发布关闭事件
+ static void EthTcp_Clear(EthTcpConnection_t *connection, err_t error)
+ {
+     connection->pcb = NULL;
+@@ -74,6 +79,7 @@ static void EthTcp_Error(void *arg, err_t error)
+     EthTcp_Clear(arg, error);
+ }
+ 
++//把接收pbuf复制到应用环，资源不足则交回lwIP保留并稍后重投
+ static err_t EthTcp_Receive(void *arg, struct tcp_pcb *pcb, struct pbuf *packet, err_t error)
+ {
+     EthTcpConnection_t *connection = arg;
+@@ -85,6 +91,7 @@ static err_t EthTcp_Receive(void *arg, struct tcp_pcb *pcb, struct pbuf *packet,
+     if (error != ERR_OK)
+         return error;
+     connection->activity = sys_now();
++    //空pbuf表示对端FIN，先记录关闭期限，已有应用数据仍需排空
+     if (!packet)
+     {
+         connection->peer_fin = 1U;
+@@ -98,6 +105,7 @@ static err_t EthTcp_Receive(void *arg, struct tcp_pcb *pcb, struct pbuf *packet,
+         ++connection->stats.recv_full;
+         return ERR_MEM; //由 lwIP 保留 pbuf，稍后重新交付。
+     }
++    //跨环尾分成两次复制，完整复制后才提交接收计数
+     tail = (uint16_t)((connection->rx_head + connection->stats.rx_pending) % ETH_TCP_QUEUE_BYTES);
+     first = (uint16_t)(ETH_TCP_QUEUE_BYTES - tail);
+     if (first > length)
+@@ -110,6 +118,7 @@ static err_t EthTcp_Receive(void *arg, struct tcp_pcb *pcb, struct pbuf *packet,
+         connection->stats.rx_peak = connection->stats.rx_pending;
+     connection->stats.received += length;
+     connection->events |= ETH_TCP_EVENT_READ;
++    //本地已取得完整副本，释放pbuf；窗口在应用真正read后归还
+     pbuf_free(packet);
+     return ERR_OK;
+ }
+@@ -129,6 +138,7 @@ static err_t EthTcp_Sent(void *arg, struct tcp_pcb *pcb, u16_t length)
+     return ERR_OK;
+ }
+ 
++//由lwIP定时回调允许下一轮重试，本回调不递归执行发送
+ static err_t EthTcp_RawPoll(void *arg, struct tcp_pcb *pcb)
+ {
+     EthTcpConnection_t *connection = arg;
+@@ -137,6 +147,7 @@ static err_t EthTcp_RawPoll(void *arg, struct tcp_pcb *pcb)
+     return ERR_OK;
+ }
+ 
++//统一绑定或撤销PCB回调，终止前避免回调再次访问旧角色状态
+ static void EthTcp_Callbacks(EthTcpConnection_t *connection, int attach)
+ {
+     struct tcp_pcb *pcb = connection->pcb;
+@@ -147,6 +158,7 @@ static void EthTcp_Callbacks(EthTcpConnection_t *connection, int attach)
+     tcp_poll(pcb, attach ? EthTcp_RawPoll : NULL, 2U);
+ }
+ 
++//撤销回调后立即中止PCB，再清理应用状态，防止重复终结
+ static void EthTcp_Abort(EthTcpConnection_t *connection, err_t error)
+ {
+     if (connection->pcb)
+@@ -174,6 +186,7 @@ static void EthTcp_Assign(EthTcpConnection_t *connection, struct tcp_pcb *pcb, E
+     EthTcp_Callbacks(connection, 1);
+ }
+ 
++//确认连接建立，OPEN事件随后由统一轮询交付
+ static void EthTcp_Opened(EthTcpConnection_t *connection)
+ {
+     connection->stats.state = ETH_TCP_OPEN;
+@@ -182,6 +195,7 @@ static void EthTcp_Opened(EthTcpConnection_t *connection)
+     connection->events |= ETH_TCP_EVENT_OPEN;
+ }
+ 
++//主动连接完成回调，仅成功时改变角色连接状态
+ static err_t EthTcp_Connected(void *arg, struct tcp_pcb *pcb, err_t error)
+ {
+     (void)pcb;
+@@ -190,6 +204,7 @@ static err_t EthTcp_Connected(void *arg, struct tcp_pcb *pcb, err_t error)
+     return error;
+ }
+ 
++//服务端只接纳一个活动连接，额外连接立即中止并返回ERR_ABRT
+ static err_t EthTcp_Accept(void *arg, struct tcp_pcb *pcb, err_t error)
+ {
+     EthTcpConnection_t *connection = &s_connections[ETH_TCP_SERVER];
+@@ -207,6 +222,7 @@ static err_t EthTcp_Accept(void *arg, struct tcp_pcb *pcb, err_t error)
+     return ERR_OK;
+ }
+ 
++//在无活动PCB时登记事件接收端，arg由调用者保持到连接退出
+ err_t eth_tcp_configure(EthTcpEvent_t callback, void *arg, uint32_t idle_timeout_ms)
+ {
+     if (!eth_execution_allowed())
+@@ -214,6 +230,7 @@ err_t eth_tcp_configure(EthTcpEvent_t callback, void *arg, uint32_t idle_timeout
+ 
+     if (s_listener || s_connections[ETH_TCP_SERVER].pcb || s_connections[ETH_TCP_CLIENT].pcb)
+         return ERR_USE;
++    //超时必须小于半个计数周期，0表示关闭空闲超时策略
+     if (idle_timeout_ms >= UINT32_C(0x80000000))
+         return ERR_ARG;
+     s_notify = callback;
+@@ -222,6 +239,7 @@ err_t eth_tcp_configure(EthTcpEvent_t callback, void *arg, uint32_t idle_timeout
+     return ERR_OK;
+ }
+ 
++//建立当前接口地址上的监听，绑定或监听失败回收本次PCB
+ err_t eth_tcp_server_start(struct netif *netif, uint16_t port)
+ {
+     if (!eth_execution_allowed())
+@@ -244,6 +262,7 @@ err_t eth_tcp_server_start(struct netif *netif, uint16_t port)
+     result = tcp_bind(pcb, netif_ip4_addr(netif), port);
+     if (result == ERR_OK)
+         s_listener = tcp_listen_with_backlog_and_err(pcb, 1U, &result);
++    //转为监听PCB失败时原PCB仍归本层负责，不能留下半初始化对象
+     if (!s_listener)
+     {
+         tcp_abort(pcb);
+@@ -253,6 +272,7 @@ err_t eth_tcp_server_start(struct netif *netif, uint16_t port)
+     return ERR_OK;
+ }
+ 
++//发起异步连接并分配新代次，同步发起失败则立即退回空闲
+ err_t eth_tcp_client_connect(struct netif *netif, const ip4_addr_t *peer, uint16_t port)
+ {
+     if (!eth_execution_allowed())
+@@ -276,6 +296,7 @@ err_t eth_tcp_client_connect(struct netif *netif, const ip4_addr_t *peer, uint16
+     return result;
+ }
+ 
++//立即终止活动连接及监听，用于链路或地址失效后的端点撤销
+ void eth_tcp_stop(void)
+ {
+     if (!eth_execution_allowed())
+@@ -302,6 +323,7 @@ static void EthTcp_PollConnection(EthTcpConnection_t *connection, uint32_t now)
+ 
+     if (!pcb)
+         return;
++    //连接尚未建立时只推进连接期限，不能发送应用数据
+     if (stats->state == ETH_TCP_CONNECTING)
+     {
+         if (EthTcp_Due(now, connection->deadline))
+@@ -311,6 +333,7 @@ static void EthTcp_PollConnection(EthTcpConnection_t *connection, uint32_t now)
+         }
+         return;
+     }
++    //排空或对端FIN使用关闭期限，普通连接按最近活动判断空闲
+     if ((stats->state == ETH_TCP_DRAINING || connection->peer_fin) ?
+         EthTcp_Due(now, connection->deadline) :
+         (s_idle_ms && (uint32_t)(now - connection->activity) >= s_idle_ms))
+@@ -322,6 +345,7 @@ static void EthTcp_PollConnection(EthTcpConnection_t *connection, uint32_t now)
+     if (!EthTcp_Due(now, connection->attempt))
+         return;
+     connection->attempt = now + ETH_TCP_RETRY_MS;
++    //应用收发环和对端ACK都排空后才提交FIN关闭
+     if ((stats->state == ETH_TCP_DRAINING || connection->peer_fin) &&
+         !stats->tx_pending && !stats->unacked && !stats->rx_pending)
+     {
+@@ -331,6 +355,7 @@ static void EthTcp_PollConnection(EthTcpConnection_t *connection, uint32_t now)
+             EthTcp_Clear(connection, ERR_OK);
+         else
+         {
++            //关闭失败时恢复回调，ERR_MEM留待后续重试
+             EthTcp_Callbacks(connection, 1);
+             if (result == ERR_MEM)
+                 ++stats->close_mem;
+@@ -339,6 +364,7 @@ static void EthTcp_PollConnection(EthTcpConnection_t *connection, uint32_t now)
+         }
+         return;
+     }
++    //单次只提交连续环区、lwIP发送缓冲及MSS都容纳的一段
+     count = stats->tx_pending;
+     if (count > tcp_sndbuf(pcb))
+         count = tcp_sndbuf(pcb);
+@@ -352,6 +378,7 @@ static void EthTcp_PollConnection(EthTcpConnection_t *connection, uint32_t now)
+             count, TCP_WRITE_FLAG_COPY);
+         if (result == ERR_OK)
+         {
++            //COPY成功即释放应用环空间，lwIP副本仍等待对端ACK
+             connection->tx_head = (uint16_t)((connection->tx_head + count) % ETH_TCP_QUEUE_BYTES);
+             stats->tx_pending -= count;
+             stats->queued_lwip += count;
+@@ -373,6 +400,7 @@ static void EthTcp_PollConnection(EthTcpConnection_t *connection, uint32_t now)
+     }
+     else if (stats->tx_pending)
+         retry = 1;
++    //tcp_write接纳与实际输出分开，输出失败不再次复制同一段数据
+     if (connection->output_pending)
+     {
+         result = tcp_output(pcb);
+@@ -384,12 +412,13 @@ static void EthTcp_PollConnection(EthTcpConnection_t *connection, uint32_t now)
+             retry = 1;
+         }
+     }
+-    //成功提交后允许下一轮继续，发送窗口或队列受限时保留重试间隔
++    //成功提交后允许下一轮继续，发送缓冲或队列受限时保留重试间隔
+     if (connection->fast_send && !retry &&
+         stats->state == ETH_TCP_OPEN && !connection->peer_fin)
+         connection->attempt = now;
+ }
+ 
++//串行推进两种角色并合并事件，上层回调不可递归进入轮询
+ void eth_tcp_poll(void)
+ {
+     if (!eth_execution_allowed())
+@@ -401,6 +430,7 @@ void eth_tcp_poll(void)
+         EthTcpConnection_t *connection = &s_connections[role];
+         unsigned events;
+         EthTcp_PollConnection(connection, sys_now());
++        //先取走并清空本轮事件，回调产生的新事件留给下一轮
+         events = connection->events;
+         connection->events = 0;
+         if (events && s_notify)
+@@ -443,6 +473,7 @@ err_t eth_tcp_enable_fast_send(EthTcpHandle_t handle)
+ }
+ #endif
+ 
++//整段复制到应用发送环，容量不足时保持原数据和环状态不变
+ err_t eth_tcp_send(EthTcpHandle_t handle, const void *data, uint16_t length)
+ {
+     if (!eth_execution_allowed())
+@@ -464,6 +495,7 @@ err_t eth_tcp_send(EthTcpHandle_t handle, const void *data, uint16_t length)
+     first = (uint16_t)(ETH_TCP_QUEUE_BYTES - tail);
+     if (first > length)
+         first = length;
++    //跨环尾时分两段复制，全部完成后统一提交待发送长度
+     memcpy(connection->tx + tail, data, first);
+     memcpy(connection->tx, (const uint8_t *)data + first, length - first);
+     connection->stats.tx_pending += length;
+@@ -473,6 +505,7 @@ err_t eth_tcp_send(EthTcpHandle_t handle, const void *data, uint16_t length)
+     return ERR_OK;
+ }
+ 
++//复制应用可读数据，只有实际读出的字节才归还TCP接收窗口
+ uint16_t eth_tcp_read(EthTcpHandle_t handle, void *data, uint16_t capacity)
+ {
+     if (!eth_execution_allowed())
+@@ -492,11 +525,13 @@ uint16_t eth_tcp_read(EthTcpHandle_t handle, void *data, uint16_t capacity)
+     connection->rx_head = (uint16_t)((connection->rx_head + capacity) % ETH_TCP_QUEUE_BYTES);
+     connection->stats.rx_pending -= capacity;
+     connection->stats.read += capacity;
++    //接收窗口的归还与pbuf释放不同步，防止未消费数据无限流入
+     if (capacity)
+         tcp_recved(connection->pcb, capacity);
+     return capacity;
+ }
+ 
++//只提交有序关闭请求，后续轮询负责排空、超时和关闭事件
+ err_t eth_tcp_close(EthTcpHandle_t handle)
+ {
+     if (!eth_execution_allowed())
+@@ -509,6 +544,7 @@ err_t eth_tcp_close(EthTcpHandle_t handle)
+         return ERR_ALREADY;
+     if (connection->stats.state != ETH_TCP_OPEN)
+         return ERR_INPROGRESS;
++    //进入排空后send拒绝新数据，已有数据继续发送与等待ACK
+     connection->stats.state = ETH_TCP_DRAINING;
+     connection->deadline = sys_now() + ETH_TCP_CLOSE_MS;
+     return ERR_OK;
+@@ -541,11 +577,13 @@ int eth_tcp_listening(void)
+     return s_listener != NULL;
+ }
+ 
++//先撤销监听，再取消未连通连接并让已连通连接进入有序关闭
+ void eth_tcp_begin_stop(void)
+ {
+     unsigned role;
+     if (!eth_execution_allowed())
+         return;
++    //监听关闭未成功时仍保留指针，下一轮继续确认而非伪造退休
+     if (s_listener != NULL)
+     {
+         if (tcp_close(s_listener) != ERR_OK)
+@@ -562,6 +600,7 @@ void eth_tcp_begin_stop(void)
+     }
+ }
+ 
++//同时核对本地句柄和lwIP全部PCB链，TIME_WAIT未退出仍不算退休
+ int eth_tcp_retired(void)
+ {
+     return eth_execution_allowed() && s_listener == NULL &&
+diff --git a/Platform/Ethernet/eth_tcp.h b/Platform/Ethernet/eth_tcp.h
+index 9a62a06e4e5b4745785dbbdfe5b6a84e6e01b332..0a12d483b26553f2a772a8cbe49233256266a627 100644
+--- a/Platform/Ethernet/eth_tcp.h
++++ b/Platform/Ethernet/eth_tcp.h
+@@ -23,6 +23,7 @@ typedef enum
+ 
+ typedef struct
+ {
++    //监听接入和主动连接分开占用角色，句柄只在对应代次内有效
+     EthTcpRole_t role;
+     //连接分配时更新，旧句柄不能操作新连接
+     uint32_t generation;
+@@ -39,6 +40,7 @@ enum
+ 
+ //在 TCP 轮询末尾交付事件位，回调不得递归轮询。
+ typedef void (*EthTcpEvent_t)(EthTcpHandle_t handle, unsigned events, void *arg);
++//同一角色的开机累计与当前环占用快照，累计字节数允许自然回绕
+ typedef struct
+ {
+     uint32_t opens;
+@@ -50,6 +52,7 @@ typedef struct
+     uint32_t queued_lwip; //已复制到 lwIP 的累计字节数
+     //对端确认的累计字节数
+     uint32_t acked;
++    //接收进应用环与应用读出的累计字节，窗口在读出后归还
+     uint32_t received;
+     uint32_t read;
+     uint32_t send_full;
+@@ -59,26 +62,29 @@ typedef struct
+     uint32_t output_errors;
+     //应用发送环待提交字节数
+     uint16_t tx_pending;
++    //应用尚未读出的接收环字节数
+     uint16_t rx_pending;
+     //已交给lwIP但仍待确认的字节数
+     uint16_t unacked;
+     uint16_t tx_peak;
+     uint16_t rx_peak;
+     uint16_t unacked_peak;
++    //最近终结错误和当前连接状态，不表示底层TIME_WAIT是否已退休
+     err_t last_error;
+     EthTcpState_t state;
+ } EthTcpStats_t;
+ 
+-//配置连接事件回调和空闲超时，超时单位ms
++//无活动PCB时配置连接事件回调和空闲超时，单位ms，0禁用空闲策略。
++//callback与arg不复制其指向对象，调用者保证所有连接退出前仍有效。
+ err_t eth_tcp_configure(EthTcpEvent_t callback, void *arg, uint32_t idle_timeout_ms);
+ 
+-//在当前IPv4地址上建立监听
++//在当前IPv4地址上建立监听，netif须存续至监听和连接全部退休
+ err_t eth_tcp_server_start(struct netif *netif, uint16_t port);
+ 
+ //发起异步连接。ERR_OK 表示已发起，结果以 OPEN 或关闭事件为准。
+ err_t eth_tcp_client_connect(struct netif *netif, const ip4_addr_t *peer, uint16_t port);
+ 
+-//停止监听并终止现有连接
++//停止监听并立即终止现有连接；不等同于TIME_WAIT等全栈PCB已退休
+ void eth_tcp_stop(void);
+ 
+ //推进发送、关闭及超时，在网口轮询的同一上下文调用
+diff --git a/Platform/Ethernet/eth_transport.c b/Platform/Ethernet/eth_transport.c
+index 71428f5bd6a0eab0963cba33b93df47b05772c69..99fbd30e4d60c2c7f34919a8272ed3738656f8e7 100644
+--- a/Platform/Ethernet/eth_transport.c
++++ b/Platform/Ethernet/eth_transport.c
+@@ -2,7 +2,9 @@
+ #include "eth_transport.h"
+ #include "lwip/sys.h"
+ 
++//单实例借用Network，停止完成前不能改绑其他接口
+ static EthNetwork_t *s_network;
++//配置按值复制，回调函数和arg仍由调用者保证存续
+ static EthTransportConfig_t s_config;
+ static EthTransportStats_t s_stats;
+ static ip4_addr_t s_address;
+@@ -10,6 +12,7 @@ static uint32_t s_service_tick, s_client_tick;
+ static uint8_t s_udp, s_server, s_client_wait;
+ static uint8_t s_stopping;
+ 
++//校验配置并建立传输拥有关系，实际端点由就绪后的轮询启动
+ err_t eth_transport_init(EthNetwork_t *network, const EthTransportConfig_t *config)
+ {
+     if (!eth_execution_allowed())
+@@ -23,6 +26,7 @@ err_t eth_transport_init(EthNetwork_t *network, const EthTransportConfig_t *conf
+ 		(config->client_port && ip4_addr_isany(&config->client_ip)) ||
+ 		(config->reconnect_ms && (config->reconnect_ms < 100U || config->reconnect_ms > 3600000U)))
+ 		return ERR_ARG;
++	//先确认TCP可重新配置，成功后才接纳新Network实例
+ 	result = eth_tcp_configure(config->tcp_event, config->arg, config->idle_ms);
+ 	if (result != ERR_OK)
+ 		return result;
+@@ -31,6 +35,7 @@ err_t eth_transport_init(EthNetwork_t *network, const EthTransportConfig_t *conf
+ 	return ERR_OK;
+ }
+ 
++//随地址和链路变化维护端点，停止期间只推进既有TCP排空
+ void eth_transport_poll(void)
+ {
+     if (!eth_execution_allowed())
+@@ -41,6 +46,7 @@ void eth_transport_poll(void)
+ 	int ready;
+     if (!s_network)
+         return;
++    //停止准入后不再进入下方端点创建或客户端重连路径
+     if (s_stopping)
+     {
+         eth_tcp_begin_stop();
+@@ -51,6 +57,7 @@ void eth_transport_poll(void)
+ 	now = sys_now();
+ 	ready = netif_is_up(interface) && netif_is_link_up(interface) &&
+ 		!ip4_addr_isany(netif_ip4_addr(interface));
++	//旧地址上的会话不可跨地址复用，先退旧端点再按新地址重建
+ 	if (s_stats.ready && (!ready || !ip4_addr_cmp(&s_address, netif_ip4_addr(interface))))
+ 	{
+ 		eth_udp_stop();
+@@ -70,6 +77,7 @@ void eth_transport_poll(void)
+ 		s_service_tick = now - 1000U;
+ 		s_client_wait = 0U;
+ 	}
++	//监听和UDP启动失败按秒重试，不在单轮中反复申请PCB
+ 	if ((uint32_t)(now - s_service_tick) >= 1000U)
+ 	{
+ 		s_service_tick = now;
+@@ -85,6 +93,7 @@ void eth_transport_poll(void)
+ 			s_server = (uint8_t)(s_stats.server_start == ERR_OK);
+ 		}
+ 	}
++	//客户端首次连接只尝试一次，非零reconnect_ms才允许后续重连
+ 	if (s_config.client_port && eth_tcp_get_state(eth_tcp_handle(ETH_TCP_CLIENT)) == ETH_TCP_IDLE)
+ 	{
+ 		if (!s_client_wait)
+@@ -102,6 +111,7 @@ void eth_transport_poll(void)
+ 		s_client_tick = now; //重连间隔从连接结束计算
+ }
+ 
++//合并本层累计与底层快照，查询不推进连接状态
+ void eth_transport_get_statistics(EthTransportStats_t *stats)
+ {
+     if (!eth_execution_allowed())
+@@ -129,6 +139,7 @@ int eth_transport_ready(void)
+ 	return s_stats.ready != 0U;
+ }
+ 
++//先关闭新端点准入，再撤销UDP并申请TCP有序排空
+ void eth_transport_begin_stop(void)
+ {
+     if (!eth_execution_allowed() || s_network == NULL)
+@@ -139,12 +150,14 @@ void eth_transport_begin_stop(void)
+     eth_tcp_begin_stop();
+ }
+ 
++//确认全部TCP PCB含TIME_WAIT退休后，解除实例绑定
+ err_t eth_transport_finish_stop(void)
+ {
+     if (!eth_execution_allowed())
+         return ERR_IF;
+     if (s_network == NULL)
+         return ERR_OK;
++    //关闭事件只代表应用句柄结束，协议栈定时器仍可能持有PCB
+     if (!s_stopping || !eth_tcp_retired())
+         return ERR_INPROGRESS;
+     s_udp = 0U;
+diff --git a/Platform/Ethernet/eth_transport.h b/Platform/Ethernet/eth_transport.h
+index 6bf4feade896a12bbd412420eb90cad15ba88653..dff873d6f543ceddc834dc524537a15077fd1b45 100644
+--- a/Platform/Ethernet/eth_transport.h
++++ b/Platform/Ethernet/eth_transport.h
+@@ -1,3 +1,4 @@
++//根据单个Network接口的链路和地址维护TCP/UDP端点
+ #ifndef ETH_TRANSPORT_H
+ #define ETH_TRANSPORT_H
+ 
+@@ -7,14 +8,18 @@
+ 
+ typedef struct
+ {
++	//对应端口为0时禁用该端点，三者配置不会隐式创建视频发送PCB
+ 	uint16_t udp_port, listen_port, client_port;
++	//主动TCP客户端的固定目标，配置本身按值复制
+ 	ip4_addr_t client_ip;
+ 	uint32_t reconnect_ms, idle_ms; //重连间隔和空闲超时，单位 ms；0 禁用对应策略
++	//回调与arg仍为借用，调用者需保证停止完成前有效
+ 	EthUdpReceive_t udp_receive;
+ 	EthTcpEvent_t tcp_event;
+ 	void *arg;
+ } EthTransportConfig_t;
+ 
++//累计变化与当前端点状态；ready仅表示Link和地址可用
+ typedef struct
+ {
+ 	uint32_t link_ready, link_lost, client_attempts;
+@@ -24,8 +29,10 @@ typedef struct
+ 	EthUdpStats_t udp;
+ } EthTransportStats_t;
+ 
+-//单实例，须在 eth_network_init 成功后初始化，并在同一循环轮询
++//单实例，须在eth_network_init成功后由同一拥有者初始化和轮询。
++//network借用至finish_stop成功，config按值复制但不转移callback/arg所有权。
+ err_t eth_transport_init(EthNetwork_t *network, const EthTransportConfig_t *config);
++//推进端点创建、重连与TCP排空，不等待链路或同步阻塞
+ void eth_transport_poll(void);
+ //返回非零表示地址和链路可用，端点的建立结果查询统计。
+ int eth_transport_ready(void);
+diff --git a/Platform/Ethernet/eth_types.h b/Platform/Ethernet/eth_types.h
+index bc7f1139ec25598aa28be43d3a746059a4204532..e83e031302fcbd49f4f6f5b56fcc59f805582cc8 100644
+--- a/Platform/Ethernet/eth_types.h
++++ b/Platform/Ethernet/eth_types.h
+@@ -27,7 +27,7 @@ typedef struct
+ 	uint32_t tx_submitted;
+ 	//成功回收的发送数
+ 	uint32_t tx_completed;
+-	//对应操作的失败次数
++	//描述符报告发送失败的完成数
+ 	uint32_t tx_errors;
+ 	//内部发送槽耗尽次数
+ 	uint32_t tx_full;
+@@ -35,11 +35,11 @@ typedef struct
+ 	uint32_t tx_aborted;
+ 	//已复制给调用者的接收帧数
+ 	uint32_t rx_delivered;
+-	//对应操作的失败次数
++	//丢弃的错误或跨描述符接收片段数
+ 	uint32_t rx_errors;
+ 	//调用者接收容量不足次数
+ 	uint32_t rx_small;
+-	//对应操作的失败次数
++	//软件占用与描述符OWN不一致的次数
+ 	uint32_t ownership_errors;
+ } EthRingStatistics_t;
+ 
+diff --git a/Platform/Ethernet/eth_udp.c b/Platform/Ethernet/eth_udp.c
+index 0cac4308f5977b4f6c75718f50011be7b6769400..75ad6934f3558ded70a5b3d5238866a19dc821a9 100644
+--- a/Platform/Ethernet/eth_udp.c
++++ b/Platform/Ethernet/eth_udp.c
+@@ -3,13 +3,16 @@
+ #include "lwip/udp.h"
+ #include "lwip/pbuf.h"
+ 
++//接收通道只保留一个PCB，回调和上下文由调用者持有
+ static struct udp_pcb *s_udp;
+ static struct netif *s_interface;
+ static EthUdpReceive_t s_receive;
+ static void *s_arg;
+ static EthUdpStats_t s_stats;
++//回调期间借出的接收暂存区，下一条数据报会覆盖
+ static uint8_t s_receive_data[ETH_UDP_MAX];
+ 
++//复制并交付一条数据报，所有返回路径都归还接收pbuf
+ static void EthUdp_Receive(void *arg, struct udp_pcb *pcb, struct pbuf *packet,
+ 	const ip_addr_t *ip, u16_t port)
+ {
+@@ -18,6 +21,7 @@ static void EthUdp_Receive(void *arg, struct udp_pcb *pcb, struct pbuf *packet,
+ 	(void)arg;
+ 	(void)pcb;
+ 
++	//拒绝无效发送端，完整复制成功后才进入用户回调
+ 	if (!port || ip_addr_isany(ip) || ip_addr_ismulticast(ip))
+ 	{
+ 		++s_stats.peer_errors;
+@@ -40,9 +44,11 @@ static void EthUdp_Receive(void *arg, struct udp_pcb *pcb, struct pbuf *packet,
+ 		++s_stats.rx_invalid;
+ 	if (result != ERR_OK)
+ 		++s_stats.rx_errors;
++	//回调不得保留暂存区或pbuf引用，UDP接收不提供稍后重试
+ 	pbuf_free(packet);
+ }
+ 
++//绑定单个接收端口，成功后才登记回调和借用上下文
+ err_t eth_udp_start(struct netif *netif, uint16_t port, EthUdpReceive_t receive, void *arg)
+ {
+     if (!eth_execution_allowed())
+@@ -57,6 +63,7 @@ err_t eth_udp_start(struct netif *netif, uint16_t port, EthUdpReceive_t receive,
+ 	if (!s_udp)
+ 		return ERR_MEM;
+ 	result = udp_bind(s_udp, IP_ADDR_ANY, port);
++	//绑定失败立即回收本次PCB，不能留下半初始化通道
+ 	if (result != ERR_OK)
+ 	{
+ 		udp_remove(s_udp);
+@@ -72,6 +79,7 @@ err_t eth_udp_start(struct netif *netif, uint16_t port, EthUdpReceive_t receive,
+ 	return ERR_OK;
+ }
+ 
++//同步移除PCB并撤销接收路径，累计统计继续保留
+ void eth_udp_stop(void)
+ {
+     if (!eth_execution_allowed())
+@@ -84,6 +92,7 @@ void eth_udp_stop(void)
+ 	}
+ }
+ 
++//把整条数据报复制到PBUF_RAM，提交结果不代表对端收到
+ err_t eth_udp_send(const ip4_addr_t *ip, uint16_t port, const void *data, uint16_t length)
+ {
+     if (!eth_execution_allowed())
+@@ -102,6 +111,7 @@ err_t eth_udp_send(const ip4_addr_t *ip, uint16_t port, const void *data, uint16
+ 		++s_stats.tx_errors;
+ 		return ERR_RTE;
+ 	}
++	//协议栈只持有副本，函数返回后调用者可复用原数据
+ 	packet = pbuf_alloc(PBUF_TRANSPORT, length, PBUF_RAM);
+ 	if (!packet)
+ 		result = ERR_MEM;
+@@ -110,6 +120,7 @@ err_t eth_udp_send(const ip4_addr_t *ip, uint16_t port, const void *data, uint16
+ 		result = pbuf_take(packet, data, length);
+ 		if (result == ERR_OK)
+ 			result = udp_sendto_if(s_udp, packet, ip, port, s_interface);
++		//只释放本地引用，ARP等内部排队引用由lwIP管理
+ 		pbuf_free(packet);
+ 	}
+ 	if (result == ERR_OK)
+diff --git a/Platform/Ethernet/eth_udp.h b/Platform/Ethernet/eth_udp.h
+index af936a93d2fd6a5b3400e2241b85dcf292f54899..912c34983b1fec75db942d266ecb706b8506cd62 100644
+--- a/Platform/Ethernet/eth_udp.h
++++ b/Platform/Ethernet/eth_udp.h
+@@ -1,3 +1,4 @@
++//单实例UDP接收/发送通道，pbuf与用户数据采用复制隔离
+ #ifndef ETH_UDP_PORT_H
+ #define ETH_UDP_PORT_H
+ 
+@@ -7,11 +8,13 @@
+ 
+ typedef struct
+ {
++	//发送计数只表示lwIP接纳，接收计数只包含回调接纳的数据报
+ 	uint32_t tx_packets, tx_bytes, tx_errors, tx_no_memory;
+ 	uint32_t rx_packets, rx_bytes, rx_errors, rx_invalid, rx_no_memory, peer_errors;
+ } EthUdpStats_t;
+ 
+-//数据和地址只在回调期间借用；返回错误则记录丢弃原因
++//数据和地址只在回调期间借用；返回错误则记录丢弃原因，不保留重试。
++//回调沿用唯一lwIP拥有者上下文，不得等待其他任务归还暂存区。
+ typedef err_t (*EthUdpReceive_t)(const ip4_addr_t *ip, uint16_t port,
+ 	const uint8_t *data, uint16_t length, void *arg);
+ 
+@@ -19,7 +22,8 @@ typedef err_t (*EthUdpReceive_t)(const ip4_addr_t *ip, uint16_t port,
+ err_t eth_udp_start(struct netif *netif, uint16_t port, EthUdpReceive_t receive, void *arg);
+ //同步撤销 PCB 和接收回调，由同一拥有者调用。
+ void eth_udp_stop(void);
+-//同步复制 length 字节。ERR_OK 表示已交给 lwIP，发送者可复用 data。
++//同步复制length字节，函数返回后不再借用data。
++//ERR_OK只表示lwIP接纳，不保证对端收到或按序交付。
+ err_t eth_udp_send(const ip4_addr_t *ip, uint16_t port, const void *data, uint16_t length);
+ //由同一拥有者获取累计统计，空输出指针不执行写入。
+ void eth_udp_get_statistics(EthUdpStats_t *stats);
+diff --git a/Platform/Ethernet/eth_udp_tx.c b/Platform/Ethernet/eth_udp_tx.c
+index dca987bb84278221db94a458544e64e68ccd3aa8..47c39fb665c4a35eba46111ea5c9d4b46774438e 100644
+--- a/Platform/Ethernet/eth_udp_tx.c
++++ b/Platform/Ethernet/eth_udp_tx.c
+@@ -10,6 +10,7 @@
+ //公开 API 只能查到稳定映射。查询之间保留完整的 pending 生命周期。
+ #define ETH_UDP_TX_ARP_QUERY_MS (6U * ARP_TMR_INTERVAL)
+ 
++//独立TX通道按值保存目标，netif借用到停止完成
+ static struct
+ {
+     struct udp_pcb *pcb;
+@@ -17,6 +18,7 @@ static struct
+     ip4_addr_t peer;
+     uint16_t port;
+     uint32_t probe_tick;
++    //ARP探测对应的本地地址身份，地址变化后重新建立解析节奏
+     uint32_t local_ip;
+     uint32_t local_mask;
+     bool probed;
+@@ -24,6 +26,7 @@ static struct
+ 
+ static EthUdpTxStats_t s_stats;
+ 
++//只允许当前有效接口上的直连单播对端，不经过网关转发
+ static bool EthUdpTx_RouteUsable(void)
+ {
+     uint32_t local, peer, mask, host;
+@@ -37,6 +40,7 @@ static bool EthUdpTx_RouteUsable(void)
+         host != ~mask && (local & mask) == (peer & mask);
+ }
+ 
++//仅稳定ARP映射才允许提交视频数据，pending状态不算就绪
+ static bool EthUdpTx_ArpResolved(void)
+ {
+     struct eth_addr *ethernet;
+@@ -44,6 +48,7 @@ static bool EthUdpTx_ArpResolved(void)
+     return etharp_find_addr(s_tx.netif, &s_tx.peer, &ethernet, &resolved) >= 0;
+ }
+ 
++//创建独立IPv4发送PCB，不与UDP Echo共用接收通道
+ err_t eth_udp_tx_start(struct netif *netif, const ip4_addr_t *peer, uint16_t port)
+ {
+     struct udp_pcb *pcb;
+@@ -61,7 +66,9 @@ err_t eth_udp_tx_start(struct netif *netif, const ip4_addr_t *peer, uint16_t por
+     pcb = udp_new_ip_type(IPADDR_TYPE_V4);
+     if (pcb == NULL)
+         return ERR_MEM;
++    //显式分配本地临时端口，发送重试不再隐式触发端口分配
+     result = udp_bind(pcb, IP_ADDR_ANY, 0U);
++    //本次绑定未完成即回收PCB，旧实例不得被覆盖
+     if (result != ERR_OK)
+     {
+         udp_remove(pcb);
+@@ -76,6 +83,7 @@ err_t eth_udp_tx_start(struct netif *netif, const ip4_addr_t *peer, uint16_t por
+     return ERR_OK;
+ }
+ 
++//异步推进ARP准入，只查询或发起无载荷探测，不等待应答
+ err_t eth_udp_tx_peer_ready(void)
+ {
+     uint32_t now, local, mask;
+@@ -88,6 +96,7 @@ err_t eth_udp_tx_peer_ready(void)
+     }
+     local = ip4_addr_get_u32(netif_ip4_addr(s_tx.netif));
+     mask = ip4_addr_get_u32(netif_ip4_netmask(s_tx.netif));
++    //本地地址身份改变后，旧探测窗口不能限制新地址解析
+     if (local != s_tx.local_ip || mask != s_tx.local_mask)
+     {
+         s_tx.probed = false;
+@@ -97,6 +106,7 @@ err_t eth_udp_tx_peer_ready(void)
+     if (EthUdpTx_ArpResolved())
+         return ERR_OK;
+     now = sys_now();
++    //保留lwIP pending重试窗口，避免每轮查询重复发出ARP请求
+     if (!s_tx.probed || (uint32_t)(now - s_tx.probe_tick) >= ETH_UDP_TX_ARP_QUERY_MS)
+     {
+         s_tx.probed = true;
+@@ -109,6 +119,7 @@ err_t eth_udp_tx_peer_ready(void)
+     return ERR_INPROGRESS;
+ }
+ 
++//用协议栈自有副本提交一条数据报，原JPEG缓冲不会被lwIP借用
+ static err_t EthUdpTx_Submit(const void *data, uint16_t length)
+ {
+     struct pbuf *packet = pbuf_alloc(PBUF_TRANSPORT, length, PBUF_RAM);
+@@ -118,6 +129,7 @@ static err_t EthUdpTx_Submit(const void *data, uint16_t length)
+         ++s_stats.tx_no_memory;
+         return ERR_MEM;
+     }
++    //只有完整复制成功才发送，失败时调用者仍持有原数据
+     result = pbuf_take(packet, data, length);
+     if (result == ERR_OK)
+     {
+@@ -128,10 +140,12 @@ static err_t EthUdpTx_Submit(const void *data, uint16_t length)
+     }
+     else if (result == ERR_MEM)
+         ++s_stats.tx_no_memory;
++    //释放本次本地引用，不等待DMA；内部持有的引用由lwIP退休
+     pbuf_free(packet);
+     return result;
+ }
+ 
++//校验数据与当前路由，未解析时拒绝提交并交给上层后续轮询
+ err_t eth_udp_tx_send(const void *data, uint16_t length)
+ {
+     err_t result;
+@@ -155,6 +169,7 @@ err_t eth_udp_tx_send(const void *data, uint16_t length)
+     return result;
+ }
+ 
++//同步退休TX PCB，不销毁netif，也不清除累计统计
+ void eth_udp_tx_stop(void)
+ {
+     if (!eth_execution_allowed() || s_tx.pcb == NULL)
+diff --git a/Platform/Ethernet/eth_udp_tx.h b/Platform/Ethernet/eth_udp_tx.h
+index 33933c31999406737b0e075a5d95472134e5b628..fcf8a2ca1ffe262894e513492f131efc50763263 100644
+--- a/Platform/Ethernet/eth_udp_tx.h
++++ b/Platform/Ethernet/eth_udp_tx.h
+@@ -17,15 +17,17 @@ typedef struct
+     uint32_t arp_errors;   //应用 ARP 查询返回失败次数
+ } EthUdpTxStats_t;
+ 
+-//启动独立 IPv4 PCB 并申请本地临时端口。按值保存对端，netif 必须存续至 stop。
++//唯一拥有者启动独立IPv4 PCB并申请本地临时端口，禁止ISR调用。
++//按值保存对端，netif借用至stop；ERR_OK后仍须等待peer_ready。
+ err_t eth_udp_tx_start(struct netif *netif, const ip4_addr_t *peer, uint16_t port);
+ //有效直连且 ARP 已解析返回 ERR_OK，待解析返回 ERR_INPROGRESS。
+ //链路或地址不可用时返回 ERR_RTE 并清除探测节奏，由 NetworkTask 继续轮询。
+ err_t eth_udp_tx_peer_ready(void);
+-//同步复制 UDP Payload，未解析时不分配 PBUF 或启动查询。
++//同步复制UDP Payload到PBUF_RAM，未解析时不分配PBUF或启动查询。
+ //ERR_MEM 表示未提交。ERR_OK 仅表示 lwIP 接受，调用者可立即复用 data。
+ err_t eth_udp_tx_send(const void *data, uint16_t length);
+-//同一拥有者同步移除 PCB，允许重复调用。累计统计保留。
++//同一拥有者同步移除PCB，允许重复调用；累计统计保留，不销毁netif。
++//上层须先停止新分片和归还私有帧视图，再确认整个网络实例退休。
+ void eth_udp_tx_stop(void);
+ //同一拥有者读取累计统计，空指针时不写入。
+ void eth_udp_tx_get_statistics(EthUdpTxStats_t *stats);
+diff --git a/Platform/Ethernet/lwipopts.h b/Platform/Ethernet/lwipopts.h
+index a6e49bc357d673aafbb9270e9189ea71ccb32fc0..ab565e453335d1817006927b7523649200ab98a2 100644
+--- a/Platform/Ethernet/lwipopts.h
++++ b/Platform/Ethernet/lwipopts.h
+@@ -2,6 +2,7 @@
+ #ifndef ETH_LWIPOPTS_H
+ #define ETH_LWIPOPTS_H
+ 
++//保留Raw API单拥有者模型，FreeRTOS其他任务通过Service邮箱请求
+ #define NO_SYS 1
+ #define SYS_LIGHTWEIGHT_PROT 0
+ #define LWIP_TIMERS 1
+@@ -16,6 +17,7 @@
+ #define LWIP_UDP 1
+ #define LWIP_DHCP 1
+ #if defined(ETH_NETWORK_SERVICE) || defined(ETH_LWIP_E5)
++//DHCP与当前模式的一个UDP端点共享两个槽，视频和Echo必须互斥
+ #define MEMP_NUM_UDP_PCB 2
+ #else
+ #define MEMP_NUM_UDP_PCB 1
+@@ -26,11 +28,13 @@
+ #endif
+ #if defined(ETH_NETWORK_SERVICE) || defined(ETH_LWIP_E5)
+ #define LWIP_TCP 1
++//链路或地址恢复后允许重建监听，旧TIME_WAIT仍由定时器退休
+ #define SO_REUSE 1
+ #define TCP_MSS 1460
+ #define TCP_WND (2 * TCP_MSS)
+ #define TCP_SND_BUF (2 * TCP_MSS)
+ #define TCP_SND_QUEUELEN 8
++//不缓存乱序TCP段，保留当前受限静态资源预算
+ #define TCP_QUEUE_OOSEQ 0
+ #define MEMP_NUM_TCP_PCB 6
+ #define MEMP_NUM_TCP_PCB_LISTEN 1
+@@ -45,6 +49,7 @@
+ #define LWIP_UDPLITE 0
+ #define LWIP_NETCONN 0
+ #define LWIP_SOCKET 0
++//不接受IP分片重组，也不依赖发送端IP分片
+ #define IP_REASSEMBLY 0
+ #define IP_FRAG 0
+ #define ETHARP_SUPPORT_VLAN 0
+@@ -55,12 +60,14 @@
+ #define MEM_ALIGNMENT 4
+ #endif
+ #if defined(ETH_NETWORK_SERVICE) || defined(ETH_LWIP_E5)
++//CPU协议内存预算独立于Ethernet DMA和JPEG私有缓冲
+ #define MEM_SIZE (12 * 1024)
+ #define PBUF_POOL_SIZE 24
+ #else
+ #define MEM_SIZE (8 * 1024)
+ #define PBUF_POOL_SIZE 16
+ #endif
++//接收帧可以跨多个pool节点，netif输入前复制到协议栈所有的pbuf
+ #define PBUF_POOL_BUFSIZE 512
+ #define LWIP_STATS 1
+ #define LWIP_STATS_DISPLAY 0

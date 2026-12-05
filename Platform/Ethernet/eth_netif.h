@@ -9,8 +9,10 @@
 #define ETH_NETIF_FRAME_MAX (ETH_NETIF_MTU + 14U)
 //RX 可以先消费驱动支持的更长帧，再按本 netif 的边界丢弃
 #define ETH_NETIF_RX_BUFFER 1536U
+//每轮分别限制TX回收与RX交付次数，不代表中断中的处理预算
 #define ETH_NETIF_BUDGET 4U
 
+//当前端口上下文的累计统计；TX接纳、DMA完成与对端收到是不同事件
 typedef struct
 {
 	uint32_t tx_accepted;
@@ -27,6 +29,7 @@ typedef struct
 typedef struct
 {
 	EthNetifStatistics_t statistics;
+	//暂存区由唯一协议上下文复用，不与pbuf或DMA描述符共享所有权
 #if defined(_MSC_VER) && !defined(__clang__)
 	__declspec(align(32)) uint8_t tx_frame[ETH_NETIF_FRAME_MAX];
 	__declspec(align(32)) uint8_t rx_frame[ETH_NETIF_RX_BUFFER];

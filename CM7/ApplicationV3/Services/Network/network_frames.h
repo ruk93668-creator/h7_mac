@@ -7,6 +7,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+//帧会话生命周期与Camera事务阶段分开管理
 typedef enum
 {
     NETWORK_FRAMES_STOPPED,  //没有活动会话及未退休资源
@@ -30,7 +31,8 @@ typedef struct
     uint32_t offer_ms;  //Camera FRAME_OFFER.timestamp_ms，按 uint32_t 回绕
 } NetworkFrameView_t;
 
-//以下入口由 NetworkTask 串行调用。订阅常驻 HTTP 回调无需开启帧会话。
+//以下入口由NetworkTask串行调用，不能从ISR或其他任务直接借帧。
+//取得常驻HTTP回调表无需开启帧会话。
 const EthMjpegSource_t *NetworkFrames_Source(void);
 //仅在已退休时建立新会话，初始暂停。错误调用返回 SYS_ERR_INVALID_STATE。
 SysResult_t NetworkFrames_Begin(void);
@@ -50,7 +52,8 @@ bool NetworkFrames_Retired(void);
 //仅检查 Camera 事务及私有借用是否归还，可在会话进行中查询。
 bool NetworkFrames_Drained(void);
 
-//仅 ACTIVE 可以借用。成功时返回单一只读视图及匹配 token。
+//仅ACTIVE可以借用，HTTP与UDP Video共用唯一副本，不能并发借用。
+//成功时返回单一只读视图及匹配token，归还前数据保持有效。
 //失败清空可用输出。到达 UINT32_MAX 后拒绝新的借用，编号不会回绕。
 NetworkFrameAcquire_t NetworkFrames_AcquireView(NetworkFrameView_t *view, uint32_t *token);
 //归还当前匹配的 token。错值返回 SYS_ERR_INVALID_ARG，无借用时返回 SYS_ERR_INVALID_STATE。
