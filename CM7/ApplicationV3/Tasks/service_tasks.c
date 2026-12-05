@@ -1,3 +1,4 @@
+#include "../Services/Network/network_service.h"
 #include "../Core/app_services.h"
 #include "app_tasks.h"
 #include "app_events.h"
@@ -10,6 +11,7 @@
 #include "../Runtime/service_event_loop.h"
 #include "../Runtime/service_events.h"
 #include <stddef.h>
+#include <string.h>
 
 //服务启动结果等待上限，单位毫秒
 #define STARTUP_DEADLINE_MS 1000U
@@ -104,8 +106,12 @@ static SysResult_t AppV3_StartupReadable(AppV3Queue_t queue, void *context)
 }
 
 
-//由原ControlTask串行调度实际Service；表只描述当前已接入的依赖。
+//由原ControlTask串行调度Service，不在BOOT期间自动申请网络业务
 #define SUPERVISOR_TIMEOUT_MS 10000U
+#define SUPERVISOR_NETWORK_TIMEOUT_MS 140000U
+#define SUPERVISOR_NETWORK_READY_MS 30000U
+#define SUPERVISOR_NETWORK_RECOVERY_MS 162000U
+#define SUPERVISOR_NETWORK_QUERY_MS 100U
 
 //监督器对单组件发出的生命周期动作
 typedef enum
@@ -113,74 +119,91 @@ typedef enum
     SUPERVISOR_START,
     SUPERVISOR_STOP,
     SUPERVISOR_RECOVER,
-    SUPERVISOR_QUERY
+    SUPERVISOR_QUERY,
+    SUPERVISOR_RESTART
 } SupervisorOperation_t;
 
 //固定的组件依赖及业务命令登记
 typedef struct
 {
-    //本组件在监督器活动掩码中的位
-    uint32_t bit;
-    //启动前必须确认可用的依赖组件
-    uint32_t provider;
-    //服务身份，用于筛选结果或发送生命周期命令
-    RuntimeEventTarget_t service;
-    //索引本组件所支持的命令编号
-    uint8_t operations[4];
+    uint32_t bit; //组件在活动集合中的位
+    uint32_t provider; //启动前必须确认可用的依赖
+    RuntimeEventTarget_t service; //消息及真实结果所属服务
+    uint8_t operations[5]; //按SupervisorOperation_t映射公开命令
 } SupervisorService_t;
 
-//监督器固定服务表，声明依赖与命令映射
 static const SupervisorService_t s_supervisor_services[] =
 {
     {
-        APP_V3_PIPE_CAMERA,
-        0U,
-        RUNTIME_TARGET_CAMERA,
-        {CAMERA_SERVICE_START, CAMERA_SERVICE_STOP, CAMERA_SERVICE_RECOVER, CAMERA_SERVICE_HARDWARE_QUERY}
+        APP_V3_PIPE_CAMERA, 0U, RUNTIME_TARGET_CAMERA,
+        {CAMERA_SERVICE_START, CAMERA_SERVICE_STOP, CAMERA_SERVICE_RECOVER, CAMERA_SERVICE_HARDWARE_QUERY, 0U}
     },
-
     {
-        APP_V3_PIPE_USB,
-        APP_V3_PIPE_CAMERA,
-        RUNTIME_TARGET_USB,
-        {USB_SERVICE_START, USB_SERVICE_STOP, USB_SERVICE_RECOVER, USB_SERVICE_HARDWARE_QUERY}
+        APP_V3_PIPE_USB, APP_V3_PIPE_CAMERA, RUNTIME_TARGET_USB,
+        {USB_SERVICE_START, USB_SERVICE_STOP, USB_SERVICE_RECOVER, USB_SERVICE_HARDWARE_QUERY, 0U}
     },
-
     {
-        APP_V3_PIPE_RECORD,
-        APP_V3_PIPE_CAMERA,
-        RUNTIME_TARGET_STORAGE,
-        {STORAGE_SERVICE_RECORD_START, STORAGE_SERVICE_RECORD_STOP, STORAGE_SERVICE_RECOVER, STORAGE_SERVICE_RECORD_QUERY}
+        APP_V3_PIPE_RECORD, APP_V3_PIPE_CAMERA, RUNTIME_TARGET_STORAGE,
+        {STORAGE_SERVICE_RECORD_START, STORAGE_SERVICE_RECORD_STOP, STORAGE_SERVICE_RECOVER, STORAGE_SERVICE_RECORD_QUERY, 0U}
+    },
+    {
+        APP_V3_PIPE_NETWORK, APP_V3_PIPE_CAMERA, RUNTIME_TARGET_NETWORK,
+        {NETWORK_SERVICE_START, NETWORK_SERVICE_STOP, NETWORK_SERVICE_STOP, NETWORK_SERVICE_QUERY, NETWORK_SERVICE_RESTART}
     }
 };
 
-//固定服务表实际组件数量
 #define SUPERVISOR_SERVICES (sizeof(s_supervisor_services) / sizeof(s_supervisor_services[0]))
 
-//由Control维护的协调计划和在途命令
+//网络就绪和回退仍使用原监督器的单个在途邮箱事务
+typedef enum
+{
+    SUPERVISOR_NETWORK_IDLE,
+    SUPERVISOR_NETWORK_WAIT_READY,
+    SUPERVISOR_NETWORK_WAIT_RECOVERY,
+    SUPERVISOR_NETWORK_STOPPING
+} SupervisorNetworkPhase_t;
+
 static struct
 {
-    //监督器发布的状态及最近业务终结副本
     AppV3SupervisorStatus_t status;
-    //存在待处理的请求或队列背压下暂存的终结结果
-    const SupervisorService_t *pending;
-    //服务或协调器正在处理的操作编号
+    const SupervisorService_t *pending; //真实终结前不得复用的当前步骤
     SupervisorOperation_t operation;
-    //调用者申请达到的组件活动集合
-    uint32_t desired;
-    //创建新录像文件使用的唯一编号，由发起者提供
+    uint32_t requested; //上层显式选择的组件，不含自动展开的依赖
+    uint32_t desired; //展开依赖后的本次协调目标
     uint32_t file_number;
-    //当前结果订阅凭据，推进完成后统一撤销
     uint32_t subscription;
-    //当前命令的起始内核节拍，用来判定终结等待超时
     TickType_t started;
-    //命令已成功入队，等待同一身份结果
     bool submitted;
+    SupervisorNetworkPhase_t network_phase;
+    NetworkServiceConfig_t session_config; //实例建立后供就绪/自动恢复查询核对
+    uint32_t session_revision;
+    TickType_t network_ready_started;
+    TickType_t network_observed;
+    bool session_valid;
+    bool network_restart;
+    bool network_stop_requested;
 } s_supervisor;
-//跨事务递增的命令身份水位
 static uint32_t s_supervisor_id = 0x79000000U;
 
-//保留当前事务的首个错误。已入队的事务继续等待原身份，不重发硬件命令。
+static void Supervisor_Plan(void);
+
+//依赖只从编译期服务表展开，不引入另一套业务生命周期
+static uint32_t Supervisor_Expand(uint32_t components)
+{
+    uint32_t index, desired = components;
+
+    for (index = 0U; index < SUPERVISOR_SERVICES; ++index)
+        if ((components & s_supervisor_services[index].bit) != 0U)
+            desired |= s_supervisor_services[index].provider;
+    return desired;
+}
+
+static const SupervisorService_t *Supervisor_NetworkService(void)
+{
+    return &s_supervisor_services[SUPERVISOR_SERVICES - 1U];
+}
+
+//保留首错，已入队事务仍等待真实身份的终结
 static void Supervisor_Fail(SysResult_t result)
 {
     if (s_supervisor.status.first_fault == SYS_OK)
@@ -188,20 +211,32 @@ static void Supervisor_Fail(SysResult_t result)
     s_supervisor.status.planning = false;
 }
 
-//清除已终结事务的等待信息
+//只在真实终结或明确未入队失败后退出当前等待
 static void Supervisor_ClearPending(void)
 {
+    bool network = s_supervisor.pending != NULL &&
+        s_supervisor.pending->service == RUNTIME_TARGET_NETWORK;
+
     s_supervisor.pending = NULL;
     s_supervisor.status.pending_id = 0U;
     s_supervisor.status.pending_component = 0U;
     s_supervisor.submitted = false;
+    if (network)
+    {
+        s_supervisor.status.network_config.pending_id = 0U;
+        s_supervisor.status.network_config.pending_operation = 0U;
+        if (s_supervisor.network_phase == SUPERVISOR_NETWORK_IDLE)
+            s_supervisor.status.network_config.pending_valid = false;
+    }
 }
 
-//按服务和命令身份接收终结并更新活动事实
 static void Supervisor_Store(const AppV3ServiceEvent_t *event)
 {
     switch (event->service)
     {
+        case RUNTIME_TARGET_NETWORK:
+            s_supervisor.status.network = *event;
+            break;
         case RUNTIME_TARGET_CAMERA:
             s_supervisor.status.camera = *event;
             break;
@@ -216,12 +251,100 @@ static void Supervisor_Store(const AppV3ServiceEvent_t *event)
     }
 }
 
-//业务回调只接纳匹配命令的终结，后续依赖调用留给Control下一轮。
+//失败回退只撤销Network及其隐式依赖，不停止其他消费者需要的Camera
+static void Supervisor_NetworkRollback(SysResult_t result)
+{
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
+
+    if (result != SYS_OK && s_supervisor.status.first_fault == SYS_OK)
+        s_supervisor.status.first_fault = result;
+    if (result != SYS_OK)
+        network->result = result;
+    network->desired_running = false;
+    network->ready = false;
+    network->active_valid = false;
+    s_supervisor.requested &= ~APP_V3_PIPE_NETWORK;
+    //失败时只保留已确认的其他消费者，不能重新启动尚未完成的依赖
+    if (result != SYS_OK)
+        s_supervisor.requested &= s_supervisor.status.active;
+    s_supervisor.desired = Supervisor_Expand(s_supervisor.requested);
+    s_supervisor.network_restart = false;
+    s_supervisor.network_stop_requested = true;
+    s_supervisor.network_phase = SUPERVISOR_NETWORK_STOPPING;
+    s_supervisor.status.planning = true;
+}
+
+static bool Supervisor_NetworkReady(const AppV3HardwareReport_t *hardware)
+{
+    uint16_t expected = s_supervisor.session_config.service_mode == NETWORK_SERVICE_MODE_HTTP ?
+        7U : (uint16_t)(3U | NETWORK_SERVICE_UDP_VIDEO_READY);
+
+    return hardware->state == APP_V3_HW_ACTIVE && (hardware->flags & expected) == expected;
+}
+
+//真实QUERY才证明Link、IPv4及当前模式端点就绪，START ACK只证明实例建立
+static void Supervisor_NetworkObserve(const AppV3ServiceEvent_t *event)
+{
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
+
+    s_supervisor.network_observed = xTaskGetTickCount();
+    network->instance_owned = event->hardware.state != APP_V3_HW_READY;
+    network->recovering = (event->hardware.flags & NETWORK_SERVICE_RECOVERING) != 0U;
+    network->ready = false;
+    s_supervisor.status.active &= ~APP_V3_PIPE_NETWORK;
+    s_supervisor.status.uncertain &= ~APP_V3_PIPE_NETWORK;
+    if (network->instance_owned || network->recovering)
+        s_supervisor.status.uncertain |= APP_V3_PIPE_NETWORK;
+    if (event->result == SYS_OK && s_supervisor.session_valid &&
+        Supervisor_NetworkReady(&event->hardware) && !network->recovering && !s_supervisor.network_stop_requested &&
+        !s_supervisor.status.timed_out)
+    {
+        network->ready = true;
+        network->active_valid = true;
+        network->active_config = s_supervisor.session_config;
+        network->active_revision = s_supervisor.session_revision;
+        network->result = SYS_OK;
+        s_supervisor.status.active |= APP_V3_PIPE_NETWORK;
+        s_supervisor.status.uncertain &= ~APP_V3_PIPE_NETWORK;
+        s_supervisor.network_phase = SUPERVISOR_NETWORK_IDLE;
+    }
+    else if (!network->instance_owned)
+        network->active_valid = false;
+}
+
+//先判期限再消费结果，迟到终结只能用于确认资源事实
+static bool Supervisor_DeadlineExpired(TickType_t now)
+{
+    if ((s_supervisor.network_phase == SUPERVISOR_NETWORK_WAIT_READY &&
+         (TickType_t)(now - s_supervisor.network_ready_started) >= pdMS_TO_TICKS(SUPERVISOR_NETWORK_READY_MS)) ||
+        (s_supervisor.network_phase == SUPERVISOR_NETWORK_WAIT_RECOVERY &&
+         (TickType_t)(now - s_supervisor.network_ready_started) >= pdMS_TO_TICKS(SUPERVISOR_NETWORK_RECOVERY_MS)))
+        return true;
+    return s_supervisor.pending != NULL &&
+        (TickType_t)(now - s_supervisor.started) >= pdMS_TO_TICKS(
+            s_supervisor.pending->service == RUNTIME_TARGET_NETWORK ?
+            SUPERVISOR_NETWORK_TIMEOUT_MS : SUPERVISOR_TIMEOUT_MS);
+}
+
+static void Supervisor_Timeout(void)
+{
+    s_supervisor.status.timed_out = true;
+    Supervisor_Fail(SYS_ERR_TIMEOUT);
+    if ((s_supervisor.pending != NULL && s_supervisor.pending->service == RUNTIME_TARGET_NETWORK) ||
+        (s_supervisor.requested & APP_V3_PIPE_NETWORK) != 0U ||
+        (s_supervisor.network_phase == SUPERVISOR_NETWORK_STOPPING &&
+         s_supervisor.operation == SUPERVISOR_START))
+        Supervisor_NetworkRollback(SYS_ERR_TIMEOUT);
+}
+
+//回调只保存真实终结和下一步意图，所有发布仍在Control的Poll执行
 static SysResult_t Supervisor_Result(const AppV3ServiceEvent_t *event, void *context)
 {
     const SupervisorService_t *pending = s_supervisor.pending;
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
     AppV3HardwareState_t expected;
     uint32_t component;
+    bool network_step;
 
     (void)context;
     if (!s_supervisor.submitted || pending == NULL || !event->real_hardware ||
@@ -229,26 +352,107 @@ static SysResult_t Supervisor_Result(const AppV3ServiceEvent_t *event, void *con
         event->command_id != s_supervisor.status.pending_id)
         return SYS_OK;
 
-    //只有服务自己给出的匹配终结才能转移已确认状态。
+    //Control先Drain后Poll，故匹配结果本身也必须执行相同的截止检查
+    if (Supervisor_DeadlineExpired(xTaskGetTickCount()))
+        Supervisor_Timeout();
     component = pending->bit;
+    network_step = component == APP_V3_PIPE_NETWORK;
     Supervisor_Store(event);
+    if (network_step)
+    {
+        if (s_supervisor.operation == SUPERVISOR_START || s_supervisor.operation == SUPERVISOR_RESTART)
+        {
+            //保存本次已提交的配置，后来修改desired也不能替换这个实例的依据
+            if (event->result == SYS_OK && event->hardware.state == APP_V3_HW_ACTIVE)
+            {
+                s_supervisor.session_config = network->pending_config;
+                s_supervisor.session_revision = network->pending_revision;
+                s_supervisor.session_valid = true;
+                network->active_valid = false;
+                s_supervisor.network_phase = SUPERVISOR_NETWORK_WAIT_READY;
+                s_supervisor.network_ready_started = xTaskGetTickCount();
+            }
+            //即使START终结已携带就绪位，也由后续独立QUERY确认当前端点
+            network->instance_owned = event->hardware.state != APP_V3_HW_READY;
+            network->ready = false;
+            network->recovering = (event->hardware.flags & NETWORK_SERVICE_RECOVERING) != 0U;
+            s_supervisor.status.active &= ~APP_V3_PIPE_NETWORK;
+            s_supervisor.status.uncertain &= ~APP_V3_PIPE_NETWORK;
+            if (network->instance_owned || network->recovering)
+                s_supervisor.status.uncertain |= APP_V3_PIPE_NETWORK;
+            s_supervisor.network_observed = xTaskGetTickCount();
+            if (event->result != SYS_OK || event->hardware.state != APP_V3_HW_ACTIVE ||
+                s_supervisor.network_stop_requested || s_supervisor.status.timed_out)
+                Supervisor_NetworkRollback(event->result != SYS_OK ? event->result :
+                    (s_supervisor.status.timed_out ? SYS_ERR_TIMEOUT : SYS_OK));
+        }
+        else if (s_supervisor.operation == SUPERVISOR_QUERY)
+        {
+            Supervisor_NetworkObserve(event);
+            if (network->recovering && network->desired_running &&
+                !s_supervisor.network_stop_requested && !s_supervisor.status.timed_out)
+            {
+                //服务只自动恢复一次，监督器等待原退休/冷却/就绪期限，不另起重建
+                if (s_supervisor.network_phase != SUPERVISOR_NETWORK_WAIT_RECOVERY)
+                    s_supervisor.network_ready_started = xTaskGetTickCount();
+                s_supervisor.network_phase = SUPERVISOR_NETWORK_WAIT_RECOVERY;
+                network->result = SYS_ERR_BUSY;
+                s_supervisor.status.planning = true;
+            }
+            else if (event->result != SYS_OK || s_supervisor.network_stop_requested ||
+                s_supervisor.status.timed_out ||
+                (network->desired_running && s_supervisor.session_valid &&
+                 event->hardware.state != APP_V3_HW_ACTIVE))
+                Supervisor_NetworkRollback(event->result != SYS_OK ? event->result :
+                    (s_supervisor.status.timed_out ? SYS_ERR_TIMEOUT :
+                    (s_supervisor.network_stop_requested ? SYS_OK : SYS_ERR_IO)));
+        }
+        else
+        {
+            Supervisor_NetworkObserve(event);
+            network->active_valid = false;
+            network->ready = false;
+            if (event->result == SYS_OK && event->hardware.state == APP_V3_HW_READY)
+            {
+                network->instance_owned = false;
+                network->pending_valid = false;
+                s_supervisor.session_valid = false;
+                s_supervisor.network_stop_requested = false;
+                s_supervisor.network_phase = SUPERVISOR_NETWORK_IDLE;
+                if (network->result == SYS_ERR_BUSY)
+                    network->result = SYS_OK;
+            }
+            else
+            {
+                Supervisor_Fail(event->result == SYS_OK ? SYS_ERR_PROTOCOL : event->result);
+                network->result = event->result == SYS_OK ? SYS_ERR_PROTOCOL : event->result;
+            }
+        }
+        Supervisor_ClearPending();
+        return SYS_OK;
+    }
+
     s_supervisor.status.active &= ~component;
     s_supervisor.status.uncertain &= ~component;
     if (event->hardware.state == APP_V3_HW_ACTIVE)
         s_supervisor.status.active |= component;
     else if (event->hardware.state != APP_V3_HW_READY)
         s_supervisor.status.uncertain |= component;
-
     expected = s_supervisor.operation == SUPERVISOR_START ? APP_V3_HW_ACTIVE : APP_V3_HW_READY;
     if (event->result != SYS_OK || (s_supervisor.operation != SUPERVISOR_QUERY && event->hardware.state != expected))
+    {
         Supervisor_Fail(event->result == SYS_OK ? SYS_ERR_PROTOCOL : event->result);
+        if ((s_supervisor.requested & APP_V3_PIPE_NETWORK) != 0U ||
+            (s_supervisor.network_phase == SUPERVISOR_NETWORK_STOPPING &&
+             s_supervisor.operation == SUPERVISOR_START))
+            Supervisor_NetworkRollback(event->result == SYS_OK ? SYS_ERR_PROTOCOL : event->result);
+    }
     else if (s_supervisor.operation == SUPERVISOR_QUERY && event->hardware.first_fault != SYS_OK)
         Supervisor_Fail(event->hardware.first_fault);
     Supervisor_ClearPending();
     return SYS_OK;
 }
 
-//检查Control身份并准备一项协调事务
 static SysResult_t Supervisor_Begin(void)
 {
     SysResult_t result = SYS_OK;
@@ -257,15 +461,15 @@ static SysResult_t Supervisor_Begin(void)
         return SYS_ERR_INVALID_STATE;
     if (s_supervisor.pending != NULL || s_supervisor.status.planning)
         return SYS_ERR_BUSY;
-    //静态常驻，只有首个实际计划才占用一个既有订阅槽。
     if (s_supervisor.subscription == 0U)
         result = AppV3Business_Subscribe(RUNTIME_TARGET_COUNT, Supervisor_Result, NULL, &s_supervisor.subscription);
     return result;
 }
 
-//为计划中的下一条命令分配编号并设置等待状态
 static void Supervisor_NewStep(const SupervisorService_t *service, SupervisorOperation_t operation)
 {
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
+
     if (s_supervisor_id == UINT32_MAX)
     {
         Supervisor_Fail(SYS_ERR_NO_RESOURCE);
@@ -276,38 +480,75 @@ static void Supervisor_NewStep(const SupervisorService_t *service, SupervisorOpe
     s_supervisor.status.pending_component = service->bit;
     s_supervisor.status.pending_id = ++s_supervisor_id;
     s_supervisor.started = xTaskGetTickCount();
+    if (service->bit == APP_V3_PIPE_NETWORK)
+    {
+        network->pending_id = s_supervisor.status.pending_id;
+        network->pending_operation = service->operations[operation];
+        network->pending_valid = true;
+        if (operation == SUPERVISOR_START || operation == SUPERVISOR_RESTART)
+        {
+            network->pending_config = network->desired_config;
+            network->pending_revision = network->desired_revision;
+            network->result = SYS_ERR_BUSY;
+        }
+        else if (s_supervisor.session_valid)
+        {
+            network->pending_config = s_supervisor.session_config;
+            network->pending_revision = s_supervisor.session_revision;
+        }
+    }
 }
 
-//汇总仍依赖该组件的活动或不确定路径
 static uint32_t Supervisor_Dependents(uint32_t provider)
 {
-    uint32_t i, mask = 0U;
+    uint32_t index, mask = 0U;
 
-    for (i = 0U; i < SUPERVISOR_SERVICES; ++i)
-        if ((s_supervisor_services[i].provider & provider) != 0U)
-            mask |= s_supervisor_services[i].bit;
+    for (index = 0U; index < SUPERVISOR_SERVICES; ++index)
+        if ((s_supervisor_services[index].provider & provider) != 0U)
+            mask |= s_supervisor_services[index].bit;
     return mask;
 }
 
-//先逆序关闭不再需要的消费者，再正序启动新增依赖。
+//先退消费者，再退不再需要的依赖；只有Network端点就绪后才启动后续业务
 static void Supervisor_Plan(void)
 {
-    uint32_t i, current = s_supervisor.status.active | s_supervisor.status.uncertain;
+    uint32_t index, current = s_supervisor.status.active | s_supervisor.status.uncertain;
     uint32_t stop = current & ~s_supervisor.desired;
     uint32_t start = s_supervisor.desired & ~s_supervisor.status.active;
 
-    for (i = SUPERVISOR_SERVICES; i != 0U; --i)
+    if (s_supervisor.network_phase == SUPERVISOR_NETWORK_WAIT_READY ||
+        s_supervisor.network_phase == SUPERVISOR_NETWORK_WAIT_RECOVERY)
     {
-        const SupervisorService_t *service = &s_supervisor_services[i - 1U];
+        if ((TickType_t)(xTaskGetTickCount() - s_supervisor.network_observed) >=
+            pdMS_TO_TICKS(SUPERVISOR_NETWORK_QUERY_MS))
+            Supervisor_NewStep(Supervisor_NetworkService(), SUPERVISOR_QUERY);
+        return;
+    }
+    for (index = SUPERVISOR_SERVICES; index != 0U; --index)
+    {
+        const SupervisorService_t *service = &s_supervisor_services[index - 1U];
         if ((stop & service->bit) != 0U && (current & Supervisor_Dependents(service->bit)) == 0U)
         {
             Supervisor_NewStep(service, SUPERVISOR_STOP);
             return;
         }
     }
-    for (i = 0U; i < SUPERVISOR_SERVICES; ++i)
+    if (s_supervisor.network_restart &&
+        (s_supervisor.status.active & APP_V3_PIPE_CAMERA) == APP_V3_PIPE_CAMERA)
     {
-        const SupervisorService_t *service = &s_supervisor_services[i];
+        s_supervisor.network_restart = false;
+        Supervisor_NewStep(Supervisor_NetworkService(), SUPERVISOR_RESTART);
+        return;
+    }
+    //不确定所有权必须先停止或恢复，禁止直接重新START
+    if ((start & s_supervisor.status.uncertain) != 0U)
+    {
+        Supervisor_Fail(SYS_ERR_INVALID_STATE);
+        return;
+    }
+    for (index = 0U; index < SUPERVISOR_SERVICES; ++index)
+    {
+        const SupervisorService_t *service = &s_supervisor_services[index];
         if ((start & service->bit) != 0U && (s_supervisor.status.active & service->provider) == service->provider)
         {
             Supervisor_NewStep(service, SUPERVISOR_START);
@@ -317,38 +558,102 @@ static void Supervisor_Plan(void)
     if (stop != 0U || start != 0U)
         Supervisor_Fail(SYS_ERR_INVALID_STATE);
     else
+    {
         s_supervisor.status.planning = false;
+        if (s_supervisor.network_phase == SUPERVISOR_NETWORK_STOPPING &&
+            !s_supervisor.status.network_config.instance_owned &&
+            (current & APP_V3_PIPE_NETWORK) == 0U)
+        {
+            //取消发生在网络实例建立前时，无需伪造一次STOP终结
+            s_supervisor.network_phase = SUPERVISOR_NETWORK_IDLE;
+            s_supervisor.network_stop_requested = false;
+            s_supervisor.session_valid = false;
+            s_supervisor.status.network_config.pending_valid = false;
+            if (s_supervisor.status.network_config.result == SYS_ERR_BUSY)
+                s_supervisor.status.network_config.result = SYS_OK;
+        }
+    }
 }
 
-//由Control提交目标活动集合，随后查询实际完成状态
+//只检查只读配置，不改Camera格式，不触发硬件或网络初始化
+static SysResult_t Supervisor_NetworkConfigValid(const NetworkServiceConfig_t *config)
+{
+    const AppV3Context_t *context;
+    SysResult_t result = NetworkService_ValidateConfig(config);
+
+    if (result != SYS_OK)
+        return result;
+    //业务只接受明确的Static或DHCP，不与底层回退定时器竞争就绪截止
+    if (config->address_mode != ETH_ADDRESS_STATIC && config->address_mode != ETH_ADDRESS_DHCP)
+        return SYS_ERR_NOT_SUPPORTED;
+    if (config->service_mode != NETWORK_SERVICE_MODE_HTTP &&
+        config->service_mode != NETWORK_SERVICE_MODE_UDP_VIDEO)
+        return SYS_ERR_NOT_SUPPORTED;
+    context = AppV3_GetContext();
+    if (context == NULL || context->video == NULL || context->video->camera.format != CAMERA_PIXEL_FORMAT_JPEG)
+        return SYS_ERR_NOT_SUPPORTED;
+    return SYS_OK;
+}
+
+//Set保留既有组件语义；网络必须先有显式、有效的期望配置
 SysResult_t AppV3Supervisor_Set(uint32_t components, uint32_t file_number)
 {
-    uint32_t i, supported = 0U, desired = components;
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
+    uint32_t index, supported = 0U, desired = Supervisor_Expand(components);
     SysResult_t result;
 
     if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
         return SYS_ERR_INVALID_STATE;
-
-    //逐项展开当前固定依赖，未接入的设备位始终拒绝。
-    for (i = 0U; i < SUPERVISOR_SERVICES; ++i)
-    {
-        supported |= s_supervisor_services[i].bit;
-        if ((components & s_supervisor_services[i].bit) != 0U)
-            desired |= s_supervisor_services[i].provider;
-    }
+    for (index = 0U; index < SUPERVISOR_SERVICES; ++index)
+        supported |= s_supervisor_services[index].bit;
     if ((components & ~supported) != 0U)
         return SYS_ERR_NOT_SUPPORTED;
+    if ((components & APP_V3_PIPE_NETWORK) != 0U)
+    {
+        if (!network->desired_valid)
+            return SYS_ERR_INVALID_STATE;
+        result = Supervisor_NetworkConfigValid(&network->desired_config);
+        if (result != SYS_OK)
+            return result;
+        if (network->active_valid && memcmp(&network->desired_config, &network->active_config,
+            sizeof(network->desired_config)) != 0)
+            return SYS_ERR_INVALID_STATE;
+    }
     if ((desired & s_supervisor.status.uncertain) != 0U)
         return SYS_ERR_INVALID_STATE;
     if ((desired & APP_V3_PIPE_RECORD & ~s_supervisor.status.active) != 0U && file_number == 0U)
         return SYS_ERR_INVALID_ARG;
-    result = Supervisor_Begin();
+    if (s_supervisor.pending != NULL &&
+        s_supervisor.pending->service == RUNTIME_TARGET_NETWORK &&
+        s_supervisor.operation == SUPERVISOR_QUERY &&
+        s_supervisor.network_phase == SUPERVISOR_NETWORK_IDLE && !s_supervisor.status.planning)
+        result = AppV3_BusinessReady() ? SYS_OK : SYS_ERR_INVALID_STATE;
+    else
+        result = Supervisor_Begin();
     if (result != SYS_OK)
         return result;
 
+    s_supervisor.requested = components;
     s_supervisor.desired = desired;
     s_supervisor.file_number = file_number;
-    //若仍有未证明退出的服务，清理计划保留旧首错。
+    network->desired_running = (components & APP_V3_PIPE_NETWORK) != 0U;
+    if (!network->desired_running)
+    {
+        s_supervisor.network_restart = false;
+        if (network->instance_owned || (s_supervisor.status.uncertain & APP_V3_PIPE_NETWORK) != 0U)
+        {
+            network->requested_operation = NETWORK_SERVICE_STOP;
+            network->result = SYS_ERR_BUSY;
+            s_supervisor.network_stop_requested = true;
+            s_supervisor.network_phase = SUPERVISOR_NETWORK_STOPPING;
+        }
+    }
+    else if (!network->instance_owned)
+    {
+        network->requested_operation = NETWORK_SERVICE_START;
+        network->result = SYS_ERR_BUSY;
+        s_supervisor.network_stop_requested = false;
+    }
     if (s_supervisor.status.uncertain == 0U)
         s_supervisor.status.first_fault = SYS_OK;
     s_supervisor.status.timed_out = false;
@@ -356,10 +661,9 @@ SysResult_t AppV3Supervisor_Set(uint32_t components, uint32_t file_number)
     return SYS_OK;
 }
 
-//提交单组件查询或恢复并沿用既有协调约束
 static SysResult_t Supervisor_Single(uint32_t component, SupervisorOperation_t operation)
 {
-    uint32_t i;
+    uint32_t index;
     SysResult_t result;
 
     if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
@@ -368,34 +672,34 @@ static SysResult_t Supervisor_Single(uint32_t component, SupervisorOperation_t o
         ((s_supervisor.status.uncertain & component) == 0U ||
          ((s_supervisor.status.active | s_supervisor.status.uncertain) & Supervisor_Dependents(component)) != 0U))
         return SYS_ERR_INVALID_STATE;
-    for (i = 0U; i < SUPERVISOR_SERVICES; ++i)
+    for (index = 0U; index < SUPERVISOR_SERVICES; ++index)
     {
-        if (s_supervisor_services[i].bit != component)
+        if (s_supervisor_services[index].bit != component)
             continue;
         result = Supervisor_Begin();
         if (result != SYS_OK)
             return result;
         if (s_supervisor_id == UINT32_MAX)
             return SYS_ERR_NO_RESOURCE;
-        Supervisor_NewStep(&s_supervisor_services[i], operation);
+        Supervisor_NewStep(&s_supervisor_services[index], operation);
         return SYS_OK;
     }
     return SYS_ERR_NOT_SUPPORTED;
 }
 
-//由Control请求现有的显式恢复契约
 SysResult_t AppV3Supervisor_Recover(uint32_t component)
 {
+    //Network恢复仍需显式Restart，通用Recover只请求完整停止并撤销恢复意图
+    if (component == APP_V3_PIPE_NETWORK)
+        return AppV3Supervisor_StopNetwork();
     return Supervisor_Single(component, SUPERVISOR_RECOVER);
 }
 
-//由Control请求刷新指定组件的真实状态
 SysResult_t AppV3Supervisor_Query(uint32_t component)
 {
     return Supervisor_Single(component, SUPERVISOR_QUERY);
 }
 
-//复制监督器当前只读状态，供协调调用者查询
 SysResult_t AppV3Supervisor_Read(AppV3SupervisorStatus_t *status)
 {
     if (status == NULL)
@@ -406,7 +710,103 @@ SysResult_t AppV3Supervisor_Read(AppV3SupervisorStatus_t *status)
     return SYS_OK;
 }
 
-//将计划步骤交给目标服务的命令邮箱
+SysResult_t AppV3Supervisor_ConfigureNetwork(NetworkServiceConfig_t config)
+{
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
+    SysResult_t result;
+
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL) || !AppV3_BusinessReady())
+        return SYS_ERR_INVALID_STATE;
+    result = Supervisor_NetworkConfigValid(&config);
+    if (result != SYS_OK)
+        return result;
+    if (s_supervisor.pending != NULL || s_supervisor.status.planning)
+        return SYS_ERR_BUSY;
+    if (network->desired_revision == UINT32_MAX)
+        return SYS_ERR_NO_RESOURCE;
+    network->desired_config = config;
+    ++network->desired_revision;
+    network->desired_valid = true;
+    return SYS_OK;
+}
+
+SysResult_t AppV3Supervisor_StartNetwork(void)
+{
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
+
+    SysResult_t result;
+
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
+        return SYS_ERR_INVALID_STATE;
+    if (network->instance_owned && (!network->ready || !network->active_valid))
+        return SYS_ERR_INVALID_STATE;
+    result = AppV3Supervisor_Set(s_supervisor.requested | APP_V3_PIPE_NETWORK, s_supervisor.file_number);
+    if (result == SYS_OK)
+        network->requested_operation = NETWORK_SERVICE_START;
+    return result;
+}
+
+SysResult_t AppV3Supervisor_StopNetwork(void)
+{
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
+    SysResult_t result;
+
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL) || !AppV3_BusinessReady())
+        return SYS_ERR_INVALID_STATE;
+    //STOP可以加入本监督器正在推进的计划，但不能覆盖真实在途身份
+    if (s_supervisor.pending == NULL && !s_supervisor.status.planning)
+    {
+        result = Supervisor_Begin();
+        if (result != SYS_OK)
+            return result;
+    }
+    network->requested_operation = NETWORK_SERVICE_STOP;
+    network->result = SYS_ERR_BUSY;
+    Supervisor_NetworkRollback(SYS_OK);
+    return SYS_OK;
+}
+
+SysResult_t AppV3Supervisor_RestartNetwork(void)
+{
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
+    SysResult_t result;
+
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
+        return SYS_ERR_INVALID_STATE;
+    if (!network->desired_valid)
+        return SYS_ERR_INVALID_STATE;
+    result = Supervisor_NetworkConfigValid(&network->desired_config);
+    if (result != SYS_OK)
+        return result;
+    if ((s_supervisor.status.uncertain & APP_V3_PIPE_CAMERA) != 0U)
+        return SYS_ERR_INVALID_STATE;
+    result = Supervisor_Begin();
+    if (result != SYS_OK)
+        return result;
+    s_supervisor.requested |= APP_V3_PIPE_NETWORK;
+    s_supervisor.desired = Supervisor_Expand(s_supervisor.requested);
+    s_supervisor.network_restart = true;
+    s_supervisor.network_stop_requested = false;
+    network->desired_running = true;
+    network->requested_operation = NETWORK_SERVICE_RESTART;
+    network->result = SYS_ERR_BUSY;
+    if (s_supervisor.status.uncertain == 0U)
+        s_supervisor.status.first_fault = SYS_OK;
+    s_supervisor.status.timed_out = false;
+    s_supervisor.status.planning = true;
+    return SYS_OK;
+}
+
+SysResult_t AppV3Supervisor_ReadNetwork(AppV3SupervisorNetworkStatus_t *status)
+{
+    if (status == NULL)
+        return SYS_ERR_INVALID_ARG;
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
+        return SYS_ERR_INVALID_STATE;
+    *status = s_supervisor.status.network_config;
+    return SYS_OK;
+}
+
 static SysResult_t Supervisor_Submit(void)
 {
     const SupervisorService_t *service = s_supervisor.pending;
@@ -421,32 +821,41 @@ static SysResult_t Supervisor_Submit(void)
             return UsbService_Request(id, (UsbServiceOperation_t)operation, 0U);
         case RUNTIME_TARGET_STORAGE:
             return StorageService_Request(id, (StorageServiceOperation_t)operation, s_supervisor.file_number);
+        case RUNTIME_TARGET_NETWORK:
+            if (operation == NETWORK_SERVICE_START || operation == NETWORK_SERVICE_RESTART)
+                return NetworkService_RequestConfig(id, (NetworkServiceOperation_t)operation,
+                    s_supervisor.status.network_config.pending_config);
+            return NetworkService_Request(id, (NetworkServiceOperation_t)operation, 0U);
         default:
             return SYS_ERR_NOT_SUPPORTED;
     }
 }
 
-//由Control按依赖顺序推进业务计划和等待结果
 void AppV3Supervisor_Poll(void)
 {
+    AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
     SysResult_t result;
+    TickType_t now;
 
     if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
         return;
-    if (s_supervisor.pending == NULL && s_supervisor.status.planning)
-        Supervisor_Plan();
-    if (s_supervisor.pending == NULL)
-        return;
-
-    //超时保留已到达Service队列的命令，停止后续调度并等待匹配的迟到结果。
-    if (xTaskGetTickCount() - s_supervisor.started >= pdMS_TO_TICKS(SUPERVISOR_TIMEOUT_MS))
+    now = xTaskGetTickCount();
+    if (Supervisor_DeadlineExpired(now))
     {
-        s_supervisor.status.timed_out = true;
-        Supervisor_Fail(SYS_ERR_TIMEOUT);
-        if (!s_supervisor.submitted)
+        Supervisor_Timeout();
+        if (s_supervisor.pending != NULL && !s_supervisor.submitted)
             Supervisor_ClearPending();
         return;
     }
+    if (s_supervisor.pending == NULL && s_supervisor.status.planning)
+        Supervisor_Plan();
+    //运行期查询也走真实邮箱结果，不跨任务读取调试镜像
+    if (s_supervisor.pending == NULL && !s_supervisor.status.planning &&
+        network->desired_running && s_supervisor.session_valid &&
+        (TickType_t)(now - s_supervisor.network_observed) >= pdMS_TO_TICKS(SUPERVISOR_NETWORK_QUERY_MS))
+        Supervisor_NewStep(Supervisor_NetworkService(), SUPERVISOR_QUERY);
+    if (s_supervisor.pending == NULL)
+        return;
     if (s_supervisor.submitted)
         return;
     result = Supervisor_Submit();
@@ -455,6 +864,9 @@ void AppV3Supervisor_Poll(void)
     else if (result != SYS_ERR_BUSY && result != SYS_ERR_NO_RESOURCE)
     {
         Supervisor_Fail(result);
+        if (s_supervisor.pending->service == RUNTIME_TARGET_NETWORK ||
+            (s_supervisor.requested & APP_V3_PIPE_NETWORK) != 0U)
+            Supervisor_NetworkRollback(result);
         Supervisor_ClearPending();
     }
 }

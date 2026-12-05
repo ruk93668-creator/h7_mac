@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "eth_memory.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -185,6 +186,14 @@ Error_Handler();
 		while(1);
 		/*  System Fault Policy */
 	}	
+#ifdef ETH_NETWORK_SERVICE
+    //Framework完成SDMMC非缓存窗口配置后，才在网络配置下开启DCache
+    //相机、IPC和Ethernet DMA仍由各自MPU窗口约束，CPU私有区可缓存
+    __DSB();
+    SCB_EnableDCache();
+    __DSB();
+    __ISB();
+#endif
   /* USER CODE END SysInit */
 
   /* Initialize all configured peripherals */
@@ -313,6 +322,8 @@ static void MPU_Config(void)
   MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE; 
   
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
+  //先建立Ethernet DMA窗口；正式网络配置还会建立CPU和JPEG缓存窗口
+  eth_memory_configure();
   /* Enables the MPU */
   HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
 

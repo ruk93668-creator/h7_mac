@@ -11,6 +11,7 @@ typedef enum
     RUNTIME_TARGET_CONTROL,
     RUNTIME_TARGET_IPC,
     RUNTIME_TARGET_STORAGE,
+    RUNTIME_TARGET_NETWORK, //唯一lwIP执行任务，追加身份不改变旧任务编号
     RUNTIME_TARGET_COUNT
 } RuntimeEventTarget_t;
 

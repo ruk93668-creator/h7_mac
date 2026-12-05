@@ -23,7 +23,7 @@ SysResult_t AppV3_GetStartupQueue(AppV3Queue_t *queue);
 //验证打开的Record确实属于Registry中的固定服务实例
 bool AppV3_IsServiceInstance(RuntimeEventTarget_t owner, const AppV3ServiceInstance_t *instance);
 
-//启动聚合成功后，三个私有队列才共同对外接收请求
+//启动聚合成功后，各服务邮箱才共同对外接收请求
 bool AppV3_BusinessReady(void);
 
 #endif
