@@ -63,7 +63,8 @@ def compile_formal(out,core,mode,keep_both=True):
  write(out/'result.json',row);print(json.dumps({k:row[k] for k in ('status','native_exit','errors','warnings','size','source_stable')}) ,flush=True);return row
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--section',choices=('formal','independent','host','mainline'),required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--case');args=p.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+ global DEPS
+ p=argparse.ArgumentParser();p.add_argument('--section',choices=('formal','independent','host','mainline'),required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--case');p.add_argument('--deps',type=pathlib.Path,default=pathlib.Path(os.environ.get('M1_PYTHON_DEPS',DEPS)));args=p.parse_args();DEPS=str(args.deps.resolve());out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
  before=source_manifest();report={'source_commit':git('rev-parse','HEAD').decode().strip(),'source_sha256':before,'section':args.section,'results':{},'hardware':'NOT_RUN'};env=native_env(out)
  # Preserve tracked historical reports that old runners regenerate.
  reports={n:(ROOT/n).read_bytes() for n in before if n.startswith('Tests/') and pathlib.Path(n).suffix in ('.json','.md')}

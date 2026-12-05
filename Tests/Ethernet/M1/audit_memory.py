@@ -42,6 +42,7 @@ NETWORK_OBJECT = re.compile(
     r"\b(?:network_service|network_frames|eth_(?:phy|dma|memory|mac|board_stm32h747|"
     r"netif|network|udp|udp_tx|tcp|transport|lwip_time|lwip_assert|execution|http|mjpeg|jpeg_copy|udp_video))\.o\b"
 )
+GENERATED_BATCH = re.compile(r"MDK-ARM/h7_mac_CM[47]\.BAT", re.I)
 REGION = re.compile(
     r"Execution Region (\S+) \(Exec base: (0x[0-9a-f]+), Load base: (0x[0-9a-f]+), "
     r"Size: (0x[0-9a-f]+), Max: (0x[0-9a-f]+), ([^\r\n]+)\)", re.I
@@ -267,7 +268,7 @@ def audit_sources() -> dict:
 
 
 def production_manifest_check(manifest: dict, reference: str) -> dict:
-    names=sorted(n for n in manifest if n.startswith(("CM7/","CM4/","Common/","Platform/","Board/","Drivers/","Middlewares/","ThirdParty/","MDK-ARM/")))
+    names=sorted(n for n in manifest if n.startswith(("CM7/","CM4/","Common/","Platform/","Board/","Drivers/","Middlewares/","ThirdParty/","MDK-ARM/")) and not GENERATED_BATCH.fullmatch(n))
     requests="".join(reference+":"+name+"\n" for name in names).encode("utf-8")
     output=subprocess.check_output(["git","cat-file","--batch"],input=requests,cwd=ROOT)
     offset=0; changed=[]
@@ -295,7 +296,7 @@ def source_delta_proof(before: dict, command: dict) -> dict:
     changes=[]
     for name in sorted(set(before)|set(after)):
         if before.get(name)!=after.get(name):
-            generated=re.fullmatch(r"MDK-ARM/h7_mac_CM[47]\.BAT",name,re.I) is not None
+            generated=GENERATED_BATCH.fullmatch(name) is not None
             changes.append({"path":name,"before_sha256":before.get(name),"after_sha256":after.get(name),"allowed_generated_batch_output":generated})
     return {"clone":str(clone),"before_files":len(before),"after_files":len(after),"changes":changes,
             "only_generated_batch_outputs":bool(changes) and all(c["allowed_generated_batch_output"] for c in changes),
@@ -451,7 +452,7 @@ def write_markdown(path: Path, report: dict, json_path: Path) -> None:
         for name,row in report[key].items():
             for ext,artifact in row.get("artifact_proof",{}).items():
                 lines.append(f"| {label}/{name} | {ext} | `{artifact['sha256']}` |")
-    lines.extend(["", "## 重跑与未验证事项", "", "解析器正反向自测：`python -B Tests/Ethernet/M1/audit_memory.py --self-test`，32次断言。",
+    lines.extend(["", "## 重跑与未验证事项", "", "解析器正反向自测：`python -B Tests/Ethernet/M1/audit_memory.py --self-test`，37次断言。",
         "", "复跑须指定新的JSON输出路径以保留旧失败记录：", "", "```powershell",
         "python -B Tests/Ethernet/M1/audit_memory.py `",
         f"  --candidate-root \"{report['candidate_root']}\" `",
@@ -500,6 +501,10 @@ def self_test() -> int:
         check(NETWORK_OBJECT.search(obj) is not None)
     for obj in ("bsp_dcmi.o","bsp_sdmmc_memory.o","usb_device.o"):
         check(NETWORK_OBJECT.search(obj) is None)
+    for name in ("MDK-ARM/h7_mac_CM7.BAT","MDK-ARM/h7_mac_CM4.bat"):
+        check(GENERATED_BATCH.fullmatch(name) is not None)
+    for name in ("MDK-ARM/custom.BAT","CM7/h7_mac_CM7.BAT","CM7/Core/Src/main.c"):
+        check(GENERATED_BATCH.fullmatch(name) is None)
     check(stripped_function("void f(void){ /*x*/ a(); //y\n}","f")=="{a();}")
     check(stripped_function("void f(void); void f(void) { if(a) {b();} }","f")=="{if(a){b();}}")
     try:parse_map(sample+sample);check(False)

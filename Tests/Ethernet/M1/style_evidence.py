@@ -4,6 +4,7 @@ import hashlib
 import json
 import pathlib
 import subprocess
+import xml.etree.ElementTree as ET
 
 import c_source_model
 import flash_image_model
@@ -64,10 +65,35 @@ def prepare(destination, output):
 
 
 def compare(before, after, output):
+    style_path = ROOT / 'Docs/Ethernet/Integration/M1_Evidence/STYLE_NORMALIZATION.json'
+    style = [row for row in json.loads(style_path.read_text(encoding='utf-8'))['files'] if row['changed']]
+    records = [json.loads((directory / 'result.json').read_text(encoding='utf-8'))
+        for directory in (before, after)]
+    inputs = [record['source_sha256'] for record in records]
+    if set(inputs[0]) != set(inputs[1]):
+        raise ValueError('Style builds do not have the same frozen input set')
+    expected = {row['path'] for row in style}
+    differences = {name for name in inputs[0] if inputs[0][name] != inputs[1][name]}
+    if differences != expected:
+        raise ValueError('Style input differences extend beyond the exact reviewed 17 files')
+    for row in style:
+        if inputs[0][row['path']] != row['before_sha256'] or inputs[1][row['path']] != row['after_sha256']:
+            raise ValueError('Style build input hash mismatch: ' + row['path'])
+    projects = []
+    for directory in (before, after):
+        project = ET.fromstring((directory / 'generated.uvprojx').read_bytes())
+        for target in project.findall('Targets/Target'):
+            common = target.find('TargetOption/TargetCommonOption')
+            for name in ('OutputDirectory', 'ListingPath'):
+                # Output paths differ; all build settings, macros and source groups must match.
+                if target.findtext('TargetName') == 'h7_mac_CM7':
+                    common.find(name).text = 'STYLE_COMPARISON_OUTPUT'
+        projects.append(ET.tostring(project))
+    if projects[0] != projects[1]:
+        raise ValueError('Style generated projects differ beyond the output directories')
     rows = []
-    for label, directory in [('before', before), ('after', after)]:
-        record = json.loads((directory / 'result.json').read_text(encoding='utf-8'))
-        if record['status'] != 'PASS' or record['errors'] or record['warnings']:
+    for (label, directory), record in zip([('before', before), ('after', after)], records):
+        if record['status'] != 'PASS' or record['errors'] or record['warnings'] or not record['source_stable']:
             raise ValueError(label + ' build is not a verified 0E/0W PASS')
         images = {}
         metadata = {}
@@ -81,11 +107,18 @@ def compare(before, after, output):
         if not within['equal']:
             raise ValueError(label + ' AXF and HEX disagree')
         rows.append({'label': label, 'image': images['hex'], 'metadata': metadata,
+            'result_json_sha256': sha((directory / 'result.json').read_bytes()),
+            'command_json_sha256': sha((directory / 'command.json').read_bytes()),
+            'generated_project_sha256': sha((directory / 'generated.uvprojx').read_bytes()),
             'axf_equals_hex': within, 'summary': flash_image_model.image_summary(images['hex'])})
     difference = flash_image_model.compare_images(rows[0]['image'], rows[1]['image'])
     for row in rows:
         del row['image']
     write(output, {'status': 'PASS' if difference['equal'] else 'FAIL',
+        'input_binding': {'status': 'PASS', 'input_files': len(inputs[0]),
+            'only_expected_input_differences': sorted(differences),
+            'style_manifest_sha256': sha(style_path.read_bytes()),
+            'all_before_and_after_hashes_match': True, 'normalized_build_settings_equal': True},
         'comparison': difference, 'variants': rows, 'hardware': 'NOT_RUN'})
     return not difference['equal']
 
