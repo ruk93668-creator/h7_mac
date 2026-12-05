@@ -1,0 +1,16 @@
+{
+  "before_sha256": "436e70e8ab2fd3ee6c4f580627b81596ee60680a71a3558c563479db339ff3f0",
+  "after_sha256": "6a352ae0b743b806c4631d9e0edcc90246ca91540d1d06882a85ec07524989cd",
+  "changes": [
+    {
+      "target": "h7_mac_CM4",
+      "group": "AfterMake",
+      "field": "RunUserProg2",
+      "command": "",
+      "before": "1",
+      "after": "0",
+      "reason": "Enabled empty command is not an effective product setting; prevent failed-to-execute blank hook"
+    }
+  ],
+  "compiled_source_macro_link_configuration_unchanged": true
+}

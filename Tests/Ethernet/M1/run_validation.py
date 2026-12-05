@@ -36,6 +36,7 @@ def compile_formal(out,core,mode,keep_both=True):
   d=t.find('TargetOption/TargetArmAds/Cads/VariousControls/Define');assert 'APP_VIDEO_MJPEG_MODE=1' in d.text;d.text=d.text.replace('APP_VIDEO_MJPEG_MODE=1','APP_VIDEO_MJPEG_MODE='+str(mode))
  project=ROOT/'MDK-ARM'/('_m1_'+out.name+'.uvprojx');assert not project.exists();ET.ElementTree(tree).write(project,encoding='utf-8',xml_declaration=True)
  rte={p:p.read_bytes() for p in (ROOT/'MDK-ARM/RTE').rglob('RTE_Components.h')}
+ batch=ROOT/'MDK-ARM'/(core+'.BAT');batch_before=batch.read_bytes() if batch.exists() else None
  before=source_manifest();command=[str(UV4),'-j0','-r',str(project),'-t',core,'-o',str(out/'build.log')]
  write(out/'command.json',{'argv':command,'cwd':str(project.parent),'two_original_targets_preserved':keep_both,'selected_target':core,'raw_mode':mode,'disabled_external_hooks':changed,'original_project_sha256':sha(original),'generated_project_sha256':sha(project),'hardware':'NOT_RUN'})
  startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
@@ -44,6 +45,10 @@ def compile_formal(out,core,mode,keep_both=True):
  finally:
   for p,b in rte.items():
    if p.read_bytes()!=b:p.write_bytes(b)
+  if batch.exists():
+   (out/'compiler_commands.BAT').write_bytes(batch.read_bytes())
+   if batch_before is None:batch.unlink()
+   else:batch.write_bytes(batch_before)
  text=(out/'build.log').read_text(errors='replace') if (out/'build.log').exists() else ''
  diag=re.findall(r'(\d+) Error\(s\), (\d+) Warning\(s\)',text);size=re.findall(r'Program Size: Code=(\d+) RO-data=(\d+) RW-data=(\d+) ZI-data=(\d+)',text)
  artifacts={}
@@ -51,8 +56,10 @@ def compile_formal(out,core,mode,keep_both=True):
   p=out/(name+'.'+ext);artifacts[ext]={'path':str(p),'exists':p.exists(),'fresh':p.exists() and p.stat().st_mtime>=start-1,'sha256':sha(p) if p.exists() else None}
  # Generated project is a reviewable build input; keep it outside tracked product tree.
  (out/'generated.uvprojx').write_bytes(project.read_bytes());project.unlink()
- stable=before==source_manifest();ok=r.returncode==0 and diag and diag[-1]==('0','0') and all(a['fresh'] for a in artifacts.values()) and stable
- row={'status':'PASS' if ok else 'FAIL','native_exit':r.returncode,'errors':int(diag[-1][0]) if diag else None,'warnings':int(diag[-1][1]) if diag else None,'size':dict(zip(('code','ro','rw','zi'),map(int,size[-1]))) if size else None,'artifacts':artifacts,'source_stable':stable,'source_sha256':before,'two_targets_preserved':keep_both,'hardware':'NOT_RUN'}
+ after=source_manifest();stable=all(after.get(n)==h for n,h in before.items())
+ generated={n:h for n,h in after.items() if n not in before}
+ ok=r.returncode==0 and diag and diag[-1]==('0','0') and all(a['fresh'] for a in artifacts.values()) and stable
+ row={'status':'PASS' if ok else 'FAIL','native_exit':r.returncode,'errors':int(diag[-1][0]) if diag else None,'warnings':int(diag[-1][1]) if diag else None,'size':dict(zip(('code','ro','rw','zi'),map(int,size[-1]))) if size else None,'artifacts':artifacts,'source_stable':stable,'source_integrity_definition':'All frozen pre-run input bytes unchanged; new generated files recorded separately','generated_paths':generated,'changed_inputs':[n for n,h in before.items() if after.get(n)!=h],'source_sha256':before,'two_targets_preserved':keep_both,'hardware':'NOT_RUN'}
  write(out/'result.json',row);print(json.dumps({k:row[k] for k in ('status','native_exit','errors','warnings','size','source_stable')}) ,flush=True);return row
 
 def main():
@@ -97,8 +104,10 @@ def main():
     if target.exists():p=out/'generated_historical_reports'/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(target.read_bytes())
     target.write_bytes(data);generated.append(name)
   report['historical_reports_restored']=generated
- after=source_manifest();report['source_stable']=before==after
- report['changed_inputs']=[n for n in sorted(set(before)|set(after)) if before.get(n)!=after.get(n)]
+ after=source_manifest();report['source_stable']=all(after.get(n)==h for n,h in before.items())
+ report['source_integrity_definition']='All frozen pre-run input bytes unchanged; new generated files recorded separately'
+ report['changed_inputs']=[n for n,h in before.items() if after.get(n)!=h]
+ report['generated_paths']={n:h for n,h in after.items() if n not in before}
  report['status']='PASS' if report['results'] and report['source_stable'] and all(r['status']=='PASS' for r in report['results'].values()) else 'FAIL'
  write(out/'results.json',report);return 0 if report['status']=='PASS' else 1
 if __name__=='__main__':raise SystemExit(main())
