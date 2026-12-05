@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "native_exit": 0,
+  "diagnostics": [
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "size": {
+    "code": 220794,
+    "ro": 6262,
+    "rw": 1692,
+    "zi": 238344
+  },
+  "artifacts": {
+    "axf": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\h7_h3_v3_cm7.axf",
+      "exists": true,
+      "fresh": true,
+      "sha256": "5b99ee7b1a850721ec236978236117f615cc9a8e7370e4d1cb36abb11458319c"
+    },
+    "hex": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\h7_h3_v3_cm7.hex",
+      "exists": true,
+      "fresh": true,
+      "sha256": "b960ebb68064cbd772621a6e4e48abb7d7212d520bc453a6a5f9a32df94fa2d8"
+    },
+    "map": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\h7_h3_v3_cm7.map",
+      "exists": true,
+      "fresh": true,
+      "sha256": "0de7bce5f7740c956f4dbb342568d8b7d1491d2822b86b9906eeeef918942402"
+    }
+  },
+  "product_changed": [],
+  "snapshot_rte_changed": [],
+  "build_log_sha256": "29051a6fb6f2b2f45960e65b6afe7916b6ae52c5584994f99a3f7c549b55fcd7",
+  "hardware": "NOT_RUN"
+}

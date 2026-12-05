@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "checks": {
+    "v3": true,
+    "supervisor": true,
+    "host": true,
+    "build_result": true,
+    "image_audit": true,
+    "callchain_audit": true,
+    "callchain_parser_tests": true,
+    "host_source_hashes": true,
+    "host_archive_file_hashes": true,
+    "regression_archive_hashes": true,
+    "all_python_ast": true,
+    "production_diff_empty": true,
+    "user_rte_preserved": true,
+    "authored_whitespace_check": true
+  },
+  "details": {
+    "v3": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_main_integration_m1_20261205\\output\\h3_regression_20261205_10_final\\results.json",
+      "sha256": "f1819e414ba6ab15a976f8a0108154edd9673e2fe145fd219d75a812637d636f",
+      "runs": 32,
+      "assertions": 1166
+    },
+    "supervisor": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_main_integration_m1_20261205\\output\\h3_supervisor_regression_20261205_02\\results.json",
+      "sha256": "509875a485e2e34c69c208ec949e1cf4f86b98d964affcedc9e0c3bc5616a9cf",
+      "runs": 52,
+      "assertions": 1172
+    },
+    "host": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\main_h3_host_offline_20261205_12\\HOST_OFFLINE_TESTS.json",
+      "sha256": "82f8c2dfad98105e0eb72e3ac480edf20d0214391dd4d5bca06683c29448a67f",
+      "runs": 32,
+      "assertions": 162
+    },
+    "build_result": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\build_result.json",
+      "sha256": "96b043856ce7c0b66fff3a45083053cd4f819015756cac5b0480dad84b51155d"
+    },
+    "image_audit": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\image_audit.json",
+      "sha256": "38f657b13db64c83830e160df4e4c07337a66c2e19636c38537853e0107ef724"
+    },
+    "callchain_audit": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\callchain_audit.json",
+      "sha256": "112eb8b90ef29c123fda1383db110055c0b75c0c9c01b97e1cbb7f07d0b83c8a"
+    },
+    "callchain_parser_tests": {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\callchain_parser_tests.json",
+      "sha256": "e2fcb6083ab17890ee90d43f01450d3151ccae3230f1e64b628e50f2e745432e"
+    },
+    "host_archived_original_text_files": 1128
+  },
+  "hardware": "NOT_RUN",
+  "production_baseline": "50ed5bcdcd4e680ad551d7a8975dda7771dd9d07",
+  "user_rte_sha256": "270b61dded9e5eeb243f633224ced83b1c81bc11f38abf5bc68e9d03d072ba8d",
+  "whitespace_check_scope": "25 authored C/H/Python/Markdown files; git -c core.whitespace=cr-at-eol diff --cached --check. Original archived console/build JSON/text excluded: preserve exact CRLF/trailing bytes and original SHA.",
+  "internal_read_only_review": "PASS; image/callchain and Host reviewed by separate task agents",
+  "external_hardware_review": "NOT_RUN"
+}

@@ -1,0 +1,352 @@
+{
+  "final_run": "h3_regression_20261205_10_final",
+  "hardware_verified": false,
+  "archive_preserves_original_bytes": true,
+  "excluded": [
+    "object files",
+    "AXF binaries",
+    "scatter build products"
+  ],
+  "runs": [
+    {
+      "run": "h3_regression_20261205_01",
+      "status": "PASS",
+      "runs": 1,
+      "passed": 1,
+      "source_tree_stable": true,
+      "files": [
+        {
+          "path": "h3_regression_20261205_01/commands.json",
+          "bytes": 253794,
+          "sha256": "15ca91b401232c63710a3faed10fb86b6b6eb6bb20b7e17f48d3cc3d5e87fec2"
+        },
+        {
+          "path": "h3_regression_20261205_01/partial_results.json",
+          "bytes": 475,
+          "sha256": "4a9be05804b5444fedcca7ae8315c2e09cef579e4254b1aa2e858164f60eac60"
+        },
+        {
+          "path": "h3_regression_20261205_01/results.json",
+          "bytes": 822,
+          "sha256": "5d27aafa28bf38793852407c62c103a7d2ef54208c5fefe425a25d5a07e3e286"
+        },
+        {
+          "path": "h3_regression_20261205_01/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "ab9394ff0ed88fe3efff970a95a630d3e517159a5f0d1b027ade11a85f7dba73"
+        },
+        {
+          "path": "h3_regression_20261205_01/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "ab9394ff0ed88fe3efff970a95a630d3e517159a5f0d1b027ade11a85f7dba73"
+        }
+      ]
+    },
+    {
+      "run": "h3_regression_20261205_02",
+      "status": "FAIL",
+      "runs": 12,
+      "passed": 5,
+      "source_tree_stable": true,
+      "files": [
+        {
+          "path": "h3_regression_20261205_02/commands.json",
+          "bytes": 253794,
+          "sha256": "45d0ccbb3af63808c4217bd409a28dbe54414a376e13c91b4446852a2f12f94c"
+        },
+        {
+          "path": "h3_regression_20261205_02/partial_results.json",
+          "bytes": 5787,
+          "sha256": "27ed5da8b7d191bce1cb854d23259b322c1c52b92ad941d43dc29d165e8d3f6c"
+        },
+        {
+          "path": "h3_regression_20261205_02/results.json",
+          "bytes": 6928,
+          "sha256": "d410441ce696b6b7ebd87e0f3dc039197c68137cdb43b5af171a39711012a835"
+        },
+        {
+          "path": "h3_regression_20261205_02/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "ab9394ff0ed88fe3efff970a95a630d3e517159a5f0d1b027ade11a85f7dba73"
+        },
+        {
+          "path": "h3_regression_20261205_02/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "ab9394ff0ed88fe3efff970a95a630d3e517159a5f0d1b027ade11a85f7dba73"
+        }
+      ]
+    },
+    {
+      "run": "h3_regression_20261205_03",
+      "status": "FAIL",
+      "runs": 12,
+      "passed": 5,
+      "source_tree_stable": true,
+      "files": [
+        {
+          "path": "h3_regression_20261205_03/commands.json",
+          "bytes": 253794,
+          "sha256": "e20f98cba69372e805459d5d36c404830c8eecd6d140cc56f85189da20fb67f6"
+        },
+        {
+          "path": "h3_regression_20261205_03/partial_results.json",
+          "bytes": 5787,
+          "sha256": "bbeebbba721887ecf89da2a8a27ada5935d3750b6189de2768a4019c7a8eefa9"
+        },
+        {
+          "path": "h3_regression_20261205_03/results.json",
+          "bytes": 6928,
+          "sha256": "aca3531907e788f165a649fde02102a017b87a94d98cf3053dab4579f8d1c600"
+        },
+        {
+          "path": "h3_regression_20261205_03/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "640d3f9e7d48228f95e9b71843122d43df3a755d6ea01bc4151255ea37186ccb"
+        },
+        {
+          "path": "h3_regression_20261205_03/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "640d3f9e7d48228f95e9b71843122d43df3a755d6ea01bc4151255ea37186ccb"
+        }
+      ]
+    },
+    {
+      "run": "h3_regression_20261205_04",
+      "status": "FAIL",
+      "runs": 12,
+      "passed": 4,
+      "source_tree_stable": false,
+      "files": [
+        {
+          "path": "h3_regression_20261205_04/commands.json",
+          "bytes": 253794,
+          "sha256": "17c494bc01972dcdfea678fa525d673aa0f239b0c2bfcab360a1d4caff21725d"
+        },
+        {
+          "path": "h3_regression_20261205_04/partial_results.json",
+          "bytes": 5839,
+          "sha256": "3fea1ab58b3436cf5395c9789f538677f41c3935a1d227275706ae0419e8eca5"
+        },
+        {
+          "path": "h3_regression_20261205_04/results.json",
+          "bytes": 6981,
+          "sha256": "503f97a31a99c0996ee5fad564cccdd43f7a66b0cff80f413d371dcc6a80ee4e"
+        },
+        {
+          "path": "h3_regression_20261205_04/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "2c6555e33ff799f27930cc232371636b16e6c470461c7aa25653512529b5122d"
+        },
+        {
+          "path": "h3_regression_20261205_04/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "cea89e36d0e7a94c00381a8fc284445af35b8652f8e1b3bad1495fbeaa5d5ed3"
+        }
+      ]
+    },
+    {
+      "run": "h3_regression_20261205_05",
+      "status": "FAIL",
+      "runs": 12,
+      "passed": 11,
+      "source_tree_stable": true,
+      "files": [
+        {
+          "path": "h3_regression_20261205_05/commands.json",
+          "bytes": 253794,
+          "sha256": "82aed8e16ad69ba6027cb22d633cef612f58177b6ab33986f1032e514af1dbca"
+        },
+        {
+          "path": "h3_regression_20261205_05/partial_results.json",
+          "bytes": 5695,
+          "sha256": "0a8f22f23b2f1b7cace173268a1f7b80e62bd6aadbfc58589c698799bad333b1"
+        },
+        {
+          "path": "h3_regression_20261205_05/results.json",
+          "bytes": 6837,
+          "sha256": "16ac24b764dc0477acc273b152d49d1def019f74d9b9468dc51fcab6f2fecee2"
+        },
+        {
+          "path": "h3_regression_20261205_05/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "d4f7b219018c93cdba44930c99f0c2247a6a86766b12fc2290aa02c3df15e4ce"
+        },
+        {
+          "path": "h3_regression_20261205_05/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "d4f7b219018c93cdba44930c99f0c2247a6a86766b12fc2290aa02c3df15e4ce"
+        }
+      ]
+    },
+    {
+      "run": "h3_regression_20261205_06",
+      "status": "FAIL",
+      "runs": 14,
+      "passed": 13,
+      "source_tree_stable": true,
+      "files": [
+        {
+          "path": "h3_regression_20261205_06/commands.json",
+          "bytes": 253794,
+          "sha256": "8af8bcb236cd969dde266fb24616cc45abab311b38fc84dee9400780c1725f2b"
+        },
+        {
+          "path": "h3_regression_20261205_06/partial_results.json",
+          "bytes": 6670,
+          "sha256": "2deb280b63ba78188ae65976bc2130dab7a97ae542c8eb25c3bf949794759ba0"
+        },
+        {
+          "path": "h3_regression_20261205_06/results.json",
+          "bytes": 7956,
+          "sha256": "bf802ccba21ae2ca166472d5608ab7db31c93212e20e4400b730792d100d6d89"
+        },
+        {
+          "path": "h3_regression_20261205_06/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "34bb45d2bdda11abcee8542d05358b2d255395be31f602c53f7f69df87a76792"
+        },
+        {
+          "path": "h3_regression_20261205_06/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "34bb45d2bdda11abcee8542d05358b2d255395be31f602c53f7f69df87a76792"
+        }
+      ]
+    },
+    {
+      "run": "h3_regression_20261205_07",
+      "status": "FAIL",
+      "runs": 1,
+      "passed": 0,
+      "source_tree_stable": true,
+      "files": [
+        {
+          "path": "h3_regression_20261205_07/commands.json",
+          "bytes": 253794,
+          "sha256": "25fc48513eec7ee5af5eab1495552bee3f1938452d56a839b4ca0d6010551bb5"
+        },
+        {
+          "path": "h3_regression_20261205_07/partial_results.json",
+          "bytes": 505,
+          "sha256": "ba73b37139b2f7f928dca51d8567e5ff64f365f000d52fdbb0ad82cf4041e59b"
+        },
+        {
+          "path": "h3_regression_20261205_07/results.json",
+          "bytes": 852,
+          "sha256": "bdc66ccb6e87b667dbb0c62416ad519aa7d3cb51bad8c7d1766712522ee378f0"
+        },
+        {
+          "path": "h3_regression_20261205_07/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "def6e9c160194dc6a03a3697170f9a30a09b0ba2dac6cf7c9901dabf2c2a928e"
+        },
+        {
+          "path": "h3_regression_20261205_07/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "def6e9c160194dc6a03a3697170f9a30a09b0ba2dac6cf7c9901dabf2c2a928e"
+        }
+      ]
+    },
+    {
+      "run": "h3_regression_20261205_08",
+      "status": "PASS",
+      "runs": 1,
+      "passed": 1,
+      "source_tree_stable": true,
+      "files": [
+        {
+          "path": "h3_regression_20261205_08/commands.json",
+          "bytes": 253794,
+          "sha256": "4f1c1932ff46c58ab4d82e1586ffb9150a61080892b95b1d39f2d0961c7b3b13"
+        },
+        {
+          "path": "h3_regression_20261205_08/partial_results.json",
+          "bytes": 482,
+          "sha256": "3ff57b550e1a409b376da0b6166f3fdf48628deab0a4facb3d859c8d8c998aea"
+        },
+        {
+          "path": "h3_regression_20261205_08/results.json",
+          "bytes": 829,
+          "sha256": "2f42a2ebde3eb71ff650e5488d7aba475d05229d3a9cb43e77b7bc25f4d9364d"
+        },
+        {
+          "path": "h3_regression_20261205_08/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "b2729c5c71d80fad71730f8c907c438bcd0475a5778b174649fb18f7c8d44fd5"
+        },
+        {
+          "path": "h3_regression_20261205_08/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "b2729c5c71d80fad71730f8c907c438bcd0475a5778b174649fb18f7c8d44fd5"
+        }
+      ]
+    },
+    {
+      "run": "h3_regression_20261205_09_final",
+      "status": "PASS",
+      "runs": 30,
+      "passed": 30,
+      "source_tree_stable": true,
+      "files": [
+        {
+          "path": "h3_regression_20261205_09_final/commands.json",
+          "bytes": 509025,
+          "sha256": "2d3649b07ed1551a08151f2c55a0e1e6e1ace7c2bb4a9d663f08e846c29cd72a"
+        },
+        {
+          "path": "h3_regression_20261205_09_final/partial_results.json",
+          "bytes": 14241,
+          "sha256": "89bc11d91eedb3a0736dec19f91c05f683edbd6fa12fd5747f819d18b8b2a822"
+        },
+        {
+          "path": "h3_regression_20261205_09_final/results.json",
+          "bytes": 16680,
+          "sha256": "6ec555bcf5298b366ecac99aee3639ce681a7b85d13bcdfc6273e850b74ed6ca"
+        },
+        {
+          "path": "h3_regression_20261205_09_final/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "c5edc2910a506160da40f72d34aac5535661e540e802add31cea612ad29d7ae5"
+        },
+        {
+          "path": "h3_regression_20261205_09_final/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "c5edc2910a506160da40f72d34aac5535661e540e802add31cea612ad29d7ae5"
+        }
+      ]
+    },
+    {
+      "run": "h3_regression_20261205_10_final",
+      "status": "PASS",
+      "runs": 32,
+      "passed": 32,
+      "source_tree_stable": true,
+      "files": [
+        {
+          "path": "h3_regression_20261205_10_final/commands.json",
+          "bytes": 509025,
+          "sha256": "a4f40f46f2c40e1ac7f3730b98b880b0079aa5d13f5bc642c0d9b7323bf2d985"
+        },
+        {
+          "path": "h3_regression_20261205_10_final/partial_results.json",
+          "bytes": 15189,
+          "sha256": "6ac402ceb8b0e2ea3f9d5d91f01b4ea107713fb57f03ffcad2a17f1790d3e4ae"
+        },
+        {
+          "path": "h3_regression_20261205_10_final/results.json",
+          "bytes": 17772,
+          "sha256": "f1819e414ba6ab15a976f8a0108154edd9673e2fe145fd219d75a812637d636f"
+        },
+        {
+          "path": "h3_regression_20261205_10_final/source_sha256.json",
+          "bytes": 87790,
+          "sha256": "2a63495f76531a636ecf37e27cf5e6da03376b48b09c2f4ead6e258399134156"
+        },
+        {
+          "path": "h3_regression_20261205_10_final/source_sha256_after.json",
+          "bytes": 87790,
+          "sha256": "2a63495f76531a636ecf37e27cf5e6da03376b48b09c2f4ead6e258399134156"
+        }
+      ]
+    }
+  ]
+}

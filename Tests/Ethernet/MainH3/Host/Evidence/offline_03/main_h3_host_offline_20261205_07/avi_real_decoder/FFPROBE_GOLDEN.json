@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ffprobe",
+    "-v",
+    "error",
+    "-count_frames",
+    "-show_entries",
+    "stream=width,height,nb_read_frames,codec_name",
+    "-of",
+    "json",
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\main_h3_host_offline_20261205_07\\avi_real_decoder\\golden.avi"
+  ],
+  "returncode": 0,
+  "stdout": "{\n    \"programs\": [\n\n    ],\n    \"stream_groups\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"mjpeg\",\n            \"width\": 320,\n            \"height\": 240,\n            \"nb_read_frames\": \"3\"\n        }\n    ]\n}\n",
+  "stderr": ""
+}

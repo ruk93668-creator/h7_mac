@@ -1,0 +1,146 @@
+{
+  "status": "FAIL",
+  "evidence_kind": "OFFLINE_SOFTWARE_ONLY_NO_BOARD_OR_SOCKET",
+  "tests": 23,
+  "assertions": 93,
+  "results": [
+    {
+      "case": "valid_fixed_100",
+      "status": "PASS",
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "case": "minimum_and_incomplete",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "slow_entire_window_no_fast_selection",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "missing_frame",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "reordered_fragments",
+      "status": "PASS",
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "case": "duplicate_fragment",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "late_completed_fragment",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "invalid_and_foreign",
+      "status": "PASS",
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "case": "crc_damage",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "jpeg_dimension_and_decode",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "timeout_and_pending",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "uint32_wrap",
+      "status": "PASS",
+      "assertions": 1,
+      "error": null
+    },
+    {
+      "case": "archive_exact_bytes_and_corruption",
+      "status": "PASS",
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "case": "avi_real_decoder",
+      "status": "PASS",
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "case": "optical_lossy_and_wrap",
+      "status": "PASS",
+      "assertions": 36,
+      "error": null
+    },
+    {
+      "case": "optical_roi_and_invalid_identity",
+      "status": "PASS",
+      "assertions": 5,
+      "error": null
+    },
+    {
+      "case": "physical_p50_p95_max_golden",
+      "status": "PASS",
+      "assertions": 6,
+      "error": null
+    },
+    {
+      "case": "optical_missing_bounds_never_pass",
+      "status": "PASS",
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "case": "optical_ambiguous_censored_missing",
+      "status": "PASS",
+      "assertions": 4,
+      "error": null
+    },
+    {
+      "case": "optical_no_valid_preceding_endpoint",
+      "status": "PASS",
+      "assertions": 1,
+      "error": null
+    },
+    {
+      "case": "stop_absent_and_invented_terminal_rejected",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "final_gate_never_uses_software_age",
+      "status": "PASS",
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "case": "pcap_exact_original_window_and_prefix_loss",
+      "status": "FAIL",
+      "assertions": 2,
+      "error": "Traceback (most recent call last):\n  File \"D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_main_integration_m1_20261205\\Tests\\Ethernet\\MainH3\\Host\\test_h3_host.py\", line 382, in main\n    function(directory)\n  File \"D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_main_integration_m1_20261205\\Tests\\Ethernet\\MainH3\\Host\\test_h3_host.py\", line 362, in pcap_exact_original_window_and_prefix_loss\n    check(result['status'] == 'PASS')\n  File \"D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_main_integration_m1_20261205\\Tests\\Ethernet\\MainH3\\Host\\test_h3_host.py\", line 31, in check\n    raise AssertionError(message)\nAssertionError: assertion\n"
+    }
+  ]
+}

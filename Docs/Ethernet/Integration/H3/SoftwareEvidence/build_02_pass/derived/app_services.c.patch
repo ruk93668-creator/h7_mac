@@ -1,0 +1,47 @@
+--- CM7/ApplicationV3/Core/app_services.c
++++ D:\32\STM32H7\h7_mac_wk\output\h3_v3_acceptance_build_20261205_02\derived\app_services.c
+@@ -1,13 +1,14 @@
+-#include "app_services.h"
+-#include "app_status.h"
+-#include "../Runtime/service_record.h"
+-#include "../Tasks/service_tasks.h"
++#include "D:/32/STM32H7/h7_mac_wk/output/h3_v3_acceptance_build_20261205_02/source/CM7/ApplicationV3/Core/app_services.h"
++#include "D:/32/STM32H7/h7_mac_wk/output/h3_v3_acceptance_build_20261205_02/source/CM7/ApplicationV3/Core/app_status.h"
++#include "D:/32/STM32H7/h7_mac_wk/output/h3_v3_acceptance_build_20261205_02/source/CM7/ApplicationV3/Runtime/service_record.h"
++#include "D:/32/STM32H7/h7_mac_wk/output/h3_v3_acceptance_build_20261205_02/source/CM7/ApplicationV3/Tasks/service_tasks.h"
+ #include "platform_sync.h"
+-#include "../Services/Camera/camera_service.h"
+-#include "../Services/USB/usb_service.h"
+-#include "../Services/Storage/storage_service.h"
+-#include "../Services/Network/network_service.h"
++#include "D:/32/STM32H7/h7_mac_wk/output/h3_v3_acceptance_build_20261205_02/source/CM7/ApplicationV3/Services/Camera/camera_service.h"
++#include "D:/32/STM32H7/h7_mac_wk/output/h3_v3_acceptance_build_20261205_02/source/CM7/ApplicationV3/Services/USB/usb_service.h"
++#include "D:/32/STM32H7/h7_mac_wk/output/h3_v3_acceptance_build_20261205_02/source/CM7/ApplicationV3/Services/Storage/storage_service.h"
++#include "D:/32/STM32H7/h7_mac_wk/output/h3_v3_acceptance_build_20261205_02/source/CM7/ApplicationV3/Services/Network/network_service.h"
+ #include <stddef.h>
++#include "h3_test_service.h"
+ 
+ //静态服务登记记录，关联线程、启动入口和只读配置
+ typedef struct
+@@ -34,6 +35,9 @@
+ 
+ //四个服务的静态实例，由各自初始化流程维护
+ static AppV3ServiceInstance_t s_camera, s_usb, s_storage, s_network;
++//验收派生构建独有，不进入正式产品。
++static StackType_t s_h3_test_stack[768U] __attribute__((aligned(8)));
++static AppV3ServiceInstance_t s_h3_test;
+ 
+ //服务清单是任务身份、启动入口、存储和配置的唯一来源。
+ static const AppV3ServiceRecord_t s_services[] =
+@@ -91,6 +95,11 @@
+         AppV3_NetworkInit,
+         AppV3_NetworkDiscard,
+         &s_network
++    },
++    {
++        { RUNTIME_TARGET_H3_TEST, "H3Test", H3Test_Run,
++          s_h3_test_stack, STACK_WORDS(s_h3_test_stack), 1U, RUNTIME_EVENT_BOOT_READY },
++        H3Test_Init, H3Test_Discard, &s_h3_test
+     }
+ };
+ 

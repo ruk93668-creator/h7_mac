@@ -1,0 +1,243 @@
+    i.AppV3_ControlRun
+    AppV3_ControlRun
+        0x08002280:    b08c        ..      SUB      sp,sp,#0x30
+        0x08002282:    f033fcaf    3...    BL       xTaskGetTickCount ; 0x8035be4
+        0x08002286:    900a        ..      STR      r0,[sp,#0x28]
+        0x08002288:    2118        .!      MOVS     r1,#0x18
+        0x0800228a:    a802        ..      ADD      r0,sp,#8
+        0x0800228c:    f7fefc7f    ....    BL       __aeabi_memclr4 ; 0x8000b8e
+        0x08002290:    2102        .!      MOVS     r1,#2
+        0x08002292:    a802        ..      ADD      r0,sp,#8
+        0x08002294:    f7fff840    ..@.    BL       AppV3EventLoop_Init ; 0x8001318
+        0x08002298:    4604        .F      MOV      r4,r0
+        0x0800229a:    b91c        ..      CBNZ     r4,0x80022a4 ; AppV3_ControlRun + 36
+        0x0800229c:    a808        ..      ADD      r0,sp,#0x20
+        0x0800229e:    f000f93f    ..?.    BL       AppV3_GetStartupQueue ; 0x8002520
+        0x080022a2:    4604        .F      MOV      r4,r0
+        0x080022a4:    b944        D.      CBNZ     r4,0x80022b8 ; AppV3_ControlRun + 56
+        0x080022a6:    a80a        ..      ADD      r0,sp,#0x28
+        0x080022a8:    4b25        %K      LDR      r3,[pc,#148] ; [0x8002340] = 0x80029b5
+        0x080022aa:    9000        ..      STR      r0,[sp,#0]
+        0x080022ac:    a802        ..      ADD      r0,sp,#8
+        0x080022ae:    e9dd1208    ....    LDRD     r1,r2,[sp,#0x20]
+        0x080022b2:    f7fff8a5    ....    BL       AppV3EventLoop_Subscribe ; 0x8001400
+        0x080022b6:    4604        .F      MOV      r4,r0
+        0x080022b8:    b914        ..      CBNZ     r4,0x80022c0 ; AppV3_ControlRun + 64
+        0x080022ba:    f001f8c5    ....    BL       App_TasksReleaseBoot ; 0x8003448
+        0x080022be:    4604        .F      MOV      r4,r0
+        0x080022c0:    bf00        ..      NOP      
+        0x080022c2:    b124        $.      CBZ      r4,0x80022ce ; AppV3_ControlRun + 78
+        0x080022c4:    f240317d    @.}1    MOV      r1,#0x37d
+        0x080022c8:    a01e        ..      ADR      r0,{pc}+0x7c ; 0x8002344
+        0x080022ca:    f016fbe3    ....    BL       Platform_RtosAssert ; 0x8018a94
+        0x080022ce:    bf00        ..      NOP      
+        0x080022d0:    e003        ..      B        0x80022da ; AppV3_ControlRun + 90
+        0x080022d2:    f04f30ff    O..0    MOV      r0,#0xffffffff
+        0x080022d6:    f032fabf    2...    BL       vTaskDelay ; 0x8034858
+        0x080022da:    2c00        .,      CMP      r4,#0
+        0x080022dc:    d1f9        ..      BNE      0x80022d2 ; AppV3_ControlRun + 82
+        0x080022de:    bf00        ..      NOP      
+        0x080022e0:    2000        .       MOVS     r0,#0
+        0x080022e2:    9001        ..      STR      r0,[sp,#4]
+        0x080022e4:    f7fffeb0    ....    BL       AppV3_BusinessReady ; 0x8002048
+        0x080022e8:    b120         .      CBZ      r0,0x80022f4 ; AppV3_ControlRun + 116
+        0x080022ea:    a801        ..      ADD      r0,sp,#4
+        0x080022ec:    f7feff22    ..".    BL       AppV3Business_Drain ; 0x8001134
+        0x080022f0:    f7fefd79    ..y.    BL       AppV3Supervisor_Poll ; 0x8000de6
+        0x080022f4:    9801        ..      LDR      r0,[sp,#4]
+        0x080022f6:    2804        .(      CMP      r0,#4
+        0x080022f8:    d302        ..      BCC      0x8002300 ; AppV3_ControlRun + 128
+        0x080022fa:    2001        .       MOVS     r0,#1
+        0x080022fc:    f032faac    2...    BL       vTaskDelay ; 0x8034858
+        0x08002300:    9801        ..      LDR      r0,[sp,#4]
+        0x08002302:    b108        ..      CBZ      r0,0x8002308 ; AppV3_ControlRun + 136
+        0x08002304:    2000        .       MOVS     r0,#0
+        0x08002306:    e000        ..      B        0x800230a ; AppV3_ControlRun + 138
+        0x08002308:    2064        d       MOVS     r0,#0x64
+        0x0800230a:    4601        .F      MOV      r1,r0
+        0x0800230c:    aa0b        ..      ADD      r2,sp,#0x2c
+        0x0800230e:    a802        ..      ADD      r0,sp,#8
+        0x08002310:    f7fff824    ..$.    BL       AppV3EventLoop_Step ; 0x800135c
+        0x08002314:    4604        .F      MOV      r4,r0
+        0x08002316:    b114        ..      CBZ      r4,0x800231e ; AppV3_ControlRun + 158
+        0x08002318:    f1040008    ....    ADD      r0,r4,#8
+        0x0800231c:    b958        X.      CBNZ     r0,0x8002336 ; AppV3_ControlRun + 182
+        0x0800231e:    a80a        ..      ADD      r0,sp,#0x28
+        0x08002320:    f7ffffa0    ....    BL       AppV3_CheckStartupDeadline ; 0x8002264
+        0x08002324:    4604        .F      MOV      r4,r0
+        0x08002326:    bf00        ..      NOP      
+        0x08002328:    b124        $.      CBZ      r4,0x8002334 ; AppV3_ControlRun + 180
+        0x0800232a:    f2403193    @..1    MOV      r1,#0x393
+        0x0800232e:    a005        ..      ADR      r0,{pc}+0x16 ; 0x8002344
+        0x08002330:    f016fbb0    ....    BL       Platform_RtosAssert ; 0x8018a94
+        0x08002334:    e002        ..      B        0x800233c ; AppV3_ControlRun + 188
+        0x08002336:    2001        .       MOVS     r0,#1
+        0x08002338:    f032fa8e    2...    BL       vTaskDelay ; 0x8034858
+        0x0800233c:    e7d0        ..      B        0x80022e0 ; AppV3_ControlRun + 96
+    $d
+        0x0800233e:    0000        ..      DCW    0
+        0x08002340:    080029b5    .)..    DCD    134228405
+        0x08002344:    432f2e2e    ../C    DCD    1127165486
+        0x08002348:    412f374d    M7/A    DCD    1093613389
+        0x0800234c:    696c7070    ppli    DCD    1768714352
+        0x08002350:    69746163    cati    DCD    1769234787
+        0x08002354:    33566e6f    onV3    DCD    861302383
+        0x08002358:    7361542f    /Tas    DCD    1935758383
+        0x0800235c:    732f736b    ks/s    DCD    1932489579
+        0x08002360:    69767265    ervi    DCD    1769370213
+        0x08002364:    745f6563    ce_t    DCD    1952408931
+        0x08002368:    736b7361    asks    DCD    1936421729
+        0x0800236c:    0000632e    .c..    DCD    25390
+    $t
+
+
+    i.$Sub$$AppV3Supervisor_Poll
+    .text
+    AppV3Supervisor_Poll
+    __semihosting_library_function
+        0x08000de6:    b510        ..      PUSH     {r4,lr}
+        0x08000de8:    f00afc0e    ....    BL       H3Control_Poll ; 0x800b608
+        0x08000dec:    bd10        ..      POP      {r4,pc}
+
+
+    i.H3Control_Poll
+    H3Control_Poll
+        0x0800b608:    b510        ..      PUSH     {r4,lr}
+        0x0800b60a:    2002        .       MOVS     r0,#2
+        0x0800b60c:    f7f7fd40    ..@.    BL       App_MessagesIsOwner ; 0x8003090
+        0x0800b610:    b110        ..      CBZ      r0,0x800b618 ; H3Control_Poll + 16
+        0x0800b612:    f7f6fd19    ....    BL       AppV3_BusinessReady ; 0x8002048
+        0x0800b616:    b900        ..      CBNZ     r0,0x800b61a ; H3Control_Poll + 18
+        0x0800b618:    bd10        ..      POP      {r4,pc}
+        0x0800b61a:    4810        .H      LDR      r0,[pc,#64] ; [0x800b65c] = 0x2001485c
+        0x0800b61c:    6800        .h      LDR      r0,[r0,#0]
+        0x0800b61e:    1c40        @.      ADDS     r0,r0,#1
+        0x0800b620:    490e        .I      LDR      r1,[pc,#56] ; [0x800b65c] = 0x2001485c
+        0x0800b622:    6008        .`      STR      r0,[r1,#0]
+        0x0800b624:    480e        .H      LDR      r0,[pc,#56] ; [0x800b660] = 0x200149d4
+        0x0800b626:    f8900189    ....    LDRB     r0,[r0,#0x189]
+        0x0800b62a:    b970        p.      CBNZ     r0,0x800b64a ; H3Control_Poll + 66
+        0x0800b62c:    f7fffed8    ....    BL       H3Control_Init ; 0x800b3e0
+        0x0800b630:    4604        .F      MOV      r4,r0
+        0x0800b632:    b154        T.      CBZ      r4,0x800b64a ; H3Control_Poll + 66
+        0x0800b634:    4620         F      MOV      r0,r4
+        0x0800b636:    f000f9a3    ....    BL       H3Control_RecordFault ; 0x800b980
+        0x0800b63a:    4808        .H      LDR      r0,[pc,#32] ; [0x800b65c] = 0x2001485c
+        0x0800b63c:    6384        .c      STR      r4,[r0,#0x38]
+        0x0800b63e:    2008        .       MOVS     r0,#8
+        0x0800b640:    4906        .I      LDR      r1,[pc,#24] ; [0x800b65c] = 0x2001485c
+        0x0800b642:    6048        H`      STR      r0,[r1,#4]
+        0x0800b644:    f7f6fad2    ....    BL       $Super$$AppV3Supervisor_Poll ; 0x8001bec
+        0x0800b648:    e7e6        ..      B        0x800b618 ; H3Control_Poll + 16
+        0x0800b64a:    f7fffe55    ..U.    BL       H3Control_Advance ; 0x800b2f8
+        0x0800b64e:    f7f6facd    ....    BL       $Super$$AppV3Supervisor_Poll ; 0x8001bec
+        0x0800b652:    f7fffeeb    ....    BL       H3Control_Observe ; 0x800b42c
+        0x0800b656:    bf00        ..      NOP      
+        0x0800b658:    e7de        ..      B        0x800b618 ; H3Control_Poll + 16
+    $d
+        0x0800b65a:    0000        ..      DCW    0
+        0x0800b65c:    2001485c    \H.     DCD    536954972
+        0x0800b660:    200149d4    .I.     DCD    536955348
+    $t
+
+
+    i.AppV3Supervisor_Poll
+    $Super$$AppV3Supervisor_Poll
+        0x08001bec:    e92d41f0    -..A    PUSH     {r4-r8,lr}
+        0x08001bf0:    4e3b        ;N      LDR      r6,[pc,#236] ; [0x8001ce0] = 0x2000ca64
+        0x08001bf2:    2002        .       MOVS     r0,#2
+        0x08001bf4:    f001fa4c    ..L.    BL       App_MessagesIsOwner ; 0x8003090
+        0x08001bf8:    b908        ..      CBNZ     r0,0x8001bfe ; $Super$$AppV3Supervisor_Poll + 18
+        0x08001bfa:    e8bd81f0    ....    POP      {r4-r8,pc}
+        0x08001bfe:    f033fff1    3...    BL       xTaskGetTickCount ; 0x8035be4
+        0x08001c02:    4605        .F      MOV      r5,r0
+        0x08001c04:    4628        (F      MOV      r0,r5
+        0x08001c06:    f01affe3    ....    BL       Supervisor_DeadlineExpired ; 0x801cbd0
+        0x08001c0a:    b170        p.      CBZ      r0,0x8001c2a ; $Super$$AppV3Supervisor_Poll + 62
+        0x08001c0c:    f01bfc9e    ....    BL       Supervisor_Timeout ; 0x801d54c
+        0x08001c10:    4833        3H      LDR      r0,[pc,#204] ; [0x8001ce0] = 0x2000ca64
+        0x08001c12:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c14:    f8d0011c    ....    LDR      r0,[r0,#0x11c]
+        0x08001c18:    b130        0.      CBZ      r0,0x8001c28 ; $Super$$AppV3Supervisor_Poll + 60
+        0x08001c1a:    4831        1H      LDR      r0,[pc,#196] ; [0x8001ce0] = 0x2000ca64
+        0x08001c1c:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c1e:    f8900138    ..8.    LDRB     r0,[r0,#0x138]
+        0x08001c22:    b908        ..      CBNZ     r0,0x8001c28 ; $Super$$AppV3Supervisor_Poll + 60
+        0x08001c24:    f01affae    ....    BL       Supervisor_ClearPending ; 0x801cb84
+        0x08001c28:    e7e7        ..      B        0x8001bfa ; $Super$$AppV3Supervisor_Poll + 14
+        0x08001c2a:    482d        -H      LDR      r0,[pc,#180] ; [0x8001ce0] = 0x2000ca64
+        0x08001c2c:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c2e:    f8d0011c    ....    LDR      r0,[r0,#0x11c]
+        0x08001c32:    b928        (.      CBNZ     r0,0x8001c40 ; $Super$$AppV3Supervisor_Poll + 84
+        0x08001c34:    482a        *H      LDR      r0,[pc,#168] ; [0x8001ce0] = 0x2000ca64
+        0x08001c36:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c38:    7d00        .}      LDRB     r0,[r0,#0x14]
+        0x08001c3a:    b108        ..      CBZ      r0,0x8001c40 ; $Super$$AppV3Supervisor_Poll + 84
+        0x08001c3c:    f01bf99c    ....    BL       Supervisor_Plan ; 0x801cf78
+        0x08001c40:    4827        'H      LDR      r0,[pc,#156] ; [0x8001ce0] = 0x2000ca64
+        0x08001c42:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c44:    f8d0011c    ....    LDR      r0,[r0,#0x11c]
+        0x08001c48:    b9c0        ..      CBNZ     r0,0x8001c7c ; $Super$$AppV3Supervisor_Poll + 144
+        0x08001c4a:    4825        %H      LDR      r0,[pc,#148] ; [0x8001ce0] = 0x2000ca64
+        0x08001c4c:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c4e:    7d00        .}      LDRB     r0,[r0,#0x14]
+        0x08001c50:    b9a0        ..      CBNZ     r0,0x8001c7c ; $Super$$AppV3Supervisor_Poll + 144
+        0x08001c52:    f896004f    ..O.    LDRB     r0,[r6,#0x4f]
+        0x08001c56:    b188        ..      CBZ      r0,0x8001c7c ; $Super$$AppV3Supervisor_Poll + 144
+        0x08001c58:    4821        !H      LDR      r0,[pc,#132] ; [0x8001ce0] = 0x2000ca64
+        0x08001c5a:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c5c:    f8900158    ..X.    LDRB     r0,[r0,#0x158]
+        0x08001c60:    b160        `.      CBZ      r0,0x8001c7c ; $Super$$AppV3Supervisor_Poll + 144
+        0x08001c62:    481f        .H      LDR      r0,[pc,#124] ; [0x8001ce0] = 0x2000ca64
+        0x08001c64:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c66:    f8d00154    ..T.    LDR      r0,[r0,#0x154]
+        0x08001c6a:    1a28        (.      SUBS     r0,r5,r0
+        0x08001c6c:    2864        d(      CMP      r0,#0x64
+        0x08001c6e:    d305        ..      BCC      0x8001c7c ; $Super$$AppV3Supervisor_Poll + 144
+        0x08001c70:    f01bf924    ..$.    BL       Supervisor_NetworkService ; 0x801cebc
+        0x08001c74:    4607        .F      MOV      r7,r0
+        0x08001c76:    2103        .!      MOVS     r1,#3
+        0x08001c78:    f01bf924    ..$.    BL       Supervisor_NewStep ; 0x801cec4
+        0x08001c7c:    4818        .H      LDR      r0,[pc,#96] ; [0x8001ce0] = 0x2000ca64
+        0x08001c7e:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c80:    f8d0011c    ....    LDR      r0,[r0,#0x11c]
+        0x08001c84:    b900        ..      CBNZ     r0,0x8001c88 ; $Super$$AppV3Supervisor_Poll + 156
+        0x08001c86:    e7b8        ..      B        0x8001bfa ; $Super$$AppV3Supervisor_Poll + 14
+        0x08001c88:    4815        .H      LDR      r0,[pc,#84] ; [0x8001ce0] = 0x2000ca64
+        0x08001c8a:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001c8c:    f8900138    ..8.    LDRB     r0,[r0,#0x138]
+        0x08001c90:    b100        ..      CBZ      r0,0x8001c94 ; $Super$$AppV3Supervisor_Poll + 168
+        0x08001c92:    e7b2        ..      B        0x8001bfa ; $Super$$AppV3Supervisor_Poll + 14
+        0x08001c94:    f01bfc14    ....    BL       Supervisor_Submit ; 0x801d4c0
+        0x08001c98:    4604        .F      MOV      r4,r0
+        0x08001c9a:    b92c        ,.      CBNZ     r4,0x8001ca8 ; $Super$$AppV3Supervisor_Poll + 188
+        0x08001c9c:    2001        .       MOVS     r0,#1
+        0x08001c9e:    4910        .I      LDR      r1,[pc,#64] ; [0x8001ce0] = 0x2000ca64
+        0x08001ca0:    39c8        .9      SUBS     r1,r1,#0xc8
+        0x08001ca2:    f8810138    ..8.    STRB     r0,[r1,#0x138]
+        0x08001ca6:    e019        ..      B        0x8001cdc ; $Super$$AppV3Supervisor_Poll + 240
+        0x08001ca8:    1d60        `.      ADDS     r0,r4,#5
+        0x08001caa:    b1b8        ..      CBZ      r0,0x8001cdc ; $Super$$AppV3Supervisor_Poll + 240
+        0x08001cac:    1da0        ..      ADDS     r0,r4,#6
+        0x08001cae:    b1a8        ..      CBZ      r0,0x8001cdc ; $Super$$AppV3Supervisor_Poll + 240
+        0x08001cb0:    4620         F      MOV      r0,r4
+        0x08001cb2:    f01afff9    ....    BL       Supervisor_Fail ; 0x801cca8
+        0x08001cb6:    480a        .H      LDR      r0,[pc,#40] ; [0x8001ce0] = 0x2000ca64
+        0x08001cb8:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001cba:    f8d0011c    ....    LDR      r0,[r0,#0x11c]
+        0x08001cbe:    7a00        .z      LDRB     r0,[r0,#8]
+        0x08001cc0:    2805        .(      CMP      r0,#5
+        0x08001cc2:    d006        ..      BEQ      0x8001cd2 ; $Super$$AppV3Supervisor_Poll + 230
+        0x08001cc4:    4806        .H      LDR      r0,[pc,#24] ; [0x8001ce0] = 0x2000ca64
+        0x08001cc6:    38c8        .8      SUBS     r0,r0,#0xc8
+        0x08001cc8:    f8900124    ..$.    LDRB     r0,[r0,#0x124]
+        0x08001ccc:    f0000008    ....    AND      r0,r0,#8
+        0x08001cd0:    b110        ..      CBZ      r0,0x8001cd8 ; $Super$$AppV3Supervisor_Poll + 236
+        0x08001cd2:    4620         F      MOV      r0,r4
+        0x08001cd4:    f01bf8b2    ....    BL       Supervisor_NetworkRollback ; 0x801ce3c
+        0x08001cd8:    f01aff54    ..T.    BL       Supervisor_ClearPending ; 0x801cb84
+        0x08001cdc:    bf00        ..      NOP      
+        0x08001cde:    e78c        ..      B        0x8001bfa ; $Super$$AppV3Supervisor_Poll + 14
+    $d
+        0x08001ce0:    2000ca64    d..     DCD    536922724
+    $t

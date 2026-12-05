@@ -1,0 +1,926 @@
+{
+  "status": "PASS",
+  "checks": {
+    "frozen_product_bytes_unchanged": true,
+    "snapshot_test_inputs_unchanged": true,
+    "all_actual_c_dependencies_use_derived_identity": true,
+    "required_symbols_present": true,
+    "watch_command_value_abi_32_bytes": true,
+    "no_legacy_acceptance_control": true,
+    "control_stack_unchanged_768_words": true,
+    "test_stack_768_words": true,
+    "network_stack_2048_words": true,
+    "seven_static_task_controls": true,
+    "jpeg_address_and_capacity_unchanged": true,
+    "real_supervisor_wrapper_linked": true,
+    "real_supervisor_body_retained": true,
+    "dtcm_within_existing_region": true,
+    "fixed_map_regions_unchanged": true
+  },
+  "baseline": "50ed5bcdcd4e680ad551d7a8975dda7771dd9d07",
+  "axf_sha256": "5b99ee7b1a850721ec236978236117f615cc9a8e7370e4d1cb36abb11458319c",
+  "map_sha256": "0de7bce5f7740c956f4dbb342568d8b7d1491d2822b86b9906eeeef918942402",
+  "changed_product_inputs": [],
+  "symbols": {
+    "ControlTask_Create": [
+      {
+        "name": "ControlTask_Create",
+        "address": 134251277,
+        "bytes": 10,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "AppV3_ControlRun": [
+      {
+        "name": "AppV3_ControlRun",
+        "address": 134226561,
+        "bytes": 190,
+        "binding": "STB_LOCAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "AppV3_ServiceRun": [
+      {
+        "name": "AppV3_ServiceRun",
+        "address": 134228081,
+        "bytes": 216,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "AppV3_CreateThread": [
+      {
+        "name": "AppV3_CreateThread",
+        "address": 134226801,
+        "bytes": 128,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "H3Test_Run": [
+      {
+        "name": "H3Test_Run",
+        "address": 134266373,
+        "bytes": 16,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "H3Test_Init": [
+      {
+        "name": "H3Test_Init",
+        "address": 134266169,
+        "bytes": 50,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "H3Control_Poll": [
+      {
+        "name": "H3Control_Poll",
+        "address": 134264329,
+        "bytes": 82,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "g_h3_command": [
+      {
+        "name": "g_h3_command",
+        "address": 536872036,
+        "bytes": 32,
+        "binding": "STB_GLOBAL",
+        "type": "STT_OBJECT"
+      }
+    ],
+    "g_h3_status": [
+      {
+        "name": "g_h3_status",
+        "address": 536954972,
+        "bytes": 376,
+        "binding": "STB_GLOBAL",
+        "type": "STT_OBJECT"
+      }
+    ],
+    "g_h3_test_service": [
+      {
+        "name": "g_h3_test_service",
+        "address": 536955868,
+        "bytes": 28,
+        "binding": "STB_GLOBAL",
+        "type": "STT_OBJECT"
+      }
+    ],
+    "AppV3Supervisor_StartNetwork": [
+      {
+        "name": "AppV3Supervisor_StartNetwork",
+        "address": 134225833,
+        "bytes": 74,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "AppV3Supervisor_StopNetwork": [
+      {
+        "name": "AppV3Supervisor_StopNetwork",
+        "address": 134225913,
+        "bytes": 74,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "NetworkService_RequestConfig": [
+      {
+        "name": "NetworkService_RequestConfig",
+        "address": 134313357,
+        "bytes": 74,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "AppV3_NetworkRun": [
+      {
+        "name": "AppV3_NetworkRun",
+        "address": 134227881,
+        "bytes": 16,
+        "binding": "STB_GLOBAL",
+        "type": "STT_FUNC"
+      }
+    ],
+    "s_h3_test_stack": [
+      {
+        "name": "s_h3_test_stack",
+        "address": 536902952,
+        "bytes": 3072,
+        "binding": "STB_LOCAL",
+        "type": "STT_OBJECT"
+      }
+    ],
+    "s_control_stack": [
+      {
+        "name": "s_control_stack",
+        "address": 536918920,
+        "bytes": 3072,
+        "binding": "STB_LOCAL",
+        "type": "STT_OBJECT"
+      }
+    ],
+    "s_task_controls": [
+      {
+        "name": "s_task_controls",
+        "address": 536921992,
+        "bytes": 532,
+        "binding": "STB_LOCAL",
+        "type": "STT_OBJECT"
+      }
+    ],
+    "s_services": [
+      {
+        "name": "s_services",
+        "address": 134439232,
+        "bytes": 200,
+        "binding": "STB_LOCAL",
+        "type": "STT_OBJECT"
+      }
+    ],
+    "s_slots": [
+      {
+        "name": "s_slots",
+        "address": 536906224,
+        "bytes": 1584,
+        "binding": "STB_LOCAL",
+        "type": "STT_OBJECT"
+      }
+    ],
+    "s_network_stack": [
+      {
+        "name": "s_network_stack",
+        "address": 536894760,
+        "bytes": 8192,
+        "binding": "STB_LOCAL",
+        "type": "STT_OBJECT"
+      }
+    ],
+    "s_jpeg": [
+      {
+        "name": "s_jpeg",
+        "address": 604110848,
+        "bytes": 61440,
+        "binding": "STB_LOCAL",
+        "type": "STT_OBJECT"
+      },
+      {
+        "name": "s_jpeg",
+        "address": 536940328,
+        "bytes": 56,
+        "binding": "STB_LOCAL",
+        "type": "STT_OBJECT"
+      }
+    ]
+  },
+  "actual_c_dependencies": [
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\acd.d",
+      "sha256": "ad166bbb2bca2609c4bc6fe3f4735186e9de20dfb940b509032a420eb716d33d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\app_events.d",
+      "sha256": "08cbb51293d25c851e095b5318dc2ecc0dce8a66896eea61a28809a57944b6a0"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\app_main_1.d",
+      "sha256": "a1747c98ac848c5727d85dac9166433400f9314fc35e9b402eddea8d9eb54b92"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\app_messages.d",
+      "sha256": "08198cdbcc4e6ebcfdd9659ac176c08f4f9c2b85b2a464b30f9ca70d2fd1840d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\app_services.d",
+      "sha256": "f10f5e1f7d5df3d5a9adee566d9aacd89f671f9c014fc9cd2c24ddddf84d3f8d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\app_status.d",
+      "sha256": "021c7a3d5528e5770ba4728c0a84a23541b94c14814889f68ab8abb7688a0d8d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\app_tasks.d",
+      "sha256": "2f06e8e4750b1924254ef53126683887ae29fd86fca500777b4caeb32b9f2471"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\bsp_camera.d",
+      "sha256": "ad5bba69d51d0cd07f09b2da0aeffc04d859e706a0694f2411fcea6f2fa191ab"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\bsp_dcmi.d",
+      "sha256": "6b337b00cc2054e8c98f76c1d202e36df4cfeec80b78f33f947929d3553243f3"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\bsp_sdmmc.d",
+      "sha256": "b77f4ba967dc764e388f0b7e89fde896d6c8f364eb3dc9c2eb8bf5b519dd3d8d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\bsp_sdmmc_memory.d",
+      "sha256": "b1d11639a83864ab39c1c7061070afecfe83e87ad2e2e225d04f90e41e6c05a5"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\bsp_sdram.d",
+      "sha256": "9ae66621fa488b17c07131e05c69156e19e79bfd7ab0cf3a7a48dff857fb5f8b"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\bsp_usb.d",
+      "sha256": "59154a18d189ddd7ad994a3df9e427d1fbee2cc64fe7348296e89eb5b4d44317"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\camera_capture.d",
+      "sha256": "08295f2e1b3b27824a9771bee9f7f8b4e75680d7a00cef9302d0d493da30134e"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\camera_mjpeg_fifo.d",
+      "sha256": "084e20547c835776c5acc2591eb652bd8f930d92f9c9bd6e0fd6ba23130d0ff0"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\camera_service.d",
+      "sha256": "6c187c50c6bffbdbb3d68ac9833a2d86ff3bf476c3d347c0c98533c9ca1bd77f"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\def.d",
+      "sha256": "58ea57211b70232b3ebb524c86db7d6eb512fd0487f464f68082121665491736"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\device_1.d",
+      "sha256": "83841f4482a02f888194c3ccba6db6ad977fa86627880d83c7829be32e799429"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\dhcp.d",
+      "sha256": "89e819f8560dce2aa63602f4c9596ace1467e7f4f488dcc4d2099a7265892c28"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\diskio.d",
+      "sha256": "cc7bc8bdb7e151c90ad29cffb42c5c3b4198282b010a0846e09b94a42c97efe8"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\etharp.d",
+      "sha256": "28dcd54d8a4e9bc5e3cac4718fdb02590ab7ea347de1eb36cf4d8e835c2d360a"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ethernet.d",
+      "sha256": "6e7a71d34a32cfe7a656f248551f6bef62b2ba2952723f799dae6ae51ac7cc8f"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_board_stm32h747.d",
+      "sha256": "71caf41fdb12b8d90406c46c4dac7cd26e22986f41f233252bf31a7011ab62f7"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_dma.d",
+      "sha256": "065068b670c980ed648a58635cf450dd3824b21cdc0080bb1f702c2d4f5326e7"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_execution.d",
+      "sha256": "4d90b86744671ad3e06a625f879a93b714109e025092e6b48e5108facb433f73"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_http.d",
+      "sha256": "f3dd6d6265e2ef8650cc9f01e92b177ab7fe4cd0fe95efb70de8e539eb64fdb7"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_jpeg_copy.d",
+      "sha256": "b90d827b4bb49ce286a02e96b026f6b4be21477aee16f12677c045e3451bf21a"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_lwip_assert.d",
+      "sha256": "1c603077aaa01b511937c093b20738750bb84f653b07e352e3aa8c02649f047c"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_lwip_time.d",
+      "sha256": "3db931292eb23d399b9c98da8e62fab00ff80f1b03d76061c1150ebd2fe13c60"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_mac.d",
+      "sha256": "b5767dc9ed724ee82040399f0cd3ba8fcc9fe16ab41aef47496e382dc1c76ddc"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_memory.d",
+      "sha256": "ecaa100043109f4bb0cdaf66bb5011da5443017f920f237d7d1bf6164fce556d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_mjpeg.d",
+      "sha256": "df2a0fd060f839066dd2e05f2c6f80c654749762609fdf9a701d1d54826c08d3"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_netif.d",
+      "sha256": "5ccd1c034972165512793085cf5ce6dbeab07054c8515e5d97820d62004db318"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_network.d",
+      "sha256": "eb257c2890178d64ee0b931f289218293dd49fbdeb5a7584faf539c907b2b975"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_phy.d",
+      "sha256": "bbc55dda1f3c3cbc79b52f60a5615476bfc45654c24a59a146406643b84e6826"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_tcp.d",
+      "sha256": "f897299ca3592931dfc7fbed57ac938926fd73046d81bd6cd223e96df48df9b1"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_transport.d",
+      "sha256": "20eb052fecb4069ad08a3dbcf4b9fdb48cf7fa7a769659270dae4787c9b4344a"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_udp.d",
+      "sha256": "a1ea6f9bacdbc8f979e3c2331a567e2b34661f346c59f412c64cfb4367f5b00c"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_udp_tx.d",
+      "sha256": "d1c0e0d776b5a234c6af65da75dcc860d716dab98113896734a48ebf0d79b719"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\eth_udp_video.d",
+      "sha256": "4cb3d7996ac3040a6e649dd28d033f0f4e1e8b6796a11abf07266e5a1e6f47ca"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ff.d",
+      "sha256": "d25ece1b478c2081af9b4f34017d887ba89d952a7f0c72bd0a65ab77132f5ba7"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\framework_event_1.d",
+      "sha256": "c55a93e49045d17a904537d44ca5a35999825af8c2a4de1a54e2b590e654a448"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\framework_init_1.d",
+      "sha256": "50de437f4e9e0ff498e6b4335c177e9122fdd0e8e11882d6965fa619b96e4173"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\framework_runtime_1.d",
+      "sha256": "3566991fb2382b964a4711337ba47e734d7e5615b671092253d1ae50007690bd"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\framework_timer_1.d",
+      "sha256": "399d8a054ae7494e88c2b0e5507c9a48eae343ce07f8a7b6fa2a712edacb58e8"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\h3_control_bridge.d",
+      "sha256": "954287a1931e16b6c64aa13c908c588bc900ac0e23a989ba3624848dcfd40fa3"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\h3_poll_link.d",
+      "sha256": "d3001ce54dbdf31bdc53fed834a4aa6e779d70eb44cbae09843b40ac48e66d71"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\h3_test_service.d",
+      "sha256": "eefcb3642432300ebe1ee3a5a0d4a417a2c45d09e1c680c18c6d82789e1d23b5"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\icmp.d",
+      "sha256": "1feb36a06d34167b585815abe3c01019ba0418344b62faade301d19781a20cd4"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\inet_chksum.d",
+      "sha256": "212ae4727f607d60e97d571e0af0123628234972e3a4e7aa639a6b87e6425e1d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\init.d",
+      "sha256": "a8d40aa75deb5ad356a7f80cd8ca890b9ae3e6cca5e4c065fd1e9de70c8489e7"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ip.d",
+      "sha256": "4aa41ddd84f4ee391c94ccafde4fec25b137e11aabe6e699f7419f9e032178a2"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ip4.d",
+      "sha256": "8360c0bb197c97723a30c4385eeaf84fa1e78ccc40ee20c65f9502f59704a8db"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ip4_addr.d",
+      "sha256": "832d3ffaaf684e8c396a1109d8361996a57cfb09f8221ec29f3a4ed0aa566138"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ipc_application.d",
+      "sha256": "250ae717f85717c85c1bfcb82f2c567e7a44e8f3df3e4df7126bd6d98cd8bf58"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ipc_core.d",
+      "sha256": "cbf6f6883519a8ce7b7670e5afb35dcd188bab5801f47770d553a9048141be73"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ipc_platform_1.d",
+      "sha256": "5e76a4ae45fefbe606fbb4453344e7adfdc64625b61c006f730b93753fbca9c1"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ipc_runtime.d",
+      "sha256": "fd27b780a0988c50bbf9f16f43638c2ebd0f5de81bd28ea9b5bdd9ef556aa998"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ipc_service_1.d",
+      "sha256": "0313c2b76a08ee39530b191a35d1d22855bf325e1dffa5b69fee1ec24d718e81"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ipc_shared.d",
+      "sha256": "a379152c38edbc103c8b89e33eb21abad46969f27a19ca3772535e3c400997cf"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ipc_task.d",
+      "sha256": "b4db60c95d9e8012d456b53c227dc4f70965fe65528d96d44c47c218f231f8c5"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\jpeg_frame.d",
+      "sha256": "01358f88172cac52277d562e58f446e54077f77557992ee50d6ce5187ceabf0d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\list.d",
+      "sha256": "0fdfc41d3163f34dd46eb6851311b37ef30cdba04502e547478fe15d10db09ba"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\main_1.d",
+      "sha256": "db22a42bfa5587ea55195defca96819d0c3f6e97f587722d2d7a7a8eba8e0021"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\mem.d",
+      "sha256": "63f3cab5aac7cab1b9967a9b5c89db19848a6a6de7d69bb3908706dc485e403f"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\memp.d",
+      "sha256": "35284e81510227c9de8e30d3fddec38e5b8a51eac0aff3654061649fdd60b1a1"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\mjpeg_avi.d",
+      "sha256": "6648b3b0e52de7b6fb6e073e7baf065837afb9d5e15d018a461a81ad611aae4e"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\netif.d",
+      "sha256": "0567945647473b04309d6eb07621db14e7126e9c544aafec973dae78e7cd9188"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\network_frames.d",
+      "sha256": "89da3efec9dbfdd00c764c05ee8da83e1cc70f36844cb5a4374f5069a9eec703"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\network_service.d",
+      "sha256": "094314175a0df5480fae9086bcdd7506511028f059da0eb863b4e61f9cc2c184"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ov5640.d",
+      "sha256": "41696b57c46403139c1b5022828e2f58aafd37e603f81f855a88e1022eacb164"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ov5640_device.d",
+      "sha256": "2b9a35f44292f33fd8988ecfa9dd56b4492d505da2b72b26a9ab2d669f795c1c"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\ov5640_reg.d",
+      "sha256": "439d5e3714747d96f8c2002acd322dccf2c6576aa3d309d7c609118583b5a8db"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\pbuf.d",
+      "sha256": "89c6684a0ebbcdfe6276602a7e7846ccb3ae659fe01f059d6fb88549dc0ba5bf"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\platform_hal_timebase.d",
+      "sha256": "bc6068c05e6237a4679fb535d38a0a7df9e22b193e83b0a198c0c03f1a2abf01"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\platform_rtos.d",
+      "sha256": "e6aefe56f77ce9abb5da75450a063063bb867a42cfec8f19406121a5209bf2cf"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\platform_sync.d",
+      "sha256": "9154f7ffe79d67c1993d5412896ec2de79c580e8c1418838e0dfb01abc231cd9"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\platform_time_1.d",
+      "sha256": "48860bb7db2fec5746245dbc2f0d0bc3b789c5c0a61cf7770ef26dbd06e84d9a"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\port.d",
+      "sha256": "5ddce6aa99910393535bfe47f91da61ee54c950c19bf476c0ab44bd95444fa07"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\queue.d",
+      "sha256": "53f03d4446fac3417f1f74a727dc02bc579163c27ed41c8d790aed0cb44b7b01"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\queue_pool.d",
+      "sha256": "d16e5ac6c611f0d0a851d39f6c2443c3268c59437f597e30708fec7d845e2796"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\raw.d",
+      "sha256": "899e5edb006a18e776da35e5587b551b53bad70971550b8805012102821e5680"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\runtime_event.d",
+      "sha256": "ace3738e9814901ce65d9e8952d63c8b028098d32c705eca2967d4cf67183904"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\sd_block.d",
+      "sha256": "a355ac89f83a0bb0692c135d1ce3224f6586fac7a086b5d7de5544ef279d0060"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\service_events.d",
+      "sha256": "d8220d376cb93cbdbbd33fcdb701beeb43cfa2bd5f141033bcb1a66c05c2298e"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\service_event_loop.d",
+      "sha256": "b0bebede9aab016723ebce3601d22d86c8a6e7a2a5bbd4d4fab6850ae52f491d"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\service_mailbox.d",
+      "sha256": "249a474bae11f3ce466e150f59c2a41e3f4680f4c4da5937e67a53c7ae1d6973"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\service_record.d",
+      "sha256": "fbca4489901c80543937936a19fa3aff4d3960f209f17d9defb5dcdd5bec4a1a"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\service_tasks.d",
+      "sha256": "b3581c68eba7ff40f5f7a007dbefe056647057d05e9552cee25584a805595eba"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stats.d",
+      "sha256": "ca170071b2b6f4e73a47272fc19a05bec6dc2f0e6c35d86107d2841b0e53b23f"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal.d",
+      "sha256": "7ab967efd70e10e389878a18c2331e8c352127895560028d26efcfd685da6b36"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_cortex.d",
+      "sha256": "93f53c7602a3f52d1bc5979263d32c35327c2d86d2b2e57c334aaaf53262bde5"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_dcmi.d",
+      "sha256": "b4d318941d982a0301f6c8dbf7740388fe981548e395123446f25500d2e861f3"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_dma.d",
+      "sha256": "bec78648ab3fba3746998d579d78db5b0f902ce95bdfd1893308fcffead87ed5"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_dma_ex.d",
+      "sha256": "d761e99a5ac9874f9ff597d060128fe097f748787476bb5eb8cc58cdf97413e3"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_exti.d",
+      "sha256": "ee9860a96d02547c240899994706ca50d2eae7760bd5df7c978796ab514f999c"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_flash.d",
+      "sha256": "eacc0af4fd2b03536ebcbf1e3606dcd3c6c3899cf2d8662e61f43984e54d7780"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_flash_ex.d",
+      "sha256": "005e55a414ce06e0c951456bd29ed89ce05c937be10bf13730bdffc0de6d4719"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_gpio.d",
+      "sha256": "d99613be370e117c9ba94e029e7bfae19f38c4032535c1574c107356cae3c604"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_hsem.d",
+      "sha256": "5f14ec549890f713336dcdcde32ae0847ce52c1437e9e37cc1c66e1ba8f555dd"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_i2c.d",
+      "sha256": "0c1f95e5592a82b1a398b14d9dbd82d80dc17be3f959670a0bdbff696f2eb07a"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_i2c_ex.d",
+      "sha256": "f7498357ad89ccd629030e0a6582c235bc5e1caebea900f435cc9b8ddaea7d21"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_mdma.d",
+      "sha256": "59c4e74aad9da98e51faa49fa3236402b7cd3dfe896a11542fedd42ac2a537d0"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_msp_1.d",
+      "sha256": "b7597722033153ac8ad62bfd306633f15bd41f680b0760f92fa1de10f792fcf4"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_pcd.d",
+      "sha256": "587773852848440dc87cb0ac166e96de2122a4a28e0266ed2c61847e13776be2"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_pcd_ex.d",
+      "sha256": "72dd641f1e5e3cab2afa8912e0aa22c5a16a5f5bb1e5869b2d522f7f03a9326a"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_pwr.d",
+      "sha256": "8265616875e6e569ed95c9103b81cb1ac30a3dcb826c29d89a63a12b6275f2e0"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_pwr_ex.d",
+      "sha256": "406eacb1519b9f872149dba4a8418ea78de485a79f963c6e483c06b58c86e6b2"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_rcc.d",
+      "sha256": "06f43f20379434fd4c0dd760f09852a0956c498c8c7bf8b609a8d7f2af50e635"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_rcc_ex.d",
+      "sha256": "feab2481f1571476be285f72c60e599af9cc6db5f341f304e9ed8e5d34ba1815"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_sd.d",
+      "sha256": "3a5a47669efdbf47b786c78ac803b09dc71d0d90a3c182aead0c295548cf460b"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_hal_sdram.d",
+      "sha256": "332e2d4d9fef663f3295d7e0d86ae2cc567432186ae57c6d92cf9534204c9785"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_it_1.d",
+      "sha256": "c2c4f975d36427b1558d2b13e33f41609397e57cceb6157c73bb42afac6c378c"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_ll_fmc.d",
+      "sha256": "9616b268d09423662109a570354827eea1a9eb4756c80d458bb6c10b359b7df9"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_ll_sdmmc.d",
+      "sha256": "a6eb0b72449c1833a139fd4fade8fa86003ed4d1c6561c20bed74d9b59bc8176"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\stm32h7xx_ll_usb.d",
+      "sha256": "800cc9634a130fabd7c24db75cc351eea26cf764f69499f3fea9ea85835c5df7"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\storage_fs.d",
+      "sha256": "56b01999908de09f3b6b5a6cbff5c1f00b62c863e434ad525c0dddf2f20de9a3"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\storage_service.d",
+      "sha256": "c6e95373d7f0207d3ecbbb0a557ea5552e7969a511b4230506cd48164b440bc9"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\sys.d",
+      "sha256": "745d921023f2545e50631fac9314eef22b99d9f604b4b07c1a48ad36cddd9930"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\system_stm32h7xx_dualcore_boot_cm4_cm7.d",
+      "sha256": "2d849eb1541f8c70c7d26d3dc7cf42a89e157c585894a56cedd79da2bdf28d57"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\tasks.d",
+      "sha256": "defb2717a13b8386c0abf911ded8c569cf97f85c2783a391b20fe808c926d46c"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\tcp.d",
+      "sha256": "82927cfeba3a30dd0a6ed2fd58080f3ba5034552935883c14c2354c0dfd87eea"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\tcp_in.d",
+      "sha256": "87afd90a6e700e39e660194a796183f0a819058dc4e3b4e7f91b98d22daf78e3"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\tcp_out.d",
+      "sha256": "8957a6eacc88a6559de43916992f18cc5d941d194a538f4f85ed89d0480330c8"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\timeouts.d",
+      "sha256": "2ae86d6e7ee1104f66d89943a4fc0858b94004db7fa188424e48e89e22e673ed"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\udp.d",
+      "sha256": "9f3624f643f6cc44710e913bab7940abbaab0cb8497d32d3a3be313375a6ba1a"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usbd_core.d",
+      "sha256": "aef60ef03af2483ba90fad85200f08c4419809525a32833ccb1bd8b2a5e09149"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usbd_ctlreq.d",
+      "sha256": "67ce0c344781f2ca739627807595c72d20e01afeef0f3c7f0a0803b48ed8ddfb"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usbd_ioreq.d",
+      "sha256": "7a5e5de7013667c668e313d32c1cd17451a8c0199cf7549e7023a7799be4ee98"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usb_device.d",
+      "sha256": "d07c80b403a4a72ee71303eb039ff74c21a84919f80c7f68e5cf54a3bda389e0"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usb_mode.d",
+      "sha256": "52b379a92dde0f0c6a8dda0d463de5b5373f8c9092eef752a9ccacae7d3aca25"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usb_service.d",
+      "sha256": "6d5c37f0542dc1c74f3d73d603e96af8a757baa486bb6020c22e6a943ed7a947"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usb_test_device.d",
+      "sha256": "b548f9d88a6b83ce1a4d8635782a27cf5c558de45b7df8e162784e6cb0c867c8"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usb_uvc_class.d",
+      "sha256": "24bbee2ea38aab6914a2e9c57c6ceeff09bc064c2e7ea9214b2743d49f97c12a"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usb_uvc_desc.d",
+      "sha256": "043d3e1ef8e3c98e09c5c59891b86dfe18115896f2aee3ded32a06f3c1422cd3"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\usb_uvc_payload.d",
+      "sha256": "2d82b1b4307309e04eb17cab707e2627f34cbd71053c63c2f14292dcfc42f091"
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\video_config.d",
+      "sha256": "a977d331912e937ba1372bf8f562af8eaaaa91e9e9f929c8d79e64fffe8a875a"
+    }
+  ],
+  "dependencies_missing_identity": [],
+  "regions": [
+    {
+      "name": "ER_IROM1",
+      "address": 134217728,
+      "bytes": 226884,
+      "type": "SHT_PROGBITS",
+      "flags": 6
+    },
+    {
+      "name": "ER_FW_INIT",
+      "address": 134444612,
+      "bytes": 168,
+      "type": "SHT_PROGBITS",
+      "flags": 2
+    },
+    {
+      "name": "ER_DEVICE_EXPORT",
+      "address": 134444780,
+      "bytes": 4,
+      "type": "SHT_PROGBITS",
+      "flags": 2
+    },
+    {
+      "name": "RW_SHARED",
+      "address": 939524096,
+      "bytes": 4,
+      "type": "SHT_PROGBITS",
+      "flags": 3
+    },
+    {
+      "name": "RW_SDMMC_DMA",
+      "address": 603979776,
+      "bytes": 32768,
+      "type": "SHT_NOBITS",
+      "flags": 3
+    },
+    {
+      "name": "RW_ETHERNET_DMA",
+      "address": 604471296,
+      "bytes": 12544,
+      "type": "SHT_NOBITS",
+      "flags": 3
+    },
+    {
+      "name": "RW_ETHERNET_CPU",
+      "address": 604045312,
+      "bytes": 204,
+      "type": "SHT_PROGBITS",
+      "flags": 3
+    },
+    {
+      "name": "RW_ETHERNET_CPU",
+      "address": 604045516,
+      "bytes": 43028,
+      "type": "SHT_NOBITS",
+      "flags": 3
+    },
+    {
+      "name": "RW_NETWORK_JPEG",
+      "address": 604110848,
+      "bytes": 61440,
+      "type": "SHT_NOBITS",
+      "flags": 3
+    },
+    {
+      "name": "RW_ETH_MDIO_FAULT",
+      "address": 537001920,
+      "bytes": 44,
+      "type": "SHT_NOBITS",
+      "flags": 3
+    },
+    {
+      "name": "RW_IRAM1",
+      "address": 536870912,
+      "bytes": 388,
+      "type": "SHT_PROGBITS",
+      "flags": 3
+    },
+    {
+      "name": "RW_IRAM1",
+      "address": 536872080,
+      "bytes": 88520,
+      "type": "SHT_NOBITS",
+      "flags": 3
+    }
+  ],
+  "map_regions": {
+    "ER_IROM1": {
+      "address": 134217728,
+      "bytes": 226884,
+      "capacity": 1048576
+    },
+    "ER_FW_INIT": {
+      "address": 134444612,
+      "bytes": 168,
+      "capacity": 4294967295
+    },
+    "ER_DEVICE_EXPORT": {
+      "address": 134444780,
+      "bytes": 4,
+      "capacity": 4294967295
+    },
+    "RW_IRAM1": {
+      "address": 536870912,
+      "bytes": 89688,
+      "capacity": 131008
+    },
+    "RW_ETH_MDIO_FAULT": {
+      "address": 537001920,
+      "bytes": 44,
+      "capacity": 64
+    },
+    "RW_SDMMC_DMA": {
+      "address": 603979776,
+      "bytes": 32768,
+      "capacity": 32768
+    },
+    "RW_ETHERNET_CPU": {
+      "address": 604045312,
+      "bytes": 43232,
+      "capacity": 65536
+    },
+    "RW_NETWORK_JPEG": {
+      "address": 604110848,
+      "bytes": 61440,
+      "capacity": 61440
+    },
+    "RW_ETHERNET_DMA": {
+      "address": 604471296,
+      "bytes": 12544,
+      "capacity": 32768
+    },
+    "RW_SHARED": {
+      "address": 939524096,
+      "bytes": 320,
+      "capacity": 4096
+    }
+  },
+  "hardware": "NOT_RUN",
+  "mpu_register_readback": "NOT_RUN; H3 scope has no independent MPU hardware test",
+  "stack_watermarks": "NOT_RUN; static allocation checked here, runtime use requires H3 evidence",
+  "map_region_lines": [
+    "    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00037644, Max: 0x00100000, ABSOLUTE)",
+    "    Execution Region ER_FW_INIT (Exec base: 0x08037644, Load base: 0x08037644, Size: 0x000000a8, Max: 0xffffffff, ABSOLUTE)",
+    "    Execution Region ER_DEVICE_EXPORT (Exec base: 0x080376ec, Load base: 0x080376ec, Size: 0x00000004, Max: 0xffffffff, ABSOLUTE)",
+    "    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080377c0, Size: 0x00015e58, Max: 0x0001ffc0, ABSOLUTE, COMPRESSED[0x00000184])",
+    "    Execution Region RW_ETH_MDIO_FAULT (Exec base: 0x2001ffc0, Load base: 0x080377c0, Size: 0x0000002c, Max: 0x00000040, ABSOLUTE, UNINIT)",
+    "    Execution Region RW_SDMMC_DMA (Exec base: 0x24000000, Load base: 0x080376f4, Size: 0x00008000, Max: 0x00008000, ABSOLUTE, UNINIT)",
+    "    Execution Region RW_ETHERNET_CPU (Exec base: 0x24010000, Load base: 0x080376f4, Size: 0x0000a8e0, Max: 0x00010000, ABSOLUTE)",
+    "    Execution Region RW_NETWORK_JPEG (Exec base: 0x24020000, Load base: 0x080377c0, Size: 0x0000f000, Max: 0x0000f000, ABSOLUTE, UNINIT)",
+    "    Execution Region RW_ETHERNET_DMA (Exec base: 0x24078000, Load base: 0x080376f4, Size: 0x00003100, Max: 0x00008000, ABSOLUTE, UNINIT)",
+    "    Execution Region RW_SHARED (Exec base: 0x38000000, Load base: 0x080376f0, Size: 0x00000140, Max: 0x00001000, ABSOLUTE, UNINIT, COMPRESSED[0x00000004])"
+  ]
+}

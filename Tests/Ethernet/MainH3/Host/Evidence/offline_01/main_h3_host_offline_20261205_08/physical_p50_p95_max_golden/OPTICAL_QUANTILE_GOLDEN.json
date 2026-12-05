@@ -1,0 +1,425 @@
+{
+  "status": "PASS",
+  "metric": "physical_source_transition_to_received_display_transition",
+  "includes": "source screen transition, camera acquisition wait/exposure, transport, PC decode and physical received-screen presentation",
+  "not_claimed": "exact sensor exposure-start-to-photon latency or software-submit timestamp difference",
+  "same_external_pts_clock_for_both_endpoints": true,
+  "estimates": {
+    "samples": 20,
+    "p50_ms": 100.0,
+    "p95_ms": 190.0,
+    "max_ms": 200.0,
+    "quantile_method": "nearest_rank_ceil_p_times_n"
+  },
+  "lower_bounds": {
+    "samples": 20,
+    "p50_ms": 85,
+    "p95_ms": 175,
+    "max_ms": 185,
+    "quantile_method": "nearest_rank_ceil_p_times_n"
+  },
+  "upper_bounds": {
+    "samples": 20,
+    "p50_ms": 115,
+    "p95_ms": 205,
+    "max_ms": 215,
+    "quantile_method": "nearest_rank_ceil_p_times_n"
+  },
+  "samples": [
+    {
+      "sequence": 1,
+      "estimate_ms": 12.5,
+      "lower_ms": 0,
+      "upper_ms": 25,
+      "reference": {
+        "lower_ms": 490,
+        "upper_ms": 500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 500,
+        "upper_ms": 510,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 2,
+      "estimate_ms": 20.0,
+      "lower_ms": 5,
+      "upper_ms": 35,
+      "reference": {
+        "lower_ms": 990,
+        "upper_ms": 1000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 1010,
+        "upper_ms": 1020,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 3,
+      "estimate_ms": 30.0,
+      "lower_ms": 15,
+      "upper_ms": 45,
+      "reference": {
+        "lower_ms": 1490,
+        "upper_ms": 1500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 1520,
+        "upper_ms": 1530,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 4,
+      "estimate_ms": 40.0,
+      "lower_ms": 25,
+      "upper_ms": 55,
+      "reference": {
+        "lower_ms": 1990,
+        "upper_ms": 2000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 2030,
+        "upper_ms": 2040,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 5,
+      "estimate_ms": 50.0,
+      "lower_ms": 35,
+      "upper_ms": 65,
+      "reference": {
+        "lower_ms": 2490,
+        "upper_ms": 2500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 2540,
+        "upper_ms": 2550,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 6,
+      "estimate_ms": 60.0,
+      "lower_ms": 45,
+      "upper_ms": 75,
+      "reference": {
+        "lower_ms": 2990,
+        "upper_ms": 3000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 3050,
+        "upper_ms": 3060,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 7,
+      "estimate_ms": 70.0,
+      "lower_ms": 55,
+      "upper_ms": 85,
+      "reference": {
+        "lower_ms": 3490,
+        "upper_ms": 3500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 3560,
+        "upper_ms": 3570,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 8,
+      "estimate_ms": 80.0,
+      "lower_ms": 65,
+      "upper_ms": 95,
+      "reference": {
+        "lower_ms": 3990,
+        "upper_ms": 4000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 4070,
+        "upper_ms": 4080,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 9,
+      "estimate_ms": 90.0,
+      "lower_ms": 75,
+      "upper_ms": 105,
+      "reference": {
+        "lower_ms": 4490,
+        "upper_ms": 4500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 4580,
+        "upper_ms": 4590,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 10,
+      "estimate_ms": 100.0,
+      "lower_ms": 85,
+      "upper_ms": 115,
+      "reference": {
+        "lower_ms": 4990,
+        "upper_ms": 5000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 5090,
+        "upper_ms": 5100,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 11,
+      "estimate_ms": 110.0,
+      "lower_ms": 95,
+      "upper_ms": 125,
+      "reference": {
+        "lower_ms": 5490,
+        "upper_ms": 5500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 5600,
+        "upper_ms": 5610,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 12,
+      "estimate_ms": 120.0,
+      "lower_ms": 105,
+      "upper_ms": 135,
+      "reference": {
+        "lower_ms": 5990,
+        "upper_ms": 6000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 6110,
+        "upper_ms": 6120,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 13,
+      "estimate_ms": 130.0,
+      "lower_ms": 115,
+      "upper_ms": 145,
+      "reference": {
+        "lower_ms": 6490,
+        "upper_ms": 6500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 6620,
+        "upper_ms": 6630,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 14,
+      "estimate_ms": 140.0,
+      "lower_ms": 125,
+      "upper_ms": 155,
+      "reference": {
+        "lower_ms": 6990,
+        "upper_ms": 7000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 7130,
+        "upper_ms": 7140,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 15,
+      "estimate_ms": 150.0,
+      "lower_ms": 135,
+      "upper_ms": 165,
+      "reference": {
+        "lower_ms": 7490,
+        "upper_ms": 7500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 7640,
+        "upper_ms": 7650,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 16,
+      "estimate_ms": 160.0,
+      "lower_ms": 145,
+      "upper_ms": 175,
+      "reference": {
+        "lower_ms": 7990,
+        "upper_ms": 8000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 8150,
+        "upper_ms": 8160,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 17,
+      "estimate_ms": 170.0,
+      "lower_ms": 155,
+      "upper_ms": 185,
+      "reference": {
+        "lower_ms": 8490,
+        "upper_ms": 8500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 8660,
+        "upper_ms": 8670,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 18,
+      "estimate_ms": 180.0,
+      "lower_ms": 165,
+      "upper_ms": 195,
+      "reference": {
+        "lower_ms": 8990,
+        "upper_ms": 9000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 9170,
+        "upper_ms": 9180,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 19,
+      "estimate_ms": 190.0,
+      "lower_ms": 175,
+      "upper_ms": 205,
+      "reference": {
+        "lower_ms": 9490,
+        "upper_ms": 9500,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 9680,
+        "upper_ms": 9690,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    },
+    {
+      "sequence": 20,
+      "estimate_ms": 200.0,
+      "lower_ms": 185,
+      "upper_ms": 215,
+      "reference": {
+        "lower_ms": 9990,
+        "upper_ms": 10000,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      },
+      "received": {
+        "lower_ms": 10190,
+        "upper_ms": 10200,
+        "ambiguous_first": false,
+        "preceding_frame_valid": true
+      }
+    }
+  ],
+  "rejected": [],
+  "invalid_labels": {
+    "reference": 0,
+    "received": 0
+  },
+  "target_sequences": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "timing_evidence": {
+    "external_capture_verified": true,
+    "max_exposure_ms": 2,
+    "max_rolling_readout_ms": 3,
+    "description": "OFFLINE SYNTHETIC GOLDEN ONLY"
+  },
+  "uncertainty_rule": "first-visible transitions bracketed by external frame PTS; add exposure+rolling-readout to each difference bound",
+  "evidence_kind": "OFFLINE_SIMULATION_NOT_HARDWARE_PASS"
+}

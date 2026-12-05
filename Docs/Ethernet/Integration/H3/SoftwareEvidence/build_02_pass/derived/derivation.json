@@ -1,0 +1,31 @@
+{
+  "baseline": "50ed5bcdcd4e680ad551d7a8975dda7771dd9d07",
+  "variants": {
+    "CM7/ApplicationV3/Core/app_services.c": {
+      "original_sha256": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+      "derived_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\derived\\app_services.c",
+      "derived_sha256": "87bb757ef6ff348f6445f2aeff4ce1de5e41ecb49c537a9c5cafa0ff6e6ec7a4",
+      "original_unchanged": true
+    },
+    "CM7/ApplicationV3/Runtime/queue_pool.c": {
+      "original_sha256": "5e9fc1aec272b07506e4908fa4f479de29e2e32d02286492d5658ae915ff8961",
+      "derived_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\derived\\queue_pool.c",
+      "derived_sha256": "aabfb9959f805ffaef080b739bdaa7749e5740c9495b6a00a1fc6010d6107d1a",
+      "original_unchanged": true
+    },
+    "Common/Inc/runtime_event.h": {
+      "original_sha256": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979",
+      "derived_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\derived\\include\\runtime_event.h",
+      "derived_sha256": "e2d14b1984ff0df54e842a6ff902365aef5b070b07470389a19c08cea3d59efb",
+      "original_unchanged": true
+    }
+  },
+  "product_services": 4,
+  "acceptance_services": 5,
+  "product_task_identities": 6,
+  "acceptance_task_identities": 7,
+  "message_slots": 13,
+  "signal_slots": 5,
+  "extra_stack_words": 768,
+  "new_task_priority": 1
+}
