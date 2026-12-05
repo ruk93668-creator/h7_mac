@@ -72,4 +72,4 @@ def main():
  for key,target,jpeg in [('cm7_jpeg','h7_mac_CM7',1),('cm7_raw','h7_mac_CM7',0),('cm4','h7_mac_CM4',1)]:result.append(build(source,out,key,target,jpeg,hashes))
  write(out/'SUMMARY.json',{'status':'PASS' if all(result) else 'FAIL','base':BASE,'phase':args.phase,'profiles':dict(zip(('cm7_jpeg','cm7_raw','cm4'),result)),'hardware':'NOT_RUN'})
  return 0 if all(result) else 1
-if __name__=='__main__':raise SystemExit(main())
+if __name__=='__main__':raise SystemExit(main())

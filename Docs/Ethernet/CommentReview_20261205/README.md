@@ -52,3 +52,7 @@ Ethernet independent driver、Ethernet lwIP port、Ethernet Service，以及Appl
 文件明细和SHA见 `FILE_REVIEW.md`、`Evidence/TOKEN_EQUIVALENCE_DELIVERY.json`；完整54文件差异为 `COMMENT_ONLY_DIFF.patch`。全部AXF/HEX/MAP与生成器旧版本留在本地新的运行目录，Git仅提交注释及审核所需文本/JSON/日志，不提交构建产物或运行库。
 
 完成后等待用户亲自审查；本次注释通过不替代全部架构/风格审批和最终单独合并授权。
+
+## 验证脚本行尾修正
+
+最后空白检查发现两个验证Python脚本含重复CR行尾。检查失败后后续命令仍产生了本地提交，尚未推送；保留该提交，再追加仅工具/报告修正。两个脚本规范为LF，Python AST（排除位置属性）前后一致。生产54文件、编译配置、测试、Flash产物和验证结论未变化。原工具字节可从首次本地提交恢复，原交付清单保存在Evidence/Provenance；具体记录见TOOL_LINE_ENDING_CORRECTION.json。

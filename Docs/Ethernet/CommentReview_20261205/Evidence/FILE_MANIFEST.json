@@ -1,7 +1,7 @@
 {
   "scope": "COMMENT_ONLY_REVIEW_DELIVERY",
-  "payload_files": 64,
-  "payload_bytes": 2364858,
+  "payload_files": 67,
+  "payload_bytes": 2384389,
   "self_and_sums_excluded": true,
   "files": [
     {
@@ -205,6 +205,16 @@
       "sha256": "636078673dc4c6d246165c96f6851168ee8f7898bf4f3a30b97b6eff49fc234f"
     },
     {
+      "path": "Evidence/Provenance/BeforeToolLineEndingFix/FILE_MANIFEST.json",
+      "bytes": 11136,
+      "sha256": "da50fbb29a6db1ce3f60431b4b5a3c5c7879cb67ab944bdf2d30018bb3a6918f"
+    },
+    {
+      "path": "Evidence/Provenance/BeforeToolLineEndingFix/SHA256SUMS",
+      "bytes": 6715,
+      "sha256": "61d4a8d9409804a26f25a56fcaf3d14e434acbc6e36260c0804e5931ab17836d"
+    },
+    {
       "path": "Evidence/regression_02/application_v3.log",
       "bytes": 34168,
       "sha256": "1284376aa4618f573d729989aefbb429659687c21318296975cdbf53ddb1f274"
@@ -285,6 +295,11 @@
       "sha256": "ab4e1d0e6eb2c3fb4dbbb4289186e2ff342e79dcffbc8e61cf32e09176665387"
     },
     {
+      "path": "Evidence/TOOL_LINE_ENDING_CORRECTION.json",
+      "bytes": 1343,
+      "sha256": "49b18ff112e29d7c5ab94134ab5a929c57b6bcc9ad3552424e7ec865c0afe116"
+    },
+    {
       "path": "FILE_REVIEW.md",
       "bytes": 7631,
       "sha256": "35cad39ee933fde1902d2e096b5bedcaf785abc31af307899871667a1955d44e"
@@ -296,13 +311,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 5802,
-      "sha256": "77563105dab8aa1005f15e0b1b10b613f7159f69f732eddb35c9c63fbb2f47db"
+      "bytes": 6320,
+      "sha256": "5a42006c1d3b3929e54a9a12ac4cb0311e7451287c8e5b7d559b330c15572de5"
     },
     {
       "path": "Tools/build_comment_snapshots.py",
-      "bytes": 6196,
-      "sha256": "bf408b343499055548aa5544967e8b133a45c2dd1c6b788be7d4a801d01e5503"
+      "bytes": 6120,
+      "sha256": "0842881298628c17083b808086dd05aad9971b810685958447fb7401f8940758"
     },
     {
       "path": "Tools/compare_flash.py",
@@ -316,8 +331,8 @@
     },
     {
       "path": "Tools/run_comment_regression.py",
-      "bytes": 5174,
-      "sha256": "92080d3d598ca36963f3cfde47de4976ac4bbe4186f67f2e31b33e7ca9b62a21"
+      "bytes": 5069,
+      "sha256": "d24163cc829692036e7b7e5a88b8fcd5cbb2cfa331b7df6ac43b1b4c1cefbc35"
     },
     {
       "path": "Tools/verify_comments.py",

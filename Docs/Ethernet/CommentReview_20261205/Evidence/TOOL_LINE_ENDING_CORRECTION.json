@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "VERIFICATION_TOOLS_LINE_ENDINGS_ONLY",
+  "first_local_commit": "d5c1e04e50d672606b6a7735b485f48d6b34b37e",
+  "initial_gate": "whitespace check failed but subsequent local commit executed; not pushed then",
+  "corrective_action": "Preserve history; add follow-up tools-only formatting commit",
+  "source_production_files_changed_again": false,
+  "records": [
+    {
+      "path": "Docs/Ethernet/CommentReview_20261205/Tools/build_comment_snapshots.py",
+      "before_sha256": "bf408b343499055548aa5544967e8b133a45c2dd1c6b788be7d4a801d01e5503",
+      "after_sha256": "0842881298628c17083b808086dd05aad9971b810685958447fb7401f8940758",
+      "python_ast_equal": true,
+      "before_bytes_recoverable_from_git_commit": "d5c1e04e50d672606b6a7735b485f48d6b34b37e"
+    },
+    {
+      "path": "Docs/Ethernet/CommentReview_20261205/Tools/run_comment_regression.py",
+      "before_sha256": "92080d3d598ca36963f3cfde47de4976ac4bbe4186f67f2e31b33e7ca9b62a21",
+      "after_sha256": "d24163cc829692036e7b7e5a88b8fcd5cbb2cfa331b7df6ac43b1b4c1cefbc35",
+      "python_ast_equal": true,
+      "before_bytes_recoverable_from_git_commit": "d5c1e04e50d672606b6a7735b485f48d6b34b37e"
+    }
+  ],
+  "AST_equal": true,
+  "rebuild_needed": false,
+  "reason": "Production source, compile options, tests and Flash artifacts unchanged"
+}
