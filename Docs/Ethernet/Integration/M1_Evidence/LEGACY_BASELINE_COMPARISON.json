@@ -1,0 +1,1210 @@
+{
+  "status": "MATCHING_PRE_EXISTING_FAILURES",
+  "baseline_sha": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+  "baseline_initial_clean": true,
+  "baseline_clone": "D:\\32\\STM32H7\\h7_mac_wk\\output\\m1_legacy_baseline_20261205",
+  "candidate_sha": "3fb11ace71932a0faee1525a903828942c34f97e",
+  "candidate_results": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\results.json",
+  "source_c_h_py_sct_unchanged": true,
+  "changed_inputs": [],
+  "failed_suites_compared": 5,
+  "all_candidate_failed_suites_included": true,
+  "suites": {
+    "ipc_runtime": {
+      "candidate_status": "FAIL",
+      "candidate_exit": 1,
+      "baseline_status": "FAIL",
+      "baseline_exit": 1,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/IpcRuntime/run_tests.py"
+      ],
+      "baseline_log": "Docs/Ethernet/Integration/M1_Evidence/LegacyBaseline/ipc_runtime.log",
+      "candidate_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\ipc_runtime.log",
+      "candidate_log_sha256": "688908ea895e0df13e9e30dccd005ec8cb8111214c14f0651e24358108662a74",
+      "baseline_log_sha256": "688908ea895e0df13e9e30dccd005ec8cb8111214c14f0651e24358108662a74",
+      "baseline_summary": {
+        "total": 260,
+        "passed": 212,
+        "failed": 48
+      },
+      "candidate_summary": {
+        "total": 260,
+        "passed": 212,
+        "failed": 48
+      },
+      "baseline_failed_cases": [
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 17,
+          "result": "FAIL",
+          "failure_line": 218,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 18,
+          "result": "FAIL",
+          "failure_line": 219,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 19,
+          "result": "FAIL",
+          "failure_line": 220,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 21,
+          "result": "FAIL",
+          "failure_line": 222,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 26,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 32,
+          "result": "FAIL",
+          "failure_line": 232,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 33,
+          "result": "FAIL",
+          "failure_line": 233,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 34,
+          "result": "FAIL",
+          "failure_line": 234,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 38,
+          "result": "FAIL",
+          "failure_line": 238,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 45,
+          "result": "FAIL",
+          "failure_line": 245,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 46,
+          "result": "FAIL",
+          "failure_line": 246,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 48,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 17,
+          "result": "FAIL",
+          "failure_line": 218,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 18,
+          "result": "FAIL",
+          "failure_line": 219,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 19,
+          "result": "FAIL",
+          "failure_line": 220,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 21,
+          "result": "FAIL",
+          "failure_line": 222,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 26,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 32,
+          "result": "FAIL",
+          "failure_line": 232,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 33,
+          "result": "FAIL",
+          "failure_line": 233,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 34,
+          "result": "FAIL",
+          "failure_line": 234,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 38,
+          "result": "FAIL",
+          "failure_line": 238,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 45,
+          "result": "FAIL",
+          "failure_line": 245,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 46,
+          "result": "FAIL",
+          "failure_line": 246,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 48,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 17,
+          "result": "FAIL",
+          "failure_line": 218,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 18,
+          "result": "FAIL",
+          "failure_line": 219,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 19,
+          "result": "FAIL",
+          "failure_line": 220,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 21,
+          "result": "FAIL",
+          "failure_line": 222,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 26,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 32,
+          "result": "FAIL",
+          "failure_line": 232,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 33,
+          "result": "FAIL",
+          "failure_line": 233,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 34,
+          "result": "FAIL",
+          "failure_line": 234,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 38,
+          "result": "FAIL",
+          "failure_line": 238,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 45,
+          "result": "FAIL",
+          "failure_line": 245,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 46,
+          "result": "FAIL",
+          "failure_line": 246,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 48,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 17,
+          "result": "FAIL",
+          "failure_line": 218,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 18,
+          "result": "FAIL",
+          "failure_line": 219,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 19,
+          "result": "FAIL",
+          "failure_line": 220,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 21,
+          "result": "FAIL",
+          "failure_line": 222,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 26,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 32,
+          "result": "FAIL",
+          "failure_line": 232,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 33,
+          "result": "FAIL",
+          "failure_line": 233,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 34,
+          "result": "FAIL",
+          "failure_line": 234,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 38,
+          "result": "FAIL",
+          "failure_line": 238,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 45,
+          "result": "FAIL",
+          "failure_line": 245,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 46,
+          "result": "FAIL",
+          "failure_line": 246,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 48,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        }
+      ],
+      "candidate_failed_cases": [
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 17,
+          "result": "FAIL",
+          "failure_line": 218,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 18,
+          "result": "FAIL",
+          "failure_line": 219,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 19,
+          "result": "FAIL",
+          "failure_line": 220,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 21,
+          "result": "FAIL",
+          "failure_line": 222,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 26,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 32,
+          "result": "FAIL",
+          "failure_line": 232,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 33,
+          "result": "FAIL",
+          "failure_line": 233,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 34,
+          "result": "FAIL",
+          "failure_line": 234,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 38,
+          "result": "FAIL",
+          "failure_line": 238,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 45,
+          "result": "FAIL",
+          "failure_line": 245,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 46,
+          "result": "FAIL",
+          "failure_line": 246,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O0",
+          "case": 48,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 17,
+          "result": "FAIL",
+          "failure_line": 218,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 18,
+          "result": "FAIL",
+          "failure_line": 219,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 19,
+          "result": "FAIL",
+          "failure_line": 220,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 21,
+          "result": "FAIL",
+          "failure_line": 222,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 26,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 32,
+          "result": "FAIL",
+          "failure_line": 232,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 33,
+          "result": "FAIL",
+          "failure_line": 233,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 34,
+          "result": "FAIL",
+          "failure_line": 234,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 38,
+          "result": "FAIL",
+          "failure_line": 238,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 45,
+          "result": "FAIL",
+          "failure_line": 245,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 46,
+          "result": "FAIL",
+          "failure_line": 246,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM7",
+          "optimization": "O2",
+          "case": 48,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 17,
+          "result": "FAIL",
+          "failure_line": 218,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 18,
+          "result": "FAIL",
+          "failure_line": 219,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 19,
+          "result": "FAIL",
+          "failure_line": 220,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 21,
+          "result": "FAIL",
+          "failure_line": 222,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 26,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 32,
+          "result": "FAIL",
+          "failure_line": 232,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 33,
+          "result": "FAIL",
+          "failure_line": 233,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 34,
+          "result": "FAIL",
+          "failure_line": 234,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 38,
+          "result": "FAIL",
+          "failure_line": 238,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 45,
+          "result": "FAIL",
+          "failure_line": 245,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 46,
+          "result": "FAIL",
+          "failure_line": 246,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O0",
+          "case": 48,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 17,
+          "result": "FAIL",
+          "failure_line": 218,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 18,
+          "result": "FAIL",
+          "failure_line": 219,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 19,
+          "result": "FAIL",
+          "failure_line": 220,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 21,
+          "result": "FAIL",
+          "failure_line": 222,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 26,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 32,
+          "result": "FAIL",
+          "failure_line": 232,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 33,
+          "result": "FAIL",
+          "failure_line": 233,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 34,
+          "result": "FAIL",
+          "failure_line": 234,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 38,
+          "result": "FAIL",
+          "failure_line": 238,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 45,
+          "result": "FAIL",
+          "failure_line": 245,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 46,
+          "result": "FAIL",
+          "failure_line": 246,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        },
+        {
+          "role": "CM4",
+          "optimization": "O2",
+          "case": 48,
+          "result": "FAIL",
+          "failure_line": 199,
+          "emulator_error": null,
+          "unsafe_debug_writes": []
+        }
+      ],
+      "same_failure_signature": true,
+      "cause": "Main has 100 ms heartbeat period x miss limit 10 = 1000 ms; legacy runtime cases still expect timeout at 500 ms.",
+      "source_evidence": [
+        "Common/Inc/ipc_config.h:11",
+        "Common/Inc/ipc_config.h:14",
+        "Common/Src/ipc_runtime.c:106",
+        "Tests/IpcRuntime/runtime_test.c:218"
+      ],
+      "test_input_hashes": {
+        "Tests/IpcRuntime/runtime_test.c": {
+          "baseline": "e6e09f623a14fef66a8ed3ad7af2e0e33b5f06d1f0472e6e6358f6560e26d34f",
+          "candidate": "e6e09f623a14fef66a8ed3ad7af2e0e33b5f06d1f0472e6e6358f6560e26d34f",
+          "identical": true
+        },
+        "Tests/IpcRuntime/run_build.py": {
+          "baseline": "928bd2f9cba19c42e87d837bd8533c1fec7b42263285288e13d5e4d248e4e8d2",
+          "candidate": "928bd2f9cba19c42e87d837bd8533c1fec7b42263285288e13d5e4d248e4e8d2",
+          "identical": true
+        },
+        "Tests/IpcRuntime/run_task_tests.py": {
+          "baseline": "b92f6a6d3c24f94c193b83383f3884108f33734bcc970cea85d3d894cb8de2be",
+          "candidate": "b92f6a6d3c24f94c193b83383f3884108f33734bcc970cea85d3d894cb8de2be",
+          "identical": true
+        },
+        "Tests/IpcRuntime/run_tests.py": {
+          "baseline": "7fd636f7882eb0b3510612b7a7e2696f80a7d0e2ad31e4fd126aed231216bbcb",
+          "candidate": "7fd636f7882eb0b3510612b7a7e2696f80a7d0e2ad31e4fd126aed231216bbcb",
+          "identical": true
+        },
+        "Tests/IpcRuntime/task_test.c": {
+          "baseline": "1f534e62d06baadc4056d97ea0b8db0d5bedd617bfe93c3f69fa2629953699a0",
+          "candidate": "1f534e62d06baadc4056d97ea0b8db0d5bedd617bfe93c3f69fa2629953699a0",
+          "identical": true
+        },
+        "Tests/IpcRuntime/task_test.sct": {
+          "baseline": "090c2659dbd1e45946ff54ae30186e36509e1f8dae47f9c5df5ebaedadeb97ab",
+          "candidate": "090c2659dbd1e45946ff54ae30186e36509e1f8dae47f9c5df5ebaedadeb97ab",
+          "identical": true
+        },
+        "Tests/IpcRuntime/test.sct": {
+          "baseline": "f5db023c15cf9bb11c7ffb3b60c283cdebc8ad0f8c9e4866af0b9fc5a5c5e1d1",
+          "candidate": "f5db023c15cf9bb11c7ffb3b60c283cdebc8ad0f8c9e4866af0b9fc5a5c5e1d1",
+          "identical": true
+        }
+      },
+      "test_inputs_identical": true,
+      "classification": "MATCHING_PRE_EXISTING_FAILURE"
+    },
+    "ipc_status_legacy": {
+      "candidate_status": "FAIL",
+      "candidate_exit": 1,
+      "baseline_status": "FAIL",
+      "baseline_exit": 1,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/IpcStatus/run_tests.py"
+      ],
+      "baseline_log": "Docs/Ethernet/Integration/M1_Evidence/LegacyBaseline/ipc_status_legacy.log",
+      "candidate_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\ipc_status_legacy.log",
+      "candidate_log_sha256": "c938c557129019bd8599e7226f3a05cddea4ea92c982ba95879211d5264efdf3",
+      "baseline_log_sha256": "35a2e1914ffdfff23f6d73fe91f4fb52ea89f3790ad8804ea6425bd95920872b",
+      "same_failure_signature": true,
+      "signature": "cannot open source input file \"app_status.h\"",
+      "cause": "Legacy test still includes app_status.h through the removed CM7/Application include location; main production uses ApplicationV3/Core.",
+      "source_evidence": [
+        "Tests/IpcStatus/status_test.c:6",
+        "Tests/IpcStatus/run_tests.py:26",
+        "CM7/ApplicationV3/Core/app_status.h:1"
+      ],
+      "test_input_hashes": {
+        "Tests/IpcStatus/kernel_test.c": {
+          "baseline": "891dce4ce409782f93641555a91342ab5f959d9b2f2f0f098b9f6f8ed8273205",
+          "candidate": "891dce4ce409782f93641555a91342ab5f959d9b2f2f0f098b9f6f8ed8273205",
+          "identical": true
+        },
+        "Tests/IpcStatus/run_build.py": {
+          "baseline": "928bd2f9cba19c42e87d837bd8533c1fec7b42263285288e13d5e4d248e4e8d2",
+          "candidate": "928bd2f9cba19c42e87d837bd8533c1fec7b42263285288e13d5e4d248e4e8d2",
+          "identical": true
+        },
+        "Tests/IpcStatus/run_kernel_tests.py": {
+          "baseline": "97ae87e16b21b5cd7cb24e8ad270ba215faa6a2a57af7d5140f76da4fecbd0ed",
+          "candidate": "97ae87e16b21b5cd7cb24e8ad270ba215faa6a2a57af7d5140f76da4fecbd0ed",
+          "identical": true
+        },
+        "Tests/IpcStatus/run_tests.py": {
+          "baseline": "e271ec4beb2c384645c6147a19d414c4b578413a2f930222797149592628c807",
+          "candidate": "e271ec4beb2c384645c6147a19d414c4b578413a2f930222797149592628c807",
+          "identical": true
+        },
+        "Tests/IpcStatus/status_test.c": {
+          "baseline": "65df7f83d8ba392052efa0abbfb50da1ed7c9662eb7e460e4cbe086575d44cb0",
+          "candidate": "65df7f83d8ba392052efa0abbfb50da1ed7c9662eb7e460e4cbe086575d44cb0",
+          "identical": true
+        },
+        "Tests/IpcStatus/task_test.sct": {
+          "baseline": "090c2659dbd1e45946ff54ae30186e36509e1f8dae47f9c5df5ebaedadeb97ab",
+          "candidate": "090c2659dbd1e45946ff54ae30186e36509e1f8dae47f9c5df5ebaedadeb97ab",
+          "identical": true
+        },
+        "Tests/IpcStatus/test.sct": {
+          "baseline": "f5db023c15cf9bb11c7ffb3b60c283cdebc8ad0f8c9e4866af0b9fc5a5c5e1d1",
+          "candidate": "f5db023c15cf9bb11c7ffb3b60c283cdebc8ad0f8c9e4866af0b9fc5a5c5e1d1",
+          "identical": true
+        }
+      },
+      "test_inputs_identical": true,
+      "classification": "MATCHING_PRE_EXISTING_FAILURE",
+      "current_result_json_generated": false
+    },
+    "uvc_lifecycle": {
+      "candidate_status": "FAIL",
+      "candidate_exit": 1,
+      "baseline_status": "FAIL",
+      "baseline_exit": 1,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/UvcLifecycle/run_tests.py"
+      ],
+      "baseline_log": "Docs/Ethernet/Integration/M1_Evidence/LegacyBaseline/uvc_lifecycle.log",
+      "candidate_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\uvc_lifecycle.log",
+      "candidate_log_sha256": "b3ca33e532845ba20005a0c2ad368df9325899718fc4899bc6fe3a48d1a873b2",
+      "baseline_log_sha256": "d5df34ce1d10e18e8a2093028f4cc3770b8dccb9cbf9d482826627ef9f6836b4",
+      "baseline_missing_symbols": [
+        "Platform_SyncDisableIrq",
+        "Platform_SyncGetPrimask",
+        "Platform_SyncMemoryBarrier",
+        "Platform_SyncRestoreIrq"
+      ],
+      "candidate_missing_symbols": [
+        "Platform_SyncDisableIrq",
+        "Platform_SyncGetPrimask",
+        "Platform_SyncMemoryBarrier",
+        "Platform_SyncRestoreIrq"
+      ],
+      "same_failure_signature": true,
+      "cause": "Legacy no_scanlib fixture links real usb_device.c through included test sources, but its build does not link platform_sync.c or supply these four synchronization stubs.",
+      "source_evidence": [
+        "Tests/UvcLifecycle/run_tests.py:46",
+        "CM7/Platform/usb_device.c:397"
+      ],
+      "test_input_hashes": {
+        "Tests/UvcLifecycle/lifecycle_test.c": {
+          "baseline": "547857c278f62552def9e82c81d765cc7382180ea2f7c8011acf1de2f4855289",
+          "candidate": "547857c278f62552def9e82c81d765cc7382180ea2f7c8011acf1de2f4855289",
+          "identical": true
+        },
+        "Tests/UvcLifecycle/run_tests.py": {
+          "baseline": "cabdb1dd3e55aa43d4715f493e18286b6758fbdffc3d445b9853ffc71ede37ad",
+          "candidate": "cabdb1dd3e55aa43d4715f493e18286b6758fbdffc3d445b9853ffc71ede37ad",
+          "identical": true
+        }
+      },
+      "test_inputs_identical": true,
+      "classification": "MATCHING_PRE_EXISTING_FAILURE",
+      "current_result_json_generated": false
+    },
+    "uvc_streaming": {
+      "candidate_status": "FAIL",
+      "candidate_exit": 1,
+      "baseline_status": "FAIL",
+      "baseline_exit": 1,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/UvcStreaming/run_tests.py"
+      ],
+      "baseline_log": "Docs/Ethernet/Integration/M1_Evidence/LegacyBaseline/uvc_streaming.log",
+      "candidate_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\uvc_streaming.log",
+      "candidate_log_sha256": "5149f950cb30cdae643dccd368af19a0599bc5c175cf29ff9d78edcd7ebdc764",
+      "baseline_log_sha256": "820499c11d76c3220e5c5279a296900c2a69b96f82835dc24f6b78c06a68f6af",
+      "baseline_missing_symbols": [
+        "Platform_SyncDisableIrq",
+        "Platform_SyncGetPrimask",
+        "Platform_SyncMemoryBarrier",
+        "Platform_SyncRestoreIrq"
+      ],
+      "candidate_missing_symbols": [
+        "Platform_SyncDisableIrq",
+        "Platform_SyncGetPrimask",
+        "Platform_SyncMemoryBarrier",
+        "Platform_SyncRestoreIrq"
+      ],
+      "same_failure_signature": true,
+      "cause": "Legacy no_scanlib fixture links real usb_device.c through included test sources, but its build does not link platform_sync.c or supply these four synchronization stubs.",
+      "source_evidence": [
+        "Tests/UvcStreaming/run_tests.py:53",
+        "CM7/Platform/usb_device.c:397"
+      ],
+      "test_input_hashes": {
+        "Tests/UvcStreaming/run_tests.py": {
+          "baseline": "0967681655bac7fab6a8032fd84110d7d752d2dbca18a2e45b306c916d9a227b",
+          "candidate": "0967681655bac7fab6a8032fd84110d7d752d2dbca18a2e45b306c916d9a227b",
+          "identical": true
+        },
+        "Tests/UvcStreaming/stream_test.c": {
+          "baseline": "e9a7a8d98146339fdebf23d2cf813bc97bd1f8917d7b4f296a284f82b297a1b4",
+          "candidate": "e9a7a8d98146339fdebf23d2cf813bc97bd1f8917d7b4f296a284f82b297a1b4",
+          "identical": true
+        }
+      },
+      "test_inputs_identical": true,
+      "classification": "MATCHING_PRE_EXISTING_FAILURE",
+      "current_result_json_generated": false
+    },
+    "sdram_range": {
+      "candidate_status": "FAIL",
+      "candidate_exit": 1,
+      "baseline_status": "FAIL",
+      "baseline_exit": 1,
+      "command": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-B",
+        "Tests/SdramRange/run_tests.py"
+      ],
+      "baseline_log": "Docs/Ethernet/Integration/M1_Evidence/LegacyBaseline/sdram_range.log",
+      "candidate_log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\sdram_range.log",
+      "candidate_log_sha256": "a90fa03e01437b0ee8bdb10d43785146b9fbdb30d6628463e7ceb81d5731ae86",
+      "baseline_log_sha256": "f4178b58cba8ce9a2b3f1c5064ba9b5355740407426652a4dea3cd21d8d6de2f",
+      "baseline_summary": {
+        "total": 26,
+        "pass": 18,
+        "fail": 8,
+        "compiled_values": [
+          3489660928,
+          67108864,
+          8388608,
+          3498049536,
+          3489661952,
+          3498049536,
+          7,
+          614400,
+          32,
+          64512
+        ]
+      },
+      "candidate_summary": {
+        "total": 26,
+        "pass": 18,
+        "fail": 8,
+        "compiled_values": [
+          3489660928,
+          67108864,
+          8388608,
+          3498049536,
+          3489661952,
+          3498049536,
+          7,
+          614400,
+          32,
+          64512
+        ]
+      },
+      "baseline_failed_cases": [
+        "Business window exactly 4MiB",
+        "Five 600KiB stream buffers",
+        "Exact stream end",
+        "Window tail bounded",
+        "64KiB window cannot fit stream",
+        "zero window rejected",
+        "non power-of-two window rejected",
+        "window beyond chip rejected"
+      ],
+      "candidate_failed_cases": [
+        "Business window exactly 4MiB",
+        "Five 600KiB stream buffers",
+        "Exact stream end",
+        "Window tail bounded",
+        "64KiB window cannot fit stream",
+        "zero window rejected",
+        "non power-of-two window rejected",
+        "window beyond chip rejected"
+      ],
+      "same_failure_signature": true,
+      "cause": "Main uses 8 MiB SDRAM window and seven 600 KiB buffers; legacy test expects 4 MiB/five buffers. Negative header substitutions still search for absent 0x00400000UL.",
+      "source_evidence": [
+        "CM7/BSP/bsp_sdram.h:14",
+        "CM7/Media/Src/camera_capture.c:11",
+        "Tests/SdramRange/run_tests.py:26",
+        "Tests/SdramRange/run_tests.py:45"
+      ],
+      "test_input_hashes": {
+        "Tests/SdramRange/layout_probe.c": {
+          "baseline": "3c816931d1c0a53941e96aeb49599da865a8c8fb1be28bcf181165af1d298ab9",
+          "candidate": "3c816931d1c0a53941e96aeb49599da865a8c8fb1be28bcf181165af1d298ab9",
+          "identical": true
+        },
+        "Tests/SdramRange/run_tests.py": {
+          "baseline": "fc78b76ff34932a94148271cb075f561a4079ca8e0017c9a4df44613831de301",
+          "candidate": "fc78b76ff34932a94148271cb075f561a4079ca8e0017c9a4df44613831de301",
+          "identical": true
+        }
+      },
+      "test_inputs_identical": true,
+      "classification": "MATCHING_PRE_EXISTING_FAILURE"
+    }
+  },
+  "hardware": "NOT_RUN",
+  "statement": "Matching baseline FAIL remains FAIL; this comparison does not convert legacy tests to PASS or modify production/testing logic.",
+  "historical_results_not_used": [
+    "IpcStatus/HISTORICAL_PREEXISTING_results.json",
+    "UvcStreaming/HISTORICAL_PREEXISTING_results.json"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "input_binding": {
+    "status": "PASS",
+    "input_files": 3565,
+    "only_expected_input_differences": [
+      "Platform/Ethernet/eth_board_stm32h747.c",
+      "Platform/Ethernet/eth_dma.c",
+      "Platform/Ethernet/eth_dma.h",
+      "Platform/Ethernet/eth_mac.c",
+      "Platform/Ethernet/eth_mac.h",
+      "Platform/Ethernet/eth_memory.c",
+      "Platform/Ethernet/eth_netif.c",
+      "Platform/Ethernet/eth_netif.h",
+      "Platform/Ethernet/eth_network.c",
+      "Platform/Ethernet/eth_network.h",
+      "Platform/Ethernet/eth_phy.c",
+      "Platform/Ethernet/eth_phy.h",
+      "Platform/Ethernet/eth_transport.c",
+      "Platform/Ethernet/eth_transport.h",
+      "Platform/Ethernet/eth_types.h",
+      "Platform/Ethernet/eth_udp.c",
+      "Platform/Ethernet/eth_udp.h"
+    ],
+    "style_manifest_sha256": "c190bc234e7a44f76310c79b7c367a736dc443a01294b1195e198867fd520795",
+    "all_before_and_after_hashes_match": true,
+    "normalized_build_settings_equal": true
+  },
+  "comparison": {
+    "equal": true,
+    "left_only_bytes": 0,
+    "right_only_bytes": 0,
+    "different_bytes": 0,
+    "left_only_examples": [],
+    "right_only_examples": [],
+    "different_examples": [],
+    "missing_bytes_filled_or_ignored": false
+  },
+  "variants": [
+    {
+      "label": "before",
+      "metadata": {
+        "axf": {
+          "entry": "0x08000299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08000000",
+              "physical": "0x08000000",
+              "file_bytes": 224580,
+              "memory_bytes": 459408,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 234828
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex": {
+          "records": 14043,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08000299"
+          }
+        }
+      },
+      "result_json_sha256": "ff79c25a93fdb04d4b61be582f40baf8968b264ade48627f2d245932be5a0c1d",
+      "command_json_sha256": "23357d08cabcbfc6e5216236cacbb8161cb1bb0a9ec0e9f957ecc0c5e7350f33",
+      "generated_project_sha256": "27453a89b99640249e0447b4bc6d5a876873dde27c532fa0d38a1c07cf1192b6",
+      "axf_equals_hex": {
+        "equal": true,
+        "left_only_bytes": 0,
+        "right_only_bytes": 0,
+        "different_bytes": 0,
+        "left_only_examples": [],
+        "right_only_examples": [],
+        "different_examples": [],
+        "missing_bytes_filled_or_ignored": false
+      },
+      "summary": {
+        "bytes": 224580,
+        "address_byte_sha256": "bc9a53cb84f805a5254fd0e2cff9cde850b6abc67d81e5bab148b28dd918fb2f",
+        "ranges": [
+          {
+            "start": "0x08000000",
+            "end_exclusive": "0x08036d44",
+            "bytes": 224580,
+            "data_sha256": "6b79b5389a4c12a5f54510be1bc247d6b19cc44e96134fb98a19d3c585ee6eef"
+          }
+        ]
+      }
+    },
+    {
+      "label": "after",
+      "metadata": {
+        "axf": {
+          "entry": "0x08000299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08000000",
+              "physical": "0x08000000",
+              "file_bytes": 224580,
+              "memory_bytes": 459408,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 234828
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex": {
+          "records": 14043,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08000299"
+          }
+        }
+      },
+      "result_json_sha256": "2cd2161c84f2825c1cabaade55893a2ef3b4462140021ac6ad2150c35b28ea9e",
+      "command_json_sha256": "86c869643da016e1d40a8dc343b1fea382593c0c026783174372504f6522d8f9",
+      "generated_project_sha256": "88194e87b40188440034fbff4fca0537a1d5f05257f11ab73e5ceedbb220e415",
+      "axf_equals_hex": {
+        "equal": true,
+        "left_only_bytes": 0,
+        "right_only_bytes": 0,
+        "different_bytes": 0,
+        "left_only_examples": [],
+        "right_only_examples": [],
+        "different_examples": [],
+        "missing_bytes_filled_or_ignored": false
+      },
+      "summary": {
+        "bytes": 224580,
+        "address_byte_sha256": "bc9a53cb84f805a5254fd0e2cff9cde850b6abc67d81e5bab148b28dd918fb2f",
+        "ranges": [
+          {
+            "start": "0x08000000",
+            "end_exclusive": "0x08036d44",
+            "bytes": 224580,
+            "data_sha256": "6b79b5389a4c12a5f54510be1bc247d6b19cc44e96134fb98a19d3c585ee6eef"
+          }
+        ]
+      }
+    }
+  ],
+  "hardware": "NOT_RUN"
+}

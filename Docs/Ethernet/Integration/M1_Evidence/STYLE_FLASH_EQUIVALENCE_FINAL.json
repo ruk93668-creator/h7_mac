@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "comparison": {
+    "equal": true,
+    "left_only_bytes": 0,
+    "right_only_bytes": 0,
+    "different_bytes": 0,
+    "left_only_examples": [],
+    "right_only_examples": [],
+    "different_examples": [],
+    "missing_bytes_filled_or_ignored": false
+  },
+  "variants": [
+    {
+      "label": "before",
+      "metadata": {
+        "axf": {
+          "entry": "0x08000299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08000000",
+              "physical": "0x08000000",
+              "file_bytes": 224580,
+              "memory_bytes": 459408,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 234828
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex": {
+          "records": 14043,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08000299"
+          }
+        }
+      },
+      "axf_equals_hex": {
+        "equal": true,
+        "left_only_bytes": 0,
+        "right_only_bytes": 0,
+        "different_bytes": 0,
+        "left_only_examples": [],
+        "right_only_examples": [],
+        "different_examples": [],
+        "missing_bytes_filled_or_ignored": false
+      },
+      "summary": {
+        "bytes": 224580,
+        "address_byte_sha256": "bc9a53cb84f805a5254fd0e2cff9cde850b6abc67d81e5bab148b28dd918fb2f",
+        "ranges": [
+          {
+            "start": "0x08000000",
+            "end_exclusive": "0x08036d44",
+            "bytes": 224580,
+            "data_sha256": "6b79b5389a4c12a5f54510be1bc247d6b19cc44e96134fb98a19d3c585ee6eef"
+          }
+        ]
+      }
+    },
+    {
+      "label": "after",
+      "metadata": {
+        "axf": {
+          "entry": "0x08000299",
+          "segments": [
+            {
+              "index": 0,
+              "offset": 52,
+              "virtual": "0x08000000",
+              "physical": "0x08000000",
+              "file_bytes": 224580,
+              "memory_bytes": 459408,
+              "flags": 2147483655,
+              "alignment": 32,
+              "zero_fill_not_added_to_flash": 234828
+            }
+          ],
+          "identical_duplicate_bytes": 0,
+          "debug_sections_not_loaded": true
+        },
+        "hex": {
+          "records": 14043,
+          "identical_duplicate_bytes": 0,
+          "start_addresses": {
+            "5": "0x08000299"
+          }
+        }
+      },
+      "axf_equals_hex": {
+        "equal": true,
+        "left_only_bytes": 0,
+        "right_only_bytes": 0,
+        "different_bytes": 0,
+        "left_only_examples": [],
+        "right_only_examples": [],
+        "different_examples": [],
+        "missing_bytes_filled_or_ignored": false
+      },
+      "summary": {
+        "bytes": 224580,
+        "address_byte_sha256": "bc9a53cb84f805a5254fd0e2cff9cde850b6abc67d81e5bab148b28dd918fb2f",
+        "ranges": [
+          {
+            "start": "0x08000000",
+            "end_exclusive": "0x08036d44",
+            "bytes": 224580,
+            "data_sha256": "6b79b5389a4c12a5f54510be1bc247d6b19cc44e96134fb98a19d3c585ee6eef"
+          }
+        ]
+      }
+    }
+  ],
+  "hardware": "NOT_RUN"
+}

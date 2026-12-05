@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\m1_legacy_baseline_20261205\Tests\UvcLifecycle\run_tests.py", line 46, in <module>
+    run(["D:/32/ARM/ARMCC/Bin/armlink.exe", *objects, "--entry", "UvcLifecycle_TestRun", "--scatter",
+  File "D:\32\STM32H7\h7_mac_wk\output\m1_legacy_baseline_20261205\Tests\UvcLifecycle\run_tests.py", line 30, in run
+    raise RuntimeError(output)
+RuntimeError: Error: L6218E: Undefined symbol Platform_SyncDisableIrq (referred from lifecycle_test.o).
+
+Error: L6218E: Undefined symbol Platform_SyncGetPrimask (referred from lifecycle_test.o).
+
+Error: L6218E: Undefined symbol Platform_SyncMemoryBarrier (referred from lifecycle_test.o).
+
+Error: L6218E: Undefined symbol Platform_SyncRestoreIrq (referred from lifecycle_test.o).
+
+Finished: 0 information, 0 warning and 4 error messages.
+
+

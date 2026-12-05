@@ -1,0 +1,4044 @@
+{
+  "schema": 1,
+  "tool": "Tests/Ethernet/M1/audit_memory.py",
+  "tool_sha256": "bee5632d770c8416755a2230d35275dc6f63e01306147f06e8986fd1891a9115",
+  "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+  "main_commit": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+  "hardware": "NOT_RUN",
+  "source_audit": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "MDK-ARM/h7_mac_CM7_custom.sct: exact reserved windows",
+        "status": "PASS",
+        "actual": {
+          "RW_SHARED": [
+            939524096,
+            4096
+          ],
+          "RW_SDMMC_DMA": [
+            603979776,
+            32768
+          ],
+          "RW_ETHERNET_DMA": [
+            604471296,
+            32768
+          ],
+          "RW_ETHERNET_CPU": [
+            604045312,
+            65536
+          ],
+          "RW_NETWORK_JPEG": [
+            604110848,
+            61440
+          ],
+          "RW_ETH_MDIO_FAULT": [
+            537001920,
+            64
+          ],
+          "RW_IRAM1": [
+            536870912,
+            131008
+          ]
+        },
+        "expected": {
+          "RW_IRAM1": [
+            536870912,
+            131008
+          ],
+          "RW_ETH_MDIO_FAULT": [
+            537001920,
+            64
+          ],
+          "RW_SDMMC_DMA": [
+            603979776,
+            32768
+          ],
+          "RW_ETHERNET_CPU": [
+            604045312,
+            65536
+          ],
+          "RW_NETWORK_JPEG": [
+            604110848,
+            61440
+          ],
+          "RW_ETHERNET_DMA": [
+            604471296,
+            32768
+          ],
+          "RW_SHARED": [
+            939524096,
+            4096
+          ]
+        }
+      },
+      {
+        "name": "MDK-ARM/h7_mac_CM7_custom.sct: reserved windows do not overlap",
+        "status": "PASS",
+        "actual": null,
+        "expected": null
+      },
+      {
+        "name": "MDK-ARM/h7_mac_CM4_custom.sct: exact reserved windows",
+        "status": "PASS",
+        "actual": {
+          "RW_SHARED": [
+            939524096,
+            4096
+          ],
+          "RW_IRAM1": [
+            268435456,
+            294912
+          ]
+        },
+        "expected": {
+          "RW_IRAM1": [
+            268435456,
+            294912
+          ],
+          "RW_SHARED": [
+            939524096,
+            4096
+          ]
+        }
+      },
+      {
+        "name": "MDK-ARM/h7_mac_CM4_custom.sct: reserved windows do not overlap",
+        "status": "PASS",
+        "actual": null,
+        "expected": null
+      },
+      {
+        "name": "SDRAM Region2 function unchanged from main",
+        "status": "PASS",
+        "actual": null,
+        "expected": null
+      },
+      {
+        "name": "exactly three product Ethernet MPU regions",
+        "status": "PASS",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "name": "Region4 exact inherited source attributes",
+        "status": "PASS",
+        "actual": {
+          "SubRegionDisable": "0U",
+          "Enable": "MPU_REGION_ENABLE",
+          "Number": "MPU_REGION_NUMBER4",
+          "BaseAddress": "ETH_DMA_BASE",
+          "Size": "MPU_REGION_SIZE_32KB",
+          "AccessPermission": "MPU_REGION_FULL_ACCESS",
+          "DisableExec": "MPU_INSTRUCTION_ACCESS_DISABLE",
+          "TypeExtField": "MPU_TEX_LEVEL1",
+          "IsShareable": "MPU_ACCESS_SHAREABLE",
+          "IsCacheable": "MPU_ACCESS_NOT_CACHEABLE",
+          "IsBufferable": "MPU_ACCESS_NOT_BUFFERABLE"
+        },
+        "expected": {
+          "Enable": "MPU_REGION_ENABLE",
+          "Number": "MPU_REGION_NUMBER4",
+          "BaseAddress": "ETH_DMA_BASE",
+          "Size": "MPU_REGION_SIZE_32KB",
+          "AccessPermission": "MPU_REGION_FULL_ACCESS",
+          "DisableExec": "MPU_INSTRUCTION_ACCESS_DISABLE",
+          "TypeExtField": "MPU_TEX_LEVEL1",
+          "IsShareable": "MPU_ACCESS_SHAREABLE",
+          "IsCacheable": "MPU_ACCESS_NOT_CACHEABLE",
+          "IsBufferable": "MPU_ACCESS_NOT_BUFFERABLE",
+          "SubRegionDisable": "0U"
+        }
+      },
+      {
+        "name": "Region5 exact inherited source attributes",
+        "status": "PASS",
+        "actual": {
+          "SubRegionDisable": "0U",
+          "Enable": "MPU_REGION_ENABLE",
+          "Number": "MPU_REGION_NUMBER5",
+          "BaseAddress": "0x24010000U",
+          "Size": "MPU_REGION_SIZE_64KB",
+          "AccessPermission": "MPU_REGION_FULL_ACCESS",
+          "DisableExec": "MPU_INSTRUCTION_ACCESS_DISABLE",
+          "TypeExtField": "MPU_TEX_LEVEL1",
+          "IsShareable": "MPU_ACCESS_NOT_SHAREABLE",
+          "IsCacheable": "MPU_ACCESS_CACHEABLE",
+          "IsBufferable": "MPU_ACCESS_BUFFERABLE"
+        },
+        "expected": {
+          "Enable": "MPU_REGION_ENABLE",
+          "Number": "MPU_REGION_NUMBER5",
+          "BaseAddress": "0x24010000U",
+          "Size": "MPU_REGION_SIZE_64KB",
+          "AccessPermission": "MPU_REGION_FULL_ACCESS",
+          "DisableExec": "MPU_INSTRUCTION_ACCESS_DISABLE",
+          "TypeExtField": "MPU_TEX_LEVEL1",
+          "IsShareable": "MPU_ACCESS_NOT_SHAREABLE",
+          "IsCacheable": "MPU_ACCESS_CACHEABLE",
+          "IsBufferable": "MPU_ACCESS_BUFFERABLE",
+          "SubRegionDisable": "0U"
+        }
+      },
+      {
+        "name": "Region6 exact inherited source attributes",
+        "status": "PASS",
+        "actual": {
+          "SubRegionDisable": "0U",
+          "Enable": "MPU_REGION_ENABLE",
+          "Number": "MPU_REGION_NUMBER6",
+          "BaseAddress": "0x24020000U",
+          "Size": "MPU_REGION_SIZE_64KB",
+          "AccessPermission": "MPU_REGION_FULL_ACCESS",
+          "DisableExec": "MPU_INSTRUCTION_ACCESS_DISABLE",
+          "TypeExtField": "MPU_TEX_LEVEL1",
+          "IsShareable": "MPU_ACCESS_NOT_SHAREABLE",
+          "IsCacheable": "MPU_ACCESS_CACHEABLE",
+          "IsBufferable": "MPU_ACCESS_BUFFERABLE"
+        },
+        "expected": {
+          "Enable": "MPU_REGION_ENABLE",
+          "Number": "MPU_REGION_NUMBER6",
+          "BaseAddress": "0x24020000U",
+          "Size": "MPU_REGION_SIZE_64KB",
+          "AccessPermission": "MPU_REGION_FULL_ACCESS",
+          "DisableExec": "MPU_INSTRUCTION_ACCESS_DISABLE",
+          "TypeExtField": "MPU_TEX_LEVEL1",
+          "IsShareable": "MPU_ACCESS_NOT_SHAREABLE",
+          "IsCacheable": "MPU_ACCESS_CACHEABLE",
+          "IsBufferable": "MPU_ACCESS_BUFFERABLE",
+          "SubRegionDisable": "0U"
+        }
+      },
+      {
+        "name": "CAMERA task priority",
+        "status": "PASS",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "name": "USB task priority",
+        "status": "PASS",
+        "actual": 4,
+        "expected": 4
+      },
+      {
+        "name": "STORAGE task priority",
+        "status": "PASS",
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "name": "NETWORK task priority",
+        "status": "PASS",
+        "actual": 2,
+        "expected": 2
+      },
+      {
+        "name": "CONTROL task priority",
+        "status": "PASS",
+        "actual": 2,
+        "expected": 2
+      },
+      {
+        "name": "IPC task priority",
+        "status": "PASS",
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "name": "DCache enabled after Framework setup",
+        "status": "PASS",
+        "actual": null,
+        "expected": null
+      },
+      {
+        "name": "DCache remains a compile-time product setting",
+        "status": "PASS",
+        "actual": null,
+        "expected": null
+      },
+      {
+        "name": "configSUPPORT_STATIC_ALLOCATION",
+        "status": "PASS",
+        "actual": null,
+        "expected": null
+      },
+      {
+        "name": "configSUPPORT_DYNAMIC_ALLOCATION",
+        "status": "PASS",
+        "actual": null,
+        "expected": null
+      },
+      {
+        "name": "configUSE_TIMERS",
+        "status": "PASS",
+        "actual": null,
+        "expected": null
+      }
+    ],
+    "sha256": {
+      "MDK-ARM/h7_mac.uvprojx": "572ed2345fe595bf6441e15bf2a52faff8551ffc43d7e47b49c198231914d467",
+      "MDK-ARM/h7_mac_CM7_custom.sct": "acafa7edb1fb1246d48606272265d57a19860a95e11031e4ca6d056472bb680b",
+      "MDK-ARM/h7_mac_CM4_custom.sct": "fa6ad82bc23b7976417bd63005c4ecf6a8aaf92295004ac5359eba277de6db66",
+      "CM7/Core/Src/main.c": "1d2ec8e6e5c3ee204f3c571e0e05f8983d4472af936965273d6ae41d5d2e8b24",
+      "Platform/Ethernet/eth_memory.c": "902a75dc700a91bbd9fa89ba09e51c8fadd50eeaf8222d5fa4b1b2b7c6f90dff",
+      "Platform/Ethernet/eth_dma.h": "9fd57a13d9f0ba90ffecd77c4df22ac0804ef4d3dc7afa91b3cd879947ad5ada",
+      "CM7/ApplicationV3/Core/app_services.c": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+      "CM7/ApplicationV3/Tasks/service_tasks.c": "57421915e628b63ef6ddb135a233af118f1163580c1fd0010c36a0c9dc799cb3",
+      "CM7/ApplicationV3/Services/Network/network_frames.c": "7eee88116cd8286ba3cb60b183c66d3b8d1652bda75db29340d2babe38bfcb2a",
+      "CM7/BSP/bsp_sdmmc_memory.c": "e1fc1d38cbfd154e4db4b8b62a085aa411c5ddccbfed618614c2e3c828a4aecf",
+      "CM7/Platform/FreeRTOSConfig.h": "1a7c241f132259cc408f1c98bbd0e27375e595df2b1f7b1906dbbcb04d340c9c",
+      "Common/Inc/runtime_event.h": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979"
+    },
+    "mpu_hardware_readback": "NOT_RUN",
+    "parallel_hardware": "NOT_RUN",
+    "default_off_static_effects": [
+      "NetworkTask/stack/TCB and queues remain allocated",
+      "MPU Region4/5/6 configured before business START",
+      "DCache enabled after Framework setup even without Network START",
+      "AXI/MDIO scatter reservations remain allocated"
+    ],
+    "mpu_source_contract": [
+      {
+        "region": 2,
+        "base": 3489660928,
+        "capacity": 8388608,
+        "cacheable": false,
+        "shareable": true,
+        "execute": false
+      },
+      {
+        "region": 3,
+        "base": 603979776,
+        "capacity": 32768,
+        "cacheable": false,
+        "shareable": true,
+        "execute": false
+      },
+      {
+        "region": 4,
+        "base": 604471296,
+        "capacity": 32768,
+        "cacheable": false,
+        "shareable": true,
+        "execute": false
+      },
+      {
+        "region": 5,
+        "base": 604045312,
+        "capacity": 65536,
+        "cacheable": true,
+        "shareable": false,
+        "execute": false,
+        "tex": 1,
+        "bufferable": true
+      },
+      {
+        "region": 6,
+        "base": 604110848,
+        "capacity": 65536,
+        "cacheable": true,
+        "shareable": false,
+        "execute": false,
+        "tex": 1,
+        "bufferable": true
+      }
+    ]
+  },
+  "acceptance_scope": "Memory audit only. Candidate build must be overall PASS. Frozen-main metadata FAIL may be retained only for generated BAT-only source delta, with native exit0/0E0W and fresh AXF/HEX/MAP hashes plus byte-exact Git production input proof.",
+  "candidate_root": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal",
+  "main_root": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal",
+  "targets": {
+    "cm7_jpeg": {
+      "status": "PASS",
+      "memory_status": "PASS",
+      "build_status": "PASS",
+      "source_stable": true,
+      "production_input_proof": {
+        "status": "PASS",
+        "reference_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+        "files_checked": 1931,
+        "mismatches": []
+      },
+      "native_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "artifact_proof": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_jpeg\\h7_mac_CM7.axf",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "67cfe85c98c9f1a6afbae058fed705425c7d72643f65939291a1d60555e90628",
+          "status": "PASS"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_jpeg\\h7_mac_CM7.hex",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "f24ba3763ed905ba2f8edd789a2f68bca6d16c7f580801351832c71fc8894e8b",
+          "status": "PASS"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_jpeg\\h7_mac_CM7.map",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "ac8912138bfe93d8dc394c80578804110fc243e1b9ec0ec9d4ce8f6d2960785a",
+          "status": "PASS"
+        }
+      },
+      "source_delta_proof": {
+        "clone": "D:\\32\\STM32H7\\h7_mac_wk\\output\\m1_formal_final_20261205",
+        "before_files": 3565,
+        "after_files": 3565,
+        "changes": [],
+        "only_generated_batch_outputs": false,
+        "production_changes_excluding_generated_batch": []
+      },
+      "baseline_metadata_exception": false,
+      "baseline_metadata_note": null,
+      "map": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_jpeg\\h7_mac_CM7.map",
+      "map_sha256": "ac8912138bfe93d8dc394c80578804110fc243e1b9ec0ec9d4ce8f6d2960785a",
+      "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_jpeg\\result.json",
+      "build_result_sha256": "2cd2161c84f2825c1cabaade55893a2ef3b4462140021ac6ad2150c35b28ea9e",
+      "checks": [
+        {
+          "name": "RW_IRAM1: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_IRAM1: base",
+          "status": "PASS",
+          "actual": 536870912,
+          "expected": 536870912
+        },
+        {
+          "name": "RW_IRAM1: capacity",
+          "status": "PASS",
+          "actual": 131008,
+          "expected": 131008
+        },
+        {
+          "name": "RW_IRAM1: fits",
+          "status": "PASS",
+          "actual": 85056,
+          "expected": 131008
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: base",
+          "status": "PASS",
+          "actual": 537001920,
+          "expected": 537001920
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: capacity",
+          "status": "PASS",
+          "actual": 64,
+          "expected": 64
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: fits",
+          "status": "PASS",
+          "actual": 44,
+          "expected": 64
+        },
+        {
+          "name": "RW_SDMMC_DMA: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SDMMC_DMA: base",
+          "status": "PASS",
+          "actual": 603979776,
+          "expected": 603979776
+        },
+        {
+          "name": "RW_SDMMC_DMA: capacity",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_SDMMC_DMA: fits",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_ETHERNET_CPU: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETHERNET_CPU: base",
+          "status": "PASS",
+          "actual": 604045312,
+          "expected": 604045312
+        },
+        {
+          "name": "RW_ETHERNET_CPU: capacity",
+          "status": "PASS",
+          "actual": 65536,
+          "expected": 65536
+        },
+        {
+          "name": "RW_ETHERNET_CPU: fits",
+          "status": "PASS",
+          "actual": 43232,
+          "expected": 65536
+        },
+        {
+          "name": "RW_NETWORK_JPEG: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_NETWORK_JPEG: base",
+          "status": "PASS",
+          "actual": 604110848,
+          "expected": 604110848
+        },
+        {
+          "name": "RW_NETWORK_JPEG: capacity",
+          "status": "PASS",
+          "actual": 61440,
+          "expected": 61440
+        },
+        {
+          "name": "RW_NETWORK_JPEG: fits",
+          "status": "PASS",
+          "actual": 61440,
+          "expected": 61440
+        },
+        {
+          "name": "RW_ETHERNET_DMA: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETHERNET_DMA: base",
+          "status": "PASS",
+          "actual": 604471296,
+          "expected": 604471296
+        },
+        {
+          "name": "RW_ETHERNET_DMA: capacity",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_ETHERNET_DMA: fits",
+          "status": "PASS",
+          "actual": 12544,
+          "expected": 32768
+        },
+        {
+          "name": "RW_SHARED: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SHARED: base",
+          "status": "PASS",
+          "actual": 939524096,
+          "expected": 939524096
+        },
+        {
+          "name": "RW_SHARED: capacity",
+          "status": "PASS",
+          "actual": 4096,
+          "expected": 4096
+        },
+        {
+          "name": "RW_SHARED: fits",
+          "status": "PASS",
+          "actual": 320,
+          "expected": 4096
+        },
+        {
+          "name": "reserved regions do not overlap: RW_IRAM1/RW_ETH_MDIO_FAULT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_ETH_MDIO_FAULT/RW_SDMMC_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_SDMMC_DMA/RW_ETHERNET_CPU",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_ETHERNET_CPU/RW_NETWORK_JPEG",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_NETWORK_JPEG/RW_ETHERNET_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_ETHERNET_DMA/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_IROM1/ER_FW_INIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_FW_INIT/ER_DEVICE_EXPORT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_DEVICE_EXPORT/RW_IRAM1",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_IRAM1/RW_ETH_MDIO_FAULT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_ETH_MDIO_FAULT/RW_SDMMC_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_SDMMC_DMA/RW_ETHERNET_CPU",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_ETHERNET_CPU/RW_NETWORK_JPEG",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_NETWORK_JPEG/RW_ETHERNET_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_ETHERNET_DMA/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "MAP totals complete",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "MAP RAM accounting",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "MAP RO accounting",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "compressed ROM accounting",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "one Flash load region",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "Flash bank",
+          "status": "PASS",
+          "actual": 134217728,
+          "expected": 134217728
+        },
+        {
+          "name": "Flash capacity",
+          "status": "PASS",
+          "actual": 1048576,
+          "expected": 1048576
+        },
+        {
+          "name": "Flash load fits",
+          "status": "PASS",
+          "actual": 225644,
+          "expected": 1048576
+        },
+        {
+          "name": "s_jpeg@network_frames.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_jpeg: size",
+          "status": "PASS",
+          "actual": 61440,
+          "expected": 61440
+        },
+        {
+          "name": "s_jpeg: address",
+          "status": "PASS",
+          "actual": 604110848,
+          "expected": 604110848
+        },
+        {
+          "name": "g_eth_dma_memory@eth_memory.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "g_eth_dma_memory: size",
+          "status": "PASS",
+          "actual": 12544,
+          "expected": 12544
+        },
+        {
+          "name": "g_eth_dma_memory: address",
+          "status": "PASS",
+          "actual": 604471296,
+          "expected": 604471296
+        },
+        {
+          "name": "g_sdmmc_dma_buffer@bsp_sdmmc_memory.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "g_sdmmc_dma_buffer: size",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "g_sdmmc_dma_buffer: address",
+          "status": "PASS",
+          "actual": 603979776,
+          "expected": 603979776
+        },
+        {
+          "name": "s_mdio_first@eth_mac.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_mdio_first: size",
+          "status": "PASS",
+          "actual": 44,
+          "expected": 44
+        },
+        {
+          "name": "s_mdio_first: address",
+          "status": "PASS",
+          "actual": 537001920,
+          "expected": 537001920
+        },
+        {
+          "name": "RW_NETWORK_JPEG: UNINIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETHERNET_DMA: UNINIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SDMMC_DMA: UNINIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: UNINIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_camera_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_camera_stack: size",
+          "status": "PASS",
+          "actual": 6144,
+          "expected": 6144
+        },
+        {
+          "name": "s_camera_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_usb_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_usb_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_usb_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_storage_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_storage_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_storage_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_network_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_network_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_network_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_control_stack@service_tasks.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_control_stack: size",
+          "status": "PASS",
+          "actual": 3072,
+          "expected": 3072
+        },
+        {
+          "name": "s_control_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_stack@ipc_task.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_stack: size",
+          "status": "PASS",
+          "actual": 2048,
+          "expected": 2048
+        },
+        {
+          "name": "s_ipc_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_idle_stack@platform_rtos.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_idle_stack: size",
+          "status": "PASS",
+          "actual": 1024,
+          "expected": 1024
+        },
+        {
+          "name": "s_idle_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_tcb@ipc_task.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_tcb: size",
+          "status": "PASS",
+          "actual": 76,
+          "expected": 76
+        },
+        {
+          "name": "s_idle_tcb@platform_rtos.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_idle_tcb: size",
+          "status": "PASS",
+          "actual": 76,
+          "expected": 76
+        },
+        {
+          "name": "s_task_controls@service_tasks.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_task_controls: size",
+          "status": "PASS",
+          "actual": 456,
+          "expected": 456
+        },
+        {
+          "name": "s_slots@queue_pool.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_messages@queue_pool.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_signals@queue_pool.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_supervisor@service_tasks.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_network@network_service.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "g_network_status@network_service.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "build command preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated Keil input preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated project SHA-256",
+          "status": "PASS",
+          "actual": "88194e87b40188440034fbff4fca0537a1d5f05257f11ab73e5ceedbb220e415",
+          "expected": "88194e87b40188440034fbff4fca0537a1d5f05257f11ab73e5ceedbb220e415"
+        },
+        {
+          "name": "selected target",
+          "status": "PASS",
+          "actual": "h7_mac_CM7",
+          "expected": "h7_mac_CM7"
+        },
+        {
+          "name": "both formal targets preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "network compile flag matches source baseline",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "JPEG/Raw selection",
+          "status": "PASS",
+          "actual": "CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=1,ETH_NETWORK_SERVICE",
+          "expected": 1
+        },
+        {
+          "name": "recorded JPEG/Raw selection",
+          "status": "PASS",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "no external build/download hooks",
+          "status": "PASS",
+          "actual": [],
+          "expected": []
+        },
+        {
+          "name": "compiled production input manifest matches Git",
+          "status": "PASS",
+          "actual": {
+            "status": "PASS",
+            "reference_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+            "files_checked": 1931,
+            "mismatches": []
+          },
+          "expected": null
+        },
+        {
+          "name": "axf: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "67cfe85c98c9f1a6afbae058fed705425c7d72643f65939291a1d60555e90628",
+          "expected": "67cfe85c98c9f1a6afbae058fed705425c7d72643f65939291a1d60555e90628"
+        },
+        {
+          "name": "hex: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "f24ba3763ed905ba2f8edd789a2f68bca6d16c7f580801351832c71fc8894e8b",
+          "expected": "f24ba3763ed905ba2f8edd789a2f68bca6d16c7f580801351832c71fc8894e8b"
+        },
+        {
+          "name": "map: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "ac8912138bfe93d8dc394c80578804110fc243e1b9ec0ec9d4ce8f6d2960785a",
+          "expected": "ac8912138bfe93d8dc394c80578804110fc243e1b9ec0ec9d4ce8f6d2960785a"
+        },
+        {
+          "name": "native compiler errors",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "native compiler warnings",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "build/MAP code",
+          "status": "PASS",
+          "actual": 217790,
+          "expected": 217790
+        },
+        {
+          "name": "build/MAP ro",
+          "status": "PASS",
+          "actual": 6214,
+          "expected": 6214
+        },
+        {
+          "name": "build/MAP rw",
+          "status": "PASS",
+          "actual": 1640,
+          "expected": 1640
+        },
+        {
+          "name": "build/MAP zi",
+          "status": "PASS",
+          "actual": 233764,
+          "expected": 233764
+        }
+      ],
+      "configuration": {
+        "target": "h7_mac_CM7",
+        "defines": "CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=1,ETH_NETWORK_SERVICE",
+        "generated_project_sha256": "88194e87b40188440034fbff4fca0537a1d5f05257f11ab73e5ceedbb220e415"
+      },
+      "regions": {
+        "ER_IROM1": {
+          "base": 134217728,
+          "load_base": 134217728,
+          "size": 223832,
+          "capacity": 1048576,
+          "flags": "ABSOLUTE"
+        },
+        "ER_FW_INIT": {
+          "base": 134441560,
+          "load_base": 134441560,
+          "size": 168,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "ER_DEVICE_EXPORT": {
+          "base": 134441728,
+          "load_base": 134441728,
+          "size": 4,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "RW_IRAM1": {
+          "base": 536870912,
+          "load_base": 134441940,
+          "size": 85056,
+          "capacity": 131008,
+          "flags": "ABSOLUTE, COMPRESSED[0x00000170]"
+        },
+        "RW_ETH_MDIO_FAULT": {
+          "base": 537001920,
+          "load_base": 134441940,
+          "size": 44,
+          "capacity": 64,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_SDMMC_DMA": {
+          "base": 603979776,
+          "load_base": 134441736,
+          "size": 32768,
+          "capacity": 32768,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_ETHERNET_CPU": {
+          "base": 604045312,
+          "load_base": 134441736,
+          "size": 43232,
+          "capacity": 65536,
+          "flags": "ABSOLUTE"
+        },
+        "RW_NETWORK_JPEG": {
+          "base": 604110848,
+          "load_base": 134441940,
+          "size": 61440,
+          "capacity": 61440,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_ETHERNET_DMA": {
+          "base": 604471296,
+          "load_base": 134441736,
+          "size": 12544,
+          "capacity": 32768,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_SHARED": {
+          "base": 939524096,
+          "load_base": 134441732,
+          "size": 320,
+          "capacity": 4096,
+          "flags": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+        }
+      },
+      "totals": {
+        "ro": 224004,
+        "ram": 235404,
+        "rom": 224580,
+        "code": 217790,
+        "ro_data": 6214,
+        "rw_data": 1640,
+        "zi_data": 233764
+      },
+      "load_regions": [
+        {
+          "name": "LR_IROM1",
+          "base": 134217728,
+          "size": 225644,
+          "capacity": 1048576
+        }
+      ],
+      "static_budget": {
+        "stacks": [
+          {
+            "name": "s_camera_stack",
+            "object": "app_services.o",
+            "words": 1536,
+            "bytes": 6144,
+            "address": 536872168,
+            "priority": 3
+          },
+          {
+            "name": "s_usb_stack",
+            "object": "app_services.o",
+            "words": 2048,
+            "bytes": 8192,
+            "address": 536878312,
+            "priority": 4
+          },
+          {
+            "name": "s_storage_stack",
+            "object": "app_services.o",
+            "words": 2048,
+            "bytes": 8192,
+            "address": 536886504,
+            "priority": 1
+          },
+          {
+            "name": "s_network_stack",
+            "object": "app_services.o",
+            "words": 2048,
+            "bytes": 8192,
+            "address": 536894696,
+            "priority": 2
+          },
+          {
+            "name": "s_control_stack",
+            "object": "service_tasks.o",
+            "words": 768,
+            "bytes": 3072,
+            "address": 536915272,
+            "priority": 2
+          },
+          {
+            "name": "s_ipc_stack",
+            "object": "ipc_task.o",
+            "words": 512,
+            "bytes": 2048,
+            "address": 536913200,
+            "priority": 1
+          },
+          {
+            "name": "s_idle_stack",
+            "object": "platform_rtos.o",
+            "words": 256,
+            "bytes": 1024,
+            "address": 536948160,
+            "priority": 0
+          }
+        ],
+        "total_stack_bytes": 36864,
+        "static_tcb_bytes": 608,
+        "static_task_type_bytes": 76,
+        "application_tcb_slots": 6,
+        "application_created_tasks": 6,
+        "total_created_tasks_with_idle": 7,
+        "unused_reserved_tcb_slots": 1,
+        "total_static_tcb_slots": 8,
+        "common_created_tasks": 5,
+        "dedicated_ipc_tasks": 1,
+        "kernel_idle_tasks": 1,
+        "s_slots@queue_pool.o": {
+          "name": "s_slots",
+          "address": 536903088,
+          "kind": "Data",
+          "size": 1408,
+          "object": "queue_pool.o",
+          "section": ".bss"
+        },
+        "s_messages@queue_pool.o": {
+          "name": "s_messages",
+          "address": 536904496,
+          "kind": "Data",
+          "size": 2496,
+          "object": "queue_pool.o",
+          "section": ".bss"
+        },
+        "s_signals@queue_pool.o": {
+          "name": "s_signals",
+          "address": 536906992,
+          "kind": "Data",
+          "size": 16,
+          "object": "queue_pool.o",
+          "section": ".bss"
+        },
+        "s_supervisor@service_tasks.o": {
+          "name": "s_supervisor",
+          "address": 536918800,
+          "kind": "Data",
+          "size": 348,
+          "object": "service_tasks.o",
+          "section": ".bss"
+        },
+        "s_network@network_service.o": {
+          "name": "s_network",
+          "address": 536908736,
+          "kind": "Data",
+          "size": 252,
+          "object": "network_service.o",
+          "section": ".bss"
+        },
+        "g_network_status@network_service.o": {
+          "name": "g_network_status",
+          "address": 536912320,
+          "kind": "Data",
+          "size": 704,
+          "object": "network_service.o",
+          "section": ".bss"
+        }
+      }
+    },
+    "cm7_raw": {
+      "status": "PASS",
+      "memory_status": "PASS",
+      "build_status": "PASS",
+      "source_stable": true,
+      "production_input_proof": {
+        "status": "PASS",
+        "reference_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+        "files_checked": 1931,
+        "mismatches": []
+      },
+      "native_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "artifact_proof": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_raw\\h7_mac_CM7.axf",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "a8b5b328d0626d81663ac9207cc60ace22d338485b8b914cae3f9171fa9428b7",
+          "status": "PASS"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_raw\\h7_mac_CM7.hex",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "4bfb3bd32dbae69070e74a3f4bad5984ebf159fd6553c62fb6d01c60b98f3c0d",
+          "status": "PASS"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_raw\\h7_mac_CM7.map",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "ac8912138bfe93d8dc394c80578804110fc243e1b9ec0ec9d4ce8f6d2960785a",
+          "status": "PASS"
+        }
+      },
+      "source_delta_proof": {
+        "clone": "D:\\32\\STM32H7\\h7_mac_wk\\output\\m1_formal_final_20261205",
+        "before_files": 3565,
+        "after_files": 3565,
+        "changes": [],
+        "only_generated_batch_outputs": false,
+        "production_changes_excluding_generated_batch": []
+      },
+      "baseline_metadata_exception": false,
+      "baseline_metadata_note": null,
+      "map": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_raw\\h7_mac_CM7.map",
+      "map_sha256": "ac8912138bfe93d8dc394c80578804110fc243e1b9ec0ec9d4ce8f6d2960785a",
+      "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_raw\\result.json",
+      "build_result_sha256": "16a3c6d95156b8a8246ead2264e4eec6fb12e6c40491a2b2cd18b4e835589fc8",
+      "checks": [
+        {
+          "name": "RW_IRAM1: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_IRAM1: base",
+          "status": "PASS",
+          "actual": 536870912,
+          "expected": 536870912
+        },
+        {
+          "name": "RW_IRAM1: capacity",
+          "status": "PASS",
+          "actual": 131008,
+          "expected": 131008
+        },
+        {
+          "name": "RW_IRAM1: fits",
+          "status": "PASS",
+          "actual": 85056,
+          "expected": 131008
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: base",
+          "status": "PASS",
+          "actual": 537001920,
+          "expected": 537001920
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: capacity",
+          "status": "PASS",
+          "actual": 64,
+          "expected": 64
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: fits",
+          "status": "PASS",
+          "actual": 44,
+          "expected": 64
+        },
+        {
+          "name": "RW_SDMMC_DMA: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SDMMC_DMA: base",
+          "status": "PASS",
+          "actual": 603979776,
+          "expected": 603979776
+        },
+        {
+          "name": "RW_SDMMC_DMA: capacity",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_SDMMC_DMA: fits",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_ETHERNET_CPU: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETHERNET_CPU: base",
+          "status": "PASS",
+          "actual": 604045312,
+          "expected": 604045312
+        },
+        {
+          "name": "RW_ETHERNET_CPU: capacity",
+          "status": "PASS",
+          "actual": 65536,
+          "expected": 65536
+        },
+        {
+          "name": "RW_ETHERNET_CPU: fits",
+          "status": "PASS",
+          "actual": 43232,
+          "expected": 65536
+        },
+        {
+          "name": "RW_NETWORK_JPEG: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_NETWORK_JPEG: base",
+          "status": "PASS",
+          "actual": 604110848,
+          "expected": 604110848
+        },
+        {
+          "name": "RW_NETWORK_JPEG: capacity",
+          "status": "PASS",
+          "actual": 61440,
+          "expected": 61440
+        },
+        {
+          "name": "RW_NETWORK_JPEG: fits",
+          "status": "PASS",
+          "actual": 61440,
+          "expected": 61440
+        },
+        {
+          "name": "RW_ETHERNET_DMA: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETHERNET_DMA: base",
+          "status": "PASS",
+          "actual": 604471296,
+          "expected": 604471296
+        },
+        {
+          "name": "RW_ETHERNET_DMA: capacity",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_ETHERNET_DMA: fits",
+          "status": "PASS",
+          "actual": 12544,
+          "expected": 32768
+        },
+        {
+          "name": "RW_SHARED: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SHARED: base",
+          "status": "PASS",
+          "actual": 939524096,
+          "expected": 939524096
+        },
+        {
+          "name": "RW_SHARED: capacity",
+          "status": "PASS",
+          "actual": 4096,
+          "expected": 4096
+        },
+        {
+          "name": "RW_SHARED: fits",
+          "status": "PASS",
+          "actual": 320,
+          "expected": 4096
+        },
+        {
+          "name": "reserved regions do not overlap: RW_IRAM1/RW_ETH_MDIO_FAULT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_ETH_MDIO_FAULT/RW_SDMMC_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_SDMMC_DMA/RW_ETHERNET_CPU",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_ETHERNET_CPU/RW_NETWORK_JPEG",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_NETWORK_JPEG/RW_ETHERNET_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_ETHERNET_DMA/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_IROM1/ER_FW_INIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_FW_INIT/ER_DEVICE_EXPORT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_DEVICE_EXPORT/RW_IRAM1",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_IRAM1/RW_ETH_MDIO_FAULT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_ETH_MDIO_FAULT/RW_SDMMC_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_SDMMC_DMA/RW_ETHERNET_CPU",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_ETHERNET_CPU/RW_NETWORK_JPEG",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_NETWORK_JPEG/RW_ETHERNET_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_ETHERNET_DMA/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "MAP totals complete",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "MAP RAM accounting",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "MAP RO accounting",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "compressed ROM accounting",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "one Flash load region",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "Flash bank",
+          "status": "PASS",
+          "actual": 134217728,
+          "expected": 134217728
+        },
+        {
+          "name": "Flash capacity",
+          "status": "PASS",
+          "actual": 1048576,
+          "expected": 1048576
+        },
+        {
+          "name": "Flash load fits",
+          "status": "PASS",
+          "actual": 225644,
+          "expected": 1048576
+        },
+        {
+          "name": "s_jpeg@network_frames.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_jpeg: size",
+          "status": "PASS",
+          "actual": 61440,
+          "expected": 61440
+        },
+        {
+          "name": "s_jpeg: address",
+          "status": "PASS",
+          "actual": 604110848,
+          "expected": 604110848
+        },
+        {
+          "name": "g_eth_dma_memory@eth_memory.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "g_eth_dma_memory: size",
+          "status": "PASS",
+          "actual": 12544,
+          "expected": 12544
+        },
+        {
+          "name": "g_eth_dma_memory: address",
+          "status": "PASS",
+          "actual": 604471296,
+          "expected": 604471296
+        },
+        {
+          "name": "g_sdmmc_dma_buffer@bsp_sdmmc_memory.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "g_sdmmc_dma_buffer: size",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "g_sdmmc_dma_buffer: address",
+          "status": "PASS",
+          "actual": 603979776,
+          "expected": 603979776
+        },
+        {
+          "name": "s_mdio_first@eth_mac.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_mdio_first: size",
+          "status": "PASS",
+          "actual": 44,
+          "expected": 44
+        },
+        {
+          "name": "s_mdio_first: address",
+          "status": "PASS",
+          "actual": 537001920,
+          "expected": 537001920
+        },
+        {
+          "name": "RW_NETWORK_JPEG: UNINIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETHERNET_DMA: UNINIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SDMMC_DMA: UNINIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_ETH_MDIO_FAULT: UNINIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_camera_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_camera_stack: size",
+          "status": "PASS",
+          "actual": 6144,
+          "expected": 6144
+        },
+        {
+          "name": "s_camera_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_usb_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_usb_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_usb_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_storage_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_storage_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_storage_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_network_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_network_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_network_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_control_stack@service_tasks.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_control_stack: size",
+          "status": "PASS",
+          "actual": 3072,
+          "expected": 3072
+        },
+        {
+          "name": "s_control_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_stack@ipc_task.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_stack: size",
+          "status": "PASS",
+          "actual": 2048,
+          "expected": 2048
+        },
+        {
+          "name": "s_ipc_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_idle_stack@platform_rtos.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_idle_stack: size",
+          "status": "PASS",
+          "actual": 1024,
+          "expected": 1024
+        },
+        {
+          "name": "s_idle_stack: aligned(8)",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_tcb@ipc_task.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_tcb: size",
+          "status": "PASS",
+          "actual": 76,
+          "expected": 76
+        },
+        {
+          "name": "s_idle_tcb@platform_rtos.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_idle_tcb: size",
+          "status": "PASS",
+          "actual": 76,
+          "expected": 76
+        },
+        {
+          "name": "s_task_controls@service_tasks.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_task_controls: size",
+          "status": "PASS",
+          "actual": 456,
+          "expected": 456
+        },
+        {
+          "name": "s_slots@queue_pool.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_messages@queue_pool.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_signals@queue_pool.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_supervisor@service_tasks.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_network@network_service.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "g_network_status@network_service.o: budget symbol",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "build command preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated Keil input preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated project SHA-256",
+          "status": "PASS",
+          "actual": "32e5fa55728f8d92e08b92bb4754c7df5d2934359272a452062fa55183fb9eb3",
+          "expected": "32e5fa55728f8d92e08b92bb4754c7df5d2934359272a452062fa55183fb9eb3"
+        },
+        {
+          "name": "selected target",
+          "status": "PASS",
+          "actual": "h7_mac_CM7",
+          "expected": "h7_mac_CM7"
+        },
+        {
+          "name": "both formal targets preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "network compile flag matches source baseline",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "JPEG/Raw selection",
+          "status": "PASS",
+          "actual": "CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=0,ETH_NETWORK_SERVICE",
+          "expected": 0
+        },
+        {
+          "name": "recorded JPEG/Raw selection",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "no external build/download hooks",
+          "status": "PASS",
+          "actual": [],
+          "expected": []
+        },
+        {
+          "name": "compiled production input manifest matches Git",
+          "status": "PASS",
+          "actual": {
+            "status": "PASS",
+            "reference_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+            "files_checked": 1931,
+            "mismatches": []
+          },
+          "expected": null
+        },
+        {
+          "name": "axf: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "a8b5b328d0626d81663ac9207cc60ace22d338485b8b914cae3f9171fa9428b7",
+          "expected": "a8b5b328d0626d81663ac9207cc60ace22d338485b8b914cae3f9171fa9428b7"
+        },
+        {
+          "name": "hex: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "4bfb3bd32dbae69070e74a3f4bad5984ebf159fd6553c62fb6d01c60b98f3c0d",
+          "expected": "4bfb3bd32dbae69070e74a3f4bad5984ebf159fd6553c62fb6d01c60b98f3c0d"
+        },
+        {
+          "name": "map: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "ac8912138bfe93d8dc394c80578804110fc243e1b9ec0ec9d4ce8f6d2960785a",
+          "expected": "ac8912138bfe93d8dc394c80578804110fc243e1b9ec0ec9d4ce8f6d2960785a"
+        },
+        {
+          "name": "native compiler errors",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "native compiler warnings",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "build/MAP code",
+          "status": "PASS",
+          "actual": 217790,
+          "expected": 217790
+        },
+        {
+          "name": "build/MAP ro",
+          "status": "PASS",
+          "actual": 6214,
+          "expected": 6214
+        },
+        {
+          "name": "build/MAP rw",
+          "status": "PASS",
+          "actual": 1640,
+          "expected": 1640
+        },
+        {
+          "name": "build/MAP zi",
+          "status": "PASS",
+          "actual": 233764,
+          "expected": 233764
+        }
+      ],
+      "configuration": {
+        "target": "h7_mac_CM7",
+        "defines": "CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=0,ETH_NETWORK_SERVICE",
+        "generated_project_sha256": "32e5fa55728f8d92e08b92bb4754c7df5d2934359272a452062fa55183fb9eb3"
+      },
+      "regions": {
+        "ER_IROM1": {
+          "base": 134217728,
+          "load_base": 134217728,
+          "size": 223832,
+          "capacity": 1048576,
+          "flags": "ABSOLUTE"
+        },
+        "ER_FW_INIT": {
+          "base": 134441560,
+          "load_base": 134441560,
+          "size": 168,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "ER_DEVICE_EXPORT": {
+          "base": 134441728,
+          "load_base": 134441728,
+          "size": 4,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "RW_IRAM1": {
+          "base": 536870912,
+          "load_base": 134441940,
+          "size": 85056,
+          "capacity": 131008,
+          "flags": "ABSOLUTE, COMPRESSED[0x00000170]"
+        },
+        "RW_ETH_MDIO_FAULT": {
+          "base": 537001920,
+          "load_base": 134441940,
+          "size": 44,
+          "capacity": 64,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_SDMMC_DMA": {
+          "base": 603979776,
+          "load_base": 134441736,
+          "size": 32768,
+          "capacity": 32768,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_ETHERNET_CPU": {
+          "base": 604045312,
+          "load_base": 134441736,
+          "size": 43232,
+          "capacity": 65536,
+          "flags": "ABSOLUTE"
+        },
+        "RW_NETWORK_JPEG": {
+          "base": 604110848,
+          "load_base": 134441940,
+          "size": 61440,
+          "capacity": 61440,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_ETHERNET_DMA": {
+          "base": 604471296,
+          "load_base": 134441736,
+          "size": 12544,
+          "capacity": 32768,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_SHARED": {
+          "base": 939524096,
+          "load_base": 134441732,
+          "size": 320,
+          "capacity": 4096,
+          "flags": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+        }
+      },
+      "totals": {
+        "ro": 224004,
+        "ram": 235404,
+        "rom": 224580,
+        "code": 217790,
+        "ro_data": 6214,
+        "rw_data": 1640,
+        "zi_data": 233764
+      },
+      "load_regions": [
+        {
+          "name": "LR_IROM1",
+          "base": 134217728,
+          "size": 225644,
+          "capacity": 1048576
+        }
+      ],
+      "static_budget": {
+        "stacks": [
+          {
+            "name": "s_camera_stack",
+            "object": "app_services.o",
+            "words": 1536,
+            "bytes": 6144,
+            "address": 536872168,
+            "priority": 3
+          },
+          {
+            "name": "s_usb_stack",
+            "object": "app_services.o",
+            "words": 2048,
+            "bytes": 8192,
+            "address": 536878312,
+            "priority": 4
+          },
+          {
+            "name": "s_storage_stack",
+            "object": "app_services.o",
+            "words": 2048,
+            "bytes": 8192,
+            "address": 536886504,
+            "priority": 1
+          },
+          {
+            "name": "s_network_stack",
+            "object": "app_services.o",
+            "words": 2048,
+            "bytes": 8192,
+            "address": 536894696,
+            "priority": 2
+          },
+          {
+            "name": "s_control_stack",
+            "object": "service_tasks.o",
+            "words": 768,
+            "bytes": 3072,
+            "address": 536915272,
+            "priority": 2
+          },
+          {
+            "name": "s_ipc_stack",
+            "object": "ipc_task.o",
+            "words": 512,
+            "bytes": 2048,
+            "address": 536913200,
+            "priority": 1
+          },
+          {
+            "name": "s_idle_stack",
+            "object": "platform_rtos.o",
+            "words": 256,
+            "bytes": 1024,
+            "address": 536948160,
+            "priority": 0
+          }
+        ],
+        "total_stack_bytes": 36864,
+        "static_tcb_bytes": 608,
+        "static_task_type_bytes": 76,
+        "application_tcb_slots": 6,
+        "application_created_tasks": 6,
+        "total_created_tasks_with_idle": 7,
+        "unused_reserved_tcb_slots": 1,
+        "total_static_tcb_slots": 8,
+        "common_created_tasks": 5,
+        "dedicated_ipc_tasks": 1,
+        "kernel_idle_tasks": 1,
+        "s_slots@queue_pool.o": {
+          "name": "s_slots",
+          "address": 536903088,
+          "kind": "Data",
+          "size": 1408,
+          "object": "queue_pool.o",
+          "section": ".bss"
+        },
+        "s_messages@queue_pool.o": {
+          "name": "s_messages",
+          "address": 536904496,
+          "kind": "Data",
+          "size": 2496,
+          "object": "queue_pool.o",
+          "section": ".bss"
+        },
+        "s_signals@queue_pool.o": {
+          "name": "s_signals",
+          "address": 536906992,
+          "kind": "Data",
+          "size": 16,
+          "object": "queue_pool.o",
+          "section": ".bss"
+        },
+        "s_supervisor@service_tasks.o": {
+          "name": "s_supervisor",
+          "address": 536918800,
+          "kind": "Data",
+          "size": 348,
+          "object": "service_tasks.o",
+          "section": ".bss"
+        },
+        "s_network@network_service.o": {
+          "name": "s_network",
+          "address": 536908736,
+          "kind": "Data",
+          "size": 252,
+          "object": "network_service.o",
+          "section": ".bss"
+        },
+        "g_network_status@network_service.o": {
+          "name": "g_network_status",
+          "address": 536912320,
+          "kind": "Data",
+          "size": 704,
+          "object": "network_service.o",
+          "section": ".bss"
+        }
+      }
+    },
+    "cm4": {
+      "status": "PASS",
+      "memory_status": "PASS",
+      "build_status": "PASS",
+      "source_stable": true,
+      "production_input_proof": {
+        "status": "PASS",
+        "reference_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+        "files_checked": 1931,
+        "mismatches": []
+      },
+      "native_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "artifact_proof": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm4\\h7_mac_CM4.axf",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "ee1741eaeedbba690cf225d20b3cd35f2669f843c8db5d3de4dff1ab36fa21ff",
+          "status": "PASS"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm4\\h7_mac_CM4.hex",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+          "status": "PASS"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm4\\h7_mac_CM4.map",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "f0f36078eb1acd364f08fdd7358d963d7408d0e405dabd9fd1f8091f96ef5a8e",
+          "status": "PASS"
+        }
+      },
+      "source_delta_proof": {
+        "clone": "D:\\32\\STM32H7\\h7_mac_wk\\output\\m1_formal_final_20261205",
+        "before_files": 3565,
+        "after_files": 3565,
+        "changes": [],
+        "only_generated_batch_outputs": false,
+        "production_changes_excluding_generated_batch": []
+      },
+      "baseline_metadata_exception": false,
+      "baseline_metadata_note": null,
+      "map": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm4\\h7_mac_CM4.map",
+      "map_sha256": "f0f36078eb1acd364f08fdd7358d963d7408d0e405dabd9fd1f8091f96ef5a8e",
+      "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm4\\result.json",
+      "build_result_sha256": "d9977d317841fef3e7423064f5048f56f3b4ffb67bbbe584c8254fbc9e164b21",
+      "checks": [
+        {
+          "name": "RW_IRAM1: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_IRAM1: base",
+          "status": "PASS",
+          "actual": 268435456,
+          "expected": 268435456
+        },
+        {
+          "name": "RW_IRAM1: capacity",
+          "status": "PASS",
+          "actual": 294912,
+          "expected": 294912
+        },
+        {
+          "name": "RW_IRAM1: fits",
+          "status": "PASS",
+          "actual": 4432,
+          "expected": 294912
+        },
+        {
+          "name": "RW_SHARED: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SHARED: base",
+          "status": "PASS",
+          "actual": 939524096,
+          "expected": 939524096
+        },
+        {
+          "name": "RW_SHARED: capacity",
+          "status": "PASS",
+          "actual": 4096,
+          "expected": 4096
+        },
+        {
+          "name": "RW_SHARED: fits",
+          "status": "PASS",
+          "actual": 320,
+          "expected": 4096
+        },
+        {
+          "name": "reserved regions do not overlap: RW_IRAM1/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_IROM1/ER_FW_INIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_FW_INIT/ER_DEVICE_EXPORT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_DEVICE_EXPORT/RW_IRAM1",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_IRAM1/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "MAP totals complete",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "MAP RAM accounting",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "MAP RO accounting",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "compressed ROM accounting",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "one Flash load region",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "Flash bank",
+          "status": "PASS",
+          "actual": 135266304,
+          "expected": 135266304
+        },
+        {
+          "name": "Flash capacity",
+          "status": "PASS",
+          "actual": 1048576,
+          "expected": 1048576
+        },
+        {
+          "name": "Flash load fits",
+          "status": "PASS",
+          "actual": 63092,
+          "expected": 1048576
+        },
+        {
+          "name": "CM4 excludes all network objects",
+          "status": "PASS",
+          "actual": [],
+          "expected": []
+        },
+        {
+          "name": "CM4 excludes network regions",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "build command preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated Keil input preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated project SHA-256",
+          "status": "PASS",
+          "actual": "dd5752c65a4009cc2ee75869af0feeb7c5fc2db4e0fdb2e47c56dadb66cb7148",
+          "expected": "dd5752c65a4009cc2ee75869af0feeb7c5fc2db4e0fdb2e47c56dadb66cb7148"
+        },
+        {
+          "name": "selected target",
+          "status": "PASS",
+          "actual": "h7_mac_CM4",
+          "expected": "h7_mac_CM4"
+        },
+        {
+          "name": "both formal targets preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "network compile flag matches source baseline",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "no external build/download hooks",
+          "status": "PASS",
+          "actual": [],
+          "expected": []
+        },
+        {
+          "name": "compiled production input manifest matches Git",
+          "status": "PASS",
+          "actual": {
+            "status": "PASS",
+            "reference_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+            "files_checked": 1931,
+            "mismatches": []
+          },
+          "expected": null
+        },
+        {
+          "name": "axf: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "ee1741eaeedbba690cf225d20b3cd35f2669f843c8db5d3de4dff1ab36fa21ff",
+          "expected": "ee1741eaeedbba690cf225d20b3cd35f2669f843c8db5d3de4dff1ab36fa21ff"
+        },
+        {
+          "name": "hex: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+          "expected": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7"
+        },
+        {
+          "name": "map: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "f0f36078eb1acd364f08fdd7358d963d7408d0e405dabd9fd1f8091f96ef5a8e",
+          "expected": "f0f36078eb1acd364f08fdd7358d963d7408d0e405dabd9fd1f8091f96ef5a8e"
+        },
+        {
+          "name": "native compiler errors",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "native compiler warnings",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "build/MAP code",
+          "status": "PASS",
+          "actual": 41578,
+          "expected": 41578
+        },
+        {
+          "name": "build/MAP ro",
+          "status": "PASS",
+          "actual": 20474,
+          "expected": 20474
+        },
+        {
+          "name": "build/MAP rw",
+          "status": "PASS",
+          "actual": 1040,
+          "expected": 1040
+        },
+        {
+          "name": "build/MAP zi",
+          "status": "PASS",
+          "actual": 3712,
+          "expected": 3712
+        }
+      ],
+      "configuration": {
+        "target": "h7_mac_CM4",
+        "defines": "CORE_CM4,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY",
+        "generated_project_sha256": "dd5752c65a4009cc2ee75869af0feeb7c5fc2db4e0fdb2e47c56dadb66cb7148"
+      },
+      "regions": {
+        "ER_IROM1": {
+          "base": 135266304,
+          "load_base": 135266304,
+          "size": 61988,
+          "capacity": 1048576,
+          "flags": "ABSOLUTE"
+        },
+        "ER_FW_INIT": {
+          "base": 135328292,
+          "load_base": 135328292,
+          "size": 60,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "ER_DEVICE_EXPORT": {
+          "base": 135328352,
+          "load_base": 135328352,
+          "size": 4,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "RW_IRAM1": {
+          "base": 268435456,
+          "load_base": 135328360,
+          "size": 4432,
+          "capacity": 294912,
+          "flags": "ABSOLUTE, COMPRESSED[0x0000002c]"
+        },
+        "RW_SHARED": {
+          "base": 939524096,
+          "load_base": 135328356,
+          "size": 320,
+          "capacity": 4096,
+          "flags": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+        }
+      },
+      "totals": {
+        "ro": 62052,
+        "ram": 4752,
+        "rom": 62100,
+        "code": 41578,
+        "ro_data": 20474,
+        "rw_data": 1040,
+        "zi_data": 3712
+      },
+      "load_regions": [
+        {
+          "name": "LR_IROM1",
+          "base": 135266304,
+          "size": 63092,
+          "capacity": 1048576
+        }
+      ],
+      "static_budget": {}
+    }
+  },
+  "main_targets": {
+    "cm7_jpeg": {
+      "status": "PASS",
+      "memory_status": "PASS",
+      "build_status": "FAIL",
+      "source_stable": false,
+      "production_input_proof": {
+        "status": "PASS",
+        "reference_commit": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+        "files_checked": 1697,
+        "mismatches": []
+      },
+      "native_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "artifact_proof": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_jpeg\\h7_mac_CM7.axf",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "0ba7cc7299f79a33d903e881a933de803f460f9419b2928ca9725c70daa8aa57",
+          "status": "PASS"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_jpeg\\h7_mac_CM7.hex",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "c981f1ebd61e14864e4a1a433d031363f7a767f427a24c5aca635d9c58fa686b",
+          "status": "PASS"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_jpeg\\h7_mac_CM7.map",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "1769da14be8f64a1a381665be76356549c2a9d66e0db6c67b1e8aeb0eece34a4",
+          "status": "PASS"
+        }
+      },
+      "source_delta_proof": {
+        "clone": "D:\\32\\STM32H7\\h7_mac_wk\\output\\m1_build_main_20261205",
+        "before_files": 3189,
+        "after_files": 3191,
+        "changes": [
+          {
+            "path": "MDK-ARM/h7_mac_CM4.BAT",
+            "before_sha256": null,
+            "after_sha256": "4b16d36e00431b5108d87c7fb42655c40411f41b58bc2f9b3f98997b54afb90e",
+            "allowed_generated_batch_output": true
+          },
+          {
+            "path": "MDK-ARM/h7_mac_CM7.BAT",
+            "before_sha256": null,
+            "after_sha256": "70316948132296197ee84fdb64680af9a0304fe5ff90aed368062059cf00ebc2",
+            "allowed_generated_batch_output": true
+          }
+        ],
+        "only_generated_batch_outputs": true,
+        "production_changes_excluding_generated_batch": []
+      },
+      "baseline_metadata_exception": true,
+      "baseline_metadata_note": "Original build FAIL is retained; independent MAP comparison accepts native 0/0 + fresh hashed artifacts + frozen Git production inputs only when source delta contains generated BAT outputs exclusively.",
+      "map": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_jpeg\\h7_mac_CM7.map",
+      "map_sha256": "1769da14be8f64a1a381665be76356549c2a9d66e0db6c67b1e8aeb0eece34a4",
+      "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_jpeg\\result.json",
+      "build_result_sha256": "92f5f88c9b762e41b7f653f9fc8bfc1f2d118b2a2a7f25303b40c1835a63201d",
+      "checks": [
+        {
+          "name": "RW_IRAM1: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_IRAM1: base",
+          "status": "PASS",
+          "actual": 536870912,
+          "expected": 536870912
+        },
+        {
+          "name": "RW_IRAM1: capacity",
+          "status": "PASS",
+          "actual": 131072,
+          "expected": 131072
+        },
+        {
+          "name": "RW_IRAM1: fits",
+          "status": "PASS",
+          "actual": 69168,
+          "expected": 131072
+        },
+        {
+          "name": "RW_SDMMC_DMA: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SDMMC_DMA: base",
+          "status": "PASS",
+          "actual": 603979776,
+          "expected": 603979776
+        },
+        {
+          "name": "RW_SDMMC_DMA: capacity",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_SDMMC_DMA: fits",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_SHARED: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SHARED: base",
+          "status": "PASS",
+          "actual": 939524096,
+          "expected": 939524096
+        },
+        {
+          "name": "RW_SHARED: capacity",
+          "status": "PASS",
+          "actual": 4096,
+          "expected": 4096
+        },
+        {
+          "name": "RW_SHARED: fits",
+          "status": "PASS",
+          "actual": 320,
+          "expected": 4096
+        },
+        {
+          "name": "reserved regions do not overlap: RW_IRAM1/RW_SDMMC_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_SDMMC_DMA/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_IROM1/ER_FW_INIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_FW_INIT/ER_DEVICE_EXPORT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_DEVICE_EXPORT/RW_IRAM1",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_IRAM1/RW_SDMMC_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_SDMMC_DMA/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_camera_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_camera_stack: size",
+          "status": "PASS",
+          "actual": 6144,
+          "expected": 6144
+        },
+        {
+          "name": "s_usb_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_usb_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_storage_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_storage_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_control_stack@service_tasks.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_control_stack: size",
+          "status": "PASS",
+          "actual": 3072,
+          "expected": 3072
+        },
+        {
+          "name": "s_ipc_stack@ipc_task.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_stack: size",
+          "status": "PASS",
+          "actual": 2048,
+          "expected": 2048
+        },
+        {
+          "name": "s_idle_stack@platform_rtos.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_idle_stack: size",
+          "status": "PASS",
+          "actual": 1024,
+          "expected": 1024
+        },
+        {
+          "name": "s_task_controls@service_tasks.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_task_controls: size",
+          "status": "PASS",
+          "actual": 380,
+          "expected": 380
+        },
+        {
+          "name": "main has no Network stack",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "build command preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated Keil input preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated project SHA-256",
+          "status": "PASS",
+          "actual": "61a6759ef0cccf0688eea4e361e1b4483ae1fc78eea2e6ef38ecb6d3cbe12ffd",
+          "expected": "61a6759ef0cccf0688eea4e361e1b4483ae1fc78eea2e6ef38ecb6d3cbe12ffd"
+        },
+        {
+          "name": "selected target",
+          "status": "PASS",
+          "actual": "h7_mac_CM7",
+          "expected": "h7_mac_CM7"
+        },
+        {
+          "name": "both formal targets preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "network compile flag matches source baseline",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "JPEG/Raw selection",
+          "status": "PASS",
+          "actual": "CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=1",
+          "expected": 1
+        },
+        {
+          "name": "recorded JPEG/Raw selection",
+          "status": "PASS",
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "no external build/download hooks",
+          "status": "PASS",
+          "actual": [],
+          "expected": []
+        },
+        {
+          "name": "compiled production input manifest matches Git",
+          "status": "PASS",
+          "actual": {
+            "status": "PASS",
+            "reference_commit": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+            "files_checked": 1697,
+            "mismatches": []
+          },
+          "expected": null
+        },
+        {
+          "name": "axf: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "0ba7cc7299f79a33d903e881a933de803f460f9419b2928ca9725c70daa8aa57",
+          "expected": "0ba7cc7299f79a33d903e881a933de803f460f9419b2928ca9725c70daa8aa57"
+        },
+        {
+          "name": "hex: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "c981f1ebd61e14864e4a1a433d031363f7a767f427a24c5aca635d9c58fa686b",
+          "expected": "c981f1ebd61e14864e4a1a433d031363f7a767f427a24c5aca635d9c58fa686b"
+        },
+        {
+          "name": "map: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "1769da14be8f64a1a381665be76356549c2a9d66e0db6c67b1e8aeb0eece34a4",
+          "expected": "1769da14be8f64a1a381665be76356549c2a9d66e0db6c67b1e8aeb0eece34a4"
+        },
+        {
+          "name": "native compiler errors",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "native compiler warnings",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "build/MAP code",
+          "status": "PASS",
+          "actual": 140338,
+          "expected": 140338
+        },
+        {
+          "name": "build/MAP ro",
+          "status": "PASS",
+          "actual": 3922,
+          "expected": 3922
+        },
+        {
+          "name": "build/MAP rw",
+          "status": "PASS",
+          "actual": 1296,
+          "expected": 1296
+        },
+        {
+          "name": "build/MAP zi",
+          "status": "PASS",
+          "actual": 100960,
+          "expected": 100960
+        }
+      ],
+      "configuration": {
+        "target": "h7_mac_CM7",
+        "defines": "CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=1",
+        "generated_project_sha256": "61a6759ef0cccf0688eea4e361e1b4483ae1fc78eea2e6ef38ecb6d3cbe12ffd"
+      },
+      "regions": {
+        "ER_IROM1": {
+          "base": 134217728,
+          "load_base": 134217728,
+          "size": 144088,
+          "capacity": 1048576,
+          "flags": "ABSOLUTE"
+        },
+        "ER_FW_INIT": {
+          "base": 134361816,
+          "load_base": 134361816,
+          "size": 168,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "ER_DEVICE_EXPORT": {
+          "base": 134361984,
+          "load_base": 134361984,
+          "size": 4,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "RW_IRAM1": {
+          "base": 536870912,
+          "load_base": 134361992,
+          "size": 69168,
+          "capacity": 131072,
+          "flags": "ABSOLUTE, COMPRESSED[0x00000170]"
+        },
+        "RW_SDMMC_DMA": {
+          "base": 603979776,
+          "load_base": 134361992,
+          "size": 32768,
+          "capacity": 32768,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_SHARED": {
+          "base": 939524096,
+          "load_base": 134361988,
+          "size": 320,
+          "capacity": 4096,
+          "flags": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+        }
+      },
+      "totals": {
+        "ro": 144260,
+        "ram": 102256,
+        "rom": 144632,
+        "code": 140338,
+        "ro_data": 3922,
+        "rw_data": 1296,
+        "zi_data": 100960
+      },
+      "load_regions": [
+        {
+          "name": "LR_IROM1",
+          "base": 134217728,
+          "size": 145556,
+          "capacity": 1048576
+        }
+      ],
+      "static_budget": {}
+    },
+    "cm7_raw": {
+      "status": "FAIL",
+      "memory_status": "FAIL",
+      "build_status": "FAIL",
+      "source_stable": false,
+      "production_input_proof": {
+        "status": "FAIL",
+        "reference_commit": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+        "files_checked": 1698,
+        "mismatches": [
+          {
+            "path": "MDK-ARM/h7_mac_CM7.BAT",
+            "reason": "missing from frozen Git reference"
+          }
+        ]
+      },
+      "native_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "artifact_proof": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_raw\\h7_mac_CM7.axf",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "c1df499fe27030cf2ae335cbd2b4cbdd13c28b16ef4da822ca913bd3dc580842",
+          "status": "PASS"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_raw\\h7_mac_CM7.hex",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "552fe5c5b76f71ad297071a8ff110a2c2475331cfa221a927fb39fe252ed3581",
+          "status": "PASS"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_raw\\h7_mac_CM7.map",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "1769da14be8f64a1a381665be76356549c2a9d66e0db6c67b1e8aeb0eece34a4",
+          "status": "PASS"
+        }
+      },
+      "source_delta_proof": {
+        "clone": "D:\\32\\STM32H7\\h7_mac_wk\\output\\m1_build_main_20261205",
+        "before_files": 3190,
+        "after_files": 3191,
+        "changes": [
+          {
+            "path": "MDK-ARM/h7_mac_CM4.BAT",
+            "before_sha256": null,
+            "after_sha256": "4b16d36e00431b5108d87c7fb42655c40411f41b58bc2f9b3f98997b54afb90e",
+            "allowed_generated_batch_output": true
+          },
+          {
+            "path": "MDK-ARM/h7_mac_CM7.BAT",
+            "before_sha256": "34f4d28aaf6301c4b0bcfe4f84e04b0f450b689886198207d81c9e35690e2184",
+            "after_sha256": "70316948132296197ee84fdb64680af9a0304fe5ff90aed368062059cf00ebc2",
+            "allowed_generated_batch_output": true
+          }
+        ],
+        "only_generated_batch_outputs": true,
+        "production_changes_excluding_generated_batch": []
+      },
+      "baseline_metadata_exception": false,
+      "baseline_metadata_note": null,
+      "map": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_raw\\h7_mac_CM7.map",
+      "map_sha256": "1769da14be8f64a1a381665be76356549c2a9d66e0db6c67b1e8aeb0eece34a4",
+      "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm7_raw\\result.json",
+      "build_result_sha256": "ff9bc841502635dabd6ee899f5dc0211768b4b76d018c81017f703ba7ede3636",
+      "checks": [
+        {
+          "name": "RW_IRAM1: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_IRAM1: base",
+          "status": "PASS",
+          "actual": 536870912,
+          "expected": 536870912
+        },
+        {
+          "name": "RW_IRAM1: capacity",
+          "status": "PASS",
+          "actual": 131072,
+          "expected": 131072
+        },
+        {
+          "name": "RW_IRAM1: fits",
+          "status": "PASS",
+          "actual": 69168,
+          "expected": 131072
+        },
+        {
+          "name": "RW_SDMMC_DMA: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SDMMC_DMA: base",
+          "status": "PASS",
+          "actual": 603979776,
+          "expected": 603979776
+        },
+        {
+          "name": "RW_SDMMC_DMA: capacity",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_SDMMC_DMA: fits",
+          "status": "PASS",
+          "actual": 32768,
+          "expected": 32768
+        },
+        {
+          "name": "RW_SHARED: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SHARED: base",
+          "status": "PASS",
+          "actual": 939524096,
+          "expected": 939524096
+        },
+        {
+          "name": "RW_SHARED: capacity",
+          "status": "PASS",
+          "actual": 4096,
+          "expected": 4096
+        },
+        {
+          "name": "RW_SHARED: fits",
+          "status": "PASS",
+          "actual": 320,
+          "expected": 4096
+        },
+        {
+          "name": "reserved regions do not overlap: RW_IRAM1/RW_SDMMC_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "reserved regions do not overlap: RW_SDMMC_DMA/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_IROM1/ER_FW_INIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_FW_INIT/ER_DEVICE_EXPORT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_DEVICE_EXPORT/RW_IRAM1",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_IRAM1/RW_SDMMC_DMA",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_SDMMC_DMA/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_camera_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_camera_stack: size",
+          "status": "PASS",
+          "actual": 6144,
+          "expected": 6144
+        },
+        {
+          "name": "s_usb_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_usb_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_storage_stack@app_services.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_storage_stack: size",
+          "status": "PASS",
+          "actual": 8192,
+          "expected": 8192
+        },
+        {
+          "name": "s_control_stack@service_tasks.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_control_stack: size",
+          "status": "PASS",
+          "actual": 3072,
+          "expected": 3072
+        },
+        {
+          "name": "s_ipc_stack@ipc_task.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_ipc_stack: size",
+          "status": "PASS",
+          "actual": 2048,
+          "expected": 2048
+        },
+        {
+          "name": "s_idle_stack@platform_rtos.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_idle_stack: size",
+          "status": "PASS",
+          "actual": 1024,
+          "expected": 1024
+        },
+        {
+          "name": "s_task_controls@service_tasks.o: unique",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "s_task_controls: size",
+          "status": "PASS",
+          "actual": 380,
+          "expected": 380
+        },
+        {
+          "name": "main has no Network stack",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "build command preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated Keil input preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated project SHA-256",
+          "status": "PASS",
+          "actual": "f17571dbcb3f4c9ec876cc3a87c922577b72119c4ccecf155d79ff5358bf6ab6",
+          "expected": "f17571dbcb3f4c9ec876cc3a87c922577b72119c4ccecf155d79ff5358bf6ab6"
+        },
+        {
+          "name": "selected target",
+          "status": "PASS",
+          "actual": "h7_mac_CM7",
+          "expected": "h7_mac_CM7"
+        },
+        {
+          "name": "both formal targets preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "network compile flag matches source baseline",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "JPEG/Raw selection",
+          "status": "PASS",
+          "actual": "CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=0",
+          "expected": 0
+        },
+        {
+          "name": "recorded JPEG/Raw selection",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "no external build/download hooks",
+          "status": "PASS",
+          "actual": [],
+          "expected": []
+        },
+        {
+          "name": "compiled production input manifest matches Git",
+          "status": "FAIL",
+          "actual": {
+            "status": "FAIL",
+            "reference_commit": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+            "files_checked": 1698,
+            "mismatches": [
+              {
+                "path": "MDK-ARM/h7_mac_CM7.BAT",
+                "reason": "missing from frozen Git reference"
+              }
+            ]
+          },
+          "expected": null
+        },
+        {
+          "name": "axf: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "c1df499fe27030cf2ae335cbd2b4cbdd13c28b16ef4da822ca913bd3dc580842",
+          "expected": "c1df499fe27030cf2ae335cbd2b4cbdd13c28b16ef4da822ca913bd3dc580842"
+        },
+        {
+          "name": "hex: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "552fe5c5b76f71ad297071a8ff110a2c2475331cfa221a927fb39fe252ed3581",
+          "expected": "552fe5c5b76f71ad297071a8ff110a2c2475331cfa221a927fb39fe252ed3581"
+        },
+        {
+          "name": "map: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "1769da14be8f64a1a381665be76356549c2a9d66e0db6c67b1e8aeb0eece34a4",
+          "expected": "1769da14be8f64a1a381665be76356549c2a9d66e0db6c67b1e8aeb0eece34a4"
+        },
+        {
+          "name": "native compiler errors",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "native compiler warnings",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "build/MAP code",
+          "status": "PASS",
+          "actual": 140338,
+          "expected": 140338
+        },
+        {
+          "name": "build/MAP ro",
+          "status": "PASS",
+          "actual": 3922,
+          "expected": 3922
+        },
+        {
+          "name": "build/MAP rw",
+          "status": "PASS",
+          "actual": 1296,
+          "expected": 1296
+        },
+        {
+          "name": "build/MAP zi",
+          "status": "PASS",
+          "actual": 100960,
+          "expected": 100960
+        }
+      ],
+      "configuration": {
+        "target": "h7_mac_CM7",
+        "defines": "CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=0",
+        "generated_project_sha256": "f17571dbcb3f4c9ec876cc3a87c922577b72119c4ccecf155d79ff5358bf6ab6"
+      },
+      "regions": {
+        "ER_IROM1": {
+          "base": 134217728,
+          "load_base": 134217728,
+          "size": 144088,
+          "capacity": 1048576,
+          "flags": "ABSOLUTE"
+        },
+        "ER_FW_INIT": {
+          "base": 134361816,
+          "load_base": 134361816,
+          "size": 168,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "ER_DEVICE_EXPORT": {
+          "base": 134361984,
+          "load_base": 134361984,
+          "size": 4,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "RW_IRAM1": {
+          "base": 536870912,
+          "load_base": 134361992,
+          "size": 69168,
+          "capacity": 131072,
+          "flags": "ABSOLUTE, COMPRESSED[0x00000170]"
+        },
+        "RW_SDMMC_DMA": {
+          "base": 603979776,
+          "load_base": 134361992,
+          "size": 32768,
+          "capacity": 32768,
+          "flags": "ABSOLUTE, UNINIT"
+        },
+        "RW_SHARED": {
+          "base": 939524096,
+          "load_base": 134361988,
+          "size": 320,
+          "capacity": 4096,
+          "flags": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+        }
+      },
+      "totals": {
+        "ro": 144260,
+        "ram": 102256,
+        "rom": 144632,
+        "code": 140338,
+        "ro_data": 3922,
+        "rw_data": 1296,
+        "zi_data": 100960
+      },
+      "load_regions": [
+        {
+          "name": "LR_IROM1",
+          "base": 134217728,
+          "size": 145556,
+          "capacity": 1048576
+        }
+      ],
+      "static_budget": {}
+    },
+    "cm4": {
+      "status": "FAIL",
+      "memory_status": "FAIL",
+      "build_status": "FAIL",
+      "source_stable": false,
+      "production_input_proof": {
+        "status": "FAIL",
+        "reference_commit": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+        "files_checked": 1698,
+        "mismatches": [
+          {
+            "path": "MDK-ARM/h7_mac_CM7.BAT",
+            "reason": "missing from frozen Git reference"
+          }
+        ]
+      },
+      "native_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "artifact_proof": {
+        "axf": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm4\\h7_mac_CM4.axf",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "ece9acce4e9ec796ffd8e9625422c4d5a52671f34b9a40cd6838730d18513f32",
+          "status": "PASS"
+        },
+        "hex": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm4\\h7_mac_CM4.hex",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+          "status": "PASS"
+        },
+        "map": {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm4\\h7_mac_CM4.map",
+          "exists": true,
+          "fresh_recorded": true,
+          "sha256": "21e6ccc66ec34071c3a773b2f91f0223b7f6e81ed9fc75e1f82725c941d964b2",
+          "status": "PASS"
+        }
+      },
+      "source_delta_proof": {
+        "clone": "D:\\32\\STM32H7\\h7_mac_wk\\output\\m1_build_main_20261205",
+        "before_files": 3190,
+        "after_files": 3191,
+        "changes": [
+          {
+            "path": "MDK-ARM/h7_mac_CM4.BAT",
+            "before_sha256": null,
+            "after_sha256": "4b16d36e00431b5108d87c7fb42655c40411f41b58bc2f9b3f98997b54afb90e",
+            "allowed_generated_batch_output": true
+          }
+        ],
+        "only_generated_batch_outputs": true,
+        "production_changes_excluding_generated_batch": []
+      },
+      "baseline_metadata_exception": false,
+      "baseline_metadata_note": null,
+      "map": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm4\\h7_mac_CM4.map",
+      "map_sha256": "21e6ccc66ec34071c3a773b2f91f0223b7f6e81ed9fc75e1f82725c941d964b2",
+      "build_result": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\main_formal\\cm4\\result.json",
+      "build_result_sha256": "6554abcbfac1332a9c9eddfec6e7633cf57fd182a5821e573d7383ad885401f5",
+      "checks": [
+        {
+          "name": "RW_IRAM1: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_IRAM1: base",
+          "status": "PASS",
+          "actual": 268435456,
+          "expected": 268435456
+        },
+        {
+          "name": "RW_IRAM1: capacity",
+          "status": "PASS",
+          "actual": 294912,
+          "expected": 294912
+        },
+        {
+          "name": "RW_IRAM1: fits",
+          "status": "PASS",
+          "actual": 4432,
+          "expected": 294912
+        },
+        {
+          "name": "RW_SHARED: present",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "RW_SHARED: base",
+          "status": "PASS",
+          "actual": 939524096,
+          "expected": 939524096
+        },
+        {
+          "name": "RW_SHARED: capacity",
+          "status": "PASS",
+          "actual": 4096,
+          "expected": 4096
+        },
+        {
+          "name": "RW_SHARED: fits",
+          "status": "PASS",
+          "actual": 320,
+          "expected": 4096
+        },
+        {
+          "name": "reserved regions do not overlap: RW_IRAM1/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_IROM1/ER_FW_INIT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_FW_INIT/ER_DEVICE_EXPORT",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: ER_DEVICE_EXPORT/RW_IRAM1",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "used regions do not overlap: RW_IRAM1/RW_SHARED",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "build command preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated Keil input preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "generated project SHA-256",
+          "status": "PASS",
+          "actual": "d4abfa2e71329d4f9b796a524ed024de9bb22d71f9e348ffd39b20caa4e8e9a0",
+          "expected": "d4abfa2e71329d4f9b796a524ed024de9bb22d71f9e348ffd39b20caa4e8e9a0"
+        },
+        {
+          "name": "selected target",
+          "status": "PASS",
+          "actual": "h7_mac_CM4",
+          "expected": "h7_mac_CM4"
+        },
+        {
+          "name": "both formal targets preserved",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "network compile flag matches source baseline",
+          "status": "PASS",
+          "actual": null,
+          "expected": null
+        },
+        {
+          "name": "no external build/download hooks",
+          "status": "PASS",
+          "actual": [],
+          "expected": []
+        },
+        {
+          "name": "compiled production input manifest matches Git",
+          "status": "FAIL",
+          "actual": {
+            "status": "FAIL",
+            "reference_commit": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+            "files_checked": 1698,
+            "mismatches": [
+              {
+                "path": "MDK-ARM/h7_mac_CM7.BAT",
+                "reason": "missing from frozen Git reference"
+              }
+            ]
+          },
+          "expected": null
+        },
+        {
+          "name": "axf: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "ece9acce4e9ec796ffd8e9625422c4d5a52671f34b9a40cd6838730d18513f32",
+          "expected": "ece9acce4e9ec796ffd8e9625422c4d5a52671f34b9a40cd6838730d18513f32"
+        },
+        {
+          "name": "hex: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+          "expected": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7"
+        },
+        {
+          "name": "map: fresh artifact with verified SHA-256",
+          "status": "PASS",
+          "actual": "21e6ccc66ec34071c3a773b2f91f0223b7f6e81ed9fc75e1f82725c941d964b2",
+          "expected": "21e6ccc66ec34071c3a773b2f91f0223b7f6e81ed9fc75e1f82725c941d964b2"
+        },
+        {
+          "name": "native compiler errors",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "native compiler warnings",
+          "status": "PASS",
+          "actual": 0,
+          "expected": 0
+        },
+        {
+          "name": "build/MAP code",
+          "status": "PASS",
+          "actual": 41578,
+          "expected": 41578
+        },
+        {
+          "name": "build/MAP ro",
+          "status": "PASS",
+          "actual": 20474,
+          "expected": 20474
+        },
+        {
+          "name": "build/MAP rw",
+          "status": "PASS",
+          "actual": 1040,
+          "expected": 1040
+        },
+        {
+          "name": "build/MAP zi",
+          "status": "PASS",
+          "actual": 3712,
+          "expected": 3712
+        }
+      ],
+      "configuration": {
+        "target": "h7_mac_CM4",
+        "defines": "CORE_CM4,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY",
+        "generated_project_sha256": "d4abfa2e71329d4f9b796a524ed024de9bb22d71f9e348ffd39b20caa4e8e9a0"
+      },
+      "regions": {
+        "ER_IROM1": {
+          "base": 135266304,
+          "load_base": 135266304,
+          "size": 61988,
+          "capacity": 1048576,
+          "flags": "ABSOLUTE"
+        },
+        "ER_FW_INIT": {
+          "base": 135328292,
+          "load_base": 135328292,
+          "size": 60,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "ER_DEVICE_EXPORT": {
+          "base": 135328352,
+          "load_base": 135328352,
+          "size": 4,
+          "capacity": 4294967295,
+          "flags": "ABSOLUTE"
+        },
+        "RW_IRAM1": {
+          "base": 268435456,
+          "load_base": 135328360,
+          "size": 4432,
+          "capacity": 294912,
+          "flags": "ABSOLUTE, COMPRESSED[0x0000002c]"
+        },
+        "RW_SHARED": {
+          "base": 939524096,
+          "load_base": 135328356,
+          "size": 320,
+          "capacity": 4096,
+          "flags": "ABSOLUTE, UNINIT, COMPRESSED[0x00000004]"
+        }
+      },
+      "totals": {
+        "ro": 62052,
+        "ram": 4752,
+        "rom": 62100,
+        "code": 41578,
+        "ro_data": 20474,
+        "rw_data": 1040,
+        "zi_data": 3712
+      },
+      "load_regions": [
+        {
+          "name": "LR_IROM1",
+          "base": 135266304,
+          "size": 63092,
+          "capacity": 1048576
+        }
+      ],
+      "static_budget": {}
+    }
+  },
+  "comparison": {
+    "cm7_jpeg": {
+      "status": "PASS",
+      "delta": {
+        "ro": 79744,
+        "ram": 133148,
+        "rom": 79948,
+        "code": 77452,
+        "ro_data": 2292,
+        "rw_data": 344,
+        "zi_data": 132804
+      },
+      "static_object_delta": [
+        {
+          "name": "s_task_controls",
+          "object": "service_tasks.o",
+          "candidate_bytes": 456,
+          "main_bytes": 380,
+          "delta": 76
+        },
+        {
+          "name": "s_supervisor",
+          "object": "service_tasks.o",
+          "candidate_bytes": 348,
+          "main_bytes": 184,
+          "delta": 164
+        },
+        {
+          "name": "s_slots",
+          "object": "queue_pool.o",
+          "candidate_bytes": 1408,
+          "main_bytes": 1056,
+          "delta": 352
+        },
+        {
+          "name": "s_messages",
+          "object": "queue_pool.o",
+          "candidate_bytes": 2496,
+          "main_bytes": 1872,
+          "delta": 624
+        },
+        {
+          "name": "s_signals",
+          "object": "queue_pool.o",
+          "candidate_bytes": 16,
+          "main_bytes": 12,
+          "delta": 4
+        }
+      ],
+      "note": "ROM uses MAP compressed load-data accounting; RAM is RW+ZI, not reserved MPU capacity. A measured stack high-water mark is NOT_RUN."
+    },
+    "cm7_raw": {
+      "status": "PASS",
+      "delta": {
+        "ro": 79744,
+        "ram": 133148,
+        "rom": 79948,
+        "code": 77452,
+        "ro_data": 2292,
+        "rw_data": 344,
+        "zi_data": 132804
+      },
+      "static_object_delta": [
+        {
+          "name": "s_task_controls",
+          "object": "service_tasks.o",
+          "candidate_bytes": 456,
+          "main_bytes": 380,
+          "delta": 76
+        },
+        {
+          "name": "s_supervisor",
+          "object": "service_tasks.o",
+          "candidate_bytes": 348,
+          "main_bytes": 184,
+          "delta": 164
+        },
+        {
+          "name": "s_slots",
+          "object": "queue_pool.o",
+          "candidate_bytes": 1408,
+          "main_bytes": 1056,
+          "delta": 352
+        },
+        {
+          "name": "s_messages",
+          "object": "queue_pool.o",
+          "candidate_bytes": 2496,
+          "main_bytes": 1872,
+          "delta": 624
+        },
+        {
+          "name": "s_signals",
+          "object": "queue_pool.o",
+          "candidate_bytes": 16,
+          "main_bytes": 12,
+          "delta": 4
+        }
+      ],
+      "note": "ROM uses MAP compressed load-data accounting; RAM is RW+ZI, not reserved MPU capacity. A measured stack high-water mark is NOT_RUN."
+    },
+    "cm4": {
+      "status": "PASS",
+      "delta": {
+        "ro": 0,
+        "ram": 0,
+        "rom": 0,
+        "code": 0,
+        "ro_data": 0,
+        "rw_data": 0,
+        "zi_data": 0
+      },
+      "static_object_delta": [],
+      "note": "ROM uses MAP compressed load-data accounting; RAM is RW+ZI, not reserved MPU capacity. A measured stack high-water mark is NOT_RUN."
+    }
+  },
+  "status": "FAIL"
+}

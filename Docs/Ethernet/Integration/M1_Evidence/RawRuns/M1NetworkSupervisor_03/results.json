@@ -1,0 +1,369 @@
+{
+  "status": "FAIL",
+  "runs": 36,
+  "passed": 34,
+  "assertions": 762,
+  "hardware_verified": false,
+  "cases": [
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 10,
+      "id": 0,
+      "name": "default_disabled",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 16,
+      "id": 1,
+      "name": "config_abi_and_value_copy",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 19,
+      "id": 2,
+      "name": "static_http_actual_ready",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 11,
+      "id": 3,
+      "name": "dhcp_http_ready_gate",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 12,
+      "id": 4,
+      "name": "udp_video_mode_and_copy",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 20,
+      "id": 5,
+      "name": "desired_active_restart",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 15,
+      "id": 6,
+      "name": "invalid_restart_preserves_active",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 16,
+      "id": 7,
+      "name": "stop_during_start",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 14,
+      "id": 8,
+      "name": "mailbox_command_backpressure",
+      "optimization": "O0"
+    },
+    {
+      "pass": false,
+      "return": 358,
+      "failure_line": 358,
+      "error": null,
+      "assertions": 20,
+      "id": 9,
+      "name": "terminal_result_backpressure",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 26,
+      "id": 10,
+      "name": "resource_owner_gate",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 16,
+      "id": 11,
+      "name": "readiness_timeout_real_rollback",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 11,
+      "id": 12,
+      "name": "raw_camera_rejection",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 73,
+      "id": 13,
+      "name": "repeated_lifecycle_retirement",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 22,
+      "id": 14,
+      "name": "recovery_snapshot_and_stop",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 16,
+      "id": 15,
+      "name": "late_duplicate_result_identity",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 19,
+      "id": 16,
+      "name": "joint_usb_storage_network",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 45,
+      "id": 17,
+      "name": "mailbox_reservations_and_value_copy",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 10,
+      "id": 0,
+      "name": "default_disabled",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 16,
+      "id": 1,
+      "name": "config_abi_and_value_copy",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 19,
+      "id": 2,
+      "name": "static_http_actual_ready",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 11,
+      "id": 3,
+      "name": "dhcp_http_ready_gate",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 12,
+      "id": 4,
+      "name": "udp_video_mode_and_copy",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 20,
+      "id": 5,
+      "name": "desired_active_restart",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 15,
+      "id": 6,
+      "name": "invalid_restart_preserves_active",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 16,
+      "id": 7,
+      "name": "stop_during_start",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 14,
+      "id": 8,
+      "name": "mailbox_command_backpressure",
+      "optimization": "O2"
+    },
+    {
+      "pass": false,
+      "return": 358,
+      "failure_line": 358,
+      "error": null,
+      "assertions": 20,
+      "id": 9,
+      "name": "terminal_result_backpressure",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 26,
+      "id": 10,
+      "name": "resource_owner_gate",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 16,
+      "id": 11,
+      "name": "readiness_timeout_real_rollback",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 11,
+      "id": 12,
+      "name": "raw_camera_rejection",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 73,
+      "id": 13,
+      "name": "repeated_lifecycle_retirement",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 22,
+      "id": 14,
+      "name": "recovery_snapshot_and_stop",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 16,
+      "id": 15,
+      "name": "late_duplicate_result_identity",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 19,
+      "id": 16,
+      "name": "joint_usb_storage_network",
+      "optimization": "O2"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "assertions": 45,
+      "id": 17,
+      "name": "mailbox_reservations_and_value_copy",
+      "optimization": "O2"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "scope": "offline Python models only",
+  "baseline": "82a840f1604f7be7b14341aec04d9a7107bad9b3",
+  "python": "3.11.4",
+  "u0": {
+    "status": "PASS",
+    "tests": 21,
+    "passed_cases": [
+      "dri_and_rst_are_detected_independently (test_protocol.JpegMarkerTests.test_dri_and_rst_are_detected_independently)",
+      "misplaced_restart_and_duplicate_table_rejected (test_protocol.JpegMarkerTests.test_misplaced_restart_and_duplicate_table_rejected)",
+      "missing_eoi_and_oversized_segment_rejected (test_protocol.JpegMarkerTests.test_missing_eoi_and_oversized_segment_rejected)",
+      "mutated_huffman_symbol_same_counts_and_length_fails (test_protocol.JpegMarkerTests.test_mutated_huffman_symbol_same_counts_and_length_fails)",
+      "profile_recognizes_sampling_and_byte_stuffing (test_protocol.JpegMarkerTests.test_profile_recognizes_sampling_and_byte_stuffing)",
+      "quantizer_precision_16_is_recorded_but_rejected (test_protocol.JpegMarkerTests.test_quantizer_precision_16_is_recorded_but_rejected)",
+      "rfc_vectors_are_complete (test_protocol.JpegMarkerTests.test_rfc_vectors_are_complete)",
+      "second_scan_rejected (test_protocol.JpegMarkerTests.test_second_scan_rejected)",
+      "sos_selector_order_and_progressive_mode_rejected (test_protocol.JpegMarkerTests.test_sos_selector_order_and_progressive_mode_rejected)",
+      "zigzag_has_correct_endpoints_and_all_coefficients (test_protocol.JpegMarkerTests.test_zigzag_has_correct_endpoints_and_all_coefficients)",
+      "audit_parser_checks_multipart_not_bare_jpeg (test_protocol.RtpEnvelopeTests.test_audit_parser_checks_multipart_not_bare_jpeg)",
+      "clock_at_90khz_with_wrapping_source_and_rtp (test_protocol.RtpEnvelopeTests.test_clock_at_90khz_with_wrapping_source_and_rtp)",
+      "committed_h4_analysis_has_all_frames_and_full_tables (test_protocol.RtpEnvelopeTests.test_committed_h4_analysis_has_all_frames_and_full_tables)",
+      "datagram_limit_and_split_boundaries (test_protocol.RtpEnvelopeTests.test_datagram_limit_and_split_boundaries)",
+      "header_network_byte_order_marker_and_wrap (test_protocol.RtpEnvelopeTests.test_header_network_byte_order_marker_and_wrap)",
+      "invalid_q_mbz_precision_length_and_offset (test_protocol.RtpEnvelopeTests.test_invalid_q_mbz_precision_length_and_offset)",
+      "missing_first_middle_final_and_duplicate_conflict_drop_frame (test_protocol.RtpEnvelopeTests.test_missing_first_middle_final_and_duplicate_conflict_drop_frame)",
+      "overlap_mixed_source_marker_early_and_sequence_gap (test_protocol.RtpEnvelopeTests.test_overlap_mixed_source_marker_early_and_sequence_gap)",
+      "reconstructed_jpeg_markers_are_canonical (test_protocol.RtpEnvelopeTests.test_reconstructed_jpeg_markers_are_canonical)",
+      "reordered_and_exact_duplicate_are_accepted (test_protocol.RtpEnvelopeTests.test_reordered_and_exact_duplicate_are_accepted)",
+      "zero_or_excessive_size_and_bad_type_rejected (test_protocol.RtpEnvelopeTests.test_zero_or_excessive_size_and_bad_type_rejected)"
+    ]
+  },
+  "r1_gate": {
+    "tests": 26,
+    "assertions": 570,
+    "require_frozen_per_case": true
+  },
+  "r1": {
+    "status": "PASS",
+    "tests": 26,
+    "assertions": 570,
+    "assertions_by_case": {
+      "test_r1.CapacityTests.test_complete_frame_at_capacity": 20,
+      "test_r1.CapacityTests.test_frozen_h4_extents": 301,
+      "test_r1.CapacityTests.test_h4_60815_accepted_and_60816_rejected": 6,
+      "test_r1.CapacityTests.test_invalid_marker_eoi_and_truncation": 11,
+      "test_r1.CapacityTests.test_size_arithmetic_cannot_wrap_or_accept_empty_extent": 7,
+      "test_r1.ControlTests.test_fixed_value_copy_and_command_identity": 4,
+      "test_r1.ControlTests.test_ipv4_and_mask_policy_before_arp": 18,
+      "test_r1.ControlTests.test_legacy_argument_and_queue_order": 8,
+      "test_r1.ControlTests.test_reject_payload_version_size_flags_and_conflicts": 16,
+      "test_r1.ControlTests.test_session_entropy_and_new_ssrc": 5,
+      "test_r1.LifecycleTests.test_address_or_mask_change_revalidates_subnet": 12,
+      "test_r1.LifecycleTests.test_arp_wait_no_frames_then_success": 7,
+      "test_r1.LifecycleTests.test_completed_frame_releases_pin_and_keeps_owning_datagram": 9,
+      "test_r1.LifecycleTests.test_dhcp_plus_rtp_consumes_two_slots": 8,
+      "test_r1.LifecycleTests.test_fault_holds_uncertain_resources_and_explicit_stop_retries": 13,
+      "test_r1.LifecycleTests.test_invalid_restart_does_not_stop_running_mode": 4,
+      "test_r1.LifecycleTests.test_link_loss_then_new_session_only_after_retirement": 11,
+      "test_r1.LifecycleTests.test_local_send_failure_and_release_once": 9,
+      "test_r1.LifecycleTests.test_mac_hard_stop_error_blocks_restart_until_retry": 12,
+      "test_r1.LifecycleTests.test_mode_matrix_and_tcp_control": 23,
+      "test_r1.LifecycleTests.test_resolved_cache_loss_and_busy_retry": 14,
+      "test_r1.LifecycleTests.test_static_pcb_failure_followed_by_explicit_retry": 6,
+      "test_r1.LifecycleTests.test_stop_cancels_deferred_recovery_and_repeated_stop_is_safe": 9,
+      "test_r1.LifecycleTests.test_timeout_and_arp_cancellation": 12,
+      "test_r1.LifecycleTests.test_udp_allocation_failure_rolls_back_only_owned_resources": 7,
+      "test_r1.LifecycleTests.test_value_copy_netif_ownership_and_ordered_restart": 18
+    }
+  },
+  "hardware": "NOT_RUN"
+}

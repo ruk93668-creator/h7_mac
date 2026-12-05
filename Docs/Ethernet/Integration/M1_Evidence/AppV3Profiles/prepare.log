@@ -1,0 +1,12 @@
+error: patch failed: CM7/ApplicationV3/Tasks/service_tasks.c:103
+error: CM7/ApplicationV3/Tasks/service_tasks.c: patch does not apply
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\m1_appv3_profiles_source_20261205\Tests\ApplicationV3\BoardProfiles\prepare.py", line 49, in <module>
+    main()
+  File "D:\32\STM32H7\h7_mac_wk\output\m1_appv3_profiles_source_20261205\Tests\ApplicationV3\BoardProfiles\prepare.py", line 45, in main
+    prepare(arguments.destination.resolve())
+  File "D:\32\STM32H7\h7_mac_wk\output\m1_appv3_profiles_source_20261205\Tests\ApplicationV3\BoardProfiles\prepare.py", line 35, in prepare
+    subprocess.run(["git", "apply", "--check", "--whitespace=nowarn", str(patch)],
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'apply', '--check', '--whitespace=nowarn', 'D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\board_profile_tree\\Tests\\ApplicationV3\\BoardProfiles\\test_only.patch']' returned non-zero exit status 1.

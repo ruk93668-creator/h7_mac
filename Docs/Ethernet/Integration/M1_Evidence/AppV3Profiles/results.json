@@ -1,0 +1,368 @@
+{
+  "status": "RAW_UVC_PASS_BOARD_PROFILES_NOT_VERIFIED",
+  "source_commit": "bf5efb5602d63c9dba554b52724be38e651e0d8b",
+  "source_clone": "D:\\32\\STM32H7\\h7_mac_wk\\output\\m1_appv3_profiles_source_20261205",
+  "source_initial_clean": true,
+  "source_unchanged": true,
+  "changed_inputs": [],
+  "source_input_count": 2060,
+  "raw_uvc": {
+    "status": "PASS",
+    "command": [
+      "python",
+      "-B",
+      "Tests/ApplicationV3/run_tests.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\raw_uvc",
+      "--production",
+      "--raw-uvc"
+    ],
+    "scenario_ids": [
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82
+    ],
+    "runs": 16,
+    "passed": 16,
+    "failed": 0,
+    "assertions": null,
+    "assertion_status": "FULL_CASE_EXECUTED_ASSERTION_COUNTER_NOT_PRESENT",
+    "compiler_commands": 114,
+    "compile_or_link_errors": 0,
+    "warning_commands": 0,
+    "classification": "ARMCC5_CORTEX_M7_REAL_PRODUCTION_UVC_MEDIA_PATH_WITH_DEVICE_FIXTURES",
+    "results_sha256": "4c915775bba3ffa01388aae86b6c55cd71a44b23c420e78d02f21e8b3f1416d9"
+  },
+  "board_prepare": {
+    "status": "FAIL",
+    "native_exit": 1,
+    "command": [
+      "python",
+      "-B",
+      "Tests/ApplicationV3/BoardProfiles/prepare.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\board_profile_tree"
+    ],
+    "patch_sha256": "383b136f94200832077b8402df7657ed0abbac8df5ae170217c995f1ae367149",
+    "prepare_py_sha256": "971390583e063a68a0b1e23e7cc7362269167c61ba6e91c824ba2becba917cd7",
+    "first_failed_target": "CM7/ApplicationV3/Tasks/service_tasks.c:103",
+    "patch_section_line": 730,
+    "patch_hunk": "@@ -103,6 +114,7 @@",
+    "reason": "Historical patch expects the former Supervisor comment after AppV3_StartupReadable; M1 changed that context. Original check fails before git apply is executed.",
+    "production_target_sha256": "57421915e628b63ef6ddb135a233af118f1163580c1fd0010c36a0c9dc799cb3",
+    "exported_production_c_h_changed": [],
+    "patch_modified": false,
+    "production_modified": false,
+    "profile_count": 12,
+    "profiles": [
+      {
+        "profile": "default",
+        "arguments": [],
+        "scenario_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "planned_runs_if_prepared": 146,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "smoke_camera",
+        "arguments": [
+          "--board-smoke",
+          "camera"
+        ],
+        "scenario_ids": [
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "planned_runs_if_prepared": 10,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "smoke_usb",
+        "arguments": [
+          "--board-smoke",
+          "usb"
+        ],
+        "scenario_ids": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "planned_runs_if_prepared": 24,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "smoke_storage",
+        "arguments": [
+          "--board-smoke",
+          "storage"
+        ],
+        "scenario_ids": [
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "planned_runs_if_prepared": 10,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "repeat_camera",
+        "arguments": [
+          "--board-smoke",
+          "camera",
+          "--board-stress",
+          "repeat"
+        ],
+        "scenario_ids": [
+          58,
+          59
+        ],
+        "planned_runs_if_prepared": 4,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "repeat_usb",
+        "arguments": [
+          "--board-smoke",
+          "usb",
+          "--board-stress",
+          "repeat"
+        ],
+        "scenario_ids": [
+          58,
+          59,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "planned_runs_if_prepared": 22,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "repeat_storage",
+        "arguments": [
+          "--board-smoke",
+          "storage",
+          "--board-stress",
+          "repeat"
+        ],
+        "scenario_ids": [
+          58,
+          59
+        ],
+        "planned_runs_if_prepared": 4,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "recovery_usb",
+        "arguments": [
+          "--board-smoke",
+          "usb",
+          "--board-stress",
+          "recovery"
+        ],
+        "scenario_ids": [
+          58,
+          59,
+          60,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "planned_runs_if_prepared": 20,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "recovery_storage",
+        "arguments": [
+          "--board-smoke",
+          "storage",
+          "--board-stress",
+          "recovery"
+        ],
+        "scenario_ids": [
+          58,
+          59,
+          60
+        ],
+        "planned_runs_if_prepared": 6,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "record",
+        "arguments": [
+          "--record-board"
+        ],
+        "scenario_ids": [
+          96,
+          97
+        ],
+        "planned_runs_if_prepared": 4,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "joint",
+        "arguments": [
+          "--joint-board"
+        ],
+        "scenario_ids": [
+          98,
+          99,
+          100,
+          101,
+          102,
+          103
+        ],
+        "planned_runs_if_prepared": 12,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      },
+      {
+        "profile": "raw_board_profile",
+        "arguments": [
+          "--raw-uvc"
+        ],
+        "scenario_ids": [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "planned_runs_if_prepared": 16,
+        "actual_runs": 0,
+        "status": "NOT_VERIFIED",
+        "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+      }
+    ]
+  },
+  "hardware": "NOT_RUN",
+  "limits": [
+    "No profile is marked PASS after failed preparation.",
+    "Raw production cases 75-82 are additional to the 258 --production runs; they do not prove patched private BoardProfiles.",
+    "No test, patch or production logic was adapted to make the historical profiles pass."
+  ]
+}

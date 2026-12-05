@@ -1,0 +1,58 @@
+{
+  "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+  "source_clone_unchanged": true,
+  "production_git_tree_modified": false,
+  "temporary_test_export_intentionally_patched": true,
+  "changed_existing_c_h_paths": {
+    "CM7/ApplicationV3/Services/Camera/camera_service.c": {
+      "unmodified_source_sha256": "203b50e8a49c51f668b43c179874e39e3923deab9efeab757cc3392982356e52",
+      "test_tree_sha256": "de02d6af7bf9869e609ec9ead3bae3e1f681e9712d53aa8151450db85e1663ee"
+    },
+    "CM7/ApplicationV3/Services/Camera/camera_service.h": {
+      "unmodified_source_sha256": "342f44fe9ff4457946040a9670aa7f7d4e18b29e4e65884511490e14f6a0ae66",
+      "test_tree_sha256": "30dcfa304bf06b480959489d23a841be0d590f8f7d1acde22437ab6706d6ce14"
+    },
+    "CM7/ApplicationV3/Services/Storage/storage_service.c": {
+      "unmodified_source_sha256": "38984a2e937ca12b5c5dc5257a165fa42b9c19218332452bf16faaf657d69159",
+      "test_tree_sha256": "e2694f3ac268ebb511a3c9f6b24bcaa84f6f0de31b96216d180a24527ea3ab27"
+    },
+    "CM7/ApplicationV3/Services/Storage/storage_service.h": {
+      "unmodified_source_sha256": "fbdfb9664b808b5d884fa841674fc26106750c1304d02f79627e694b3b4ecbcd",
+      "test_tree_sha256": "4df63b65413f34d3db576f2436a9b865cd23e17e8110176482423a4bd7c39165"
+    },
+    "CM7/ApplicationV3/Services/USB/usb_service.c": {
+      "unmodified_source_sha256": "353f96d5cc97cc3dac97989205c1ddf1a6d91324377edd04a89fff6bc347e019",
+      "test_tree_sha256": "7fc73be50b4cca60cbddc41c54094a23895c6a3418d2fe0346de69bf70dbec65"
+    },
+    "CM7/ApplicationV3/Services/USB/usb_service.h": {
+      "unmodified_source_sha256": "3d23382b3d6d82e1861564d9826d90e5ddfc8e8a4bc2f4c95aa3bf6d5b741da4",
+      "test_tree_sha256": "371ea415560d143fba29bb1e209215273ab2780b73c4e42bbf89ed489da82253"
+    },
+    "CM7/ApplicationV3/Tasks/service_tasks.c": {
+      "unmodified_source_sha256": "57421915e628b63ef6ddb135a233af118f1163580c1fd0010c36a0c9dc799cb3",
+      "test_tree_sha256": "0e5381279e6750751bdd974f2054be110e490a2405845df6635de3d2ac545742"
+    },
+    "CM7/Platform/usb_device.c": {
+      "unmodified_source_sha256": "84b526cdf9377af405a4644e7f5ce66c1dd2c0acf41ca7836562cc2c416ea410",
+      "test_tree_sha256": "cabc3445318cb3a20048a814cab784092eb8cc829dc1aacd1377012000e9ca53"
+    },
+    "CM7/Platform/usb_device.h": {
+      "unmodified_source_sha256": "edf7c8e8a10d70324a07bab492f28836ee9993011efffd538589ae2b24939508",
+      "test_tree_sha256": "810fbf36813b306acb5e6817ddb6e4381eb21cd78a4cdcb966614129d2fd6f29"
+    },
+    "CM7/Service/usb_uvc.h": {
+      "unmodified_source_sha256": "9c01b0304f88b6be2667c39683b67385cf8fef082283a054c8c6e91c0556d818",
+      "test_tree_sha256": "88a2c9188e4ee8593c4831001df2bc64d8a62fe18e79f4353942f6ecf7b8325b"
+    },
+    "CM7/Service/usb_uvc_class.c": {
+      "unmodified_source_sha256": "100639e2167c8d6e5a1c585c928a8e7165a77d00759537ef5889d8af5f85bc78",
+      "test_tree_sha256": "7929a30142cf4cc4f2af1e86115862a6d1a9c1362632281ca4766131b465615c"
+    }
+  },
+  "unexpected_modified_existing_c_h": [],
+  "added_test_headers": [
+    "CM7/ApplicationV3/Tasks/board_smoke.h",
+    "CM7/ApplicationV3/Tasks/record_board.h"
+  ],
+  "classification": "TEST_ONLY_PATCHED_EXPORT; PASS DOES NOT MEAN UNMODIFIED_PRODUCT_IMAGE_PASS"
+}

@@ -1,0 +1,112 @@
+{
+  "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+  "registry_source": "CM7/ApplicationV3/Core/app_services.c:88",
+  "registry_entry": "RUNTIME_TARGET_NETWORK -> AppV3_NetworkRun; 2048 stack words; priority 2; BOOT_READY",
+  "literal_function_pointer_equality_assertion_present": false,
+  "coverage_is_combined_source_and_actual_execution": true,
+  "production_case_results": [
+    {
+      "optimization": "O0",
+      "id": 5,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    },
+    {
+      "optimization": "O0",
+      "id": 15,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    },
+    {
+      "optimization": "O0",
+      "id": 16,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    },
+    {
+      "optimization": "O0",
+      "id": 17,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    },
+    {
+      "optimization": "O0",
+      "id": 18,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    },
+    {
+      "optimization": "O2",
+      "id": 5,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    },
+    {
+      "optimization": "O2",
+      "id": 15,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    },
+    {
+      "optimization": "O2",
+      "id": 16,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    },
+    {
+      "optimization": "O2",
+      "id": 17,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    },
+    {
+      "optimization": "O2",
+      "id": 18,
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null
+    }
+  ],
+  "production_results_sha256": "4d3f2dcb26d6ae3fc8932da6b34a81ab6bf17fe1c7292a212055d24b2296f3a4",
+  "mapping": {
+    "5": "Four real service creations; duplicate create rejected; stack2048/priority2; execute actual captured entry/argument as NETWORK; exactly one startup ACK with source NETWORK.",
+    "15": "Total real tasks equals RUNTIME_TARGET_COUNT, duplicate creation does not add tasks; BOOT rejected before setup/scheduler, accepted after valid setup.",
+    "16": "Partial task creation failure prevents BOOT release.",
+    "17": "Initialization failure prevents BOOT release.",
+    "18": "Real task setup/BOOT plus four service Records and private queues including NETWORK; static resource budget enforced.",
+    "M1/0": "Software service initialization alone causes no MAC/DHCP/HTTP/UDP/Camera activity; unconfigured start rejected. Does not independently prove task creation."
+  },
+  "legacy31": {
+    "verdict": "FAIL",
+    "case": 31,
+    "runs": 2,
+    "failure_line": 4990,
+    "assertion": "scheduled_entry == AppV3_StorageRun",
+    "classification": "LEGACY_LAST_CREATED_TASK_OBSERVATION_ASSUMPTION_CONFLICT",
+    "actual_registry_last_service": "Network",
+    "assertion_modified": false,
+    "fixture_rewritten_to_fake_storage_last": false,
+    "registry_order_modified": false,
+    "remaining_storage_entry_checks_reached": false
+  },
+  "hardware": "NOT_RUN"
+}

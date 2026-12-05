@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "delivery_software_commit": "8ef538de2d31295d8104bf5e6f3d9f2ef0a9aed6",
+  "production_reference": "37d2a36dafb8ae53d1c79c42c640664f1acd8d3c",
+  "production_diff": [],
+  "validation_bindings": [
+    {
+      "run": "01",
+      "section": "host",
+      "native_source_commit": "3fb11ace71932a0faee1525a903828942c34f97e",
+      "result_json_sha256": "7f0a9de55b493037b3d50996bd017af92dedb83bd78ed5dac0b7469729b2d247",
+      "compiled_language_and_child_test_script_inputs_compared": 2183,
+      "differences": [],
+      "source_binding": "PASS"
+    },
+    {
+      "run": "01",
+      "section": "mainline",
+      "native_source_commit": "3fb11ace71932a0faee1525a903828942c34f97e",
+      "result_json_sha256": "d826a4a3bd8c7feecd1f13db84838e1a9d3825037163426bc5442ca6424b80d3",
+      "compiled_language_and_child_test_script_inputs_compared": 2183,
+      "differences": [],
+      "source_binding": "PASS"
+    },
+    {
+      "run": "02",
+      "section": "formal",
+      "native_source_commit": "37d2a36dafb8ae53d1c79c42c640664f1acd8d3c",
+      "result_json_sha256": "3affd62bd7b44987617e42ee9cc87980ce5ecd8d58cacc00e3a9dceec04b143b",
+      "compiled_language_and_child_test_script_inputs_compared": 2183,
+      "differences": [],
+      "source_binding": "PASS"
+    },
+    {
+      "run": "02",
+      "section": "independent",
+      "native_source_commit": "37d2a36dafb8ae53d1c79c42c640664f1acd8d3c",
+      "result_json_sha256": "78ed352e66fa4a4f15de39e62bfa31ca4428b6219b750d1a908fd2acb4b6ad5c",
+      "compiled_language_and_child_test_script_inputs_compared": 2183,
+      "differences": [],
+      "source_binding": "PASS"
+    }
+  ],
+  "explicit_non_code_changes": [
+    "CM4 empty AfterMake flag, disabled in all actual validation builds",
+    "Validation driver separates generated files, adds SHA/Flash binding and dependency-directory override",
+    "BoardProfiles patch has one changed context comment; all 637 add/remove lines unchanged"
+  ],
+  "actual_formal_dependency_audit": "FINAL_INPUTS.json",
+  "profile_source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+  "hardware": "NOT_RUN"
+}
