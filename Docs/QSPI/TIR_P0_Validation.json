@@ -99,5 +99,44 @@
     "regression": "NOT_RUN",
     "hardware": "NOT_RUN",
     "review_status": "WAITING_FOR_GPT_INDEPENDENT_REVIEW"
+  },
+  "architecture_closure_r1_followup": {
+    "schema": "TIR-P0-R1-followup-document-validation/1",
+    "date": "2026-12-06",
+    "baseline": "0559b6d9bc7f5a611bc12aa44097fd8b233fe061",
+    "scope": "Document edits and static file/hash inspection only; no tests or builds executed",
+    "allowed_changes": [
+      "Docs/QSPI/TIR_P0_Architecture.md",
+      "Docs/QSPI/TIR_P0_R1_Closure.md",
+      "Docs/QSPI/TIR_P0_SHA256.json",
+      "Docs/QSPI/TIR_P0_Validation.json"
+    ],
+    "checks": {
+      "head_matches_baseline": true,
+      "branch_matches": true,
+      "changes_within_whitelist": true,
+      "deleted_files": 0,
+      "protected_input_hashes_verified": 1629,
+      "unchanged_original_attachments": [
+        "Docs/QSPI/TIR_P0_Inventory.md",
+        "Docs/QSPI/TIR_P0_RetirementManifest.json",
+        "Docs/QSPI/TIR_P0_SourceAndCaseInventory.json",
+        "Docs/QSPI/TIR_P0_TestMatrix.md",
+        "Docs/QSPI/TIR_P0_UnchangedInputs.json"
+      ],
+      "assembly_model_documented": true,
+      "expected_unit_realization_and_link_mapping_documented": true,
+      "manifest_field_order_and_escaping_documented": true,
+      "document_fences_balanced": true,
+      "manifest_entries": 8,
+      "manifest_scope": "All eight other TIR_P0 delivery documents; excludes itself"
+    },
+    "implementation": "NOT_IMPLEMENTED_DESIGN_ONLY",
+    "tests": "NOT_RUN",
+    "builds": "NOT_RUN",
+    "regression": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "p1": "NOT_RUN",
+    "review_status": "WAITING_FOR_GPT_INDEPENDENT_REVIEW"
   }
 }

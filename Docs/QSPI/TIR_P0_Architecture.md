@@ -72,6 +72,7 @@ Tests/QspiMainlineR1/
 | `adapter.prepare(cell, workspace)` | Cell、固定断言与依赖 | BuildSpec 与产物期望；包含头文件路径、宏、预包含、Scatter、入口与指令预算 |
 | `process.spawn(spec, parent_id)` | argv 数组、cwd、受控环境、期限 | ProcessRecord 与原始 stdout/stderr；禁止 shell 拼接，必须等待并回收子进程树 |
 | `toolchain.compile(spec, context)` | 不可变 CompileSpec | CompileRecord 与目标文件；优化冲突或未申报源文件使证据 INVALID |
+| `toolchain.assemble(spec, context)` | AssemblySpec、ExpectedUnit、实际汇编及预处理输入 | AssemblyRecord 与对象文件；汇编优化等级标为 NOT_APPLICABLE，不计入 C 的 O0/O2 覆盖 |
 | `toolchain.link(spec, context)` | LinkSpec、成功的 CompileRecord 与库/Scatter 绑定 | LinkRecord；链接输入来源不明或缺少实际命令时 INVALID，不把链接失败映射成用例 FAIL |
 | `keil_build.rebuild(spec, context)` | 冻结工程、Target、模式、工具链、独立输出目录 | KeilBuildRecord，引用全部编译/链接记录；UV4 退出 0 不能替代完整性及零警告证明 |
 | `adapter.execute(context)` | 已链接镜像、CaseSpec、统一期限 | 每例 CaseResult；未到达结束标记不算 PASS |
@@ -117,7 +118,7 @@ CaseResult:
   cell_id, case_id, lifecycle, status, cause_stage,
   assertion_count: integer | null, assertion_count_kind,
   first_failure, exit_observation, terminal_marker_seen,
-  raw_artifact_refs[], process_ids[], compile_record_ids[], link_record_ids[],
+  raw_artifact_refs[], process_ids[], compile_record_ids[], assembly_record_ids[], link_record_ids[],
   build_record_id: id | null
 
 Comparison:
@@ -222,13 +223,13 @@ KeilBuildRecord:
   count_evidence_refs[], coverage_status, status, validation_status
 ```
 
-`ordered_inputs` 保留实际对象、静态库及相关输入顺序，不按文件名重排；每个对象 hash 必须与对应 CompileRecord 的产物一致。外部预编译对象、运行库必须绑定实际版本及文件 hash；库成员由 MAP/链接信息确认。响应文件递归展开，保存每层原字节及解释顺序，循环引用、缺文件或无法解释的参数使记录 INVALID。Scatter 本体、包含文件、符号定义和 entry 均属于链接输入；不得只保留命令中的路径。
+`ordered_inputs` 保留实际对象、静态库及相关输入顺序，不按文件名重排；每个内部对象 hash 必须与对应 CompileRecord 或 AssemblyRecord 的产物一致。外部预编译对象、运行库必须绑定实际版本及文件 hash；库成员由 MAP/链接信息确认。响应文件递归展开，保存每层原字节及解释顺序，循环引用、缺文件或无法解释的参数使记录 INVALID。Scatter 本体、包含文件、符号定义和 entry 均属于链接输入；不得只保留命令中的路径。
 
 `selected_members`、resolved entry、MAP 等仅在工具确实生成相应信息后填写；链接失败时可为 null 并记录原因，不捏造成功产物。旧文件须与本次输出隔离；失败后遗留 AXF/MAP 不能标为本次成功输出。链接成功还必须证明实际输出存在、来源匹配且可解析；工具执行成功与记录验证有效分开。
 
 Keil 必须使用独立目录执行完整 Rebuild，冻结并绑定项目/RTE、逐组及逐文件覆盖、Target 模式、Scatter、工具和宏。`expected_units` 从有效 Target 配置展开，区分源文件、头文件登记、排除组/文件及汇编；头文件不计为 translation unit。JPEG、RAW、CM4、COEX 各有独立 BuildRecord；不得共享未认证的旧对象。汇编有独立实际命令记录，不虚构 C 优化等级。
 
-UV4 的进程树、build batch/response、实际 ARMCC/armlink 命令及输出对象共同建立 `BuildRecord → CompileRecord/LinkRecord → artifact` 链。若只能取得 Target 配置或摘要日志，无法证明完整实际命令和对象来源，`coverage_status=INCOMPLETE`、`validation_status=INVALID`；不可宣称 O0/O2 完整覆盖或正式构建通过。本设计不假定 UV4 已具备某种命令捕获能力，具体采集方案在 P1 另行验证。
+UV4 的进程树、build batch/response、实际编译器/汇编器/链接器命令及输出对象共同建立 `BuildRecord → CompileRecord/AssemblyRecord/LinkRecord → artifact` 链。若只能取得 Target 配置或摘要日志，无法证明完整实际命令和对象来源，`coverage_status=INCOMPLETE`、`validation_status=INVALID`；不可宣称 O0/O2 完整覆盖或正式构建通过。本设计不假定 UV4 已具备某种命令捕获能力，具体采集方案在 P1 另行验证。
 
 构建成功要求：完整 Rebuild 已观察、所有应编译单元/汇编与链接都有对应成功记录、UV4/子工具无异常退出、原始日志证明 0 Error / 0 Warning、产物绑定有效。警告/错误数保留原始日志位置及解析器版本；无法解析时为 null，不能默认 0。资源报告记录 MAP 来源 SHA、ROM/RAM/ZI/静态栈的单位与计算规则；不可推导的动态栈高水位保持 NOT_RUN。编译失败归 COMPILE ERROR、链接失败归 LINK ERROR，未执行用例为 NOT_RUN；证据缺失归 INVALID，均不转换成产品断言 FAIL 或 PASS。
 
@@ -288,3 +289,85 @@ AXF 调试信息、容器时间戳、非加载节/文件顺序等差异只能解
 批准差异后原始结果仍为 DIFFERENT，另记录 `approval_status=APPROVED` 与 `ACCEPTED_DIFFERENCE`，不改写为 BYTE_IDENTICAL；若用户仍要求逐字节相同，批准说明不能使该检查成为 PASS。所有未受影响轨道仍需满足原要求。任意输入 SHA、工具、优化、模式、地址区间或实际差异改变，旧审批立即失效；禁止自动扩大范围或沿用旧批准重跑到成功。
 
 本次补充的设计验收点为：LinkRecord/BuildRecord 可追溯、结构摘要确定且与原字节摘要分离、加载镜像比较无填洞/掩码、差异审批不会改写事实。其实现、自测、构建、回归、实板及任何 P1 活动均保持 NOT_RUN。P0-R1 提交推送后停止，等待 GPT 独立审核；不由本报告自行宣布 Architecture Closure PASS。
+
+## 14. 汇编与预期单元闭合补充
+
+本次补充基线为 `0559b6d9bc7f5a611bc12aa44097fd8b233fe061`，沿用原分支和仅文档限制。以下是第 4、10 节的规范补充，未实现记录采集或执行任何构建/测试。
+
+```text
+AssemblyRecord:
+  schema_version, record_id, cell_id, input_set_id, build_record_id,
+  expected_unit_id, attempt_id, process_id,
+  assembler: {logical_tool_id, executable_artifact, sha256, version_artifact},
+  original_source: {logical_path, artifact_ref, sha256},
+  assembled_source: {logical_path, artifact_ref, sha256},
+  preprocessing: {required, process_record_ids[], tool_refs[], argv_raw[],
+                  response_files[], dependency_manifest_id,
+                  generated_source_artifact, generated_source_sha256} | null,
+  argv_raw[], cwd_raw, response_files[], effective_argv[],
+  effective_config: {cpu, instruction_set, fpu, abi, endianness,
+                     defines[], includes[], extra_flags[]},
+  dependency_manifest_id, requested_optimization: NOT_APPLICABLE,
+  observed_optimization: NOT_APPLICABLE,
+  output_artifacts[]: {role, logical_path, artifact_ref, sha256, bytes},
+  listing_artifact, diagnostics_artifacts[], count_evidence_refs[],
+  exit_code, termination_reason, warning_count, error_count,
+  status, validation_status
+
+ExpectedUnit:
+  schema_version, unit_id, cell_id, input_set_id, target, mode,
+  kind: COMPILE | ASSEMBLE | EXTERNAL_OBJECT | EXTERNAL_LIBRARY,
+  source: {logical_path, sha256}, effective_config_digest,
+  project_origin: {project_artifact, group, file_entry, selection_evidence} | null,
+  build_spec_ref,
+  expected_outputs[]: {role, logical_path},
+  required_auxiliary_steps[], expected_link_memberships[]:
+    {expected_link_id, input_role, occurrences},
+  provenance_ref: id | null
+
+UnitRealization:
+  expected_unit_id, attempt_id,
+  state: SUCCEEDED | FAILED | NOT_RUN | INVALID,
+  producer_record_id: id | null, output_refs[], blocked_by[], reason
+
+ExpectedLink:
+  expected_link_id, cell_id, input_set_id, entry, scatter_digest,
+  ordered_unit_inputs[]: {expected_unit_id, output_role, occurrence},
+  expected_output_roles[]
+```
+
+AssemblyRecord 与实际工具独立：不根据 `.s/.S` 后缀猜测汇编器或预处理方式，必须从有效 Target/文件配置和实际进程确认。原始源、所有 INCLUDE/宏依赖、响应文件、工具、有效参数与对象分别绑定 hash。若预处理存在，绑定真实预处理进程及生成汇编字节，`assembled_source` 指向生成文件；没有预处理则与 original_source 指向同一源。必需步骤未观察或依赖不完整时 INVALID，不能用原源摘要替代生成输入。失败不伪造对象；listing 未生成时为 null 并说明原因。
+
+各实际记录的 build_record_id 在 Keil 构建时指向 KeilBuildRecord；非 Keil Cell 可为 null，但 cell_id、input_set_id、ExpectedUnit/ExpectedLink 与 BuildSpec 引用仍必需，不伪造 UV4 执行。ExpectedUnit 的 build_spec_ref 始终绑定有效构建计划；非 Keil 时 project_origin=null，由该计划提供选择依据。
+
+汇编器的 CPU、指令集、FPU、ABI、大小端及原始其他选项必须照实保存，未知配置用 null 并指出证据缺口，不虚构默认值。汇编不套用 C 的 O0/O2；同一 O0/O2 Cell 内汇编可使用相同已绑定配置，单列汇编覆盖。若预处理工具收到优化相关选项，原样记录，但不据此将汇编算成 C 优化覆盖。汇编失败为 ASSEMBLE ERROR，依赖它的链接/用例为 NOT_RUN；预处理失败注明 PREPROCESS 阶段。
+
+CompileRecord 增补 `build_record_id`、`expected_unit_id`、`attempt_id`；AssemblyRecord 使用同样关联键。LinkRecord 增补 `build_record_id`、`expected_link_id`、`attempt_id`，每个 ordered_inputs 条目增补 `expected_unit_id`、`output_role`、`occurrence`。KeilBuildRecord 的 `expected_units`、`expected_links` 引用本节对象，增补 `unit_realizations[]`，其 compile/assembly/link 引用均解析到完整实际记录，不只是数量。
+
+对应和计数遵守以下规则：
+
+1. **先计划后观察**：ExpectedUnit 从冻结的有效项目与 Target、模式和逐文件覆盖展开；非 Keil Adapter 则从已审核 BuildSpec 展开。头文件不列 unit，排除文件另记 `excluded_inputs[]` 及配置来源；生成源必须有显式生成步骤及其产物 hash。不得从实际编译日志倒推 expected_units 来隐藏漏编。
+2. **标识无歧义**：unit_id 按逻辑 Target、模式、kind、源逻辑路径、有效配置摘要唯一绑定，不依赖 basename、PID、临时目录或执行时间。同一源以不同配置编译是不同 unit；同名对象输出路径必须隔离，不能覆盖。每个 unit 在每个声明的 attempt 中恰有一个 UnitRealization；重复执行需要独立 attempt 并保留此前结果，不允许后一次覆盖失败。
+3. **类型一一对应**：COMPILE 对应一个实际 CompileRecord，ASSEMBLE 对应一个 AssemblyRecord；仅成功记录提供可链接对象，源、配置、预期输出角色与对象 hash 都必须一致。辅助预处理/生成进程独立引用，不重复计为一个成功 C 编译单元。外部对象/库不伪造编译或汇编记录，必须有已批准 provenance_ref、文件 hash 及 LinkRecord 引用；不能把本应本轮编译的源改列外部对象来绕过 Rebuild。
+4. **链接逐项闭合**：ExpectedLink 的有序 unit/输出角色/occurrence 与实际 LinkRecord 输入逐项核对，producer_record_id 必须指向同一 Cell、input_set、attempt 的成功记录，且实际输入字节 hash 等于其产物 hash。外部库绑定文件及实际选择成员；有意重复的库/输入位置须在计划中声明次数。对象被链接器垃圾回收不等于漏编：仍验证其进入链接输入，并单独保留 MAP 的保留/丢弃信息，不要求每个对象均贡献加载字节。
+5. **不静默补缺或复用**：多出的实际编译/汇编/链接记录、漏掉应执行的记录、输出覆盖、输入顺序/来源/摘要不匹配均阻断成功。未启动或被前置失败阻断时，UnitRealization 为 NOT_RUN，producer_record_id=null、附阻塞来源，不伪造实际工具记录。失败记录但证据完整可有效证明失败，不把它改为输入 INVALID；真实编译/汇编/链接错误与记录缺失分别报告。
+6. **覆盖和成功分开**：按 COMPILE、ASSEMBLE、EXTERNAL 分类报告 expected / attempted / succeeded / failed / not_run / invalid 及链接输入闭合结果。每类 expected 等于 succeeded + failed + not_run + invalid（每 attempt），attempted 另按真实进程计，不能以总数相等证明对应正确。构建成功必须所有必需 unit 和 ExpectedLink 成功且输入闭合、证据有效；syntax-only/object-only 计划可显式声明无需链接及理由，不能因此宣称镜像构建或执行通过。
+
+## 15. SHA256 文档清单的字段顺序与转义
+
+本节精确定义第 11 节所述 `TIR_P0_SHA256.json` **原始文档清单格式**，不改变 TIR-CJSON-1 或历史证据的编码。当前 schema 无扩展字段；新增字段须先明确新 schema 版本与字段顺序，不能依赖字典插入顺序的偶然结果。
+
+| 对象/数组 | 固定顺序和取值 |
+| --- | --- |
+| 顶层对象键 | `schema`、`algorithm`、`excluded`、`files`，不得缺失、重复或调换 |
+| 顶层常量 | schema=`TIR-P0-document-hashes/1`，algorithm=`SHA256` |
+| excluded 数组 | 仅字符串 `Docs/QSPI/TIR_P0_SHA256.json`，不扩展为忽略其他文件 |
+| files 数组 | 当前 `Docs/QSPI/TIR_P0_*` 交付文件除清单自身之外的全部实际文件；按 path 的 UTF-8 字节序严格递增、路径唯一 |
+| files 每个对象键 | `path`、`bytes`、`sha256`，顺序固定，不增加字段 |
+| 字段类型 | path 为仓库相对逻辑路径；bytes 为非负十进制整数，无加号/前导零/负零；sha256 为原文件字节的 64 位小写十六进制字符串 |
+
+序列化为 UTF-8 无 BOM；所有结构换行用 LF；每层缩进恰为两个 ASCII 空格，不使用 Tab；非空对象/数组每个成员/元素独占行，嵌套对象的左花括号紧随其冒号空格或数组元素缩进。对象冒号后恰一个 ASCII 空格，逗号紧接前项末尾后立即 LF，不允许尾逗号；右括号/花括号与对应左侧层级对齐。空数组/对象（若 schema 允许）写作 `[]`/`{}`。顶层闭合后恰一个 LF，无空行、行尾空格或 CRLF。此格式不做键排序；它遵循上表字段顺序，只有 files 数组按路径排序。
+
+所有字符串使用双引号；引号为 `\"`、反斜线为 `\\`，控制码 U+0000–U+001F 按第 11 节相同规则转义：优先使用 `\b`、`\t`、`\n`、`\f`、`\r`，其余用小写 `\u00xx`。`/` 不转义；其他合法 Unicode scalar 直接 UTF-8，不使用可选的 `\uXXXX`、不执行 NFC/NFD，不转义 U+2028/U+2029。拒绝孤立 surrogate、重复键、非法 UTF-8 及 schema 不允许的值。路径仍须满足相对路径/唯一性和根内约束，不能通过替代转义产生同一路径的重复项。
+
+每个 files 项始终 hash **目标文件的原始字节**，不会先按本节重新序列化目标 JSON 或转换其换行；只有清单本身按本节固定写法生成。清单不 hash 自己，交付中独立给出其原字节摘要，避免自引用。规范化清单格式不会授权重写任何历史证据。本次仅更新文档与其清单并静态核对，不实现规范化器、不执行格式测试、构建或回归。
