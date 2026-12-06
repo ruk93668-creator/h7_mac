@@ -1,0 +1,66 @@
+{
+  "schema": "TIR-P0-validation/1",
+  "date": "2026-12-06",
+  "frozen_head": "c2bbe8c4fdaa38b23e7044bc3427bd9d4e50618e",
+  "branch": "codex/qspi-mainline-integration",
+  "checks": {
+    "source_versions": 252,
+    "historical_observations": 3204,
+    "observation_ids_unique": true,
+    "pc_unittest_methods": 15,
+    "source_bindings_verified": true,
+    "evidence_files_verified": 81,
+    "legacy_sha_manifests": [
+      {
+        "directory": "Tests/QspiFlashQ1/Integration/evidence",
+        "manifest_members": 178,
+        "verified": 178,
+        "missing": 0,
+        "mismatch": 0,
+        "unlisted": [
+          "sha256.json"
+        ]
+      },
+      {
+        "directory": "Tests/QspiFlashQ1/Integration/evidence_mainline_r1",
+        "manifest_members": 280,
+        "verified": 280,
+        "missing": 0,
+        "mismatch": 0,
+        "unlisted": [
+          "sha256.json"
+        ]
+      },
+      {
+        "directory": "Tests/QspiFlashQ1/Integration/evidence_closure_r1",
+        "manifest_members": 59,
+        "verified": 59,
+        "missing": 0,
+        "mismatch": 0,
+        "unlisted": [
+          "sha256.json"
+        ]
+      },
+      {
+        "directory": "Tests/QspiFlashQ1/Integration/evidence_f01",
+        "manifest_members": 60,
+        "verified": 60,
+        "missing": 0,
+        "mismatch": 0,
+        "unlisted": [
+          "sha256.json"
+        ]
+      }
+    ],
+    "protected_files_verified": 1629,
+    "tracked_changes_outside_docs": 0,
+    "old_files_deleted": 0,
+    "old_tests_modified": 0,
+    "p1_implementation": false
+  },
+  "scope": "Static inventory validation only; no product builds, tests or board operations",
+  "builds": "NOT_RUN",
+  "regression": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "review_status": "WAITING_FOR_GPT_REVIEW"
+}

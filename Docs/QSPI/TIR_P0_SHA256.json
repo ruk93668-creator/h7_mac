@@ -1,0 +1,44 @@
+{
+  "schema": "TIR-P0-document-hashes/1",
+  "algorithm": "SHA256",
+  "excluded": [
+    "Docs/QSPI/TIR_P0_SHA256.json"
+  ],
+  "files": [
+    {
+      "path": "Docs/QSPI/TIR_P0_Architecture.md",
+      "bytes": 15253,
+      "sha256": "66583c45eff44df29860b271f8d8425b082ba9c13b7fb012e9d66e595545d5d2"
+    },
+    {
+      "path": "Docs/QSPI/TIR_P0_Inventory.md",
+      "bytes": 15102,
+      "sha256": "3f12992fecccb052de3d1f73e7522d7f9c44261cc551c39e448d3eba2acb56c6"
+    },
+    {
+      "path": "Docs/QSPI/TIR_P0_RetirementManifest.json",
+      "bytes": 1000697,
+      "sha256": "5e42a342b3821d405580a41f302addad96a86fc5804bd2d1730aafced3037489"
+    },
+    {
+      "path": "Docs/QSPI/TIR_P0_SourceAndCaseInventory.json",
+      "bytes": 6019421,
+      "sha256": "327f0ae296181014a085e5c7a09fde280fba247584ccbd6c0457c84ff2f1cb82"
+    },
+    {
+      "path": "Docs/QSPI/TIR_P0_TestMatrix.md",
+      "bytes": 16544,
+      "sha256": "6438949804a8b05ec7069333206942a13954176db118d62c225e02de61990911"
+    },
+    {
+      "path": "Docs/QSPI/TIR_P0_UnchangedInputs.json",
+      "bytes": 383232,
+      "sha256": "89fe682bd693082d0ab78c751056c868841a3e9aae4d8d96261eca9d04dd99a3"
+    },
+    {
+      "path": "Docs/QSPI/TIR_P0_Validation.json",
+      "bytes": 1787,
+      "sha256": "bd195c5385e1298ffedee31a28e336aeee4ee959b0edfec938ba63a0e805a85a"
+    }
+  ]
+}
