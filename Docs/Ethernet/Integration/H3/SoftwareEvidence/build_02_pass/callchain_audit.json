@@ -1,0 +1,328 @@
+{
+  "status": "PASS",
+  "checks": {
+    "four_unique_function_sections": true,
+    "original_control_calls_public_poll_wrapper": true,
+    "wrapper_calls_h3_bridge": true,
+    "bridge_calls_original_supervisor": true,
+    "wrapper_and_original_are_distinct": true,
+    "bridge_does_not_reenter_wrapper": true,
+    "original_supervisor_does_not_call_bridge": true,
+    "original_control_boot_release_retained": true,
+    "original_control_business_drain_retained": true,
+    "fromelf_exit_success": true,
+    "image_unchanged_during_disassembly": true
+  },
+  "functions": {
+    "control": {
+      "section": "i.AppV3_ControlRun",
+      "occurrences": 1,
+      "start": 134226560,
+      "instructions": 87,
+      "calls": [
+        {
+          "address": 134226562,
+          "operation": "BL",
+          "symbol": "xTaskGetTickCount",
+          "target": 134437860,
+          "line": "0x08002282:    f033fcaf    3...    BL       xTaskGetTickCount ; 0x8035be4"
+        },
+        {
+          "address": 134226572,
+          "operation": "BL",
+          "symbol": "__aeabi_memclr4",
+          "target": 134220686,
+          "line": "0x0800228c:    f7fefc7f    ....    BL       __aeabi_memclr4 ; 0x8000b8e"
+        },
+        {
+          "address": 134226580,
+          "operation": "BL",
+          "symbol": "AppV3EventLoop_Init",
+          "target": 134222616,
+          "line": "0x08002294:    f7fff840    ..@.    BL       AppV3EventLoop_Init ; 0x8001318"
+        },
+        {
+          "address": 134226590,
+          "operation": "BL",
+          "symbol": "AppV3_GetStartupQueue",
+          "target": 134227232,
+          "line": "0x0800229e:    f000f93f    ..?.    BL       AppV3_GetStartupQueue ; 0x8002520"
+        },
+        {
+          "address": 134226610,
+          "operation": "BL",
+          "symbol": "AppV3EventLoop_Subscribe",
+          "target": 134222848,
+          "line": "0x080022b2:    f7fff8a5    ....    BL       AppV3EventLoop_Subscribe ; 0x8001400"
+        },
+        {
+          "address": 134226618,
+          "operation": "BL",
+          "symbol": "App_TasksReleaseBoot",
+          "target": 134231112,
+          "line": "0x080022ba:    f001f8c5    ....    BL       App_TasksReleaseBoot ; 0x8003448"
+        },
+        {
+          "address": 134226634,
+          "operation": "BL",
+          "symbol": "Platform_RtosAssert",
+          "target": 134318740,
+          "line": "0x080022ca:    f016fbe3    ....    BL       Platform_RtosAssert ; 0x8018a94"
+        },
+        {
+          "address": 134226646,
+          "operation": "BL",
+          "symbol": "vTaskDelay",
+          "target": 134432856,
+          "line": "0x080022d6:    f032fabf    2...    BL       vTaskDelay ; 0x8034858"
+        },
+        {
+          "address": 134226660,
+          "operation": "BL",
+          "symbol": "AppV3_BusinessReady",
+          "target": 134225992,
+          "line": "0x080022e4:    f7fffeb0    ....    BL       AppV3_BusinessReady ; 0x8002048"
+        },
+        {
+          "address": 134226668,
+          "operation": "BL",
+          "symbol": "AppV3Business_Drain",
+          "target": 134222132,
+          "line": "0x080022ec:    f7feff22    ..\".    BL       AppV3Business_Drain ; 0x8001134"
+        },
+        {
+          "address": 134226672,
+          "operation": "BL",
+          "symbol": "AppV3Supervisor_Poll",
+          "target": 134221286,
+          "line": "0x080022f0:    f7fefd79    ..y.    BL       AppV3Supervisor_Poll ; 0x8000de6"
+        },
+        {
+          "address": 134226684,
+          "operation": "BL",
+          "symbol": "vTaskDelay",
+          "target": 134432856,
+          "line": "0x080022fc:    f032faac    2...    BL       vTaskDelay ; 0x8034858"
+        },
+        {
+          "address": 134226704,
+          "operation": "BL",
+          "symbol": "AppV3EventLoop_Step",
+          "target": 134222684,
+          "line": "0x08002310:    f7fff824    ..$.    BL       AppV3EventLoop_Step ; 0x800135c"
+        },
+        {
+          "address": 134226720,
+          "operation": "BL",
+          "symbol": "AppV3_CheckStartupDeadline",
+          "target": 134226532,
+          "line": "0x08002320:    f7ffffa0    ....    BL       AppV3_CheckStartupDeadline ; 0x8002264"
+        },
+        {
+          "address": 134226736,
+          "operation": "BL",
+          "symbol": "Platform_RtosAssert",
+          "target": 134318740,
+          "line": "0x08002330:    f016fbb0    ....    BL       Platform_RtosAssert ; 0x8018a94"
+        },
+        {
+          "address": 134226744,
+          "operation": "BL",
+          "symbol": "vTaskDelay",
+          "target": 134432856,
+          "line": "0x08002338:    f032fa8e    2...    BL       vTaskDelay ; 0x8034858"
+        }
+      ]
+    },
+    "wrapper": {
+      "section": "i.$Sub$$AppV3Supervisor_Poll",
+      "occurrences": 1,
+      "start": 134221286,
+      "instructions": 3,
+      "calls": [
+        {
+          "address": 134221288,
+          "operation": "BL",
+          "symbol": "H3Control_Poll",
+          "target": 134264328,
+          "line": "0x08000de8:    f00afc0e    ....    BL       H3Control_Poll ; 0x800b608"
+        }
+      ]
+    },
+    "bridge": {
+      "section": "i.H3Control_Poll",
+      "occurrences": 1,
+      "start": 134264328,
+      "instructions": 35,
+      "calls": [
+        {
+          "address": 134264332,
+          "operation": "BL",
+          "symbol": "App_MessagesIsOwner",
+          "target": 134230160,
+          "line": "0x0800b60c:    f7f7fd40    ..@.    BL       App_MessagesIsOwner ; 0x8003090"
+        },
+        {
+          "address": 134264338,
+          "operation": "BL",
+          "symbol": "AppV3_BusinessReady",
+          "target": 134225992,
+          "line": "0x0800b612:    f7f6fd19    ....    BL       AppV3_BusinessReady ; 0x8002048"
+        },
+        {
+          "address": 134264364,
+          "operation": "BL",
+          "symbol": "H3Control_Init",
+          "target": 134263776,
+          "line": "0x0800b62c:    f7fffed8    ....    BL       H3Control_Init ; 0x800b3e0"
+        },
+        {
+          "address": 134264374,
+          "operation": "BL",
+          "symbol": "H3Control_RecordFault",
+          "target": 134265216,
+          "line": "0x0800b636:    f000f9a3    ....    BL       H3Control_RecordFault ; 0x800b980"
+        },
+        {
+          "address": 134264388,
+          "operation": "BL",
+          "symbol": "$Super$$AppV3Supervisor_Poll",
+          "target": 134224876,
+          "line": "0x0800b644:    f7f6fad2    ....    BL       $Super$$AppV3Supervisor_Poll ; 0x8001bec"
+        },
+        {
+          "address": 134264394,
+          "operation": "BL",
+          "symbol": "H3Control_Advance",
+          "target": 134263544,
+          "line": "0x0800b64a:    f7fffe55    ..U.    BL       H3Control_Advance ; 0x800b2f8"
+        },
+        {
+          "address": 134264398,
+          "operation": "BL",
+          "symbol": "$Super$$AppV3Supervisor_Poll",
+          "target": 134224876,
+          "line": "0x0800b64e:    f7f6facd    ....    BL       $Super$$AppV3Supervisor_Poll ; 0x8001bec"
+        },
+        {
+          "address": 134264402,
+          "operation": "BL",
+          "symbol": "H3Control_Observe",
+          "target": 134263852,
+          "line": "0x0800b652:    f7fffeeb    ....    BL       H3Control_Observe ; 0x800b42c"
+        }
+      ]
+    },
+    "original": {
+      "section": "i.AppV3Supervisor_Poll",
+      "occurrences": 1,
+      "start": 134224876,
+      "instructions": 96,
+      "calls": [
+        {
+          "address": 134224884,
+          "operation": "BL",
+          "symbol": "App_MessagesIsOwner",
+          "target": 134230160,
+          "line": "0x08001bf4:    f001fa4c    ..L.    BL       App_MessagesIsOwner ; 0x8003090"
+        },
+        {
+          "address": 134224894,
+          "operation": "BL",
+          "symbol": "xTaskGetTickCount",
+          "target": 134437860,
+          "line": "0x08001bfe:    f033fff1    3...    BL       xTaskGetTickCount ; 0x8035be4"
+        },
+        {
+          "address": 134224902,
+          "operation": "BL",
+          "symbol": "Supervisor_DeadlineExpired",
+          "target": 134335440,
+          "line": "0x08001c06:    f01affe3    ....    BL       Supervisor_DeadlineExpired ; 0x801cbd0"
+        },
+        {
+          "address": 134224908,
+          "operation": "BL",
+          "symbol": "Supervisor_Timeout",
+          "target": 134337868,
+          "line": "0x08001c0c:    f01bfc9e    ....    BL       Supervisor_Timeout ; 0x801d54c"
+        },
+        {
+          "address": 134224932,
+          "operation": "BL",
+          "symbol": "Supervisor_ClearPending",
+          "target": 134335364,
+          "line": "0x08001c24:    f01affae    ....    BL       Supervisor_ClearPending ; 0x801cb84"
+        },
+        {
+          "address": 134224956,
+          "operation": "BL",
+          "symbol": "Supervisor_Plan",
+          "target": 134336376,
+          "line": "0x08001c3c:    f01bf99c    ....    BL       Supervisor_Plan ; 0x801cf78"
+        },
+        {
+          "address": 134225008,
+          "operation": "BL",
+          "symbol": "Supervisor_NetworkService",
+          "target": 134336188,
+          "line": "0x08001c70:    f01bf924    ..$.    BL       Supervisor_NetworkService ; 0x801cebc"
+        },
+        {
+          "address": 134225016,
+          "operation": "BL",
+          "symbol": "Supervisor_NewStep",
+          "target": 134336196,
+          "line": "0x08001c78:    f01bf924    ..$.    BL       Supervisor_NewStep ; 0x801cec4"
+        },
+        {
+          "address": 134225044,
+          "operation": "BL",
+          "symbol": "Supervisor_Submit",
+          "target": 134337728,
+          "line": "0x08001c94:    f01bfc14    ....    BL       Supervisor_Submit ; 0x801d4c0"
+        },
+        {
+          "address": 134225074,
+          "operation": "BL",
+          "symbol": "Supervisor_Fail",
+          "target": 134335656,
+          "line": "0x08001cb2:    f01afff9    ....    BL       Supervisor_Fail ; 0x801cca8"
+        },
+        {
+          "address": 134225108,
+          "operation": "BL",
+          "symbol": "Supervisor_NetworkRollback",
+          "target": 134336060,
+          "line": "0x08001cd4:    f01bf8b2    ....    BL       Supervisor_NetworkRollback ; 0x801ce3c"
+        },
+        {
+          "address": 134225112,
+          "operation": "BL",
+          "symbol": "Supervisor_ClearPending",
+          "target": 134335364,
+          "line": "0x08001cd8:    f01aff54    ..T.    BL       Supervisor_ClearPending ; 0x801cb84"
+        }
+      ]
+    }
+  },
+  "baseline": "50ed5bcdcd4e680ad551d7a8975dda7771dd9d07",
+  "axf": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\h7_h3_v3_cm7.axf",
+  "axf_sha256": "5b99ee7b1a850721ec236978236117f615cc9a8e7370e4d1cb36abb11458319c",
+  "input_manifest_sha256": "c27b4e8f9907a00ae76575cd4360e0e651c1ad73607f5ddaf270aa3476befaa6",
+  "command": [
+    "D:\\32\\ARM\\ARMCC\\bin\\fromelf.exe",
+    "--text",
+    "-c",
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\artifacts\\h7_h3_v3_cm7.axf"
+  ],
+  "native_exit": 0,
+  "fromelf_sha256": "65145272c817c19d9fc3c498a8ff26765e09a86ed82b307bb0cccf65767a8b51",
+  "audit_source_sha256": "f3587d314a7fbde06898c440eb6f8c5e45800bc0ab45a23f329464e425f8aa6c",
+  "full_disassembly": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\CALLCHAIN_FROMELF.txt",
+  "full_disassembly_sha256": "9e529d3a88841029943e19cd040d587fe35876663c4c7109f43aeb1e7b2395dd",
+  "excerpts": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_02\\CALLCHAIN_EXCERPTS.txt",
+  "excerpts_sha256": "b800f436224a8a40e2220cc2371e4b3c6f6132c83f62b40b4748da1f644564c2",
+  "hardware": "NOT_RUN",
+  "scope": "actual final-image direct BL edges, not regression-image inference"
+}

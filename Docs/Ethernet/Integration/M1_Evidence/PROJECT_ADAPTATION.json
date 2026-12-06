@@ -1,0 +1,27 @@
+{
+  "main_project_sha256": "3b21814d555b8ff911c989ebffb688e3f7e0bca2f4577bcb5ea506c88fa8bea2",
+  "m1_project_sha256": "436e70e8ab2fd3ee6c4f580627b81596ee60680a71a3558c563479db339ff3f0",
+  "whole_project_replaced": false,
+  "procedure": "Parse main XML, retain existing Target/Group/File/RTE settings, append reviewed source groups; explicit CM4 group+file exclusions avoid multi-target propagation",
+  "rte_user_touched": false,
+  "replay_inputs": [
+    {
+      "path": "Docs/Ethernet/Integration/Evidence/N5R2R3/Hardware/H4_20261129/H4_2_JPEG100_20261129_163644_350288/H4_JPEG100_original.pcapng",
+      "source": "78278968afafe881f8bda2584c490206ef9a191a",
+      "sha256": "cedb850db5d17e737db6b43b0b5908a26ff87448cd1adbc44282b4057dbdc05b",
+      "category": "EVIDENCE_ONLY_TEST_REPLAY"
+    },
+    {
+      "path": "Docs/Ethernet/Integration/Evidence/N5R2R3/Hardware/H4_20261129/H4_2_JPEG100_20261129_163644_350288/H4_PCAP_Reassembly.json",
+      "source": "78278968afafe881f8bda2584c490206ef9a191a",
+      "sha256": "5b3c9be81ce37bda8597dba12bdee5f7d66b5d2268eca8aa1ecf14ebd0412626",
+      "category": "EVIDENCE_ONLY_TEST_REPLAY"
+    },
+    {
+      "path": "Docs/Ethernet/UDP/Hardware/H2_20261203_01/Evidence/frames/frame_00000001_00009339.jpg",
+      "source": "78278968afafe881f8bda2584c490206ef9a191a",
+      "sha256": "8da0edba1210ac8e879442f9aa81ece8011742790e3a88389107b651268a9263",
+      "category": "EVIDENCE_ONLY_TEST_REPLAY"
+    }
+  ]
+}

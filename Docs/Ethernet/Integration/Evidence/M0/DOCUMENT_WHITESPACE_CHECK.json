@@ -1,0 +1,23 @@
+{
+  "scope": "M0_DOCUMENT_WHITESPACE_ONLY",
+  "production_source_changed": false,
+  "repository_attributes_changed": false,
+  "records": [
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m0_audit_20261205\\DOCUMENT_WHITESPACE_CHECK_CRLF_01.log",
+      "native_exit": 2,
+      "bytes": 4727940,
+      "sha256": "e9dc122bfcc4533ca58f0245263983286eacbb5ddc330b251ef41a2c3ad1583c",
+      "meaning": "Default Git whitespace check flags preserved CRLF as trailing whitespace."
+    },
+    {
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m0_audit_20261205\\DOCUMENT_WHITESPACE_CHECK_CRLF_02.log",
+      "native_exit": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "meaning": "Per-command core.whitespace includes cr-at-eol; same documents PASS without editing bytes."
+    }
+  ],
+  "production_diff_patch_excluded": "Exact review artifact preserves candidate whitespace; no production cleanup in M0.",
+  "final_status": "PASS_CRLF_AWARE"
+}

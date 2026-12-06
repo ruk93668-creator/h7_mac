@@ -1,0 +1,42 @@
+[
+  {
+    "source_commit": "9af62c56e72c528a95b78454b363bbfdf3ad44f0",
+    "source_path": "Docs/Ethernet/CommentReview_20261205/Tools/verify_comments.py",
+    "source_sha256": "fe081ef8087c4d0cd60dc881dfc4fdb4ebbdbea6108a7deab26cfbc81d8289e8",
+    "target": "Tests/Ethernet/M1/c_source_model.py",
+    "sha256": "911b605a023a3e13aa28995e17ebc2dfcfaa1471bd69465fa505f14c52838afd",
+    "pure_definitions": [
+      "ParseError",
+      "Token",
+      "sha",
+      "serial_sha",
+      "decode_source",
+      "splice_lines",
+      "lex",
+      "directives",
+      "model",
+      "equivalent",
+      "selftests"
+    ],
+    "definitions_ast_unchanged": true,
+    "extraction": "Historical CLI, repo-specific constants and unused functions removed; pure parser retained"
+  },
+  {
+    "source_commit": "9af62c56e72c528a95b78454b363bbfdf3ad44f0",
+    "source_path": "Docs/Ethernet/CommentReview_20261205/Tools/compare_flash.py",
+    "source_sha256": "9d0dd6bc8546a74e58098f17df5e9981fd3f029b099074f01531a325bb808cc9",
+    "target": "Tests/Ethernet/M1/flash_image_model.py",
+    "sha256": "2d4a1b7c230e1f0446528602a40eb3f818fd838afb8dd36789dbf6e6a928c9da",
+    "pure_definitions": [
+      "require",
+      "sha",
+      "merge_bytes",
+      "parse_hex",
+      "parse_elf",
+      "image_summary",
+      "compare_images"
+    ],
+    "definitions_ast_unchanged": true,
+    "extraction": "Historical CLI, repo-specific constants and unused functions removed; pure parser retained"
+  }
+]

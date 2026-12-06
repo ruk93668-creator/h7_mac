@@ -763,7 +763,7 @@
  
 +#include "../../../Tests/ApplicationV3/BoardProfiles/board_smoke_control.inc"
  
- //由原ControlTask串行调度实际Service；表只描述当前已接入的依赖。
+ //由原ControlTask串行调度Service，不在BOOT期间自动申请网络业务
  #define SUPERVISOR_TIMEOUT_MS 10000U
 @@ -459,6 +471,7 @@
      }

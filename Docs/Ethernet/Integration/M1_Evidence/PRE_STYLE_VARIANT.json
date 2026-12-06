@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "destination": "D:\\32\\STM32H7\\h7_mac_wk\\output\\m1_style_before_20261205",
+  "files": [
+    {
+      "path": "Platform/Ethernet/eth_board_stm32h747.c",
+      "before_sha256": "cbc62c98c5c6be9e4e7c837d82245f212263908f6c5b5b970c9758df0282e984",
+      "after_sha256": "a08820aa39b9bbdebaa814f0d1c42bb8282b60890635e6d60024bd50c64f2e17",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_dma.c",
+      "before_sha256": "b4fc1a7476d37dc914ec12ed61e9b01e7fb1e550ed784c1bbb37ddaec455f34a",
+      "after_sha256": "cad75ce693f5c421d558cd047976c4a30444dbc8cf2f0ffd95ae858564d38206",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_dma.h",
+      "before_sha256": "01f591273ddce80761ea4958b898536c2b342a535e33fb7116990e2df67a24c8",
+      "after_sha256": "9fd57a13d9f0ba90ffecd77c4df22ac0804ef4d3dc7afa91b3cd879947ad5ada",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_mac.c",
+      "before_sha256": "9397c4841bc72a99fbbb6578b055dfc1061f08eb7dfb1cb004c6a485dbf63dd6",
+      "after_sha256": "dd03fb010e2b20da7149ec3c89025e7a5be83c44f24379587a244a8379a8a08e",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_mac.h",
+      "before_sha256": "164f9028cfba32d950006abb50ee3b6cc2a4d459e99dbba66ac8fa7870acef0e",
+      "after_sha256": "c241e64806f9d12910b749619f6878687dc01a0143296ca230d5398a029c2dfe",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_memory.c",
+      "before_sha256": "2e6e54aab6658fdab63ab3fdc1fe079a9ad47c683dd229d6127059169a0d2700",
+      "after_sha256": "902a75dc700a91bbd9fa89ba09e51c8fadd50eeaf8222d5fa4b1b2b7c6f90dff",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_netif.c",
+      "before_sha256": "c68706ebbdbd12d644128c8bd08b483c0b4f6d3aec5dc8cddffa5ff881d421eb",
+      "after_sha256": "5bfa0226d0de63578e7ab110fc309f2cd380b4c86414ccddc1a012976a83683d",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_netif.h",
+      "before_sha256": "3dd757856fe555054daf34b18126c226cfe41f32e8a664d8a2478ade248aec4e",
+      "after_sha256": "d9b102624ed8f854484e89c8861f2558b82704327804353d7fdd97f77496a774",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_network.c",
+      "before_sha256": "96a10d0ff28c009561f5907bfbb6c7881fd8eeee5010393c4c285ed51f125195",
+      "after_sha256": "71349cf1b7c20138273c824eac1e4d3df77468cd4f72c3babd7f7a9d045b4674",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_network.h",
+      "before_sha256": "3079d73d7d8cce88c292ddab6acb70bc38f928aa08ea7d7b4627b18fcc5b44cb",
+      "after_sha256": "de2581617feb6794ea936286762224d32a2e91668dcf25c29b97a1dec1fd7f85",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_phy.c",
+      "before_sha256": "b635f636801d72e38b644835f6ef3c0b8adef3bd8091e6316c244f216feef461",
+      "after_sha256": "2e4674e9e971920f3bfaec4972e964247ef7a78b0d826ead9502d26e2e756db1",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_phy.h",
+      "before_sha256": "f414b13fb392ddc0dba6760a1eece852f0c4e79297f3c61b6c79b4c7e5a8d0a9",
+      "after_sha256": "0d71792d9d2a091e337544b85db0b92ab779e8c79799866343e97dd79cd63694",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_transport.c",
+      "before_sha256": "b1b8b1e6c1be45a7ae0d5e47e4674048938de45ba47d741e328f924015f180f9",
+      "after_sha256": "6ffab719a24115763e3226c5c43880a2d8295eb03305cf1daffc71991151bef5",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_transport.h",
+      "before_sha256": "b9e90f5e0df75eb560e82ccae75e48c9bbf856a8d0c8d2412a7b7569fcf01c9b",
+      "after_sha256": "8b2b613689b555cf3e3983dc36a67cd46dd8794366c84c4ed77e0196d12e39e0",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_types.h",
+      "before_sha256": "6b3d253514da0759ff8d0a171fc06df2f3dd755c7a69d49377fc08844f80e105",
+      "after_sha256": "41218548e77444b3f99251955e563025fb05fddabfa528078755b636e9167502",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp.c",
+      "before_sha256": "b127ea30b20356cdb6f829bf512e0ba6e8305d87c1b49ac51e832fd3c11565ab",
+      "after_sha256": "c330ea68082940cc0ce95e5fbd4a8025ac1dc6e30730551202005c4e70c2b9bf",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    },
+    {
+      "path": "Platform/Ethernet/eth_udp.h",
+      "before_sha256": "1c96cf0248899a3a624d52e033b649a53af88fd3b84973674adefa1188f0532f",
+      "after_sha256": "ecfa7d704b84e4c84613e1c8b2dd75be265a0fc20b5242486df5fbc663611b72",
+      "effective_tokens_equal": true,
+      "preprocessor_equal": true,
+      "macro_spacing_equal": true
+    }
+  ],
+  "scope": "Indentation only; functional/include-order/UI changes stay identical in both builds",
+  "hardware": "NOT_RUN"
+}

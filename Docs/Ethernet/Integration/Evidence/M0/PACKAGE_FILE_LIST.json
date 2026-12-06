@@ -1,0 +1,148 @@
+{
+  "scope": "M0_AUDIT_DELIVERY_ONLY",
+  "payload_files": 28,
+  "payload_bytes": 4724708,
+  "self_and_sha256sums_excluded": true,
+  "records": [
+    {
+      "path": "ARCHITECTURE_REVIEW.md",
+      "bytes": 13449,
+      "sha256": "38756fdd2232a0f167836b72dac9e203fe4244c7e54b88e79cab8f943d697c85"
+    },
+    {
+      "path": "CODE_STYLE_REVIEW.md",
+      "bytes": 11944,
+      "sha256": "df367d6691b6937f75a06e36131f9e6a011bd7448a756992d9def3182c9177cd"
+    },
+    {
+      "path": "COMMENT_REVIEW.md",
+      "bytes": 9788,
+      "sha256": "c04fdeef2255d921332f70603d676c806b37444682ecc4314ef79ab9fd0e89d3"
+    },
+    {
+      "path": "Evidence/M0/BASELINE_FACTS.json",
+      "bytes": 706,
+      "sha256": "656d95c089b328bb1f6fa587512a61e7b064d2fd8ec853c3ed8c4456f92fb9ca"
+    },
+    {
+      "path": "Evidence/M0/CANDIDATE_TO_EVIDENCE.json",
+      "bytes": 83725,
+      "sha256": "f6b1846c865ed4a10cf3c6659c9750e6ce8625d8ca15ca85b98d9dc39ad115ae"
+    },
+    {
+      "path": "Evidence/M0/DIFF_INDEX.json",
+      "bytes": 807,
+      "sha256": "82f42d86e3cd8d57e6fb98475c6b1cd135672a37ddec13699821f5decb76a454"
+    },
+    {
+      "path": "Evidence/M0/DOCUMENT_WHITESPACE_CHECK.json",
+      "bytes": 1028,
+      "sha256": "6e9af71e1830e8eeac31d1c1cc2228360ca05a0c132d66fda10745f64eb5635e"
+    },
+    {
+      "path": "Evidence/M0/FINAL_VALIDATION.json",
+      "bytes": 9479,
+      "sha256": "2dbb45c40ee6f0f06e85061aef5c829d9e6b5667c4c3ac3dca1e3220c49d951c"
+    },
+    {
+      "path": "Evidence/M0/FINAL_VALIDATION_STAGED.json",
+      "bytes": 9480,
+      "sha256": "4b324b390f8a9e8f69d5e51617d0c02b80aaae599a55cfe4d0f385c1f6754be5"
+    },
+    {
+      "path": "Evidence/M0/KEIL_SEMANTIC_AUDIT.json",
+      "bytes": 513494,
+      "sha256": "94d4489d0555d6c08a6a4ca16630cad62487ca79773b5988de20f2aa0ba41b8b"
+    },
+    {
+      "path": "Evidence/M0/MAIN_TO_CANDIDATE_NAME_STATUS.z",
+      "bytes": 91536,
+      "sha256": "ed36250f6fb0b9205f6d610f4d2e059499d853e02f201569d21ae99284c20fb8"
+    },
+    {
+      "path": "Evidence/M0/MAIN_TO_CANDIDATE_NUMSTAT.z",
+      "bytes": 95746,
+      "sha256": "d894ceb9037aa3a3ef02609aec0ccf4482637645e7002f4f643ad59482bb35dd"
+    },
+    {
+      "path": "Evidence/M0/MAIN_TO_CANDIDATE_RENAME_SUMMARY.txt",
+      "bytes": 115542,
+      "sha256": "1dd6a331edefd643eb479eda6ec11c95e81a1f3ef2b17039e9ddfab680ce06c6"
+    },
+    {
+      "path": "Evidence/M0/REMOTE_BEFORE_PUSH.json",
+      "bytes": 683,
+      "sha256": "fbb6e64adacad3105248198cf9cba8ec9392b1cfc356667c872028bceb06ecce"
+    },
+    {
+      "path": "Evidence/M0/WORKSPACE_PROTECTION_BEFORE.json",
+      "bytes": 2658,
+      "sha256": "fc6b7908544db25e9078450049aa884f5321b0426a23cc25f9e6ded94697356e"
+    },
+    {
+      "path": "M0_ARCHITECTURE_AUDIT.md",
+      "bytes": 14145,
+      "sha256": "913200256555075ad425f63961b5c1d914207b5af0c7aa774fd17bc986e3fd9b"
+    },
+    {
+      "path": "M0_BASELINE.md",
+      "bytes": 6179,
+      "sha256": "2f1a93e8ffca1a5bb4843863043498a442786ae07694296490584a4bb177cd4d"
+    },
+    {
+      "path": "M0_CODE_STYLE_AUDIT.md",
+      "bytes": 1872,
+      "sha256": "ed965591c1e2ba0fdf7b5e221a672d59fb0b75ff45c0668baa8b3b2816452788"
+    },
+    {
+      "path": "M0_FILE_CLASSIFICATION.json",
+      "bytes": 814669,
+      "sha256": "28f938ffa80d2e482e733f2cf5e22d6407f87e0464c3d996ea8c46e65487d285"
+    },
+    {
+      "path": "M0_INTEGRATION_PLAN.md",
+      "bytes": 6204,
+      "sha256": "37f6d9bc20db9eedae25b75e2a765fbbde9bfde56894a45c966e34949f52c7b3"
+    },
+    {
+      "path": "M0_PRODUCT_ALLOWLIST.md",
+      "bytes": 11710,
+      "sha256": "41fc17c528e5326323b7da3094a6dc6fd7352d419fd363d390608ffe24434213"
+    },
+    {
+      "path": "M0_REGRESSION_PLAN.md",
+      "bytes": 14066,
+      "sha256": "1126ea69b9ed144513c10bec638bbcf752a3e961b181829649dcda3bebda57d2"
+    },
+    {
+      "path": "M0_RISK_REGISTER.md",
+      "bytes": 11150,
+      "sha256": "bada502ae4aabe689a139a2ca7a186e7b3ea4400415dabf4d4ad7291959f0db5"
+    },
+    {
+      "path": "PRODUCTION_DIFF.patch",
+      "bytes": 2837782,
+      "sha256": "ed39778a9195081bc1b2a62e28d096242308401cc8e637f696da93e02ec5dee5"
+    },
+    {
+      "path": "PRODUCTION_FILE_LIST.md",
+      "bytes": 12766,
+      "sha256": "4b581af9886c580dc13972e9f7d64b49de7904926a0cff689bf9f1cfc32a6732"
+    },
+    {
+      "path": "Tools/m0_inventory.py",
+      "bytes": 15537,
+      "sha256": "0a1a92fc69b18d17e6d8910d20bbd8042065deab6186068ba950a7de65eed3e2"
+    },
+    {
+      "path": "Tools/m0_project_audit.py",
+      "bytes": 4019,
+      "sha256": "b1506fe1f9e94ebb19f0ce5d1004ad4c9e58575a75888525a1bdda9356daf1b1"
+    },
+    {
+      "path": "Tools/m0_verify.py",
+      "bytes": 14544,
+      "sha256": "86032b918006a395887d8467c3fa2813b4be24697cbad63ab72d7f492bc3a4f2"
+    }
+  ]
+}

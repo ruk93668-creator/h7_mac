@@ -18,6 +18,19 @@
 #include "../../CM7/ApplicationV3/Services/USB/usb_service.h"
 #include "../../CM7/ApplicationV3/Services/Storage/storage_service.h"
 #include <setjmp.h>
+#include "../../CM7/ApplicationV3/Services/Network/network_service.h"
+#include "eth_execution.h"
+#include "../Ethernet/network_board_acceptance.h"
+#include "../../CM7/ApplicationV3/Services/Network/network_frames.h"
+extern uint32_t g_network_frame_ready, g_network_frame_releases, g_network_release_fail;
+#include "eth_http.h"
+#include "eth_udp_tx.h"
+#include "lwip/stats.h"
+#include "lwip/dhcp.h"
+#include "lwip/udp.h"
+#include "lwip/timeouts.h"
+#include "lwip/priv/tcp_priv.h"
+extern uint32_t g_network_stop_fail, g_network_link, g_network_init_calls;
 
 #if APP_V3_VERIFY_PRODUCT
 // Keep archived mock scenario names local to this test translation unit.
@@ -468,7 +481,7 @@ SysResult_t App_EventsWait(RuntimeEventTarget_t target, uint32_t timeout_ms, uin
             g_failure = __LINE__;
         longjmp(task_exit, 1);
     }
-    if (target != RUNTIME_TARGET_STORAGE)
+    if (target != RUNTIME_TARGET_NETWORK)
     {
         g_failure = __LINE__;
         longjmp(task_exit, 1);
@@ -490,7 +503,7 @@ SysResult_t App_EventsWait(RuntimeEventTarget_t target, uint32_t timeout_ms, uin
         owner = RUNTIME_TARGET_CONTROL;
         if (AppV3_DrainInitialization() != SYS_OK || published_count != 0U)
             g_failure = __LINE__;
-        owner = RUNTIME_TARGET_STORAGE;
+        owner = RUNTIME_TARGET_NETWORK;
         *events = RUNTIME_EVENT_BOOT_READY;
         return SYS_OK;
     }
@@ -552,20 +565,20 @@ static uint32_t Test_PrivateQueuesAfterStartup(void)
 {
     static const RuntimeEventTarget_t service_owners[] =
     {
-        RUNTIME_TARGET_CAMERA, RUNTIME_TARGET_USB, RUNTIME_TARGET_STORAGE
+        RUNTIME_TARGET_CAMERA, RUNTIME_TARGET_USB, RUNTIME_TARGET_STORAGE, RUNTIME_TARGET_NETWORK
     };
-    AppV3Queue_t service_queues[3U], excess, startup;
-    AppV3RecordRef_t references[3U] = {{0}};
+    AppV3Queue_t service_queues[4U], excess, startup;
+    AppV3RecordRef_t references[4U] = {{0}};
     UBaseType_t capacity, remaining;
     uint32_t service_index;
 
     check_boot_order = true;
-    CHECK(App_TasksCreate() == SYS_OK && g_app_tasks_debug.created_tasks == 5U);
+    CHECK(App_TasksCreate() == SYS_OK && g_app_tasks_debug.created_tasks == RUNTIME_TARGET_COUNT);
     CHECK(App_Init() == SYS_OK);
     CHECK(App_TasksRecordInitialization(SYS_OK) == SYS_OK);
     scheduler = taskSCHEDULER_RUNNING;
     CHECK(App_TasksReleaseBoot() == SYS_OK && g_app_tasks_debug.boot_released == 1U);
-    for (service_index = 0U; service_index < 3U; ++service_index)
+    for (service_index = 0U; service_index < 4U; ++service_index)
     {
         owner = service_owners[service_index];
         CHECK(AppV3_InitService(owner, AppV3_GetContext()) == SYS_OK);
@@ -578,7 +591,7 @@ static uint32_t Test_PrivateQueuesAfterStartup(void)
     CHECK(AppV3Queue_Alloc(sizeof(uint32_t), 1U, &excess) == SYS_ERR_NO_RESOURCE);
 
     //V3.1B由各Service初始化时真实占用R1预留槽，测试不再重复申请
-    for (service_index = 0U; service_index < 3U; ++service_index)
+    for (service_index = 0U; service_index < 4U; ++service_index)
     {
         const AppV3EventLoop_t *loop = fixture_loops[service_owners[service_index]];
         CHECK(loop != NULL && loop->owner == service_owners[service_index]);
@@ -592,7 +605,7 @@ static uint32_t Test_PrivateQueuesAfterStartup(void)
         service_queues[1].index != service_queues[2].index);
     CHECK(AppV3Queue_Alloc(sizeof(AppMessage_t), 4U, &excess) == SYS_ERR_NO_RESOURCE);
     CHECK(Test_ExistingMessageChannels() == 0U);
-    for (service_index = 0U; service_index < 3U; ++service_index)
+    for (service_index = 0U; service_index < 4U; ++service_index)
         CHECK(AppV3Record_Close(&references[service_index]) == SYS_OK);
     return 0U;
 }
@@ -695,7 +708,7 @@ static uint32_t Test_StartBusiness(const AppV3Context_t *context)
 {
     static const RuntimeEventTarget_t services[] =
     {
-        RUNTIME_TARGET_CAMERA, RUNTIME_TARGET_USB, RUNTIME_TARGET_STORAGE
+        RUNTIME_TARGET_CAMERA, RUNTIME_TARGET_USB, RUNTIME_TARGET_STORAGE, RUNTIME_TARGET_NETWORK
     };
     uint32_t service_index;
 
@@ -1098,6 +1111,8 @@ static void Test_PollHardware(RuntimeEventTarget_t service)
         (void)AppV3_CameraAdvance();
     else if (service == RUNTIME_TARGET_USB)
         (void)AppV3_UsbAdvance();
+    else if (service == RUNTIME_TARGET_NETWORK)
+        (void)AppV3_NetworkAdvance();
     else
         (void)AppV3_StorageAdvance();
     owner = RUNTIME_TARGET_CONTROL;
@@ -2398,7 +2413,7 @@ static uint32_t Test_Supervisor(const AppV3Context_t *context, uint32_t scenario
     fixture_storage.segment_ms = 1000U;
     CHECK(Test_HardwareBoot(context) == 0U);
     g_hardware.card_present = true;
-    CHECK(AppV3Supervisor_Set(8U, 0U) == SYS_ERR_NOT_SUPPORTED);
+    CHECK(AppV3Supervisor_Set(16U, 0U) == SYS_ERR_NOT_SUPPORTED);
     CHECK(AppV3Supervisor_Set(APP_V3_PIPE_RECORD, 0U) == SYS_ERR_INVALID_ARG);
     owner = RUNTIME_TARGET_USB;
     CHECK(AppV3Supervisor_Set(APP_V3_PIPE_USB, 0U) == SYS_ERR_INVALID_STATE);
@@ -2781,6 +2796,2025 @@ static uint32_t Test_ProductRejectsArchivedOperations(const AppV3Context_t *cont
 }
 #endif
 
+extern uint32_t g_network_dhcp_server;
+//验证正式 Client 连接尝试及业务 UDP PCB 耗尽后的真实清理。
+static uint32_t Test_NetworkTransportResources(const AppV3Context_t *context, uint32_t scenario)
+{
+    uint32_t count, ticket;
+    struct udp_pcb *held[2] = {NULL, NULL};
+    ip4_addr_t peer;
+    CHECK(Test_StartBusiness(context) == 0U);
+    CHECK(AppV3Business_Subscribe(RUNTIME_TARGET_NETWORK, Test_StoreEvent, NULL, &ticket) == SYS_OK);
+    g_network_link = 1U;
+    CHECK(NetworkService_Request(1U, NETWORK_SERVICE_START, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    if (scenario == 125U)
+    {
+        owner = RUNTIME_TARGET_NETWORK;
+        held[0] = udp_new();
+        held[1] = udp_new();
+        CHECK(held[0] != NULL && held[1] != NULL);
+        owner = RUNTIME_TARGET_CONTROL;
+    }
+    g_hardware.now_ms += 10U;
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    if (scenario == 125U)
+    {
+        CHECK(g_network_status.transport.udp_start == ERR_MEM);
+        owner = RUNTIME_TARGET_NETWORK;
+        udp_remove(held[0]);
+        udp_remove(held[1]);
+        owner = RUNTIME_TARGET_CONTROL;
+        g_hardware.now_ms += 1000U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(g_network_status.transport.udp_start == ERR_OK && g_network_status.udp_pcb.used == 1U);
+    }
+    else
+    {
+        IP4_ADDR(&peer, 192, 168, 50, 1);
+        CHECK(NetworkService_Request(2U, NETWORK_SERVICE_CONNECT, peer.addr) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+        CHECK(business_events[business_event_count - 1U].result == SYS_OK);
+        CHECK(g_network_status.tcp_pcb.used == 1U &&
+            g_network_status.transport.tcp[ETH_TCP_CLIENT].state == ETH_TCP_CONNECTING);
+    }
+    CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    CHECK(business_events[business_event_count - 1U].result == SYS_OK);
+    CHECK(g_network_status.tcp_pcb.used == 0U && g_network_status.udp_pcb.used == 0U &&
+        g_network_status.tcp_seg.used == 0U && g_network_status.pbuf.used == 0U);
+    CHECK(AppV3Business_Unsubscribe(ticket) == SYS_OK);
+    return 0U;
+}
+
+static uint32_t Test_NetworkCommandBackpressure(const AppV3Context_t *context)
+{
+    uint32_t i, count, ticket;
+    CHECK(Test_StartBusiness(context) == 0U);
+    CHECK(AppV3Business_Subscribe(RUNTIME_TARGET_NETWORK, Test_StoreEvent, NULL, &ticket) == SYS_OK);
+    for (i = 1U; i <= 4U; ++i)
+        CHECK(NetworkService_Request(i, NETWORK_SERVICE_QUERY, 0U) == SYS_OK);
+    CHECK(NetworkService_Request(5U, NETWORK_SERVICE_QUERY, 0U) == SYS_ERR_BUSY);
+    for (i = 1U; i <= 4U; ++i)
+    {
+        //已有待完成请求时 Event Loop 按契约返回 BUSY，队首保留至下一轮。
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == (i < 4U ? SYS_ERR_BUSY : SYS_OK));
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+        CHECK(business_events[business_event_count - 1U].command_id == i);
+    }
+    CHECK(NetworkService_Request(5U, NETWORK_SERVICE_QUERY, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    CHECK(business_events[business_event_count - 1U].result == SYS_OK);
+    CHECK(AppV3Business_Unsubscribe(ticket) == SYS_OK);
+    return 0U;
+}
+
+static uint32_t Test_NetworkAcceptanceProducer(const AppV3Context_t *context, uint32_t scenario)
+{
+    uint32_t i;
+    NetworkServiceConfig_t config = {NETWORK_SERVICE_CONFIG_VERSION, NETWORK_SERVICE_CONFIG_BYTES,
+        ETH_ADDRESS_DHCP, NETWORK_SERVICE_MODE_HTTP, 0U, 0U, 0U, {0U}};
+    fixture_video.camera.format = CAMERA_PIXEL_FORMAT_JPEG;
+    fixture_storage.segment_bytes = 1024U;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    g_hardware.usb_configured = g_hardware.uvc_present = true;
+    //验收控制器仍经正式Supervisor；先提供显式配置，再由原命令启动。
+    CHECK(AppV3Supervisor_ConfigureNetwork(config) == SYS_OK);
+    g_network_link = g_network_dhcp_server = scenario == 127U ? 0U : 1U;
+    g_n5_ready_ms = scenario == 127U ? 1000U : 30000U;
+    g_n5_cycles = 3U;
+    g_n5_dwell_ms = 100U;
+    if (scenario == 122U)
+        g_n5_command = 2U;
+    else if (scenario == 123U)
+    {
+        g_n5_command = 2U;
+        g_n5_file_number = 7U;
+        g_n5_joint_ms = 500U;
+    }
+    else
+        g_n5_command = 1U;
+    for (i = 0U; i < 400U; ++i)
+    {
+        owner = RUNTIME_TARGET_CONTROL;
+        NetworkBoardAcceptance_Poll();
+        AppV3Supervisor_Poll();
+        g_hardware.frame_ready = true;
+        Test_SupervisorStep(RUNTIME_TARGET_CAMERA);
+        Test_SupervisorStep(RUNTIME_TARGET_USB);
+        Test_SupervisorStep(RUNTIME_TARGET_STORAGE);
+        Test_SupervisorStep(RUNTIME_TARGET_NETWORK);
+        business_event_count = 0U;
+        g_hardware.now_ms += 100U;
+        test_tick += pdMS_TO_TICKS(100U);
+        if (g_n5_acceptance.phase == NETWORK_ACCEPTANCE_DONE ||
+            g_n5_acceptance.phase == NETWORK_ACCEPTANCE_FAULT)
+            break;
+    }
+    if (scenario == 127U)
+    {
+        CHECK(g_n5_acceptance.phase == NETWORK_ACCEPTANCE_FAULT &&
+            g_n5_acceptance.first_fault == SYS_ERR_TIMEOUT && g_n5_acceptance.completed == 0U);
+        g_n5_command = 3U;
+        for (i = 0U; i < 12U; ++i)
+        {
+            owner = RUNTIME_TARGET_CONTROL;
+            NetworkBoardAcceptance_Poll();
+            Test_SupervisorStep(RUNTIME_TARGET_NETWORK);
+            Test_SupervisorStep(RUNTIME_TARGET_CAMERA);
+            business_event_count = 0U;
+        }
+        CHECK(g_n5_acceptance.phase == NETWORK_ACCEPTANCE_FAULT &&
+            g_n5_acceptance.first_fault == SYS_ERR_TIMEOUT && g_n5_acceptance.active == 0U);
+    }
+    else if (scenario == 122U)
+    {
+        CHECK(g_n5_acceptance.phase == NETWORK_ACCEPTANCE_FAULT &&
+            g_n5_acceptance.first_fault == SYS_ERR_INVALID_ARG);
+        CHECK(g_hardware.mount_calls == 0U && g_hardware.capture_start_calls == 0U);
+    }
+    else
+    {
+        CHECK(g_n5_acceptance.phase == NETWORK_ACCEPTANCE_DONE &&
+            g_n5_acceptance.first_fault == SYS_OK && g_n5_acceptance.active == 0U &&
+            g_n5_acceptance.uncertain == 0U);
+        CHECK(g_n5_acceptance.completed == (scenario == 121U ? 3U : 1U));
+        CHECK(g_network_status.pbuf.used == 0U && g_network_status.tcp_pcb.used == 0U);
+    }
+    return 0U;
+}
+
+extern uint32_t g_network_browser_bytes, g_network_frame_bytes;
+void Test_UseNetworkJpegFixture(void);
+void Test_NetworkBrowserOpen(void);
+void Test_NetworkBrowserReset(void);
+extern uint32_t g_network_start_calls, g_network_stop_calls, g_network_samples;
+extern uint32_t g_network_fault_samples;
+extern EthResult_t g_network_fault_result;
+
+//真实 TCP 三次握手、HTTP 请求、Camera 消息副本和 RST 清理闭环。
+static uint32_t Test_NetworkBrowser(const AppV3Context_t *context, uint32_t scenario)
+{
+    uint32_t i;
+    bool borrowed = false;
+    fixture_video.camera.format = CAMERA_PIXEL_FORMAT_JPEG;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    CHECK(CameraService_Request(1U, CAMERA_SERVICE_START, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_CAMERA) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    g_hardware.frame_ready = true;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_CAMERA, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    g_network_link = 1U;
+    g_network_dhcp_server = 1U;
+    g_network_frame_bytes = 4096U;
+    if (scenario == 128U)
+        Test_UseNetworkJpegFixture();
+    g_network_frame_ready = 1U;
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_START, 0x100U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    g_hardware.now_ms += 10U;
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    if (scenario == 136U)
+    {
+        //只有实际视频会话才能驱动帧申请。仅监听时保持相机帧可用。
+        for (i = 0U; i < 8U; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 10U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(NetworkFrames_Drained() && !eth_http_stream_active());
+        owner = RUNTIME_TARGET_CONTROL;
+        CHECK(g_network_status.tcp_listen.used == 1U && g_network_status.http.sessions == 0U);
+        CHECK(g_network_frame_ready == 1U && g_network_frame_releases == 0U);
+    }
+    Test_NetworkBrowserOpen();
+    for (i = 0U; i < 120U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        g_hardware.now_ms += 10U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        if (g_network_status.http.stream_state == ETH_MJPEG_FRAME_DATA)
+        {
+            owner = RUNTIME_TARGET_NETWORK;
+            borrowed = !NetworkFrames_Drained();
+            owner = RUNTIME_TARGET_CONTROL;
+            break;
+        }
+    }
+    CHECK(borrowed && g_network_frame_releases == 1U && g_network_browser_bytes != 0U);
+    if (scenario == 140U)
+    {
+        //TCP 仍持有待退休资源时，HTTP 已撤销私有 JPEG 借用。
+        CHECK(g_network_status.http.stream.frames_completed == 0U);
+        CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(NetworkFrames_Drained() && !eth_http_stream_active());
+        owner = RUNTIME_TARGET_CONTROL;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(g_network_status.draining && g_network_stop_calls == 0U &&
+            g_network_status.stop_result == SYS_ERR_BUSY);
+        Test_NetworkBrowserReset();
+        for (i = 0U; i < 32U && g_network_status.draining; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 250U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
+        CHECK(g_network_stop_calls == 1U && netif_list == NULL && g_network_frame_releases == 1U);
+        CHECK(g_network_status.pbuf.used == 0U && g_network_status.tcp_pcb.used == 0U &&
+            g_network_status.tcp_seg.used == 0U && g_network_status.tcp_listen.used == 0U);
+        return 0U;
+    }
+    if (scenario == 130U)
+    {
+        uint32_t completed;
+        g_network_fault_result = ETH_MDIO;
+        g_network_fault_samples = 3U;
+        for (i = 0U; i < 3U; ++i)
+        {
+            g_hardware.now_ms += 10U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        CHECK(g_network_status.draining && g_network_status.tcp_listen.used == 0U);
+        CHECK(g_network_status.http.stream_state == ETH_MJPEG_STOPPING);
+        CHECK(g_network_frame_releases == 1U && g_network_start_calls == 1U);
+        Test_NetworkBrowserReset();
+        for (i = 0U; i < 600U && g_network_status.recovery_successes == 0U; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 250U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        CHECK(g_network_status.recovery_successes == 1U && g_network_status.tcp_listen.used == 1U);
+        CHECK(g_network_status.tcp_pcb.used == 0U && g_network_status.tcp_seg.used == 0U &&
+            g_network_status.pbuf.used == 0U && g_network_frame_releases == 1U);
+        CHECK(g_network_start_calls == 2U && g_network_stop_calls == 1U);
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(NetworkFrames_Drained());
+        owner = RUNTIME_TARGET_CONTROL;
+        completed = g_network_status.http.stream.frames_completed;
+        g_network_frame_ready = 1U;
+        Test_NetworkBrowserOpen();
+        for (i = 0U; i < 120U && g_network_status.http.stream.frames_completed == completed; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 10U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        CHECK(g_network_status.http.stream.frames_completed == completed + 1U &&
+            g_network_frame_releases == 2U && g_network_status.http.sessions == 2U);
+        return 0U;
+    }
+    if (scenario == 128U)
+    {
+        for (i = 0U; i < 120U && g_network_status.http.stream.frames_completed == 0U; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 10U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        CHECK(g_network_status.http.stream.frames_completed == 1U && g_network_frame_releases == 1U);
+    }
+    Test_NetworkBrowserReset();
+    for (i = 0U; i < 12U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        g_hardware.now_ms += 10U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    }
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(NetworkFrames_Drained());
+    CHECK(eth_tcp_get_state(eth_tcp_handle(ETH_TCP_SERVER)) == ETH_TCP_IDLE);
+    owner = RUNTIME_TARGET_CONTROL;
+    g_network_frame_bytes = 20U;
+    g_network_frame_ready = 1U;
+    if (scenario == 136U)
+    {
+        for (i = 0U; i < 8U; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 10U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(NetworkFrames_Drained() && !eth_http_stream_active());
+        owner = RUNTIME_TARGET_CONTROL;
+        CHECK(g_network_frame_ready == 1U && g_network_frame_releases == 1U &&
+            g_network_status.http.sessions == 1U);
+    }
+    Test_NetworkBrowserOpen();
+    borrowed = false;
+    for (i = 0U; i < 120U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        g_hardware.now_ms += 10U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        if (g_network_status.http.stream_state == ETH_MJPEG_FRAME_DATA)
+        {
+            owner = RUNTIME_TARGET_NETWORK;
+            borrowed = !NetworkFrames_Drained();
+            owner = RUNTIME_TARGET_CONTROL;
+            break;
+        }
+    }
+    CHECK(borrowed && g_network_frame_releases == 2U && g_network_status.http.sessions == 2U);
+    Test_NetworkBrowserReset();
+    for (i = 0U; i < 12U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        g_hardware.now_ms += 10U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    }
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(NetworkFrames_Drained());
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
+    CHECK(g_network_status.pbuf.used == 0U && g_network_status.tcp_pcb.used == 0U &&
+        g_network_status.tcp_seg.used == 0U && g_network_status.tcp_listen.used == 0U);
+    return 0U;
+}
+
+extern uint32_t g_network_dhcp_server, g_network_discover, g_network_request, g_network_ack;
+
+//由实际报文完成 DORA/ACD，再验证 HTTP listener 和租约随 STOP 一起退休。
+static uint32_t Test_NetworkDhcpHttp(const AppV3Context_t *context)
+{
+    uint32_t i, count, ticket;
+    CHECK(Test_StartBusiness(context) == 0U);
+    CHECK(AppV3Business_Subscribe(RUNTIME_TARGET_NETWORK, Test_StoreEvent, NULL, &ticket) == SYS_OK);
+    g_network_link = g_network_dhcp_server = 1U;
+    CHECK(NetworkService_Request(1U, NETWORK_SERVICE_START, 0x101U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    //ACD 的 100ms 定时不能用每秒一次的模拟轮询替代。
+    for (i = 0U; i < 120U; ++i)
+    {
+        g_hardware.now_ms += 100U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    }
+    CHECK(g_network_status.address.lease_valid == 1U);
+    //取得租约后以 DHCP fine timer 的 500ms 粒度推进至 T1 之后。
+    for (i = 0U; i < 140U; ++i)
+    {
+        g_hardware.now_ms += 500U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    }
+    g_trace_count = 1U;
+    g_trace[0][0] = g_network_discover;
+    g_trace[0][1] = g_network_request;
+    g_trace[0][2] = g_network_ack;
+    g_trace[0][3] = g_network_status.address.state;
+    g_trace[0][4] = netif_dhcp_data(netif_list)->t1_timeout;
+    g_trace[0][5] = netif_dhcp_data(netif_list)->t1_renew_time;
+    g_trace[0][6] = netif_dhcp_data(netif_list)->lease_used;
+    g_trace[0][7] = g_hardware.now_ms;
+    CHECK(g_network_discover == 1U && g_network_request >= 2U && g_network_ack >= 2U);
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(netif_list != NULL && netif_is_link_up(netif_list));
+    CHECK(!ip4_addr_isany(netif_ip4_addr(netif_list)));
+    CHECK(eth_tcp_listening());
+    CHECK(lwip_stats.memp[MEMP_UDP_PCB]->used == 1U);
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    CHECK(business_events[business_event_count - 1U].result == SYS_OK);
+    CHECK(netif_list == NULL && lwip_stats.memp[MEMP_UDP_PCB]->used == 0U &&
+        lwip_stats.memp[MEMP_TCP_PCB_LISTEN]->used == 0U &&
+        lwip_stats.memp[MEMP_PBUF_POOL]->used == 0U);
+    CHECK(g_network_status.address.lease_valid == 0U && g_network_status.pbuf.used == 0U &&
+        g_network_status.udp_pcb.used == 0U && g_network_status.tcp_listen.used == 0U);
+    CHECK(AppV3Business_Unsubscribe(ticket) == SYS_OK);
+    return 0U;
+}
+
+static uint32_t s_stopped_timer_calls;
+static void Test_NetworkStoppedTimer(void *context)
+{
+    (void)context;
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_NETWORK))
+        g_failure = __LINE__;
+    ++s_stopped_timer_calls;
+}
+
+static uint32_t Test_NetworkRetirementGate(const AppV3Context_t *context)
+{
+    struct tcp_pcb *pcb;
+    uint32_t count, ticket;
+    CHECK(Test_StartBusiness(context) == 0U);
+    CHECK(AppV3Business_Subscribe(RUNTIME_TARGET_NETWORK, Test_StoreEvent, NULL, &ticket) == SYS_OK);
+    CHECK(NetworkService_Request(1U, NETWORK_SERVICE_START, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    owner = RUNTIME_TARGET_NETWORK;
+    pcb = tcp_new();
+    CHECK(pcb != NULL && tcp_bind(pcb, IP_ADDR_ANY, 5500U) == ERR_OK);
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 0U);
+    CHECK(netif_list != NULL && lwip_stats.memp[MEMP_TCP_PCB]->used == 1U);
+    g_hardware.now_ms += 130001U;
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    CHECK(business_events[business_event_count - 1U].result == SYS_ERR_TIMEOUT);
+    CHECK(netif_list != NULL && lwip_stats.memp[MEMP_TCP_PCB]->used == 1U);
+    owner = RUNTIME_TARGET_NETWORK;
+    tcp_abort(pcb);
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    CHECK(business_events[business_event_count - 1U].result == SYS_OK);
+    CHECK(netif_list == NULL && lwip_stats.memp[MEMP_TCP_PCB]->used == 0U);
+    owner = RUNTIME_TARGET_NETWORK;
+    sys_timeout(20U, Test_NetworkStoppedTimer, NULL);
+    owner = RUNTIME_TARGET_CONTROL;
+    g_hardware.now_ms += 21U;
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(s_stopped_timer_calls == 1U);
+    CHECK(AppV3Business_Unsubscribe(ticket) == SYS_OK);
+    return 0U;
+}
+
+//四服务沿用同一监督器，Network 退休后才允许 Camera 停止。
+static uint32_t Test_NetworkSupervisor(const AppV3Context_t *context)
+{
+    uint32_t i;
+    AppV3SupervisorStatus_t snapshot;
+    NetworkServiceConfig_t config = {NETWORK_SERVICE_CONFIG_VERSION, NETWORK_SERVICE_CONFIG_BYTES,
+        ETH_ADDRESS_STATIC, NETWORK_SERVICE_MODE_HTTP, 0U, 0U, 0U, {0U}};
+    fixture_video.camera.format = CAMERA_PIXEL_FORMAT_JPEG;
+    fixture_storage.segment_bytes = 1024U;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    g_hardware.card_present = true;
+    g_hardware.usb_configured = true;
+    g_hardware.uvc_present = true;
+    //正式网络计划必须先由Control保存配置，并等待真实Link/IP/端点就绪。
+    CHECK(AppV3Supervisor_Set(APP_V3_PIPE_NETWORK, 0U) == SYS_ERR_INVALID_STATE);
+    CHECK(AppV3Supervisor_ConfigureNetwork(config) == SYS_OK);
+    g_network_link = 1U;
+    CHECK(AppV3Supervisor_Set(APP_V3_PIPE_USB | APP_V3_PIPE_RECORD | APP_V3_PIPE_NETWORK, 7U) == SYS_OK);
+    for (i = 0U; i < 20U; ++i)
+    {
+        g_hardware.now_ms += 50U;
+        test_tick += pdMS_TO_TICKS(50U);
+        g_hardware.frame_ready = true;
+        Test_SupervisorStep(RUNTIME_TARGET_CAMERA);
+        Test_SupervisorStep(RUNTIME_TARGET_USB);
+        Test_SupervisorStep(RUNTIME_TARGET_STORAGE);
+        Test_SupervisorStep(RUNTIME_TARGET_NETWORK);
+    }
+    AppV3Supervisor_Poll();
+    CHECK(AppV3Supervisor_Read(&snapshot) == SYS_OK && snapshot.active == 15U && !snapshot.planning);
+    CHECK(AppV3Supervisor_Set(0U, 0U) == SYS_OK);
+    for (i = 0U; i < 20U; ++i)
+    {
+        g_hardware.now_ms += 50U;
+        test_tick += pdMS_TO_TICKS(50U);
+        Test_SupervisorStep(RUNTIME_TARGET_NETWORK);
+        Test_SupervisorStep(RUNTIME_TARGET_STORAGE);
+        Test_SupervisorStep(RUNTIME_TARGET_USB);
+        Test_SupervisorStep(RUNTIME_TARGET_CAMERA);
+    }
+    AppV3Supervisor_Poll();
+    CHECK(AppV3Supervisor_Read(&snapshot) == SYS_OK && snapshot.active == 0U &&
+        snapshot.uncertain == 0U && !snapshot.planning);
+    CHECK(snapshot.network.hardware.state == APP_V3_HW_READY);
+    CHECK(g_hardware.sensor_stop_calls == 1U && g_hardware.unmount_calls == 1U);
+    return 0U;
+}
+
+//完整生产消息协议；Camera 夹具仅提供可控 DMA 帧及释放结果。
+static uint32_t Test_NetworkFrames(const AppV3Context_t *context, uint32_t scenario)
+{
+    const EthMjpegSource_t *source;
+    EthMjpegFrame_t frame;
+    uint32_t lease, i;
+    AppMessage_t filler = {.type = APP_MESSAGE_FRAME_CANCEL_REQUEST,
+        .source = RUNTIME_TARGET_NETWORK, .command_id = 1000U};
+    fixture_video.camera.format = CAMERA_PIXEL_FORMAT_JPEG;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    CHECK(CameraService_Request(1U, CAMERA_SERVICE_START, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_CAMERA) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    g_hardware.frame_ready = true;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_CAMERA, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    if (scenario == 134U)
+        g_network_link = 1U;
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_START, 0x100U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    if (scenario == 134U)
+    {
+        g_hardware.now_ms += 10U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(g_network_status.flags == 7U);
+    }
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(NetworkFrames_Resume() == SYS_OK);
+    source = NetworkFrames_Source();
+    CHECK(source != NULL && NetworkFrames_Drained());
+    if (scenario == 110U)
+    {
+        for (i = 0U; i < 4U; ++i)
+            CHECK(App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &filler) == SYS_OK);
+        CHECK(App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &filler) == SYS_ERR_NO_RESOURCE);
+    }
+    CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
+    NetworkFrames_Poll();
+    if (scenario == 110U)
+    {
+        CHECK(NetworkFrames_Drained());
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll();
+    }
+    CHECK(!NetworkFrames_Drained());
+    if (scenario == 134U)
+    {
+        owner = RUNTIME_TARGET_CONTROL;
+        g_network_frame_ready = 1U;
+        //Camera 接受请求并发布真实 OFFER；暂缓它处理归还，覆盖故障与租约交叉。
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        g_network_fault_result = ETH_MDIO;
+        g_network_fault_samples = 3U;
+        for (i = 0U; i < 3U; ++i)
+        {
+            g_hardware.now_ms += 10U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        CHECK(g_network_status.draining && g_network_status.stop_result == SYS_ERR_BUSY &&
+            g_network_stop_calls == 0U && g_network_frame_releases == 0U);
+        g_hardware.now_ms += 130000U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(g_network_status.lifecycle == APP_V3_HW_FAULT &&
+            g_network_status.draining && g_network_status.stop_result == SYS_ERR_TIMEOUT);
+        CHECK(g_network_stop_calls == 0U && g_network_status.recovery_attempts == 0U);
+        for (i = 0U; i < 12U; ++i)
+        {
+            Test_PollHardware(RUNTIME_TARGET_CAMERA);
+            g_hardware.now_ms += 10U;
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        }
+        CHECK(g_network_frame_releases == 1U && g_network_stop_calls == 0U);
+        CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
+        CHECK(g_network_stop_calls == 1U && netif_list == NULL && !g_network_status.draining);
+        return 0U;
+    }
+    if (scenario == 111U)
+    {
+        NetworkFrames_BeginStop();
+        NetworkFrames_Poll();
+    }
+    else
+        g_network_frame_ready = 1U;
+    if (scenario == 114U)
+        g_network_release_fail = 1U;
+    if (scenario == 113U)
+    {
+        AppMessage_t stale = {.type = APP_MESSAGE_RETURN_ACK,
+            .source = RUNTIME_TARGET_CAMERA, .command_id = 1U,
+            .stream_epoch = UINT32_MAX, .lease_id = UINT32_MAX};
+        //先处理真实 OFFER 并排队归还，暂不让 Camera 执行物理释放。
+        //按协议边界注入旧身份 ACK，不再依赖第几轮才会发送 OFFER。
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll();
+        CHECK(!NetworkFrames_Drained() && g_network_frame_releases == 0U);
+        owner = RUNTIME_TARGET_CAMERA;
+        CHECK(App_MessagesSend(APP_CHANNEL_CAMERA_TO_NETWORK, &stale) == SYS_OK);
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll();
+        CHECK(!NetworkFrames_Drained() && g_network_frame_releases == 0U);
+        CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
+    }
+    for (i = 0U; i < 12U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        owner = RUNTIME_TARGET_NETWORK;
+        if (scenario == 112U && i == 1U)
+            NetworkFrames_BeginStop();
+        NetworkFrames_Poll();
+    }
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(NetworkFrames_Drained());
+    CHECK(NetworkFrames_Retired() == (scenario == 111U || scenario == 112U));
+    if (scenario == 111U)
+        CHECK(g_network_frame_releases == 0U);
+    else if (scenario == 112U)
+        CHECK(g_network_frame_releases == 1U);
+    else
+    {
+        CHECK(g_network_frame_releases == 1U);
+        CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_ACQUIRED);
+        CHECK(frame.length == 20U && frame.data[0] == 0xffU && frame.data[19] == 0xd9U);
+        CHECK(!NetworkFrames_Drained());
+        if (scenario == 115U)
+        {
+            owner = RUNTIME_TARGET_USB;
+            source->release(source->context, lease);
+            CHECK(source->acquire(source->context, &frame, &i) == ETH_MJPEG_INVALID);
+            owner = RUNTIME_TARGET_NETWORK;
+            CHECK(!NetworkFrames_Drained());
+        }
+        source->release(source->context, lease + 1U);
+        CHECK(!NetworkFrames_Drained());
+        source->release(source->context, lease);
+        CHECK(NetworkFrames_Drained());
+    }
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
+    CHECK(g_hardware.usb_start_calls == 0U && g_hardware.mount_calls == 0U);
+    return 0U;
+}
+
+//填满真实 Network→Camera 队列，分别阻塞归还、终结确认或取消。
+static uint32_t Test_NetworkStopFrameBackpressure(const AppV3Context_t *context, uint32_t scenario)
+{
+    const EthMjpegSource_t *source;
+    EthMjpegFrame_t frame;
+    AppMessage_t filler = {.type = APP_MESSAGE_FRAME_CANCEL_REQUEST,
+        .source = RUNTIME_TARGET_NETWORK, .command_id = 1000U};
+    AppMessage_t message;
+    uint32_t lease, i, consumed;
+    const uint32_t released_before_stop = scenario == 138U ? 1U : 0U;
+    const uint32_t expected_releases = scenario == 139U ? 0U : 1U;
+
+    fixture_video.camera.format = CAMERA_PIXEL_FORMAT_JPEG;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    CHECK(CameraService_Request(1U, CAMERA_SERVICE_START, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_CAMERA) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    g_hardware.frame_ready = true;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_CAMERA, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+
+    g_network_link = 1U;
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_START, 0x100U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    g_hardware.now_ms += 10U;
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(g_network_status.flags == 7U);
+
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(NetworkFrames_Resume() == SYS_OK);
+    source = NetworkFrames_Source();
+    CHECK(source != NULL);
+    CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
+    NetworkFrames_Poll();
+    CHECK(!NetworkFrames_Drained());
+    g_network_frame_ready = scenario != 139U;
+    //Camera 分轮执行实际借用和 OFFER 入队。139 无帧，保持等待取消。
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(g_network_frame_ready == 0U);
+    if (scenario == 138U)
+    {
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll();
+        //先执行原帧归还，下一轮才提交 RETURN_ACK。
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    }
+    CHECK(g_network_frame_releases == released_before_stop);
+    owner = RUNTIME_TARGET_NETWORK;
+    for (i = 0U; i < 4U; ++i)
+    {
+        filler.command_id = 1000U + i;
+        CHECK(App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &filler) == SYS_OK);
+    }
+    CHECK(App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &filler) == SYS_ERR_NO_RESOURCE);
+
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    for (i = 0U; i < 2U; ++i)
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(g_network_status.draining && g_network_status.stop_result == SYS_ERR_BUSY);
+    CHECK(g_network_stop_calls == 0U && g_network_frame_releases == released_before_stop);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+    if (scenario == 154U)
+    {
+        NetworkFrameView_t view;
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(!NetworkFrames_Retired() && NetworkFrames_Resume() == SYS_ERR_INVALID_STATE);
+        CHECK(NetworkFrames_AcquireView(&view, &lease) == NETWORK_FRAME_UNAVAILABLE &&
+            view.data == NULL && lease == 0U);
+    }
+
+    //仅释放一个真实队列槽。相机尚未执行其余命令，Network 须只提交一次待办。
+    owner = RUNTIME_TARGET_CAMERA;
+    CHECK(App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &message) &&
+        message.command_id == 1000U && message.type == APP_MESSAGE_FRAME_CANCEL_REQUEST);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(App_MessagesSend(APP_CHANNEL_NETWORK_TO_CAMERA, &filler) == SYS_ERR_NO_RESOURCE);
+    CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
+    CHECK(NetworkFrames_Retired() == (scenario == 138U));
+    CHECK(g_network_stop_calls == (scenario == 138U ? 1U : 0U));
+
+    for (i = 0U; i < 12U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        g_hardware.now_ms += 10U;
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    }
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+    if (scenario == 154U)
+    {
+        NetworkFrameView_t view;
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(NetworkFrames_Retired() && NetworkFrames_Resume() == SYS_ERR_INVALID_STATE);
+        CHECK(NetworkFrames_AcquireView(&view, &lease) == NETWORK_FRAME_UNAVAILABLE &&
+            view.data == NULL && lease == 0U);
+    }
+    CHECK(g_network_stop_calls == 1U && !g_network_status.draining && netif_list == NULL);
+    CHECK(g_network_frame_releases == expected_releases);
+    CHECK(g_network_status.tcp_listen.used == 0U && g_network_status.tcp_pcb.used == 0U);
+    owner = RUNTIME_TARGET_CAMERA;
+    CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &message));
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(NetworkFrames_Retired() && !App_MessagesReceive(APP_CHANNEL_CAMERA_TO_NETWORK, &message));
+    owner = RUNTIME_TARGET_CONTROL;
+    return 0U;
+}
+
+//真实 Service/Mailbox/lwIP 生命周期，只有 MAC MMIO 被替代。
+static uint32_t Test_NetworkLifecycle(const AppV3Context_t *context, uint32_t scenario)
+{
+    uint32_t ticket, count, round;
+    uint32_t mode = scenario == 106U ? 1U : (scenario == 107U ? 0x100U : 0U);
+    CHECK(Test_StartBusiness(context) == 0U);
+    CHECK(AppV3Business_Subscribe(RUNTIME_TARGET_NETWORK, Test_StoreEvent, NULL, &ticket) == SYS_OK);
+    CHECK(!eth_execution_allowed());
+    g_network_link = 1U;
+    for (round = 0U; round < (scenario == 120U ? 100U : 3U); ++round)
+    {
+        business_event_count = 0U;
+        CHECK(NetworkService_Request(round * 4U + 1U, NETWORK_SERVICE_START, mode) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(eth_execution_allowed());
+        (void)AppV3_NetworkAdvance();
+        g_hardware.now_ms += 10U;
+        (void)AppV3_NetworkAdvance();
+        owner = RUNTIME_TARGET_CONTROL;
+        CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+        CHECK(business_events[business_event_count - 1U].result == SYS_OK);
+        CHECK(business_events[business_event_count - 1U].hardware.state == APP_V3_HW_ACTIVE);
+        CHECK(g_network_init_calls == 1U);
+        CHECK(business_events[business_event_count - 1U].hardware.first_fault == SYS_OK);
+        if (scenario == 108U && round == 0U)
+            g_network_stop_fail = 1U;
+        CHECK(NetworkService_Request(round * 4U + 2U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        owner = RUNTIME_TARGET_NETWORK;
+        (void)AppV3_NetworkAdvance();
+        owner = RUNTIME_TARGET_CONTROL;
+        CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+        if (g_network_stop_fail)
+        {
+            CHECK(business_events[business_event_count - 1U].result == SYS_ERR_IO);
+            CHECK(business_events[business_event_count - 1U].hardware.state == APP_V3_HW_FAULT);
+            g_network_stop_fail = 0U;
+            CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+            CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+            owner = RUNTIME_TARGET_NETWORK;
+            (void)AppV3_NetworkAdvance();
+            owner = RUNTIME_TARGET_CONTROL;
+            CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+        }
+        CHECK(business_events[business_event_count - 1U].result == SYS_OK);
+        CHECK(business_events[business_event_count - 1U].hardware.state == APP_V3_HW_READY);
+        CHECK(lwip_stats.memp[MEMP_UDP_PCB]->used == 0U);
+        CHECK(lwip_stats.memp[MEMP_TCP_PCB]->used == 0U);
+        CHECK(lwip_stats.memp[MEMP_TCP_PCB_LISTEN]->used == 0U);
+        CHECK(lwip_stats.memp[MEMP_TCP_SEG]->used == 0U);
+        CHECK(lwip_stats.memp[MEMP_PBUF_POOL]->used == 0U);
+        CHECK(netif_list == NULL);
+    }
+    CHECK(NetworkService_Request(500U, NETWORK_SERVICE_RESTART, mode) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    owner = RUNTIME_TARGET_NETWORK;
+    (void)AppV3_NetworkAdvance();
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    CHECK(business_events[business_event_count - 1U].hardware.state == APP_V3_HW_ACTIVE);
+    CHECK(NetworkService_Request(501U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    owner = RUNTIME_TARGET_NETWORK;
+    (void)AppV3_NetworkAdvance();
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(AppV3Business_Drain(&count) == SYS_OK && count == 1U);
+    CHECK(business_events[business_event_count - 1U].hardware.state == APP_V3_HW_READY);
+    CHECK(AppV3Business_Unsubscribe(ticket) == SYS_OK);
+    return 0U;
+}
+
+static void Test_NetworkTick(uint32_t ms)
+{
+    g_hardware.now_ms += ms;
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+}
+
+static uint32_t Test_NetworkFault(const AppV3Context_t *context, uint32_t scenario)
+{
+    uint32_t i, samples;
+    uint32_t mode = scenario == 133U ? 0x101U : 0U;
+    ip4_addr_t peer;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    g_network_link = g_network_dhcp_server = 1U;
+    CHECK(NetworkService_Request(1U, NETWORK_SERVICE_START, mode) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    for (i = 0U; i < 120U && g_network_status.flags != 7U; ++i)
+        Test_NetworkTick(100U);
+    CHECK(g_network_status.flags == 7U);
+
+    if (scenario == 129U)
+    {
+        g_network_fault_result = ETH_MDIO;
+        g_network_fault_samples = 1U;
+        Test_NetworkTick(10U);
+        samples = g_network_samples;
+        for (i = 0U; i < 4U; ++i)
+            Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(g_network_samples == samples && g_network_status.mdio_streak == 1U &&
+            g_network_status.flags == 7U && g_network_stop_calls == 0U);
+        Test_NetworkTick(10U);
+        CHECK(g_network_status.mdio_streak == 0U && g_network_status.first_fault == SYS_OK);
+        g_network_link = 0U;
+        Test_NetworkTick(10U);
+        CHECK((g_network_status.flags & 5U) == 0U &&
+            g_network_status.lifecycle == APP_V3_HW_ACTIVE && g_network_status.first_fault == SYS_OK);
+        g_network_link = 1U;
+        Test_NetworkTick(10U);
+        CHECK(g_network_status.flags == 7U && g_network_start_calls == 2U &&
+            g_network_status.recovery_attempts == 0U);
+        return 0U;
+    }
+    if (scenario != 133U)
+    {
+        IP4_ADDR(&peer, 192, 168, 50, 1);
+        CHECK(NetworkService_Request(2U, NETWORK_SERVICE_CONNECT, peer.addr) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+        CHECK(g_network_status.tcp_pcb.used == 1U && g_network_status.udp_pcb.used == 1U);
+    }
+    g_network_stop_fail = scenario == 132U;
+    g_network_fault_result = scenario == 132U ? ETH_IO : ETH_MDIO;
+    g_network_fault_samples = 3U;
+    for (i = 0U; i < 3U; ++i)
+        Test_NetworkTick(10U);
+    CHECK(g_network_status.lifecycle == APP_V3_HW_FAULT &&
+        g_network_status.first_fault == SYS_ERR_IO && g_network_status.tcp_listen.used == 0U &&
+        g_network_status.udp_pcb.used == 0U && g_network_status.tcp_pcb.used == 0U);
+    CHECK(g_network_stop_calls == 1U && g_network_start_calls == 1U);
+    if (scenario == 132U)
+    {
+        CHECK(g_network_status.draining && g_network_status.stop_result == SYS_ERR_IO);
+        for (i = 0U; i < 20U; ++i)
+            Test_NetworkTick(1000U);
+        CHECK(g_network_stop_calls == 1U && g_network_start_calls == 1U &&
+            g_network_status.recovery_attempts == 0U);
+        CHECK(NetworkService_Request(3U, NETWORK_SERVICE_START, 0U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_FAULT, SYS_ERR_INVALID_STATE));
+        g_network_stop_fail = g_network_fault_samples = 0U;
+        CHECK(NetworkService_Request(4U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 4U, APP_V3_HW_READY, SYS_OK));
+        CHECK(g_network_stop_calls == 2U && !g_network_status.draining && netif_list == NULL);
+        return 0U;
+    }
+    CHECK(netif_list == NULL && !g_network_status.draining && g_network_status.stop_result == SYS_OK);
+    if (scenario == 135U)
+    {
+        CHECK(g_network_status.recovering);
+        CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
+        Test_NetworkTick(1000U);
+        CHECK(g_network_status.recovery_attempts == 0U && g_network_start_calls == 1U &&
+            netif_list == NULL && !g_network_status.recovering);
+        return 0U;
+    }
+    if (scenario == 133U)
+        g_network_dhcp_server = 0U;
+    Test_NetworkTick(490U);
+    CHECK(g_network_start_calls == 1U);
+    for (i = 0U; i < 315U && g_network_status.recovery_successes == 0U; ++i)
+        Test_NetworkTick(100U);
+    CHECK(g_network_status.recovery_attempts == 1U);
+    if (scenario == 133U)
+    {
+        CHECK(g_network_status.lifecycle == APP_V3_HW_FAULT && netif_list == NULL &&
+            g_network_status.recovery_successes == 0U && g_network_status.udp_pcb.used == 0U);
+        return 0U;
+    }
+    CHECK(g_network_status.recovery_successes == 1U && g_network_status.flags == 7U &&
+        g_network_status.lifecycle == APP_V3_HW_ACTIVE && g_network_start_calls == 2U);
+    g_network_fault_samples = 3U;
+    for (i = 0U; i < 10U; ++i)
+        Test_NetworkTick(100U);
+    CHECK(g_network_status.lifecycle == APP_V3_HW_FAULT && !g_network_status.recovering &&
+        g_network_status.recovery_attempts == 1U && g_network_start_calls == 2U && netif_list == NULL);
+    CHECK(NetworkService_Request(3U, NETWORK_SERVICE_RESTART, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.first_fault == SYS_OK &&
+        g_network_start_calls == 3U);
+    return 0U;
+}
+
+
+//用真实邮箱验证类型化配置、旧接口和恢复事务保持各自的值。
+static NetworkServiceConfig_t Test_NetworkConfig(uint8_t mode, uint8_t address)
+{
+    NetworkServiceConfig_t config = {
+        .version = NETWORK_SERVICE_CONFIG_VERSION, .size = NETWORK_SERVICE_CONFIG_BYTES,
+        .service_mode = mode, .address_mode = address
+    };
+    return config;
+}
+
+static uint32_t Test_NetworkTypedStart(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t config = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_STATIC);
+
+    CHECK(Test_HardwareBoot(context) == 0U);
+    g_network_link = 1U;
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, config) == SYS_OK);
+    //写回调用者栈对象，再让 Network 从真实队列取原命令。
+    config.service_mode = NETWORK_SERVICE_MODE_ECHO;
+    config.address_mode = ETH_ADDRESS_DHCP;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_QUERY, config) == SYS_ERR_INVALID_ARG);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 0U);
+    CHECK(g_network_status.address.state == ETH_DHCP_DISABLED && g_network_discover == 0U);
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_READY, SYS_OK));
+    CHECK(netif_list == NULL && g_network_stop_calls == 1U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkTypedInvalid(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t valid = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_STATIC);
+    NetworkServiceConfig_t bad = valid;
+    NetworkServiceConfig_t video = Test_NetworkConfig(NETWORK_SERVICE_MODE_UDP_VIDEO, ETH_ADDRESS_STATIC);
+    uint32_t consumed;
+
+    CHECK(Test_HardwareBoot(context) == 0U);
+    g_network_link = 1U;
+    video.peer_ipv4 = UINT32_C(0xC0A83301);
+    video.peer_port = 5006U;
+    video.profile = NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1;
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, video) == SYS_ERR_INVALID_ARG);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(g_network_start_calls == 0U && g_network_status.udp_pcb.used == 0U && netif_list == NULL);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, valid) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 0U);
+    bad.version = 0U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.size = NETWORK_SERVICE_CONFIG_BYTES - 1U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.address_mode = 3U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.service_mode = 3U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.reserved[4] = 1U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = valid;
+    bad.peer_port = 1U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    bad = video;
+    bad.peer_port = 0U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, bad) == SYS_ERR_INVALID_ARG);
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, video) == SYS_ERR_INVALID_ARG);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+    CHECK(NetworkService_Request(2U, NETWORK_SERVICE_RESTART, 0x200U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_ERR_INVALID_ARG));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && !g_network_status.draining &&
+        g_network_start_calls == 1U && g_network_stop_calls == 0U && g_network_status.udp_pcb.used == 0U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkTypedBackpressure(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t http = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_STATIC);
+    NetworkServiceConfig_t echo = Test_NetworkConfig(NETWORK_SERVICE_MODE_ECHO, ETH_ADDRESS_STATIC);
+    AppV3ServiceEvent_t event;
+    uint32_t i, consumed;
+
+    CHECK(Test_HardwareBoot(context) == 0U);
+    for (i = 1U; i <= 4U; ++i)
+        CHECK(UsbService_Request(i, USB_SERVICE_QUERY, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_USB) == SYS_OK);
+    g_network_link = 1U;
+
+    owner = RUNTIME_TARGET_IPC;
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, http) == SYS_OK);
+    owner = RUNTIME_TARGET_CONTROL;
+    //同一命令编号由不同 requester 独立使用。旧接口与类型化接口共用四槽。
+    for (i = 1U; i <= 3U; ++i)
+        CHECK(NetworkService_Request(i, NETWORK_SERVICE_QUERY, 0U) == SYS_OK);
+    owner = RUNTIME_TARGET_CAMERA;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, echo) == SYS_ERR_BUSY);
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    owner = RUNTIME_TARGET_IPC;
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 1U, &event) == SYS_ERR_BUSY);
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, echo) == SYS_ERR_BUSY);
+    owner = RUNTIME_TARGET_CAMERA;
+    //释放命令槽后原请求者可重投，第一次入队失败不得留下结果预留。
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, echo) == SYS_OK);
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 4U);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 1U);
+    owner = RUNTIME_TARGET_IPC;
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 1U, &event) == SYS_OK &&
+        event.requester == RUNTIME_TARGET_IPC && event.command_id == 1U &&
+        event.hardware.state == APP_V3_HW_ACTIVE && event.result == SYS_OK);
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 1U, &event) == SYS_ERR_NOT_FOUND);
+    owner = RUNTIME_TARGET_CONTROL;
+    for (i = 1U; i <= 3U; ++i)
+    {
+        if (i != 1U)
+            CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+        Test_NetworkTick(10U);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, i, APP_V3_HW_ACTIVE, SYS_OK));
+    }
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 0U);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 1U);
+    owner = RUNTIME_TARGET_CAMERA;
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 2U, &event) == SYS_OK &&
+        event.requester == RUNTIME_TARGET_CAMERA && event.command_id == 2U &&
+        event.hardware.state == APP_V3_HW_ACTIVE && event.result == SYS_OK);
+    CHECK(AppV3Business_TakeResult(RUNTIME_TARGET_NETWORK, 2U, &event) == SYS_ERR_NOT_FOUND);
+    owner = RUNTIME_TARGET_CONTROL;
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 1U &&
+        g_network_start_calls == 2U && g_network_stop_calls == 1U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkTypedRestart(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t config = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_STATIC);
+    const EthMjpegSource_t *source;
+    EthMjpegFrame_t frame;
+    uint32_t lease, consumed, i;
+
+    fixture_video.camera.format = CAMERA_PIXEL_FORMAT_JPEG;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    CHECK(CameraService_Request(1U, CAMERA_SERVICE_START, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_CAMERA) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    g_hardware.frame_ready = true;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_CAMERA, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    g_network_link = 1U;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_START, config) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(NetworkFrames_Resume() == SYS_OK);
+    source = NetworkFrames_Source();
+    CHECK(source != NULL && source->acquire(source->context, &frame, &lease) == ETH_MJPEG_UNAVAILABLE);
+    NetworkFrames_Poll();
+    g_network_frame_ready = 1U;
+    for (i = 0U; i < 8U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll();
+    }
+    //模拟已有消费者借用，RESTART 不得跳过旧缓冲区的退休。
+    CHECK(source->acquire(source->context, &frame, &lease) == ETH_MJPEG_ACQUIRED);
+    owner = RUNTIME_TARGET_CONTROL;
+
+    config.service_mode = NETWORK_SERVICE_MODE_ECHO;
+    CHECK(NetworkService_RequestConfig(3U, NETWORK_SERVICE_RESTART, config) == SYS_OK);
+    config.service_mode = NETWORK_SERVICE_MODE_HTTP;
+    CHECK(NetworkService_RequestConfig(4U, NETWORK_SERVICE_RESTART, config) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_ERR_BUSY);
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.draining && g_network_stop_calls == 0U &&
+        g_network_status.stop_result == SYS_ERR_BUSY);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+    owner = RUNTIME_TARGET_NETWORK;
+    source->release(source->context, lease);
+    owner = RUNTIME_TARGET_CONTROL;
+    Test_NetworkTick(10U);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 1U &&
+        g_network_stop_calls == 1U && g_network_start_calls == 2U);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 4U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 0U &&
+        g_network_stop_calls == 2U && g_network_start_calls == 3U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkTypedRecovery(const AppV3Context_t *context, uint32_t scenario)
+{
+    NetworkServiceConfig_t config = Test_NetworkConfig(NETWORK_SERVICE_MODE_HTTP, ETH_ADDRESS_DHCP);
+    uint32_t i, acks;
+
+    CHECK(Test_HardwareBoot(context) == 0U);
+    g_network_link = g_network_dhcp_server = 1U;
+    CHECK(NetworkService_RequestConfig(1U, NETWORK_SERVICE_START, config) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    for (i = 0U; i < 120U && g_network_status.flags != 7U; ++i)
+        Test_NetworkTick(100U);
+    CHECK(g_network_status.flags == 7U && g_network_status.address.lease_valid);
+    acks = g_network_ack;
+    CHECK(acks != 0U);
+
+    g_network_fault_result = ETH_MDIO;
+    g_network_fault_samples = 3U;
+    for (i = 0U; i < 3U; ++i)
+        Test_NetworkTick(10U);
+    CHECK(g_network_status.recovering && g_network_status.lifecycle == APP_V3_HW_FAULT &&
+        netif_list == NULL && g_network_start_calls == 1U && g_network_stop_calls == 1U);
+    if (scenario == 146U)
+    {
+        CHECK(NetworkService_Request(2U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_READY, SYS_OK));
+        Test_NetworkTick(1000U);
+        CHECK(!g_network_status.recovering && g_network_status.recovery_attempts == 0U &&
+            g_network_start_calls == 1U && netif_list == NULL && g_network_ack == acks);
+        return 0U;
+    }
+
+    //新 RESTART 等待邮箱调度，冷却后恢复只能使用此前的 HTTP + DHCP 快照。
+    config.service_mode = NETWORK_SERVICE_MODE_ECHO;
+    config.address_mode = ETH_ADDRESS_STATIC;
+    CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_RESTART, config) == SYS_OK);
+    Test_NetworkTick(490U);
+    CHECK(g_network_status.recovering && g_network_start_calls == 1U);
+    for (i = 0U; i < 120U && g_network_status.recovery_successes == 0U; ++i)
+        Test_NetworkTick(100U);
+    CHECK(g_network_status.recovery_attempts == 1U && g_network_status.recovery_successes == 1U &&
+        g_network_status.flags == 7U && g_network_status.address.lease_valid &&
+        g_network_status.udp_pcb.used == 1U && g_network_ack > acks);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.flags == 7U && g_network_status.address.state == ETH_DHCP_DISABLED &&
+        !g_network_status.address.lease_valid && g_network_status.udp_pcb.used == 1U &&
+        g_network_start_calls == 3U && g_network_stop_calls == 2U);
+    return 0U;
+}
+
+
+//只替代 Camera DMA 出帧；命令队列、交接和 NetworkFrameView 都执行生产代码。
+static uint32_t Test_NetworkViewBoot(const AppV3Context_t *context, bool start_http)
+{
+    fixture_video.camera.format = CAMERA_PIXEL_FORMAT_JPEG;
+    CHECK(Test_HardwareBoot(context) == 0U);
+    CHECK(CameraService_Request(1U, CAMERA_SERVICE_START, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_CAMERA) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    g_hardware.frame_ready = true;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_CAMERA, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    if (start_http)
+    {
+        g_network_link = 1U;
+        CHECK(NetworkService_Request(2U, NETWORK_SERVICE_START, 0x100U) == SYS_OK);
+        CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+        CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+        Test_NetworkTick(10U);
+        CHECK(g_network_status.flags == 7U);
+    }
+    owner = RUNTIME_TARGET_NETWORK;
+    return 0U;
+}
+
+static void Test_NetworkViewPump(void)
+{
+    uint32_t i;
+    for (i = 0U; i < 8U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Poll();
+    }
+}
+
+static uint32_t Test_NetworkViewProduce(uint32_t offer_ms)
+{
+    NetworkFrameView_t view;
+    uint32_t token, releases = g_network_frame_releases;
+
+    g_hardware.now_ms = offer_ms;
+    CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_UNAVAILABLE &&
+        view.data == NULL && token == 0U);
+    NetworkFrames_Poll();
+    CHECK(!NetworkFrames_Drained());
+    g_network_frame_ready = 1U;
+    //Camera 获取帧时采样 Offer 时间。发布和复制均由后续轮次执行。
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    CHECK(g_network_frame_ready == 0U && g_network_frame_releases == releases);
+    g_hardware.now_ms += 37U;
+    Test_NetworkViewPump();
+    CHECK(NetworkFrames_Drained() && g_network_frame_releases == releases + 1U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkViewSource(const AppV3Context_t *context)
+{
+    const EthMjpegSource_t *source;
+    EthMjpegFrame_t frame;
+    AppMessage_t message;
+    uint32_t token;
+
+    CHECK(Test_HardwareBoot(context) == 0U);
+    CHECK(NetworkFrames_Source() == NULL);
+    owner = RUNTIME_TARGET_NETWORK;
+    source = NetworkFrames_Source();
+    CHECK(source != NULL && NetworkFrames_Source() == source && NetworkFrames_Retired());
+    CHECK(NetworkFrames_Resume() == SYS_ERR_INVALID_STATE);
+    CHECK(source->acquire(source->context, &frame, &token) == ETH_MJPEG_UNAVAILABLE &&
+        frame.data == NULL && token == 0U);
+    CHECK(NetworkFrames_Begin() == SYS_OK && !NetworkFrames_Retired());
+    CHECK(NetworkFrames_Source() == source);
+    CHECK(source->acquire(source->context, &frame, &token) == ETH_MJPEG_UNAVAILABLE);
+    NetworkFrames_Poll();
+    owner = RUNTIME_TARGET_CAMERA;
+    CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &message));
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(NetworkFrames_Resume() == SYS_OK);
+    CHECK(NetworkFrames_Source() == source && NetworkFrames_Resume() == SYS_ERR_INVALID_STATE);
+    NetworkFrames_BeginStop();
+    CHECK(NetworkFrames_Source() == source && NetworkFrames_Retired());
+    return 0U;
+}
+
+static uint32_t Test_NetworkViewPublish(const AppV3Context_t *context, uint32_t scenario)
+{
+    NetworkFrameView_t view;
+    uint32_t token;
+    uint32_t offer_ms = scenario == 149U ? UINT32_MAX - 16U : 77U;
+
+    CHECK(Test_NetworkViewBoot(context, false) == 0U);
+    CHECK(NetworkFrames_Begin() == SYS_OK && NetworkFrames_Resume() == SYS_OK);
+    CHECK(Test_NetworkViewProduce(offer_ms) == 0U);
+    CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_ACQUIRED);
+    CHECK(view.data == (const uint8_t *)0x24020000U && view.length == 20U && token != 0U);
+    CHECK(view.data[0] == 0xffU && view.data[1] == 0xd8U &&
+        view.data[18] == 0xffU && view.data[19] == 0xd9U);
+    CHECK(view.crc32 == UINT32_C(0x9C20A247) && g_network_frame_releases == 1U);
+    if (scenario == 149U)
+    {
+        CHECK(view.offer_ms == offer_ms && view.offer_ms != g_hardware.now_ms);
+        CHECK(NetworkFrames_ReleaseView(token) == SYS_OK);
+        CHECK(Test_NetworkViewProduce(0U) == 0U);
+        CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_ACQUIRED);
+        CHECK(view.offer_ms == 0U && g_hardware.now_ms == 37U);
+    }
+    CHECK(NetworkFrames_ReleaseView(token) == SYS_OK);
+    NetworkFrames_BeginStop();
+    CHECK(NetworkFrames_Retired());
+    return 0U;
+}
+
+static uint32_t Test_NetworkViewWithdraw(const AppV3Context_t *context, uint32_t scenario)
+{
+    NetworkFrameView_t view;
+    uint32_t token;
+
+    CHECK(Test_NetworkViewBoot(context, false) == 0U);
+    CHECK(NetworkFrames_Begin() == SYS_OK && NetworkFrames_Resume() == SYS_OK);
+
+    if (scenario == 150U)
+    {
+        CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_UNAVAILABLE);
+        NetworkFrames_Poll();
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_Pause();
+        CHECK(NetworkFrames_Resume() == SYS_ERR_BUSY);
+        NetworkFrames_Poll();
+        Test_NetworkViewPump();
+        CHECK(NetworkFrames_Drained() && !NetworkFrames_Retired() && g_network_frame_releases == 0U);
+        CHECK(NetworkFrames_Resume() == SYS_OK);
+    }
+
+    CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_UNAVAILABLE);
+    NetworkFrames_Poll();
+    g_network_frame_ready = 1U;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(g_network_frame_ready == 0U && g_network_frame_releases == 0U);
+    if (scenario == 150U)
+    {
+        //相机已提交 OFFER 后关闭准入。旧事务未归还前，Source 也不能重新打开会话。
+        NetworkFrames_Pause();
+        CHECK(NetworkFrames_Source() != NULL && NetworkFrames_Resume() == SYS_ERR_BUSY);
+    }
+    else
+    {
+        //已排队的 OFFER 在 2000 ms 边界同样失效，不能发布给同一个或下一个客户端。
+        g_hardware.now_ms += 2000U;
+    }
+    NetworkFrames_Poll();
+    Test_NetworkViewPump();
+    CHECK(NetworkFrames_Drained() && g_network_frame_releases == 1U);
+    if (scenario == 151U)
+        NetworkFrames_Pause();
+    CHECK(NetworkFrames_Resume() == SYS_OK);
+    CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_UNAVAILABLE &&
+        view.data == NULL && token == 0U);
+    CHECK(Test_NetworkViewProduce(7111U) == 0U);
+    CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_ACQUIRED && view.offer_ms == 7111U);
+    CHECK(NetworkFrames_ReleaseView(token) == SYS_OK);
+    NetworkFrames_BeginStop();
+    CHECK(NetworkFrames_Retired() && g_network_frame_releases == 2U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkViewPins(const AppV3Context_t *context, uint32_t scenario)
+{
+    const EthMjpegSource_t *source;
+    NetworkFrameView_t first, second;
+    EthMjpegFrame_t frame;
+    uint32_t token, next;
+
+    CHECK(Test_NetworkViewBoot(context, false) == 0U);
+    CHECK(NetworkFrames_Begin() == SYS_OK && NetworkFrames_Resume() == SYS_OK);
+    source = NetworkFrames_Source();
+    CHECK(source != NULL && Test_NetworkViewProduce(123U) == 0U);
+    CHECK(NetworkFrames_AcquireView(&first, &token) == NETWORK_FRAME_ACQUIRED);
+    CHECK(source->acquire(source->context, &frame, &next) == ETH_MJPEG_UNAVAILABLE &&
+        frame.data == NULL && next == 0U);
+    source->release(source->context, token + 1U);
+    CHECK(!NetworkFrames_Drained());
+    if (scenario == 153U)
+    {
+        CHECK(NetworkFrames_ReleaseView(0U) == SYS_ERR_INVALID_ARG);
+        owner = RUNTIME_TARGET_USB;
+        CHECK(NetworkFrames_ReleaseView(token) == SYS_ERR_INVALID_STATE);
+        CHECK(NetworkFrames_AcquireView(&second, &next) == NETWORK_FRAME_INVALID &&
+            second.data == NULL && next == 0U);
+        owner = RUNTIME_TARGET_NETWORK;
+        CHECK(!NetworkFrames_Drained());
+    }
+    CHECK(NetworkFrames_ReleaseView(token) == SYS_OK);
+    CHECK(NetworkFrames_ReleaseView(token) == SYS_ERR_INVALID_STATE);
+    CHECK(Test_NetworkViewProduce(456U) == 0U);
+    CHECK(source->acquire(source->context, &frame, &next) == ETH_MJPEG_ACQUIRED && next == token + 1U);
+    CHECK(frame.data == first.data && frame.length == first.length && frame.crc32 == first.crc32);
+    CHECK(NetworkFrames_AcquireView(&second, &token) == NETWORK_FRAME_UNAVAILABLE &&
+        second.data == NULL && token == 0U);
+    CHECK(NetworkFrames_ReleaseView(next - 1U) == SYS_ERR_INVALID_ARG && !NetworkFrames_Drained());
+    source->release(source->context, next);
+    CHECK(NetworkFrames_Drained() && NetworkFrames_ReleaseView(next) == SYS_ERR_INVALID_STATE);
+    NetworkFrames_BeginStop();
+    CHECK(NetworkFrames_Retired());
+    return 0U;
+}
+
+static uint32_t Test_NetworkViewStopPin(const AppV3Context_t *context)
+{
+    NetworkFrameView_t view, unavailable;
+    uint32_t token, other, consumed;
+
+    CHECK(Test_NetworkViewBoot(context, true) == 0U);
+    CHECK(NetworkFrames_Resume() == SYS_OK && Test_NetworkViewProduce(901U) == 0U);
+    CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_ACQUIRED);
+    NetworkFrames_Pause();
+    CHECK(NetworkFrames_Resume() == SYS_ERR_BUSY);
+    CHECK(view.data[0] == 0xffU && view.length == 20U && view.offer_ms == 901U);
+    owner = RUNTIME_TARGET_CONTROL;
+    CHECK(NetworkService_Request(3U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    CHECK(g_network_status.draining && g_network_status.stop_result == SYS_ERR_BUSY &&
+        g_network_stop_calls == 0U);
+    CHECK(AppV3Business_Drain(&consumed) == SYS_OK && consumed == 0U);
+
+    owner = RUNTIME_TARGET_NETWORK;
+    CHECK(!NetworkFrames_Retired() && NetworkFrames_Begin() == SYS_ERR_INVALID_STATE);
+    CHECK(NetworkFrames_AcquireView(&unavailable, &other) == NETWORK_FRAME_UNAVAILABLE &&
+        unavailable.data == NULL && other == 0U);
+    CHECK(view.data[19] == 0xd9U && view.offer_ms == 901U);
+    CHECK(NetworkFrames_ReleaseView(token + 1U) == SYS_ERR_INVALID_ARG && !NetworkFrames_Retired());
+    CHECK(NetworkFrames_ReleaseView(token) == SYS_OK && NetworkFrames_Retired());
+    Test_NetworkTick(10U);
+    CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_READY, SYS_OK));
+    CHECK(netif_list == NULL && g_network_stop_calls == 1U && g_network_frame_releases == 1U);
+    return 0U;
+}
+
+static uint32_t Test_NetworkViewCycles(const AppV3Context_t *context, uint32_t scenario)
+{
+    NetworkFrameView_t view;
+    AppMessage_t message;
+    uint32_t round, token, last = 0U;
+    const uint32_t rounds = scenario == 158U ? 3U : (scenario == 156U ? 2U : 1U);
+
+    CHECK(Test_NetworkViewBoot(context, false) == 0U);
+    for (round = 0U; round < rounds; ++round)
+    {
+        uint32_t offer = 200U + round * 1000U;
+        CHECK(NetworkFrames_Retired() && NetworkFrames_Begin() == SYS_OK);
+        CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_UNAVAILABLE && view.data == NULL);
+        CHECK(NetworkFrames_Resume() == SYS_OK);
+        CHECK(Test_NetworkViewProduce(offer) == 0U);
+        if (scenario == 158U)
+        {
+            //完成复制但尚未私有借用，Pause 必须丢弃旧的 ready 帧。
+            NetworkFrames_Pause();
+            CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_UNAVAILABLE && !NetworkFrames_Retired());
+            CHECK(NetworkFrames_Resume() == SYS_OK);
+            offer += 500U;
+            CHECK(Test_NetworkViewProduce(offer) == 0U);
+        }
+        CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_ACQUIRED && view.offer_ms == offer);
+        CHECK(token > last);
+        if (scenario == 157U)
+            CHECK(token == UINT32_MAX);
+        else
+            CHECK(token == last + 1U);
+        last = token;
+        if (scenario == 158U)
+        {
+            NetworkFrames_Pause();
+            CHECK(NetworkFrames_Resume() == SYS_ERR_BUSY);
+        }
+        CHECK(NetworkFrames_ReleaseView(token) == SYS_OK);
+        NetworkFrames_BeginStop();
+        CHECK(NetworkFrames_Retired() && NetworkFrames_Source() != NULL);
+    }
+
+    if (scenario == 157U)
+    {
+        CHECK(NetworkFrames_Begin() == SYS_OK && NetworkFrames_Resume() == SYS_OK);
+        CHECK(NetworkFrames_AcquireView(&view, &token) == NETWORK_FRAME_INVALID &&
+            view.data == NULL && token == 0U && NetworkFrames_Drained());
+        CHECK(NetworkFrames_ReleaseView(UINT32_MAX) == SYS_ERR_INVALID_STATE);
+        NetworkFrames_Poll();
+        owner = RUNTIME_TARGET_CAMERA;
+        CHECK(!App_MessagesReceive(APP_CHANNEL_NETWORK_TO_CAMERA, &message));
+        owner = RUNTIME_TARGET_NETWORK;
+        NetworkFrames_BeginStop();
+        CHECK(NetworkFrames_Retired());
+    }
+    CHECK(g_network_frame_releases == rounds * (scenario == 158U ? 2U : 1U));
+    return 0U;
+}
+
+
+extern uint32_t g_video_test_capture, g_video_test_arp, g_video_test_arp_requests;
+extern uint32_t g_video_test_packets, g_video_test_frame_bytes, g_video_test_id, g_video_test_errors;
+extern uint32_t g_video_test_busy, g_video_test_busy_seen;
+void Test_VideoExpect(uint32_t bytes, uint32_t offer_ms, uint32_t crc);
+extern uint32_t g_video_test_echo_packets;
+void Test_DhcpEchoInject(void);
+
+volatile uint32_t g_udp_video_assertions;
+volatile uint32_t g_udp_video_metrics[10];
+#define VIDEO_CHECK(condition) do { ++g_udp_video_assertions; CHECK(condition); } while (0)
+
+//每轮先推进真实 CameraService，再由 NetworkTask 执行生产 UDP Video。
+static uint32_t Test_VideoStep(void)
+{
+    uint32_t before = g_video_test_packets;
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(g_video_test_packets - before <= 2U);
+    VIDEO_CHECK(g_video_test_errors == 0U);
+    return 0U;
+}
+
+static uint32_t Test_VideoStart(const AppV3Context_t *context, uint8_t address, bool arp)
+{
+    NetworkServiceConfig_t config = Test_NetworkConfig(NETWORK_SERVICE_MODE_UDP_VIDEO, address);
+    VIDEO_CHECK(Test_NetworkViewBoot(context, false) == 0U);
+    g_network_link = 1U;
+    g_network_dhcp_server = address == ETH_ADDRESS_DHCP;
+    g_video_test_capture = 1U;
+    g_video_test_arp = arp;
+    config.peer_ipv4 = UINT32_C(0xC0A83201);
+    config.peer_port = 5006U;
+    config.profile = NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1;
+    owner = RUNTIME_TARGET_CONTROL;
+    VIDEO_CHECK(NetworkService_RequestConfig(2U, NETWORK_SERVICE_START, config) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 2U, APP_V3_HW_ACTIVE, SYS_OK));
+    return 0U;
+}
+
+static uint32_t Test_VideoReady(void)
+{
+    uint32_t i;
+    for (i = 0U; i < 120U && (g_network_status.flags & NETWORK_SERVICE_UDP_VIDEO_READY) == 0U; ++i)
+    {
+        Test_PollHardware(RUNTIME_TARGET_CAMERA);
+        Test_NetworkTick(100U);
+    }
+    VIDEO_CHECK(g_network_status.flags == (3U | NETWORK_SERVICE_UDP_VIDEO_READY) &&
+        g_network_status.tcp_listen.used == 0U && g_network_status.tcp_pcb.used == 0U);
+    return 0U;
+}
+
+static uint32_t Test_VideoOffer(uint32_t length, uint32_t crc)
+{
+    uint32_t i, camera_tick = 0U;
+    g_network_frame_bytes = length;
+    g_network_frame_ready = 1U;
+    for (i = 0U; i < 12U && g_network_frame_ready != 0U; ++i)
+    {
+        camera_tick = g_hardware.now_ms;
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    }
+    VIDEO_CHECK(g_network_frame_ready == 0U);
+    //上一轮只取得原始相机帧。后续 OFFER、复制和发送使用更晚的 Network 时间。
+    Test_VideoExpect(length, camera_tick, crc);
+    return 0U;
+}
+
+static uint32_t Test_VideoUntilPackets(uint32_t goal)
+{
+    uint32_t i;
+    for (i = 0U; i < 32U && g_video_test_packets < goal; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_video_test_packets == goal);
+    return 0U;
+}
+
+static uint32_t Test_VideoFrame(uint32_t length, uint32_t crc)
+{
+    uint32_t pieces = (length + 1363U) / 1364U;
+    uint32_t previous = g_video_test_packets;
+    uint32_t frames = g_network_status.udp_video.frames_sent;
+
+    VIDEO_CHECK(Test_VideoOffer(length, crc) == 0U);
+    VIDEO_CHECK(Test_VideoUntilPackets(previous + pieces) == 0U);
+    VIDEO_CHECK(g_video_test_frame_bytes == length);
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_network_status.udp_video.frames_sent == frames + 1U &&
+        g_network_status.udp_video.datagrams_sent == g_video_test_packets &&
+        !g_network_status.udp_video.frame_pinned);
+    return 0U;
+}
+
+static uint32_t Test_VideoStop(uint32_t id)
+{
+    uint32_t before = g_video_test_packets;
+    uint32_t i;
+    VIDEO_CHECK(NetworkService_Request(id, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    for (i = 0U; i < 8U; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, id, APP_V3_HW_READY, SYS_OK));
+    VIDEO_CHECK(netif_list == NULL && g_network_status.udp_pcb.used == 0U &&
+        g_network_status.pbuf.used == 0U && g_network_status.heap.used == 0U &&
+        g_video_test_packets == before && !g_network_status.udp_video.frame_pinned);
+    owner = RUNTIME_TARGET_NETWORK;
+    VIDEO_CHECK(NetworkFrames_Retired());
+    owner = RUNTIME_TARGET_CONTROL;
+    return 0U;
+}
+
+static uint32_t Test_VideoWire(const AppV3Context_t *context, uint32_t scenario)
+{
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U);
+    VIDEO_CHECK(Test_VideoReady() == 0U && g_network_status.udp_pcb.used == 1U);
+    if (scenario == 159U)
+    {
+        VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+        VIDEO_CHECK(Test_VideoFrame(1364U, UINT32_C(0x47c18051)) == 0U);
+        VIDEO_CHECK(Test_VideoFrame(1365U, UINT32_C(0x26177e8d)) == 0U);
+        VIDEO_CHECK(Test_VideoFrame(4097U, UINT32_C(0x0244cdbd)) == 0U);
+        VIDEO_CHECK(g_video_test_packets == 8U && g_network_frame_releases == 4U);
+        VIDEO_CHECK(g_network_status.udp_video.bytes_sent == 6846U + 8U * 28U);
+    }
+    else if (scenario == 160U)
+    {
+        VIDEO_CHECK(Test_VideoFrame(61440U, UINT32_C(0x94d06a12)) == 0U);
+        VIDEO_CHECK(g_video_test_packets == 46U && g_network_frame_releases == 1U &&
+            g_network_status.udp_video.bytes_sent == 61440U + 46U * 28U);
+    }
+    else
+    {
+        VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U &&
+            g_video_test_id == UINT32_MAX);
+        VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U &&
+            g_video_test_id == 0U && g_video_test_packets == 2U);
+    }
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoLink(const AppV3Context_t *context)
+{
+    uint32_t i, packets;
+
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, false) == 0U);
+    g_network_frame_ready = 1U;
+    for (i = 0U; i < 70U; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_video_test_arp_requests > 0U && g_video_test_arp_requests <= 2U &&
+        g_video_test_packets == 0U && g_network_frame_ready == 1U &&
+        (g_network_status.flags & NETWORK_SERVICE_UDP_VIDEO_READY) == 0U);
+    g_network_frame_ready = 0U;
+    g_video_test_arp = 1U;
+    VIDEO_CHECK(Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoOffer(4097U, UINT32_C(0x0244cdbd)) == 0U);
+    VIDEO_CHECK(Test_VideoUntilPackets(2U) == 0U);
+    packets = g_video_test_packets;
+    g_network_link = 0U;
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK((g_network_status.flags & NETWORK_SERVICE_UDP_VIDEO_READY) == 0U &&
+        g_video_test_packets == packets && !g_network_status.udp_video.frame_pinned &&
+        g_network_status.udp_video.frames_dropped == 1U);
+    g_network_link = 1U;
+    VIDEO_CHECK(Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U &&
+        g_video_test_packets == packets + 1U);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoAddress(const AppV3Context_t *context)
+{
+    ip4_addr_t address, mask, gateway;
+    uint32_t arp_requests, i;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_DHCP, true) == 0U);
+    VIDEO_CHECK(Test_VideoReady() == 0U && g_network_status.address.lease_valid &&
+        g_network_status.udp_pcb.used == 2U && g_network_status.udp_pcb.peak == 2U);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+    arp_requests = g_video_test_arp_requests;
+
+    owner = RUNTIME_TARGET_NETWORK;
+    mask = *netif_ip4_netmask(netif_list);
+    gateway = *netif_ip4_gw(netif_list);
+    IP4_ADDR(&address, 192, 168, 50, 9);
+    netif_set_addr(netif_list, &address, &mask, &gateway);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(Test_VideoReady() == 0U && g_video_test_arp_requests > arp_requests);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+
+    owner = RUNTIME_TARGET_NETWORK;
+    IP4_ADDR(&address, 192, 168, 51, 2);
+    netif_set_addr(netif_list, &address, &mask, &gateway);
+    Test_NetworkTick(10U);
+    for (i = 0U; i < 12U && netif_list != NULL; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_network_status.lifecycle == APP_V3_HW_FAULT &&
+        g_network_status.first_fault == SYS_ERR_INVALID_ARG && netif_list == NULL &&
+        g_network_status.udp_pcb.used == 0U && g_video_test_packets == 2U);
+    return 0U;
+}
+
+static uint32_t Test_VideoRestart(const AppV3Context_t *context)
+{
+    NetworkServiceConfig_t config;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoOffer(4097U, UINT32_C(0x0244cdbd)) == 0U &&
+        Test_VideoUntilPackets(2U) == 0U);
+    config = Test_NetworkConfig(NETWORK_SERVICE_MODE_ECHO, ETH_ADDRESS_DHCP);
+    g_network_dhcp_server = 1U;
+    VIDEO_CHECK(NetworkService_RequestConfig(3U, NETWORK_SERVICE_RESTART, config) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 3U, APP_V3_HW_ACTIVE, SYS_OK));
+    {
+        uint32_t i;
+        for (i = 0U; i < 120U && g_network_status.flags != 7U; ++i)
+            Test_NetworkTick(100U);
+    }
+    VIDEO_CHECK(g_network_status.flags == 7U && g_network_status.udp_pcb.used == 2U &&
+        g_network_status.tcp_listen.used == 1U && g_network_status.address.lease_valid &&
+        g_network_stop_calls == 1U && g_video_test_packets == 2U &&
+        !g_network_status.udp_video.frame_pinned && g_network_status.udp_video.frames_dropped == 1U);
+    Test_DhcpEchoInject();
+    {
+        uint32_t i;
+        for (i = 0U; i < 8U && g_video_test_echo_packets == 0U; ++i)
+            VIDEO_CHECK(Test_VideoStep() == 0U);
+    }
+    VIDEO_CHECK(g_video_test_echo_packets == 1U && g_video_test_packets == 2U);
+    VIDEO_CHECK(NetworkService_Request(4U, NETWORK_SERVICE_STOP, 0U) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 4U, APP_V3_HW_READY, SYS_OK));
+    VIDEO_CHECK(g_network_status.udp_pcb.used == 0U && netif_list == NULL);
+    return 0U;
+}
+
+static uint32_t Test_VideoPbufFailure(const AppV3Context_t *context)
+{
+    struct pbuf *held[16];
+    EthUdpTxStats_t stats = {0};
+    uint32_t count = 0U, i;
+
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoOffer(1364U, UINT32_C(0x47c18051)) == 0U);
+    owner = RUNTIME_TARGET_NETWORK;
+    while (count < 16U && (held[count] = pbuf_alloc(PBUF_RAW, 1320U, PBUF_RAM)) != NULL)
+        ++count;
+    VIDEO_CHECK(count > 0U && count < 16U);
+    for (i = 0U; i < 12U && stats.tx_no_memory == 0U; ++i)
+    {
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+        owner = RUNTIME_TARGET_NETWORK;
+        eth_udp_tx_get_statistics(&stats);
+    }
+    VIDEO_CHECK(stats.tx_no_memory == 1U && stats.tx_busy == 0U && g_video_test_packets == 0U);
+    while (count != 0U)
+        pbuf_free(held[--count]);
+    VIDEO_CHECK(Test_VideoUntilPackets(1U) == 0U);
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_network_status.udp_video.frames_sent == 1U &&
+        g_network_status.udp_video.send_attempts == 2U && g_network_status.udp_video.send_retries == 1U &&
+        g_network_status.heap.used == 0U && g_network_status.pbuf.used == 0U);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoTxBusy(const AppV3Context_t *context)
+{
+    uint32_t i;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    g_video_test_busy = 1U;
+    VIDEO_CHECK(Test_VideoFrame(1365U, UINT32_C(0x26177e8d)) == 0U);
+    VIDEO_CHECK(g_network_status.udp_tx.tx_busy == 1U && g_network_status.udp_video.send_retries == 1U &&
+        g_network_status.udp_video.send_attempts == 3U && g_video_test_packets == 2U);
+
+    g_video_test_busy = 2U;
+    VIDEO_CHECK(Test_VideoOffer(20U, UINT32_C(0x9c20a247)) == 0U);
+    for (i = 0U; i < 12U && g_video_test_busy != 0U; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_video_test_busy == 0U && g_video_test_busy_seen == 2U && g_video_test_packets == 2U &&
+        g_network_status.udp_tx.tx_busy == 3U && g_network_status.udp_video.send_retries == 2U &&
+        g_network_status.udp_video.send_attempts == 5U && g_network_status.udp_video.frames_dropped == 1U &&
+        !g_network_status.udp_video.frame_pinned);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoLease(const AppV3Context_t *context)
+{
+    uint32_t i;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    Test_NetworkTick(1000U);
+    VIDEO_CHECK(Test_VideoOffer(4097U, UINT32_C(0x0244cdbd)) == 0U &&
+        Test_VideoUntilPackets(2U) == 0U);
+    for (i = 0U; i < 4U; ++i)
+        Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    VIDEO_CHECK(g_video_test_packets == 2U);
+    Test_NetworkTick(250U);
+    VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_video_test_packets == 2U && g_network_status.udp_video.frame_timeouts == 1U &&
+        g_network_status.udp_video.frames_dropped == 1U && !g_network_status.udp_video.frame_pinned);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoRecovery(const AppV3Context_t *context)
+{
+    uint32_t i, before;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_DHCP, true) == 0U && Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U);
+    before = g_network_ack;
+    g_network_fault_result = ETH_MDIO;
+    g_network_fault_samples = 3U;
+    for (i = 0U; i < 3U; ++i)
+        Test_NetworkTick(10U);
+    for (i = 0U; i < 12U && netif_list != NULL; ++i)
+        VIDEO_CHECK(Test_VideoStep() == 0U);
+    VIDEO_CHECK(g_network_status.recovering && g_network_status.lifecycle == APP_V3_HW_FAULT &&
+        netif_list == NULL && g_network_status.udp_pcb.used == 0U && g_network_stop_calls == 1U &&
+        g_video_test_packets == 1U);
+    Test_NetworkTick(490U);
+    VIDEO_CHECK(g_network_start_calls == 1U);
+    VIDEO_CHECK(Test_VideoReady() == 0U);
+    VIDEO_CHECK(g_network_status.recovery_attempts == 1U && g_network_status.recovery_successes == 1U &&
+        g_network_ack > before && g_network_status.address.lease_valid && g_network_status.udp_pcb.used == 2U);
+    VIDEO_CHECK(Test_VideoFrame(20U, UINT32_C(0x9c20a247)) == 0U &&
+        g_video_test_packets == 2U);
+    return Test_VideoStop(3U);
+}
+
+static uint32_t Test_VideoSoak(const AppV3Context_t *context)
+{
+    uint32_t i, heap;
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    heap = g_network_status.heap.used;
+    for (i = 0U; i < 30U; ++i)
+    {
+        Test_NetworkTick(2000U);
+        VIDEO_CHECK(Test_VideoFrame(2000U, UINT32_C(0x807793fc)) == 0U);
+        VIDEO_CHECK(g_network_status.heap.used == heap && g_network_status.pbuf.used == 0U &&
+            g_network_status.udp_pcb.used == 1U && g_network_frame_releases == i + 1U);
+    }
+    VIDEO_CHECK(g_video_test_packets == 60U && g_network_status.udp_video.frames_sent == 30U &&
+        g_network_status.udp_video.frames_dropped == 0U && g_network_status.udp_video.release_errors == 0U);
+    return Test_VideoStop(3U);
+}
+
+typedef struct
+{
+    uint16_t length;
+    uint32_t outstanding;
+    uint32_t releases;
+    uint8_t sample;
+} VideoInvalidSource_t;
+
+static EthUdpVideoAcquire_t Test_VideoInvalidAcquire(void *context, EthUdpVideoFrame_t *frame, uint32_t *token)
+{
+    VideoInvalidSource_t *source = context;
+    if (source->outstanding == 0U)
+        return ETH_UDP_VIDEO_UNAVAILABLE;
+    frame->data = &source->sample;
+    frame->length = source->length;
+    *token = source->outstanding;
+    return ETH_UDP_VIDEO_ACQUIRED;
+}
+
+static err_t Test_VideoInvalidRelease(void *context, uint32_t token)
+{
+    VideoInvalidSource_t *source = context;
+    if (token != source->outstanding || token == 0U)
+        return ERR_ARG;
+    source->outstanding = 0U;
+    ++source->releases;
+    return ERR_OK;
+}
+
+static uint32_t Test_VideoInvalid(const AppV3Context_t *context)
+{
+    VideoInvalidSource_t state = {0};
+    EthUdpVideoSource_t source = {&state, Test_VideoInvalidAcquire, Test_VideoInvalidRelease};
+    EthUdpVideoStats_t stats;
+    struct udp_pcb *reserve;
+    uint8_t byte = 0U;
+    ip4_addr_t peer;
+    VIDEO_CHECK(Test_HardwareBoot(context) == 0U);
+    g_network_link = 1U;
+    VIDEO_CHECK(NetworkService_Request(1U, NETWORK_SERVICE_START, 0U) == SYS_OK);
+    VIDEO_CHECK(Test_ServiceStep(RUNTIME_TARGET_NETWORK) == SYS_OK);
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(Test_ReadHardwareResult(RUNTIME_TARGET_NETWORK, 1U, APP_V3_HW_ACTIVE, SYS_OK));
+    Test_NetworkTick(10U);
+    VIDEO_CHECK(g_network_status.udp_pcb.used == 1U && netif_list != NULL);
+    owner = RUNTIME_TARGET_NETWORK;
+
+    IP4_ADDR(&peer, 192, 168, 50, 1);
+    reserve = udp_new_ip_type(IPADDR_TYPE_V4);
+    VIDEO_CHECK(reserve != NULL && lwip_stats.memp[MEMP_UDP_PCB]->used == 2U);
+    VIDEO_CHECK(eth_udp_video_init(netif_list, &peer, 5006U, &source) == ERR_MEM &&
+        lwip_stats.memp[MEMP_UDP_PCB]->used == 2U);
+    udp_remove(reserve);
+    VIDEO_CHECK(eth_udp_video_init(netif_list, &peer, 5006U, &source) == ERR_OK);
+    source.acquire = NULL;
+    source.release = NULL;
+    VIDEO_CHECK(eth_udp_tx_send(&byte, 0U) == ERR_ARG);
+    VIDEO_CHECK(eth_udp_tx_send(&byte, 1393U) == ERR_ARG);
+    VIDEO_CHECK(eth_udp_tx_send(NULL, 1U) == ERR_ARG);
+    eth_udp_video_resume();
+    state.outstanding = 1U;
+    state.length = 0U;
+    eth_udp_video_poll();
+    state.outstanding = 2U;
+    state.length = 61441U;
+    eth_udp_video_poll();
+    eth_udp_video_get_statistics(&stats);
+    VIDEO_CHECK(stats.source_errors == 2U && stats.frames_dropped == 2U && stats.send_attempts == 0U &&
+        state.releases == 2U && !stats.frame_pinned);
+    eth_udp_video_begin_stop();
+    VIDEO_CHECK(eth_udp_video_finish_stop() == ERR_OK && lwip_stats.memp[MEMP_UDP_PCB]->used == 1U);
+    owner = RUNTIME_TARGET_CONTROL;
+    return Test_VideoStop(2U);
+}
+
+static uint32_t Test_VideoStopInFlight(const AppV3Context_t *context)
+{
+    VIDEO_CHECK(Test_VideoStart(context, ETH_ADDRESS_STATIC, true) == 0U && Test_VideoReady() == 0U);
+    VIDEO_CHECK(Test_VideoOffer(4097U, UINT32_C(0x0244cdbd)) == 0U &&
+        Test_VideoUntilPackets(2U) == 0U);
+    Test_PollHardware(RUNTIME_TARGET_CAMERA);
+    Test_PollHardware(RUNTIME_TARGET_NETWORK);
+    VIDEO_CHECK(g_network_status.udp_video.frame_pinned &&
+        g_video_test_packets == 2U && g_network_frame_releases == 1U);
+    VIDEO_CHECK(Test_VideoStop(3U) == 0U);
+    VIDEO_CHECK(g_video_test_packets == 2U && g_network_status.udp_video.frames_sent == 0U &&
+        g_network_status.udp_video.frames_dropped == 1U &&
+        g_network_status.udp_video.release_errors == 0U && g_network_frame_releases == 1U);
+    return 0U;
+}
+
+static uint32_t Test_VideoScenario(const AppV3Context_t *context, uint32_t scenario)
+{
+    uint32_t result;
+    switch (scenario)
+    {
+    case 159U: case 160U: case 161U: result = Test_VideoWire(context, scenario); break;
+    case 162U: result = Test_VideoLink(context); break;
+    case 163U: result = Test_VideoAddress(context); break;
+    case 164U: result = Test_VideoRestart(context); break;
+    case 165U: result = Test_VideoPbufFailure(context); break;
+    case 166U: result = Test_VideoTxBusy(context); break;
+    case 167U: result = Test_VideoLease(context); break;
+    case 168U: result = Test_VideoRecovery(context); break;
+    case 169U: result = Test_VideoSoak(context); break;
+    case 170U: result = Test_VideoInvalid(context); break;
+    default: result = Test_VideoStopInFlight(context); break;
+    }
+    g_udp_video_metrics[0] = g_network_status.heap.peak;
+    g_udp_video_metrics[1] = g_network_status.pbuf.peak;
+    g_udp_video_metrics[2] = g_network_status.udp_pcb.peak;
+    g_udp_video_metrics[3] = g_network_status.udp_tx.tx_busy;
+    g_udp_video_metrics[4] = g_network_status.udp_video.frames_sent;
+    g_udp_video_metrics[5] = g_network_status.udp_video.frames_dropped;
+    g_udp_video_metrics[6] = g_network_status.udp_video.datagrams_sent;
+    g_udp_video_metrics[7] = g_network_status.udp_video.bytes_sent;
+    g_udp_video_metrics[8] = g_video_test_packets;
+    g_udp_video_metrics[9] = g_network_status.udp_tx.tx_no_memory;
+    return result;
+}
+
 uint32_t AppV3_TestRun(uint32_t scenario)
 {
     const AppV3Context_t *context;
@@ -2815,8 +4849,8 @@ uint32_t AppV3_TestRun(uint32_t scenario)
             return 0U;
         }
 
-        CHECK(App_TasksCreate() == SYS_OK && g_app_tasks_debug.created_tasks == 5U);
-        CHECK(App_TasksCreate() == SYS_ERR_INVALID_STATE && created_threads == 5U);
+        CHECK(App_TasksCreate() == SYS_OK && g_app_tasks_debug.created_tasks == RUNTIME_TARGET_COUNT);
+        CHECK(App_TasksCreate() == SYS_ERR_INVALID_STATE && created_threads == RUNTIME_TARGET_COUNT);
         CHECK(App_TasksReleaseBoot() == SYS_ERR_INVALID_STATE);
         if (scenario == 17U)
         {
@@ -2868,6 +4902,57 @@ uint32_t AppV3_TestRun(uint32_t scenario)
     if (scenario >= 96U && scenario <= 97U)
         return Test_RecordBoard(context, scenario);
 #endif
+    if (scenario >= 159U && scenario <= 171U)
+        return Test_VideoScenario(context, scenario);
+    if (scenario == 147U)
+        return Test_NetworkViewSource(context);
+    if (scenario == 148U || scenario == 149U)
+        return Test_NetworkViewPublish(context, scenario);
+    if (scenario == 150U || scenario == 151U)
+        return Test_NetworkViewWithdraw(context, scenario);
+    if (scenario == 152U || scenario == 153U)
+        return Test_NetworkViewPins(context, scenario);
+    if (scenario == 154U)
+        return Test_NetworkStopFrameBackpressure(context, scenario);
+    if (scenario == 155U)
+        return Test_NetworkViewStopPin(context);
+    if (scenario >= 156U && scenario <= 158U)
+        return Test_NetworkViewCycles(context, scenario);
+    if (scenario == 141U)
+        return Test_NetworkTypedStart(context);
+    if (scenario == 142U)
+        return Test_NetworkTypedInvalid(context);
+    if (scenario == 143U)
+        return Test_NetworkTypedBackpressure(context);
+    if (scenario == 144U)
+        return Test_NetworkTypedRestart(context);
+    if (scenario == 145U || scenario == 146U)
+        return Test_NetworkTypedRecovery(context, scenario);
+    if (scenario == 126U)
+        return Test_NetworkCommandBackpressure(context);
+    if (scenario == 124U || scenario == 125U)
+        return Test_NetworkTransportResources(context, scenario);
+    if (scenario == 127U || (scenario >= 121U && scenario <= 123U))
+        return Test_NetworkAcceptanceProducer(context, scenario);
+    if (scenario == 119U || scenario == 128U || scenario == 130U ||
+        scenario == 136U || scenario == 140U)
+        return Test_NetworkBrowser(context, scenario);
+    if (scenario >= 137U && scenario <= 139U)
+        return Test_NetworkStopFrameBackpressure(context, scenario);
+    if (scenario == 134U)
+        return Test_NetworkFrames(context, scenario);
+    if ((scenario >= 129U && scenario <= 133U) || scenario == 135U)
+        return Test_NetworkFault(context, scenario);
+    if (scenario == 118U)
+        return Test_NetworkDhcpHttp(context);
+    if (scenario == 117U)
+        return Test_NetworkRetirementGate(context);
+    if (scenario == 116U)
+        return Test_NetworkSupervisor(context);
+    if (scenario >= 109U && scenario <= 115U)
+        return Test_NetworkFrames(context, scenario);
+    if (scenario == 120U || (scenario >= 105U && scenario <= 108U))
+        return Test_NetworkLifecycle(context, scenario);
     if (scenario >= 92U && scenario <= 95U)
         return Test_Supervisor(context, scenario);
     if (scenario >= 88U && scenario <= 91U)
@@ -2901,7 +4986,7 @@ uint32_t AppV3_TestRun(uint32_t scenario)
         case 31U:
         {
             uint32_t created;
-            CHECK(AppV3_StartServices(&created) == SYS_OK && created == 3U);
+            CHECK(AppV3_StartServices(&created) == SYS_OK && created == 4U);
             CHECK(scheduled_entry == AppV3_StorageRun);
             scheduler = taskSCHEDULER_RUNNING;
             CHECK(App_TasksReleaseBoot() == SYS_OK);
@@ -2958,9 +5043,9 @@ uint32_t AppV3_TestRun(uint32_t scenario)
         UBaseType_t capacity, space;
         AppMessage_t item = {.type = APP_MESSAGE_START};
         scheduler = taskSCHEDULER_RUNNING;
-        AppV3Queue_t reserved[3U];
+        AppV3Queue_t reserved[4U];
         CHECK(AppV3_GetStartupQueue(&queue) == SYS_OK);
-        for (uint32_t private_index = 0U; private_index < 3U; ++private_index)
+        for (uint32_t private_index = 0U; private_index < 4U; ++private_index)
             CHECK(AppV3Queue_Alloc(sizeof(item), 4U, &reserved[private_index]) == SYS_OK);
         CHECK(AppV3Queue_Alloc(sizeof(item), 1U, &replacement) == SYS_ERR_NO_RESOURCE);
         CHECK(AppV3Queue_Query(queue, &capacity, &space) == SYS_OK && capacity == 4U && space == 4U);
@@ -3105,9 +5190,9 @@ uint32_t AppV3_TestRun(uint32_t scenario)
     if (scenario == 5U)
     {
         uint32_t created;
-        CHECK(AppV3_StartServices(&created) == SYS_OK && created == 3U);
+        CHECK(AppV3_StartServices(&created) == SYS_OK && created == 4U);
         CHECK(AppV3_StartServices(&created) == SYS_ERR_ALREADY_EXISTS && created == 0U);
-        CHECK(scheduled_stack_words == 2048U && scheduled_priority == 1U);
+        CHECK(scheduled_stack_words == 2048U && scheduled_priority == 2U);
     }
 
     if (scenario == 6U || scenario == 14U)
@@ -3143,6 +5228,9 @@ uint32_t AppV3_TestRun(uint32_t scenario)
         CHECK(AppV3_InitService(owner, context) == SYS_OK);
         CHECK(AppV3_ReportInitialization(owner, SYS_OK) == SYS_OK);
         owner = RUNTIME_TARGET_STORAGE;
+        CHECK(AppV3_InitService(owner, context) == SYS_OK);
+        CHECK(AppV3_ReportInitialization(owner, SYS_OK) == SYS_OK);
+        owner = RUNTIME_TARGET_NETWORK;
         CHECK(AppV3_InitService(owner, context) == SYS_OK);
         CHECK(AppV3_ReportInitialization(owner, SYS_OK) == SYS_OK);
         owner = RUNTIME_TARGET_CONTROL;
@@ -3224,13 +5312,13 @@ uint32_t AppV3_TestRun(uint32_t scenario)
         CHECK(AppV3Queue_Put(queue, &startup_message, 0U) == SYS_OK);
 
     //执行真实任务入口，模拟等待函数在已观察到重试后返回测试。
-    owner = RUNTIME_TARGET_STORAGE;
+    owner = RUNTIME_TARGET_NETWORK;
     if (setjmp(task_exit) == 0)
         scheduled_entry(scheduled_argument);
     CHECK(waited == 4U && g_failure == 0U);
     owner = RUNTIME_TARGET_CONTROL;
     CHECK(App_MessagesReceive(APP_CHANNEL_STARTUP, &startup_message));
-    CHECK(startup_message.type == APP_MESSAGE_ACK && startup_message.source == RUNTIME_TARGET_STORAGE);
+    CHECK(startup_message.type == APP_MESSAGE_ACK && startup_message.source == RUNTIME_TARGET_NETWORK);
     CHECK(!App_MessagesReceive(APP_CHANNEL_STARTUP, &startup_message));
     return 0U;
 }

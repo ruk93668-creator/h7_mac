@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "final_image",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true
+    },
+    {
+      "name": "wrapper_section_missing",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "duplicate_control",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "control_bypasses_bridge",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "wrapper_bypasses_bridge",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "bridge_reenters_wrapper",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "boot_release_removed",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "business_drain_removed",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    }
+  ],
+  "full_disassembly_sha256": "9e529d3a88841029943e19cd040d587fe35876663c4c7109f43aeb1e7b2395dd",
+  "scope": "offline parser positive and negative checks; no hardware"
+}

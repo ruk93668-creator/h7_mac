@@ -1,0 +1,106 @@
+{
+  "status": "ARCHITECTURE_BLOCKED",
+  "m1": "50ed5bcdcd4e680ad551d7a8975dda7771dd9d07",
+  "main": "851c1115fe097f7fd2e0bdcaa5f7b3f8c03feb71",
+  "scope": "H3_ONLY",
+  "production_files_unchanged": true,
+  "source_files": [
+    {
+      "path": "CM7/ApplicationV3/Core/app_services.c",
+      "sha256": "7e08a7b83b6b2935df519c0c11b3099a0bf74e47446f9a72f35b29ac9247f678",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Tasks/service_tasks.c",
+      "sha256": "57421915e628b63ef6ddb135a233af118f1163580c1fd0010c36a0c9dc799cb3",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Tasks/supervisor.h",
+      "sha256": "59e067d6fc72dbd16afb85e70c19557d56593a4cefaaa1b9888fbebf89f9d555",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/service_record.c",
+      "sha256": "a0a2431858af73bfbc3b1ca258181b70e4e9ef05e818e3e811bd6735b169baa1",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/service_mailbox.c",
+      "sha256": "e9f15b56da1c06ba67df609e52dbdabddea087ec0be475ea2203e314b1176ba2",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/service_events.c",
+      "sha256": "067c7f699136f573d706c88f3c89b7b3129f2b5488aa5ac8dc141ffc03ca7777",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Runtime/queue_pool.c",
+      "sha256": "5e9fc1aec272b07506e4908fa4f479de29e2e32d02286492d5658ae915ff8961",
+      "identical_to_m1": true
+    },
+    {
+      "path": "Common/Inc/runtime_event.h",
+      "sha256": "20e4073b5f0222ced48233c4151aff245ebfd115003c01b1d30f4baae6a73979",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Network/network_service.c",
+      "sha256": "3145f823f23b691cfdf4823d657e43912fb9e255e9eeb9faf1cff5de502afb43",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Services/Camera/camera_service.c",
+      "sha256": "203b50e8a49c51f668b43c179874e39e3923deab9efeab757cc3392982356e52",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/Service/Ethernet/eth_udp_video.c",
+      "sha256": "88cc96fc62289025aa4a82d663246ed2899efcab9c0cc6a39cd5e827823d9e61",
+      "identical_to_m1": true
+    },
+    {
+      "path": "MDK-ARM/h7_mac.uvprojx",
+      "sha256": "572ed2345fe595bf6441e15bf2a52faff8551ffc43d7e47b49c198231914d467",
+      "identical_to_m1": true
+    },
+    {
+      "path": "MDK-ARM/program_cm4.ini",
+      "sha256": "18273c1bd27c64280cbf9db922c8e1cccd65e0d6ca641bade2b5129a4196e68a",
+      "identical_to_m1": true
+    },
+    {
+      "path": "CM7/ApplicationV3/Core/app_messages.c",
+      "sha256": "92cdd65f53dedc10fc3faf8baa7fa1427f9fb0f76f7c5a1b9cb7f42d2d951044",
+      "identical_to_m1": true
+    }
+  ],
+  "registry_services": [
+    "CAMERA",
+    "USB",
+    "STORAGE",
+    "NETWORK"
+  ],
+  "runtime_identity_count": 6,
+  "message_slots": 12,
+  "message_slots_required_by_existing_services": 12,
+  "record_signal_slots": 4,
+  "existing_service_records": 4,
+  "network_resource_request_owner": "CONTROL_ONLY_AT_SUBMIT_AND_CONSUME",
+  "new_test_service_registered": false,
+  "new_test_tasks": 0,
+  "hardware_run": false,
+  "firmware_generated": false,
+  "h3_result": "NOT_RUN",
+  "merge_allowed_now": false,
+  "conditional_merge_authorization_recorded": true,
+  "cancelled_by_user": [
+    "H2_CLOSURE_RETEST",
+    "H4_30_MINUTES",
+    "H5_RECOVERY",
+    "STANDALONE_MPU_DCACHE"
+  ],
+  "optical_latency_method_accepted": true,
+  "optical_offline_validation": "NOT_RUN"
+}

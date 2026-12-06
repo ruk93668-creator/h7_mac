@@ -1,0 +1,1445 @@
+{
+  "status": "COUNTS_VERIFIED_FROM_ACTUAL_OUTPUTS",
+  "snapshot_candidate": "3fb11ace71932a0faee1525a903828942c34f97e",
+  "snapshot_run_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01",
+  "scope": "Software host/mainline counters only; formal02 and independent02 remain outside this count snapshot.",
+  "count_rules": [
+    "Runs include separately executed roles/optimization variants.",
+    "Native Ethernet logs expose PASS groups and runner invocations, not runtime assertion counters. Missing counts remain null.",
+    "RTP U0/R1/R1.1 are offline protocol/design models, not production implementation or hardware acceptance.",
+    "ARMCC5 production-source tests still replace physical devices; they do not prove bus timing, MPU/DCache or hardware FPS.",
+    "Repeated frozen protocol gates are identified; no misleading grand total across duplicate runs.",
+    "scenario143 and all five baseline failures remain FAIL.",
+    "Instrumented counters report only the counter scope named in each row.",
+    "The default 258 production runs exclude RAW cases75-82 and private BoardProfiles. Additional RAW16 passes; twelve private profiles remain NOT_VERIFIED after unchanged prepare patch fails. Planned counts are not executed counts.",
+    "Latest one-line context adaptation preserves all637 +/- patch lines; twelve private profiles now actually executed278 runs with276 PASS and case31 two FAIL. Together with production RAW16, the13 requested invocations execute294 runs,292 PASS,2 FAIL. Private patched-tree PASS is not unmodified-production PASS."
+  ],
+  "suites": [
+    {
+      "suite": "e41",
+      "section": "host",
+      "classification": "MSVC_X64_REAL_LWIP_AND_PRODUCTION_PORT_WITH_MAC_FIXTURE",
+      "hardware": "NOT_RUN",
+      "native_executable_invocations": 1,
+      "pass_groups": 4,
+      "pass_group_messages": [
+        "PASS: real lwIP static netif, ARP, ICMP (odd and max MTU), NO_SYS timer",
+        "PASS: chained TX, frame boundaries, ring BUSY/reclaim, input rejection, pool exhaustion, RX budget",
+        "PASS: netif stays administratively up, renegotiation and IPv4 recovery",
+        "PASS: bound context rejects foreign polling and admits original owner"
+      ],
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "count_unit": "native executable invocations and explicitly reported PASS groups; not C assertion count",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\e41.log",
+          "sha256": "513e44be7bbdbcb34811489d184596cb3741630a3934281d03cf815cdfbffea7"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "e42",
+      "section": "host",
+      "classification": "MSVC_X64_REAL_LWIP_AND_PRODUCTION_PORT_WITH_MAC_FIXTURE",
+      "hardware": "NOT_RUN",
+      "native_executable_invocations": 5,
+      "pass_groups": 8,
+      "pass_group_messages": [
+        "PASS: real lwIP static netif, ARP, ICMP (odd and max MTU), NO_SYS timer",
+        "PASS: chained TX, frame boundaries, ring BUSY/reclaim, input rejection, pool exhaustion, RX budget",
+        "PASS: netif stays administratively up, renegotiation and IPv4 recovery",
+        "PASS: bound context rejects foreign polling and admits original owner",
+        "PASS: actual DORA/NAK, ACD, T1 unicast/ACK, T2 broadcast/ACK, expiry, no offline RELEASE, new lease after link",
+        "PASS: no server, single timeout per acquisition, configured fallback/relink policy",
+        "PASS: no server, single timeout per acquisition, configured fallback/relink policy",
+        "PASS: exhausted UDP PCB and timeout pool, retry pacing and resource recovery"
+      ],
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "count_unit": "native executable invocations and explicitly reported PASS groups; not C assertion count",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\e42.log",
+          "sha256": "92e31a8a56a32ad05f14c88985d027934f7dc06976dc369969f066c55f581367"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "e5",
+      "section": "host",
+      "classification": "MSVC_X64_REAL_LWIP_AND_PRODUCTION_PORT_WITH_MAC_FIXTURE",
+      "hardware": "NOT_RUN",
+      "native_executable_invocations": 1,
+      "pass_groups": 4,
+      "pass_group_messages": [
+        "PASS: DHCP + 2 TCP roles + UDP; SYN/SYN-ACK/ACK, second accept rejected, fragmented/coalesced echo, MTU/UDP broadcast",
+        "PASS: chained RX/window zero and reopen, app queue full, actual TCP segment/heap exhaustion, delayed ACK and retransmission recovery",
+        "PASS: peer zero-window backpressure and recovery; PBUF_POOL exhaustion/drop/recovery",
+        "PASS: peer FIN/RST, CLOSEPEND retry, TIME_WAIT churn, PCB/timer exhaustion, connect refusal/timeout, DHCP relink"
+      ],
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "count_unit": "native executable invocations and explicitly reported PASS groups; not C assertion count",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\e5.log",
+          "sha256": "7ce98d872be26ec0511925324fa1c9003490aa04db7afb2e90a90d5e153d5371"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "e6",
+      "section": "host",
+      "classification": "MSVC_X64_REAL_LWIP_AND_PRODUCTION_PORT_WITH_MAC_FIXTURE",
+      "hardware": "NOT_RUN",
+      "native_executable_invocations": 1,
+      "pass_groups": 4,
+      "pass_group_messages": [
+        "PASS: HTTP complete, fragmented, pipelined, malformed, 404/405/431, favicon and timeout",
+        "PASS: exact JPEG bytes and CRC, ACK cadence, zero-window retry, stall timeout, FIN/RST and stale generation",
+        "PASS: virtual 605 s, 3025 frames TCP-ACKed, 5 DHCP renewals",
+        "PASS: physical link transitions, DHCP reacquisition, address change, 50 repeated pages and resource recovery"
+      ],
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "count_unit": "native executable invocations and explicitly reported PASS groups; not C assertion count",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\e6.log",
+          "sha256": "03eb6e9ba1549a10fb87e693f0dd84f1ca2d3ab6f9411bbb0aebb1e7c3d9f7e6"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "e7",
+      "section": "host",
+      "classification": "MSVC_X64_REAL_LWIP_AND_PRODUCTION_PORT_WITH_MAC_FIXTURE",
+      "hardware": "NOT_RUN",
+      "native_executable_invocations": 4,
+      "pass_groups": 15,
+      "pass_group_messages": [
+        "PASS: HTTP complete, fragmented, pipelined, malformed, 404/405/431, favicon and timeout",
+        "PASS: exact JPEG bytes and CRC, ACK cadence, zero-window retry, stall timeout, FIN/RST and stale generation",
+        "PASS: virtual 605 s, 3025 frames TCP-ACKed, 5 DHCP renewals",
+        "PASS: physical link transitions, DHCP reacquisition, address change, 50 repeated pages and resource recovery",
+        "PASS: HTTP complete, fragmented, pipelined, malformed, 404/405/431, favicon and timeout",
+        "PASS: exact JPEG bytes and CRC, ACK cadence, zero-window retry, stall timeout, FIN/RST and stale generation",
+        "PASS: virtual 605 s, 3025 frames TCP-ACKed, 5 DHCP renewals",
+        "PASS: physical link transitions, DHCP reacquisition, address change, 50 repeated pages and resource recovery",
+        "PASS: dynamic source lease balance across backpressure, FIN/RST, DHCP and link recovery",
+        "PASS: HTTP complete, fragmented, pipelined, malformed, 404/405/431, favicon and timeout",
+        "PASS: exact JPEG bytes and CRC, ACK cadence, zero-window retry, stall timeout, FIN/RST and stale generation",
+        "PASS: virtual 605 s, 3026 frames TCP-ACKed, 5 DHCP renewals",
+        "PASS: physical link transitions, DHCP reacquisition, address change, 50 repeated pages and resource recovery",
+        "PASS: dynamic source lease balance across backpressure, FIN/RST, DHCP and link recovery",
+        "PASS: E7 JPEG wrap/CRC/bounds, private lease, fast producer, camera failure and Stop quarantine"
+      ],
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "count_unit": "native executable invocations and explicitly reported PASS groups; not C assertion count",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\e7.log",
+          "sha256": "036174e52eb65e2774ecc635b19181c44e985e867d03bd82ee94ad1e9f4626d3"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "e7_qvga",
+      "section": "host",
+      "classification": "MSVC_X64_REAL_LWIP_AND_PRODUCTION_PORT_WITH_MAC_FIXTURE",
+      "hardware": "NOT_RUN",
+      "native_executable_invocations": 4,
+      "pass_groups": 15,
+      "pass_group_messages": [
+        "PASS: HTTP complete, fragmented, pipelined, malformed, 404/405/431, favicon and timeout",
+        "PASS: exact JPEG bytes and CRC, ACK cadence, zero-window retry, stall timeout, FIN/RST and stale generation",
+        "PASS: virtual 605 s, 3025 frames TCP-ACKed, 5 DHCP renewals",
+        "PASS: physical link transitions, DHCP reacquisition, address change, 50 repeated pages and resource recovery",
+        "PASS: HTTP complete, fragmented, pipelined, malformed, 404/405/431, favicon and timeout",
+        "PASS: exact JPEG bytes and CRC, ACK cadence, zero-window retry, stall timeout, FIN/RST and stale generation",
+        "PASS: virtual 605 s, 3025 frames TCP-ACKed, 5 DHCP renewals",
+        "PASS: physical link transitions, DHCP reacquisition, address change, 50 repeated pages and resource recovery",
+        "PASS: dynamic source lease balance across backpressure, FIN/RST, DHCP and link recovery",
+        "PASS: HTTP complete, fragmented, pipelined, malformed, 404/405/431, favicon and timeout",
+        "PASS: exact JPEG bytes and CRC, ACK cadence, zero-window retry, stall timeout, FIN/RST and stale generation",
+        "PASS: virtual 605 s, 3026 frames TCP-ACKed, 5 DHCP renewals",
+        "PASS: physical link transitions, DHCP reacquisition, address change, 50 repeated pages and resource recovery",
+        "PASS: dynamic source lease balance across backpressure, FIN/RST, DHCP and link recovery",
+        "PASS: E7 JPEG wrap/CRC/bounds, private lease, fast producer, camera failure and Stop quarantine"
+      ],
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "count_unit": "native executable invocations and explicitly reported PASS groups; not C assertion count",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\e7_qvga.log",
+          "sha256": "036174e52eb65e2774ecc635b19181c44e985e867d03bd82ee94ad1e9f4626d3"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "phy_dma_mac",
+      "section": "host",
+      "classification": "MSVC_X64_PRODUCTION_PHY_DMA_MAC_WITH_HARDWARE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "native_pass_groups": 10,
+      "mdc_boundary_cases": 12,
+      "python_tests": 3,
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\phy_dma_mac.log",
+          "sha256": "1639f91ac4187589b79b13e946c005bbb1a7ba1db9288812266e3b256c518928"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "m1_supervisor",
+      "section": "host",
+      "classification": "ARMCC5_CORTEX_M7_REAL_PRODUCTION_PATH_WITH_HARDWARE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "scenarios": 26,
+      "runs": 52,
+      "passed": 52,
+      "failed": 0,
+      "assertions": 1172,
+      "assertion_scope": "Instrumented M1_CHECK counter",
+      "source_stable": true,
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\supervisor\\results.json",
+          "sha256": "509875a485e2e34c69c208ec949e1cf4f86b98d964affcedc9e0c3bc5616a9cf"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "performance25",
+      "section": "host",
+      "classification": "ARMCC5_CORTEX_M7_REAL_PRODUCTION_PATH_WITH_HARDWARE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "scenarios": 10,
+      "runs": 20,
+      "passed": 20,
+      "failed": 0,
+      "assertions": 25252,
+      "assertion_scope": "Instrumented PERF_CHECK counter; inherited fixture CHECKs are not added",
+      "source_stable": true,
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\performance25\\results.json",
+          "sha256": "380fef76b731bb0f9d7fc55ac7bdbcaa7c8a5e6e4ca236ca72e2721e1322faa4"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0,
+      "limitations": [
+        "Controlled clock and archived JPEG replay are not hardware FPS measurements."
+      ]
+    },
+    {
+      "suite": "application_v3",
+      "section": "host",
+      "classification": "ARMCC5_CORTEX_M7_REAL_PRODUCTION_SERVICES_MAILBOX_AND_FREERTOS_QUEUES",
+      "hardware": "NOT_RUN",
+      "scenarios": 129,
+      "runs": 258,
+      "passed": 256,
+      "failed": 2,
+      "assertions": null,
+      "assertion_status": "FULL_SUITE_EXECUTED_ASSERTION_COUNTER_NOT_PRESENT",
+      "failure_cases": [
+        {
+          "id": 143,
+          "optimization": "O0",
+          "failure_line": 3877,
+          "error": null
+        },
+        {
+          "id": 143,
+          "optimization": "O2",
+          "failure_line": 3877,
+          "error": null
+        }
+      ],
+      "contract": "scenario143 remains FAIL / CONTRACT_SUPERSEDED; no skip, replacement or expected-value change",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\v3\\results.json",
+          "sha256": "4d3f2dcb26d6ae3fc8932da6b34a81ab6bf17fe1c7292a212055d24b2296f3a4"
+        }
+      ],
+      "status": "FAIL",
+      "native_exit": 1
+    },
+    {
+      "suite": "udp_receiver",
+      "section": "host",
+      "classification": "PYTHON_PC_TEST_TOOL_UNIT_TEST",
+      "hardware": "NOT_RUN",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "assertions": 204,
+      "assertion_status": "MEASURED",
+      "production_lifecycle_proof": null,
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\udp_receiver.log",
+          "sha256": "7ebe7c5aff09dfc46fdc8fb404ed94ef9b34f9f06bf2bfa1d8fa35fa4da43938"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "e6_peer",
+      "section": "host",
+      "classification": "PYTHON_PC_TEST_TOOL_UNIT_TEST",
+      "hardware": "NOT_RUN",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "production_lifecycle_proof": null,
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\e6_peer.log",
+          "sha256": "227315add1ffb21910ad6859e6d20ab21f72b6cdc0f08d383370d25b978a056b"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "rtp_u0",
+      "section": "host",
+      "classification": "OFFLINE_PYTHON_PROTOCOL_DESIGN_TEST",
+      "hardware": "NOT_RUN",
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "production_lifecycle_proof": false,
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\rtp_u0.log",
+          "sha256": "2de0a45b43cf029825a3dc7cb7846eb1254524b4f03c8d140396f0cbdbc5d8e2"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "rtp_r1",
+      "section": "host",
+      "classification": "OFFLINE_PYTHON_PROTOCOL_AND_LIFECYCLE_DESIGN_MODELS",
+      "hardware": "NOT_RUN",
+      "production_lifecycle_proof": false,
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\rtp_r1.log",
+          "sha256": "97c565621c93127473343788e5196cf0e7e2d392b10a0fc2f1ab0cd0843f3fe6"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0,
+      "u0_repeated": {
+        "tests": 21,
+        "status": "PASS",
+        "assertions": null
+      },
+      "r1": {
+        "tests": 26,
+        "assertions": 570,
+        "status": "PASS"
+      },
+      "tests_executed": 47,
+      "known_assertions_excluding_uninstrumented_u0": 570,
+      "deduplication_note": "R1 and R1.1 runners repeat earlier frozen gates; their test executions are not unique new test counts."
+    },
+    {
+      "suite": "rtp_r11",
+      "section": "host",
+      "classification": "OFFLINE_PYTHON_PROTOCOL_AND_LIFECYCLE_DESIGN_MODELS",
+      "hardware": "NOT_RUN",
+      "production_lifecycle_proof": false,
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\host\\rtp_r11.log",
+          "sha256": "d0fb70d3b2059c6de8d93f79cb0fd4ba228d11ca242e11622b3ba98dfaa72aa9"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0,
+      "u0_repeated": {
+        "tests": 21,
+        "status": "PASS",
+        "assertions": null
+      },
+      "r1": {
+        "tests": 26,
+        "assertions": 570,
+        "status": "PASS"
+      },
+      "tests_executed": 58,
+      "known_assertions_excluding_uninstrumented_u0": 672,
+      "r11": {
+        "tests": 11,
+        "assertions": 102,
+        "status": "PASS",
+        "assertion_fingerprint_sha256": "4ef923987dcb229f71426f6f5db78ddc7ea0ba1f13d69436bc65a0c5aa02e214"
+      },
+      "historical_h4_pcap_reanalysis": {
+        "status": "PASS",
+        "frames": 100,
+        "scan_bytes_min": 8053,
+        "scan_bytes_max": 11465,
+        "pcap_sha256": "cedb850db5d17e737db6b43b0b5908a26ff87448cd1adbc44282b4057dbdc05b"
+      },
+      "deduplication_note": "R1 and R1.1 runners repeat earlier frozen gates; their test executions are not unique new test counts."
+    },
+    {
+      "suite": "media_lease",
+      "section": "mainline",
+      "classification": "ARMCC5_CORTEX_M7_REAL_PRODUCTION_MODULES_WITH_DEVICE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "scenarios": 35,
+      "runs": 70,
+      "passed": 70,
+      "failed": 0,
+      "assertions": 9784,
+      "assertion_scope": "Actual g_checks counter from each O0/O2 execution",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\media_lease\\results.json",
+          "sha256": "d93cd2c820432157869bf3dcc1217a4564f80e234da4867dee723d9e126ba0ba"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "dispatcher",
+      "section": "mainline",
+      "classification": "ARMCC5_CORTEX_M7_REAL_PRODUCTION_MODULES_WITH_DEVICE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "scenarios": 2,
+      "runs": 4,
+      "passed": 4,
+      "failed": 0,
+      "assertions": 436,
+      "assertion_scope": "Actual g_checks counter from each O0/O2 execution",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\dispatcher\\results.json",
+          "sha256": "9ea958822cd207181c7153a9f8e4ddde9eda7bf370d79c87844d021ea3c5eb0a"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "network_camera",
+      "section": "mainline",
+      "classification": "ARMCC5_CORTEX_M7_REAL_PRODUCTION_MODULES_WITH_DEVICE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "scenarios": 10,
+      "runs": 20,
+      "passed": 20,
+      "failed": 0,
+      "assertions": 458,
+      "assertion_scope": "Actual g_checks counter from each O0/O2 execution",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\network_camera\\results.json",
+          "sha256": "57b7c8348407903ea3ef4e64caeeb92cea4d77f56c972448a1ba5e7b10f00a9b"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "storage_fs",
+      "section": "mainline",
+      "classification": "ARMCC5_CORTEX_M7_REAL_PRODUCTION_MODULES_WITH_DEVICE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "scenarios": 2,
+      "runs": 4,
+      "passed": 4,
+      "failed": 0,
+      "assertions": 90,
+      "assertion_scope": "Actual g_checks counter from each O0/O2 execution",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\storage_fs\\results.json",
+          "sha256": "13f18bd06f1d912d71eb08b5a35f5e33c8a9594264f36e07b566a3b988deb740"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "uvc_reader",
+      "section": "mainline",
+      "classification": "ARMCC5_CORTEX_M7_REAL_PRODUCTION_UVC_READER_WITH_FIXTURES",
+      "hardware": "NOT_RUN",
+      "scenarios": 11,
+      "runs": 22,
+      "passed": 22,
+      "failed": 0,
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\uvc_reader\\O0\\reader_results.json",
+          "sha256": "636bf733f1fa8d3953eb748a4dd979da277c9a0b1fcb022624ac3544f55d4d1f"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\uvc_reader\\O2\\reader_results.json",
+          "sha256": "636bf733f1fa8d3953eb748a4dd979da277c9a0b1fcb022624ac3544f55d4d1f"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "oled",
+      "section": "mainline",
+      "classification": "ARMCC5_CORTEX_M_REAL_PRODUCTION_MODULES_WITH_HARDWARE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "runs": 50,
+      "passed": 50,
+      "failed": 0,
+      "not_run": 0,
+      "assertions": 11156,
+      "source_changes": 0,
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\oled.log",
+          "sha256": "b600d263d648cdb695adbd57a305a47a419d9093dd097b172c44d899cab47fee"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "oled_ui",
+      "section": "mainline",
+      "classification": "ARMCC5_CORTEX_M_REAL_PRODUCTION_MODULES_WITH_HARDWARE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "runs": 184,
+      "passed": 184,
+      "failed": 0,
+      "assertions": 460204,
+      "scenarios": 92,
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\oled_ui.log",
+          "sha256": "42806e1f706d0962bb72c7aabe1204e4e6401c633dafd1b6664114614ce5870e"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "ipc_v2",
+      "section": "mainline",
+      "classification": "ARMCC5_CORTEX_M_REAL_PRODUCTION_MODULES_WITH_HARDWARE_FIXTURES",
+      "hardware": "NOT_RUN",
+      "runs": 512,
+      "passed": 512,
+      "failed": 0,
+      "assertions": null,
+      "scenarios": 128,
+      "roles": [
+        "CM7",
+        "CM4"
+      ],
+      "optimizations": [
+        "O0",
+        "O2"
+      ],
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\ipc_v2.log",
+          "sha256": "01e618d76772b7392cd4a6d4cbe7cb665870073dd1e04343b08339539e0bf05b"
+        }
+      ],
+      "status": "PASS",
+      "native_exit": 0
+    },
+    {
+      "suite": "ipc_runtime",
+      "section": "mainline",
+      "classification": "MATCHING_PRE_EXISTING_BASELINE_TEST_FAILURE",
+      "hardware": "NOT_RUN",
+      "runs": 260,
+      "passed": 212,
+      "failed": 48,
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\generated_historical_reports\\Tests\\IpcRuntime\\results.json",
+          "sha256": "4e2939164e01a0286c66d410bb01b1e0bc93d85953c71083779c271224925fc7"
+        }
+      ],
+      "status": "FAIL",
+      "native_exit": 1
+    },
+    {
+      "suite": "sdram_range",
+      "section": "mainline",
+      "classification": "MATCHING_PRE_EXISTING_BASELINE_TEST_FAILURE",
+      "hardware": "NOT_RUN",
+      "runs": 26,
+      "passed": 18,
+      "failed": 8,
+      "assertions": null,
+      "assertion_status": "NOT_INSTRUMENTED_IN_EXISTING_OUTPUT",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\generated_historical_reports\\Tests\\SdramRange\\results.json",
+          "sha256": "22115915587a94eb369d5a6bd01b5022da58e4314988b698a94deb034f287ce4"
+        }
+      ],
+      "status": "FAIL",
+      "native_exit": 1
+    },
+    {
+      "suite": "ipc_status_legacy",
+      "section": "mainline",
+      "classification": "MATCHING_PRE_EXISTING_BASELINE_BUILD_FAILURE",
+      "hardware": "NOT_RUN",
+      "runs": 0,
+      "passed": 0,
+      "failed": null,
+      "assertions": null,
+      "note": "Build failed before test execution; no invented planned-case count.",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\ipc_status_legacy.log",
+          "sha256": "c938c557129019bd8599e7226f3a05cddea4ea92c982ba95879211d5264efdf3"
+        }
+      ],
+      "status": "FAIL",
+      "native_exit": 1
+    },
+    {
+      "suite": "uvc_lifecycle",
+      "section": "mainline",
+      "classification": "MATCHING_PRE_EXISTING_BASELINE_BUILD_FAILURE",
+      "hardware": "NOT_RUN",
+      "runs": 0,
+      "passed": 0,
+      "failed": null,
+      "assertions": null,
+      "note": "Build failed before test execution; no invented planned-case count.",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\uvc_lifecycle.log",
+          "sha256": "b3ca33e532845ba20005a0c2ad368df9325899718fc4899bc6fe3a48d1a873b2"
+        }
+      ],
+      "status": "FAIL",
+      "native_exit": 1
+    },
+    {
+      "suite": "uvc_streaming",
+      "section": "mainline",
+      "classification": "MATCHING_PRE_EXISTING_BASELINE_BUILD_FAILURE",
+      "hardware": "NOT_RUN",
+      "runs": 0,
+      "passed": 0,
+      "failed": null,
+      "assertions": null,
+      "note": "Build failed before test execution; no invented planned-case count.",
+      "evidence": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_01\\mainline\\uvc_streaming.log",
+          "sha256": "5149f950cb30cdae643dccd368af19a0599bc5c175cf29ff9d78edcd7ebdc764"
+        }
+      ],
+      "status": "FAIL",
+      "native_exit": 1
+    },
+    {
+      "suite": "application_v3_raw_uvc",
+      "section": "appv3_profiles",
+      "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+      "status": "PASS",
+      "classification": "ARMCC5_UNMODIFIED_PRODUCTION_RAW_UVC_PATH_WITH_DEVICE_FIXTURES",
+      "scenarios": 8,
+      "runs": 16,
+      "passed": 16,
+      "failed": 0,
+      "assertions": null,
+      "assertion_status": "FULL_CASE_EXECUTED_ASSERTION_COUNTER_NOT_PRESENT",
+      "compiler_commands": 114,
+      "errors": 0,
+      "warnings": 0,
+      "hardware": "NOT_RUN",
+      "evidence": [
+        {
+          "path": "Docs/Ethernet/Integration/M1_Evidence/AppV3Profiles/ContextR1/production_raw_uvc/results.json",
+          "sha256": "4c915775bba3ffa01388aae86b6c55cd71a44b23c420e78d02f21e8b3f1416d9"
+        }
+      ]
+    },
+    {
+      "suite": "historical_board_profiles",
+      "section": "appv3_profiles",
+      "source_commit": "bf5efb5602d63c9dba554b52724be38e651e0d8b",
+      "status": "NOT_VERIFIED",
+      "prerequisite_status": "FAIL",
+      "classification": "HISTORICAL_TEST_ONLY_PATCH_CANNOT_APPLY_TO_M1",
+      "profiles": [
+        {
+          "profile": "default",
+          "arguments": [],
+          "scenario_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "planned_runs_if_prepared": 146,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "smoke_camera",
+          "arguments": [
+            "--board-smoke",
+            "camera"
+          ],
+          "scenario_ids": [
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "planned_runs_if_prepared": 10,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "smoke_usb",
+          "arguments": [
+            "--board-smoke",
+            "usb"
+          ],
+          "scenario_ids": [
+            53,
+            54,
+            55,
+            56,
+            57,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "planned_runs_if_prepared": 24,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "smoke_storage",
+          "arguments": [
+            "--board-smoke",
+            "storage"
+          ],
+          "scenario_ids": [
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "planned_runs_if_prepared": 10,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "repeat_camera",
+          "arguments": [
+            "--board-smoke",
+            "camera",
+            "--board-stress",
+            "repeat"
+          ],
+          "scenario_ids": [
+            58,
+            59
+          ],
+          "planned_runs_if_prepared": 4,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "repeat_usb",
+          "arguments": [
+            "--board-smoke",
+            "usb",
+            "--board-stress",
+            "repeat"
+          ],
+          "scenario_ids": [
+            58,
+            59,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "planned_runs_if_prepared": 22,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "repeat_storage",
+          "arguments": [
+            "--board-smoke",
+            "storage",
+            "--board-stress",
+            "repeat"
+          ],
+          "scenario_ids": [
+            58,
+            59
+          ],
+          "planned_runs_if_prepared": 4,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "recovery_usb",
+          "arguments": [
+            "--board-smoke",
+            "usb",
+            "--board-stress",
+            "recovery"
+          ],
+          "scenario_ids": [
+            58,
+            59,
+            60,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "planned_runs_if_prepared": 20,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "recovery_storage",
+          "arguments": [
+            "--board-smoke",
+            "storage",
+            "--board-stress",
+            "recovery"
+          ],
+          "scenario_ids": [
+            58,
+            59,
+            60
+          ],
+          "planned_runs_if_prepared": 6,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "record",
+          "arguments": [
+            "--record-board"
+          ],
+          "scenario_ids": [
+            96,
+            97
+          ],
+          "planned_runs_if_prepared": 4,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "joint",
+          "arguments": [
+            "--joint-board"
+          ],
+          "scenario_ids": [
+            98,
+            99,
+            100,
+            101,
+            102,
+            103
+          ],
+          "planned_runs_if_prepared": 12,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        },
+        {
+          "profile": "raw_board_profile",
+          "arguments": [
+            "--raw-uvc"
+          ],
+          "scenario_ids": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "planned_runs_if_prepared": 16,
+          "actual_runs": 0,
+          "status": "NOT_VERIFIED",
+          "reason": "Shared BoardProfiles prepare.py failed git apply --check; unprepared tree must not be used as the profile implementation."
+        }
+      ],
+      "profile_count": 12,
+      "actual_runs": 0,
+      "assertions": null,
+      "hardware": "NOT_RUN",
+      "evidence": [
+        {
+          "path": "Docs/Ethernet/Integration/M1_Evidence/AppV3Profiles/results.json",
+          "sha256": "8b7bcd246af691f8d08dae50b9162fddaefbc15ee02c319c932ae87ba98c9e32"
+        },
+        {
+          "path": "Docs/Ethernet/Integration/M1_Evidence/AppV3Profiles/prepare_verbose_check.log",
+          "sha256": "358f84e3ab05c52ba88a1aa6bc652b75e7c304ffa7abb5c3fd6e57033f46f38b"
+        }
+      ],
+      "historical_snapshot": true,
+      "superseded_by": "historical_board_profiles_context_r1"
+    },
+    {
+      "suite": "historical_board_profiles_context_r1",
+      "section": "appv3_profiles",
+      "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+      "status": "FAIL",
+      "classification": "TEST_ONLY_PATCHED_PRIVATE_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+      "profile_count": 12,
+      "actual_runs": 278,
+      "passed": 276,
+      "failed": 2,
+      "assertions": null,
+      "assertion_status": "NO_FULL_CASE_RUNTIME_COUNTER_IN_EXISTING_RUNNER",
+      "profiles": [
+        {
+          "profile": "default",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\default"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 1,
+          "status": "FAIL",
+          "actual_runs": 146,
+          "passed": 144,
+          "failed": 2,
+          "failed_cases": [
+            {
+              "optimization": "O0",
+              "id": 31,
+              "pass": false,
+              "return": 4990,
+              "failure_line": 4990,
+              "error": null
+            },
+            {
+              "optimization": "O2",
+              "id": 31,
+              "pass": false,
+              "return": 4990,
+              "failure_line": 4990,
+              "error": null
+            }
+          ],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 32.969,
+          "log_sha256": "da853a8af1304d676050ef020fd23f599e7012fd9c451da1cabaf705aa577768",
+          "results_sha256": "e5ee50d28c543980af4309654fee65b24167690859b1be1aeea632d0180122ee"
+        },
+        {
+          "profile": "joint",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\joint",
+            "--joint-board"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 32.203,
+          "log_sha256": "3d1127621ad73da956f70153a45ab5c133b5c38385857d8caf429221def07589",
+          "results_sha256": "dc99bbdc371093cc4ddee7d49bffc4d6e5953c3a4b6605a114e0589189f3a815"
+        },
+        {
+          "profile": "raw_board_profile",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\raw_board_profile",
+            "--raw-uvc"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 16,
+          "passed": 16,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 27.187,
+          "log_sha256": "c12eca67bbbb0ac0a7d0675e89fb8716c604aec9a93ad3e8259787f5fdc6d4c3",
+          "results_sha256": "4c915775bba3ffa01388aae86b6c55cd71a44b23c420e78d02f21e8b3f1416d9"
+        },
+        {
+          "profile": "record",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\record",
+            "--record-board"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 4,
+          "passed": 4,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 31.89,
+          "log_sha256": "64a07f1ac626f0f9984085abff85121ee57ce217a2542d6e97ec92d501eccc26",
+          "results_sha256": "0f241b28efd3ef5bfb61d3ee803ec467a30325ed5e9803708f4339c9bc5ba5f4"
+        },
+        {
+          "profile": "recovery_storage",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\recovery_storage",
+            "--board-smoke",
+            "storage",
+            "--board-stress",
+            "recovery"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 6,
+          "passed": 6,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 31.078,
+          "log_sha256": "959f124516ebf765001810d628aa00176a6dac357ebe84ae648e5a83bd8cd6c6",
+          "results_sha256": "5971909344d1bf35eb50916f8778dbf1e2f607d354f7a023886931d211d47d59"
+        },
+        {
+          "profile": "recovery_usb",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\recovery_usb",
+            "--board-smoke",
+            "usb",
+            "--board-stress",
+            "recovery"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 20,
+          "passed": 20,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 29.688,
+          "log_sha256": "4b36520e9c3ed24870fbd1ab11f188aa639cd2c3ef34bd37399dd6adfbefebab",
+          "results_sha256": "d0e7e2d7ab38643ebce74d9844847136a3685c11ba6b27135346b88298c9d79e"
+        },
+        {
+          "profile": "repeat_camera",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\repeat_camera",
+            "--board-smoke",
+            "camera",
+            "--board-stress",
+            "repeat"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 4,
+          "passed": 4,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 28.594,
+          "log_sha256": "23926f008208e59bc689cc53bc9f988519b4a8f671abe144d6f724e6b3853abb",
+          "results_sha256": "060b623866f1368c5e64227d465bfdcf506a039d8554e040c699a4c3d69708cb"
+        },
+        {
+          "profile": "repeat_storage",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\repeat_storage",
+            "--board-smoke",
+            "storage",
+            "--board-stress",
+            "repeat"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 4,
+          "passed": 4,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 29.5,
+          "log_sha256": "23926f008208e59bc689cc53bc9f988519b4a8f671abe144d6f724e6b3853abb",
+          "results_sha256": "060b623866f1368c5e64227d465bfdcf506a039d8554e040c699a4c3d69708cb"
+        },
+        {
+          "profile": "repeat_usb",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\repeat_usb",
+            "--board-smoke",
+            "usb",
+            "--board-stress",
+            "repeat"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 22,
+          "passed": 22,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 29.609,
+          "log_sha256": "a1e7a8aa5d210806c02c3aa004773d4ccb17675e0a0f6c5249e9677f8d908821",
+          "results_sha256": "1ae4ead0d13bce49b1e5b70ef37e994a52f616a4405b957055c2c0b82aa693c1"
+        },
+        {
+          "profile": "smoke_camera",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\smoke_camera",
+            "--board-smoke",
+            "camera"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 10,
+          "passed": 10,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 31.344,
+          "log_sha256": "a5fa153d0afd5c02f92aa66ecaead8b3129fab0fd18db75b9972672133c19a95",
+          "results_sha256": "ea81c3c42822671ce274d8729ad6d7c6ee8fc09c4c764a815791f6e9e749d0fc"
+        },
+        {
+          "profile": "smoke_storage",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\smoke_storage",
+            "--board-smoke",
+            "storage"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 10,
+          "passed": 10,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 28.782,
+          "log_sha256": "a5fa153d0afd5c02f92aa66ecaead8b3129fab0fd18db75b9972672133c19a95",
+          "results_sha256": "ea81c3c42822671ce274d8729ad6d7c6ee8fc09c4c764a815791f6e9e749d0fc"
+        },
+        {
+          "profile": "smoke_usb",
+          "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+          "command": [
+            "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "-B",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree\\Tests\\ApplicationV3\\run_tests.py",
+            "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\smoke_usb",
+            "--board-smoke",
+            "usb"
+          ],
+          "source_tree": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1\\board_profile_tree",
+          "classification": "TEST_ONLY_PATCHED_EXPORT_NOT_UNMODIFIED_PRODUCTION",
+          "native_exit": 0,
+          "status": "PASS",
+          "actual_runs": 24,
+          "passed": 24,
+          "failed": 0,
+          "failed_cases": [],
+          "assertions": null,
+          "assertion_status": "NO_FULL_SUITE_COUNTER_IN_EXISTING_RUNNER",
+          "compile_commands": 114,
+          "failed_compile_commands": 0,
+          "warning_commands": 0,
+          "elapsed_host_seconds": 29.234,
+          "log_sha256": "7db02890c32498aa51c74d20ca306036463316989be60c6bf9fe7f1cba2ffca4",
+          "results_sha256": "ce76f5f5aeb5e7b46f84191b28b7c585f0cd73d9817a30b56ae8ccc47f91277d"
+        }
+      ],
+      "prepare_status": "PASS",
+      "patch_context_lines_changed": 1,
+      "patch_added_deleted_bytes_identical": true,
+      "source_clone_unchanged": true,
+      "hardware": "NOT_RUN",
+      "evidence": [
+        {
+          "path": "Docs/Ethernet/Integration/M1_Evidence/AppV3Profiles/ContextR1/results.json",
+          "sha256": "2efc4c0d23b85587d829ee919d94cc65f2de12c97d3693407cacc953c09afe2d"
+        }
+      ]
+    }
+  ],
+  "hardware": "NOT_RUN",
+  "additional_snapshots": [
+    {
+      "source_commit": "bf5efb5602d63c9dba554b52724be38e651e0d8b",
+      "run_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles",
+      "source_unchanged": true,
+      "purpose": "Production RAW UVC and historical private BoardProfiles coverage audit"
+    },
+    {
+      "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+      "run_directory": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\appv3_profiles\\context_r1",
+      "source_unchanged": true,
+      "purpose": "Successful one-line-context-only BoardProfiles prepare, unchanged patch logic, all13 requested offline profiles"
+    }
+  ],
+  "latest_profile_result": {
+    "source_commit": "728c652715c4037237d2b6f16e3f4838babdf4a8",
+    "profile_count": 13,
+    "actual_runs": 294,
+    "passed": 292,
+    "failed": 2,
+    "remaining_failure": "default scenario31 O0/O2, unmodified last-task-is-Storage assumption",
+    "source_unchanged": true
+  }
+}

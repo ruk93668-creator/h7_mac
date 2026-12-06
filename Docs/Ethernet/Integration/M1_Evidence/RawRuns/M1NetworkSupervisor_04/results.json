@@ -1,0 +1,73 @@
+{
+  "status": "FAIL",
+  "runs": 2,
+  "passed": 1,
+  "assertions": 46,
+  "hardware_verified": false,
+  "cases": [
+    {
+      "pass": false,
+      "return": 391,
+      "failure_line": 391,
+      "error": null,
+      "diagnostics": [
+        0,
+        0,
+        2030043137,
+        1,
+        4294967288,
+        0,
+        0,
+        4294967291,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assertions": 20,
+      "id": 9,
+      "name": "terminal_result_backpressure",
+      "optimization": "O0"
+    },
+    {
+      "pass": true,
+      "return": 0,
+      "failure_line": 0,
+      "error": null,
+      "diagnostics": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assertions": 26,
+      "id": 18,
+      "name": "automatic_recovery_uses_active_snapshot",
+      "optimization": "O0"
+    }
+  ]
+}

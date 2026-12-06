@@ -5,6 +5,7 @@ import argparse
 import importlib.util
 import json
 import os
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,11 +44,23 @@ def main():
     )
     harness = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(harness)
+    harness.EXTRA_REGIONS = [(0xD0000000, 0x800000), (0x24020000, 0x10000)]
+    # Keep the production address for the JPEG section in the Cortex-M harness.
+    scatter = harness.sc.read_text()
+    assert scatter.count("RW_TEST 0x20000000") == 1
+    harness.sc.write_text(scatter.replace("RW_TEST 0x20000000",
+        "RW_NETWORK_JPEG 0x24020000 UNINIT 0xF000 { *(.network_jpeg) } RW_TEST 0x20000000"))
     # C1's Python runner only supplies ARMCC5 linking and Cortex-M execution.
     legacy_includes = {ROOT / "CM7/Application", ROOT / "CM7/Application/Tasks"}
     harness.cc = [flag for index, flag in enumerate(harness.cc)
                   if flag not in legacy_includes and
                   not (flag == "-I" and harness.cc[index + 1] in legacy_includes)]
+    sys.path.insert(0, str(ROOT / "Tests/Ethernet"))
+    from e4_sources import PORT, TRANSPORT, SERVICE, LWIP, LWIP_DHCP, LWIP_TCP, UDP_VIDEO
+    harness.cc.extend(("-I", ROOT / "Platform/Ethernet",
+                       "-I", ROOT / "ThirdParty/lwip/src/include",
+                       "-I", ROOT / "CM7/Service/Ethernet",
+                       "-DETH_NETWORK_SERVICE"))
     harness.cc.extend(("-I", V3 / "Core", "-I", V3 / "Tasks", "-I", V3 / "Runtime", "--split_sections"))
     if args.production:
         harness.cc.extend(("-I", Path(__file__).with_name("BoardProfiles"), "-DAPP_V3_VERIFY_PRODUCT=1"))
@@ -82,6 +95,12 @@ def main():
         V3 / "Services/Camera/camera_service.c",
         V3 / "Services/Storage/storage_service.c",
         V3 / "Services/USB/usb_service.c",
+        V3 / "Services/Network/network_service.c",
+        V3 / "Services/Network/network_frames.c",
+        *[ROOT / p for p in PORT + TRANSPORT + SERVICE + LWIP + LWIP_DHCP + LWIP_TCP + UDP_VIDEO],
+        Path(__file__).with_name("network_fixture.c"),
+        ROOT / "Tests/Ethernet/e6_jpeg_fixtures/e6_jpeg_fixtures.c",
+        ROOT / "Tests/Ethernet/network_board_acceptance.c",
         V3 / "Tasks/service_tasks.c",
         *sorted((V3 / "Runtime").glob("*.c")),
         kernel / "queue.c",
@@ -111,9 +130,79 @@ def main():
             scenarios = range(98, 104)
         if args.production and not args.raw_uvc:
             scenarios = [*range(24), 28, 29, *range(38, 53), *range(63, 75),
-                         *range(88, 96), 104]
+                         *range(88, 96), 104, *range(105, 172)]
         for scenario in scenarios:
-            row = harness.execute(name, "AppV3_TestRun", scenario)
+            if scenario == 128:
+                from jpeg_crc_trace import JpegCrcTrace
+                trace = JpegCrcTrace(
+                    output / (name + ".axf"),
+                    ROOT / "Tests/Ethernet/e6_jpeg_fixtures/frame0.jpg")
+                row = harness.execute(name, "AppV3_TestRun", scenario, observe=trace.attach)
+                row["jpeg_crc"] = trace.result()
+                row["pass"] = row["pass"] and row["jpeg_crc"]["pass"]
+            elif scenario == 157:
+                def seed_last_frame_token(cpu, symbols):
+                    # Seed only the near-overflow precondition. The binary runs the real API.
+                    cpu.mem_write(symbols["s_frame_token"], (0xFFFFFFFE).to_bytes(4, "little"))
+
+                row = harness.execute(name, "AppV3_TestRun", scenario, observe=seed_last_frame_token)
+            elif 159 <= scenario <= 171:
+                captured = {}
+
+                def observe_udp_video(cpu, symbols):
+                    captured.update(cpu=cpu, symbols=symbols)
+                    if scenario == 161:
+                        cpu.mem_write(symbols["s_video_frame_id"], (0xFFFFFFFE).to_bytes(4, "little"))
+                    if scenario == 160:
+                        from unicorn import UC_HOOK_CODE
+                        from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_R1
+
+                        def collect_mac_udp(emulator, address, size, user_data):
+                            length = emulator.reg_read(UC_ARM_REG_R1)
+                            if not 71 <= length <= 1434:
+                                return
+                            frame = bytes(emulator.mem_read(emulator.reg_read(UC_ARM_REG_R0), length))
+                            if frame[12:14] == b"\x08\x00" and frame[14] == 0x45 and (
+                                    frame[23] == 17 and frame[36:38] == b"\x13\x8e"):
+                                captured["datagrams"].append(frame[42:])
+
+                        captured["datagrams"] = []
+                        handler = symbols["eth_mac_tx_submit"] & ~1
+                        cpu.hook_add(UC_HOOK_CODE, collect_mac_udp, begin=handler, end=handler)
+
+                # Only the maximum JPEG copy and sustained video fixture require more Cortex-M instructions.
+                limit = 20_000_000 if scenario in (160, 169) else 3_000_000
+                row = harness.execute(name, "AppV3_TestRun", scenario, observe=observe_udp_video,
+                                      instruction_limit=limit)
+                cpu, symbols = captured["cpu"], captured["symbols"]
+                row["assertions"] = int.from_bytes(cpu.mem_read(symbols["g_udp_video_assertions"], 4), "little")
+                data = cpu.mem_read(symbols["g_udp_video_metrics"], 40)
+                names = ("heap_peak", "pbuf_pool_peak", "udp_pcb_peak", "tx_busy", "frames_sent",
+                         "frames_dropped", "datagrams_sent", "bytes_sent", "wire_datagrams", "tx_no_memory")
+                row["udp_video"] = {key: int.from_bytes(data[i * 4:(i + 1) * 4], "little")
+                                    for i, key in enumerate(names)}
+                if scenario == 160:
+                    sys.path.insert(0, str(ROOT / "Tests/Ethernet/UdpVideo"))
+                    from udp_video_receiver import Receiver
+
+                    datagrams = captured["datagrams"]
+                    receiver = Receiver()
+                    completed = [frame for i, datagram in enumerate(reversed(datagrams))
+                                 if (frame := receiver.feed(datagram, ("192.168.50.2", 49152), i / 1000))
+                                 is not None]
+                    jpeg = b"\xff\xd8" + b"\x55" * (61440 - 4) + b"\xff\xd9"
+                    matching = len(completed) == 1 and completed[0].jpeg == jpeg
+                    passed = len(datagrams) == 46 and matching and receiver.pending_count == 0
+                    row["receiver_reassembly"] = {"pass": passed, "assertions": 3,
+                                                   "datagrams": len(datagrams),
+                                                   "jpeg_matches": matching}
+                    row["pass"] = row["pass"] and passed
+            elif scenario == 127 or (scenario == 121 and optimization == "O0"):
+                # M1 readiness queries add Cortex-M work to the unchanged Producer loops.
+                # Only the emulator instruction guard changes; C checks and deadlines stay fixed.
+                row = harness.execute(name, "AppV3_TestRun", scenario, instruction_limit=20_000_000)
+            else:
+                row = harness.execute(name, "AppV3_TestRun", scenario)
             if scenario < 49:
                 row.pop("trace", None)
             results.append({"optimization": optimization, "id": scenario, **row})

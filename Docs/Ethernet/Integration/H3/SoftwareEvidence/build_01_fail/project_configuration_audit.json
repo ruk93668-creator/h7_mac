@@ -1,0 +1,1741 @@
+{
+  "status": "PASS",
+  "checks": {
+    "one_cm7_target": true,
+    "no_old_acceptance_control": true,
+    "original_control_tasks_once": true,
+    "one_registry_variant": true,
+    "one_pool_variant": true,
+    "one_test_service": true,
+    "one_control_bridge": true,
+    "preincluded_derived_identity": true,
+    "download_on_debug_disabled": true,
+    "external_flash_script_empty": true,
+    "external_program_hooks_disabled": true
+  },
+  "target_compile_controls": "<VariousControls>\n              <MiscControls>--preinclude ../CM7/BSP/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/bsp_dcmi_hal_config.h --preinclude ../CM7/BSP/bsp_usb_hal_config.h --preinclude ../CM7/BSP/bsp_sdmmc_hal_config.h  --preinclude \"D:/32/STM32H7/h7_mac_wk/output/h3_v3_acceptance_build_20261205_01/derived/include/runtime_event.h\"</MiscControls>\n              <Define>CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=1,ETH_NETWORK_SERVICE</Define>\n              <Undefine />\n              <IncludePath>D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_01\\derived\\include;D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_01\\source\\Tests\\Ethernet\\MainH3\\Temp;../CM7/Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;..\\Common\\Inc;..\\Board\\Inc;..\\CM7\\ApplicationV3\\Core;..\\CM7\\Service;..\\CM7\\Device\\Inc;..\\CM7\\Media\\Inc;..\\CM7\\Platform;..\\CM7\\BSP;..\\CM7\\Framework;..\\CM7\\Device\\Components\\OV5640;../Middlewares/ST/STM32_USB_Device_Library/Core/Inc;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1;../Middlewares/Third_Party/FatFs;../Platform/Ethernet;../CM7/Service/Ethernet;../ThirdParty/lwip/src/include</IncludePath>\n            </VariousControls>\n          ",
+  "units": [
+    {
+      "group": "Application/MDK-ARM",
+      "file": "startup_stm32h747xx_CM7.s",
+      "path": "startup_stm32h747xx_CM7.s",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application/MDK-ARM",
+      "file": "startup_stm32h747xx_CM4.s",
+      "path": "startup_stm32h747xx_CM4.s",
+      "group_options": null,
+      "file_options": "<FileOption>\n                <CommonProperty>\n                  <UseCPPCompiler>2</UseCPPCompiler>\n                  <RVCTCodeConst>0</RVCTCodeConst>\n                  <RVCTZI>0</RVCTZI>\n                  <RVCTOtherData>0</RVCTOtherData>\n                  <ModuleSelection>0</ModuleSelection>\n                  <IncludeInBuild>0</IncludeInBuild>\n                  <AlwaysBuild>0</AlwaysBuild>\n                  <GenerateAssemblyFile>0</GenerateAssemblyFile>\n                  <AssembleAssemblyFile>0</AssembleAssemblyFile>\n                  <PublicsOnly>0</PublicsOnly>\n                  <StopOnExitCode>3</StopOnExitCode>\n                  <CustomArgument />\n                  <IncludeLibraryModules />\n                  <ComprImg>1</ComprImg>\n                </CommonProperty>\n                <FileArmAds>\n                  <Aads>\n                    <interw>2</interw>\n                    <Ropi>2</Ropi>\n                    <Rwpi>2</Rwpi>\n                    <thumb>2</thumb>\n                    <SplitLS>2</SplitLS>\n                    <SwStkChk>2</SwStkChk>\n                    <NoWarn>2</NoWarn>\n                    <uSurpInc>2</uSurpInc>\n                    <useXO>2</useXO>\n                    <ClangAsOpt>0</ClangAsOpt>\n                    <VariousControls>\n                      <MiscControls />\n                      <Define />\n                      <Undefine />\n                      <IncludePath />\n                    </VariousControls>\n                  </Aads>\n                </FileArmAds>\n              </FileOption>\n            "
+    },
+    {
+      "group": "Application/User/CM4/Core",
+      "file": "main.c",
+      "path": "../CM4/Core/Src/main.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "Application/User/CM4/Core",
+      "file": "stm32h7xx_it.c",
+      "path": "../CM4/Core/Src/stm32h7xx_it.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "Application/User/CM4/Core",
+      "file": "stm32h7xx_hal_msp.c",
+      "path": "../CM4/Core/Src/stm32h7xx_hal_msp.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "Application/User/CM7/Core",
+      "file": "main.c",
+      "path": "../CM7/Core/Src/main.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application/User/CM7/Core",
+      "file": "stm32h7xx_it.c",
+      "path": "../CM7/Core/Src/stm32h7xx_it.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application/User/CM7/Core",
+      "file": "stm32h7xx_hal_msp.c",
+      "path": "../CM7/Core/Src/stm32h7xx_hal_msp.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_cortex.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_pwr.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_pwr_ex.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_rcc.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_rcc_ex.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_flash.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_flash_ex.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_gpio.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_hsem.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_dma.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_dma_ex.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_mdma.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_i2c.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_i2c_ex.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_exti.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_sdram.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_sdram.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_ll_fmc.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_fmc.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_dcmi.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dcmi.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_pcd.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_pcd_ex.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_ll_usb.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_hal_sd.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_sd.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/STM32H7xx_HAL_Driver",
+      "file": "stm32h7xx_ll_sdmmc.c",
+      "path": "../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_sdmmc.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Drivers/CMSIS",
+      "file": "system_stm32h7xx_dualcore_boot_cm4_cm7.c",
+      "path": "../Common/Src/system_stm32h7xx_dualcore_boot_cm4_cm7.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_application.c",
+      "path": "../Common/Src/ipc_application.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_application.h",
+      "path": "../Common/Inc/ipc_application.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_runtime.c",
+      "path": "../Common/Src/ipc_runtime.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_runtime.h",
+      "path": "../Common/Inc/ipc_runtime.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_core.c",
+      "path": "../Common/Src/ipc_core.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_core.h",
+      "path": "../Common/Inc/ipc_core.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_status.h",
+      "path": "../Common/Inc/ipc_status.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_shared.c",
+      "path": "../Common/Src/ipc_shared.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "camera_config.h",
+      "path": "..\\Common\\Inc\\camera_config.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "sys_result.h",
+      "path": "..\\Common\\Inc\\sys_result.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_fault.h",
+      "path": "..\\Common\\Inc\\ipc_fault.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "ipc_config.h",
+      "path": "..\\Common\\Inc\\ipc_config.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "framework_runtime.h",
+      "path": "..\\Common\\Inc\\framework_runtime.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "framework_event.h",
+      "path": "..\\Common\\Inc\\framework_event.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "framework_timer.h",
+      "path": "..\\Common\\Inc\\framework_timer.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Common",
+      "file": "framework_list.h",
+      "path": "..\\Common\\Inc\\framework_list.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application",
+      "file": "app_main.c",
+      "path": "../CM4/Application/app_main.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application",
+      "file": "app_oled.c",
+      "path": "../CM4/Application/app_oled.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application",
+      "file": "app_oled.h",
+      "path": "../CM4/Application/app_oled.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Framework",
+      "file": "framework_init.c",
+      "path": "../CM4/Framework/framework_init.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Framework",
+      "file": "framework_init.h",
+      "path": "../CM4/Framework/framework_init.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Framework",
+      "file": "framework_runtime.c",
+      "path": "../CM4/Framework/framework_runtime.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Framework",
+      "file": "framework_event.c",
+      "path": "../CM4/Framework/framework_event.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Framework",
+      "file": "framework_timer.c",
+      "path": "../CM4/Framework/framework_timer.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Service",
+      "file": "ipc_service.c",
+      "path": "../CM4/Service/ipc_service.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Service",
+      "file": "ipc_service.h",
+      "path": "../CM4/Service/ipc_service.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Device",
+      "file": "device.c",
+      "path": "../CM4/Device/Src/device.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Device",
+      "file": "device.h",
+      "path": "../CM4/Device/Inc/device.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Device",
+      "file": "oled_device.h",
+      "path": "../CM4/Device/Inc/oled_device.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Device",
+      "file": "oled_device.c",
+      "path": "../CM4/Device/Src/oled_device.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Platform",
+      "file": "ipc_platform.c",
+      "path": "../CM4/Platform/ipc_platform.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Platform",
+      "file": "platform_time.c",
+      "path": "../CM4/Platform/platform_time.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Platform",
+      "file": "platform_time.h",
+      "path": "../CM4/Platform/platform_time.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_assets.inc",
+      "path": "../CM4/Application/UI/Assets/oled_ui_assets.inc",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_bitmaps.inc",
+      "path": "../CM4/Application/UI/Assets/oled_ui_bitmaps.inc",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui.c",
+      "path": "../CM4/Application/UI/oled_ui.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui.h",
+      "path": "../CM4/Application/UI/oled_ui.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_anim.c",
+      "path": "../CM4/Application/UI/oled_ui_anim.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_anim.h",
+      "path": "../CM4/Application/UI/oled_ui_anim.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_draw.c",
+      "path": "../CM4/Application/UI/oled_ui_draw.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_draw.h",
+      "path": "../CM4/Application/UI/oled_ui_draw.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_input.c",
+      "path": "../CM4/Application/UI/oled_ui_input.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_input.h",
+      "path": "../CM4/Application/UI/oled_ui_input.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_menu.c",
+      "path": "../CM4/Application/UI/oled_ui_menu.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_menu.h",
+      "path": "../CM4/Application/UI/oled_ui_menu.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_page.c",
+      "path": "../CM4/Application/UI/oled_ui_page.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_page.h",
+      "path": "../CM4/Application/UI/oled_ui_page.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_status.c",
+      "path": "../CM4/Application/UI/oled_ui_status.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_status.h",
+      "path": "../CM4/Application/UI/oled_ui_status.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_tools.c",
+      "path": "../CM4/Application/UI/oled_ui_tools.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_tools.h",
+      "path": "../CM4/Application/UI/oled_ui_tools.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_font.c",
+      "path": "../CM4/Application/UI/oled_ui_font.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\Application\\UI",
+      "file": "oled_ui_font.h",
+      "path": "../CM4/Application/UI/oled_ui_font.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\BSP",
+      "file": "bsp_iic.c",
+      "path": "../CM4/BSP/bsp_iic.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\BSP",
+      "file": "bsp_iic.h",
+      "path": "../CM4/BSP/bsp_iic.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\BSP",
+      "file": "bsp_u7.c",
+      "path": "../CM4/BSP/bsp_u7.c",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "CM4\\BSP",
+      "file": "bsp_u7.h",
+      "path": "../CM4/BSP/bsp_u7.h",
+      "group_options": "<GroupOption>\n            <CommonProperty>\n              <UseCPPCompiler>0</UseCPPCompiler>\n              <RVCTCodeConst>0</RVCTCodeConst>\n              <RVCTZI>0</RVCTZI>\n              <RVCTOtherData>0</RVCTOtherData>\n              <ModuleSelection>0</ModuleSelection>\n              <IncludeInBuild>0</IncludeInBuild>\n              <AlwaysBuild>2</AlwaysBuild>\n              <GenerateAssemblyFile>2</GenerateAssemblyFile>\n              <AssembleAssemblyFile>2</AssembleAssemblyFile>\n              <PublicsOnly>2</PublicsOnly>\n              <StopOnExitCode>11</StopOnExitCode>\n              <CustomArgument />\n              <IncludeLibraryModules />\n              <ComprImg>1</ComprImg>\n            </CommonProperty>\n            <GroupArmAds>\n              <Cads>\n                <interw>2</interw>\n                <Optim>0</Optim>\n                <oTime>2</oTime>\n                <SplitLS>2</SplitLS>\n                <OneElfS>2</OneElfS>\n                <Strict>2</Strict>\n                <EnumInt>2</EnumInt>\n                <PlainCh>2</PlainCh>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <wLevel>4</wLevel>\n                <uThumb>2</uThumb>\n                <uSurpInc>2</uSurpInc>\n                <uC99>2</uC99>\n                <uGnu>2</uGnu>\n                <useXO>2</useXO>\n                <v6Lang>0</v6Lang>\n                <v6LangP>0</v6LangP>\n                <vShortEn>2</vShortEn>\n                <vShortWch>2</vShortWch>\n                <v6Lto>2</v6Lto>\n                <v6WtE>2</v6WtE>\n                <v6Rtti>2</v6Rtti>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Cads>\n              <Aads>\n                <interw>2</interw>\n                <Ropi>2</Ropi>\n                <Rwpi>2</Rwpi>\n                <thumb>2</thumb>\n                <SplitLS>2</SplitLS>\n                <SwStkChk>2</SwStkChk>\n                <NoWarn>2</NoWarn>\n                <uSurpInc>2</uSurpInc>\n                <useXO>2</useXO>\n                <ClangAsOpt>0</ClangAsOpt>\n                <VariousControls>\n                  <MiscControls />\n                  <Define />\n                  <Undefine />\n                  <IncludePath />\n                </VariousControls>\n              </Aads>\n            </GroupArmAds>\n          </GroupOption>\n          ",
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_context.h",
+      "path": "../CM7/ApplicationV3/Core/app_context.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_events.c",
+      "path": "../CM7/ApplicationV3/Core/app_events.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_events.h",
+      "path": "../CM7/ApplicationV3/Core/app_events.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_main.c",
+      "path": "../CM7/ApplicationV3/Core/app_main.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_main.h",
+      "path": "../CM7/ApplicationV3/Core/app_main.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_messages.c",
+      "path": "../CM7/ApplicationV3/Core/app_messages.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_messages.h",
+      "path": "../CM7/ApplicationV3/Core/app_messages.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_services.c",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_01\\derived\\app_services.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_services.h",
+      "path": "../CM7/ApplicationV3/Core/app_services.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_status.c",
+      "path": "../CM7/ApplicationV3/Core/app_status.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_status.h",
+      "path": "../CM7/ApplicationV3/Core/app_status.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_tasks.c",
+      "path": "../CM7/ApplicationV3/Core/app_tasks.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "app_tasks.h",
+      "path": "../CM7/ApplicationV3/Core/app_tasks.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "video_config.c",
+      "path": "../CM7/ApplicationV3/Core/video_config.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Core",
+      "file": "video_config.h",
+      "path": "../CM7/ApplicationV3/Core/video_config.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "queue_pool.c",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_01\\derived\\queue_pool.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "queue_pool.h",
+      "path": "../CM7/ApplicationV3/Runtime/queue_pool.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "service_event_loop.c",
+      "path": "../CM7/ApplicationV3/Runtime/service_event_loop.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "service_event_loop.h",
+      "path": "../CM7/ApplicationV3/Runtime/service_event_loop.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "service_record.c",
+      "path": "../CM7/ApplicationV3/Runtime/service_record.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "service_record.h",
+      "path": "../CM7/ApplicationV3/Runtime/service_record.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "service_events.c",
+      "path": "../CM7/ApplicationV3/Runtime/service_events.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "service_events.h",
+      "path": "../CM7/ApplicationV3/Runtime/service_events.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "service_mailbox.c",
+      "path": "../CM7/ApplicationV3/Runtime/service_mailbox.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Runtime",
+      "file": "service_mailbox.h",
+      "path": "../CM7/ApplicationV3/Runtime/service_mailbox.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Services",
+      "file": "camera_service.c",
+      "path": "../CM7/ApplicationV3/Services/Camera/camera_service.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Services",
+      "file": "storage_service.c",
+      "path": "../CM7/ApplicationV3/Services/Storage/storage_service.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Services",
+      "file": "usb_service.c",
+      "path": "../CM7/ApplicationV3/Services/USB/usb_service.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Services",
+      "file": "camera_service.h",
+      "path": "../CM7/ApplicationV3/Services/Camera/camera_service.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Services",
+      "file": "storage_service.h",
+      "path": "../CM7/ApplicationV3/Services/Storage/storage_service.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Services",
+      "file": "usb_service.h",
+      "path": "../CM7/ApplicationV3/Services/USB/usb_service.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Services",
+      "file": "network_service.c",
+      "path": "../CM7/ApplicationV3/Services/Network/network_service.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Services",
+      "file": "network_frames.c",
+      "path": "../CM7/ApplicationV3/Services/Network/network_frames.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Tasks",
+      "file": "ipc_task.c",
+      "path": "../CM7/ApplicationV3/Tasks/ipc_task.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Tasks",
+      "file": "ipc_task.h",
+      "path": "../CM7/ApplicationV3/Tasks/ipc_task.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Tasks",
+      "file": "service_tasks.c",
+      "path": "../CM7/ApplicationV3/Tasks/service_tasks.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Application V3 / Tasks",
+      "file": "service_tasks.h",
+      "path": "../CM7/ApplicationV3/Tasks/service_tasks.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Framework",
+      "file": "framework_init.c",
+      "path": "../CM7/Framework/framework_init.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Framework",
+      "file": "framework_init.h",
+      "path": "../CM7/Framework/framework_init.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Framework",
+      "file": "framework_runtime.c",
+      "path": "../CM7/Framework/framework_runtime.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Framework",
+      "file": "framework_event.c",
+      "path": "../CM7/Framework/framework_event.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Framework",
+      "file": "framework_timer.c",
+      "path": "../CM7/Framework/framework_timer.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "ipc_service.c",
+      "path": "../CM7/Service/ipc_service.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "ipc_service.h",
+      "path": "../CM7/Service/ipc_service.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "usb_uvc.h",
+      "path": "../CM7/Service/usb_uvc.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "usb_uvc_desc.h",
+      "path": "../CM7/Service/usb_uvc_desc.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "usb_uvc_desc.c",
+      "path": "../CM7/Service/usb_uvc_desc.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "usb_uvc_class.c",
+      "path": "../CM7/Service/usb_uvc_class.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "usb_test_device.c",
+      "path": "../CM7/Service/usb_test_device.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "usb_mode.c",
+      "path": "../CM7/Service/usb_mode.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "usb_mode.h",
+      "path": "../CM7/Service/usb_mode.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "usb_uvc_payload.c",
+      "path": "../CM7/Service/usb_uvc_payload.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "usb_uvc_payload.h",
+      "path": "../CM7/Service/usb_uvc_payload.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "jpeg_frame.c",
+      "path": "../CM7/Service/jpeg_frame.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "jpeg_frame.h",
+      "path": "../CM7/Service/jpeg_frame.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "mjpeg_avi.c",
+      "path": "../CM7/Service/mjpeg_avi.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Service",
+      "file": "mjpeg_avi.h",
+      "path": "../CM7/Service/mjpeg_avi.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Device",
+      "file": "device.c",
+      "path": "../CM7/Device/Src/device.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Device",
+      "file": "device.h",
+      "path": "../CM7/Device/Inc/device.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Device",
+      "file": "ov5640_device.c",
+      "path": "../CM7/Device/Src/ov5640_device.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Device",
+      "file": "ov5640_device.h",
+      "path": "../CM7/Device/Inc/ov5640_device.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Device",
+      "file": "ov5640.c",
+      "path": "../CM7/Device/Components/OV5640/ov5640.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Device",
+      "file": "ov5640_reg.c",
+      "path": "../CM7/Device/Components/OV5640/ov5640_reg.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Media",
+      "file": "camera_mjpeg_fifo.c",
+      "path": "../CM7/Media/Src/camera_mjpeg_fifo.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Media",
+      "file": "camera_mjpeg_fifo.h",
+      "path": "../CM7/Media/Inc/camera_mjpeg_fifo.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Media",
+      "file": "camera_capture.c",
+      "path": "../CM7/Media/Src/camera_capture.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Media",
+      "file": "camera_capture.h",
+      "path": "../CM7/Media/Inc/camera_capture.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "ipc_platform.c",
+      "path": "../CM7/Platform/ipc_platform.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "platform_time.c",
+      "path": "../CM7/Platform/platform_time.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "platform_sync.c",
+      "path": "../CM7/Platform/platform_sync.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "platform_time.h",
+      "path": "../CM7/Platform/platform_time.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "usb_device.c",
+      "path": "../CM7/Platform/usb_device.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "usb_device.h",
+      "path": "../CM7/Platform/usb_device.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "usbd_conf.h",
+      "path": "../CM7/Platform/usbd_conf.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "sd_block.c",
+      "path": "../CM7/Platform/sd_block.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "sd_block.h",
+      "path": "../CM7/Platform/sd_block.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "storage_fs.c",
+      "path": "../CM7/Platform/storage_fs.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "diskio.c",
+      "path": "../CM7/Platform/diskio.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "storage_fs.h",
+      "path": "../CM7/Platform/storage_fs.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "fatfs_diskio.h",
+      "path": "../CM7/Platform/fatfs_diskio.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\Platform",
+      "file": "ffconf.h",
+      "path": "../CM7/Platform/ffconf.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_camera.c",
+      "path": "../CM7/BSP/bsp_camera.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_camera.h",
+      "path": "../CM7/BSP/bsp_camera.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_dcmi.c",
+      "path": "../CM7/BSP/bsp_dcmi.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_dcmi.h",
+      "path": "../CM7/BSP/bsp_dcmi.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_dcmi_hal_config.h",
+      "path": "../CM7/BSP/bsp_dcmi_hal_config.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_sdram.c",
+      "path": "../CM7/BSP/bsp_sdram.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_sdram.h",
+      "path": "../CM7/BSP/bsp_sdram.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_sdram_hal_config.h",
+      "path": "../CM7/BSP/bsp_sdram_hal_config.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_usb.c",
+      "path": "../CM7/BSP/bsp_usb.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_usb.h",
+      "path": "../CM7/BSP/bsp_usb.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_usb_hal_config.h",
+      "path": "../CM7/BSP/bsp_usb_hal_config.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_sdmmc.c",
+      "path": "../CM7/BSP/bsp_sdmmc.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_sdmmc.h",
+      "path": "../CM7/BSP/bsp_sdmmc.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_sdmmc_hal_config.h",
+      "path": "../CM7/BSP/bsp_sdmmc_hal_config.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7\\BSP",
+      "file": "bsp_sdmmc_memory.c",
+      "path": "../CM7/BSP/bsp_sdmmc_memory.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Middlewares/USB_Device_Core",
+      "file": "usbd_core.c",
+      "path": "../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Middlewares/USB_Device_Core",
+      "file": "usbd_ctlreq.c",
+      "path": "../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Middlewares/USB_Device_Core",
+      "file": "usbd_ioreq.c",
+      "path": "../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 FreeRTOS P0",
+      "file": "platform_rtos.c",
+      "path": "../CM7/Platform/platform_rtos.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 FreeRTOS P0",
+      "file": "platform_hal_timebase.c",
+      "path": "../CM7/Platform/platform_hal_timebase.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 FreeRTOS P0",
+      "file": "platform_rtos.h",
+      "path": "../CM7/Platform/platform_rtos.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 FreeRTOS P0",
+      "file": "FreeRTOSConfig.h",
+      "path": "../CM7/Platform/FreeRTOSConfig.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 FreeRTOS P0",
+      "file": "tasks.c",
+      "path": "../Middlewares/Third_Party/FreeRTOS/Source/tasks.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 FreeRTOS P0",
+      "file": "list.c",
+      "path": "../Middlewares/Third_Party/FreeRTOS/Source/list.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 FreeRTOS P0",
+      "file": "queue.c",
+      "path": "../Middlewares/Third_Party/FreeRTOS/Source/queue.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 FreeRTOS P0",
+      "file": "port.c",
+      "path": "../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1/port.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 Native Runtime",
+      "file": "runtime_event.c",
+      "path": "../Common/Src/runtime_event.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "CM7 Native Runtime",
+      "file": "runtime_event.h",
+      "path": "../Common/Inc/runtime_event.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "FatFs",
+      "file": "ff.c",
+      "path": "../Middlewares/Third_Party/FatFs/ff.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet independent driver",
+      "file": "eth_phy.c",
+      "path": "../Platform/Ethernet/eth_phy.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet independent driver",
+      "file": "eth_dma.c",
+      "path": "../Platform/Ethernet/eth_dma.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet independent driver",
+      "file": "eth_memory.c",
+      "path": "../Platform/Ethernet/eth_memory.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet independent driver",
+      "file": "eth_mac.c",
+      "path": "../Platform/Ethernet/eth_mac.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet independent driver",
+      "file": "eth_board_stm32h747.c",
+      "path": "../Platform/Ethernet/eth_board_stm32h747.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP port",
+      "file": "eth_netif.c",
+      "path": "../Platform/Ethernet/eth_netif.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP port",
+      "file": "eth_network.c",
+      "path": "../Platform/Ethernet/eth_network.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP port",
+      "file": "eth_udp.c",
+      "path": "../Platform/Ethernet/eth_udp.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP port",
+      "file": "eth_udp_tx.c",
+      "path": "../Platform/Ethernet/eth_udp_tx.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP port",
+      "file": "eth_tcp.c",
+      "path": "../Platform/Ethernet/eth_tcp.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP port",
+      "file": "eth_transport.c",
+      "path": "../Platform/Ethernet/eth_transport.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP port",
+      "file": "eth_lwip_time.c",
+      "path": "../Platform/Ethernet/eth_lwip_time.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP port",
+      "file": "eth_lwip_assert.c",
+      "path": "../Platform/Ethernet/eth_lwip_assert.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP port",
+      "file": "eth_execution.c",
+      "path": "../Platform/Ethernet/eth_execution.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet Service",
+      "file": "eth_http.c",
+      "path": "../CM7/Service/Ethernet/eth_http.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet Service",
+      "file": "eth_udp_video.c",
+      "path": "../CM7/Service/Ethernet/eth_udp_video.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet Service",
+      "file": "eth_mjpeg.c",
+      "path": "../CM7/Service/Ethernet/eth_mjpeg.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet Service",
+      "file": "eth_jpeg_copy.c",
+      "path": "..\\CM7\\Service\\Ethernet\\eth_jpeg_copy.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "def.c",
+      "path": "../ThirdParty/lwip/src/core/def.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "init.c",
+      "path": "../ThirdParty/lwip/src/core/init.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "inet_chksum.c",
+      "path": "../ThirdParty/lwip/src/core/inet_chksum.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "ip.c",
+      "path": "../ThirdParty/lwip/src/core/ip.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "mem.c",
+      "path": "../ThirdParty/lwip/src/core/mem.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "memp.c",
+      "path": "../ThirdParty/lwip/src/core/memp.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "netif.c",
+      "path": "../ThirdParty/lwip/src/core/netif.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "pbuf.c",
+      "path": "../ThirdParty/lwip/src/core/pbuf.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "raw.c",
+      "path": "../ThirdParty/lwip/src/core/raw.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "stats.c",
+      "path": "../ThirdParty/lwip/src/core/stats.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "sys.c",
+      "path": "../ThirdParty/lwip/src/core/sys.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "timeouts.c",
+      "path": "../ThirdParty/lwip/src/core/timeouts.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "etharp.c",
+      "path": "../ThirdParty/lwip/src/core/ipv4/etharp.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "icmp.c",
+      "path": "../ThirdParty/lwip/src/core/ipv4/icmp.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "ip4.c",
+      "path": "../ThirdParty/lwip/src/core/ipv4/ip4.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "ip4_addr.c",
+      "path": "../ThirdParty/lwip/src/core/ipv4/ip4_addr.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "ethernet.c",
+      "path": "../ThirdParty/lwip/src/netif/ethernet.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "udp.c",
+      "path": "../ThirdParty/lwip/src/core/udp.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "dhcp.c",
+      "path": "../ThirdParty/lwip/src/core/ipv4/dhcp.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "acd.c",
+      "path": "../ThirdParty/lwip/src/core/ipv4/acd.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "tcp.c",
+      "path": "../ThirdParty/lwip/src/core/tcp.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "tcp_in.c",
+      "path": "../ThirdParty/lwip/src/core/tcp_in.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "Ethernet lwIP 2.2.1",
+      "file": "tcp_out.c",
+      "path": "../ThirdParty/lwip/src/core/tcp_out.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "H3 temporary V3 Test Service",
+      "file": "h3_control_bridge.c",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_01\\source\\Tests\\Ethernet\\MainH3\\Temp\\h3_control_bridge.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "H3 temporary V3 Test Service",
+      "file": "h3_control_bridge.h",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_01\\source\\Tests\\Ethernet\\MainH3\\Temp\\h3_control_bridge.h",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "H3 temporary V3 Test Service",
+      "file": "h3_poll_link.c",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_01\\source\\Tests\\Ethernet\\MainH3\\Temp\\h3_poll_link.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "H3 temporary V3 Test Service",
+      "file": "h3_test_service.c",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_01\\source\\Tests\\Ethernet\\MainH3\\Temp\\h3_test_service.c",
+      "group_options": null,
+      "file_options": null
+    },
+    {
+      "group": "H3 temporary V3 Test Service",
+      "file": "h3_test_service.h",
+      "path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\h3_v3_acceptance_build_20261205_01\\source\\Tests\\Ethernet\\MainH3\\Temp\\h3_test_service.h",
+      "group_options": null,
+      "file_options": null
+    }
+  ]
+}

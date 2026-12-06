@@ -1,0 +1,10 @@
+--- Common/Inc/runtime_event.h
++++ D:\32\STM32H7\h7_mac_wk\output\h3_v3_acceptance_build_20261205_02\derived\include\runtime_event.h
+@@ -12,6 +12,7 @@
+     RUNTIME_TARGET_IPC,
+     RUNTIME_TARGET_STORAGE,
+     RUNTIME_TARGET_NETWORK, //唯一lwIP执行任务，追加身份不改变旧任务编号
++    RUNTIME_TARGET_H3_TEST,
+     RUNTIME_TARGET_COUNT
+ } RuntimeEventTarget_t;
+ 

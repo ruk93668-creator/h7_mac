@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "scope": "U0 PC-only audit and protocol model",
+  "reference_commit": "4cb476eef970f0b5a04eefd722adcf72255a94cc",
+  "tools": {
+    "python": "3.11.4",
+    "tshark": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+    "pillow": "12.2.0"
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s Tests/Ethernet/RtpJpegAudit -v",
+    "count": 21,
+    "output": [
+      "test_dri_and_rst_are_detected_independently (test_protocol.JpegMarkerTests.test_dri_and_rst_are_detected_independently) ... ok",
+      "test_misplaced_restart_and_duplicate_table_rejected (test_protocol.JpegMarkerTests.test_misplaced_restart_and_duplicate_table_rejected) ... ok",
+      "test_missing_eoi_and_oversized_segment_rejected (test_protocol.JpegMarkerTests.test_missing_eoi_and_oversized_segment_rejected) ... ok",
+      "test_mutated_huffman_symbol_same_counts_and_length_fails (test_protocol.JpegMarkerTests.test_mutated_huffman_symbol_same_counts_and_length_fails) ... ok",
+      "test_profile_recognizes_sampling_and_byte_stuffing (test_protocol.JpegMarkerTests.test_profile_recognizes_sampling_and_byte_stuffing) ... ok",
+      "test_quantizer_precision_16_is_recorded_but_rejected (test_protocol.JpegMarkerTests.test_quantizer_precision_16_is_recorded_but_rejected) ... ok",
+      "test_rfc_vectors_are_complete (test_protocol.JpegMarkerTests.test_rfc_vectors_are_complete) ... ok",
+      "test_second_scan_rejected (test_protocol.JpegMarkerTests.test_second_scan_rejected) ... ok",
+      "test_sos_selector_order_and_progressive_mode_rejected (test_protocol.JpegMarkerTests.test_sos_selector_order_and_progressive_mode_rejected) ... ok",
+      "test_zigzag_has_correct_endpoints_and_all_coefficients (test_protocol.JpegMarkerTests.test_zigzag_has_correct_endpoints_and_all_coefficients) ... ok",
+      "test_audit_parser_checks_multipart_not_bare_jpeg (test_protocol.RtpEnvelopeTests.test_audit_parser_checks_multipart_not_bare_jpeg) ... ok",
+      "test_clock_at_90khz_with_wrapping_source_and_rtp (test_protocol.RtpEnvelopeTests.test_clock_at_90khz_with_wrapping_source_and_rtp) ... ok",
+      "test_committed_h4_analysis_has_all_frames_and_full_tables (test_protocol.RtpEnvelopeTests.test_committed_h4_analysis_has_all_frames_and_full_tables) ... ok",
+      "test_datagram_limit_and_split_boundaries (test_protocol.RtpEnvelopeTests.test_datagram_limit_and_split_boundaries) ... ok",
+      "test_header_network_byte_order_marker_and_wrap (test_protocol.RtpEnvelopeTests.test_header_network_byte_order_marker_and_wrap) ... ok",
+      "test_invalid_q_mbz_precision_length_and_offset (test_protocol.RtpEnvelopeTests.test_invalid_q_mbz_precision_length_and_offset) ... ok",
+      "test_missing_first_middle_final_and_duplicate_conflict_drop_frame (test_protocol.RtpEnvelopeTests.test_missing_first_middle_final_and_duplicate_conflict_drop_frame) ... ok",
+      "test_overlap_mixed_source_marker_early_and_sequence_gap (test_protocol.RtpEnvelopeTests.test_overlap_mixed_source_marker_early_and_sequence_gap) ... ok",
+      "test_reconstructed_jpeg_markers_are_canonical (test_protocol.RtpEnvelopeTests.test_reconstructed_jpeg_markers_are_canonical) ... ok",
+      "test_reordered_and_exact_duplicate_are_accepted (test_protocol.RtpEnvelopeTests.test_reordered_and_exact_duplicate_are_accepted) ... ok",
+      "test_zero_or_excessive_size_and_bad_type_rejected (test_protocol.RtpEnvelopeTests.test_zero_or_excessive_size_and_bad_type_rejected) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 21 tests in 0.011s",
+      "",
+      "OK"
+    ]
+  },
+  "h4_audit": {
+    "frames": 100,
+    "type_counts": {
+      "0": 100
+    },
+    "dri_frames": 0,
+    "rst_frames": 0,
+    "all_dqt_identical": true,
+    "all_dht_identical": true,
+    "pixel_roundtrip_matches": 100
+  },
+  "byte_identical_reproduction": {
+    "h4_100_frames.json": "46351e36a3b7bc557269726025ca770470ec5da3ea6dabcd3a5f1ff1c2a8e369",
+    "rfc2435_tables.json": "23398c859076e4ddb3f178612532742ada27a32251669c45acd1ba5c1ed9d822"
+  },
+  "hardware_rtp_test": "NOT_RUN",
+  "production_build": "NOT_RUN"
+}

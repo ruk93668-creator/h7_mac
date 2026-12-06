@@ -1,0 +1,19 @@
+{
+  "baseline": "78278968afafe881f8bda2584c490206ef9a191a",
+  "fixture": "Tests/ApplicationV3/startup_test.c",
+  "status": "PASS",
+  "original_assertion_sites": 1381,
+  "current_assertion_sites": 1384,
+  "all_original_expressions_preserved_in_order": true,
+  "original_fingerprint": "ccc5cd7840f2adecb10c34f95b8eed1eebba639fda7b03c7b37802573e4263e9",
+  "current_fingerprint": "c392d08ccfb685f15705edcb65ff92f686c12d253adab0b1e6c7b3dbd535f9c7",
+  "scenario_143": {
+    "original_sites": 24,
+    "current_sites": 24,
+    "unchanged": true,
+    "fingerprint": "41174d5596d1eed0864943b26171545f37104976c1254f1faf86920c0f564e57",
+    "runtime_classification": "CONTRACT_SUPERSEDED_EXPECTED_FAIL_NOT_PASS",
+    "mailbox_replacement": "NetworkSupervisor scenario 17",
+    "production_admission": "NetworkSupervisor scenario 10"
+  }
+}
