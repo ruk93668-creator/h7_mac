@@ -73,7 +73,7 @@ Tests/QspiMainlineR1/
 | `process.spawn(spec, parent_id)` | argv 数组、cwd、受控环境、期限 | ProcessRecord 与原始 stdout/stderr；禁止 shell 拼接，必须等待并回收子进程树 |
 | `toolchain.compile(spec, context)` | 不可变 CompileSpec | CompileRecord 与目标文件；优化冲突或未申报源文件使证据 INVALID |
 | `toolchain.assemble(spec, context)` | AssemblySpec、ExpectedUnit、实际汇编及预处理输入 | AssemblyRecord 与对象文件；汇编优化等级标为 NOT_APPLICABLE，不计入 C 的 O0/O2 覆盖 |
-| `toolchain.link(spec, context)` | LinkSpec、成功的 CompileRecord 与库/Scatter 绑定 | LinkRecord；链接输入来源不明或缺少实际命令时 INVALID，不把链接失败映射成用例 FAIL |
+| `toolchain.link(spec, context)` | LinkSpec、同一 BuildAttempt 内成功且验证有效的 CompileRecord/AssemblyRecord 及其对象；外部对象/库的完整 provenance 与文件摘要、实际库成员；Scatter/包含文件、入口、响应文件及有序输入绑定 | LinkRecord；逐项核对 ExpectedLink、生产者与实际输入字节。外部输入须为冻结计划显式声明，不伪造本次编译/汇编记录；任何来源不明、跨 attempt 偷用内部对象或缺少实际命令均 INVALID，不把链接失败映射成用例 FAIL |
 | `keil_build.rebuild(spec, context)` | 冻结工程、Target、模式、工具链、独立输出目录 | KeilBuildRecord，引用全部编译/链接记录；UV4 退出 0 不能替代完整性及零警告证明 |
 | `adapter.execute(context)` | 已链接镜像、CaseSpec、统一期限 | 每例 CaseResult；未到达结束标记不算 PASS |
 | `adapter.collect(context)` | 已完成的进程与产物 | 原始输出到规范记录的映射，保留源 JSON 与解析器版本 |
@@ -82,7 +82,7 @@ Tests/QspiMainlineR1/
 | `hashes.verify(package)` | manifest、根 digest、实际文件 | 逐字节验证报告；拒绝漏列、多列、内容不匹配及越界路径 |
 | `report.render(verified_run)` | 验证报告与规范结果 | 人类报告、机器摘要；不重新执行测试或依据旧 Markdown 补结果 |
 
-依赖顺序：Plan → Snapshot / Toolchain → Discover → Prepare → Compile → Link → Execute → Collect → Compare → Seal / Verify → Report。架构自测验证各边界；比较和报告不得反向调用执行模块。
+依赖顺序：Plan → Snapshot / Toolchain → Discover → Prepare（冻结 BuildSpec、ExpectedUnit/ExpectedLink）→ 分配并持久化 BuildAttempt → 按单元分支执行 `C 源 → Compile → 对象`、`汇编源 → 必要时 Preprocess → Assemble → 对象`，并验证显式外部输入来源 → 所有必需输入有效后 Link → Execute → Collect → Compare → Seal / Verify → Report。Compile 与 Preprocess/Assemble 是可独立调度的对象生产分支，不要求所有汇编先经过 C 编译；预处理产物不是可链接对象。Link 必须等待其 ExpectedLink 声明的所有分支及外部输入就绪；前置失败时链接/用例记 NOT_RUN 并保留阻塞原因，object-only 计划按第 14 节处理。架构自测验证各边界；比较和报告不得反向调用执行模块。第 16 节定义 attempt 的产生与归属。
 
 ## 4. 统一数据模型
 
@@ -171,7 +171,7 @@ project-derived IncludePath 只是输入的一部分，还需绑定宏、预包�
 
 ## 8. 不覆盖的证据管理
 
-run_id 由计划/input digest、唯一 attempt 与时间组成；目录创建要求不存在。事件流 append-only，每次进程开始/结束立即落盘，异常时仍有部分日志；最终报告只能由封存后的记录产生。stdout/stderr 分开按原始字节保存，编码作为元数据；显示用 UTF-8 文本另存，不改写历史 GB18030 原日志。
+run_id 在构建前由计划/input digest、唯一运行标识与时间组成并分配；它是 BuildAttempt 的父命名空间，不依赖尚未产生的 attempt_id，目录创建要求不存在。事件流 append-only，每次进程开始/结束立即落盘，异常时仍有部分日志；最终报告只能由封存后的记录产生。stdout/stderr 分开按原始字节保存，编码作为元数据；显示用 UTF-8 文本另存，不改写历史 GB18030 原日志。
 
 文件内容可用 SHA256 内容寻址减少副本。manifest 中路径、大小、hash、角色、producer、process_id、input_set_id 显式绑定；不只列一串孤立的 digest。manifest 不把自身纳入自身 hash，封存后生成独立 `manifest.sha256`；SHA 清单不是签名，不能声称拥有来源认证能力。
 
@@ -371,3 +371,33 @@ CompileRecord 增补 `build_record_id`、`expected_unit_id`、`attempt_id`；Ass
 所有字符串使用双引号；引号为 `\"`、反斜线为 `\\`，控制码 U+0000–U+001F 按第 11 节相同规则转义：优先使用 `\b`、`\t`、`\n`、`\f`、`\r`，其余用小写 `\u00xx`。`/` 不转义；其他合法 Unicode scalar 直接 UTF-8，不使用可选的 `\uXXXX`、不执行 NFC/NFD，不转义 U+2028/U+2029。拒绝孤立 surrogate、重复键、非法 UTF-8 及 schema 不允许的值。路径仍须满足相对路径/唯一性和根内约束，不能通过替代转义产生同一路径的重复项。
 
 每个 files 项始终 hash **目标文件的原始字节**，不会先按本节重新序列化目标 JSON 或转换其换行；只有清单本身按本节固定写法生成。清单不 hash 自己，交付中独立给出其原字节摘要，避免自引用。规范化清单格式不会授权重写任何历史证据。本次仅更新文档与其清单并静态核对，不实现规范化器、不执行格式测试、构建或回归。
+
+## 16. BuildAttempt 的产生、归属与唯一性
+
+本次补充基线为 `22f8096395232a41d30b6c52cfac2c94e4f4b7f9`。BuildAttempt 是一个 run 内、一个 Cell 的一次完整构建尝试，涵盖该 Cell 的 ExpectedUnit、辅助生成/预处理、ExpectedLink 及相应终结记录；它不是每个编译进程各自创建的编号。非 Keil Adapter 也使用 BuildAttempt，但不伪造 KeilBuildRecord。
+
+```text
+BuildAttempt:
+  schema_version, attempt_id, run_id, cell_id, ordinal,
+  input_set_id, build_spec_ref, build_spec_digest,
+  expected_unit_ids[], expected_link_ids[],
+  previous_attempt_id: id | null, allocation_event_id,
+  build_record_id: id | null,
+  process_record_ids[], compile_record_ids[], assembly_record_ids[],
+  link_record_ids[], unit_realizations[],
+  state: ALLOCATED | RUNNING | SUCCEEDED | FAILED | BLOCKED | ABORTED | INVALID,
+  started_at: timestamp | null, finished_at: timestamp | null,
+  terminal_event_id: id | null, reason
+```
+
+**产生**：Runner 协调器在 Prepare 冻结输入和预期矩阵后、启动任何构建工具进程前分配 BuildAttempt；同一 run/Cell 的 ordinal 从 1 开始，严格递增且永不回收。分配事件含完整逻辑身份和输入绑定，必须先以原子、持久的 append-only 记录提交，才允许启动子进程。并发分支共用该已分配 attempt；Adapter、子进程及工具不得自行生成或替换它。父 run_id/输出目录也必须已唯一分配，不允许并发写入同一 run。
+
+**身份与唯一性**：逻辑身份为 `(run_id, cell_id, ordinal)`；attempt_id 为第 11 节 TIR-CJSON-1 domain=`tir.build-attempt`、version=`1`、value=`{"run_id": run_id, "cell_id": cell_id, "ordinal": ordinal}` 的完整 SHA256 小写十六进制。所有字段和算法版本都随记录保存；唯一性以逻辑元组和 ID 双重约束核验，发现重复或摘要碰撞即拒绝，不能只截取短 hash。ID 不以 PID、临时目录或墙钟时间推导；不同 run 即使使用相同输入也有不同父命名空间，而 logical_input_digest 仍可相同。
+
+**归属与传播**：一个 attempt 只能属于一个 run、一个 Cell 和一套已冻结 input_set/BuildSpec；实际编译、汇编、辅助预处理、链接进程及其记录都必须继承同一 attempt_id。ProcessRecord 增补 attempt_id；Prepare 之前的工具版本识别等非构建探测可为 null，并以 run/input/toolchain 记录归属，不计为编译、汇编或链接。构建进程不得为 null。KeilBuildRecord 增补 run_id、attempt_id，并与 BuildAttempt 双向引用。CompileRecord/AssemblyRecord/LinkRecord、UnitRealization 使用第 14 节关联键；外部输入及生成产物通过本 attempt 的计划与来源清单绑定。记录 ID 和进程 ID 各自唯一，不能用 attempt_id 取代单条记录 ID。
+
+**对应约束**：每个 attempt 对冻结计划中的每个 ExpectedUnit 恰有一条 UnitRealization；每个 ExpectedLink 要么有该 attempt 的实际 LinkRecord，要么有明确的 NOT_RUN/阻塞终结事件，不伪造实际调用。Link 只能消费本 attempt 成功且验证有效的内部对象；跨 attempt 复用内部对象不能满足完整 Rebuild。外部预编译对象/库可以是稳定输入，但必须从 Prepare 起显式列为 EXTERNAL 并绑定完整来源，不能在失败后将上一次对象改名为外部输入放行。
+
+**终结与重试**：状态由同一协调器按持久事件更新。成功要求本 attempt 全部必需单元、链接、来源和产物闭合；真实工具失败保留 FAILED，前置阻塞保留 BLOCKED，取消/崩溃保留 ABORTED，证据不一致保留 INVALID。不得只因某次子进程退出 0 发布成功。恢复日志写入不能恢复或复用已可能启动工具的旧 attempt 来继续构建；崩溃后未知部分保留其事件和状态说明。确需再次构建时，必须由已审核计划/显式调度请求分配新 ordinal 和新 attempt_id、独立输出目录，并记录 previous_attempt_id；不自动重试到成功，不删除或覆盖此前失败。
+
+任何输入、Target 模式、配置、工具或 BuildSpec 改变都需要新 Cell/输入绑定及新 attempt，不能修改已分配 attempt 的归属或期望清单。报告逐 attempt 展示原始结果与选用理由，不能拼接多个 attempt 的成功对象/记录制造一次成功构建。以上仅为设计契约，本轮没有分配或执行真实 BuildAttempt，也没有实现相关采集、自测或构建。

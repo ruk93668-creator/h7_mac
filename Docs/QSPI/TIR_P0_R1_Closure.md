@@ -41,3 +41,14 @@
 - 更新 Validation 的 `architecture_closure_r1_followup`，保留此前所有核对记录；更新 SHA256 清单且保留未改附件摘要。
 
 仅执行文档读取、编辑、JSON/摘要及变更范围静态核对；没有执行任何测试或构建，没有实现 P1、采集新的汇编/链接记录或操作实板。新模型和序列化规则均为设计契约，尚未取得软件实施验证证据。
+
+## 再审核补充：链接分支与 BuildAttempt
+
+本次补充基线为 `22f8096395232a41d30b6c52cfac2c94e4f4b7f9`，仍只修改相同四份 TIR_P0 文档：
+
+- Architecture 第 3 节 toolchain.link 明确接受同一 attempt 的 CompileRecord/AssemblyRecord 对象及显式外部输入完整来源。
+- 第 3 节依赖顺序区分 Compile 与可选 Preprocess/Assemble 分支，明确 Link 等待所有声明输入就绪。
+- 第 8、16 节补齐 BuildAttempt 模型、父 run 命名空间、协调器分配与持久化、ordinal、完整 ID、记录归属、终结及重试边界，避免 run/attempt 相互依赖或跨 attempt 拼接。
+- Validation 增加 `architecture_link_attempt_closure`，保留此前记录；SHA256 清单更新为当前原字节摘要。
+
+这些内容均未实施。本轮只进行文档静态核对，无测试、构建或实板操作。提交推送后停止，等待再次独立审核。
