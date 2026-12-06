@@ -62,5 +62,42 @@
   "builds": "NOT_RUN",
   "regression": "NOT_RUN",
   "hardware": "NOT_RUN",
-  "review_status": "WAITING_FOR_GPT_REVIEW"
+  "review_status": "WAITING_FOR_GPT_REVIEW",
+  "architecture_closure_r1": {
+    "schema": "TIR-P0-R1-document-validation/1",
+    "date": "2026-12-06",
+    "baseline": "1584c5059f018559ac538d01eec5efe1a78c893f",
+    "scope": "Documentation-only architecture closure; static reads and file-hash validation, not infrastructure implementation/tests",
+    "allowed_changes": [
+      "Docs/QSPI/TIR_P0_Architecture.md",
+      "Docs/QSPI/TIR_P0_R1_Closure.md",
+      "Docs/QSPI/TIR_P0_SHA256.json",
+      "Docs/QSPI/TIR_P0_Validation.json"
+    ],
+    "checks": {
+      "head_matches_baseline": true,
+      "branch_matches": true,
+      "changes_within_whitelist": true,
+      "deleted_files": 0,
+      "protected_input_hashes_verified": 1629,
+      "unchanged_original_attachments": [
+        "Docs/QSPI/TIR_P0_Inventory.md",
+        "Docs/QSPI/TIR_P0_RetirementManifest.json",
+        "Docs/QSPI/TIR_P0_SourceAndCaseInventory.json",
+        "Docs/QSPI/TIR_P0_TestMatrix.md",
+        "Docs/QSPI/TIR_P0_UnchangedInputs.json"
+      ],
+      "link_build_case_reference_contract_reviewed": true,
+      "raw_vs_structural_hash_rules_separated": true,
+      "image_difference_approval_rules_reviewed": true,
+      "markdown_fences_balanced": true
+    },
+    "deterministic_hash_implementation": "NOT_IMPLEMENTED_DESIGN_ONLY",
+    "new_image_comparison": "NOT_RUN",
+    "p1": "NOT_RUN",
+    "builds": "NOT_RUN",
+    "regression": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "review_status": "WAITING_FOR_GPT_INDEPENDENT_REVIEW"
+  }
 }
