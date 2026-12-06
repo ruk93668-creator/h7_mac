@@ -66,14 +66,14 @@ for core in ['CM7', 'CM4']:
         ('uint32_t Platform_TimeGetMs(void);', '获取当前核心的毫秒Tick，计数允许回绕'),
     ])
 
-annotate('CM7/BSP/bsp_sdram.h', [
+annotate('CM7/BSP/SDRAM/bsp_sdram.h', [
     ('SysResult_t BSP_SDRAM_Init(void);', '初始化FMC、SDRAM时钟和芯片时序'),
     ('bool BSP_SDRAM_IsReady(void);', '查询SDRAM初始化是否已成功完成'),
 ])
-annotate('CM7/BSP/bsp_dcmi.h', [
+annotate('CM7/BSP/Camera/bsp_dcmi.h', [
     ('SysResult_t BSP_DCMI_StartSnapshot(', '启动一次Snapshot采集，将图像写入指定缓冲区'),
 ])
-annotate('CM7/Service/ipc_service.h', [], [
+annotate('CM7/Service/IPC/ipc_service.h', [], [
     ('/* CM7 IPC service interface. */', '//唤醒CM4前初始化共享区，最后发布有效标志'),
 ])
 annotate('CM4/Application/app_oled.h', [], [
@@ -89,23 +89,23 @@ annotate('CM4/BSP/bsp_iic.h', [
  * Returns INVALID_STATE for a clock mismatch, or the mapped HAL failure.
  */''', '//通过I2C2阻塞发送数据，返回本次发送结果'),
 ])
-annotate('Common/Inc/framework_event.h', [
+annotate('Common/Framework/Inc/framework_event.h', [
     ('typedef void (*FrameworkEventHandler_t)(', '处理已出队事件，event仅在本次回调期间有效'),
     ('SysResult_t Framework_EventSubscribe(', '按事件ID注册处理函数，拒绝重复订阅'),
     ('SysResult_t Framework_EventPost(', '复制事件到FIFO队尾，等待主循环分发'),
     ('void Framework_EventDispatch(void);', '每轮最多分发4个事件，调用匹配的订阅回调'),
 ])
-annotate('Common/Inc/framework_list.h', [
+annotate('Common/Framework/Inc/framework_list.h', [
     ('#define FRAMEWORK_CONTAINER_OF(ptr, type, member)', '根据成员地址取得所属结构体地址'),
     ('static inline void Framework_ListInit(', '初始化节点，使前后指针均指向自身'),
     ('static inline bool Framework_ListIsEmpty(', '检查以head为头节点的链表是否为空'),
     ('static inline void Framework_ListAddTail(', '将未入链节点插入链表尾部'),
     ('static inline void Framework_ListRemove(', '从链表移除节点，并将节点恢复为自环'),
 ])
-annotate('Common/Inc/framework_runtime.h', [
+annotate('Common/Framework/Inc/framework_runtime.h', [
     ('void Framework_Run(void);', '执行一轮事件分发和定时器处理'),
 ])
-annotate('Common/Inc/framework_timer.h', [
+annotate('Common/Framework/Inc/framework_timer.h', [
     ('typedef void (* FrameworkTimerCallback_t)', '定时器到期回调，context来自创建配置'),
     ('SysResult_t Framework_TimerCreate(', '按配置创建定时器并返回Handle，创建后不自动启动'),
     ('SysResult_t Framework_TimerStart(', '启动定时器，已启动时从当前时间重新计时'),
@@ -113,7 +113,7 @@ annotate('Common/Inc/framework_timer.h', [
     ('SysResult_t Framework_TimerDelete(', '删除定时器，使旧Handle失效'),
     ('void Framework_TimerProcess(void);', '检查到期定时器，每轮最多处理一个并同步执行回调'),
 ])
-annotate('Common/Inc/ipc_shared.h', [
+annotate('Common/IPC/Inc/ipc_shared.h', [
     ('extern volatile IpcShared_t g_ipc;', '双核共享的IPC协议对象，由Service维护'),
 ])
 

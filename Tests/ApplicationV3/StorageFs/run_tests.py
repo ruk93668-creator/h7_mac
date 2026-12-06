@@ -28,15 +28,14 @@ def build(out, opt, journal):
         "static inline void __set_PRIMASK(uint32_t mask) { (void)mask; }\n",
         encoding="ascii",
     )
-    includes = ("Common/Inc", "CM7/Platform", "CM7/BSP", "CM7/Framework", "CM7/Media/Inc",
-                "CM7/Service", "Middlewares/Third_Party/FatFs", "Board/Inc")
+    includes = ('Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', "CM7/Framework", 'CM7/Media/Camera', 'CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB', "Middlewares/Third_Party/FatFs", "Board/Inc")
     args = ["--cpu", "Cortex-M7", "--c99", "--split_sections", "-" + opt,
             "-D__disable_irq=Test_DisableIrq", "-I", out]
     for include in includes:
         args.extend(("-I", ROOT / include))
     objects = []
-    for path in (HERE / "storage_fs_test.c", ROOT / "CM7/Platform/storage_fs.c",
-                 ROOT / "CM7/Platform/diskio.c", ROOT / "CM7/Service/mjpeg_avi.c",
+    for path in (HERE / "storage_fs_test.c", ROOT / "CM7/Platform/Storage/storage_fs.c",
+                 ROOT / "CM7/Platform/Storage/diskio.c", ROOT / "CM7/Service/Storage/mjpeg_avi.c",
                  ROOT / "Middlewares/Third_Party/FatFs/ff.c"):
         obj = out / (path.stem + "-" + opt + ".o")
         media.run([media.ARMCC / "armcc.exe", *args, "-c", path, "-o", obj], out, journal)

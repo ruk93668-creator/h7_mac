@@ -16,7 +16,7 @@ def run(cmd):
  if p.returncode:raise RuntimeError('Build failed')
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
 args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M4','--c99','-O0']
-for inc in ['CM4/Device/Inc','CM4/BSP','Common/Inc','Board/Inc','CM4/Application','CM4/Framework','CM4/Platform']:args+=['-I',root/inc]
+for inc in ['CM4/Device/Core', 'CM4/Device/OLED', 'CM4/BSP', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Board/Inc', 'CM4/Application', 'CM4/Framework', 'CM4/Platform/IPC', 'CM4/Platform/Time']:args+=['-I',root/inc]
 run(args+['-c',here/'app_test.c','-o',here/'app_test.o'])
 run(['D:/32/ARM/ARMCC/Bin/armlink.exe',here/'app_test.o','--entry','App_TestRun','--scatter',here/'test.sct','--keep=*(.framework_init)','--keep=*(.device_export)','--no_scanlib','-o',here/'app_test.axf'])
 with (here/'app_test.axf').open('rb') as f:

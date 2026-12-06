@@ -19,7 +19,7 @@ def run(cmd):
  if p.returncode:raise RuntimeError(logs[-1])
 obj=OUT/'test.o';axf=OUT/'test.axf';sc=OUT/'test.sct'
 sc.write_text('LR_TEST 0x08000000 0x100000 { ER_TEST 0x08000000 { .ANY (+RO) } RW_TEST 0x20000000 0x40000 { .ANY (+RW +ZI) } }')
-run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7.fp.sp','--c99','-' + args.optimization,'-I',HERE,'-I',ROOT/'Common/Inc','-c',HERE/'power_test.c','-o',obj])
+run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7.fp.sp','--c99','-' + args.optimization,'-I',HERE,'-I',ROOT / 'Common/Framework/Inc', '-I',ROOT / 'Common/IPC/Inc', '-I',ROOT / 'Common/Framework/Inc', "-I", ROOT / 'Common/IPC/Inc', "-I", ROOT / 'Common/Inc', "-I", ROOT / 'Common/Media/Inc', "-I", ROOT / 'Common/Runtime/Inc', '-I',ROOT / 'Common/Media/Inc', '-I',ROOT / 'Common/Runtime/Inc','-c',HERE/'power_test.c','-o',obj])
 run(['D:/32/ARM/ARMCC/Bin/armlink.exe',obj,'--entry','Power_TestRun','--scatter',sc,'-o',axf])
 with axf.open('rb') as f:
  e=ELFFile(f);syms={s.name:s['st_value'] for s in e.get_section_by_name('.symtab').iter_symbols()};sections=[(s['sh_addr'],s.data()) for s in e.iter_sections() if s['sh_flags']&2 and s['sh_type']=='SHT_PROGBITS' and s['sh_size']]

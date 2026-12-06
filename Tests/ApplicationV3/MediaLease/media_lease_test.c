@@ -1,4 +1,4 @@
-#include "../../../CM7/Media/Src/camera_capture.c"
+#include "../../../CM7/Media/Camera/camera_capture.c"
 #include "../../CameraMjpegStage03B/jpeg_fixture.inc"
 #include <string.h>
 

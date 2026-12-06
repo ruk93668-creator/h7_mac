@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "isolated_selection": [
+    {
+      "keep_roles": [
+        "::CMSIS",
+        "Application/MDK-ARM",
+        "Drivers/CMSIS",
+        "Drivers/STM32H7xx_HAL_Driver",
+        "Ethernet RX verification only",
+        "Ethernet independent driver"
+      ],
+      "members_match": true,
+      "before_count": 32,
+      "after_count": 32,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "keep_roles": [
+        "::CMSIS",
+        "Application/MDK-ARM",
+        "Drivers/CMSIS",
+        "Drivers/STM32H7xx_HAL_Driver",
+        "Ethernet independent driver"
+      ],
+      "members_match": true,
+      "before_count": 32,
+      "after_count": 32,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "nonempty_group_includes": []
+}

@@ -6,7 +6,7 @@
 //只在独立模拟用例中决定授权者身份
 static bool s_owner_allowed = true;
 
-//保存单例本地状态机，实际代码来自Common/Src/ipc_runtime.c
+//保存单例本地状态机，实际代码来自Common/IPC/Src/ipc_runtime.c
 static IpcRuntime_t s_test_runtime;
 
 //模拟Application身份判断，不复制Core授权逻辑

@@ -3,7 +3,7 @@ import run_tests as b
 import json,re
 ROOT=b.ROOT;HERE=b.HERE;OUT=b.OUT
 objects=[]
-for src in [HERE/'integration_test.c',ROOT/'CM7/Service/usb_uvc_desc.c',ROOT/'CM7/Service/usb_uvc_payload.c']+list((ROOT/'Middlewares/ST/STM32_USB_Device_Library/Core/Src').glob('*.c')):
+for src in [HERE/'integration_test.c',ROOT/'CM7/Service/USB/usb_uvc_desc.c',ROOT/'CM7/Service/USB/usb_uvc_payload.c']+list((ROOT/'Middlewares/ST/STM32_USB_Device_Library/Core/Src').glob('*.c')):
  obj=OUT/('integration_'+src.stem+'.o');b.run(b.cc+['-c',src,'-o',obj]);objects.append(obj)
 pcd=ROOT/'Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd.c'
 exports=re.findall(r'(?m)^(?:__weak\s+)?[\w *]+\b(HAL_PCD_\w+)\([^;{}]*\)\s*\{',pcd.read_text())

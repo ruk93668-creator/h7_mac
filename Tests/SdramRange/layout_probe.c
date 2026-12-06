@@ -1,4 +1,4 @@
-#include "../../CM7/Media/Src/camera_capture.c"
+#include "../../CM7/Media/Camera/camera_capture.c"
 const uint32_t g_layout[] = {
  BSP_SDRAM_BASE, BSP_SDRAM_CAPACITY, BSP_SDRAM_WINDOW, BSP_SDRAM_END,
  CAMERA_BUFFER_BASE, CAMERA_STREAM_SDRAM_END, CAMERA_STREAM_BUFFER_COUNT,

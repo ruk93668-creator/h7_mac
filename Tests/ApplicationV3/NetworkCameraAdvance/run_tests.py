@@ -31,14 +31,13 @@ CASES = (
 def build(out, optimization, journal):
     options = ["--cpu", "Cortex-M7", "--c99", "--split_sections", "-" + optimization]
     for include in (
-        "Common/Inc", "CM7/Media/Inc", "CM7/BSP", "CM7/Platform", "CM7/Device/Inc", "CM7/Framework",
-        "CM7/ApplicationV3/Core", "CM7/ApplicationV3/Runtime", "CM7/ApplicationV3/Tasks",
-        "CM7/Service", "CM7/Core/Inc", "Board/Inc", "Middlewares/Third_Party/FreeRTOS/Source/include",
+        'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'CM7/Media/Camera', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Device/Camera', 'CM7/Device/Core', "CM7/Framework",
+        "CM7/ApplicationV3/Core", "CM7/ApplicationV3/Runtime", "CM7/ApplicationV3/Tasks", 'CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB', "CM7/Core/Inc", "Board/Inc", "Middlewares/Third_Party/FreeRTOS/Source/include",
         "Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1",
     ):
         options.extend(("-I", ROOT / include))
     objects = []
-    sources = (HERE / "camera_network_advance_test.c", ROOT / "CM7/Media/Src/camera_mjpeg_fifo.c")
+    sources = (HERE / "camera_network_advance_test.c", ROOT / "CM7/Media/Camera/camera_mjpeg_fifo.c")
     for index, source in enumerate(sources):
         stub = "CameraStreamState" if index == 0 else "MjpegSdramFifo"
         seam = [] if index == 0 else ["-D__disable_irq=Test_FifoDisableIrq"]
@@ -73,7 +72,7 @@ def main():
             results.append(row)
             print(row, flush=True)
     sources = ("CM7/ApplicationV3/Services/Camera/camera_service.c",
-               "CM7/Media/Src/camera_capture.c", "CM7/Media/Src/camera_mjpeg_fifo.c")
+               "CM7/Media/Camera/camera_capture.c", "CM7/Media/Camera/camera_mjpeg_fifo.c")
     payload = {"status": "PASS" if all(row["pass"] for row in results) else "FAIL",
                "cases": results, "assertions": sum(row["g_checks"] for row in results),
                "hardware": "NOT_RUN", "source_sha256": {

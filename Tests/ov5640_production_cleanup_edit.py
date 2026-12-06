@@ -2,14 +2,14 @@ from pathlib import Path
 import hashlib,json,shutil,re
 r=Path('.');t=r/'Tests/Ov5640ProductionCleanup';t.mkdir(exist_ok=True)
 # Save production baseline and originals for review.
-changed=['CM7/Application/app_camera.c','CM7/Application/app_camera.h','CM7/Device/Inc/ov5640_device.h','CM7/Device/Src/ov5640_device.c']
+changed=['CM7/Application/app_camera.c','CM7/Application/app_camera.h','CM7/Device/Camera/ov5640_device.h','CM7/Device/Camera/ov5640_device.c']
 paths=[p for d in ['CM7','CM4','Common','Board'] for p in (r/d).rglob('*') if p.is_file()]+list((r/'MDK-ARM').glob('*.sct'))+[r/'MDK-ARM/h7_mac.uvprojx']
 (t/'baseline.json').write_text(json.dumps({str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},indent=2),encoding='utf-8')
 for f in changed:
  dst=t/'before'/f;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,dst)
 def read(f):return Path(f).read_bytes().decode('gbk').replace('\r\r\n','\n').replace('\r\n','\n')
 def write(f,s):Path(f).write_bytes(s.replace('\n','\r\n').encode('gbk'))
-f='CM7/Device/Src/ov5640_device.c';s=read(f)
+f='CM7/Device/Camera/ov5640_device.c';s=read(f)
 a=s.index('//回读尺寸、格式');b=s.index('static SysResult_t Ov5640_ConfigureY8Colorbar(',a)
 verify=s[a:b]
 (t/'register_verify_table.txt').write_text(verify,encoding='utf-8')
@@ -21,7 +21,7 @@ s=s.replace('Ov5640_ReadId(camera, &report->chip_id)','Ov5640_ReadId(camera, &id
 a=s.index('\tfor (i = 0U;',s.index('OV5640_Start(&s_sensor)'));b=s.index('\tresult = SYS_OK;',a)
 s=s[:a]+s[b:]
 write(f,s)
-write('CM7/Device/Inc/ov5640_device.h','''#ifndef CM7_OV5640_DEVICE_H
+write('CM7/Device/Camera/ov5640_device.h','''#ifndef CM7_OV5640_DEVICE_H
 #define CM7_OV5640_DEVICE_H
 
 #include "device.h"

@@ -14,7 +14,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     binary = out / 'test_e4_network.exe'
     # Intentional split pack pragmas in upstream headers and aligned frame arrays.
-    flags = ['/nologo', '/std:c11', '/utf-8', '/wd4103', '/wd4324', '/IPlatform/Ethernet',
+    flags = ['/nologo', '/std:c11', '/utf-8', '/wd4103', '/wd4324', '/ICM7/Platform/Network/Driver', '/ICM7/Platform/Network/LwIP', '/ICM7/Platform/Network/Transport',
              '/IThirdParty/lwip/src/include', '/Fo' + str(out) + '\\']
     if dhcp:
         flags += ['/DETH_LWIP_DHCP']

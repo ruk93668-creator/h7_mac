@@ -6,7 +6,7 @@ int strcmp(const char *a, const char *b)
     while (*a != '\0' && *a == *b) { a++; b++; }
     return (unsigned char)*a - (unsigned char)*b;
 }
-#include "../../CM4/Device/Src/device.c"
+#include "../../CM4/Device/Core/device.c"
 #include "../../CM4/Framework/framework_init.c"
 
 typedef struct { Device_t base; uint32_t id; } SimDevice;

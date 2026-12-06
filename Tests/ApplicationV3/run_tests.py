@@ -57,9 +57,9 @@ def main():
                   not (flag == "-I" and harness.cc[index + 1] in legacy_includes)]
     sys.path.insert(0, str(ROOT / "Tests/Ethernet"))
     from e4_sources import PORT, TRANSPORT, SERVICE, LWIP, LWIP_DHCP, LWIP_TCP, UDP_VIDEO
-    harness.cc.extend(("-I", ROOT / "Platform/Ethernet",
+    harness.cc.extend(("-I", ROOT / 'CM7/Platform/Network/Driver', "-I", ROOT / 'CM7/Platform/Network/LwIP', "-I", ROOT / 'CM7/Platform/Network/Transport',
                        "-I", ROOT / "ThirdParty/lwip/src/include",
-                       "-I", ROOT / "CM7/Service/Ethernet",
+                       "-I", ROOT / 'CM7/Service/Network',
                        "-DETH_NETWORK_SERVICE"))
     harness.cc.extend(("-I", V3 / "Core", "-I", V3 / "Tasks", "-I", V3 / "Runtime", "--split_sections"))
     if args.production:

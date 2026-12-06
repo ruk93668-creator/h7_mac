@@ -7,7 +7,7 @@ from unicorn import Uc,UC_ARCH_ARM,UC_MODE_THUMB,UC_MODE_MCLASS
 from unicorn.arm_const import UC_ARM_REG_SP,UC_ARM_REG_LR,UC_ARM_REG_R0,UC_ARM_REG_PC
 from elftools.elf.elffile import ELFFile
 commands=[]
-source_before={"CM7/Media/Src/camera_capture.c":hashlib.sha256((root/"CM7/Media/Src/camera_capture.c").read_bytes()).hexdigest()}
+source_before={"CM7/Media/Camera/camera_capture.c":hashlib.sha256((root/"CM7/Media/Camera/camera_capture.c").read_bytes()).hexdigest()}
 def run(cmd):
  p=subprocess.run(list(map(str,cmd)),cwd=root,capture_output=True)
  output=(p.stdout+p.stderr).decode('utf-8',errors='replace')
@@ -16,7 +16,7 @@ def run(cmd):
  if p.returncode:print(output);raise RuntimeError('compile/link failed')
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
 args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0']
-for inc in [root/'Tests/CameraStreamState/stubs',root/'Common/Inc',root/'CM7/Media/Inc',root/'CM7/BSP',root/'CM7/Platform']:args+=['-I',inc]
+for inc in [root/'Tests/CameraStreamState/stubs',root / 'Common/Framework/Inc', root / 'Common/IPC/Inc', root / 'Common/Inc', root / 'Common/Media/Inc', root / 'Common/Runtime/Inc',root/'CM7/Media/Camera',root / 'CM7/BSP/Camera', root / 'CM7/BSP/SDMMC', root / 'CM7/BSP/SDRAM', root / 'CM7/BSP/USB',root / 'CM7/Platform/IPC', root / 'CM7/Platform/RTOS', root / 'CM7/Platform/Storage', root / 'CM7/Platform/Sync', root / 'CM7/Platform/Time', root / 'CM7/Platform/USB']:args+=['-I',inc]
 run(args+['-c',here/'context_test.c','-o',here/'stream_test.o'])
 run(['D:/32/ARM/ARMCC/Bin/armlink.exe',here/'stream_test.o','--entry','Stream_TestRun','--scatter',here/'test.sct','--no_scanlib','-o',here/'stream_test.axf'])
 with (here/'stream_test.axf').open('rb') as f:

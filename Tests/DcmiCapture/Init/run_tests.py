@@ -15,8 +15,8 @@ def run(cmd):
  print(commands[-1]['command']);print(output,end='')
  if p.returncode:raise RuntimeError('build failed')
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
-args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0','-DSTM32H747xx','-DCORE_CM7','-DUSE_HAL_DRIVER','--preinclude',root/'CM7/BSP/bsp_dcmi_hal_config.h']
-for inc in ['CM7/Core/Inc','Drivers/STM32H7xx_HAL_Driver/Inc','Drivers/STM32H7xx_HAL_Driver/Inc/Legacy','Drivers/CMSIS/Device/ST/STM32H7xx/Include','Drivers/CMSIS/Include','CM7/BSP','CM7/Platform','CM7/Framework','Common/Inc','Board/Inc']:args+=['-I',root/inc]
+args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0','-DSTM32H747xx','-DCORE_CM7','-DUSE_HAL_DRIVER','--preinclude',root/'CM7/BSP/Camera/bsp_dcmi_hal_config.h']
+for inc in ['CM7/Core/Inc', 'Drivers/STM32H7xx_HAL_Driver/Inc', 'Drivers/STM32H7xx_HAL_Driver/Inc/Legacy', 'Drivers/CMSIS/Device/ST/STM32H7xx/Include', 'Drivers/CMSIS/Include', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Framework', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Board/Inc']:args+=['-I',root/inc]
 run(args+['-c',here/'dcmi_test.c','-o',here/'dcmi_test.o'])
 objects=[here/'dcmi_test.o']
 for source in ['stm32h7xx_hal_dcmi','stm32h7xx_hal_dma','stm32h7xx_hal_dma_ex','stm32h7xx_hal_gpio']:

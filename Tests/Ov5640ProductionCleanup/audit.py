@@ -13,4 +13,4 @@ for folder in ['CM7','CM4','Common']:
     if item in text:left.append([str(p),item])
 print('Changed production files:');print('\n'.join(changed));print('Old report/verification references:',left)
 (t/'audit.json').write_text(json.dumps({'changed_files':changed,'old_report_references':left},ensure_ascii=False,indent=2),encoding='utf-8')
-print(Path('CM7/Device/Src/ov5640_device.c').read_bytes().decode('gbk')[-1350:])
+print(Path('CM7/Device/Camera/ov5640_device.c').read_bytes().decode('gbk')[-1350:])

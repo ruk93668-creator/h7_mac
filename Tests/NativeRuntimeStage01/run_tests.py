@@ -24,7 +24,7 @@ def run(args):
  if r.returncode:raise RuntimeError(out)
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
 a=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7.fp.sp','--c99','-O0','-DSTM32H747xx','-DCORE_CM7','-DUSE_HAL_DRIVER']
-for inc in ['CM7/Core/Inc','CM7/Application','CM7/Application/Tasks','CM7/Platform','CM7/Service','CM7/Framework','Common/Inc','Drivers/STM32H7xx_HAL_Driver/Inc','Drivers/CMSIS/Include','Drivers/CMSIS/Device/ST/STM32H7xx/Include','Middlewares/ST/STM32_USB_Device_Library/Core/Inc','Middlewares/Third_Party/FreeRTOS/Source/include','Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1']:a+=['-I',ROOT/inc]
+for inc in ['CM7/Core/Inc', 'CM7/Application', 'CM7/Application/Tasks', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB', 'CM7/Framework', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Drivers/STM32H7xx_HAL_Driver/Inc', 'Drivers/CMSIS/Include', 'Drivers/CMSIS/Device/ST/STM32H7xx/Include', 'Middlewares/ST/STM32_USB_Device_Library/Core/Inc', 'Middlewares/Third_Party/FreeRTOS/Source/include', 'Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1']:a+=['-I',ROOT/inc]
 objs=[]
 for src in [HERE/'native_test.c',ROOT/'Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c']+[ROOT/'Middlewares/Third_Party/FreeRTOS/Source'/s for s in ['list.c','queue.c','portable/RVDS/ARM_CM7/r0p1/port.c']]:
  obj=HERE/(src.stem+'.o');run(a+['-c',src,'-o',obj]);objs.append(obj)

@@ -15,10 +15,10 @@ report='''# OV5640 160×120 Y8 彩条配置验收
 
 | 文件 | 修改 |
 |---|---|
-| CM7/BSP/bsp_camera.c/.h | 增加 BSP_Camera_WriteReg；16 位寄存器地址、8 位数据，逐字节检查 ACK，失败发 STOP；软件复位后等待 5ms |
+| CM7/BSP/Camera/bsp_camera.c/.h | 增加 BSP_Camera_WriteReg；16 位寄存器地址、8 位数据，逐字节检查 ACK，失败发 STOP；软件复位后等待 5ms |
 | CM7/Device/Components/OV5640/ov5640.c/.h、ov5640_reg.c/.h、LICENSE | 复用旧工程组件及许可，四个组件源文件逐字节一致 |
-| CM7/Device/Inc/ov5640_device.h | 增加 configure_y8_colorbar Ops 和配置回读报告 |
-| CM7/Device/Src/ov5640_device.c | 组件总线适配、160×120/Y8、DVP、内部彩条、17 个关键寄存器回读；保留首次总线错误 |
+| CM7/Device/Camera/ov5640_device.h | 增加 configure_y8_colorbar Ops 和配置回读报告 |
+| CM7/Device/Camera/ov5640_device.c | 组件总线适配、160×120/Y8、DVP、内部彩条、17 个关键寄存器回读；保留首次总线错误 |
 | CM7/Application/app_camera.c/.h | 获取已初始化设备，一次性配置并记录 g_camera_report；不创建测试 Timer |
 | CM7/Application/app_main.c | App_Init 调用 App_CameraInit；沿用 APPLICATION Initcall |
 | MDK-ARM/h7_mac.uvprojx | 将组件和应用加入现有 CM7 Group、增加组件 Include Path；CM4 排除这些 Group |

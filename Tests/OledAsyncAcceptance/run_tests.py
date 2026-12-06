@@ -52,7 +52,7 @@ def run(cmd):
     return text
 bin=Path('D:/32/ARM/ARMCC/Bin');obj=here/'oled_async_test.o';image=here/'oled_async_test.axf'
 version=run([bin/'armcc.exe','--vsn'])
-run([bin/'armcc.exe','--cpu','Cortex-M4','--c99','-O0','-I',root/'CM4/Device/Inc','-I',root/'CM4/BSP','-I',root/'Common/Inc','-I',root/'Board/Inc','-c',here/'oled_async_test.c','-o',obj])
+run([bin/'armcc.exe','--cpu','Cortex-M4','--c99','-O0','-I',root / 'CM4/Device/Core', '-I',root / 'CM4/Device/OLED','-I',root/'CM4/BSP','-I',root / 'Common/Framework/Inc', '-I',root / 'Common/IPC/Inc', '-I',root / 'Common/Framework/Inc', "-I", root / 'Common/IPC/Inc', "-I", root / 'Common/Inc', "-I", root / 'Common/Media/Inc', "-I", root / 'Common/Runtime/Inc', '-I',root / 'Common/Media/Inc', '-I',root / 'Common/Runtime/Inc','-I',root/'Board/Inc','-c',here/'oled_async_test.c','-o',obj])
 run([bin/'armlink.exe',obj,'--entry','Oled_TestRun','--scatter',here/'test.sct','--keep=*(.device_export)','--no_scanlib','-o',image])
 with image.open('rb') as f:
     elf=ELFFile(f);entry=elf.header['e_entry'];symbols={s.name:s for s in elf.get_section_by_name('.symtab').iter_symbols()}
@@ -107,6 +107,6 @@ lines += [c['command'] for c in commands];lines += ['```']
 baseline=runtime_before
 changed=[p for p,h in baseline.items() if source_hash(p)!=h]
 historical_differences=[p for p,h in historical_baseline.items() if source_hash(p)!=h]
-(here/'source_integrity.json').write_text(json.dumps({'checked':len(baseline),'changed':changed,'historical_baseline_differences':historical_differences,'integrity_basis':'current source before versus after execution','oled_c_sha256':hashlib.sha256((root/'CM4/Device/Src/oled_device.c').read_bytes()).hexdigest()},indent=2))
+(here/'source_integrity.json').write_text(json.dumps({'checked':len(baseline),'changed':changed,'historical_baseline_differences':historical_differences,'integrity_basis':'current source before versus after execution','oled_c_sha256':hashlib.sha256((root/'CM4/Device/OLED/oled_device.c').read_bytes()).hexdigest()},indent=2))
 print(f"TOTAL {summary['total']} PASS {summary['pass']} FAIL {summary['fail']} NOT_RUN 0; assertions={summary['assertions']}; source_changes={len(changed)}")
 raise SystemExit(0 if summary['fail']==0 and not changed else 1)

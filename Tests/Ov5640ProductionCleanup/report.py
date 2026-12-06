@@ -19,8 +19,8 @@ report='''# OV5640 正式初始化清理验收
 |---|---|
 | CM7/Application/app_camera.c | 删除 g_camera_report 和报告写入；保留设备查找、Ops 检查、配置调用、错误返回，以及成功后避免重复初始化的私有状态 |
 | CM7/Application/app_camera.h | 删除 AppCameraReport_t 及报告变量声明，仅公开 App_CameraInit |
-| CM7/Device/Inc/ov5640_device.h | 删除 Ov5640ConfigReport_t、OV5640_VERIFY_COUNT；配置 Ops 不再接收测试报告参数 |
-| CM7/Device/Src/ov5640_device.c | 删除 17 项寄存器回读表、比较循环及测试报告；保留芯片 ID 检查、SCCB 适配、完整组件初始化、160×120 Y8、原行帧时序和内部彩条输出 |
+| CM7/Device/Camera/ov5640_device.h | 删除 Ov5640ConfigReport_t、OV5640_VERIFY_COUNT；配置 Ops 不再接收测试报告参数 |
+| CM7/Device/Camera/ov5640_device.c | 删除 17 项寄存器回读表、比较循环及测试报告；保留芯片 ID 检查、SCCB 适配、完整组件初始化、160×120 Y8、原行帧时序和内部彩条输出 |
 
 正式代码保留简短中文 // 注释、命名成员绑定及文件前部操作表组织方式。源码仍为 GBK。
 

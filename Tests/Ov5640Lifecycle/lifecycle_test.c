@@ -1,7 +1,7 @@
 //编译真实Device、OV5640组件、Application和Media，仅模拟板级寄存器与DCMI
-#include "../../CM7/Device/Src/device.c"
-#include "../../CM7/Device/Src/ov5640_device.c"
-#include "../../CM7/Media/Src/camera_capture.c"
+#include "../../CM7/Device/Core/device.c"
+#include "../../CM7/Device/Camera/ov5640_device.c"
+#include "../../CM7/Media/Camera/camera_capture.c"
 #include "../../CM7/Application/app_camera.c"
 #include "../../CM7/Application/video_config.c"
 #include <string.h>

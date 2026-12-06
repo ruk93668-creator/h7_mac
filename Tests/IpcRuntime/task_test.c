@@ -3,8 +3,8 @@
 static uint32_t test_ipsr;
 #define __get_IPSR() test_ipsr
 #include "../../Middlewares/Third_Party/FreeRTOS/Source/tasks.c"
-#include "../../CM7/Platform/platform_rtos.c"
-#include "../../Common/Src/runtime_event.c"
+#include "../../CM7/Platform/RTOS/platform_rtos.c"
+#include "../../Common/Runtime/Src/runtime_event.c"
 #include "../../CM7/Application/app_events.c"
 #include "../../CM7/Application/Tasks/ipc_task.c"
 #include "../../CM7/Application/app_tasks.c"

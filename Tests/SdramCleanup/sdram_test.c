@@ -1,7 +1,7 @@
 #define main Sdram_FirmwareMain
 #include "../../CM7/Core/Src/main.c"
 #undef main
-#include "../../CM7/BSP/bsp_sdram.c"
+#include "../../CM7/BSP/SDRAM/bsp_sdram.c"
 #include "../SdramV0/diagnostics/sdram_check.c"
 #include "../../CM7/Framework/framework_init.c"
 #include <stddef.h>

@@ -22,18 +22,18 @@ void __aeabi_memclr4(void *destination, unsigned size)
     while (size != 0U) { *out++ = 0U; size--; }
 }
 
-#include "../../Common/Src/ipc_shared.c"
+#include "../../Common/IPC/Src/ipc_shared.c"
 #ifdef TEST_CM4
 #include "../../CM4/Framework/framework_init.c"
 #include "../../CM4/Framework/framework_event.c"
 #include "../../CM4/Framework/framework_timer.c"
-#include "../../CM4/Service/ipc_service.c"
+#include "../../CM4/Service/IPC/ipc_service.c"
 #else
 #include "../../CM7/Framework/framework_init.c"
 #include "../../CM7/Framework/framework_event.c"
 #include "../../CM7/Framework/framework_timer.c"
-#include "../../CM7/Service/ipc_service.c"
-#include "../../CM7/Device/Src/device.c"
+#include "../../CM7/Service/IPC/ipc_service.c"
+#include "../../CM7/Device/Core/device.c"
 #endif
 
 static unsigned fail_level = INIT_LEVEL_COUNT;

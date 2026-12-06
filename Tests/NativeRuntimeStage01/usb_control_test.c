@@ -1,7 +1,7 @@
 //复用原HAL硬件桩，实际执行Native任务、USB BSP/Platform/Core/Mode
 #include "../UsbCoreDecoupling/core_test.c"
-#include "../../CM7/Platform/platform_rtos.c"
-#include "../../Common/Src/runtime_event.c"
+#include "../../CM7/Platform/RTOS/platform_rtos.c"
+#include "../../Common/Runtime/Src/runtime_event.c"
 #include "../../CM7/Application/Tasks/camera_task.c"
 #include "../../CM7/Application/Tasks/usb_task.c"
 #include "../../CM7/Application/Tasks/control_task.c"

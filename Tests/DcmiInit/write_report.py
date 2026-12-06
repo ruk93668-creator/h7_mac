@@ -32,9 +32,9 @@ report='''# CM7 V0 DCMI + DMA 底层初始化交付
 
 | 文件 | 修改 |
 |---|---|
-| CM7/BSP/bsp_dcmi.c | V0引脚、DCMI HAL、DMA1 Stream0、双向句柄关联、NVIC、两个IRQ及BUS Initcall；失败返回通用结果码 |
-| CM7/BSP/bsp_dcmi.h | 仅公开BSP_DCMI_EarlyInit和BSP_DCMI_Init，不公开HAL句柄 |
-| CM7/BSP/bsp_dcmi_hal_config.h | 独立启用CM7 HAL DCMI模块，避免修改CubeMX生成的HAL配置 |
+| CM7/BSP/Camera/bsp_dcmi.c | V0引脚、DCMI HAL、DMA1 Stream0、双向句柄关联、NVIC、两个IRQ及BUS Initcall；失败返回通用结果码 |
+| CM7/BSP/Camera/bsp_dcmi.h | 仅公开BSP_DCMI_EarlyInit和BSP_DCMI_Init，不公开HAL句柄 |
+| CM7/BSP/Camera/bsp_dcmi_hal_config.h | 独立启用CM7 HAL DCMI模块，避免修改CubeMX生成的HAL配置 |
 | CM7/Core/Src/main.c | USER Includes加入头文件；USER Boot_IPC在原BSP_Camera_EarlyInit前增加BSP_DCMI_EarlyInit调用 |
 | MDK-ARM/h7_mac.uvprojx | CM7增加HAL DCMI源文件、--preinclude；现有CM7 BSP分组加入配置头，CM4仍排除该分组 |
 

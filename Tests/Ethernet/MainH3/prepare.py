@@ -18,7 +18,7 @@ NAME = "h7_h3_v3_cm7"
 PROJECT = "MDK-ARM/h7_mac.uvprojx"
 TEMP = "Tests/Ethernet/MainH3/Temp"
 VARIANTS = ("CM7/ApplicationV3/Core/app_services.c",
-            "CM7/ApplicationV3/Runtime/queue_pool.c", "Common/Inc/runtime_event.h")
+            "CM7/ApplicationV3/Runtime/queue_pool.c", "Common/Runtime/Inc/runtime_event.h")
 
 
 def sha(path):

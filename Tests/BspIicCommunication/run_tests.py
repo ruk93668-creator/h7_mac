@@ -75,7 +75,7 @@ compiler = Path('D:/32/ARM/ARMCC/Bin')
 version = run([compiler/'armcc.exe','--vsn'])
 obj = here/'communication_test.o'; image=here/'communication_test.axf'
 run([compiler/'armcc.exe','--cpu','Cortex-M4','--c99','-O0',
-     '-I',here/'stubs','-I',root/'CM4/BSP','-I',root/'CM4/Framework','-I',root/'Common/Inc',
+     '-I',here/'stubs','-I',root/'CM4/BSP','-I',root/'CM4/Framework','-I',root / 'Common/Framework/Inc', '-I',root / 'Common/IPC/Inc', '-I',root / 'Common/Framework/Inc', "-I", root / 'Common/IPC/Inc', "-I", root / 'Common/Inc', "-I", root / 'Common/Media/Inc', "-I", root / 'Common/Runtime/Inc', '-I',root / 'Common/Media/Inc', '-I',root / 'Common/Runtime/Inc',
      '-c',here/'communication_test.c','-o',obj])
 run([compiler/'armlink.exe',obj,'--entry','Communication_TestRun','--scatter',here/'test.sct',
      '--keep=*(.framework_init)','--no_scanlib','-o',image])

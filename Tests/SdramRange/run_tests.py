@@ -5,7 +5,7 @@ here=Path(__file__).resolve().parent;root=here.parents[1]
 sys.path.insert(0,str(root/'Tests/OledAsyncAcceptance/python_deps'))
 from elftools.elf.elffile import ELFFile
 args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0']
-for d in ['Tests/CameraStreamState/stubs','Common/Inc','CM7/Media/Inc','CM7/BSP','CM7/Platform']:args+=['-I',str(root/d)]
+for d in ['Tests/CameraStreamState/stubs', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'CM7/Media/Camera', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB']:args+=['-I',str(root/d)]
 args+=['-c',str(here/'layout_probe.c'),'-o',str(here/'layout_probe.o')]
 p=subprocess.run(args,cwd=root,capture_output=True)
 assert p.returncode==0,(p.stdout+p.stderr).decode(errors='replace')
@@ -36,7 +36,7 @@ check('Window tail bounded',end-buffers[-1][1]==1121280)
 check('Snapshot preserved and bounded',snapshot==63*1024 and start+snapshot<=end)
 check('Window smaller than physical chip',window<=capacity)
 # Compile the actual Media source with isolated invalid BSP headers.
-header=(root/'CM7/BSP/bsp_sdram.h').read_bytes()
+header=(root/'CM7/BSP/SDRAM/bsp_sdram.h').read_bytes()
 for label,value in [('64KiB window cannot fit stream',b'0x00010000UL'),
                     ('zero window rejected',b'0x00000000UL'),
                     ('non power-of-two window rejected',b'0x00030000UL'),

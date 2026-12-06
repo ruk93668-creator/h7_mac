@@ -1,0 +1,25 @@
+test_golden_layout (test_e35_peer.ProtocolTests.test_golden_layout) ... ok
+test_lengths_and_corruption (test_e35_peer.ProtocolTests.test_lengths_and_corruption) ... ok
+test_real_c_vectors (test_e35_peer.ProtocolTests.test_real_c_vectors) ... ok
+test_full_sequence (test_e42_lease_peer.LeasePeerTest.test_full_sequence) ... ok
+test_untrusted_frames_do_not_select_or_start_lease (test_e42_lease_peer.LeasePeerTest.test_untrusted_frames_do_not_select_or_start_lease) ... ok
+test_repeated_renewals_keep_advertised_timers (test_e5_lease_peer.TestContinuousLease.test_repeated_renewals_keep_advertised_timers) ... ok
+test_concurrent_loopback_tool (test_e5_peer.TestProtocol.test_concurrent_loopback_tool) ... PASS: MDC divider boundaries (12 cases)
+E5_PEER_READY
+E5_TRAFFIC_STARTED
+E5_DRAINING
+ok
+test_fragmentation_and_coalescence (test_e5_peer.TestProtocol.test_fragmentation_and_coalescence) ... ok
+test_sequence_and_accounting (test_e5_peer.TestProtocol.test_sequence_and_accounting) ... ok
+test_wait_for_both_tcp_roles_and_drain (test_e5_peer.TestProtocol.test_wait_for_both_tcp_roles_and_drain) ... E5_PEER_READY
+E5_TRAFFIC_STARTED
+E5_DRAINING
+ok
+test_fixtures_and_multiple_parts (test_e6_peer.TestE6Peer.test_fixtures_and_multiple_parts) ... ok
+test_real_socket_client_fin_reset_reconnect (test_e6_peer.TestE6Peer.test_real_socket_client_fin_reset_reconnect) ... ok
+test_rejects_invalid_part (test_e6_peer.TestE6Peer.test_rejects_invalid_part) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 11.983s
+
+OK

@@ -1,5 +1,5 @@
 //仅在本测试翻译单元访问正式文件的内部函数，不复制状态机算法
-#include "../../CM7/Media/Src/camera_capture.c"
+#include "../../CM7/Media/Camera/camera_capture.c"
 #include <string.h>
 
 typedef struct { uint32_t fail_line,checks,operations,replaces,deferred,case_id; } TestResult;

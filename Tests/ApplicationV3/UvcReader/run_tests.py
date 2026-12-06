@@ -25,7 +25,7 @@ def main():
             f"ROOT=Path({str(ROOT)!r}); HERE=Path({str(out)!r})",
         ).replace("'-O0'", repr("-" + optimization)).replace(
             "HERE/(args.name+'.c')",
-            f"Path({str(HERE / 'reader_test.c')!r}), ROOT/'CM7/ApplicationV3/Core/video_config.c', ROOT/'CM7/Platform/platform_sync.c'",
+            f"Path({str(HERE / 'reader_test.c')!r}), ROOT/'CM7/ApplicationV3/Core/video_config.c', ROOT/'CM7/Platform/Sync/platform_sync.c'",
         ).replace(
             "'-DSTM32H747xx'", "'-DSTM32H747xx','-DAPP_V3_RAW_UVC_TEST=1'"
         ).replace(

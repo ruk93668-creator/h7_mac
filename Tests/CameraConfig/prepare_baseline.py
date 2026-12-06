@@ -13,7 +13,7 @@ paths += [root / 'MDK-ARM/h7_mac.uvprojx']
 baseline = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 (here / 'baseline.json').write_text(json.dumps(baseline, indent=2), encoding='utf-8')
 for relative in ['CM7/Application/app_camera.c', 'CM7/Application/app_camera.h',
-                 'CM7/Device/Inc/ov5640_device.h', 'CM7/Device/Src/ov5640_device.c',
+                 'CM7/Device/Camera/ov5640_device.h', 'CM7/Device/Camera/ov5640_device.c',
                  'MDK-ARM/h7_mac.uvprojx']:
     dest = here / 'before' / relative
     dest.parent.mkdir(parents=True, exist_ok=True)

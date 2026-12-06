@@ -16,7 +16,7 @@ def expressions(text,macro):
    if text[i]==')':depth-=1
    i+=1
   result.append(''.join(text[a:i-1].split()));start=i
-allowed={'CM7/Application/Tasks/camera_task.c','CM7/Application/app_camera.c','CM7/Application/app_camera.h','CM7/Application/app_camera_qualification.c','CM7/Application/app_camera_qualification.h','CM7/Media/Inc/camera_capture.h','CM7/Media/Src/camera_capture.c'}
+allowed={'CM7/Application/Tasks/camera_task.c','CM7/Application/app_camera.c','CM7/Application/app_camera.h','CM7/Application/app_camera_qualification.c','CM7/Application/app_camera_qualification.h','CM7/Media/Camera/camera_capture.h','CM7/Media/Camera/camera_capture.c'}
 changed=git('diff','--name-only',BASE).decode().splitlines()
 production=[p for p in changed if p.startswith(('CM7/','CM4/','Common/','Drivers/','Middlewares/','MDK-ARM/'))]
 assert set(production)==allowed,production

@@ -51,11 +51,11 @@ def run(command, directory, journal):
 def build(directory, optimization, journal):
     opts = ["--cpu", "Cortex-M7", "--c99", "--split_sections", "-" + optimization]
     for include in (
-        ROOT / "Common/Inc",
-        ROOT / "CM7/Media/Inc", ROOT / "CM7/BSP", ROOT / "CM7/Platform",
+        ROOT / 'Common/Framework/Inc', ROOT / 'Common/IPC/Inc', ROOT / 'Common/Inc', ROOT / 'Common/Media/Inc', ROOT / 'Common/Runtime/Inc',
+        ROOT / "CM7/Media/Camera", ROOT / 'CM7/BSP/Camera', ROOT / 'CM7/BSP/SDMMC', ROOT / 'CM7/BSP/SDRAM', ROOT / 'CM7/BSP/USB', ROOT / 'CM7/Platform/IPC', ROOT / 'CM7/Platform/RTOS', ROOT / 'CM7/Platform/Storage', ROOT / 'CM7/Platform/Sync', ROOT / 'CM7/Platform/Time', ROOT / 'CM7/Platform/USB',
     ):
         opts.extend(("-I", include))
-    sources = [HERE / "media_lease_test.c", ROOT / "CM7/Media/Src/camera_mjpeg_fifo.c"]
+    sources = [HERE / "media_lease_test.c", ROOT / "CM7/Media/Camera/camera_mjpeg_fifo.c"]
     objects = []
     for source in sources:
         obj = directory / (source.stem + "-" + optimization + ".o")
@@ -124,8 +124,8 @@ def main():
             tests.append(row)
             print(row, flush=True)
 
-    sources = ["CM7/Media/Inc/camera_capture.h", "CM7/Media/Src/camera_capture.c",
-               "CM7/Media/Src/camera_mjpeg_fifo.c", "CM7/BSP/bsp_dcmi.c"]
+    sources = ["CM7/Media/Camera/camera_capture.h", "CM7/Media/Camera/camera_capture.c",
+               "CM7/Media/Camera/camera_mjpeg_fifo.c", "CM7/BSP/Camera/bsp_dcmi.c"]
     payload = {"cases": tests, "hardware": "NOT_RUN", "source_sha256": {
         name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in sources}}
     (directory / "results.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")

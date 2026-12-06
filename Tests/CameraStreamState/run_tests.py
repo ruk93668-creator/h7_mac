@@ -16,7 +16,7 @@ def run(cmd):
  if p.returncode:print(output);raise RuntimeError('compile/link failed')
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
 args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0']
-for inc in [here/'stubs',root/'Common/Inc',root/'CM7/Media/Inc',root/'CM7/BSP',root/'CM7/Platform']:args+=['-I',inc]
+for inc in [here/'stubs',root / 'Common/Framework/Inc', root / 'Common/IPC/Inc', root / 'Common/Inc', root / 'Common/Media/Inc', root / 'Common/Runtime/Inc',root/'CM7/Media/Camera',root / 'CM7/BSP/Camera', root / 'CM7/BSP/SDMMC', root / 'CM7/BSP/SDRAM', root / 'CM7/BSP/USB',root / 'CM7/Platform/IPC', root / 'CM7/Platform/RTOS', root / 'CM7/Platform/Storage', root / 'CM7/Platform/Sync', root / 'CM7/Platform/Time', root / 'CM7/Platform/USB']:args+=['-I',inc]
 run(args+['-c',here/'stream_test.c','-o',here/'stream_test.o'])
 run(['D:/32/ARM/ARMCC/Bin/armlink.exe',here/'stream_test.o','--entry','Stream_TestRun','--scatter',here/'test.sct','--no_scanlib','-o',here/'stream_test.axf'])
 with (here/'stream_test.axf').open('rb') as f:

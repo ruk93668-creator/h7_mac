@@ -60,13 +60,13 @@ const IpcCorePort_t *IPC_Platform_GetPort(void){return s_bad_port ? NULL : &s_po
 void IPC_Platform_MemoryBarrier(void){Barrier();}
 
 #if defined(CORE_CM7)
-#include "../../CM7/Service/ipc_service.c"
+#include "../../CM7/Service/IPC/ipc_service.c"
 #define LOCAL_OWNER IPC_OWNER_CM7
 #define PEER_OWNER IPC_OWNER_CM4
 static volatile IpcStatusBlock_t *Local(void){return &g_ipc.m7;}
 static volatile IpcStatusBlock_t *Peer(void){return &g_ipc.m4;}
 #else
-#include "../../CM4/Service/ipc_service.c"
+#include "../../CM4/Service/IPC/ipc_service.c"
 #define LOCAL_OWNER IPC_OWNER_CM4
 #define PEER_OWNER IPC_OWNER_CM7
 static volatile IpcStatusBlock_t *Local(void){return &g_ipc.m4;}

@@ -14,7 +14,7 @@ from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS
 from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_R0, UC_ARM_REG_PC
 from elftools.elf.elffile import ELFFile
 
-files = ["CM7/Platform/platform_rtos.c", "CM7/Platform/platform_hal_timebase.c", "CM7/Platform/FreeRTOSConfig.h"]
+files = ["CM7/Platform/RTOS/platform_rtos.c", "CM7/Platform/Time/platform_hal_timebase.c", "CM7/Platform/RTOS/FreeRTOSConfig.h"]
 before = {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in files}
 commands = []
 
@@ -30,7 +30,7 @@ def run(args):
 run(["D:/32/ARM/ARMCC/Bin/armcc.exe", "--vsn"])
 args = ["D:/32/ARM/ARMCC/Bin/armcc.exe", "--cpu", "Cortex-M7.fp.sp", "--c99", "-O0",
         "-DSTM32H747xx", "-DCORE_CM7", "-DUSE_HAL_DRIVER"]
-for inc in ["CM7/Core/Inc", "CM7/Platform", "Common/Inc", "Drivers/STM32H7xx_HAL_Driver/Inc", "Drivers/CMSIS/Include", "Drivers/CMSIS/Device/ST/STM32H7xx/Include", "Middlewares/Third_Party/FreeRTOS/Source/include", "Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1"]:
+for inc in ["CM7/Core/Inc", 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', "Drivers/STM32H7xx_HAL_Driver/Inc", "Drivers/CMSIS/Include", "Drivers/CMSIS/Device/ST/STM32H7xx/Include", "Middlewares/Third_Party/FreeRTOS/Source/include", "Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1"]:
     args += ["-I", ROOT / inc]
 objects = []
 for source in [HERE / "kernel_test.c", ROOT / "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c"] + [ROOT / "Middlewares/Third_Party/FreeRTOS/Source" / name for name in ["tasks.c", "list.c", "queue.c", "portable/RVDS/ARM_CM7/r0p1/port.c"]]:

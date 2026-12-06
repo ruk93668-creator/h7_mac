@@ -3,11 +3,11 @@ import hashlib,json,shutil
 r=Path('.');t=r/'Tests/DcmiCapture';t.mkdir(exist_ok=True)
 paths=[p for d in ['CM7','CM4','Common','Board','Drivers/STM32H7xx_HAL_Driver'] for p in (r/d).rglob('*') if p.is_file()]+list((r/'MDK-ARM').glob('*.sct'))+[r/'MDK-ARM/h7_mac.uvprojx']
 (t/'baseline.json').write_text(json.dumps({str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},indent=2),encoding='utf-8')
-for f in ['CM7/BSP/bsp_dcmi.c','CM7/BSP/bsp_dcmi.h']:
+for f in ['CM7/BSP/Camera/bsp_dcmi.c','CM7/BSP/Camera/bsp_dcmi.h']:
  dst=t/'before'/f;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,dst)
 def read(f):return Path(f).read_bytes().decode('gbk').replace('\r\r\n','\n').replace('\r\n','\n')
 def write(f,s):Path(f).write_bytes(s.replace('\n','\r\n').encode('gbk'))
-write('CM7/BSP/bsp_dcmi.h','''#ifndef CM7_BSP_DCMI_H
+write('CM7/BSP/Camera/bsp_dcmi.h','''#ifndef CM7_BSP_DCMI_H
 #define CM7_BSP_DCMI_H
 
 #include "sys_result.h"
@@ -47,7 +47,7 @@ bool BSP_DCMI_TakeEvents(BspDcmiEvents_t *events);
 
 #endif
 ''')
-f='CM7/BSP/bsp_dcmi.c';s=read(f)
+f='CM7/BSP/Camera/bsp_dcmi.c';s=read(f)
 s=s.replace('#include "framework_init.h"','#include "framework_init.h"\n#include "platform_time.h"')
 s=s.replace('#define DCMI_DMA_IRQ_PRIORITY 5U','#define DCMI_DMA_IRQ_PRIORITY 5U\n#define DCMI_STOP_TIMEOUT_MS 10U\n#define DCMI_ALL_INTERRUPTS (DCMI_IT_FRAME | DCMI_IT_OVR | DCMI_IT_ERR | DCMI_IT_VSYNC | DCMI_IT_LINE)')
 pos=s.index('\nstatic void Dcmi_ConfigPin')

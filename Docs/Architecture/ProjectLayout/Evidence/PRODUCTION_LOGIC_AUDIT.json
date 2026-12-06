@@ -1,0 +1,637 @@
+[
+  {
+    "old": "CM4/Device/Inc/device.h",
+    "new": "CM4/Device/Core/device.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM4/Device/Inc/oled_device.h",
+    "new": "CM4/Device/OLED/oled_device.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM4/Device/Src/device.c",
+    "new": "CM4/Device/Core/device.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM4/Device/Src/oled_device.c",
+    "new": "CM4/Device/OLED/oled_device.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM4/Platform/ipc_platform.c",
+    "new": "CM4/Platform/IPC/ipc_platform.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM4/Platform/ipc_platform.h",
+    "new": "CM4/Platform/IPC/ipc_platform.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM4/Platform/platform_time.c",
+    "new": "CM4/Platform/Time/platform_time.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM4/Platform/platform_time.h",
+    "new": "CM4/Platform/Time/platform_time.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM4/Service/ipc_service.c",
+    "new": "CM4/Service/IPC/ipc_service.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM4/Service/ipc_service.h",
+    "new": "CM4/Service/IPC/ipc_service.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_camera.c",
+    "new": "CM7/BSP/Camera/bsp_camera.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_camera.h",
+    "new": "CM7/BSP/Camera/bsp_camera.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_dcmi.c",
+    "new": "CM7/BSP/Camera/bsp_dcmi.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_dcmi.h",
+    "new": "CM7/BSP/Camera/bsp_dcmi.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_dcmi_hal_config.h",
+    "new": "CM7/BSP/Camera/bsp_dcmi_hal_config.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_sdmmc.c",
+    "new": "CM7/BSP/SDMMC/bsp_sdmmc.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_sdmmc.h",
+    "new": "CM7/BSP/SDMMC/bsp_sdmmc.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_sdmmc_hal_config.h",
+    "new": "CM7/BSP/SDMMC/bsp_sdmmc_hal_config.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_sdmmc_memory.c",
+    "new": "CM7/BSP/SDMMC/bsp_sdmmc_memory.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_sdram.c",
+    "new": "CM7/BSP/SDRAM/bsp_sdram.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_sdram.h",
+    "new": "CM7/BSP/SDRAM/bsp_sdram.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_sdram_hal_config.h",
+    "new": "CM7/BSP/SDRAM/bsp_sdram_hal_config.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_usb.c",
+    "new": "CM7/BSP/USB/bsp_usb.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_usb.h",
+    "new": "CM7/BSP/USB/bsp_usb.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/BSP/bsp_usb_hal_config.h",
+    "new": "CM7/BSP/USB/bsp_usb_hal_config.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Device/Inc/device.h",
+    "new": "CM7/Device/Core/device.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Device/Inc/ov5640_device.h",
+    "new": "CM7/Device/Camera/ov5640_device.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Device/Src/device.c",
+    "new": "CM7/Device/Core/device.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Device/Src/ov5640_device.c",
+    "new": "CM7/Device/Camera/ov5640_device.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Media/Inc/camera_capture.h",
+    "new": "CM7/Media/Camera/camera_capture.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Media/Inc/camera_mjpeg_fifo.h",
+    "new": "CM7/Media/Camera/camera_mjpeg_fifo.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Media/Src/camera_capture.c",
+    "new": "CM7/Media/Camera/camera_capture.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Media/Src/camera_mjpeg_fifo.c",
+    "new": "CM7/Media/Camera/camera_mjpeg_fifo.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/FreeRTOSConfig.h",
+    "new": "CM7/Platform/RTOS/FreeRTOSConfig.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/diskio.c",
+    "new": "CM7/Platform/Storage/diskio.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/fatfs_diskio.h",
+    "new": "CM7/Platform/Storage/fatfs_diskio.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/ffconf.h",
+    "new": "CM7/Platform/Storage/ffconf.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/ipc_platform.c",
+    "new": "CM7/Platform/IPC/ipc_platform.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/ipc_platform.h",
+    "new": "CM7/Platform/IPC/ipc_platform.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/platform_hal_timebase.c",
+    "new": "CM7/Platform/Time/platform_hal_timebase.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/platform_rtos.c",
+    "new": "CM7/Platform/RTOS/platform_rtos.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/platform_rtos.h",
+    "new": "CM7/Platform/RTOS/platform_rtos.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/platform_sync.c",
+    "new": "CM7/Platform/Sync/platform_sync.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/platform_sync.h",
+    "new": "CM7/Platform/Sync/platform_sync.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/platform_time.c",
+    "new": "CM7/Platform/Time/platform_time.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/platform_time.h",
+    "new": "CM7/Platform/Time/platform_time.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/sd_block.c",
+    "new": "CM7/Platform/Storage/sd_block.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/sd_block.h",
+    "new": "CM7/Platform/Storage/sd_block.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/storage_fs.c",
+    "new": "CM7/Platform/Storage/storage_fs.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/storage_fs.h",
+    "new": "CM7/Platform/Storage/storage_fs.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/usb_device.c",
+    "new": "CM7/Platform/USB/usb_device.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/usb_device.h",
+    "new": "CM7/Platform/USB/usb_device.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Platform/usbd_conf.h",
+    "new": "CM7/Platform/USB/usbd_conf.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/Ethernet/eth_http.c",
+    "new": "CM7/Service/Network/eth_http.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/Ethernet/eth_http.h",
+    "new": "CM7/Service/Network/eth_http.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/Ethernet/eth_jpeg_copy.c",
+    "new": "CM7/Service/Network/eth_jpeg_copy.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/Ethernet/eth_jpeg_copy.h",
+    "new": "CM7/Service/Network/eth_jpeg_copy.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/Ethernet/eth_mjpeg.c",
+    "new": "CM7/Service/Network/eth_mjpeg.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/Ethernet/eth_mjpeg.h",
+    "new": "CM7/Service/Network/eth_mjpeg.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/Ethernet/eth_udp_video.c",
+    "new": "CM7/Service/Network/eth_udp_video.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/Ethernet/eth_udp_video.h",
+    "new": "CM7/Service/Network/eth_udp_video.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/ipc_service.c",
+    "new": "CM7/Service/IPC/ipc_service.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/ipc_service.h",
+    "new": "CM7/Service/IPC/ipc_service.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/jpeg_frame.c",
+    "new": "CM7/Media/JPEG/jpeg_frame.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/jpeg_frame.h",
+    "new": "CM7/Media/JPEG/jpeg_frame.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/mjpeg_avi.c",
+    "new": "CM7/Service/Storage/mjpeg_avi.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/mjpeg_avi.h",
+    "new": "CM7/Service/Storage/mjpeg_avi.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/usb_mode.c",
+    "new": "CM7/Service/USB/usb_mode.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/usb_mode.h",
+    "new": "CM7/Service/USB/usb_mode.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/usb_test_device.c",
+    "new": "CM7/Service/USB/usb_test_device.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/usb_uvc.h",
+    "new": "CM7/Service/USB/usb_uvc.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/usb_uvc_class.c",
+    "new": "CM7/Service/USB/usb_uvc_class.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/usb_uvc_desc.c",
+    "new": "CM7/Service/USB/usb_uvc_desc.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/usb_uvc_desc.h",
+    "new": "CM7/Service/USB/usb_uvc_desc.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/usb_uvc_payload.c",
+    "new": "CM7/Service/USB/usb_uvc_payload.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "CM7/Service/usb_uvc_payload.h",
+    "new": "CM7/Service/USB/usb_uvc_payload.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/camera_config.h",
+    "new": "Common/Media/Inc/camera_config.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/framework_event.h",
+    "new": "Common/Framework/Inc/framework_event.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/framework_list.h",
+    "new": "Common/Framework/Inc/framework_list.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/framework_runtime.h",
+    "new": "Common/Framework/Inc/framework_runtime.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/framework_timer.h",
+    "new": "Common/Framework/Inc/framework_timer.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/ipc_application.h",
+    "new": "Common/IPC/Inc/ipc_application.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/ipc_config.h",
+    "new": "Common/IPC/Inc/ipc_config.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/ipc_core.h",
+    "new": "Common/IPC/Inc/ipc_core.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/ipc_fault.h",
+    "new": "Common/IPC/Inc/ipc_fault.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/ipc_runtime.h",
+    "new": "Common/IPC/Inc/ipc_runtime.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/ipc_shared.h",
+    "new": "Common/IPC/Inc/ipc_shared.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/ipc_status.h",
+    "new": "Common/IPC/Inc/ipc_status.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/runtime_event.h",
+    "new": "Common/Runtime/Inc/runtime_event.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/video_config_types.h",
+    "new": "Common/Media/Inc/video_config_types.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Inc/video_frame_view.h",
+    "new": "Common/Media/Inc/video_frame_view.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Src/ipc_application.c",
+    "new": "Common/IPC/Src/ipc_application.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Src/ipc_core.c",
+    "new": "Common/IPC/Src/ipc_core.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Src/ipc_runtime.c",
+    "new": "Common/IPC/Src/ipc_runtime.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Src/ipc_shared.c",
+    "new": "Common/IPC/Src/ipc_shared.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Common/Src/runtime_event.c",
+    "new": "Common/Runtime/Src/runtime_event.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/arch/bpstruct.h",
+    "new": "CM7/Platform/Network/LwIP/arch/bpstruct.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/arch/cc.h",
+    "new": "CM7/Platform/Network/LwIP/arch/cc.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/arch/epstruct.h",
+    "new": "CM7/Platform/Network/LwIP/arch/epstruct.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_board.h",
+    "new": "CM7/Platform/Network/Driver/eth_board.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_board_stm32h747.c",
+    "new": "CM7/Platform/Network/Driver/eth_board_stm32h747.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_dma.c",
+    "new": "CM7/Platform/Network/Driver/eth_dma.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_dma.h",
+    "new": "CM7/Platform/Network/Driver/eth_dma.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_execution.c",
+    "new": "CM7/Platform/Network/LwIP/eth_execution.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_execution.h",
+    "new": "CM7/Platform/Network/LwIP/eth_execution.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_lwip_assert.c",
+    "new": "CM7/Platform/Network/LwIP/eth_lwip_assert.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_lwip_time.c",
+    "new": "CM7/Platform/Network/LwIP/eth_lwip_time.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_mac.c",
+    "new": "CM7/Platform/Network/Driver/eth_mac.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_mac.h",
+    "new": "CM7/Platform/Network/Driver/eth_mac.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_memory.c",
+    "new": "CM7/Platform/Network/Driver/eth_memory.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_memory.h",
+    "new": "CM7/Platform/Network/Driver/eth_memory.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_netif.c",
+    "new": "CM7/Platform/Network/LwIP/eth_netif.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_netif.h",
+    "new": "CM7/Platform/Network/LwIP/eth_netif.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_network.c",
+    "new": "CM7/Platform/Network/LwIP/eth_network.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_network.h",
+    "new": "CM7/Platform/Network/LwIP/eth_network.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_phy.c",
+    "new": "CM7/Platform/Network/Driver/eth_phy.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_phy.h",
+    "new": "CM7/Platform/Network/Driver/eth_phy.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_tcp.c",
+    "new": "CM7/Platform/Network/Transport/eth_tcp.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_tcp.h",
+    "new": "CM7/Platform/Network/Transport/eth_tcp.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_transport.c",
+    "new": "CM7/Platform/Network/Transport/eth_transport.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_transport.h",
+    "new": "CM7/Platform/Network/Transport/eth_transport.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_types.h",
+    "new": "CM7/Platform/Network/Driver/eth_types.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_udp.c",
+    "new": "CM7/Platform/Network/Transport/eth_udp.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_udp.h",
+    "new": "CM7/Platform/Network/Transport/eth_udp.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_udp_tx.c",
+    "new": "CM7/Platform/Network/Transport/eth_udp_tx.c",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/eth_udp_tx.h",
+    "new": "CM7/Platform/Network/Transport/eth_udp_tx.h",
+    "non_include_bytes_equal": true
+  },
+  {
+    "old": "Platform/Ethernet/lwipopts.h",
+    "new": "CM7/Platform/Network/LwIP/lwipopts.h",
+    "non_include_bytes_equal": true
+  }
+]

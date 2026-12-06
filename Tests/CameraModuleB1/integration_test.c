@@ -7,8 +7,8 @@ static unsigned integration_usb_ref, integration_sd_ref;
 #include "../../CM7/Application/app_uvc_bridge.c"
 #include "../../CM7/Application/app_frame_dispatcher.c"
 #include "../../CM7/Application/app_storage.c"
-#include "../../CM7/Service/jpeg_frame.c"
-#include "../../CM7/Service/mjpeg_avi.c"
+#include "../../CM7/Media/JPEG/jpeg_frame.c"
+#include "../../CM7/Service/Storage/mjpeg_avi.c"
 #include "jpeg_data.h"
 
 //保存介质和通道桩，禁止测试调用真实SD卡

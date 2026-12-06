@@ -1,0 +1,363 @@
+{
+  "e41": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/run_e4_host.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\e41.log",
+    "log_sha256": "513e44be7bbdbcb34811489d184596cb3741630a3934281d03cf815cdfbffea7",
+    "run": "layout_host_02"
+  },
+  "e42": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/run_e4_host.py",
+      "--dhcp"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\e42.log",
+    "log_sha256": "92e31a8a56a32ad05f14c88985d027934f7dc06976dc369969f066c55f581367",
+    "run": "layout_host_02"
+  },
+  "e5": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/run_e5_host.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\e5.log",
+    "log_sha256": "7ce98d872be26ec0511925324fa1c9003490aa04db7afb2e90a90d5e153d5371",
+    "run": "layout_host_02"
+  },
+  "e6": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/run_e6_host.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\e6.log",
+    "log_sha256": "03eb6e9ba1549a10fb87e693f0dd84f1ca2d3ab6f9411bbb0aebb1e7c3d9f7e6",
+    "run": "layout_host_02"
+  },
+  "e7": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/run_e6_host.py",
+      "--dynamic"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\e7.log",
+    "log_sha256": "036174e52eb65e2774ecc635b19181c44e985e867d03bd82ee94ad1e9f4626d3",
+    "run": "layout_host_02"
+  },
+  "e7_qvga": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/run_e6_host.py",
+      "--dynamic",
+      "--qvga"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\e7_qvga.log",
+    "log_sha256": "036174e52eb65e2774ecc635b19181c44e985e867d03bd82ee94ad1e9f4626d3",
+    "run": "layout_host_02"
+  },
+  "phy_dma_mac": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "Tests\\Ethernet\\run_host.cmd"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\phy_dma_mac.log",
+    "log_sha256": "4bae1e43ad43127505b92fa7c57c4e2e5b2cb3dc2eac4b84289d01d45c8f9ed8",
+    "run": "layout_host_02"
+  },
+  "application_v3": {
+    "status": "FAIL",
+    "native_exit": 1,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/ApplicationV3/run_tests.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\v3",
+      "--production"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\application_v3.log",
+    "log_sha256": "8f37095bea19b30494bb5fbaf94b5ca56e6c9d2f189344adf29e432526dfcd34",
+    "run": "layout_host_02",
+    "classification": "BASELINE_REPRODUCED_FAILURE"
+  },
+  "m1_supervisor": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/ApplicationV3/NetworkSupervisor/run_tests.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\supervisor"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\m1_supervisor.log",
+    "log_sha256": "cd84858bfff2825aa3d29faf234175cb5f21efcc5999e0b478f08ec2e8376a28",
+    "run": "layout_host_02"
+  },
+  "performance25": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/UdpVideo/Performance25/run_tests.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\performance25"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\performance25.log",
+    "log_sha256": "4b5da7c30f652e10d9ef9dae2363895c49a9fa963bf4a322fa9f1d07ea39e228",
+    "run": "layout_host_02"
+  },
+  "udp_receiver": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/UdpVideo/test_udp_video_receiver.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\udp_receiver.log",
+    "log_sha256": "026b4c4910ece76e21d9fafce34c9ee07ec598b2ccb346860eb3c2bc8bcc666a",
+    "run": "layout_host_02"
+  },
+  "e6_peer": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/test_e6_peer.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\e6_peer.log",
+    "log_sha256": "008ab18bab9c884c5839e2c2329f52e75deb2c3368233d3c46d126671e488553",
+    "run": "layout_host_02"
+  },
+  "rtp_u0": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/RtpJpegAudit/test_protocol.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\rtp_u0.log",
+    "log_sha256": "9bf91e95c325e01af8160f6da36e10e90ed1d236a286efafcf81142dc274d883",
+    "run": "layout_host_02"
+  },
+  "rtp_r1": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/RtpJpegAudit/R1/run_r1.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\rtp_r1.log",
+    "log_sha256": "97c565621c93127473343788e5196cf0e7e2d392b10a0fc2f1ab0cd0843f3fe6",
+    "run": "layout_host_02"
+  },
+  "rtp_r11": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/Ethernet/RtpJpegAudit/R1_1/run_r11.py",
+      "--tshark",
+      "C:/Program Files/Wireshark/tshark.exe"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_host_02\\rtp_r11.log",
+    "log_sha256": "d0fb70d3b2059c6de8d93f79cb0fd4ba228d11ca242e11622b3ba98dfaa72aa9",
+    "run": "layout_host_02"
+  },
+  "media_lease": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/ApplicationV3/MediaLease/run_tests.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\media_lease"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\media_lease.log",
+    "log_sha256": "6e5dcbd1e13002a76b1bb3eb6a207cd838baf99021996c670b5ba820c6e292eb",
+    "run": "layout_mainline_02"
+  },
+  "dispatcher": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/ApplicationV3/FrameDispatcher/run_tests.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\dispatcher"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\dispatcher.log",
+    "log_sha256": "a4bb50173a956011497464eee1209f8e0c559fccc3e018639f02cfd70be0ea3c",
+    "run": "layout_mainline_02"
+  },
+  "network_camera": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/ApplicationV3/NetworkCameraAdvance/run_tests.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\network_camera"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\network_camera.log",
+    "log_sha256": "47d708a8da802941191d92a9254ac3bf8ab40eb1ff832d3902bd28ba900241f3",
+    "run": "layout_mainline_02"
+  },
+  "storage_fs": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/ApplicationV3/StorageFs/run_tests.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\storage_fs"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\storage_fs.log",
+    "log_sha256": "8c23dccf5a8cb3e3f12fccbfa70f6f88ff7a6d166cb7a9a39e27db755997a84d",
+    "run": "layout_mainline_02"
+  },
+  "uvc_reader": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/ApplicationV3/UvcReader/run_tests.py",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\uvc_reader"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\uvc_reader.log",
+    "log_sha256": "5f8bf1f61d84dd9934fb559c4f8e07d79c3db5f9dd83e113c2fc3a08f4dee678",
+    "run": "layout_mainline_02"
+  },
+  "oled": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/OledAsyncAcceptance/run_tests.py",
+      "--deps",
+      "D:\\32\\STM32H7\\h7_mac_wk\\output\\TempCleanup\\C_Temp_20261202_200500\\preserved_temp\\h7_q11_04dmg4_u\\python_deps"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\oled.log",
+    "log_sha256": "c7723540571053c7b7e17bf0bc9142ad1cb07bb284a1b118946f9a9ccebdc5f7",
+    "run": "layout_mainline_02"
+  },
+  "oled_ui": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/OledMonitor/run_tests.py",
+      "--ui2"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\oled_ui.log",
+    "log_sha256": "42806e1f706d0962bb72c7aabe1204e4e6401c633dafd1b6664114614ce5870e",
+    "run": "layout_mainline_02"
+  },
+  "ipc_v2": {
+    "status": "PASS",
+    "native_exit": 0,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/IpcV2/run_tests.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_final_ipc_v2\\ipc_v2.log",
+    "log_sha256": "01e618d76772b7392cd4a6d4cbe7cb665870073dd1e04343b08339539e0bf05b",
+    "run": "layout_final_ipc_v2"
+  },
+  "ipc_runtime": {
+    "status": "FAIL",
+    "native_exit": 1,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/IpcRuntime/run_tests.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_final_ipc_runtime\\ipc_runtime.log",
+    "log_sha256": "688908ea895e0df13e9e30dccd005ec8cb8111214c14f0651e24358108662a74",
+    "run": "layout_final_ipc_runtime",
+    "classification": "BASELINE_REPRODUCED_FAILURE"
+  },
+  "ipc_status_legacy": {
+    "status": "FAIL",
+    "native_exit": 1,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/IpcStatus/run_tests.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_final_ipc_status_legacy\\ipc_status_legacy.log",
+    "log_sha256": "69a067424c1dff3d774b1081d0aa6052c3473fd9572a802c35e4997f8900f9e2",
+    "run": "layout_final_ipc_status_legacy",
+    "classification": "BASELINE_REPRODUCED_FAILURE"
+  },
+  "uvc_lifecycle": {
+    "status": "FAIL",
+    "native_exit": 1,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/UvcLifecycle/run_tests.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\uvc_lifecycle.log",
+    "log_sha256": "3c84d31226736f4faf831dd7305465e0ad644958058687810167294929448865",
+    "run": "layout_mainline_02",
+    "classification": "BASELINE_REPRODUCED_FAILURE"
+  },
+  "uvc_streaming": {
+    "status": "FAIL",
+    "native_exit": 1,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/UvcStreaming/run_tests.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\uvc_streaming.log",
+    "log_sha256": "842d17b864b2a467725e1ff3dbfd08516efd399d1d601fc44aa32e855db7fa86",
+    "run": "layout_mainline_02",
+    "classification": "BASELINE_REPRODUCED_FAILURE"
+  },
+  "sdram_range": {
+    "status": "FAIL",
+    "native_exit": 1,
+    "command": [
+      "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-B",
+      "Tests/SdramRange/run_tests.py"
+    ],
+    "log": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ModuleLayout_20261206_01\\worktree\\output\\layout_mainline_02\\sdram_range.log",
+    "log_sha256": "74ad251ab5b06de3b59149e4ff70576f5610fbda74cef401bcf08dc4afcffd2b",
+    "run": "layout_mainline_02",
+    "classification": "BASELINE_REPRODUCED_FAILURE"
+  }
+}

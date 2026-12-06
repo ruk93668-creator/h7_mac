@@ -1,5 +1,5 @@
-#include "../../CM7/Platform/platform_rtos.c"
-#include "../../CM7/Platform/platform_hal_timebase.c"
+#include "../../CM7/Platform/RTOS/platform_rtos.c"
+#include "../../CM7/Platform/Time/platform_hal_timebase.c"
 #include <string.h>
 
 uint32_t SystemCoreClock = 480000000U;

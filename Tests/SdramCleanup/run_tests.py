@@ -28,8 +28,8 @@ def hal_function(name):
 (here/'hal_clock_queries.inc').write_text(hal_source[:hal_source.index('/* Includes')]+ '\n\n'.join(hal_function(name) for name in ['HAL_RCCEx_GetPeriphCLKFreq','HAL_RCCEx_GetPLL2ClockFreq']),encoding='utf-8')
 
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
-args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0','-DSTM32H747xx','-DCORE_CM7','-DUSE_HAL_DRIVER','--preinclude',root/'CM7/BSP/bsp_sdram_hal_config.h']
-for inc in ['CM7/Core/Inc','Drivers/STM32H7xx_HAL_Driver/Inc','Drivers/STM32H7xx_HAL_Driver/Inc/Legacy','Drivers/CMSIS/Device/ST/STM32H7xx/Include','Drivers/CMSIS/Include','CM7/BSP','Tests/SdramV0/diagnostics','CM7/Device/Inc','CM7/Application','CM7/Framework','CM7/Platform','CM7/Service','Common/Inc','Board/Inc']:args+=['-I',root/inc]
+args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0','-DSTM32H747xx','-DCORE_CM7','-DUSE_HAL_DRIVER','--preinclude',root/'CM7/BSP/SDRAM/bsp_sdram_hal_config.h']
+for inc in ['CM7/Core/Inc', 'Drivers/STM32H7xx_HAL_Driver/Inc', 'Drivers/STM32H7xx_HAL_Driver/Inc/Legacy', 'Drivers/CMSIS/Device/ST/STM32H7xx/Include', 'Drivers/CMSIS/Include', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'Tests/SdramV0/diagnostics', 'CM7/Device/Camera', 'CM7/Device/Core', 'CM7/Application', 'CM7/Framework', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Board/Inc']:args+=['-I',root/inc]
 run(args+['-c',here/'sdram_test.c','-o',here/'sdram_test.o'])
 run(['D:/32/ARM/ARMCC/Bin/armlink.exe',here/'sdram_test.o','--entry','Sdram_TestRun','--scatter',here/'test.sct','--keep=*(.framework_init)','-o',here/'sdram_test.axf'])
 with (here/'sdram_test.axf').open('rb') as f:

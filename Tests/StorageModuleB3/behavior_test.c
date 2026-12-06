@@ -7,8 +7,8 @@
 #include <string.h>
 #include B3_STORAGE_SOURCE
 #include B3_TASK_SOURCE
-#include "../../CM7/Service/jpeg_frame.c"
-#include "../../CM7/Service/mjpeg_avi.c"
+#include "../../CM7/Media/JPEG/jpeg_frame.c"
+#include "../../CM7/Service/Storage/mjpeg_avi.c"
 #include "jpeg_data.h"
 
 //保存依赖调用时的诊断和业务现场，比较原有更新时点

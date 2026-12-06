@@ -181,7 +181,7 @@ int Dcmi_TestRun(uint32_t id)
 '''
 (p/'dcmi_test.c').write_text(s,encoding='utf-8')
 s=Path('Tests/DcmiInit/run_tests.py').read_text(encoding='utf-8-sig')
-s=s.replace("'CM7/BSP','CM7/Framework'","'CM7/BSP','CM7/Platform','CM7/Framework'")
+s=s.replace("'CM7/BSP','CM7/Framework'","'CM7/BSP', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB','CM7/Framework'")
 a=s.index('names=');b=s.index('\nfields=',a)
 names=['未初始化拒绝调用','初始化不自动采集','参数边界和对齐','ISR拒绝启动/停止','关中断拒绝启动/停止','空闲Stop','清理旧事件和硬件挂起','Active重复Start拒绝','DMA完成尚无Frame','正常Snapshot完成','连续两帧和ERR/OVR重启','同步错先通知再Stop','溢出先通知再Stop','错误和Frame同时到达','真实DMA TE错误','纯FIFO错误回调','过滤其他句柄回调','早到Frame拒绝','Start HAL_ERROR','Start HAL_BUSY','Start HAL_TIMEOUT','Abort无回调仍能Stop恢复','HAL Stop虚假成功仍核对DMA','HAL Stop超时但恢复硬件','HAL Stop错误但恢复硬件','DMA无法停下时超时并阻止Start','恢复DMA DeInit失败','恢复DMA Init失败','恢复DCMI DeInit失败','恢复DCMI Init失败','ABORT+Lock遗留恢复','Stop后迟到回调丢弃','NULL Take不消费','读清期间完成IRQ延后交付','读清期间新错误不丢失','PRIMASK=1保持及中断延后','未处理硬件错误覆盖FRAME','Stop保留已完成事件','控制接口重入BUSY','真实异步Abort完成IRQ','遗留DCMI Lock停止恢复','Stop等待Tick回绕','新Start清除旧完成','读出错误后Frame仍不变成功','非法Start不清事件','重复Stop不产生完成事件']
 s=s[:a]+'names='+repr(names)+s[b:]

@@ -56,7 +56,7 @@ def main():
     legacy = {ROOT / "CM7/Application", ROOT / "CM7/Application/Tasks"}
     harness.cc = [flag for i, flag in enumerate(harness.cc) if flag not in legacy and
                   not (flag == "-I" and harness.cc[i + 1] in legacy)]
-    for include in ("Platform/Ethernet", "ThirdParty/lwip/src/include", "CM7/Service/Ethernet",
+    for include in ('CM7/Platform/Network/Driver', 'CM7/Platform/Network/LwIP', 'CM7/Platform/Network/Transport', "ThirdParty/lwip/src/include", 'CM7/Service/Network',
                     "CM7/ApplicationV3/Core", "CM7/ApplicationV3/Tasks", "CM7/ApplicationV3/Runtime",
                     "Tests/ApplicationV3", "Tests/ApplicationV3/BoardProfiles",
                     "Tests/Ethernet/e6_jpeg_fixtures"):

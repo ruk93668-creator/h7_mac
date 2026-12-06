@@ -3,10 +3,10 @@ static uint32_t test_ipsr;
 #define __get_IPSR() test_ipsr
 #include "../UvcStreaming/stream_test.c"
 #include "../../Middlewares/Third_Party/FreeRTOS/Source/tasks.c"
-#include "../../CM7/Platform/platform_rtos.c"
-#include "../../Common/Src/runtime_event.c"
-#include "../../CM7/Media/Src/camera_capture.c"
-#include "../../CM7/Device/Src/device.c"
+#include "../../CM7/Platform/RTOS/platform_rtos.c"
+#include "../../Common/Runtime/Src/runtime_event.c"
+#include "../../CM7/Media/Camera/camera_capture.c"
+#include "../../CM7/Device/Core/device.c"
 #define s_initialized app_events_initialized
 #include "../../CM7/Application/app_events.c"
 #undef s_initialized

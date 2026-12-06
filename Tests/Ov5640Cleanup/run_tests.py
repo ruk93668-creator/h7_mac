@@ -16,7 +16,7 @@ def run(cmd):
  if p.returncode:raise RuntimeError('Build failed')
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
 args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0']
-for inc in ['Tests/Ov5640Cleanup/stubs','CM7/BSP','CM7/Device/Inc','CM7/Application','CM7/Framework','CM7/Platform','Common/Inc','Board/Inc']:args+=['-I',root/inc]
+for inc in ['Tests/Ov5640Cleanup/stubs', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Device/Camera', 'CM7/Device/Core', 'CM7/Application', 'CM7/Framework', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Board/Inc']:args+=['-I',root/inc]
 run(args+['-c',here/'cleanup_test.c','-o',here/'cleanup_test.o'])
 run(['D:/32/ARM/ARMCC/Bin/armlink.exe',here/'cleanup_test.o','--entry','Camera_TestRun','--scatter',here/'test.sct','--keep=*(.framework_init)','--keep=*(.device_export)','--no_scanlib','-o',here/'cleanup_test.axf'])
 with (here/'cleanup_test.axf').open('rb') as f:

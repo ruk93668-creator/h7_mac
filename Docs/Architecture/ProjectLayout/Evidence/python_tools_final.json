@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "command": [
+    "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tests/Ethernet",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "hardware": "NOT_RUN"
+}

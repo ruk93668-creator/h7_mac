@@ -1,5 +1,5 @@
 //直接编译当前正式Media，BSP与时间使用可控桩
-#include "../../CM7/Media/Src/camera_capture.c"
+#include "../../CM7/Media/Camera/camera_capture.c"
 #include <string.h>
 typedef struct {uint32_t fail_line,checks,operations,replaces,deferred,case_id;} TestResult;
 volatile TestResult g_result;

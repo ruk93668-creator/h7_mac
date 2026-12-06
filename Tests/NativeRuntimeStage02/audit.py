@@ -24,30 +24,30 @@ def function(s,name):
             depth-=1
             if depth==0:return s[m.start():t.end()]
     raise RuntimeError(name)
-protected=['Drivers','Middlewares','CM4','Board','CM7/Device','CM7/BSP/bsp_usb.c',
-           'CM7/BSP/bsp_usb.h','CM7/BSP/bsp_camera.c','CM7/BSP/bsp_sdram.c',
-           'CM7/Service/usb_uvc_payload.c','CM7/Service/usb_uvc_payload.h','CM7/Service/usb_uvc_desc.c',
-           'CM7/Core/Src/main.c','CM7/Platform/platform_rtos.c','CM7/Platform/FreeRTOSConfig.h','Common']
+protected=['Drivers','Middlewares','CM4','Board','CM7/Device','CM7/BSP/USB/bsp_usb.c',
+           'CM7/BSP/USB/bsp_usb.h','CM7/BSP/Camera/bsp_camera.c','CM7/BSP/SDRAM/bsp_sdram.c',
+           'CM7/Service/USB/usb_uvc_payload.c','CM7/Service/USB/usb_uvc_payload.h','CM7/Service/USB/usb_uvc_desc.c',
+           'CM7/Core/Src/main.c','CM7/Platform/RTOS/platform_rtos.c','CM7/Platform/RTOS/FreeRTOSConfig.h','Common']
 bad=git('diff',BASE,'--name-only','--',*protected).decode().splitlines()
 check('Official drivers/core/port, BSP USB, CM4 and protected startup unchanged',not bad,bad)
 check('Historical test source/assertions and reports unchanged',not git('diff',BASE,'--','Tests',':!Tests/NativeRuntimeStage02').strip())
 bad=[]
-for folder in ['CM7/BSP','CM7/Device','CM7/Media','CM7/Service','Common']:
+for folder in [ 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB','CM7/Device','CM7/Media', 'CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB','Common']:
  for p in (ROOT/folder).rglob('*'):
   if p.suffix in ['.c','.h'] and re.search(r'#\s*include\s*[<"](?:FreeRTOS|task|queue|semphr)\.h|\b(?:TaskHandle_t|QueueHandle_t|StaticTask_t)\b',source(p.relative_to(ROOT))):bad.append(str(p.relative_to(ROOT)))
 check('Lower layers contain no RTOS task or queue types',not bad,bad)
 unchanged={
- 'CM7/BSP/bsp_dcmi.c':['BSP_DCMI_StartSnapshot','BSP_DCMI_StartContinuous','BSP_DCMI_Stop','BSP_DCMI_ReplaceTarget','Dcmi_StreamTryPair','Dcmi_StreamM0Complete','Dcmi_StreamM1Complete','DMA1_Stream0_IRQHandler','DCMI_IRQHandler'],
- 'CM7/Media/Src/camera_capture.c':['CameraStream_Rotate','CameraStream_GetFrame','CameraStream_ReleaseFrame','CameraCapture_Start','CameraCapture_Init','CameraCapture_StartStream','CameraCapture_Stop','CameraCapture_Process','CameraCapture_StreamGetFrame','CameraCapture_StreamReleaseFrame'],
- 'CM7/Service/usb_uvc_class.c':['UVC_DecodeControl','UVC_EncodeControl','UVC_ValidateControl','UVC_ProbeSet','UVC_CommitSet','UVC_Setup','UVC_EP0_RxReady','UVC_EP0_TxSent','UVC_SetStreamAlt','UVC_DataIn','UVC_Sof','UVC_Incomplete','UVC_ReleaseFrame'],
- 'CM7/Platform/usb_device.c':['Usb_Setup','USBD_LL_Transmit','USBD_LL_PrepareReceive','USBD_LL_OpenEP','USBD_LL_CloseEP','USBD_LL_FlushEP','USBD_LL_DeInit']}
+ 'CM7/BSP/Camera/bsp_dcmi.c':['BSP_DCMI_StartSnapshot','BSP_DCMI_StartContinuous','BSP_DCMI_Stop','BSP_DCMI_ReplaceTarget','Dcmi_StreamTryPair','Dcmi_StreamM0Complete','Dcmi_StreamM1Complete','DMA1_Stream0_IRQHandler','DCMI_IRQHandler'],
+ 'CM7/Media/Camera/camera_capture.c':['CameraStream_Rotate','CameraStream_GetFrame','CameraStream_ReleaseFrame','CameraCapture_Start','CameraCapture_Init','CameraCapture_StartStream','CameraCapture_Stop','CameraCapture_Process','CameraCapture_StreamGetFrame','CameraCapture_StreamReleaseFrame'],
+ 'CM7/Service/USB/usb_uvc_class.c':['UVC_DecodeControl','UVC_EncodeControl','UVC_ValidateControl','UVC_ProbeSet','UVC_CommitSet','UVC_Setup','UVC_EP0_RxReady','UVC_EP0_TxSent','UVC_SetStreamAlt','UVC_DataIn','UVC_Sof','UVC_Incomplete','UVC_ReleaseFrame'],
+ 'CM7/Platform/USB/usb_device.c':['Usb_Setup','USBD_LL_Transmit','USBD_LL_PrepareReceive','USBD_LL_OpenEP','USBD_LL_CloseEP','USBD_LL_FlushEP','USBD_LL_DeInit']}
 algorithm_details=[]
 for p,names in unchanged.items():
  for name in names:
   a=tokens(function(before(p),name));b=tokens(function(source(p),name))
   algorithm_details.append({'file':p,'function':name,'tokens_identical':a==b})
 check('Hardware timing, triple-buffer, EP0 and UVC algorithms unchanged',all(x['tokens_identical'] for x in algorithm_details),algorithm_details)
-p='CM7/Service/usb_uvc_class.c';now=function(source(p),'USB_UVC_Process').replace('s_total_completed_frames++;','')
+p='CM7/Service/USB/usb_uvc_class.c';now=function(source(p),'USB_UVC_Process').replace('s_total_completed_frames++;','')
 check('UVC scheduler differs only by EOF measurement counter',tokens(now)==tokens(function(before(p),'USB_UVC_Process')))
 control=source('CM7/Application/Tasks/control_task.c')
 check('Control never calls Media, Device or USB data-plane APIs',not re.search(r'\b(?:CameraCapture_|Device_|USB_Device_|USB_UVC_|App_Camera|USB_Mode_)\w*\s*\(',control))

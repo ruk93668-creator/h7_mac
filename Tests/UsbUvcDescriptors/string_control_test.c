@@ -1,6 +1,6 @@
 //复用真实Core和BSP，仅HAL外设使用既有桩
 #include "../UsbCoreDecoupling/core_test.c"
-#include "../../CM7/Service/usb_uvc_class.c"
+#include "../../CM7/Service/USB/usb_uvc_class.c"
 
 //供模拟器检查实际字符串源地址和缓冲区边界
 volatile uint32_t g_string_watch;

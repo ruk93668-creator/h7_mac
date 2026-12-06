@@ -1,0 +1,2102 @@
+[
+  {
+    "status": "R100",
+    "old": "CM4/Device/Src/device.c",
+    "new": "CM4/Device/Core/device.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM4/Device/Inc/device.h",
+    "new": "CM4/Device/Core/device.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM4/Device/Src/oled_device.c",
+    "new": "CM4/Device/OLED/oled_device.c"
+  },
+  {
+    "status": "R098",
+    "old": "CM4/Device/Inc/oled_device.h",
+    "new": "CM4/Device/OLED/oled_device.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM4/Platform/ipc_platform.c",
+    "new": "CM4/Platform/IPC/ipc_platform.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM4/Platform/ipc_platform.h",
+    "new": "CM4/Platform/IPC/ipc_platform.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM4/Platform/platform_time.c",
+    "new": "CM4/Platform/Time/platform_time.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM4/Platform/platform_time.h",
+    "new": "CM4/Platform/Time/platform_time.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM4/Service/ipc_service.c",
+    "new": "CM4/Service/IPC/ipc_service.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM4/Service/ipc_service.h",
+    "new": "CM4/Service/IPC/ipc_service.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_camera.c",
+    "new": "CM7/BSP/Camera/bsp_camera.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_camera.h",
+    "new": "CM7/BSP/Camera/bsp_camera.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_dcmi.c",
+    "new": "CM7/BSP/Camera/bsp_dcmi.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_dcmi.h",
+    "new": "CM7/BSP/Camera/bsp_dcmi.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_dcmi_hal_config.h",
+    "new": "CM7/BSP/Camera/bsp_dcmi_hal_config.h"
+  },
+  {
+    "status": "R096",
+    "old": "CM7/BSP/bsp_sdmmc.c",
+    "new": "CM7/BSP/SDMMC/bsp_sdmmc.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_sdmmc.h",
+    "new": "CM7/BSP/SDMMC/bsp_sdmmc.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_sdmmc_hal_config.h",
+    "new": "CM7/BSP/SDMMC/bsp_sdmmc_hal_config.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_sdmmc_memory.c",
+    "new": "CM7/BSP/SDMMC/bsp_sdmmc_memory.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_sdram.c",
+    "new": "CM7/BSP/SDRAM/bsp_sdram.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_sdram.h",
+    "new": "CM7/BSP/SDRAM/bsp_sdram.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_sdram_hal_config.h",
+    "new": "CM7/BSP/SDRAM/bsp_sdram_hal_config.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_usb.c",
+    "new": "CM7/BSP/USB/bsp_usb.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_usb.h",
+    "new": "CM7/BSP/USB/bsp_usb.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/BSP/bsp_usb_hal_config.h",
+    "new": "CM7/BSP/USB/bsp_usb_hal_config.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Device/Src/ov5640_device.c",
+    "new": "CM7/Device/Camera/ov5640_device.c"
+  },
+  {
+    "status": "R090",
+    "old": "CM7/Device/Inc/ov5640_device.h",
+    "new": "CM7/Device/Camera/ov5640_device.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Device/Src/device.c",
+    "new": "CM7/Device/Core/device.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Device/Inc/device.h",
+    "new": "CM7/Device/Core/device.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Media/Src/camera_capture.c",
+    "new": "CM7/Media/Camera/camera_capture.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Media/Inc/camera_capture.h",
+    "new": "CM7/Media/Camera/camera_capture.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Media/Src/camera_mjpeg_fifo.c",
+    "new": "CM7/Media/Camera/camera_mjpeg_fifo.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Media/Inc/camera_mjpeg_fifo.h",
+    "new": "CM7/Media/Camera/camera_mjpeg_fifo.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/jpeg_frame.c",
+    "new": "CM7/Media/JPEG/jpeg_frame.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/jpeg_frame.h",
+    "new": "CM7/Media/JPEG/jpeg_frame.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/ipc_platform.c",
+    "new": "CM7/Platform/IPC/ipc_platform.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/ipc_platform.h",
+    "new": "CM7/Platform/IPC/ipc_platform.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_board.h",
+    "new": "CM7/Platform/Network/Driver/eth_board.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_board_stm32h747.c",
+    "new": "CM7/Platform/Network/Driver/eth_board_stm32h747.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_dma.c",
+    "new": "CM7/Platform/Network/Driver/eth_dma.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_dma.h",
+    "new": "CM7/Platform/Network/Driver/eth_dma.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_mac.c",
+    "new": "CM7/Platform/Network/Driver/eth_mac.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_mac.h",
+    "new": "CM7/Platform/Network/Driver/eth_mac.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_memory.c",
+    "new": "CM7/Platform/Network/Driver/eth_memory.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_memory.h",
+    "new": "CM7/Platform/Network/Driver/eth_memory.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_phy.c",
+    "new": "CM7/Platform/Network/Driver/eth_phy.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_phy.h",
+    "new": "CM7/Platform/Network/Driver/eth_phy.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_types.h",
+    "new": "CM7/Platform/Network/Driver/eth_types.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/arch/bpstruct.h",
+    "new": "CM7/Platform/Network/LwIP/arch/bpstruct.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/arch/cc.h",
+    "new": "CM7/Platform/Network/LwIP/arch/cc.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/arch/epstruct.h",
+    "new": "CM7/Platform/Network/LwIP/arch/epstruct.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_execution.c",
+    "new": "CM7/Platform/Network/LwIP/eth_execution.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_execution.h",
+    "new": "CM7/Platform/Network/LwIP/eth_execution.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_lwip_assert.c",
+    "new": "CM7/Platform/Network/LwIP/eth_lwip_assert.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_lwip_time.c",
+    "new": "CM7/Platform/Network/LwIP/eth_lwip_time.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_netif.c",
+    "new": "CM7/Platform/Network/LwIP/eth_netif.c"
+  },
+  {
+    "status": "R098",
+    "old": "Platform/Ethernet/eth_netif.h",
+    "new": "CM7/Platform/Network/LwIP/eth_netif.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_network.c",
+    "new": "CM7/Platform/Network/LwIP/eth_network.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_network.h",
+    "new": "CM7/Platform/Network/LwIP/eth_network.h"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/lwipopts.h",
+    "new": "CM7/Platform/Network/LwIP/lwipopts.h"
+  },
+  {
+    "status": "R099",
+    "old": "Platform/Ethernet/eth_tcp.c",
+    "new": "CM7/Platform/Network/Transport/eth_tcp.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_tcp.h",
+    "new": "CM7/Platform/Network/Transport/eth_tcp.h"
+  },
+  {
+    "status": "R099",
+    "old": "Platform/Ethernet/eth_transport.c",
+    "new": "CM7/Platform/Network/Transport/eth_transport.c"
+  },
+  {
+    "status": "R098",
+    "old": "Platform/Ethernet/eth_transport.h",
+    "new": "CM7/Platform/Network/Transport/eth_transport.h"
+  },
+  {
+    "status": "R099",
+    "old": "Platform/Ethernet/eth_udp.c",
+    "new": "CM7/Platform/Network/Transport/eth_udp.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_udp.h",
+    "new": "CM7/Platform/Network/Transport/eth_udp.h"
+  },
+  {
+    "status": "R099",
+    "old": "Platform/Ethernet/eth_udp_tx.c",
+    "new": "CM7/Platform/Network/Transport/eth_udp_tx.c"
+  },
+  {
+    "status": "R100",
+    "old": "Platform/Ethernet/eth_udp_tx.h",
+    "new": "CM7/Platform/Network/Transport/eth_udp_tx.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/FreeRTOSConfig.h",
+    "new": "CM7/Platform/RTOS/FreeRTOSConfig.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/platform_rtos.c",
+    "new": "CM7/Platform/RTOS/platform_rtos.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/platform_rtos.h",
+    "new": "CM7/Platform/RTOS/platform_rtos.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/diskio.c",
+    "new": "CM7/Platform/Storage/diskio.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/fatfs_diskio.h",
+    "new": "CM7/Platform/Storage/fatfs_diskio.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/ffconf.h",
+    "new": "CM7/Platform/Storage/ffconf.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/sd_block.c",
+    "new": "CM7/Platform/Storage/sd_block.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/sd_block.h",
+    "new": "CM7/Platform/Storage/sd_block.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/storage_fs.c",
+    "new": "CM7/Platform/Storage/storage_fs.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/storage_fs.h",
+    "new": "CM7/Platform/Storage/storage_fs.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/platform_sync.c",
+    "new": "CM7/Platform/Sync/platform_sync.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/platform_sync.h",
+    "new": "CM7/Platform/Sync/platform_sync.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/platform_hal_timebase.c",
+    "new": "CM7/Platform/Time/platform_hal_timebase.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/platform_time.c",
+    "new": "CM7/Platform/Time/platform_time.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/platform_time.h",
+    "new": "CM7/Platform/Time/platform_time.h"
+  },
+  {
+    "status": "R097",
+    "old": "CM7/Platform/usb_device.c",
+    "new": "CM7/Platform/USB/usb_device.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/usb_device.h",
+    "new": "CM7/Platform/USB/usb_device.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Platform/usbd_conf.h",
+    "new": "CM7/Platform/USB/usbd_conf.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/ipc_service.c",
+    "new": "CM7/Service/IPC/ipc_service.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/ipc_service.h",
+    "new": "CM7/Service/IPC/ipc_service.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/Ethernet/eth_http.c",
+    "new": "CM7/Service/Network/eth_http.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/Ethernet/eth_http.h",
+    "new": "CM7/Service/Network/eth_http.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/Ethernet/eth_jpeg_copy.c",
+    "new": "CM7/Service/Network/eth_jpeg_copy.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/Ethernet/eth_jpeg_copy.h",
+    "new": "CM7/Service/Network/eth_jpeg_copy.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/Ethernet/eth_mjpeg.c",
+    "new": "CM7/Service/Network/eth_mjpeg.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/Ethernet/eth_mjpeg.h",
+    "new": "CM7/Service/Network/eth_mjpeg.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/Ethernet/eth_udp_video.c",
+    "new": "CM7/Service/Network/eth_udp_video.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/Ethernet/eth_udp_video.h",
+    "new": "CM7/Service/Network/eth_udp_video.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/mjpeg_avi.c",
+    "new": "CM7/Service/Storage/mjpeg_avi.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/mjpeg_avi.h",
+    "new": "CM7/Service/Storage/mjpeg_avi.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/usb_mode.c",
+    "new": "CM7/Service/USB/usb_mode.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/usb_mode.h",
+    "new": "CM7/Service/USB/usb_mode.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/usb_test_device.c",
+    "new": "CM7/Service/USB/usb_test_device.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/usb_uvc.h",
+    "new": "CM7/Service/USB/usb_uvc.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/usb_uvc_class.c",
+    "new": "CM7/Service/USB/usb_uvc_class.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/usb_uvc_desc.c",
+    "new": "CM7/Service/USB/usb_uvc_desc.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/usb_uvc_desc.h",
+    "new": "CM7/Service/USB/usb_uvc_desc.h"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/usb_uvc_payload.c",
+    "new": "CM7/Service/USB/usb_uvc_payload.c"
+  },
+  {
+    "status": "R100",
+    "old": "CM7/Service/usb_uvc_payload.h",
+    "new": "CM7/Service/USB/usb_uvc_payload.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/framework_event.h",
+    "new": "Common/Framework/Inc/framework_event.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/framework_list.h",
+    "new": "Common/Framework/Inc/framework_list.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/framework_runtime.h",
+    "new": "Common/Framework/Inc/framework_runtime.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/framework_timer.h",
+    "new": "Common/Framework/Inc/framework_timer.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/ipc_application.h",
+    "new": "Common/IPC/Inc/ipc_application.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/ipc_config.h",
+    "new": "Common/IPC/Inc/ipc_config.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/ipc_core.h",
+    "new": "Common/IPC/Inc/ipc_core.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/ipc_fault.h",
+    "new": "Common/IPC/Inc/ipc_fault.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/ipc_runtime.h",
+    "new": "Common/IPC/Inc/ipc_runtime.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/ipc_shared.h",
+    "new": "Common/IPC/Inc/ipc_shared.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/ipc_status.h",
+    "new": "Common/IPC/Inc/ipc_status.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Src/ipc_application.c",
+    "new": "Common/IPC/Src/ipc_application.c"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Src/ipc_core.c",
+    "new": "Common/IPC/Src/ipc_core.c"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Src/ipc_runtime.c",
+    "new": "Common/IPC/Src/ipc_runtime.c"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Src/ipc_shared.c",
+    "new": "Common/IPC/Src/ipc_shared.c"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/camera_config.h",
+    "new": "Common/Media/Inc/camera_config.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/video_config_types.h",
+    "new": "Common/Media/Inc/video_config_types.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/video_frame_view.h",
+    "new": "Common/Media/Inc/video_frame_view.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Inc/runtime_event.h",
+    "new": "Common/Runtime/Inc/runtime_event.h"
+  },
+  {
+    "status": "R100",
+    "old": "Common/Src/runtime_event.c",
+    "new": "Common/Runtime/Src/runtime_event.c"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/BUILD_REGRESSION.md",
+    "new": "Docs/Architecture/ProjectLayout/BUILD_REGRESSION.md"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/ALLOCATED_STRING_DIFFERENCES.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/ALLOCATED_STRING_DIFFERENCES.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/APPLICATION_BASELINE_FAILURE_COMPARISON.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/APPLICATION_BASELINE_FAILURE_COMPARISON.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/BUILD_RESULTS.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/BUILD_RESULTS.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/COMPONENT_SIZE_COMPARISON.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/COMPONENT_SIZE_COMPARISON.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/DERIVED_PROJECT_MANIFEST.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/DERIVED_PROJECT_MANIFEST.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/EMPTY_OLD_DIRECTORIES.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/EMPTY_OLD_DIRECTORIES.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/FINAL_PRODUCTION_INPUT_BINDING.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/FINAL_PRODUCTION_INPUT_BINDING.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/FUNCTION_SIZE_COMPARISON.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/FUNCTION_SIZE_COMPARISON.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/GENERATOR_SELECTION_AUDIT.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/GENERATOR_SELECTION_AUDIT.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/INITCALL_DEVICE_ELF_AUDIT.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/INITCALL_DEVICE_ELF_AUDIT.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/IPC_RUNTIME_BASELINE_COMPARISON.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/IPC_RUNTIME_BASELINE_COMPARISON.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/KEIL_ENABLED_UNIT_AUDIT.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/KEIL_ENABLED_UNIT_AUDIT.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/LOGIC_AND_ASSERTION_AUDIT.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/LOGIC_AND_ASSERTION_AUDIT.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/PRODUCTION_LOGIC_AUDIT.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/PRODUCTION_LOGIC_AUDIT.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/PYTHON_NEWLINE_PRESERVATION.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/PYTHON_NEWLINE_PRESERVATION.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/REGRESSION_RESULTS.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/REGRESSION_RESULTS.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/USER_WORKSPACE_PROTECTION.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/USER_WORKSPACE_PROTECTION.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/application_v3_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/application_v3_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/baseline_application_v3.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/baseline_application_v3.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/baseline_ipc_runtime.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/baseline_ipc_runtime.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/baseline_ipc_runtime_fresh.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/baseline_ipc_runtime_fresh.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/baseline_ipc_status_legacy.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/baseline_ipc_status_legacy.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/baseline_sdram_range.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/baseline_sdram_range.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/baseline_uvc_lifecycle.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/baseline_uvc_lifecycle.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/baseline_uvc_streaming.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/baseline_uvc_streaming.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/candidate_application_v3.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/candidate_application_v3.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/candidate_initial_ipc_status_legacy.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/candidate_initial_ipc_status_legacy.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/candidate_initial_sdram_range.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/candidate_initial_sdram_range.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/candidate_initial_uvc_lifecycle.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/candidate_initial_uvc_lifecycle.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/candidate_initial_uvc_streaming.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/candidate_initial_uvc_streaming.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/candidate_ipc_runtime_fresh.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/candidate_ipc_runtime_fresh.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/cm4_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/cm4_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/cm7_jpeg_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/cm7_jpeg_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/cm7_raw_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/cm7_raw_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/dispatcher_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/dispatcher_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e35_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e35_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e41_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e41_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e42_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e42_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e42_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e42_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e4_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e4_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e5_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e5_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e5_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e5_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e6_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e6_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e6_peer_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e6_peer_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e6_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e6_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e7_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e7_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e7_qvga_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e7_qvga_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e7_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e7_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e7_v1_axi_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e7_v1_axi_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e7_v1_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e7_v1_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/e7_v1_qvga_build.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/e7_v1_qvga_build.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_e35_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_e35_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_e42_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_e42_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_e4_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_e4_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_e5_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_e5_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_e6_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_e6_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_e7_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_e7_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_e7_v1_axi_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_e7_v1_axi_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_e7_v1_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_e7_v1_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_e7_v1_qvga_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_e7_v1_qvga_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_formal_duplicate_link_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_formal_duplicate_link_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/initial_startup_relative_path_fail.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/initial_startup_relative_path_fail.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/ipc_runtime_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/ipc_runtime_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/ipc_status_legacy_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/ipc_status_legacy_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/ipc_v2_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/ipc_v2_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/m1_supervisor_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/m1_supervisor_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/media_lease_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/media_lease_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/network_camera_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/network_camera_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/oled_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/oled_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/oled_ui_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/oled_ui_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/performance25_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/performance25_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/phy_dma_mac_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/phy_dma_mac_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/python_tools_final.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/python_tools_final.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/python_tools_final.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/python_tools_final.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/python_tools_initial.json",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/python_tools_initial.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/python_tools_initial.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/python_tools_initial.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/rtp_r11_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/rtp_r11_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/rtp_r1_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/rtp_r1_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/rtp_u0_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/rtp_u0_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/sdram_range_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/sdram_range_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/storage_fs_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/storage_fs_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/udp_receiver_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/udp_receiver_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/uvc_lifecycle_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/uvc_lifecycle_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/uvc_reader_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/uvc_reader_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/Evidence/uvc_streaming_regression.log",
+    "new": "Docs/Architecture/ProjectLayout/Evidence/uvc_streaming_regression.log"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/FILE_CHANGES.json",
+    "new": "Docs/Architecture/ProjectLayout/FILE_CHANGES.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/FINAL_REPORT.md",
+    "new": "Docs/Architecture/ProjectLayout/FINAL_REPORT.md"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/MIGRATION_MAP.json",
+    "new": "Docs/Architecture/ProjectLayout/MIGRATION_MAP.json"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/PRODUCTION_DIFF.patch",
+    "new": "Docs/Architecture/ProjectLayout/PRODUCTION_DIFF.patch"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/SHA256SUMS",
+    "new": "Docs/Architecture/ProjectLayout/SHA256SUMS"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/SOURCE_LAYOUT.md",
+    "new": "Docs/Architecture/ProjectLayout/SOURCE_LAYOUT.md"
+  },
+  {
+    "status": "A",
+    "old": "Docs/Architecture/ProjectLayout/SOURCE_SHA256SUMS",
+    "new": "Docs/Architecture/ProjectLayout/SOURCE_SHA256SUMS"
+  },
+  {
+    "status": "M",
+    "old": "MDK-ARM/h7_mac.uvoptx",
+    "new": "MDK-ARM/h7_mac.uvoptx"
+  },
+  {
+    "status": "M",
+    "old": "MDK-ARM/h7_mac.uvprojx",
+    "new": "MDK-ARM/h7_mac.uvprojx"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/FrameDispatcher/run_tests.py",
+    "new": "Tests/ApplicationV3/FrameDispatcher/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/MediaLease/media_lease_test.c",
+    "new": "Tests/ApplicationV3/MediaLease/media_lease_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/MediaLease/run_tests.py",
+    "new": "Tests/ApplicationV3/MediaLease/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/NetworkCameraAdvance/run_tests.py",
+    "new": "Tests/ApplicationV3/NetworkCameraAdvance/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/NetworkSupervisor/run_tests.py",
+    "new": "Tests/ApplicationV3/NetworkSupervisor/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/StorageFs/run_tests.py",
+    "new": "Tests/ApplicationV3/StorageFs/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/UvcReader/run_tests.py",
+    "new": "Tests/ApplicationV3/UvcReader/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/inspect_recording.py",
+    "new": "Tests/ApplicationV3/inspect_recording.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/run_tests.py",
+    "new": "Tests/ApplicationV3/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ApplicationV3/run_usb_platform_trace.py",
+    "new": "Tests/ApplicationV3/run_usb_platform_trace.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/BspIicCommunication/run_tests.py",
+    "new": "Tests/BspIicCommunication/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/BspMediaContinuous/joint_test.c",
+    "new": "Tests/BspMediaContinuous/joint_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/BspMediaContinuous/run_tests.py",
+    "new": "Tests/BspMediaContinuous/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraAppInit/run_tests.py",
+    "new": "Tests/CameraAppInit/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraCleanup/Camera/camera_test.c",
+    "new": "Tests/CameraCleanup/Camera/camera_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraCleanup/Camera/run_tests.py",
+    "new": "Tests/CameraCleanup/Camera/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraCleanup/before/MDK-ARM/h7_mac.uvprojx",
+    "new": "Tests/CameraCleanup/before/MDK-ARM/h7_mac.uvprojx"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraCleanup/write_report.py",
+    "new": "Tests/CameraCleanup/write_report.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraConfig/Camera/camera_test.c",
+    "new": "Tests/CameraConfig/Camera/camera_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraConfig/Camera/run_tests.py",
+    "new": "Tests/CameraConfig/Camera/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraConfig/before/MDK-ARM/h7_mac.uvprojx",
+    "new": "Tests/CameraConfig/before/MDK-ARM/h7_mac.uvprojx"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraConfig/implement.py",
+    "new": "Tests/CameraConfig/implement.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraConfig/prepare_baseline.py",
+    "new": "Tests/CameraConfig/prepare_baseline.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraContextRefactor/context_test.c",
+    "new": "Tests/CameraContextRefactor/context_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraContextRefactor/run_tests.py",
+    "new": "Tests/CameraContextRefactor/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraFormats/Camera/camera_test.c",
+    "new": "Tests/CameraFormats/Camera/camera_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraFormats/Camera/run_tests.py",
+    "new": "Tests/CameraFormats/Camera/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraFunctionLayout/Camera/camera_test.c",
+    "new": "Tests/CameraFunctionLayout/Camera/camera_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraFunctionLayout/Camera/run_tests.py",
+    "new": "Tests/CameraFunctionLayout/Camera/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraFunctionLayout/Sdram/production_test.c",
+    "new": "Tests/CameraFunctionLayout/Sdram/production_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraFunctionLayout/Sdram/run_production.py",
+    "new": "Tests/CameraFunctionLayout/Sdram/run_production.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraFunctionLayout/reorder.py",
+    "new": "Tests/CameraFunctionLayout/reorder.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraI2cV1/run_tests.py",
+    "new": "Tests/CameraI2cV1/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraJpegStage03A/run_app.py",
+    "new": "Tests/CameraJpegStage03A/run_app.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraJpegStage03A/run_bsp.py",
+    "new": "Tests/CameraJpegStage03A/run_bsp.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraJpegStage03A/run_device.py",
+    "new": "Tests/CameraJpegStage03A/run_device.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraJpegStage03A/run_media.py",
+    "new": "Tests/CameraJpegStage03A/run_media.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraLifecycleC1/run_tests.py",
+    "new": "Tests/CameraLifecycleC1/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraMjpegStage03B/run_media.py",
+    "new": "Tests/CameraMjpegStage03B/run_media.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraMjpegStage03B/run_native.py",
+    "new": "Tests/CameraMjpegStage03B/run_native.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraMjpegStage03B/run_usb.py",
+    "new": "Tests/CameraMjpegStage03B/run_usb.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraModuleB1/integration_test.c",
+    "new": "Tests/CameraModuleB1/integration_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraModuleB1/media_test.c",
+    "new": "Tests/CameraModuleB1/media_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraModuleB1/run_tests.py",
+    "new": "Tests/CameraModuleB1/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraPowerV1/power_test.c",
+    "new": "Tests/CameraPowerV1/power_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraPowerV1/run_tests.py",
+    "new": "Tests/CameraPowerV1/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraSingleFrame/Camera/camera_test.c",
+    "new": "Tests/CameraSingleFrame/Camera/camera_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraSingleFrame/Camera/run_tests.py",
+    "new": "Tests/CameraSingleFrame/Camera/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraSingleFrame/before/MDK-ARM/h7_mac.uvprojx",
+    "new": "Tests/CameraSingleFrame/before/MDK-ARM/h7_mac.uvprojx"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraStopOwnershipR2/audit_scope.py",
+    "new": "Tests/CameraStopOwnershipR2/audit_scope.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraStopOwnershipR2/run_protocol.py",
+    "new": "Tests/CameraStopOwnershipR2/run_protocol.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraStopOwnershipR2/run_regression.py",
+    "new": "Tests/CameraStopOwnershipR2/run_regression.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraStopOwnershipR2/run_tests.py",
+    "new": "Tests/CameraStopOwnershipR2/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraStreamState/run_tests.py",
+    "new": "Tests/CameraStreamState/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/CameraStreamState/stream_test.c",
+    "new": "Tests/CameraStreamState/stream_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiCapture/Init/dcmi_test.c",
+    "new": "Tests/DcmiCapture/Init/dcmi_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiCapture/Init/run_tests.py",
+    "new": "Tests/DcmiCapture/Init/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiCapture/create_tests.py",
+    "new": "Tests/DcmiCapture/create_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiCapture/dcmi_test.c",
+    "new": "Tests/DcmiCapture/dcmi_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiCapture/run_tests.py",
+    "new": "Tests/DcmiCapture/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiCapture/write_report.py",
+    "new": "Tests/DcmiCapture/write_report.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiContinuousPrecheck/dcmi_test.c",
+    "new": "Tests/DcmiContinuousPrecheck/dcmi_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiContinuousPrecheck/run_tests.py",
+    "new": "Tests/DcmiContinuousPrecheck/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiFramePair/dcmi_test.c",
+    "new": "Tests/DcmiFramePair/dcmi_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiFramePair/run_tests.py",
+    "new": "Tests/DcmiFramePair/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiInit/Sdram/production_test.c",
+    "new": "Tests/DcmiInit/Sdram/production_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiInit/Sdram/run_production.py",
+    "new": "Tests/DcmiInit/Sdram/run_production.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiInit/audit.py",
+    "new": "Tests/DcmiInit/audit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiInit/before/MDK-ARM/h7_mac.uvprojx",
+    "new": "Tests/DcmiInit/before/MDK-ARM/h7_mac.uvprojx"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiInit/create_tests.py",
+    "new": "Tests/DcmiInit/create_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiInit/dcmi_test.c",
+    "new": "Tests/DcmiInit/dcmi_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiInit/run_tests.py",
+    "new": "Tests/DcmiInit/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiInit/write_report.py",
+    "new": "Tests/DcmiInit/write_report.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiReplaceTarget/dcmi_test.c",
+    "new": "Tests/DcmiReplaceTarget/dcmi_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiReplaceTarget/run_tests.py",
+    "new": "Tests/DcmiReplaceTarget/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiStopCommit/dcmi_test.c",
+    "new": "Tests/DcmiStopCommit/dcmi_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DcmiStopCommit/run_tests.py",
+    "new": "Tests/DcmiStopCommit/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DeviceAutoIsolation/auto_test.c",
+    "new": "Tests/DeviceAutoIsolation/auto_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DeviceBusyAcceptance/busy_test.c",
+    "new": "Tests/DeviceBusyAcceptance/busy_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DeviceExportIsolation/export_probe.c",
+    "new": "Tests/DeviceExportIsolation/export_probe.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/DeviceIsolation/device_test.c",
+    "new": "Tests/DeviceIsolation/device_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ep0IrqRace/run_race.py",
+    "new": "Tests/Ep0IrqRace/run_race.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/M1/audit_memory.py",
+    "new": "Tests/Ethernet/M1/audit_memory.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/MainH3/Regression/run_tests.py",
+    "new": "Tests/Ethernet/MainH3/Regression/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/MainH3/prepare.py",
+    "new": "Tests/Ethernet/MainH3/prepare.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/UdpVideo/Acceptance/run_tests.py",
+    "new": "Tests/Ethernet/UdpVideo/Acceptance/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/UdpVideo/Performance25/run_tests.py",
+    "new": "Tests/Ethernet/UdpVideo/Performance25/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/build_firmware.py",
+    "new": "Tests/Ethernet/build_firmware.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/build_production.py",
+    "new": "Tests/Ethernet/build_production.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/e4_sources.py",
+    "new": "Tests/Ethernet/e4_sources.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/run_e4_host.py",
+    "new": "Tests/Ethernet/run_e4_host.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/run_e5_host.py",
+    "new": "Tests/Ethernet/run_e5_host.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/run_e6_host.py",
+    "new": "Tests/Ethernet/run_e6_host.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ethernet/run_host.cmd",
+    "new": "Tests/Ethernet/run_host.cmd"
+  },
+  {
+    "status": "M",
+    "old": "Tests/FreeRtosP0/kernel_test.c",
+    "new": "Tests/FreeRtosP0/kernel_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/FreeRtosP0/run_kernel_tests.py",
+    "new": "Tests/FreeRtosP0/run_kernel_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/InterfaceComments/annotate.py",
+    "new": "Tests/InterfaceComments/annotate.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/IpcRuntime/run_task_tests.py",
+    "new": "Tests/IpcRuntime/run_task_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/IpcRuntime/run_tests.py",
+    "new": "Tests/IpcRuntime/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/IpcRuntime/runtime_test.c",
+    "new": "Tests/IpcRuntime/runtime_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/IpcRuntime/task_test.c",
+    "new": "Tests/IpcRuntime/task_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/IpcStatus/run_kernel_tests.py",
+    "new": "Tests/IpcStatus/run_kernel_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/IpcStatus/run_tests.py",
+    "new": "Tests/IpcStatus/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/IpcV2/protocol_test.c",
+    "new": "Tests/IpcV2/protocol_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/IpcV2/run_tests.py",
+    "new": "Tests/IpcV2/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/LifecycleInitBasepri/run_protocol.py",
+    "new": "Tests/LifecycleInitBasepri/run_protocol.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/MjpegQvga/source_audit.py",
+    "new": "Tests/MjpegQvga/source_audit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/MjpegSdramFifo/fifo_test.c",
+    "new": "Tests/MjpegSdramFifo/fifo_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/MjpegSdramFifo/static_audit.py",
+    "new": "Tests/MjpegSdramFifo/static_audit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/MjpegVga/source_audit.py",
+    "new": "Tests/MjpegVga/source_audit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage01/audit.py",
+    "new": "Tests/NativeRuntimeStage01/audit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage01/native_test.c",
+    "new": "Tests/NativeRuntimeStage01/native_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage01/run_tests.py",
+    "new": "Tests/NativeRuntimeStage01/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage01/run_usb_control.py",
+    "new": "Tests/NativeRuntimeStage01/run_usb_control.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage01/usb_control_test.c",
+    "new": "Tests/NativeRuntimeStage01/usb_control_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage02/audit.py",
+    "new": "Tests/NativeRuntimeStage02/audit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage02/phase02a.c",
+    "new": "Tests/NativeRuntimeStage02/phase02a.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage02/phase02d.c",
+    "new": "Tests/NativeRuntimeStage02/phase02d.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage02/run_arm.py",
+    "new": "Tests/NativeRuntimeStage02/run_arm.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage02/run_bsp.py",
+    "new": "Tests/NativeRuntimeStage02/run_bsp.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage02/run_native.py",
+    "new": "Tests/NativeRuntimeStage02/run_native.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/NativeRuntimeStage02/run_usb.py",
+    "new": "Tests/NativeRuntimeStage02/run_usb.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/OledAppModuleAcceptance/app_test.c",
+    "new": "Tests/OledAppModuleAcceptance/app_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/OledAppModuleAcceptance/run_tests.py",
+    "new": "Tests/OledAppModuleAcceptance/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/OledAsyncAcceptance/oled_async_test.c",
+    "new": "Tests/OledAsyncAcceptance/oled_async_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/OledAsyncAcceptance/run_tests.py",
+    "new": "Tests/OledAsyncAcceptance/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/OledMonitor/monitor_test.c",
+    "new": "Tests/OledMonitor/monitor_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/OledMonitor/run_tests.py",
+    "new": "Tests/OledMonitor/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Cleanup/cleanup_test.c",
+    "new": "Tests/Ov5640Cleanup/cleanup_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Cleanup/run_tests.py",
+    "new": "Tests/Ov5640Cleanup/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Lifecycle/lifecycle_test.c",
+    "new": "Tests/Ov5640Lifecycle/lifecycle_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Lifecycle/run_tests.py",
+    "new": "Tests/Ov5640Lifecycle/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Migration/cm4_app_test.c",
+    "new": "Tests/Ov5640Migration/cm4_app_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Migration/probe_test.c",
+    "new": "Tests/Ov5640Migration/probe_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Migration/run_cm4_regression.py",
+    "new": "Tests/Ov5640Migration/run_cm4_regression.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Migration/run_tests.py",
+    "new": "Tests/Ov5640Migration/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640ProductionCleanup/audit.py",
+    "new": "Tests/Ov5640ProductionCleanup/audit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640ProductionCleanup/camera_test.c",
+    "new": "Tests/Ov5640ProductionCleanup/camera_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640ProductionCleanup/report.py",
+    "new": "Tests/Ov5640ProductionCleanup/report.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640ProductionCleanup/run_tests.py",
+    "new": "Tests/Ov5640ProductionCleanup/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Y8/camera_test.c",
+    "new": "Tests/Ov5640Y8/camera_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Y8/implement.py",
+    "new": "Tests/Ov5640Y8/implement.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Y8/project.py",
+    "new": "Tests/Ov5640Y8/project.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Y8/run_tests.py",
+    "new": "Tests/Ov5640Y8/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/Ov5640Y8/write_report.py",
+    "new": "Tests/Ov5640Y8/write_report.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ResultMigration/result_test.c",
+    "new": "Tests/ResultMigration/result_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramCleanup/audit.py",
+    "new": "Tests/SdramCleanup/audit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramCleanup/before/MDK-ARM/h7_mac.uvoptx",
+    "new": "Tests/SdramCleanup/before/MDK-ARM/h7_mac.uvoptx"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramCleanup/before/MDK-ARM/h7_mac.uvprojx",
+    "new": "Tests/SdramCleanup/before/MDK-ARM/h7_mac.uvprojx"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramCleanup/production_test.c",
+    "new": "Tests/SdramCleanup/production_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramCleanup/run_production.py",
+    "new": "Tests/SdramCleanup/run_production.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramCleanup/run_tests.py",
+    "new": "Tests/SdramCleanup/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramCleanup/sdram_test.c",
+    "new": "Tests/SdramCleanup/sdram_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramCleanup/write_report.py",
+    "new": "Tests/SdramCleanup/write_report.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramRange/layout_probe.c",
+    "new": "Tests/SdramRange/layout_probe.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramRange/run_tests.py",
+    "new": "Tests/SdramRange/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramV0/Camera/camera_test.c",
+    "new": "Tests/SdramV0/Camera/camera_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramV0/Camera/run_tests.py",
+    "new": "Tests/SdramV0/Camera/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramV0/audit.py",
+    "new": "Tests/SdramV0/audit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramV0/before/MDK-ARM/h7_mac.uvprojx",
+    "new": "Tests/SdramV0/before/MDK-ARM/h7_mac.uvprojx"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramV0/create_test.py",
+    "new": "Tests/SdramV0/create_test.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramV0/run_tests.py",
+    "new": "Tests/SdramV0/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramV0/sdram_test.c",
+    "new": "Tests/SdramV0/sdram_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/SdramV0/write_report.py",
+    "new": "Tests/SdramV0/write_report.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/StorageModuleB3/behavior_test.c",
+    "new": "Tests/StorageModuleB3/behavior_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/StorageModuleB3/run_tests.py",
+    "new": "Tests/StorageModuleB3/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbCoreDecoupling/core_test.c",
+    "new": "Tests/UsbCoreDecoupling/core_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbCoreDecoupling/legacy_test.c",
+    "new": "Tests/UsbCoreDecoupling/legacy_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbCoreDecoupling/run_tests.py",
+    "new": "Tests/UsbCoreDecoupling/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbDeviceStage1/run_tests.py",
+    "new": "Tests/UsbDeviceStage1/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbDeviceStage1/usb_test.c",
+    "new": "Tests/UsbDeviceStage1/usb_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbModeManager/mode_test.c",
+    "new": "Tests/UsbModeManager/mode_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbModeManager/run_tests.py",
+    "new": "Tests/UsbModeManager/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbModuleB2/audit_scope.py",
+    "new": "Tests/UsbModuleB2/audit_scope.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbModuleB2/run_integration.py",
+    "new": "Tests/UsbModuleB2/run_integration.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbModuleB2/run_tests.py",
+    "new": "Tests/UsbModuleB2/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbUvcDescriptors/run_string_tests.py",
+    "new": "Tests/UsbUvcDescriptors/run_string_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbUvcDescriptors/run_tests.py",
+    "new": "Tests/UsbUvcDescriptors/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UsbUvcDescriptors/string_control_test.c",
+    "new": "Tests/UsbUvcDescriptors/string_control_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcBridge/run_tests.py",
+    "new": "Tests/UvcBridge/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcEp1Lifecycle/ep1_test.c",
+    "new": "Tests/UvcEp1Lifecycle/ep1_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcEp1Lifecycle/run_tests.py",
+    "new": "Tests/UvcEp1Lifecycle/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcLifecycle/lifecycle_test.c",
+    "new": "Tests/UvcLifecycle/lifecycle_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcLifecycle/run_tests.py",
+    "new": "Tests/UvcLifecycle/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcPayload/run_tests.py",
+    "new": "Tests/UvcPayload/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcProbeCommit/cancellation_test.c",
+    "new": "Tests/UvcProbeCommit/cancellation_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcProbeCommit/probe_test.c",
+    "new": "Tests/UvcProbeCommit/probe_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcProbeCommit/run_cancellation_tests.py",
+    "new": "Tests/UvcProbeCommit/run_cancellation_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcProbeCommit/run_tests.py",
+    "new": "Tests/UvcProbeCommit/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcStreaming/run_tests.py",
+    "new": "Tests/UvcStreaming/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/UvcUsbCleanup/run_tests.py",
+    "new": "Tests/UvcUsbCleanup/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/VideoConfig/run_tests.py",
+    "new": "Tests/VideoConfig/run_tests.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/VideoConfig/video_test.c",
+    "new": "Tests/VideoConfig/video_test.c"
+  },
+  {
+    "status": "M",
+    "old": "Tests/dcmi_capture_implement.py",
+    "new": "Tests/dcmi_capture_implement.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/dcmi_init_implement.py",
+    "new": "Tests/dcmi_init_implement.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/ov5640_production_cleanup_edit.py",
+    "new": "Tests/ov5640_production_cleanup_edit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/sdram_cleanup_edit.py",
+    "new": "Tests/sdram_cleanup_edit.py"
+  },
+  {
+    "status": "M",
+    "old": "Tests/sdram_v0_implement.py",
+    "new": "Tests/sdram_v0_implement.py"
+  }
+]

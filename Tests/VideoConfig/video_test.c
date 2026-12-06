@@ -1,5 +1,5 @@
 #include "../UsbCoreDecoupling/core_test.c"
-#include "../../CM7/Service/usb_uvc_class.c"
+#include "../../CM7/Service/USB/usb_uvc_class.c"
 #include "../../CM7/Application/app_uvc_bridge.c"
 
 static VideoConfig_t test_config = {{160,120,CAMERA_PIXEL_FORMAT_YUV422},VIDEO_OUTPUT_USB_UVC,10};

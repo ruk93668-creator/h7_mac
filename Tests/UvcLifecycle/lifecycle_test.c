@@ -1,6 +1,6 @@
 //复用真实固定内存池及已有HAL桩
 #include "../UsbCoreDecoupling/core_test.c"
-#include "../../CM7/Service/usb_uvc_class.c"
+#include "../../CM7/Service/USB/usb_uvc_class.c"
 
 //补齐无标准库测试链接所需的ARM运行时桩
 void __aeabi_memset(void *dest, size_t size, int value)

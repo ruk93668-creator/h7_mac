@@ -40,16 +40,14 @@ def compile_module():
         scatter.write_text('LR_TEST 0x08000000 0x100000 {\n ER_TEST 0x08000000 { .ANY (+RO) }\n RW_TEST 0x20000000 0x40000 { .ANY (+RW +ZI) }\n}\n')
         args = [TOOL / 'armcc.exe', '--cpu', 'Cortex-M7', '--c99', '-O0',
                 '-DSTM32H747xx', '-DCORE_CM7']
-        for include in ['CM7/Service', 'CM7/Platform', 'CM7/Application', 'Common/Inc', 'Drivers/CMSIS/Include',
-                        'Drivers/CMSIS/Device/ST/STM32H7xx/Include',
-                        'Middlewares/ST/STM32_USB_Device_Library/Core/Inc']:
+        for include in ['CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Application', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Drivers/CMSIS/Include', 'Drivers/CMSIS/Device/ST/STM32H7xx/Include', 'Middlewares/ST/STM32_USB_Device_Library/Core/Inc']:
             args += ['-I', ROOT / include]
         obj, image = temp / 'descriptor.o', temp / 'descriptor.axf'
         helper = temp / 'config.c'
         helper.write_text('#include "video_config.h"\n#include "usb_uvc_desc.h"\nint P0Test_Configure(void){const VideoConfig_t *v=VideoConfig_GetDefault();VideoStreamConfig_t c;c.camera=v->camera;c.fps=v->output_fps;return USB_UVC_ConfigureFSDescriptor(&c);}\n')
         run(args + ['-c', helper, '-o', temp / 'config.o'])
         run(args + ['-c', ROOT / 'CM7/Application/video_config.c', '-o', temp / 'default.o'])
-        run(args + ['-c', ROOT / 'CM7/Service/usb_uvc_desc.c', '-o', obj])
+        run(args + ['-c', ROOT / 'CM7/Service/USB/usb_uvc_desc.c', '-o', obj])
         run([TOOL / 'armlink.exe', obj, temp / 'config.o', temp / 'default.o', '--keep=P0Test_Configure', '--entry', 'USB_UVC_GetFSConfigDescriptor',
              '--keep=USB_UVC_GetDeviceDescriptor', '--keep=USB_UVC_GetLangIDStrDescriptor',
              '--keep=USB_UVC_GetInterfaceStrDescriptor', '--scatter', scatter, '-o', image])
@@ -209,7 +207,7 @@ class DescriptorTests(unittest.TestCase):
         self.assertEqual(bytes(self.cpu.mem_read(self.device_address + 18, 2)), bytes(2))
 
     def test_20_initializer_count(self):
-        source = (ROOT / 'CM7/Service/usb_uvc_desc.c').read_bytes().decode('gbk')
+        source = (ROOT / 'CM7/Service/USB/usb_uvc_desc.c').read_bytes().decode('gbk')
         body = source.split('s_uvc_config_storage', 1)[1].split('};', 1)[0]
         body = re.sub(r'//[^\r\n]*', '', body)
         literal = bytes(int(x, 16) for x in re.findall(r'0x([0-9A-Fa-f]+)U', body))
@@ -362,7 +360,7 @@ if __name__ == '__main__':
                    passed=result.testsRun - len(result.failures) - len(result.errors) + core['summary']['passed'],
                    failures=len(result.failures) + core['summary']['failed'],
                    errors=len(result.errors) + 8 - len(core_cases))
-    sources = ['CM7/Service/usb_uvc_desc.c', 'CM7/Service/usb_uvc_desc.h', 'CM7/Service/usb_uvc_class.c']
+    sources = ['CM7/Service/USB/usb_uvc_desc.c', 'CM7/Service/USB/usb_uvc_desc.h', 'CM7/Service/USB/usb_uvc_class.c']
     record = dict(summary=summary, original_descriptor_tests=24, new_native_string_tests=8, new_core_string_tests=8,
                   source_sha256={p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sources},
                   core_returncode=core_run.returncode, core_cases=core_cases, output=output + core_output)

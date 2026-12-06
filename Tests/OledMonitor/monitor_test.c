@@ -1,6 +1,6 @@
 //编译真实OLED应用、界面、驱动和Framework，只替换IPC读取及IIC收发
-#include "../../CM4/Device/Src/device.c"
-#include "../../CM4/Device/Src/oled_device.c"
+#include "../../CM4/Device/Core/device.c"
+#include "../../CM4/Device/OLED/oled_device.c"
 #include "../../CM4/Application/UI/oled_ui.c"
 #include "../../CM4/Application/app_oled.c"
 #include "../../CM4/Application/app_main.c"
@@ -9,7 +9,7 @@
 #include "../../CM4/Framework/framework_event.c"
 #include "../../CM4/Framework/framework_runtime.c"
 #include "../../CM4/Framework/framework_init.c"
-#include "../../Common/Src/ipc_application.c"
+#include "../../Common/IPC/Src/ipc_application.c"
 
 typedef struct { uint32_t checks, fail_line; } TestResult;
 volatile TestResult g_result;

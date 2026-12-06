@@ -8,8 +8,8 @@ def write(p,s):Path(p).write_bytes(s.replace('\r\n','\n').replace('\n','\r\n').e
 comp=r/'CM7/Device/Components/OV5640';comp.mkdir(parents=True,exist_ok=True)
 for f in ['ov5640.c','ov5640.h','ov5640_reg.c','ov5640_reg.h']:shutil.copyfile(t/'reference'/f,comp/f)
 shutil.copyfile(t/'reference/ov5640_LICENSE.md',comp/'LICENSE')
-p=r/'CM7/BSP/bsp_camera.h';s=read(p);s=s.replace('\n#endif','\n//通过软件SCCB写入一个寄存器\nSysResult_t BSP_Camera_WriteReg(\n\tuint16_t reg,\n\tuint8_t value\n);\n\n#endif');write(p,s)
-p=r/'CM7/BSP/bsp_camera.c';s=read(p);pos=s.index('//注册板级初始化');s=s[:pos]+'''//发送写地址、寄存器地址和数据，每个字节检查ACK
+p=r/'CM7/BSP/Camera/bsp_camera.h';s=read(p);s=s.replace('\n#endif','\n//通过软件SCCB写入一个寄存器\nSysResult_t BSP_Camera_WriteReg(\n\tuint16_t reg,\n\tuint8_t value\n);\n\n#endif');write(p,s)
+p=r/'CM7/BSP/Camera/bsp_camera.c';s=read(p);pos=s.index('//注册板级初始化');s=s[:pos]+'''//发送写地址、寄存器地址和数据，每个字节检查ACK
 SysResult_t BSP_Camera_WriteReg(
 	uint16_t reg,
 	uint8_t value
@@ -64,7 +64,7 @@ done:
 }
 
 '''+s[pos:];write(p,s)
-p=r/'CM7/Device/Inc/ov5640_device.h';s=read(p);s=s.replace('typedef struct\n{\n    //读取', '''//保存关键寄存器回读，失败时保留出错位置
+p=r/'CM7/Device/Camera/ov5640_device.h';s=read(p);s=s.replace('typedef struct\n{\n    //读取', '''//保存关键寄存器回读，失败时保留出错位置
 #define OV5640_VERIFY_COUNT 17U
 
 typedef struct
@@ -89,7 +89,7 @@ typedef struct
 		Ov5640ConfigReport_t *report
 	);
 } Ov5640Ops_t;''');s=s.replace('//只提供芯片ID读取，不启动图像采集','//通过Ops配置传感器，不管理DCMI和图像缓存');write(p,s)
-p=r/'CM7/Device/Src/ov5640_device.c';s=read(p);s=s.replace('#include <stddef.h>','#include "ov5640.h"\n#include "platform_time.h"\n#include <stddef.h>');start=s.index('//绑定设备生命周期回调')
+p=r/'CM7/Device/Camera/ov5640_device.c';s=read(p);s=s.replace('#include <stddef.h>','#include "ov5640.h"\n#include "platform_time.h"\n#include <stddef.h>');start=s.index('//绑定设备生命周期回调')
 addition='''//复用旧组件，保存首次总线错误
 static OV5640_Object_t s_sensor;
 static SysResult_t s_bus_result;

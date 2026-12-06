@@ -1,0 +1,20 @@
+[
+  {
+    "object": "eth_execution.o",
+    "base_only_allocated_strings": [
+      "../Platform/Ethernet/eth_execution.c"
+    ],
+    "candidate_only_allocated_strings": [
+      "../CM7/Platform/Network/LwIP/eth_execution.c"
+    ]
+  },
+  {
+    "object": "platform_rtos.o",
+    "base_only_allocated_strings": [
+      "../CM7/Platform/platform_rtos.c"
+    ],
+    "candidate_only_allocated_strings": [
+      "../CM7/Platform/RTOS/platform_rtos.c"
+    ]
+  }
+]

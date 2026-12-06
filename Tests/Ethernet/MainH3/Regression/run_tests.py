@@ -62,8 +62,8 @@ def main():
     harness.cc.extend(("--preinclude", identity))
     sys.path.insert(0, str(ROOT / "Tests/Ethernet"))
     from e4_sources import PORT, TRANSPORT, SERVICE, LWIP, LWIP_DHCP, LWIP_TCP, UDP_VIDEO
-    for include in (derived / "include", TEMP, ROOT / "Platform/Ethernet",
-                    ROOT / "ThirdParty/lwip/src/include", ROOT / "CM7/Service/Ethernet",
+    for include in (derived / "include", TEMP, ROOT / 'CM7/Platform/Network/Driver', ROOT / 'CM7/Platform/Network/LwIP', ROOT / 'CM7/Platform/Network/Transport',
+                    ROOT / "ThirdParty/lwip/src/include", ROOT / "CM7/Service/Network",
                     V3 / "Core", V3 / "Tasks", V3 / "Runtime",
                     ROOT / "Tests/ApplicationV3/BoardProfiles"):
         harness.cc.extend(("-I", include))

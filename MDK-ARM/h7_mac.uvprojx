@@ -336,7 +336,7 @@
               <MiscControls />
               <Define>CORE_CM4,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY</Define>
               <Undefine />
-              <IncludePath>../CM4/Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;..\Common\Inc;..\Board\Inc;..\CM4\Application;..\CM4\Application\UI;..\CM4\Application\UI\Assets;..\CM4\Service;..\CM4\Device\Inc;..\CM4\Platform;..\CM4\BSP;..\CM4\Framework</IncludePath>
+              <IncludePath>../CM4/Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;../Common/Framework/Inc;../Common/IPC/Inc;../Common/Inc;../Common/Media/Inc;../Common/Runtime/Inc;../Board/Inc;../CM4/Application;../CM4/Application/UI;../CM4/Application/UI/Assets;../CM4/Service/IPC;../CM4/Device/Core;../CM4/Device/OLED;../CM4/Platform/IPC;../CM4/Platform/Time;../CM4/BSP;../CM4/Framework</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -385,7 +385,7 @@
             <File>
               <FileName>startup_stm32h747xx_CM7.s</FileName>
               <FileType>2</FileType>
-              <FilePath>startup_stm32h747xx_CM7.s</FilePath>
+              <FilePath>../MDK-ARM/startup_stm32h747xx_CM7.s</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -428,7 +428,7 @@
             <File>
               <FileName>startup_stm32h747xx_CM4.s</FileName>
               <FileType>2</FileType>
-              <FilePath>startup_stm32h747xx_CM4.s</FilePath>
+              <FilePath>../MDK-ARM/startup_stm32h747xx_CM4.s</FilePath>
             </File>
           </Files>
         </Group>
@@ -922,7 +922,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>Drivers/CMSIS</GroupName>
+          <GroupName>Common [Drivers/CMSIS]</GroupName>
           <Files>
             <File>
               <FileName>system_stm32h7xx_dualcore_boot_cm4_cm7.c</FileName>
@@ -932,92 +932,108 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>Common</GroupName>
+          <GroupName>Common / IPC</GroupName>
           <Files>
             <File>
               <FileName>ipc_application.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/ipc_application.c</FilePath>
+              <FilePath>../Common/IPC/Src/ipc_application.c</FilePath>
             </File>
             <File>
               <FileName>ipc_application.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/ipc_application.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_application.h</FilePath>
             </File>
             <File>
               <FileName>ipc_runtime.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/ipc_runtime.c</FilePath>
+              <FilePath>../Common/IPC/Src/ipc_runtime.c</FilePath>
             </File>
             <File>
               <FileName>ipc_runtime.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/ipc_runtime.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_runtime.h</FilePath>
             </File>
             <File>
               <FileName>ipc_core.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/ipc_core.c</FilePath>
+              <FilePath>../Common/IPC/Src/ipc_core.c</FilePath>
             </File>
             <File>
               <FileName>ipc_core.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/ipc_core.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_core.h</FilePath>
             </File>
             <File>
               <FileName>ipc_status.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/ipc_status.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_status.h</FilePath>
             </File>
             <File>
               <FileName>ipc_shared.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/ipc_shared.c</FilePath>
-            </File>
-            <File>
-              <FileName>camera_config.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Common\Inc\camera_config.h</FilePath>
-            </File>
-            <File>
-              <FileName>sys_result.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Common\Inc\sys_result.h</FilePath>
+              <FilePath>../Common/IPC/Src/ipc_shared.c</FilePath>
             </File>
             <File>
               <FileName>ipc_fault.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\ipc_fault.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_fault.h</FilePath>
             </File>
             <File>
               <FileName>ipc_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\ipc_config.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_config.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Common / Media</GroupName>
+          <Files>
+            <File>
+              <FileName>camera_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Common/Media/Inc/camera_config.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Common [Common]</GroupName>
+          <Files>
+            <File>
+              <FileName>sys_result.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Common/Inc/sys_result.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Common / Framework</GroupName>
+          <Files>
             <File>
               <FileName>framework_runtime.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\framework_runtime.h</FilePath>
+              <FilePath>../Common/Framework/Inc/framework_runtime.h</FilePath>
             </File>
             <File>
               <FileName>framework_event.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\framework_event.h</FilePath>
+              <FilePath>../Common/Framework/Inc/framework_event.h</FilePath>
             </File>
             <File>
               <FileName>framework_timer.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\framework_timer.h</FilePath>
+              <FilePath>../Common/Framework/Inc/framework_timer.h</FilePath>
             </File>
             <File>
               <FileName>framework_list.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\framework_list.h</FilePath>
+              <FilePath>../Common/Framework/Inc/framework_list.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
           <GroupName>Board</GroupName>
+          <Files />
         </Group>
         <Group>
           <GroupName>CM4\Application</GroupName>
@@ -1070,62 +1086,72 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM4\Service</GroupName>
+          <GroupName>CM4 / Service / IPC</GroupName>
           <Files>
             <File>
               <FileName>ipc_service.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM4/Service/ipc_service.c</FilePath>
+              <FilePath>../CM4/Service/IPC/ipc_service.c</FilePath>
             </File>
             <File>
               <FileName>ipc_service.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM4/Service/ipc_service.h</FilePath>
+              <FilePath>../CM4/Service/IPC/ipc_service.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>CM4\Device</GroupName>
+          <GroupName>CM4 / Device / Core</GroupName>
           <Files>
             <File>
               <FileName>device.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM4/Device/Src/device.c</FilePath>
+              <FilePath>../CM4/Device/Core/device.c</FilePath>
             </File>
             <File>
               <FileName>device.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM4/Device/Inc/device.h</FilePath>
-            </File>
-            <File>
-              <FileName>oled_device.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM4/Device/Inc/oled_device.h</FilePath>
-            </File>
-            <File>
-              <FileName>oled_device.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM4/Device/Src/oled_device.c</FilePath>
+              <FilePath>../CM4/Device/Core/device.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>CM4\Platform</GroupName>
+          <GroupName>CM4 / Device / OLED</GroupName>
+          <Files>
+            <File>
+              <FileName>oled_device.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM4/Device/OLED/oled_device.h</FilePath>
+            </File>
+            <File>
+              <FileName>oled_device.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM4/Device/OLED/oled_device.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM4 / Platform / IPC</GroupName>
           <Files>
             <File>
               <FileName>ipc_platform.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM4/Platform/ipc_platform.c</FilePath>
+              <FilePath>../CM4/Platform/IPC/ipc_platform.c</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM4 / Platform / Time</GroupName>
+          <Files>
             <File>
               <FileName>platform_time.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM4/Platform/platform_time.c</FilePath>
+              <FilePath>../CM4/Platform/Time/platform_time.c</FilePath>
             </File>
             <File>
               <FileName>platform_time.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM4/Platform/platform_time.h</FilePath>
+              <FilePath>../CM4/Platform/Time/platform_time.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1238,16 +1264,6 @@
           <GroupName>CM4\BSP</GroupName>
           <Files>
             <File>
-              <FileName>bsp_u7.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM4/BSP/bsp_u7.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_u7.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM4/BSP/bsp_u7.h</FilePath>
-            </File>
-            <File>
               <FileName>bsp_iic.c</FileName>
               <FileType>1</FileType>
               <FilePath>../CM4/BSP/bsp_iic.c</FilePath>
@@ -1256,6 +1272,16 @@
               <FileName>bsp_iic.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM4/BSP/bsp_iic.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_u7.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM4/BSP/bsp_u7.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_u7.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM4/BSP/bsp_u7.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1533,7 +1559,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>Application V3 / Services</GroupName>
+          <GroupName>Application V3 / Services / Camera</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -1610,30 +1636,252 @@
               <FilePath>../CM7/ApplicationV3/Services/Camera/camera_service.c</FilePath>
             </File>
             <File>
-              <FileName>storage_service.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/ApplicationV3/Services/Storage/storage_service.c</FilePath>
-            </File>
-            <File>
-              <FileName>usb_service.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/ApplicationV3/Services/USB/usb_service.c</FilePath>
-            </File>
-            <File>
               <FileName>camera_service.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/ApplicationV3/Services/Camera/camera_service.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Application V3 / Services / Storage</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
+            <File>
+              <FileName>storage_service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Services/Storage/storage_service.c</FilePath>
             </File>
             <File>
               <FileName>storage_service.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/ApplicationV3/Services/Storage/storage_service.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Application V3 / Services / USB</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
+            <File>
+              <FileName>usb_service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Services/USB/usb_service.c</FilePath>
+            </File>
             <File>
               <FileName>usb_service.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/ApplicationV3/Services/USB/usb_service.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Application V3 / Services / Network</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>network_service.c</FileName>
               <FileType>1</FileType>
@@ -1850,7 +2098,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\Service</GroupName>
+          <GroupName>CM7 / Service / IPC</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -1924,62 +2172,210 @@
             <File>
               <FileName>ipc_service.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/ipc_service.c</FilePath>
+              <FilePath>../CM7/Service/IPC/ipc_service.c</FilePath>
             </File>
             <File>
               <FileName>ipc_service.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Service/ipc_service.h</FilePath>
+              <FilePath>../CM7/Service/IPC/ipc_service.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Service / USB</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>usb_uvc.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Service/usb_uvc.h</FilePath>
+              <FilePath>../CM7/Service/USB/usb_uvc.h</FilePath>
             </File>
             <File>
               <FileName>usb_uvc_desc.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Service/usb_uvc_desc.h</FilePath>
+              <FilePath>../CM7/Service/USB/usb_uvc_desc.h</FilePath>
             </File>
             <File>
               <FileName>usb_uvc_desc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_uvc_desc.c</FilePath>
+              <FilePath>../CM7/Service/USB/usb_uvc_desc.c</FilePath>
             </File>
             <File>
               <FileName>usb_uvc_class.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_uvc_class.c</FilePath>
+              <FilePath>../CM7/Service/USB/usb_uvc_class.c</FilePath>
             </File>
             <File>
               <FileName>usb_test_device.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_test_device.c</FilePath>
+              <FilePath>../CM7/Service/USB/usb_test_device.c</FilePath>
             </File>
             <File>
               <FileName>usb_mode.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_mode.c</FilePath>
+              <FilePath>../CM7/Service/USB/usb_mode.c</FilePath>
             </File>
             <File>
               <FileName>usb_mode.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Service/usb_mode.h</FilePath>
+              <FilePath>../CM7/Service/USB/usb_mode.h</FilePath>
             </File>
             <File>
               <FileName>usb_uvc_payload.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_uvc_payload.c</FilePath>
+              <FilePath>../CM7/Service/USB/usb_uvc_payload.c</FilePath>
             </File>
             <File>
               <FileName>usb_uvc_payload.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Service/usb_uvc_payload.h</FilePath>
+              <FilePath>../CM7/Service/USB/usb_uvc_payload.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Media / JPEG</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>jpeg_frame.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/jpeg_frame.c</FilePath>
+              <FilePath>../CM7/Media/JPEG/jpeg_frame.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2035,7 +2431,7 @@
             <File>
               <FileName>jpeg_frame.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Service/jpeg_frame.h</FilePath>
+              <FilePath>../CM7/Media/JPEG/jpeg_frame.h</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2056,10 +2452,84 @@
                 <FileArmAds />
               </FileOption>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Service / Storage</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>mjpeg_avi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/mjpeg_avi.c</FilePath>
+              <FilePath>../CM7/Service/Storage/mjpeg_avi.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2115,7 +2585,7 @@
             <File>
               <FileName>mjpeg_avi.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Service/mjpeg_avi.h</FilePath>
+              <FilePath>../CM7/Service/Storage/mjpeg_avi.h</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2139,7 +2609,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\Device</GroupName>
+          <GroupName>CM7 / Device / Core</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -2213,23 +2683,171 @@
             <File>
               <FileName>device.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Device/Src/device.c</FilePath>
+              <FilePath>../CM7/Device/Core/device.c</FilePath>
             </File>
             <File>
               <FileName>device.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Device/Inc/device.h</FilePath>
+              <FilePath>../CM7/Device/Core/device.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Device / Camera</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>ov5640_device.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Device/Src/ov5640_device.c</FilePath>
+              <FilePath>../CM7/Device/Camera/ov5640_device.c</FilePath>
             </File>
             <File>
               <FileName>ov5640_device.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Device/Inc/ov5640_device.h</FilePath>
+              <FilePath>../CM7/Device/Camera/ov5640_device.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Device / Components / OV5640</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>ov5640.c</FileName>
               <FileType>1</FileType>
@@ -2243,7 +2861,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\Media</GroupName>
+          <GroupName>CM7 / Media / Camera</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -2317,27 +2935,27 @@
             <File>
               <FileName>camera_mjpeg_fifo.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Media/Src/camera_mjpeg_fifo.c</FilePath>
+              <FilePath>../CM7/Media/Camera/camera_mjpeg_fifo.c</FilePath>
             </File>
             <File>
               <FileName>camera_mjpeg_fifo.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Media/Inc/camera_mjpeg_fifo.h</FilePath>
+              <FilePath>../CM7/Media/Camera/camera_mjpeg_fifo.h</FilePath>
             </File>
             <File>
               <FileName>camera_capture.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Media/Src/camera_capture.c</FilePath>
+              <FilePath>../CM7/Media/Camera/camera_capture.c</FilePath>
             </File>
             <File>
               <FileName>camera_capture.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Media/Inc/camera_capture.h</FilePath>
+              <FilePath>../CM7/Media/Camera/camera_capture.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\Platform</GroupName>
+          <GroupName>CM7 / Platform / IPC</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -2411,37 +3029,338 @@
             <File>
               <FileName>ipc_platform.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Platform/ipc_platform.c</FilePath>
+              <FilePath>../CM7/Platform/IPC/ipc_platform.c</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / Time [CM7\Platform]</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>platform_time.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Platform/platform_time.c</FilePath>
+              <FilePath>../CM7/Platform/Time/platform_time.c</FilePath>
             </File>
             <File>
               <FileName>platform_time.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/platform_time.h</FilePath>
+              <FilePath>../CM7/Platform/Time/platform_time.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / Sync</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
+            <File>
+              <FileName>platform_sync.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Sync/platform_sync.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / USB</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>usb_device.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Platform/usb_device.c</FilePath>
+              <FilePath>../CM7/Platform/USB/usb_device.c</FilePath>
             </File>
             <File>
               <FileName>usb_device.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/usb_device.h</FilePath>
+              <FilePath>../CM7/Platform/USB/usb_device.h</FilePath>
             </File>
             <File>
               <FileName>usbd_conf.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/usbd_conf.h</FilePath>
+              <FilePath>../CM7/Platform/USB/usbd_conf.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / Storage</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>sd_block.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Platform/sd_block.c</FilePath>
+              <FilePath>../CM7/Platform/Storage/sd_block.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2497,7 +3416,7 @@
             <File>
               <FileName>sd_block.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/sd_block.h</FilePath>
+              <FilePath>../CM7/Platform/Storage/sd_block.h</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2521,37 +3440,32 @@
             <File>
               <FileName>storage_fs.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Platform/storage_fs.c</FilePath>
+              <FilePath>../CM7/Platform/Storage/storage_fs.c</FilePath>
             </File>
             <File>
               <FileName>diskio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Platform/diskio.c</FilePath>
+              <FilePath>../CM7/Platform/Storage/diskio.c</FilePath>
             </File>
             <File>
               <FileName>storage_fs.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/storage_fs.h</FilePath>
+              <FilePath>../CM7/Platform/Storage/storage_fs.h</FilePath>
             </File>
             <File>
               <FileName>fatfs_diskio.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/fatfs_diskio.h</FilePath>
+              <FilePath>../CM7/Platform/Storage/fatfs_diskio.h</FilePath>
             </File>
             <File>
               <FileName>ffconf.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/ffconf.h</FilePath>
-            </File>
-            <File>
-              <FileName>platform_sync.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Platform/platform_sync.c</FilePath>
+              <FilePath>../CM7/Platform/Storage/ffconf.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\BSP</GroupName>
+          <GroupName>CM7 / BSP / Camera</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -2625,62 +3539,284 @@
             <File>
               <FileName>bsp_camera.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_camera.c</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_camera.c</FilePath>
             </File>
             <File>
               <FileName>bsp_camera.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_camera.h</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_camera.h</FilePath>
             </File>
             <File>
               <FileName>bsp_dcmi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_dcmi.c</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_dcmi.c</FilePath>
             </File>
             <File>
               <FileName>bsp_dcmi.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_dcmi.h</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_dcmi.h</FilePath>
             </File>
             <File>
               <FileName>bsp_dcmi_hal_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_dcmi_hal_config.h</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_dcmi_hal_config.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / BSP / SDRAM</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>bsp_sdram.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_sdram.c</FilePath>
+              <FilePath>../CM7/BSP/SDRAM/bsp_sdram.c</FilePath>
             </File>
             <File>
               <FileName>bsp_sdram.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_sdram.h</FilePath>
+              <FilePath>../CM7/BSP/SDRAM/bsp_sdram.h</FilePath>
             </File>
             <File>
               <FileName>bsp_sdram_hal_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_sdram_hal_config.h</FilePath>
+              <FilePath>../CM7/BSP/SDRAM/bsp_sdram_hal_config.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / BSP / USB</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>bsp_usb.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_usb.c</FilePath>
+              <FilePath>../CM7/BSP/USB/bsp_usb.c</FilePath>
             </File>
             <File>
               <FileName>bsp_usb.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_usb.h</FilePath>
+              <FilePath>../CM7/BSP/USB/bsp_usb.h</FilePath>
             </File>
             <File>
               <FileName>bsp_usb_hal_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_usb_hal_config.h</FilePath>
+              <FilePath>../CM7/BSP/USB/bsp_usb_hal_config.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / BSP / SDMMC</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>bsp_sdmmc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_sdmmc.c</FilePath>
+              <FilePath>../CM7/BSP/SDMMC/bsp_sdmmc.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2736,7 +3872,7 @@
             <File>
               <FileName>bsp_sdmmc.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_sdmmc.h</FilePath>
+              <FilePath>../CM7/BSP/SDMMC/bsp_sdmmc.h</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2760,7 +3896,7 @@
             <File>
               <FileName>bsp_sdmmc_hal_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_sdmmc_hal_config.h</FilePath>
+              <FilePath>../CM7/BSP/SDMMC/bsp_sdmmc_hal_config.h</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2784,7 +3920,7 @@
             <File>
               <FileName>bsp_sdmmc_memory.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_sdmmc_memory.c</FilePath>
+              <FilePath>../CM7/BSP/SDMMC/bsp_sdmmc_memory.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -2929,7 +4065,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7 FreeRTOS P0</GroupName>
+          <GroupName>CM7 / Platform / RTOS</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -3003,23 +4139,171 @@
             <File>
               <FileName>platform_rtos.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Platform/platform_rtos.c</FilePath>
-            </File>
-            <File>
-              <FileName>platform_hal_timebase.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Platform/platform_hal_timebase.c</FilePath>
+              <FilePath>../CM7/Platform/RTOS/platform_rtos.c</FilePath>
             </File>
             <File>
               <FileName>platform_rtos.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/platform_rtos.h</FilePath>
+              <FilePath>../CM7/Platform/RTOS/platform_rtos.h</FilePath>
             </File>
             <File>
               <FileName>FreeRTOSConfig.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/FreeRTOSConfig.h</FilePath>
+              <FilePath>../CM7/Platform/RTOS/FreeRTOSConfig.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / Time [CM7 FreeRTOS P0]</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
+            <File>
+              <FileName>platform_hal_timebase.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Time/platform_hal_timebase.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 FreeRTOS P0</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>tasks.c</FileName>
               <FileType>1</FileType>
@@ -3043,7 +4327,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7 Native Runtime</GroupName>
+          <GroupName>Common / Runtime</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -3117,12 +4401,12 @@
             <File>
               <FileName>runtime_event.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/runtime_event.c</FilePath>
+              <FilePath>../Common/Runtime/Src/runtime_event.c</FilePath>
             </File>
             <File>
               <FileName>runtime_event.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/runtime_event.h</FilePath>
+              <FilePath>../Common/Runtime/Inc/runtime_event.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -3258,14 +4542,20 @@
         </Group>
         <Group>
           <GroupName>::CMSIS</GroupName>
+          <Files />
         </Group>
         <Group>
-          <GroupName>Ethernet independent driver</GroupName>
+          <GroupName>CM7 / Platform / Network / Driver</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <IncludeInBuild>0</IncludeInBuild>
+            </CommonProperty>
+          </GroupOption>
           <Files>
             <File>
               <FileName>eth_phy.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_phy.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_phy.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3275,7 +4565,7 @@
             <File>
               <FileName>eth_dma.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_dma.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_dma.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3285,7 +4575,7 @@
             <File>
               <FileName>eth_memory.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_memory.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_memory.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3295,7 +4585,7 @@
             <File>
               <FileName>eth_mac.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_mac.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_mac.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3305,7 +4595,7 @@
             <File>
               <FileName>eth_board_stm32h747.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_board_stm32h747.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_board_stm32h747.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3313,19 +4603,19 @@
               </FileOption>
             </File>
           </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / Network / LwIP</GroupName>
           <GroupOption>
             <CommonProperty>
               <IncludeInBuild>0</IncludeInBuild>
             </CommonProperty>
           </GroupOption>
-        </Group>
-        <Group>
-          <GroupName>Ethernet lwIP port</GroupName>
           <Files>
             <File>
               <FileName>eth_netif.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_netif.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_netif.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3335,47 +4625,7 @@
             <File>
               <FileName>eth_network.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_network.c</FilePath>
-              <FileOption>
-                <CommonProperty>
-                  <IncludeInBuild>0</IncludeInBuild>
-                </CommonProperty>
-              </FileOption>
-            </File>
-            <File>
-              <FileName>eth_udp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_udp.c</FilePath>
-              <FileOption>
-                <CommonProperty>
-                  <IncludeInBuild>0</IncludeInBuild>
-                </CommonProperty>
-              </FileOption>
-            </File>
-            <File>
-              <FileName>eth_udp_tx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_udp_tx.c</FilePath>
-              <FileOption>
-                <CommonProperty>
-                  <IncludeInBuild>0</IncludeInBuild>
-                </CommonProperty>
-              </FileOption>
-            </File>
-            <File>
-              <FileName>eth_tcp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_tcp.c</FilePath>
-              <FileOption>
-                <CommonProperty>
-                  <IncludeInBuild>0</IncludeInBuild>
-                </CommonProperty>
-              </FileOption>
-            </File>
-            <File>
-              <FileName>eth_transport.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_transport.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_network.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3385,7 +4635,7 @@
             <File>
               <FileName>eth_lwip_time.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_lwip_time.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_lwip_time.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3395,7 +4645,7 @@
             <File>
               <FileName>eth_lwip_assert.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_lwip_assert.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_lwip_assert.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3405,7 +4655,7 @@
             <File>
               <FileName>eth_execution.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_execution.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_execution.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3413,19 +4663,69 @@
               </FileOption>
             </File>
           </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / Network / Transport</GroupName>
           <GroupOption>
             <CommonProperty>
               <IncludeInBuild>0</IncludeInBuild>
             </CommonProperty>
           </GroupOption>
+          <Files>
+            <File>
+              <FileName>eth_udp.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Network/Transport/eth_udp.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>eth_udp_tx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Network/Transport/eth_udp_tx.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>eth_tcp.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Network/Transport/eth_tcp.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>eth_transport.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Network/Transport/eth_transport.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
+          </Files>
         </Group>
         <Group>
-          <GroupName>Ethernet Service</GroupName>
+          <GroupName>CM7 / Service / Network</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <IncludeInBuild>0</IncludeInBuild>
+            </CommonProperty>
+          </GroupOption>
           <Files>
             <File>
               <FileName>eth_http.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/Ethernet/eth_http.c</FilePath>
+              <FilePath>../CM7/Service/Network/eth_http.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3435,7 +4735,7 @@
             <File>
               <FileName>eth_udp_video.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/Ethernet/eth_udp_video.c</FilePath>
+              <FilePath>../CM7/Service/Network/eth_udp_video.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3445,7 +4745,7 @@
             <File>
               <FileName>eth_mjpeg.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/Ethernet/eth_mjpeg.c</FilePath>
+              <FilePath>../CM7/Service/Network/eth_mjpeg.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3455,7 +4755,7 @@
             <File>
               <FileName>eth_jpeg_copy.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\CM7\Service\Ethernet\eth_jpeg_copy.c</FilePath>
+              <FilePath>../CM7/Service/Network/eth_jpeg_copy.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>
@@ -3463,14 +4763,14 @@
               </FileOption>
             </File>
           </Files>
+        </Group>
+        <Group>
+          <GroupName>Ethernet lwIP 2.2.1</GroupName>
           <GroupOption>
             <CommonProperty>
               <IncludeInBuild>0</IncludeInBuild>
             </CommonProperty>
           </GroupOption>
-        </Group>
-        <Group>
-          <GroupName>Ethernet lwIP 2.2.1</GroupName>
           <Files>
             <File>
               <FileName>def.c</FileName>
@@ -3703,11 +5003,6 @@
               </FileOption>
             </File>
           </Files>
-          <GroupOption>
-            <CommonProperty>
-              <IncludeInBuild>0</IncludeInBuild>
-            </CommonProperty>
-          </GroupOption>
         </Group>
       </Groups>
     </Target>
@@ -3742,7 +5037,7 @@
           <bCustSvd>0</bCustSvd>
           <UseEnv>0</UseEnv>
           <BinPath />
-          <IncludePath>;..\CM7\ApplicationV3\Tasks</IncludePath>
+          <IncludePath>;../CM7/ApplicationV3/Tasks</IncludePath>
           <LibPath />
           <RegisterFilePath />
           <DBRegisterFilePath />
@@ -4041,10 +5336,10 @@
             <v6WtE>0</v6WtE>
             <v6Rtti>0</v6Rtti>
             <VariousControls>
-              <MiscControls>--preinclude ../CM7/BSP/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/bsp_dcmi_hal_config.h --preinclude ../CM7/BSP/bsp_usb_hal_config.h --preinclude ../CM7/BSP/bsp_sdmmc_hal_config.h </MiscControls>
+              <MiscControls>--preinclude ../CM7/BSP/SDRAM/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/Camera/bsp_dcmi_hal_config.h --preinclude ../CM7/BSP/USB/bsp_usb_hal_config.h --preinclude ../CM7/BSP/SDMMC/bsp_sdmmc_hal_config.h </MiscControls>
               <Define>CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=1,ETH_NETWORK_SERVICE</Define>
               <Undefine />
-              <IncludePath>../CM7/Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;..\Common\Inc;..\Board\Inc;..\CM7\ApplicationV3\Core;..\CM7\Service;..\CM7\Device\Inc;..\CM7\Media\Inc;..\CM7\Platform;..\CM7\BSP;..\CM7\Framework;..\CM7\Device\Components\OV5640;../Middlewares/ST/STM32_USB_Device_Library/Core/Inc;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1;../Middlewares/Third_Party/FatFs;../Platform/Ethernet;../CM7/Service/Ethernet;../ThirdParty/lwip/src/include</IncludePath>
+              <IncludePath>../CM7/Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;../Common/Framework/Inc;../Common/IPC/Inc;../Common/Inc;../Common/Media/Inc;../Common/Runtime/Inc;../Board/Inc;../CM7/ApplicationV3/Core;../CM7/Media/JPEG;../CM7/Service/IPC;../CM7/Service/Storage;../CM7/Service/USB;../CM7/Device/Camera;../CM7/Device/Core;../CM7/Media/Camera;../CM7/Platform/IPC;../CM7/Platform/RTOS;../CM7/Platform/Storage;../CM7/Platform/Sync;../CM7/Platform/Time;../CM7/Platform/USB;../CM7/BSP/Camera;../CM7/BSP/SDMMC;../CM7/BSP/SDRAM;../CM7/BSP/USB;../CM7/Framework;../CM7/Device/Components/OV5640;../Middlewares/ST/STM32_USB_Device_Library/Core/Inc;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1;../Middlewares/Third_Party/FatFs;../CM7/Platform/Network/Driver;../CM7/Platform/Network/LwIP;../CM7/Platform/Network/Transport;../CM7/Service/Network;../ThirdParty/lwip/src/include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -4106,12 +5401,12 @@
             <File>
               <FileName>startup_stm32h747xx_CM7.s</FileName>
               <FileType>2</FileType>
-              <FilePath>startup_stm32h747xx_CM7.s</FilePath>
+              <FilePath>../MDK-ARM/startup_stm32h747xx_CM7.s</FilePath>
             </File>
             <File>
               <FileName>startup_stm32h747xx_CM4.s</FileName>
               <FileType>2</FileType>
-              <FilePath>startup_stm32h747xx_CM4.s</FilePath>
+              <FilePath>../MDK-ARM/startup_stm32h747xx_CM4.s</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -4388,7 +5683,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>Drivers/CMSIS</GroupName>
+          <GroupName>Common [Drivers/CMSIS]</GroupName>
           <Files>
             <File>
               <FileName>system_stm32h7xx_dualcore_boot_cm4_cm7.c</FileName>
@@ -4398,92 +5693,108 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>Common</GroupName>
+          <GroupName>Common / IPC</GroupName>
           <Files>
             <File>
               <FileName>ipc_application.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/ipc_application.c</FilePath>
+              <FilePath>../Common/IPC/Src/ipc_application.c</FilePath>
             </File>
             <File>
               <FileName>ipc_application.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/ipc_application.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_application.h</FilePath>
             </File>
             <File>
               <FileName>ipc_runtime.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/ipc_runtime.c</FilePath>
+              <FilePath>../Common/IPC/Src/ipc_runtime.c</FilePath>
             </File>
             <File>
               <FileName>ipc_runtime.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/ipc_runtime.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_runtime.h</FilePath>
             </File>
             <File>
               <FileName>ipc_core.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/ipc_core.c</FilePath>
+              <FilePath>../Common/IPC/Src/ipc_core.c</FilePath>
             </File>
             <File>
               <FileName>ipc_core.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/ipc_core.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_core.h</FilePath>
             </File>
             <File>
               <FileName>ipc_status.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/ipc_status.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_status.h</FilePath>
             </File>
             <File>
               <FileName>ipc_shared.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/ipc_shared.c</FilePath>
-            </File>
-            <File>
-              <FileName>camera_config.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Common\Inc\camera_config.h</FilePath>
-            </File>
-            <File>
-              <FileName>sys_result.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Common\Inc\sys_result.h</FilePath>
+              <FilePath>../Common/IPC/Src/ipc_shared.c</FilePath>
             </File>
             <File>
               <FileName>ipc_fault.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\ipc_fault.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_fault.h</FilePath>
             </File>
             <File>
               <FileName>ipc_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\ipc_config.h</FilePath>
+              <FilePath>../Common/IPC/Inc/ipc_config.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Common / Media</GroupName>
+          <Files>
+            <File>
+              <FileName>camera_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Common/Media/Inc/camera_config.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Common [Common]</GroupName>
+          <Files>
+            <File>
+              <FileName>sys_result.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Common/Inc/sys_result.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Common / Framework</GroupName>
+          <Files>
             <File>
               <FileName>framework_runtime.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\framework_runtime.h</FilePath>
+              <FilePath>../Common/Framework/Inc/framework_runtime.h</FilePath>
             </File>
             <File>
               <FileName>framework_event.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\framework_event.h</FilePath>
+              <FilePath>../Common/Framework/Inc/framework_event.h</FilePath>
             </File>
             <File>
               <FileName>framework_timer.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\framework_timer.h</FilePath>
+              <FilePath>../Common/Framework/Inc/framework_timer.h</FilePath>
             </File>
             <File>
               <FileName>framework_list.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\Common\Inc\framework_list.h</FilePath>
+              <FilePath>../Common/Framework/Inc/framework_list.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
           <GroupName>Board</GroupName>
+          <Files />
         </Group>
         <Group>
           <GroupName>CM4\Application</GroupName>
@@ -4674,7 +5985,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM4\Service</GroupName>
+          <GroupName>CM4 / Service / IPC</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -4748,17 +6059,17 @@
             <File>
               <FileName>ipc_service.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM4/Service/ipc_service.c</FilePath>
+              <FilePath>../CM4/Service/IPC/ipc_service.c</FilePath>
             </File>
             <File>
               <FileName>ipc_service.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM4/Service/ipc_service.h</FilePath>
+              <FilePath>../CM4/Service/IPC/ipc_service.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>CM4\Device</GroupName>
+          <GroupName>CM4 / Device / Core</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -4832,27 +6143,101 @@
             <File>
               <FileName>device.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM4/Device/Src/device.c</FilePath>
+              <FilePath>../CM4/Device/Core/device.c</FilePath>
             </File>
             <File>
               <FileName>device.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM4/Device/Inc/device.h</FilePath>
-            </File>
-            <File>
-              <FileName>oled_device.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM4/Device/Inc/oled_device.h</FilePath>
-            </File>
-            <File>
-              <FileName>oled_device.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM4/Device/Src/oled_device.c</FilePath>
+              <FilePath>../CM4/Device/Core/device.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>CM4\Platform</GroupName>
+          <GroupName>CM4 / Device / OLED</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
+            <File>
+              <FileName>oled_device.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM4/Device/OLED/oled_device.h</FilePath>
+            </File>
+            <File>
+              <FileName>oled_device.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM4/Device/OLED/oled_device.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM4 / Platform / IPC</GroupName>
           <GroupOption>
             <CommonProperty>
               <UseCPPCompiler>0</UseCPPCompiler>
@@ -4926,17 +6311,91 @@
             <File>
               <FileName>ipc_platform.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM4/Platform/ipc_platform.c</FilePath>
+              <FilePath>../CM4/Platform/IPC/ipc_platform.c</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM4 / Platform / Time</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
             <File>
               <FileName>platform_time.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM4/Platform/platform_time.c</FilePath>
+              <FilePath>../CM4/Platform/Time/platform_time.c</FilePath>
             </File>
             <File>
               <FileName>platform_time.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM4/Platform/platform_time.h</FilePath>
+              <FilePath>../CM4/Platform/Time/platform_time.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -5344,7 +6803,7 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>Application V3 / Services</GroupName>
+          <GroupName>Application V3 / Services / Camera</GroupName>
           <Files>
             <File>
               <FileName>camera_service.c</FileName>
@@ -5352,30 +6811,45 @@
               <FilePath>../CM7/ApplicationV3/Services/Camera/camera_service.c</FilePath>
             </File>
             <File>
-              <FileName>storage_service.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/ApplicationV3/Services/Storage/storage_service.c</FilePath>
-            </File>
-            <File>
-              <FileName>usb_service.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/ApplicationV3/Services/USB/usb_service.c</FilePath>
-            </File>
-            <File>
               <FileName>camera_service.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/ApplicationV3/Services/Camera/camera_service.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Application V3 / Services / Storage</GroupName>
+          <Files>
+            <File>
+              <FileName>storage_service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Services/Storage/storage_service.c</FilePath>
             </File>
             <File>
               <FileName>storage_service.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/ApplicationV3/Services/Storage/storage_service.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Application V3 / Services / USB</GroupName>
+          <Files>
+            <File>
+              <FileName>usb_service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Services/USB/usb_service.c</FilePath>
+            </File>
             <File>
               <FileName>usb_service.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/ApplicationV3/Services/USB/usb_service.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Application V3 / Services / Network</GroupName>
+          <Files>
             <File>
               <FileName>network_service.c</FileName>
               <FileType>1</FileType>
@@ -5444,108 +6918,133 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\Service</GroupName>
+          <GroupName>CM7 / Service / IPC</GroupName>
           <Files>
             <File>
               <FileName>ipc_service.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/ipc_service.c</FilePath>
+              <FilePath>../CM7/Service/IPC/ipc_service.c</FilePath>
             </File>
             <File>
               <FileName>ipc_service.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Service/ipc_service.h</FilePath>
-            </File>
-            <File>
-              <FileName>usb_uvc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Service/usb_uvc.h</FilePath>
-            </File>
-            <File>
-              <FileName>usb_uvc_desc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Service/usb_uvc_desc.h</FilePath>
-            </File>
-            <File>
-              <FileName>usb_uvc_desc.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_uvc_desc.c</FilePath>
-            </File>
-            <File>
-              <FileName>usb_uvc_class.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_uvc_class.c</FilePath>
-            </File>
-            <File>
-              <FileName>usb_test_device.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_test_device.c</FilePath>
-            </File>
-            <File>
-              <FileName>usb_mode.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_mode.c</FilePath>
-            </File>
-            <File>
-              <FileName>usb_mode.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Service/usb_mode.h</FilePath>
-            </File>
-            <File>
-              <FileName>usb_uvc_payload.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Service/usb_uvc_payload.c</FilePath>
-            </File>
-            <File>
-              <FileName>usb_uvc_payload.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Service/usb_uvc_payload.h</FilePath>
-            </File>
-            <File>
-              <FileName>jpeg_frame.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Service/jpeg_frame.c</FilePath>
-            </File>
-            <File>
-              <FileName>jpeg_frame.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Service/jpeg_frame.h</FilePath>
-            </File>
-            <File>
-              <FileName>mjpeg_avi.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Service/mjpeg_avi.c</FilePath>
-            </File>
-            <File>
-              <FileName>mjpeg_avi.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Service/mjpeg_avi.h</FilePath>
+              <FilePath>../CM7/Service/IPC/ipc_service.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\Device</GroupName>
+          <GroupName>CM7 / Service / USB</GroupName>
+          <Files>
+            <File>
+              <FileName>usb_uvc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/USB/usb_uvc.h</FilePath>
+            </File>
+            <File>
+              <FileName>usb_uvc_desc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/USB/usb_uvc_desc.h</FilePath>
+            </File>
+            <File>
+              <FileName>usb_uvc_desc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/USB/usb_uvc_desc.c</FilePath>
+            </File>
+            <File>
+              <FileName>usb_uvc_class.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/USB/usb_uvc_class.c</FilePath>
+            </File>
+            <File>
+              <FileName>usb_test_device.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/USB/usb_test_device.c</FilePath>
+            </File>
+            <File>
+              <FileName>usb_mode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/USB/usb_mode.c</FilePath>
+            </File>
+            <File>
+              <FileName>usb_mode.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/USB/usb_mode.h</FilePath>
+            </File>
+            <File>
+              <FileName>usb_uvc_payload.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/USB/usb_uvc_payload.c</FilePath>
+            </File>
+            <File>
+              <FileName>usb_uvc_payload.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/USB/usb_uvc_payload.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Media / JPEG</GroupName>
+          <Files>
+            <File>
+              <FileName>jpeg_frame.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Media/JPEG/jpeg_frame.c</FilePath>
+            </File>
+            <File>
+              <FileName>jpeg_frame.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Media/JPEG/jpeg_frame.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Service / Storage</GroupName>
+          <Files>
+            <File>
+              <FileName>mjpeg_avi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/Storage/mjpeg_avi.c</FilePath>
+            </File>
+            <File>
+              <FileName>mjpeg_avi.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/Storage/mjpeg_avi.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Device / Core</GroupName>
           <Files>
             <File>
               <FileName>device.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Device/Src/device.c</FilePath>
+              <FilePath>../CM7/Device/Core/device.c</FilePath>
             </File>
             <File>
               <FileName>device.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Device/Inc/device.h</FilePath>
+              <FilePath>../CM7/Device/Core/device.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Device / Camera</GroupName>
+          <Files>
             <File>
               <FileName>ov5640_device.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Device/Src/ov5640_device.c</FilePath>
+              <FilePath>../CM7/Device/Camera/ov5640_device.c</FilePath>
             </File>
             <File>
               <FileName>ov5640_device.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Device/Inc/ov5640_device.h</FilePath>
+              <FilePath>../CM7/Device/Camera/ov5640_device.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Device / Components / OV5640</GroupName>
+          <Files>
             <File>
               <FileName>ov5640.c</FileName>
               <FileType>1</FileType>
@@ -5559,182 +7058,217 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\Media</GroupName>
+          <GroupName>CM7 / Media / Camera</GroupName>
           <Files>
             <File>
               <FileName>camera_mjpeg_fifo.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Media/Src/camera_mjpeg_fifo.c</FilePath>
+              <FilePath>../CM7/Media/Camera/camera_mjpeg_fifo.c</FilePath>
             </File>
             <File>
               <FileName>camera_mjpeg_fifo.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Media/Inc/camera_mjpeg_fifo.h</FilePath>
+              <FilePath>../CM7/Media/Camera/camera_mjpeg_fifo.h</FilePath>
             </File>
             <File>
               <FileName>camera_capture.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Media/Src/camera_capture.c</FilePath>
+              <FilePath>../CM7/Media/Camera/camera_capture.c</FilePath>
             </File>
             <File>
               <FileName>camera_capture.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Media/Inc/camera_capture.h</FilePath>
+              <FilePath>../CM7/Media/Camera/camera_capture.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\Platform</GroupName>
+          <GroupName>CM7 / Platform / IPC</GroupName>
           <Files>
             <File>
               <FileName>ipc_platform.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Platform/ipc_platform.c</FilePath>
-            </File>
-            <File>
-              <FileName>platform_time.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Platform/platform_time.c</FilePath>
-            </File>
-            <File>
-              <FileName>platform_sync.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Platform/platform_sync.c</FilePath>
-            </File>
-            <File>
-              <FileName>platform_time.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Platform/platform_time.h</FilePath>
-            </File>
-            <File>
-              <FileName>usb_device.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Platform/usb_device.c</FilePath>
-            </File>
-            <File>
-              <FileName>usb_device.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Platform/usb_device.h</FilePath>
-            </File>
-            <File>
-              <FileName>usbd_conf.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Platform/usbd_conf.h</FilePath>
-            </File>
-            <File>
-              <FileName>sd_block.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Platform/sd_block.c</FilePath>
-            </File>
-            <File>
-              <FileName>sd_block.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Platform/sd_block.h</FilePath>
-            </File>
-            <File>
-              <FileName>storage_fs.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Platform/storage_fs.c</FilePath>
-            </File>
-            <File>
-              <FileName>diskio.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Platform/diskio.c</FilePath>
-            </File>
-            <File>
-              <FileName>storage_fs.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Platform/storage_fs.h</FilePath>
-            </File>
-            <File>
-              <FileName>fatfs_diskio.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Platform/fatfs_diskio.h</FilePath>
-            </File>
-            <File>
-              <FileName>ffconf.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../CM7/Platform/ffconf.h</FilePath>
+              <FilePath>../CM7/Platform/IPC/ipc_platform.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7\BSP</GroupName>
+          <GroupName>CM7 / Platform / Time [CM7\Platform]</GroupName>
+          <Files>
+            <File>
+              <FileName>platform_time.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Time/platform_time.c</FilePath>
+            </File>
+            <File>
+              <FileName>platform_time.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Platform/Time/platform_time.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / Sync</GroupName>
+          <Files>
+            <File>
+              <FileName>platform_sync.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Sync/platform_sync.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / USB</GroupName>
+          <Files>
+            <File>
+              <FileName>usb_device.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/USB/usb_device.c</FilePath>
+            </File>
+            <File>
+              <FileName>usb_device.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Platform/USB/usb_device.h</FilePath>
+            </File>
+            <File>
+              <FileName>usbd_conf.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Platform/USB/usbd_conf.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / Storage</GroupName>
+          <Files>
+            <File>
+              <FileName>sd_block.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Storage/sd_block.c</FilePath>
+            </File>
+            <File>
+              <FileName>sd_block.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Platform/Storage/sd_block.h</FilePath>
+            </File>
+            <File>
+              <FileName>storage_fs.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Storage/storage_fs.c</FilePath>
+            </File>
+            <File>
+              <FileName>diskio.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Storage/diskio.c</FilePath>
+            </File>
+            <File>
+              <FileName>storage_fs.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Platform/Storage/storage_fs.h</FilePath>
+            </File>
+            <File>
+              <FileName>fatfs_diskio.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Platform/Storage/fatfs_diskio.h</FilePath>
+            </File>
+            <File>
+              <FileName>ffconf.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Platform/Storage/ffconf.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / BSP / Camera</GroupName>
           <Files>
             <File>
               <FileName>bsp_camera.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_camera.c</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_camera.c</FilePath>
             </File>
             <File>
               <FileName>bsp_camera.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_camera.h</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_camera.h</FilePath>
             </File>
             <File>
               <FileName>bsp_dcmi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_dcmi.c</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_dcmi.c</FilePath>
             </File>
             <File>
               <FileName>bsp_dcmi.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_dcmi.h</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_dcmi.h</FilePath>
             </File>
             <File>
               <FileName>bsp_dcmi_hal_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_dcmi_hal_config.h</FilePath>
+              <FilePath>../CM7/BSP/Camera/bsp_dcmi_hal_config.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / BSP / SDRAM</GroupName>
+          <Files>
             <File>
               <FileName>bsp_sdram.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_sdram.c</FilePath>
+              <FilePath>../CM7/BSP/SDRAM/bsp_sdram.c</FilePath>
             </File>
             <File>
               <FileName>bsp_sdram.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_sdram.h</FilePath>
+              <FilePath>../CM7/BSP/SDRAM/bsp_sdram.h</FilePath>
             </File>
             <File>
               <FileName>bsp_sdram_hal_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_sdram_hal_config.h</FilePath>
+              <FilePath>../CM7/BSP/SDRAM/bsp_sdram_hal_config.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / BSP / USB</GroupName>
+          <Files>
             <File>
               <FileName>bsp_usb.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_usb.c</FilePath>
+              <FilePath>../CM7/BSP/USB/bsp_usb.c</FilePath>
             </File>
             <File>
               <FileName>bsp_usb.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_usb.h</FilePath>
+              <FilePath>../CM7/BSP/USB/bsp_usb.h</FilePath>
             </File>
             <File>
               <FileName>bsp_usb_hal_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_usb_hal_config.h</FilePath>
+              <FilePath>../CM7/BSP/USB/bsp_usb_hal_config.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / BSP / SDMMC</GroupName>
+          <Files>
             <File>
               <FileName>bsp_sdmmc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_sdmmc.c</FilePath>
+              <FilePath>../CM7/BSP/SDMMC/bsp_sdmmc.c</FilePath>
             </File>
             <File>
               <FileName>bsp_sdmmc.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_sdmmc.h</FilePath>
+              <FilePath>../CM7/BSP/SDMMC/bsp_sdmmc.h</FilePath>
             </File>
             <File>
               <FileName>bsp_sdmmc_hal_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/BSP/bsp_sdmmc_hal_config.h</FilePath>
+              <FilePath>../CM7/BSP/SDMMC/bsp_sdmmc_hal_config.h</FilePath>
             </File>
             <File>
               <FileName>bsp_sdmmc_memory.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/BSP/bsp_sdmmc_memory.c</FilePath>
+              <FilePath>../CM7/BSP/SDMMC/bsp_sdmmc_memory.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -5759,28 +7293,38 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7 FreeRTOS P0</GroupName>
+          <GroupName>CM7 / Platform / RTOS</GroupName>
           <Files>
             <File>
               <FileName>platform_rtos.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Platform/platform_rtos.c</FilePath>
-            </File>
-            <File>
-              <FileName>platform_hal_timebase.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/Platform/platform_hal_timebase.c</FilePath>
+              <FilePath>../CM7/Platform/RTOS/platform_rtos.c</FilePath>
             </File>
             <File>
               <FileName>platform_rtos.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/platform_rtos.h</FilePath>
+              <FilePath>../CM7/Platform/RTOS/platform_rtos.h</FilePath>
             </File>
             <File>
               <FileName>FreeRTOSConfig.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../CM7/Platform/FreeRTOSConfig.h</FilePath>
+              <FilePath>../CM7/Platform/RTOS/FreeRTOSConfig.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Platform / Time [CM7 FreeRTOS P0]</GroupName>
+          <Files>
+            <File>
+              <FileName>platform_hal_timebase.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Time/platform_hal_timebase.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 FreeRTOS P0</GroupName>
+          <Files>
             <File>
               <FileName>tasks.c</FileName>
               <FileType>1</FileType>
@@ -5804,17 +7348,17 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>CM7 Native Runtime</GroupName>
+          <GroupName>Common / Runtime</GroupName>
           <Files>
             <File>
               <FileName>runtime_event.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Common/Src/runtime_event.c</FilePath>
+              <FilePath>../Common/Runtime/Src/runtime_event.c</FilePath>
             </File>
             <File>
               <FileName>runtime_event.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Common/Inc/runtime_event.h</FilePath>
+              <FilePath>../Common/Runtime/Inc/runtime_event.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -5830,109 +7374,115 @@
         </Group>
         <Group>
           <GroupName>::CMSIS</GroupName>
+          <Files />
         </Group>
         <Group>
-          <GroupName>Ethernet independent driver</GroupName>
+          <GroupName>CM7 / Platform / Network / Driver</GroupName>
           <Files>
             <File>
               <FileName>eth_phy.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_phy.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_phy.c</FilePath>
             </File>
             <File>
               <FileName>eth_dma.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_dma.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_dma.c</FilePath>
             </File>
             <File>
               <FileName>eth_memory.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_memory.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_memory.c</FilePath>
             </File>
             <File>
               <FileName>eth_mac.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_mac.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_mac.c</FilePath>
             </File>
             <File>
               <FileName>eth_board_stm32h747.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_board_stm32h747.c</FilePath>
+              <FilePath>../CM7/Platform/Network/Driver/eth_board_stm32h747.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>Ethernet lwIP port</GroupName>
+          <GroupName>CM7 / Platform / Network / LwIP</GroupName>
           <Files>
             <File>
               <FileName>eth_netif.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_netif.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_netif.c</FilePath>
             </File>
             <File>
               <FileName>eth_network.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_network.c</FilePath>
-            </File>
-            <File>
-              <FileName>eth_udp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_udp.c</FilePath>
-            </File>
-            <File>
-              <FileName>eth_udp_tx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_udp_tx.c</FilePath>
-            </File>
-            <File>
-              <FileName>eth_tcp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_tcp.c</FilePath>
-            </File>
-            <File>
-              <FileName>eth_transport.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_transport.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_network.c</FilePath>
             </File>
             <File>
               <FileName>eth_lwip_time.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_lwip_time.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_lwip_time.c</FilePath>
             </File>
             <File>
               <FileName>eth_lwip_assert.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_lwip_assert.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_lwip_assert.c</FilePath>
             </File>
             <File>
               <FileName>eth_execution.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Platform/Ethernet/eth_execution.c</FilePath>
+              <FilePath>../CM7/Platform/Network/LwIP/eth_execution.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>Ethernet Service</GroupName>
+          <GroupName>CM7 / Platform / Network / Transport</GroupName>
+          <Files>
+            <File>
+              <FileName>eth_udp.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Network/Transport/eth_udp.c</FilePath>
+            </File>
+            <File>
+              <FileName>eth_udp_tx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Network/Transport/eth_udp_tx.c</FilePath>
+            </File>
+            <File>
+              <FileName>eth_tcp.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Network/Transport/eth_tcp.c</FilePath>
+            </File>
+            <File>
+              <FileName>eth_transport.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Network/Transport/eth_transport.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Service / Network</GroupName>
           <Files>
             <File>
               <FileName>eth_http.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/Ethernet/eth_http.c</FilePath>
+              <FilePath>../CM7/Service/Network/eth_http.c</FilePath>
             </File>
             <File>
               <FileName>eth_udp_video.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/Ethernet/eth_udp_video.c</FilePath>
+              <FilePath>../CM7/Service/Network/eth_udp_video.c</FilePath>
             </File>
             <File>
               <FileName>eth_mjpeg.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../CM7/Service/Ethernet/eth_mjpeg.c</FilePath>
+              <FilePath>../CM7/Service/Network/eth_mjpeg.c</FilePath>
             </File>
             <File>
               <FileName>eth_jpeg_copy.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\CM7\Service\Ethernet\eth_jpeg_copy.c</FilePath>
+              <FilePath>../CM7/Service/Network/eth_jpeg_copy.c</FilePath>
             </File>
           </Files>
         </Group>

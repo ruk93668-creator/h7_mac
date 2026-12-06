@@ -31,7 +31,7 @@ def run_with_initcall_region(command):
 
 h.run = run_with_initcall_region
 h.cc+=["-DAPP_V3_BOARD_SMOKE=2","-DAPP_V3_BOARD_STRESS=1"]
-sources=[Path("Tests/ApplicationV3/usb_platform_trace_test.c"),Path("CM7/Platform/platform_sync.c"),
+sources=[Path("Tests/ApplicationV3/usb_platform_trace_test.c"),Path("CM7/Platform/Sync/platform_sync.c"),
          *sorted(Path("Middlewares/ST/STM32_USB_Device_Library/Core/Src").glob("*.c"))]
 rows=[]
 for opt in ("O0","O2"):

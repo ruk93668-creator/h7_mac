@@ -7,7 +7,7 @@ from unicorn import Uc,UC_ARCH_ARM,UC_MODE_THUMB,UC_MODE_MCLASS
 from unicorn.arm_const import UC_ARM_REG_SP,UC_ARM_REG_LR,UC_ARM_REG_R0,UC_ARM_REG_PC
 from elftools.elf.elffile import ELFFile
 commands=[]
-source_before={f:hashlib.sha256((root/f).read_bytes()).hexdigest() for f in ["CM7/BSP/bsp_usb.c","CM7/Platform/usb_device.c"]}
+source_before={f:hashlib.sha256((root/f).read_bytes()).hexdigest() for f in ["CM7/BSP/USB/bsp_usb.c","CM7/Platform/USB/usb_device.c"]}
 def run(cmd):
  p=subprocess.run(list(map(str,cmd)),cwd=root,capture_output=True)
  output=(p.stdout+p.stderr).decode('utf-8',errors='replace')
@@ -15,8 +15,8 @@ def run(cmd):
  (here/'commands.json').write_text(json.dumps(commands,ensure_ascii=False,indent=2),encoding='utf-8')
  if p.returncode:print(output);raise RuntimeError('compile/link failed')
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
-args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0','-DSTM32H747xx','-DCORE_CM7','-DUSE_HAL_DRIVER','--preinclude',root/'CM7/BSP/bsp_usb_hal_config.h']
-for inc in ['CM7/Core/Inc','CM7/BSP','CM7/Platform','CM7/Framework','Common/Inc','Drivers/STM32H7xx_HAL_Driver/Inc','Drivers/CMSIS/Include','Drivers/CMSIS/Device/ST/STM32H7xx/Include','Middlewares/ST/STM32_USB_Device_Library/Core/Inc']:args+=['-I',root/inc]
+args=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0','-DSTM32H747xx','-DCORE_CM7','-DUSE_HAL_DRIVER','--preinclude',root/'CM7/BSP/USB/bsp_usb_hal_config.h']
+for inc in ['CM7/Core/Inc', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Framework', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Drivers/STM32H7xx_HAL_Driver/Inc', 'Drivers/CMSIS/Include', 'Drivers/CMSIS/Device/ST/STM32H7xx/Include', 'Middlewares/ST/STM32_USB_Device_Library/Core/Inc']:args+=['-I',root/inc]
 objects=[]
 for source in [here/'usb_test.c']+list((root/'Middlewares/ST/STM32_USB_Device_Library/Core/Src').glob('*.c')):
  obj=here/(source.stem+'.o');run(args+['-c',source,'-o',obj]);objects.append(obj)

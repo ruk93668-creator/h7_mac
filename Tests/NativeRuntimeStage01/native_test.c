@@ -3,8 +3,8 @@
 static uint32_t test_ipsr;
 #define __get_IPSR() test_ipsr
 #include "../../Middlewares/Third_Party/FreeRTOS/Source/tasks.c"
-#include "../../CM7/Platform/platform_rtos.c"
-#include "../../Common/Src/runtime_event.c"
+#include "../../CM7/Platform/RTOS/platform_rtos.c"
+#include "../../Common/Runtime/Src/runtime_event.c"
 #include "../../CM7/Application/app_events.c"
 #include "../../CM7/Application/Tasks/camera_task.c"
 #include "../../CM7/Application/Tasks/usb_task.c"
@@ -12,7 +12,7 @@ static uint32_t test_ipsr;
 #include "../../CM7/Application/app_tasks.c"
 #include "../../CM7/Application/app_main.c"
 #include "../../CM7/Framework/framework_init.c"
-#include "../../CM7/Platform/platform_hal_timebase.c"
+#include "../../CM7/Platform/Time/platform_hal_timebase.c"
 #include <string.h>
 
 uint32_t SystemCoreClock=480000000U,SystemD2Clock=240000000U,uwTickPrio;

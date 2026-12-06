@@ -208,10 +208,10 @@ def stripped_function(text: str, name: str) -> str:
 def audit_sources() -> dict:
     checks=[]
     names=("MDK-ARM/h7_mac.uvprojx","MDK-ARM/h7_mac_CM7_custom.sct","MDK-ARM/h7_mac_CM4_custom.sct",
-           "CM7/Core/Src/main.c","Platform/Ethernet/eth_memory.c","Platform/Ethernet/eth_dma.h",
+           "CM7/Core/Src/main.c","CM7/Platform/Network/Driver/eth_memory.c","CM7/Platform/Network/Driver/eth_dma.h",
            "CM7/ApplicationV3/Core/app_services.c","CM7/ApplicationV3/Tasks/service_tasks.c",
-           "CM7/ApplicationV3/Services/Network/network_frames.c","CM7/BSP/bsp_sdmmc_memory.c",
-           "CM7/Platform/FreeRTOSConfig.h","Common/Inc/runtime_event.h")
+           "CM7/ApplicationV3/Services/Network/network_frames.c","CM7/BSP/SDMMC/bsp_sdmmc_memory.c",
+           "CM7/Platform/RTOS/FreeRTOSConfig.h","Common/Runtime/Inc/runtime_event.h")
     hashes={n:sha(ROOT/n) for n in names}
     for relative,expected in (("MDK-ARM/h7_mac_CM7_custom.sct",EXPECTED_CM7),("MDK-ARM/h7_mac_CM4_custom.sct",EXPECTED_CM4)):
         declared={name:(int(base,16),int(capacity,16)) for name,base,capacity in re.findall(
@@ -222,7 +222,7 @@ def audit_sources() -> dict:
     main=source_text(ROOT/"CM7/Core/Src/main.c")
     original=subprocess.check_output(["git","show",MAIN+":CM7/Core/Src/main.c"],cwd=ROOT).decode("gb18030")
     add(checks,"SDRAM Region2 function unchanged from main",stripped_function(main,"MPU_ConfigSdram")==stripped_function(original,"MPU_ConfigSdram"))
-    mem=source_text(ROOT/"Platform/Ethernet/eth_memory.c")
+    mem=source_text(ROOT/"CM7/Platform/Network/Driver/eth_memory.c")
     config=stripped_function(mem,"eth_memory_configure")
     state={"SubRegionDisable":"0U"}; actual_regions=[]
     assignments=re.compile(r"region\.(\w+)=([^;]+);|HAL_MPU_ConfigRegion\(&region\);")
@@ -252,7 +252,7 @@ def audit_sources() -> dict:
     add(checks,"IPC task priority",match is not None and int(match.group(1))==1,int(match.group(1)) if match else None,1)
     add(checks,"DCache enabled after Framework setup",main.index("SCB_EnableDCache();")>main.index("Framework_InitRuntime();"))
     add(checks,"DCache remains a compile-time product setting","#ifdef ETH_NETWORK_SERVICE" in main and "SCB_EnableDCache();" in main)
-    rtos=source_text(ROOT/"CM7/Platform/FreeRTOSConfig.h")
+    rtos=source_text(ROOT/"CM7/Platform/RTOS/FreeRTOSConfig.h")
     for macro,value in (("configSUPPORT_STATIC_ALLOCATION",1),("configSUPPORT_DYNAMIC_ALLOCATION",0),("configUSE_TIMERS",0)):
         add(checks,macro,re.search(r"#define\s+"+macro+r"\s+"+str(value)+r"\b",rtos) is not None)
     return {"status":"PASS" if all(c["status"]=="PASS" for c in checks) else "FAIL","checks":checks,"sha256":hashes,

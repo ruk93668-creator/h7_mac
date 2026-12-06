@@ -77,7 +77,7 @@ for opt in ['O0','O2']:
  obj=OUT/('monitor_'+opt+'.o');axf=obj.with_suffix('.axf')
  flags=[cc,'--cpu','Cortex-M4','--c99','-'+opt]
  if UI2:flags+=['-DOLED_MONITOR_TEST_MENU=1']
- for inc in ['Tests/OledMonitor/HalStub','CM4/Application/UI','CM4/Device/Inc','CM4/BSP','Common/Inc','Board/Inc','CM4/Application','CM4/Framework','CM4/Platform','CM4/Service']:
+ for inc in ['Tests/OledMonitor/HalStub', 'CM4/Application/UI', 'CM4/Device/Core', 'CM4/Device/OLED', 'CM4/BSP', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Board/Inc', 'CM4/Application', 'CM4/Framework', 'CM4/Platform/IPC', 'CM4/Platform/Time', 'CM4/Service/IPC']:
   flags+=['-I',ROOT/inc]
  run(flags+['-c',HERE/'monitor_test.c','-o',obj])
  draw=OUT/('draw_'+opt+'.o')

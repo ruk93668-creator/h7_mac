@@ -6,7 +6,7 @@ a=base.index('void *memcpy');b=base.index('static int Check',a);runtime=base[a:b
 s='''#define main Sdram_FirmwareMain
 #include "../../CM7/Core/Src/main.c"
 #undef main
-#include "../../CM7/BSP/bsp_sdram.c"
+#include "../../CM7/BSP/SDRAM/bsp_sdram.c"
 #include "../../CM7/Diagnostics/sdram_check.c"
 #include "../../CM7/Framework/framework_init.c"
 #include <stddef.h>

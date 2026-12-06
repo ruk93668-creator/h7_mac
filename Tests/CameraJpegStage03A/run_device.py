@@ -15,7 +15,7 @@ def run(args):
  if r.returncode:raise RuntimeError(out)
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
 a=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0']
-for d in ['Tests/Ov5640Lifecycle/stubs','Tests/CameraStreamState/stubs','Common/Inc','Board/Inc','CM7/Device/Inc','CM7/Device/Components/OV5640','CM7/Media/Inc','CM7/BSP','CM7/Platform','CM7/Framework']:a+=['-I',root/d]
+for d in ['Tests/Ov5640Lifecycle/stubs', 'Tests/CameraStreamState/stubs', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Board/Inc', 'CM7/Device/Camera', 'CM7/Device/Core', 'CM7/Device/Components/OV5640', 'CM7/Media/Camera', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Framework']:a+=['-I',root/d]
 objs=[]
 for src,name in [(here/'device_test.c','test'),(root/'CM7/Device/Components/OV5640/ov5640.c','component'),(root/'CM7/Device/Components/OV5640/ov5640_reg.c','registers')]:
  obj=here/(name+'.o');run(a+['-c',src,'-o',obj]);objs.append(obj)

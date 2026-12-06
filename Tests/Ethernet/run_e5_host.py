@@ -12,7 +12,7 @@ def main():
     binary = out / 'test_e5_network.exe'
     port = PORT + TRANSPORT + BENCH + ['Tests/Ethernet/test_e5_network.c']
     lwip = LWIP + LWIP_DHCP + LWIP_TCP
-    flags = ['/nologo', '/std:c11', '/utf-8', '/wd4103', '/wd4324', '/IPlatform/Ethernet',
+    flags = ['/nologo', '/std:c11', '/utf-8', '/wd4103', '/wd4324', '/ICM7/Platform/Network/Driver', '/ICM7/Platform/Network/LwIP', '/ICM7/Platform/Network/Transport',
              '/IThirdParty/lwip/src/include', '/DETH_LWIP_DHCP', '/DETH_LWIP_E5',
              '/Fo' + str(out) + '\\']
     for sources, warning in ((port, '/W4'), (lwip, '/W3')):

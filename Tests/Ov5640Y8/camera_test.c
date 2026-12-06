@@ -1,7 +1,7 @@
 /* Current production code; only RCC/GPIO/DWT time are simulated. */
-#include "../../CM7/BSP/bsp_camera.c"
-#include "../../CM7/Device/Src/device.c"
-#include "../../CM7/Device/Src/ov5640_device.c"
+#include "../../CM7/BSP/Camera/bsp_camera.c"
+#include "../../CM7/Device/Core/device.c"
+#include "../../CM7/Device/Camera/ov5640_device.c"
 #include "../../CM7/Application/app_camera.c"
 #include "../../CM7/Application/app_main.c"
 #include "../../CM7/Framework/framework_timer.c"

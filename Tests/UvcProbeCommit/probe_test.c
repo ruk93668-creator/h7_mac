@@ -1,6 +1,6 @@
 //真实Class、Platform、Core和BSP，仅外设HAL使用既有桩
 #include "../UsbCoreDecoupling/core_test.c"
-#include "../../CM7/Service/usb_uvc_class.c"
+#include "../../CM7/Service/USB/usb_uvc_class.c"
 
 void __aeabi_memset(void *dest, size_t size, int value)
 {

@@ -1,6 +1,6 @@
 /* Current production code; only RCC/GPIO/DWT time are simulated. */
-#include "../../../CM7/BSP/bsp_camera.c"
-#include "../../../CM7/Device/Src/device.c"
+#include "../../../CM7/BSP/Camera/bsp_camera.c"
+#include "../../../CM7/Device/Core/device.c"
 #include "../diagnostics/ov5640_device.c"
 #include "../diagnostics/camera_capture.c"
 #include "../diagnostics/app_camera_check.c"

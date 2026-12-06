@@ -3,11 +3,11 @@ import hashlib,json,shutil,re,xml.etree.ElementTree as E
 r=Path('.');t=r/'Tests/DcmiInit';t.mkdir(exist_ok=True)
 paths=[p for d in ['CM7','CM4','Common','Board'] for p in (r/d).rglob('*') if p.is_file()]+list((r/'MDK-ARM').glob('*.sct'))+[r/'MDK-ARM/h7_mac.uvprojx']
 (t/'baseline.json').write_text(json.dumps({str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},indent=2),encoding='utf-8')
-for f in ['CM7/Core/Src/main.c','CM7/BSP/bsp_dcmi.c','CM7/BSP/bsp_dcmi.h','MDK-ARM/h7_mac.uvprojx']:
+for f in ['CM7/Core/Src/main.c','CM7/BSP/Camera/bsp_dcmi.c','CM7/BSP/Camera/bsp_dcmi.h','MDK-ARM/h7_mac.uvprojx']:
  dst=t/'before'/f;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,dst)
 shutil.copyfile('D:/codex_proe/h7_codex/h7_mac/CM7/Core/Src/main.c',t/'v0_reference_main.c')
 def write(f,s):Path(f).write_bytes(s.replace('\n','\r\n').encode('gbk'))
-write('CM7/BSP/bsp_dcmi.h','''#ifndef CM7_BSP_DCMI_H
+write('CM7/BSP/Camera/bsp_dcmi.h','''#ifndef CM7_BSP_DCMI_H
 #define CM7_BSP_DCMI_H
 
 #include "sys_result.h"
@@ -20,7 +20,7 @@ SysResult_t BSP_DCMI_Init(void);
 
 #endif
 ''')
-write('CM7/BSP/bsp_dcmi_hal_config.h','''#ifndef CM7_BSP_DCMI_HAL_CONFIG_H
+write('CM7/BSP/Camera/bsp_dcmi_hal_config.h','''#ifndef CM7_BSP_DCMI_HAL_CONFIG_H
 #define CM7_BSP_DCMI_HAL_CONFIG_H
 
 //由CM7编译器强制包含，避免CubeMX覆盖模块选择
@@ -30,7 +30,7 @@ write('CM7/BSP/bsp_dcmi_hal_config.h','''#ifndef CM7_BSP_DCMI_HAL_CONFIG_H
 
 #endif
 ''')
-write('CM7/BSP/bsp_dcmi.c','''#include "bsp_dcmi.h"
+write('CM7/BSP/Camera/bsp_dcmi.c','''#include "bsp_dcmi.h"
 #include "framework_init.h"
 #include "stm32h7xx_hal.h"
 #include <stdbool.h>
@@ -204,11 +204,11 @@ p=r/'MDK-ARM/h7_mac.uvprojx';s=p.read_bytes().decode('utf-8');parts=s.split('<Ta
 for i in range(1,len(parts)):
  part=parts[i]
  # header shown in mirrored CM7 BSP group, already excluded from CM4
- pattern=r'(<File>\s*<FileName>bsp_dcmi.h</FileName>.*?<FilePath>../CM7/BSP/bsp_dcmi.h</FilePath>\s*</File>)'
- block='\n            <File><FileName>bsp_dcmi_hal_config.h</FileName><FileType>5</FileType><FilePath>../CM7/BSP/bsp_dcmi_hal_config.h</FilePath></File>'
+ pattern=r'(<File>\s*<FileName>bsp_dcmi.h</FileName>.*?<FilePath>../CM7/BSP/Camera/bsp_dcmi.h</FilePath>\s*</File>)'
+ block='\n            <File><FileName>bsp_dcmi_hal_config.h</FileName><FileType>5</FileType><FilePath>../CM7/BSP/Camera/bsp_dcmi_hal_config.h</FilePath></File>'
  part,n=re.subn(pattern,lambda m:m.group(1)+block,part,flags=re.S);assert n==1
  if '<TargetName>h7_mac_CM7</TargetName>' in part:
-  part=part.replace('--preinclude ../CM7/BSP/bsp_sdram_hal_config.h','--preinclude ../CM7/BSP/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/bsp_dcmi_hal_config.h')
+  part=part.replace('--preinclude ../CM7/BSP/SDRAM/bsp_sdram_hal_config.h','--preinclude ../CM7/BSP/SDRAM/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/Camera/bsp_dcmi_hal_config.h')
   a=part.index('<GroupName>Drivers/STM32H7xx_HAL_Driver</GroupName>');b=part.index('</Files>',a)
   block='            <File><FileName>stm32h7xx_hal_dcmi.c</FileName><FileType>1</FileType><FilePath>../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dcmi.c</FilePath></File>\n'
   part=part[:b]+block+part[b:]

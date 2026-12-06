@@ -1,0 +1,46 @@
+{
+  "base": "6f8e50176be90ff1fa4c77e08c021d42ce0731e5",
+  "baseline_count": 258,
+  "candidate_count": 258,
+  "baseline_failures": [
+    {
+      "optimization": "O0",
+      "id": 143,
+      "pass": false,
+      "return": 3877,
+      "failure_line": 3877,
+      "error": null,
+      "trace": []
+    },
+    {
+      "optimization": "O2",
+      "id": 143,
+      "pass": false,
+      "return": 3877,
+      "failure_line": 3877,
+      "error": null,
+      "trace": []
+    }
+  ],
+  "candidate_failures": [
+    {
+      "optimization": "O0",
+      "id": 143,
+      "pass": false,
+      "return": 3877,
+      "failure_line": 3877,
+      "error": null,
+      "trace": []
+    },
+    {
+      "optimization": "O2",
+      "id": 143,
+      "pass": false,
+      "return": 3877,
+      "failure_line": 3877,
+      "error": null,
+      "trace": []
+    }
+  ],
+  "failure_objects_identical": true
+}

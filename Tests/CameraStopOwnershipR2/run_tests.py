@@ -8,7 +8,7 @@ sys.path.insert(0,str(ROOT/'Tests/CameraLifecycleC1'))
 import run_tests as c
 fixture=(ROOT/'Tests/CameraModuleB1/media_test.c').read_text(encoding='utf-8')
 fixture=fixture.replace('#include "behavior_test.c"','#include "'+(ROOT/'Tests/CameraModuleB1/behavior_test.c').as_posix()+'"')
-fixture=fixture.replace('#include "../../CM7/Media/Src/camera_capture.c"','#include "'+(ROOT/'CM7/Media/Src/camera_capture.c').as_posix()+'"')
+fixture=fixture.replace('#include "../../CM7/Media/Camera/camera_capture.c"','#include "'+(ROOT/'CM7/Media/Camera/camera_capture.c').as_posix()+'"')
 fixture=fixture.replace('SysResult_t BSP_DCMI_Stop(void)','SysResult_t R2_FixtureBspStop(void)')
 (OUT/'media_fixture.c').write_text(fixture,encoding='utf-8')
 original=c.run

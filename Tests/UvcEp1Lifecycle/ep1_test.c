@@ -1,6 +1,6 @@
 //使用真实Class、Platform、BSP、ST Core，仅硬件HAL沿用原有桩
 #include "../UsbCoreDecoupling/core_test.c"
-#include "../../CM7/Service/usb_uvc_class.c"
+#include "../../CM7/Service/USB/usb_uvc_class.c"
 
 //模拟器区分测试主动制造的busy事务与Class主动发送
 volatile uint32_t g_fixture_tx;

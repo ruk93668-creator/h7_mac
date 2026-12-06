@@ -3,7 +3,7 @@
  * This probe is not part of either Keil Target and is never flashed.
  */
 #include "framework_init.h"
-#include "../../CM4/Device/Src/oled_device.c"
+#include "../../CM4/Device/OLED/oled_device.c"
 
 static SysResult_t Oled_ClearImpl(OledDevice_t *oled)
 {

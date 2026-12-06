@@ -82,7 +82,7 @@ def main():
     rte = ROOT / "MDK-ARM/RTE/_h7_mac_CM7/RTE_Components.h"
     rte_before = rte.read_bytes()
     input_files = []
-    for directory in ("Platform/Ethernet", "CM7", "Common", "ThirdParty/lwip"):
+    for directory in ('CM7/Platform/Network/Driver', 'CM7/Platform/Network/LwIP', 'CM7/Platform/Network/Transport', "CM7", "Common", "ThirdParty/lwip"):
         input_files.extend(p for p in (ROOT / directory).rglob("*")
                            if p.suffix in (".c", ".h", ".s", ".sct"))
     input_files += [original, ROOT / "MDK-ARM/h7_mac_CM7_custom.sct", Path(__file__)]

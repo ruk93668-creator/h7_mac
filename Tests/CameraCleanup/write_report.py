@@ -35,7 +35,7 @@ updated = [name for name, value in protected.items() if (root / name).is_file()
            and hashlib.sha256((root / name).read_bytes()).hexdigest() != value]
 assert not missing
 assert all(name.endswith('CameraSingleFrame\\Camera\\results.md') for name in updated), updated
-concurrent = ['CM7\\Device\\Src\\ov5640_device.c']
+concurrent = ['CM7\\Device\\Camera\\ov5640_device.c']
 owned_changed = [name for name in changed if name not in concurrent]
 assert len(owned_changed) == 6 and len(deleted) == 2, (changed, deleted)
 for name in concurrent:
@@ -71,8 +71,8 @@ report = '''# 正式固件测试代码清理
 | CM7/Application/app_camera_check.c/.h | 从正式工程删除，临时统计模块仅归档在Tests。 |
 | CM7/Application/app_camera.c | 移除Check调用、Watch记录、CRC/像素统计、开机自动单帧采集和自动取帧/释放。保留唯一160×120 Y8配置、Device配置、Media初始化及Process。 |
 | CM7/Application/app_camera.h | 更新正式接口注释，不再描述单帧验收。 |
-| CM7/Device/Inc/ov5640_device.h | 接口注释去掉“彩条”，与当前输出配置一致，不改变接口。 |
-| CM7/Media/Src/camera_capture.c、Inc/camera_capture.h | 删除旧停止恢复查询接口及仅用于该接口的stop_result字段；已有停止恢复状态转换不变。 |
+| CM7/Device/Camera/ov5640_device.h | 接口注释去掉“彩条”，与当前输出配置一致，不改变接口。 |
+| CM7/Media/Camera/camera_capture.c、Inc/camera_capture.h | 删除旧停止恢复查询接口及仅用于该接口的stop_result字段；已有停止恢复状态转换不变。 |
 | MDK-ARM/h7_mac.uvprojx | 移除两个正式诊断文件的Keil登记。 |
 
 本轮清理没有修改BSP、HAL、Device配置、Framework、Scatter、双核启动或CM4源码。核对期间发现外部将正式Device的彩条开关改为COLORBAR_MODE_DISABLE；该改动原样保留，并按最新关闭彩条的160×120 Y8配置重跑当前测试。历史彩条Device仅作为Tests快照，不改回正式配置。

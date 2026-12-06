@@ -14,7 +14,7 @@ def run(args):
     if p.returncode: raise RuntimeError(commands[-1])
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
 a=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0']
-for p in ['Common/Inc','Board/Inc','CM7/Media/Inc','CM7/Device/Inc']: a+=['-I',root/p]
+for p in ['Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Board/Inc', 'CM7/Media/Camera', 'CM7/Device/Camera', 'CM7/Device/Core']: a+=['-I',root/p]
 run(a+['-c',here/'app_test.c','-o',here/'app_test.o'])
 run(['D:/32/ARM/ARMCC/Bin/armlink.exe',here/'app_test.o','--entry','App_TestRun','--scatter',here/'test.sct','--no_scanlib','-o',here/'app_test.axf'])
 with (here/'app_test.axf').open('rb') as f:

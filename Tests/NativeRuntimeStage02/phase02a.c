@@ -1,4 +1,4 @@
-#include "../../CM7/Media/Src/camera_capture.c"
+#include "../../CM7/Media/Camera/camera_capture.c"
 #include <string.h>
 static uint32_t irq_mask,notifications,last_events;
 static SysResult_t replace_result;

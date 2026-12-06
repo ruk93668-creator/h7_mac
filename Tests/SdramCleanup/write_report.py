@@ -17,8 +17,8 @@ report='''# SDRAM 正式固件诊断清理验收
 
 | 文件 | 修改 |
 |---|---|
-| CM7/BSP/bsp_sdram.c | 删除g_sdram_init_result、g_sdram_sdclk_hz及记录操作；BSP_SDRAM_Init直接返回Sdram_Init结果 |
-| CM7/BSP/bsp_sdram.h | 删除诊断全局变量声明；保留地址、窗口、时钟常量、初始化和Ready接口 |
+| CM7/BSP/SDRAM/bsp_sdram.c | 删除g_sdram_init_result、g_sdram_sdclk_hz及记录操作；BSP_SDRAM_Init直接返回Sdram_Init结果 |
+| CM7/BSP/SDRAM/bsp_sdram.h | 删除诊断全局变量声明；保留地址、窗口、时钟常量、初始化和Ready接口 |
 | 原CM7/Diagnostics/sdram_check.c/.h | 移到Tests/SdramV0/diagnostics，正式源码目录不再保留；1KB图案、备份恢复及统计变量仅在独立测试中存在 |
 | MDK-ARM/h7_mac.uvprojx | 两个Target移除CM7 Diagnostics Group；移除其Include Path |
 | MDK-ARM/h7_mac.uvoptx | 移除诊断Group和已删除的g_sdram_* Watch项；保留其他调试配置 |

@@ -15,7 +15,7 @@ def run(cmd):
     if p.returncode:raise RuntimeError(commands[-1]['output'])
 run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--vsn'])
 cc=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','-O0']
-for inc in ['Tests/CameraStreamState/stubs','CM7/Application','CM7/Application/Tasks','Common/Inc','CM7/Media/Inc','CM7/BSP','CM7/Platform','CM7/Service','CM7/Framework','Middlewares/ST/STM32_USB_Device_Library/Core/Inc']:
+for inc in ['Tests/CameraStreamState/stubs', 'CM7/Application', 'CM7/Application/Tasks', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'CM7/Media/Camera', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB', 'CM7/Framework', 'Middlewares/ST/STM32_USB_Device_Library/Core/Inc']:
     cc+=['-I',ROOT/inc]
 obj=HERE/(args.name+'.o');axf=HERE/(args.name+'.axf')
 run(cc+['-c',HERE/(args.name+'.c'),'-o',obj])

@@ -1,6 +1,6 @@
 """Shared source lists for the isolated E4 Keil and host builds."""
 
-PORT = ['Platform/Ethernet/eth_execution.c', 'Platform/Ethernet/eth_netif.c', 'Platform/Ethernet/eth_network.c']
+PORT = ['CM7/Platform/Network/LwIP/eth_execution.c', 'CM7/Platform/Network/LwIP/eth_netif.c', 'CM7/Platform/Network/LwIP/eth_network.c']
 LWIP = ['ThirdParty/lwip/src/' + name for name in (
     'core/def.c', 'core/init.c', 'core/inet_chksum.c', 'core/ip.c',
     'core/mem.c', 'core/memp.c', 'core/netif.c', 'core/pbuf.c', 'core/raw.c',
@@ -11,11 +11,11 @@ LWIP = ['ThirdParty/lwip/src/' + name for name in (
 LWIP_DHCP = ['ThirdParty/lwip/src/' + name for name in
              ('core/udp.c', 'core/ipv4/dhcp.c', 'core/ipv4/acd.c')]
 LWIP_TCP = ['ThirdParty/lwip/src/core/' + name + '.c' for name in ('tcp', 'tcp_in', 'tcp_out')]
-TRANSPORT = ['Platform/Ethernet/' + name + '.c' for name in ('eth_udp', 'eth_tcp', 'eth_transport')]
-UDP_VIDEO = ['Platform/Ethernet/eth_udp_tx.c', 'CM7/Service/Ethernet/eth_udp_video.c']
+TRANSPORT = ['CM7/Platform/Network/Transport/eth_udp.c', 'CM7/Platform/Network/Transport/eth_tcp.c', 'CM7/Platform/Network/Transport/eth_transport.c']
+UDP_VIDEO = ['CM7/Platform/Network/Transport/eth_udp_tx.c', 'CM7/Service/Network/eth_udp_video.c']
 BENCH = ['Tests/Ethernet/e5_protocol.c', 'Tests/Ethernet/e5_bench.c']
 BOARD = ['Tests/Ethernet/eth_test_board.c']
-CLOCK = ['Platform/Ethernet/eth_lwip_time.c', 'CM7/Platform/platform_time.c']
-SERVICE = ['CM7/Service/Ethernet/eth_http.c', 'CM7/Service/Ethernet/eth_mjpeg.c', 'CM7/Service/Ethernet/eth_jpeg_copy.c']
+CLOCK = ['CM7/Platform/Network/LwIP/eth_lwip_time.c', 'CM7/Platform/Time/platform_time.c']
+SERVICE = ['CM7/Service/Network/eth_http.c', 'CM7/Service/Network/eth_mjpeg.c', 'CM7/Service/Network/eth_jpeg_copy.c']
 HTTP = SERVICE + [
         'Tests/Ethernet/e6_jpeg_fixtures/e6_jpeg_fixtures.c']

@@ -19,7 +19,7 @@ static void Test_SetPrimask(uint32_t value);
 #define __get_IPSR Test_Ipsr
 #define __disable_irq Test_DisableIrq
 #define __set_PRIMASK Test_SetPrimask
-#include "../../CM7/BSP/bsp_dcmi.c"
+#include "../../CM7/BSP/Camera/bsp_dcmi.c"
 #undef HAL_DMA_Init
 #undef HAL_DCMI_Init
 #undef HAL_DMA_DeInit

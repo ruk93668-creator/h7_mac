@@ -15,7 +15,7 @@ report = r'''# CM7 DCMI BSP 采集接口验收
 
 ## 修改范围
 
-- 正式源码仅修改 `CM7/BSP/bsp_dcmi.c`、`bsp_dcmi.h`。
+- 正式源码仅修改 `CM7/BSP/Camera/bsp_dcmi.c`、`bsp_dcmi.h`。
 - 345 个基线文件哈希核对：只有上述两文件变化。HAL、CM4、Framework、主函数、SDRAM、摄像头、Scatter 和 Keil 工程配置未修改。
 - 测试代码、桩和报告全部位于 Tests；没有自动采集或 Media 状态机。
 

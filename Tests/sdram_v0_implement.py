@@ -8,7 +8,7 @@ for f in ['CM7/Core/Src/main.c','CM7/Core/Inc/stm32h7xx_hal_conf.h','MDK-ARM/h7_
 shutil.copyfile('D:/codex_proe/h7_codex/h7_mac/CM7/Core/Src/sdram_test.c',t/'v0_reference.c')
 def write(f,s):
  p=Path(f);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(s.replace('\n','\r\n').encode('gbk'))
-write('CM7/BSP/bsp_sdram.h','''#ifndef CM7_BSP_SDRAM_H
+write('CM7/BSP/SDRAM/bsp_sdram.h','''#ifndef CM7_BSP_SDRAM_H
 #define CM7_BSP_SDRAM_H
 
 #include "sys_result.h"
@@ -28,7 +28,7 @@ bool BSP_SDRAM_IsReady(void);
 
 #endif
 ''')
-write('CM7/BSP/bsp_sdram.c','''#include "bsp_sdram.h"
+write('CM7/BSP/SDRAM/bsp_sdram.c','''#include "bsp_sdram.h"
 #include "framework_init.h"
 #include "stm32h7xx_hal.h"
 
@@ -400,7 +400,7 @@ static void MPU_ConfigSdram(void)
 assert s.count(mark)==1;s=s.replace(mark,mark+helper)
 s=s.replace('/* USER CODE BEGIN SysInit */\n','/* USER CODE BEGIN SysInit */\n\tMPU_ConfigSdram();\n');write(p,s)
 # Enable HAL SDRAM in a standalone build config so CubeMX regeneration cannot remove it.
-write('CM7/BSP/bsp_sdram_hal_config.h','''#ifndef CM7_BSP_SDRAM_HAL_CONFIG_H
+write('CM7/BSP/SDRAM/bsp_sdram_hal_config.h','''#ifndef CM7_BSP_SDRAM_HAL_CONFIG_H
 #define CM7_BSP_SDRAM_HAL_CONFIG_H
 
 //由CM7编译器强制包含，避免CubeMX覆盖模块选择
@@ -421,7 +421,7 @@ for target in root.findall('Targets/Target'):
 block=''
 for f in ['bsp_sdram.c','bsp_sdram.h','bsp_sdram_hal_config.h']:
  block+='\n            <File>\n              <FileName>'+f+'</FileName>\n              <FileType>'+('1' if f.endswith('.c') else '5')+'</FileType>\n              <FilePath>../CM7/BSP/'+f+'</FilePath>\n            </File>'
-pattern=r'(<File>\s*<FileName>bsp_dcmi.h</FileName>.*?<FilePath>../CM7/BSP/bsp_dcmi.h</FilePath>\s*</File>)'
+pattern=r'(<File>\s*<FileName>bsp_dcmi.h</FileName>.*?<FilePath>../CM7/BSP/Camera/bsp_dcmi.h</FilePath>\s*</File>)'
 s,n=re.subn(pattern,lambda m:m.group(1)+block,s,flags=re.S);assert n==2
 # Add separate diagnostics group to each target, excluded on CM4.
 parts=s.split('<Target>')
@@ -438,7 +438,7 @@ for i in range(1,len(parts)):
   part=part.replace('..\\CM7\\Device\\Components\\OV5640</IncludePath>','..\\CM7\\Device\\Components\\OV5640;..\\CM7\\Diagnostics</IncludePath>')
   # Only Cads VariousControls, not linker/assembler settings.
   a=part.index('<Cads>');b=part.index('</Cads>',a);seg=part[a:b]
-  seg=seg.replace('<MiscControls>','<MiscControls>--preinclude ../CM7/BSP/bsp_sdram_hal_config.h ',1) if '<MiscControls>' in seg else seg.replace('<VariousControls>','<VariousControls>\n<MiscControls>--preinclude ../CM7/BSP/bsp_sdram_hal_config.h</MiscControls>',1)
+  seg=seg.replace('<MiscControls>','<MiscControls>--preinclude ../CM7/BSP/SDRAM/bsp_sdram_hal_config.h ',1) if '<MiscControls>' in seg else seg.replace('<VariousControls>','<VariousControls>\n<MiscControls>--preinclude ../CM7/BSP/SDRAM/bsp_sdram_hal_config.h</MiscControls>',1)
   # Add HAL SDRAM/FMC sources only to active CM7 HAL group.
   a_hal=part.index('<GroupName>Drivers/STM32H7xx_HAL_Driver</GroupName>');b_hal=part.index('</Files>',a_hal)
   extra=''

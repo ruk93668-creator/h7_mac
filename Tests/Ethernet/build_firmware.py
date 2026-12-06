@@ -26,22 +26,67 @@ entry='e7' if e7 else name if tcp else 'e4'
 bench_sources=PORT+CLOCK+['Tests/Ethernet/'+entry+'_main.c']
 if tcp:
     bench_sources+=TRANSPORT+BOARD+(HTTP if e6 else SERVICE if e7 else BENCH)
-camera_bsp = 'Tests/Ethernet/board_v1' if e7_v1 else 'CM7/BSP'
-camera_sources = [f'{camera_bsp}/bsp_camera.c','CM7/BSP/bsp_dcmi.c','CM7/BSP/bsp_sdram.c',
-                  'CM7/Device/Src/device.c','CM7/Device/Src/ov5640_device.c',
+camera_bsp = 'Tests/Ethernet/board_v1' if e7_v1 else 'CM7/BSP/Camera'
+camera_sources = [f'{camera_bsp}/bsp_camera.c','CM7/BSP/Camera/bsp_dcmi.c','CM7/BSP/SDRAM/bsp_sdram.c',
+                  'CM7/Device/Core/device.c','CM7/Device/Camera/ov5640_device.c',
                   'CM7/Device/Components/OV5640/ov5640.c','CM7/Device/Components/OV5640/ov5640_reg.c',
-                  'CM7/Media/Src/camera_capture.c','CM7/Media/Src/camera_mjpeg_fifo.c']
+                  'CM7/Media/Camera/camera_capture.c','CM7/Media/Camera/camera_mjpeg_fifo.c']
 if e7:
     bench_sources += camera_sources + ['Tests/Ethernet/e7_camera_provider.c']
 git=['git','-c','safe.directory='+ROOT.as_posix()]
 project_bytes=subprocess.check_output(git+['show','b282c7c:MDK-ARM/h7_mac.uvprojx'],cwd=ROOT) if baseline else (ROOT/'MDK-ARM/h7_mac.uvprojx').read_bytes()
+# Physical module groups retain the original per-target build-selection roles.
+# This table changes only isolated target selection, not product compile settings.
+MODULE_GROUP_ROLES = {'Application V3 / Services / Camera': 'Application V3 / Services',
+ 'Application V3 / Services / Network': 'Application V3 / Services',
+ 'Application V3 / Services / Storage': 'Application V3 / Services',
+ 'Application V3 / Services / USB': 'Application V3 / Services',
+ 'CM4 / Device / Core': 'CM4\\Device',
+ 'CM4 / Device / OLED': 'CM4\\Device',
+ 'CM4 / Platform / IPC': 'CM4\\Platform',
+ 'CM4 / Platform / Time': 'CM4\\Platform',
+ 'CM4 / Service / IPC': 'CM4\\Service',
+ 'CM7 / BSP / Camera': 'CM7\\BSP',
+ 'CM7 / BSP / SDMMC': 'CM7\\BSP',
+ 'CM7 / BSP / SDRAM': 'CM7\\BSP',
+ 'CM7 / BSP / USB': 'CM7\\BSP',
+ 'CM7 / Device / Camera': 'CM7\\Device',
+ 'CM7 / Device / Components / OV5640': 'CM7\\Device',
+ 'CM7 / Device / Core': 'CM7\\Device',
+ 'CM7 / Media / Camera': 'CM7\\Media',
+ 'CM7 / Media / JPEG': 'CM7\\Service',
+ 'CM7 / Platform / IPC': 'CM7\\Platform',
+ 'CM7 / Platform / Network / Driver': 'Ethernet independent driver',
+ 'CM7 / Platform / Network / LwIP': 'Ethernet lwIP port',
+ 'CM7 / Platform / Network / Transport': 'Ethernet lwIP port',
+ 'CM7 / Platform / RTOS': 'CM7 FreeRTOS P0',
+ 'CM7 / Platform / Storage': 'CM7\\Platform',
+ 'CM7 / Platform / Sync': 'CM7\\Platform',
+ 'CM7 / Platform / Time [CM7 FreeRTOS P0]': 'CM7 FreeRTOS P0',
+ 'CM7 / Platform / Time [CM7\\Platform]': 'CM7\\Platform',
+ 'CM7 / Platform / USB': 'CM7\\Platform',
+ 'CM7 / Service / IPC': 'CM7\\Service',
+ 'CM7 / Service / Network': 'Ethernet Service',
+ 'CM7 / Service / Storage': 'CM7\\Service',
+ 'CM7 / Service / USB': 'CM7\\Service',
+ 'Common / Framework': 'Common',
+ 'Common / IPC': 'Common',
+ 'Common / Media': 'Common',
+ 'Common / Runtime': 'CM7 Native Runtime',
+ 'Common [Common]': 'Common',
+ 'Common [Drivers/CMSIS]': 'Drivers/CMSIS'}
+
+def original_group_name(group):
+    name = group.findtext('GroupName')
+    return MODULE_GROUP_ROLES.get(name, name)
+
 root=ET.fromstring(project_bytes);targets=root.find('Targets')
 base=next(t for t in targets if t.findtext('TargetName')=='h7_mac_CM7')
 for t in list(targets): targets.remove(t)
 t=copy.deepcopy(base);targets.append(t)
 # 独立目标有自己的协议配置和钩子
 for group in list(t.find('Groups')):
-    if group.findtext('GroupName') in {'Ethernet lwIP port', 'Ethernet Service', 'Ethernet lwIP 2.2.1'}:
+    if original_group_name(group) in {'Ethernet lwIP port', 'Ethernet Service', 'Ethernet lwIP 2.2.1'}:
         t.find('Groups').remove(group)
 define=t.find('./TargetOption/TargetArmAds/Cads/VariousControls/Define')
 define.text=','.join(value for value in (define.text or '').split(',')
@@ -86,7 +131,7 @@ if smoke or e35:
     keep={'Application/MDK-ARM','Drivers/STM32H7xx_HAL_Driver','Drivers/CMSIS',
           '::CMSIS','Ethernet independent driver','Ethernet RX verification only'}
     for group in list(groups):
-        if group.findtext('GroupName') not in keep:
+        if original_group_name(group) not in keep:
             groups.remove(group)
     # Remove link retention for services which are deliberately absent.
     t.find('.//LDads/Misc').text='--keep=*(.ethernet_dma)'
@@ -118,9 +163,9 @@ if e4:
     keep={'Application/MDK-ARM','Drivers/STM32H7xx_HAL_Driver','Drivers/CMSIS',
           '::CMSIS','Ethernet independent driver'}
     for group in list(groups):
-        if group.findtext('GroupName') not in keep:
+        if original_group_name(group) not in keep:
             groups.remove(group)
-        elif group.findtext('GroupName')=='Drivers/STM32H7xx_HAL_Driver':
+        elif original_group_name(group)=='Drivers/STM32H7xx_HAL_Driver':
             hal={'hal','hal_cortex','hal_pwr','hal_pwr_ex','hal_rcc','hal_rcc_ex',
                  'hal_flash','hal_flash_ex','hal_gpio'}
             allowed={'stm32h7xx_'+stem+'.c' for stem in hal}
@@ -136,16 +181,14 @@ if e4:
                     files.remove(file)
     controls=t.find('./TargetOption/TargetArmAds/Cads/VariousControls')
     controls.find('IncludePath').text=';'.join((
-        '../Platform/Ethernet','../ThirdParty/lwip/src/include','../CM7/Core/Inc',
-        '../CM7/Platform','../CM7/Service/Ethernet',
+        '../CM7/Platform/Network/Driver', '../CM7/Platform/Network/LwIP', '../CM7/Platform/Network/Transport','../ThirdParty/lwip/src/include','../CM7/Core/Inc',
+        '../CM7/Platform/IPC', '../CM7/Platform/RTOS', '../CM7/Platform/Storage', '../CM7/Platform/Sync', '../CM7/Platform/Time', '../CM7/Platform/USB','../CM7/Service/Network',
         '../Drivers/STM32H7xx_HAL_Driver/Inc','../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy',
         '../Drivers/CMSIS/Device/ST/STM32H7xx/Include','../Drivers/CMSIS/Include'))
     controls.find('MiscControls').text=''
     if e7:
-        controls.find('IncludePath').text+=';'+';'.join('../'+p for p in (
-            'CM7/BSP','CM7/Device/Inc','CM7/Device/Components/OV5640','CM7/Framework',
-            'CM7/Media/Inc','CM7/Platform','Common/Inc','Board/Inc'))
-        controls.find('MiscControls').text='--preinclude ../CM7/BSP/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/bsp_dcmi_hal_config.h'
+        controls.find('IncludePath').text+=';'+';'.join('../'+p for p in ('CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Device/Camera', 'CM7/Device/Core', 'CM7/Device/Components/OV5640', 'CM7/Framework', 'CM7/Media/Camera', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Board/Inc',))
+        controls.find('MiscControls').text='--preinclude ../CM7/BSP/SDRAM/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/Camera/bsp_dcmi_hal_config.h'
     if e7_v1:
         # Device-layer includes must resolve the same V1 header as its BSP source.
         include=controls.find('IncludePath')
@@ -190,16 +233,16 @@ if '--prepare-only' in sys.argv: print(project);sys.exit(0)
 log=OUT/(name+'_build.log')
 cmd=['D:/32/UV4/UV4.exe','-j0','-r',str(project),'-t','h7_mac_CM7','-o',str(log)]
 si=subprocess.STARTUPINFO();si.dwFlags|=subprocess.STARTF_USESHOWWINDOW;si.wShowWindow=0
-inputs=list((ROOT/'Platform/Ethernet').glob('*.[ch]'))+list((ROOT/'Tests/Ethernet').glob('*.[ch]'))+[ROOT/'CM7/Core/Src/main.c',ROOT/'Tests/Ethernet/test_main.c',ROOT/'MDK-ARM/h7_mac.uvprojx',ROOT/'MDK-ARM/h7_mac_CM7_custom.sct']
+inputs=list((ROOT/'CM7/Platform/Network').rglob('*.[ch]'))+list((ROOT/'Tests/Ethernet').glob('*.[ch]'))+[ROOT/'CM7/Core/Src/main.c',ROOT/'Tests/Ethernet/test_main.c',ROOT/'MDK-ARM/h7_mac.uvprojx',ROOT/'MDK-ARM/h7_mac_CM7_custom.sct']
 inputs += list((ROOT/'Tests/Ethernet').glob('*.py'))
 if e4:
     inputs += [scatter]
-    inputs += list((ROOT/'Platform/Ethernet/arch').glob('*.h'))
+    inputs += list((ROOT/'CM7/Platform/Network/LwIP/arch').glob('*.h'))
     inputs += list((ROOT/'ThirdParty/lwip/src/include').rglob('*.h'))
     inputs += [ROOT/path for path in lwip_sources + CLOCK]
     inputs += [ROOT/path for path in SERVICE] if e6 or e7 else []
     if e6 or e7:
-        inputs += list((ROOT/'CM7/Service/Ethernet').glob('*.h'))
+        inputs += list((ROOT/'CM7/Service/Network').glob('*.h'))
 if e6:
     inputs += sorted((ROOT/'Tests/Ethernet/e6_jpeg_fixtures').glob('*'))
 if e7:

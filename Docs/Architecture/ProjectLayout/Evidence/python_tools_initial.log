@@ -1,0 +1,68 @@
+test_golden_layout (test_e35_peer.ProtocolTests.test_golden_layout) ... ok
+test_lengths_and_corruption (test_e35_peer.ProtocolTests.test_lengths_and_corruption) ... ok
+test_real_c_vectors (test_e35_peer.ProtocolTests.test_real_c_vectors) ... ERROR
+test_full_sequence (test_e42_lease_peer.LeasePeerTest.test_full_sequence) ... ok
+test_untrusted_frames_do_not_select_or_start_lease (test_e42_lease_peer.LeasePeerTest.test_untrusted_frames_do_not_select_or_start_lease) ... ok
+test_repeated_renewals_keep_advertised_timers (test_e5_lease_peer.TestContinuousLease.test_repeated_renewals_keep_advertised_timers) ... ok
+test_concurrent_loopback_tool (test_e5_peer.TestProtocol.test_concurrent_loopback_tool) ... E5_PEER_READY
+E5_TRAFFIC_STARTED
+E5_DRAINING
+ok
+test_fragmentation_and_coalescence (test_e5_peer.TestProtocol.test_fragmentation_and_coalescence) ... ok
+test_sequence_and_accounting (test_e5_peer.TestProtocol.test_sequence_and_accounting) ... ok
+test_wait_for_both_tcp_roles_and_drain (test_e5_peer.TestProtocol.test_wait_for_both_tcp_roles_and_drain) ... E5_PEER_READY
+E5_TRAFFIC_STARTED
+E5_DRAINING
+ok
+test_fixtures_and_multiple_parts (test_e6_peer.TestE6Peer.test_fixtures_and_multiple_parts) ... ok
+test_real_socket_client_fin_reset_reconnect (test_e6_peer.TestE6Peer.test_real_socket_client_fin_reset_reconnect) ... ok
+test_rejects_invalid_part (test_e6_peer.TestE6Peer.test_rejects_invalid_part) ... ok
+test_mdio_clock (unittest.loader._FailedTest.test_mdio_clock) ... ERROR
+
+======================================================================
+ERROR: test_real_c_vectors (test_e35_peer.ProtocolTests.test_real_c_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\ModuleLayout_20261206_01\worktree\Tests\Ethernet\test_e35_peer.py", line 10, in test_real_c_vectors
+    lines = subprocess.check_output([str(executable), '--vectors'], text=True).splitlines()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] 系统找不到指定的文件。
+
+======================================================================
+ERROR: test_mdio_clock (unittest.loader._FailedTest.test_mdio_clock)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mdio_clock
+Traceback (most recent call last):
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\unittest\loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\unittest\loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "D:\32\STM32H7\h7_mac_wk\output\ModuleLayout_20261206_01\worktree\Tests\Ethernet\test_mdio_clock.py", line 11, in <module>
+    subprocess.run([str(exe), 'clock', str(frequency), str(divider)], check=True)
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] 系统找不到指定的文件。
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 11.977s
+
+FAILED (errors=2)

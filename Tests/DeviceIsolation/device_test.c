@@ -10,9 +10,9 @@ int strcmp(const char *a, const char *b)
 }
 
 #ifdef TEST_CM4
-#include "../../CM4/Device/Src/device.c"
+#include "../../CM4/Device/Core/device.c"
 #else
-#include "../../CM7/Device/Src/device.c"
+#include "../../CM7/Device/Core/device.c"
 #endif
 
 static SysResult_t init_result = SYS_OK;

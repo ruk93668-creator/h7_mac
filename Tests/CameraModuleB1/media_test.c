@@ -1,7 +1,7 @@
 //执行真实CameraTask、App_Camera和Media停止路径，BSP与JPEG FIFO使用边界桩
 #define B1_REAL_MEDIA
 #include "behavior_test.c"
-#include "../../CM7/Media/Src/camera_capture.c"
+#include "../../CM7/Media/Camera/camera_capture.c"
 
 //保存BSP完成回调和可控错误，禁止访问真实DCMI
 static BspDcmiFrameCallback_t complete;

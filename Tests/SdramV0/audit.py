@@ -21,4 +21,4 @@ for target in root.findall('Targets/Target'):
   if name=='h7_mac_CM4' and group.findtext('GroupName') in ['CM7\\Diagnostics','CM7\\BSP']:
    assert group.findtext('GroupOption/CommonProperty/IncludeInBuild')=='0'
 print('Main generated/dual boot code unchanged: PASS; mirrored CM7 groups excluded from CM4: PASS')
-(t/'audit.json').write_text(json.dumps({'changed_existing_files':changed,'main_changes_inside_user_sections':True,'dual_boot_unchanged':True,'targets':targets,'new_files':['CM7/BSP/bsp_sdram.c','CM7/BSP/bsp_sdram.h','CM7/BSP/bsp_sdram_hal_config.h','CM7/Diagnostics/sdram_check.c','CM7/Diagnostics/sdram_check.h']},ensure_ascii=False,indent=2),encoding='utf-8')
+(t/'audit.json').write_text(json.dumps({'changed_existing_files':changed,'main_changes_inside_user_sections':True,'dual_boot_unchanged':True,'targets':targets,'new_files':['CM7/BSP/SDRAM/bsp_sdram.c','CM7/BSP/SDRAM/bsp_sdram.h','CM7/BSP/SDRAM/bsp_sdram_hal_config.h','CM7/Diagnostics/sdram_check.c','CM7/Diagnostics/sdram_check.h']},ensure_ascii=False,indent=2),encoding='utf-8')

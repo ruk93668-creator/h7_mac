@@ -32,7 +32,7 @@ NAMES = [
     "Start不能覆盖活动状态", "损坏偏移保护", "损坏待确认长度保护",
 ]
 assert len(NAMES) == 62
-SOURCES = [ROOT / "CM7/Service/usb_uvc_payload.c", ROOT / "CM7/Service/usb_uvc_payload.h"]
+SOURCES = [ROOT / "CM7/Service/USB/usb_uvc_payload.c", ROOT / "CM7/Service/USB/usb_uvc_payload.h"]
 before = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in SOURCES}
 commands = []
 
@@ -52,7 +52,7 @@ for optimization in ["-O0", "-O2"]:
     for source in [HERE / "payload_test.c", SOURCES[0]]:
         obj = HERE / (source.stem + optimization + ".o")
         run([ARM / "armcc.exe", "--cpu", "Cortex-M7", "--c99", optimization,
-             "-I", ROOT / "CM7/Service", "-I", ROOT / "Common/Inc", "-c", source, "-o", obj])
+             "-I", ROOT / 'CM7/Media/JPEG', "-I", ROOT / 'CM7/Service/IPC', "-I", ROOT / 'CM7/Service/Storage', "-I", ROOT / 'CM7/Service/USB', "-I", ROOT / 'Common/Framework/Inc', "-I", ROOT / 'Common/IPC/Inc', "-I", ROOT / 'Common/Framework/Inc', "-I", ROOT / 'Common/IPC/Inc', "-I", ROOT / 'Common/Framework/Inc', "-I", ROOT / 'Common/IPC/Inc', "-I", ROOT / 'Common/Inc', "-I", ROOT / 'Common/Media/Inc', "-I", ROOT / 'Common/Runtime/Inc', "-I", ROOT / 'Common/Media/Inc', "-I", ROOT / 'Common/Runtime/Inc', "-I", ROOT / 'Common/Media/Inc', "-I", ROOT / 'Common/Runtime/Inc', "-c", source, "-o", obj])
         objects.append(obj)
     axf = HERE / ("payload" + optimization + ".axf")
     run([ARM / "armlink.exe", *objects, "--entry", "Payload_TestRun", "--scatter",

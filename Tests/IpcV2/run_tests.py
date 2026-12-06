@@ -24,10 +24,10 @@ for role in ['CM7','CM4']:
  for optimization in ['O0','O2']:
   folder=OUT/(role+'_'+optimization);folder.mkdir(exist_ok=True)
   flags=[cc,'--cpu','Cortex-M7' if role=='CM7' else 'Cortex-M4','--c99','-'+optimization,'-DCORE_'+role,'-DIPC_CORE_TEST']
-  for inc in ['Tests/IpcV2/stubs','Common/Inc',role+'/Platform',role+'/Service']:
+  for inc in ['Tests/IpcV2/stubs', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc',role+'/Platform/IPC', role+'/Platform/Time',role+'/Service/IPC']:
    flags+=['-I',ROOT/inc]
   objects=[]
-  for src in ['Tests/IpcV2/protocol_test.c','Common/Src/ipc_core.c','Common/Src/ipc_shared.c','Common/Src/ipc_runtime.c','Common/Src/ipc_application.c']:
+  for src in ['Tests/IpcV2/protocol_test.c','Common/IPC/Src/ipc_core.c','Common/IPC/Src/ipc_shared.c','Common/IPC/Src/ipc_runtime.c','Common/IPC/Src/ipc_application.c']:
    obj=folder/(Path(src).stem+'.o');run(flags+['-c',ROOT/src,'-o',obj]);objects.append(obj)
   axf=folder/'ipc_test.axf'
   run([link,*objects,'--entry','Ipc_TestRun','--scatter',HERE/'test.sct','--no_scanlib','--map','--list',folder/'ipc_test.map','-o',axf])

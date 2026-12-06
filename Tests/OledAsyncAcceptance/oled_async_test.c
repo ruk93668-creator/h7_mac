@@ -1,5 +1,5 @@
 /* Directly compile current production OLED logic; only BSP is mocked. */
-#include "../../CM4/Device/Src/oled_device.c"
+#include "../../CM4/Device/OLED/oled_device.c"
 
 typedef struct { uint32_t before[4]; OledDevice_t oled; uint32_t after[4]; } Guarded;
 Guarded g_guarded;

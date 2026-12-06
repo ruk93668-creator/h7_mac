@@ -21,7 +21,7 @@ static void Test_SetPrimask(uint32_t value);
 #define __set_PRIMASK Test_SetPrimask
 static HAL_StatusTypeDef Test_ChangeMemory(DMA_HandleTypeDef *h,uint32_t address,HAL_DMA_MemoryTypeDef memory);
 #define HAL_DMAEx_ChangeMemory Test_ChangeMemory
-#include "../../CM7/BSP/bsp_dcmi.c"
+#include "../../CM7/BSP/Camera/bsp_dcmi.c"
 #undef HAL_DMAEx_ChangeMemory
 #undef HAL_DMA_Init
 #undef HAL_DCMI_Init

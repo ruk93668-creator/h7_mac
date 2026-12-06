@@ -1,0 +1,1269 @@
+{
+  "status": "PASS",
+  "C_H": [
+    {
+      "old": "CM4/Device/Inc/oled_device.h",
+      "new": "CM4/Device/OLED/oled_device.h",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "CM7/BSP/bsp_sdmmc.c",
+      "new": "CM7/BSP/SDMMC/bsp_sdmmc.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "CM7/Device/Inc/ov5640_device.h",
+      "new": "CM7/Device/Camera/ov5640_device.h",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "CM7/Platform/usb_device.c",
+      "new": "CM7/Platform/USB/usb_device.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Platform/Ethernet/eth_netif.h",
+      "new": "CM7/Platform/Network/LwIP/eth_netif.h",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Platform/Ethernet/eth_tcp.c",
+      "new": "CM7/Platform/Network/Transport/eth_tcp.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Platform/Ethernet/eth_transport.c",
+      "new": "CM7/Platform/Network/Transport/eth_transport.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Platform/Ethernet/eth_transport.h",
+      "new": "CM7/Platform/Network/Transport/eth_transport.h",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Platform/Ethernet/eth_udp.c",
+      "new": "CM7/Platform/Network/Transport/eth_udp.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Platform/Ethernet/eth_udp_tx.c",
+      "new": "CM7/Platform/Network/Transport/eth_udp_tx.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/ApplicationV3/MediaLease/media_lease_test.c",
+      "new": "Tests/ApplicationV3/MediaLease/media_lease_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/BspMediaContinuous/joint_test.c",
+      "new": "Tests/BspMediaContinuous/joint_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraCleanup/Camera/camera_test.c",
+      "new": "Tests/CameraCleanup/Camera/camera_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraConfig/Camera/camera_test.c",
+      "new": "Tests/CameraConfig/Camera/camera_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraContextRefactor/context_test.c",
+      "new": "Tests/CameraContextRefactor/context_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraFormats/Camera/camera_test.c",
+      "new": "Tests/CameraFormats/Camera/camera_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraFunctionLayout/Camera/camera_test.c",
+      "new": "Tests/CameraFunctionLayout/Camera/camera_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraFunctionLayout/Sdram/production_test.c",
+      "new": "Tests/CameraFunctionLayout/Sdram/production_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraModuleB1/integration_test.c",
+      "new": "Tests/CameraModuleB1/integration_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraModuleB1/media_test.c",
+      "new": "Tests/CameraModuleB1/media_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraPowerV1/power_test.c",
+      "new": "Tests/CameraPowerV1/power_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraSingleFrame/Camera/camera_test.c",
+      "new": "Tests/CameraSingleFrame/Camera/camera_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/CameraStreamState/stream_test.c",
+      "new": "Tests/CameraStreamState/stream_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DcmiCapture/Init/dcmi_test.c",
+      "new": "Tests/DcmiCapture/Init/dcmi_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DcmiCapture/dcmi_test.c",
+      "new": "Tests/DcmiCapture/dcmi_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DcmiContinuousPrecheck/dcmi_test.c",
+      "new": "Tests/DcmiContinuousPrecheck/dcmi_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DcmiFramePair/dcmi_test.c",
+      "new": "Tests/DcmiFramePair/dcmi_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DcmiInit/Sdram/production_test.c",
+      "new": "Tests/DcmiInit/Sdram/production_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DcmiInit/dcmi_test.c",
+      "new": "Tests/DcmiInit/dcmi_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DcmiReplaceTarget/dcmi_test.c",
+      "new": "Tests/DcmiReplaceTarget/dcmi_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DcmiStopCommit/dcmi_test.c",
+      "new": "Tests/DcmiStopCommit/dcmi_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DeviceAutoIsolation/auto_test.c",
+      "new": "Tests/DeviceAutoIsolation/auto_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DeviceBusyAcceptance/busy_test.c",
+      "new": "Tests/DeviceBusyAcceptance/busy_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DeviceExportIsolation/export_probe.c",
+      "new": "Tests/DeviceExportIsolation/export_probe.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/DeviceIsolation/device_test.c",
+      "new": "Tests/DeviceIsolation/device_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/FreeRtosP0/kernel_test.c",
+      "new": "Tests/FreeRtosP0/kernel_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/IpcRuntime/runtime_test.c",
+      "new": "Tests/IpcRuntime/runtime_test.c",
+      "non_include_bytes_equal": false,
+      "code_without_includes_or_comments_equal": true,
+      "difference_scope": "Historical source-location comment updated to moved path"
+    },
+    {
+      "old": "Tests/IpcRuntime/task_test.c",
+      "new": "Tests/IpcRuntime/task_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/IpcV2/protocol_test.c",
+      "new": "Tests/IpcV2/protocol_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/MjpegSdramFifo/fifo_test.c",
+      "new": "Tests/MjpegSdramFifo/fifo_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/NativeRuntimeStage01/native_test.c",
+      "new": "Tests/NativeRuntimeStage01/native_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/NativeRuntimeStage01/usb_control_test.c",
+      "new": "Tests/NativeRuntimeStage01/usb_control_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/NativeRuntimeStage02/phase02a.c",
+      "new": "Tests/NativeRuntimeStage02/phase02a.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/NativeRuntimeStage02/phase02d.c",
+      "new": "Tests/NativeRuntimeStage02/phase02d.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/OledAppModuleAcceptance/app_test.c",
+      "new": "Tests/OledAppModuleAcceptance/app_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/OledAsyncAcceptance/oled_async_test.c",
+      "new": "Tests/OledAsyncAcceptance/oled_async_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/OledMonitor/monitor_test.c",
+      "new": "Tests/OledMonitor/monitor_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/Ov5640Cleanup/cleanup_test.c",
+      "new": "Tests/Ov5640Cleanup/cleanup_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/Ov5640Lifecycle/lifecycle_test.c",
+      "new": "Tests/Ov5640Lifecycle/lifecycle_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/Ov5640Migration/cm4_app_test.c",
+      "new": "Tests/Ov5640Migration/cm4_app_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/Ov5640Migration/probe_test.c",
+      "new": "Tests/Ov5640Migration/probe_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/Ov5640ProductionCleanup/camera_test.c",
+      "new": "Tests/Ov5640ProductionCleanup/camera_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/Ov5640Y8/camera_test.c",
+      "new": "Tests/Ov5640Y8/camera_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/ResultMigration/result_test.c",
+      "new": "Tests/ResultMigration/result_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/SdramCleanup/production_test.c",
+      "new": "Tests/SdramCleanup/production_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/SdramCleanup/sdram_test.c",
+      "new": "Tests/SdramCleanup/sdram_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/SdramRange/layout_probe.c",
+      "new": "Tests/SdramRange/layout_probe.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/SdramV0/Camera/camera_test.c",
+      "new": "Tests/SdramV0/Camera/camera_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/SdramV0/sdram_test.c",
+      "new": "Tests/SdramV0/sdram_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/StorageModuleB3/behavior_test.c",
+      "new": "Tests/StorageModuleB3/behavior_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/UsbCoreDecoupling/core_test.c",
+      "new": "Tests/UsbCoreDecoupling/core_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/UsbCoreDecoupling/legacy_test.c",
+      "new": "Tests/UsbCoreDecoupling/legacy_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/UsbDeviceStage1/usb_test.c",
+      "new": "Tests/UsbDeviceStage1/usb_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/UsbModeManager/mode_test.c",
+      "new": "Tests/UsbModeManager/mode_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/UsbUvcDescriptors/string_control_test.c",
+      "new": "Tests/UsbUvcDescriptors/string_control_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/UvcEp1Lifecycle/ep1_test.c",
+      "new": "Tests/UvcEp1Lifecycle/ep1_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/UvcLifecycle/lifecycle_test.c",
+      "new": "Tests/UvcLifecycle/lifecycle_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/UvcProbeCommit/cancellation_test.c",
+      "new": "Tests/UvcProbeCommit/cancellation_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/UvcProbeCommit/probe_test.c",
+      "new": "Tests/UvcProbeCommit/probe_test.c",
+      "non_include_bytes_equal": true
+    },
+    {
+      "old": "Tests/VideoConfig/video_test.c",
+      "new": "Tests/VideoConfig/video_test.c",
+      "non_include_bytes_equal": true
+    }
+  ],
+  "test_assertions": [
+    {
+      "file": "Tests/ApplicationV3/FrameDispatcher/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/ApplicationV3/MediaLease/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/ApplicationV3/NetworkCameraAdvance/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/ApplicationV3/NetworkSupervisor/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/ApplicationV3/StorageFs/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/ApplicationV3/UvcReader/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/ApplicationV3/inspect_recording.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/ApplicationV3/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/ApplicationV3/run_usb_platform_trace.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/BspIicCommunication/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/BspMediaContinuous/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraAppInit/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraCleanup/Camera/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraCleanup/write_report.py",
+      "before_asserts": 7,
+      "after_asserts": 7,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraConfig/Camera/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraConfig/implement.py",
+      "before_asserts": 4,
+      "after_asserts": 4,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraConfig/prepare_baseline.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraContextRefactor/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraFormats/Camera/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraFunctionLayout/Camera/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraFunctionLayout/Sdram/run_production.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraFunctionLayout/reorder.py",
+      "before_asserts": 3,
+      "after_asserts": 3,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraI2cV1/run_tests.py",
+      "before_asserts": 3,
+      "after_asserts": 3,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraJpegStage03A/run_app.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraJpegStage03A/run_bsp.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraJpegStage03A/run_device.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraJpegStage03A/run_media.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraLifecycleC1/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraMjpegStage03B/run_media.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraMjpegStage03B/run_native.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraMjpegStage03B/run_usb.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraModuleB1/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraPowerV1/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraSingleFrame/Camera/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraStopOwnershipR2/audit_scope.py",
+      "before_asserts": 7,
+      "after_asserts": 7,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraStopOwnershipR2/run_protocol.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraStopOwnershipR2/run_regression.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraStopOwnershipR2/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/CameraStreamState/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiCapture/Init/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiCapture/create_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiCapture/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiCapture/write_report.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiContinuousPrecheck/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiFramePair/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiInit/Sdram/run_production.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiInit/audit.py",
+      "before_asserts": 8,
+      "after_asserts": 8,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiInit/create_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiInit/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiInit/write_report.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiReplaceTarget/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/DcmiStopCommit/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ep0IrqRace/run_race.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/M1/audit_memory.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/MainH3/Regression/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/MainH3/prepare.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/UdpVideo/Acceptance/run_tests.py",
+      "before_asserts": 2,
+      "after_asserts": 2,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/UdpVideo/Performance25/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/build_firmware.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/build_production.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/e4_sources.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/run_e4_host.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/run_e5_host.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ethernet/run_e6_host.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/FreeRtosP0/run_kernel_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/InterfaceComments/annotate.py",
+      "before_asserts": 3,
+      "after_asserts": 3,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/IpcRuntime/run_task_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/IpcRuntime/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/IpcStatus/run_kernel_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/IpcStatus/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/IpcV2/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/LifecycleInitBasepri/run_protocol.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/MjpegQvga/source_audit.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/MjpegSdramFifo/static_audit.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/MjpegVga/source_audit.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/NativeRuntimeStage01/audit.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/NativeRuntimeStage01/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/NativeRuntimeStage01/run_usb_control.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/NativeRuntimeStage02/audit.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/NativeRuntimeStage02/run_arm.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/NativeRuntimeStage02/run_bsp.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/NativeRuntimeStage02/run_native.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/NativeRuntimeStage02/run_usb.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/OledAppModuleAcceptance/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/OledAsyncAcceptance/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/OledMonitor/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640Cleanup/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640Lifecycle/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640Migration/run_cm4_regression.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640Migration/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640ProductionCleanup/audit.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640ProductionCleanup/report.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640ProductionCleanup/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640Y8/implement.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640Y8/project.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640Y8/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/Ov5640Y8/write_report.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramCleanup/audit.py",
+      "before_asserts": 9,
+      "after_asserts": 9,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramCleanup/run_production.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramCleanup/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramCleanup/write_report.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramRange/run_tests.py",
+      "before_asserts": 2,
+      "after_asserts": 2,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramV0/Camera/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramV0/audit.py",
+      "before_asserts": 4,
+      "after_asserts": 4,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramV0/create_test.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramV0/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/SdramV0/write_report.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/StorageModuleB3/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UsbCoreDecoupling/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UsbDeviceStage1/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UsbModeManager/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UsbModuleB2/audit_scope.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UsbModuleB2/run_integration.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UsbModuleB2/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UsbUvcDescriptors/run_string_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UsbUvcDescriptors/run_tests.py",
+      "before_asserts": 2,
+      "after_asserts": 2,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UvcBridge/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UvcEp1Lifecycle/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UvcLifecycle/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UvcPayload/run_tests.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UvcProbeCommit/run_cancellation_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UvcProbeCommit/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UvcStreaming/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/UvcUsbCleanup/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/VideoConfig/run_tests.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/dcmi_capture_implement.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/dcmi_init_implement.py",
+      "before_asserts": 1,
+      "after_asserts": 1,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/ov5640_production_cleanup_edit.py",
+      "before_asserts": 0,
+      "after_asserts": 0,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/sdram_cleanup_edit.py",
+      "before_asserts": 4,
+      "after_asserts": 4,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    },
+    {
+      "file": "Tests/sdram_v0_implement.py",
+      "before_asserts": 2,
+      "after_asserts": 2,
+      "assert_count_equal": true,
+      "assert_numeric_constants_equal": true
+    }
+  ]
+}

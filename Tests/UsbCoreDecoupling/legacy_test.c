@@ -1,10 +1,10 @@
 #define s_started bsp_started
 #define s_callbacks bsp_callbacks
-#include "../../CM7/BSP/bsp_usb.c"
+#include "../../CM7/BSP/USB/bsp_usb.c"
 #undef s_started
 #undef s_callbacks
-#include "../../CM7/Platform/usb_device.c"
-#include "../../CM7/Service/usb_test_device.c"
+#include "../../CM7/Platform/USB/usb_device.c"
+#include "../../CM7/Service/USB/usb_test_device.c"
 #include <string.h>
 typedef struct {uint32_t fail_line,checks,operations,replaces,deferred,case_id;} TestResult;
 volatile TestResult g_result;

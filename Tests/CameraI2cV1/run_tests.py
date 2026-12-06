@@ -19,13 +19,13 @@ def run(cmd):
  if p.returncode:raise RuntimeError(logs[-1])
 obj=OUT/'test.o';axf=OUT/'test.axf';sc=OUT/'test.sct'
 sc.write_text('LR_TEST 0x08000000 0x100000 { ER_TEST 0x08000000 { .ANY (+RO) } RW_TEST 0x20000000 0x40000 { .ANY (+RW +ZI) } }')
-run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7.fp.sp','--c99','-' + args.optimization,'-I',HERE,'-I',ROOT/'Common/Inc','-c',HERE/'power_test.c','-o',obj])
+run(['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7.fp.sp','--c99','-' + args.optimization,'-I',HERE,'-I',ROOT / 'Common/Framework/Inc', '-I',ROOT / 'Common/IPC/Inc', '-I',ROOT / 'Common/Framework/Inc', "-I", ROOT / 'Common/IPC/Inc', "-I", ROOT / 'Common/Inc', "-I", ROOT / 'Common/Media/Inc', "-I", ROOT / 'Common/Runtime/Inc', '-I',ROOT / 'Common/Media/Inc', '-I',ROOT / 'Common/Runtime/Inc','-c',HERE/'power_test.c','-o',obj])
 run(['D:/32/ARM/ARMCC/Bin/armlink.exe',obj,'--entry','I2c_TestRun','--scatter',sc,'-o',axf])
 with axf.open('rb') as f:
  e=ELFFile(f);syms={s.name:s['st_value'] for s in e.get_section_by_name('.symtab').iter_symbols()};sections=[(s['sh_addr'],s.data()) for s in e.iter_sections() if s['sh_flags']&2 and s['sh_type']=='SHT_PROGBITS' and s['sh_size']]
 # TIMINGR字段计算验证：标准模式最大上升1us、下降0.3us。
 # 此项是软件预算，不将计算结果视为板上时序实测。
-timing=int(__import__('re').search(r'CAMERA_I2C_TIMING\s+(0x[0-9A-Fa-f]+)',(ROOT/'CM7/BSP/bsp_camera.c').read_bytes().decode('gbk'))[1],16)
+timing=int(__import__('re').search(r'CAMERA_I2C_TIMING\s+(0x[0-9A-Fa-f]+)',(ROOT/'CM7/BSP/Camera/bsp_camera.c').read_bytes().decode('gbk'))[1],16)
 from fractions import Fraction
 t_presc=Fraction((((timing>>28)&15)+1)*1_000_000_000,120_000_000)
 scldel=(((timing>>20)&15)+1)*t_presc;sdadel=((timing>>16)&15)*t_presc

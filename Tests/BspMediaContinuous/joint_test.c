@@ -23,7 +23,7 @@ static HAL_StatusTypeDef Test_ChangeMemory(DMA_HandleTypeDef *h,uint32_t address
 #define HAL_DMAEx_ChangeMemory Test_ChangeMemory
 static HAL_StatusTypeDef Test_DBMStart(DMA_HandleTypeDef *,uint32_t,uint32_t,uint32_t,uint32_t);
 #define HAL_DMAEx_MultiBufferStart_IT Test_DBMStart
-#include "../../CM7/BSP/bsp_dcmi.c"
+#include "../../CM7/BSP/Camera/bsp_dcmi.c"
 #undef HAL_DMAEx_MultiBufferStart_IT
 #undef HAL_DMAEx_ChangeMemory
 #undef HAL_DMA_Init
@@ -40,7 +40,7 @@ static HAL_StatusTypeDef Test_DBMStart(DMA_HandleTypeDef *,uint32_t,uint32_t,uin
 #define __get_IPSR Test_Ipsr
 #define __disable_irq Test_DisableIrq
 #define __set_PRIMASK Test_SetPrimask
-#include "../../CM7/Media/Src/camera_capture.c"
+#include "../../CM7/Media/Camera/camera_capture.c"
 #undef __get_PRIMASK
 #undef __get_IPSR
 #undef __disable_irq

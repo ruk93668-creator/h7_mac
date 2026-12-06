@@ -30,8 +30,8 @@ report='''# V0 SDRAM 接入及验收
 
 | 文件 | 修改 |
 |---|---|
-| CM7/BSP/bsp_sdram.c/.h | V0 FMC Bank2、GPIO、PLL2、110MHz初始化；BUS Initcall；初始化结果和SDCLK计算值 |
-| CM7/BSP/bsp_sdram_hal_config.h | CM7 --preinclude 启用HAL SDRAM，独立于CubeMX生成的HAL配置 |
+| CM7/BSP/SDRAM/bsp_sdram.c/.h | V0 FMC Bank2、GPIO、PLL2、110MHz初始化；BUS Initcall；初始化结果和SDCLK计算值 |
+| CM7/BSP/SDRAM/bsp_sdram_hal_config.h | CM7 --preinclude 启用HAL SDRAM，独立于CubeMX生成的HAL配置 |
 | CM7/Diagnostics/sdram_check.c/.h | 独立首1KB读写验收；备份恢复；实板观察变量；MEDIA Initcall |
 | CM7/Core/Src/main.c | 仅USER CODE内增加MPU_ConfigSdram及调用、BSP头文件，Region0/1及双核启动段不变 |
 | MDK-ARM/h7_mac.uvprojx | CM7加入BSP/Diagnostics、HAL SDRAM/LL FMC源码、Include Path及--preinclude；CM4排除CM7新增分组 |

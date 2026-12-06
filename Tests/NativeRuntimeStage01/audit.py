@@ -26,10 +26,10 @@ checks = []
 def check(name, passed, detail=None):
     checks.append({'name': name, 'passed': bool(passed), 'detail': detail})
 
-protected = ['CM4', 'Drivers', 'Board', 'Middlewares', 'CM7/BSP', 'CM7/Device', 'CM7/Media',
-             'CM7/Service/usb_uvc_class.c', 'CM7/Service/usb_uvc.h',
-             'CM7/Service/usb_uvc_payload.c', 'CM7/Service/usb_uvc_payload.h',
-             'CM7/Service/usb_uvc_desc.c']
+protected = ['CM4', 'Drivers', 'Board', 'Middlewares', 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Device', 'CM7/Media',
+             'CM7/Service/USB/usb_uvc_class.c', 'CM7/Service/USB/usb_uvc.h',
+             'CM7/Service/USB/usb_uvc_payload.c', 'CM7/Service/USB/usb_uvc_payload.h',
+             'CM7/Service/USB/usb_uvc_desc.c']
 unchanged = []
 for path in protected:
     unchanged.extend(git('diff', BASE, '--name-only', '--', path).decode().splitlines())
@@ -38,7 +38,7 @@ check('Historical tests and assertions unchanged', not git('diff', BASE, '--', '
       ':!Tests/NativeRuntimeStage01').strip())
 
 bad = []
-for folder in ['CM7/BSP', 'CM7/Device', 'CM7/Media', 'CM7/Service', 'Common']:
+for folder in [ 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Device', 'CM7/Media', 'CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB', 'Common']:
     for p in (ROOT / folder).rglob('*'):
         if p.suffix not in ['.c', '.h']:
             continue
@@ -51,13 +51,13 @@ check('Create -> Initcall -> record result -> scheduler',
       main.index('App_TasksCreate()') < main.index('Framework_InitRuntime()') <
       main.index('App_TasksRecordInitialization(') < main.index('Platform_RtosStart()'))
 check('No CM7 global runtime polling', not re.search(r'\b(?:Main_Run|App_Run|Framework_Run)\s*\(', main))
-platform = source('CM7/Platform/platform_rtos.c')
+platform = source('CM7/Platform/RTOS/platform_rtos.c')
 check('Platform owns no business task', all(x not in platform for x in
       ['xTaskCreateStatic', 'LegacyVideo', 'Rtos_LegacyTask', 's_run_once']))
 tasks = '\n'.join(source(p.relative_to(ROOT)) for p in (ROOT/'CM7/Application/Tasks').glob('*.c'))
 check('Stage01 tasks do not capture or borrow frames', not re.search(
       r'\b(?:CameraCapture_\w+|App_Camera\w+|USB_UVC_\w+|App_UvcBridge\w+)\s*\(', tasks))
-usb = source('CM7/BSP/bsp_usb.c')
+usb = source('CM7/BSP/USB/bsp_usb.c')
 check('Validated Sleep clock configuration retained', all(x in usb for x in
       ['__HAL_RCC_USB2_OTG_FS_CLK_SLEEP_ENABLE();', '__HAL_RCC_USB2_OTG_FS_ULPI_CLK_SLEEP_DISABLE();']))
 

@@ -43,8 +43,8 @@ def main():
         not (flag == "-I" and harness.cc[index + 1] in legacy)]
     sys.path.insert(0, str(ROOT / "Tests/Ethernet"))
     from e4_sources import PORT, TRANSPORT, SERVICE, LWIP, LWIP_DHCP, LWIP_TCP, UDP_VIDEO
-    for include in (ROOT / "Platform/Ethernet", ROOT / "ThirdParty/lwip/src/include",
-                    ROOT / "CM7/Service/Ethernet", V3 / "Core", V3 / "Tasks", V3 / "Runtime",
+    for include in (ROOT / 'CM7/Platform/Network/Driver', ROOT / 'CM7/Platform/Network/LwIP', ROOT / 'CM7/Platform/Network/Transport', ROOT / "ThirdParty/lwip/src/include",
+                    ROOT / "CM7/Service/Network", V3 / "Core", V3 / "Tasks", V3 / "Runtime",
                     HERE.parent / "BoardProfiles"):
         harness.cc.extend(("-I", include))
     harness.cc.extend(("-DETH_NETWORK_SERVICE", "-DAPP_V3_VERIFY_PRODUCT=1", "--split_sections",

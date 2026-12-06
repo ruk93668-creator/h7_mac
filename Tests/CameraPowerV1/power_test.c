@@ -1,4 +1,4 @@
-#include "../../CM7/BSP/bsp_camera.c"
+#include "../../CM7/BSP/Camera/bsp_camera.c"
 RCC_TypeDef mock_rcc;
 DWT_Type mock_dwt;
 CoreDebug_Type mock_debug;

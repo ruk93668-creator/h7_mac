@@ -9,8 +9,8 @@
 #else
 #include <sys/mman.h>
 #endif
-#include "../../CM7/Media/Src/camera_mjpeg_fifo.c"
-#include "../../CM7/Service/usb_uvc_payload.c"
+#include "../../CM7/Media/Camera/camera_mjpeg_fifo.c"
+#include "../../CM7/Service/USB/usb_uvc_payload.c"
 #include "../CameraMjpegStage03B/jpeg_fixture.inc"
 
 uint32_t mock_primask;

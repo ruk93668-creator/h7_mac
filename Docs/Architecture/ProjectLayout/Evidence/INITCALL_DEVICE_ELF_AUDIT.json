@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "init_entry_order_identical": true,
+  "device_exports_identical": true,
+  "results": [
+    {
+      "label": "baseline",
+      "ordered_init_entries": [
+        {
+          "name": "App_Init",
+          "level": 5
+        },
+        {
+          "name": "IPC_Service_Init",
+          "level": 4
+        },
+        {
+          "name": "USB_Mode_Init",
+          "level": 4
+        },
+        {
+          "name": "UsbMode_AppStart",
+          "level": 5
+        },
+        {
+          "name": "Device_RegisterAll",
+          "level": 1
+        },
+        {
+          "name": "Device_InitAll",
+          "level": 2
+        },
+        {
+          "name": "USB_Device_Init",
+          "level": 2
+        },
+        {
+          "name": "SdBlock_Prepare",
+          "level": 0
+        },
+        {
+          "name": "StorageFS_Init",
+          "level": 4
+        },
+        {
+          "name": "BSP_Camera_Init",
+          "level": 1
+        },
+        {
+          "name": "BSP_DCMI_Init",
+          "level": 1
+        },
+        {
+          "name": "BSP_SDRAM_Init",
+          "level": 1
+        },
+        {
+          "name": "BSP_USB_Init",
+          "level": 1
+        },
+        {
+          "name": "Sdmmc_MemoryPrepare",
+          "level": 0
+        }
+      ],
+      "device_exports": [
+        [
+          "s_ov5640"
+        ]
+      ]
+    },
+    {
+      "label": "candidate",
+      "ordered_init_entries": [
+        {
+          "name": "App_Init",
+          "level": 5
+        },
+        {
+          "name": "IPC_Service_Init",
+          "level": 4
+        },
+        {
+          "name": "USB_Mode_Init",
+          "level": 4
+        },
+        {
+          "name": "UsbMode_AppStart",
+          "level": 5
+        },
+        {
+          "name": "Device_RegisterAll",
+          "level": 1
+        },
+        {
+          "name": "Device_InitAll",
+          "level": 2
+        },
+        {
+          "name": "USB_Device_Init",
+          "level": 2
+        },
+        {
+          "name": "SdBlock_Prepare",
+          "level": 0
+        },
+        {
+          "name": "StorageFS_Init",
+          "level": 4
+        },
+        {
+          "name": "BSP_Camera_Init",
+          "level": 1
+        },
+        {
+          "name": "BSP_DCMI_Init",
+          "level": 1
+        },
+        {
+          "name": "BSP_SDRAM_Init",
+          "level": 1
+        },
+        {
+          "name": "BSP_USB_Init",
+          "level": 1
+        },
+        {
+          "name": "Sdmmc_MemoryPrepare",
+          "level": 0
+        }
+      ],
+      "device_exports": [
+        [
+          "s_ov5640"
+        ]
+      ]
+    }
+  ]
+}

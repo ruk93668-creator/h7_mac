@@ -14,9 +14,9 @@ from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS
 from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_R0, UC_ARM_REG_PC
 from elftools.elf.elffile import ELFFile
 
-files = ["CM7/Service/usb_mode.c", "CM7/Service/usb_mode.h",
-         "CM7/Platform/usb_device.c", "CM7/BSP/bsp_usb.c", "CM7/Service/usb_uvc_class.c",
-         "CM7/Platform/usb_device.h", "CM7/BSP/bsp_usb.h", "CM7/Service/usb_test_device.c"]
+files = ["CM7/Service/USB/usb_mode.c", "CM7/Service/USB/usb_mode.h",
+         "CM7/Platform/USB/usb_device.c", "CM7/BSP/USB/bsp_usb.c", "CM7/Service/USB/usb_uvc_class.c",
+         "CM7/Platform/USB/usb_device.h", "CM7/BSP/USB/bsp_usb.h", "CM7/Service/USB/usb_test_device.c"]
 before = {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in files}
 commands = []
 
@@ -32,14 +32,11 @@ def run(args):
 run(["D:/32/ARM/ARMCC/Bin/armcc.exe", "--vsn"])
 args = ["D:/32/ARM/ARMCC/Bin/armcc.exe", "--cpu", "Cortex-M7", "--c99", "-O0",
         "-DSTM32H747xx", "-DCORE_CM7", "-DUSE_HAL_DRIVER", "--preinclude",
-        ROOT / "CM7/BSP/bsp_usb_hal_config.h"]
-for inc in ["CM7/Core/Inc", "CM7/BSP", "CM7/Platform", "CM7/Service", "CM7/Framework", "Common/Inc",
-            "Drivers/STM32H7xx_HAL_Driver/Inc", "Drivers/CMSIS/Include",
-            "Drivers/CMSIS/Device/ST/STM32H7xx/Include",
-            "Middlewares/ST/STM32_USB_Device_Library/Core/Inc"]:
+        ROOT / "CM7/BSP/USB/bsp_usb_hal_config.h"]
+for inc in ["CM7/Core/Inc", 'CM7/BSP/Camera', 'CM7/BSP/SDMMC', 'CM7/BSP/SDRAM', 'CM7/BSP/USB', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB', "CM7/Framework", 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', "Drivers/STM32H7xx_HAL_Driver/Inc", "Drivers/CMSIS/Include", "Drivers/CMSIS/Device/ST/STM32H7xx/Include", "Middlewares/ST/STM32_USB_Device_Library/Core/Inc"]:
     args += ["-I", ROOT / inc]
 objects = []
-for source in [HERE / "lifecycle_test.c", ROOT / "CM7/Service/usb_uvc_desc.c", ROOT / "CM7/Service/usb_uvc_payload.c"] + list((ROOT / "Middlewares/ST/STM32_USB_Device_Library/Core/Src").glob("*.c")):
+for source in [HERE / "lifecycle_test.c", ROOT / "CM7/Service/USB/usb_uvc_desc.c", ROOT / "CM7/Service/USB/usb_uvc_payload.c"] + list((ROOT / "Middlewares/ST/STM32_USB_Device_Library/Core/Src").glob("*.c")):
     obj = HERE / (source.stem + ".o")
     run(args + ["-c", source, "-o", obj])
     objects.append(obj)

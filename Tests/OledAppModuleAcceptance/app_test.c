@@ -1,6 +1,6 @@
 /* Actual CM4 Initcall, Device, OLED, Application and runtime/Timer/Event. */
-#include "../../CM4/Device/Src/device.c"
-#include "../../CM4/Device/Src/oled_device.c"
+#include "../../CM4/Device/Core/device.c"
+#include "../../CM4/Device/OLED/oled_device.c"
 #include "../../CM4/Application/app_oled.c"
 #include "../../CM4/Application/app_main.c"
 #include "../../CM4/Framework/framework_timer.c"

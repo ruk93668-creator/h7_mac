@@ -12,7 +12,7 @@ def write(relative, text):
 def read(relative):
     return (root / relative).read_bytes().decode('gbk').replace('\r\n', '\n')
 
-write('Common/Inc/camera_config.h', '''#ifndef CAMERA_CONFIG_H
+write('Common/Media/Inc/camera_config.h', '''#ifndef CAMERA_CONFIG_H
 #define CAMERA_CONFIG_H
 
 #include <stdint.h>
@@ -59,14 +59,14 @@ text = text.replace('//检查芯片ID并配置Y8彩条输出', '//将同一份�
 text = text.replace('camera->ops->configure_y8_colorbar(camera)', 'camera->ops->configure(camera, App_CameraGetConfig())')
 write('CM7/Application/app_camera.c', text)
 
-text = read('CM7/Device/Inc/ov5640_device.h')
+text = read('CM7/Device/Camera/ov5640_device.h')
 text = text.replace('#include "device.h"', '#include "device.h"\n#include "camera_config.h"')
 text = text.replace('//配置160x120 Y8彩条输出\n\tSysResult_t (*configure_y8_colorbar)(\n\t\tOv5640Device_t *camera\n',
                     '//按公共配置设置输出，当前仅支持160x120 Y8彩条\n\tSysResult_t (*configure)(\n\t\tOv5640Device_t *camera,\n\t\tconst CameraConfig_t *config\n')
 assert 'configure_y8_colorbar' not in text
-write('CM7/Device/Inc/ov5640_device.h', text)
+write('CM7/Device/Camera/ov5640_device.h', text)
 
-text = read('CM7/Device/Src/ov5640_device.c')
+text = read('CM7/Device/Camera/ov5640_device.c')
 old = 'static SysResult_t Ov5640_ConfigureY8Colorbar(\n\tOv5640Device_t *camera\n)'
 assert text.count(old) == 2
 text = text.replace(old, 'static SysResult_t Ov5640_ConfigureY8Colorbar(\n\tOv5640Device_t *camera,\n\tconst CameraConfig_t *config\n)')
@@ -85,7 +85,7 @@ replacement = '''	//检查配置指针和有效尺寸
 	if ( camera->base.state == DEVICE_STATE_BUSY)'''
 assert marker in text
 text = text.replace(marker, replacement, 1)
-write('CM7/Device/Src/ov5640_device.c', text)
+write('CM7/Device/Camera/ov5640_device.c', text)
 
 # 只登记公共头文件，保留工程原有文本和Include Path
 project = root / 'MDK-ARM/h7_mac.uvprojx'
@@ -95,7 +95,7 @@ marker = b'            <File>' + newline + b'              <FileName>sys_result.
 addition = b'''            <File>\r
               <FileName>camera_config.h</FileName>\r
               <FileType>5</FileType>\r
-              <FilePath>..\\Common\\Inc\\camera_config.h</FilePath>\r
+              <FilePath>..\\Common\\Media\\Inc\\camera_config.h</FilePath>\r
             </File>\r
 '''
 addition = addition.replace(b'\r\n', newline)

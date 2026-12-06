@@ -9,7 +9,7 @@ static HAL_StatusTypeDef Test_DMA_DeInit(DMA_HandleTypeDef *h);
 #define HAL_DMA_Init Test_DMA_Init
 #define HAL_DCMI_Init Test_DCMI_Init
 #define HAL_DMA_DeInit Test_DMA_DeInit
-#include "../../CM7/BSP/bsp_dcmi.c"
+#include "../../CM7/BSP/Camera/bsp_dcmi.c"
 #undef HAL_DMA_Init
 #undef HAL_DCMI_Init
 #undef HAL_DMA_DeInit

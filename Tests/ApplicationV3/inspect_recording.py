@@ -1,4 +1,4 @@
-"""Read-only structural validation for AVI produced by CM7/Service/mjpeg_avi.c."""
+"""Read-only structural validation for AVI produced by CM7/Service/Storage/mjpeg_avi.c."""
 
 import argparse
 import json

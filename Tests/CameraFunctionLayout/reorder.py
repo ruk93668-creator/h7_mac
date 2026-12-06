@@ -2,7 +2,7 @@ from pathlib import Path
 import re,json,hashlib
 root=Path(__file__).resolve().parents[2]; out=Path(__file__).resolve().parent
 if (out/'audit.json').exists(): raise SystemExit('Already applied; see audit.json and before/ snapshots. Do not overwrite baseline.')
-files=['CM7/Device/Src/ov5640_device.c','CM7/Media/Src/camera_capture.c','CM7/BSP/bsp_camera.c','CM7/BSP/bsp_dcmi.c','CM7/BSP/bsp_sdram.c']
+files=['CM7/Device/Camera/ov5640_device.c','CM7/Media/Camera/camera_capture.c','CM7/BSP/Camera/bsp_camera.c','CM7/BSP/Camera/bsp_dcmi.c','CM7/BSP/SDRAM/bsp_sdram.c']
 for directory in ['Application','Device','BSP','Framework','Platform','Service']:
  files += [p.relative_to(root).as_posix() for p in (root/'CM4'/directory).rglob('*.c')]
 comments={
@@ -77,14 +77,14 @@ for name in files:
     declarations.append('//'+comments[m['name']]+'\n'+s[m.start():m.end()].strip())
  remaining=s
  for a,b in sorted(cuts,reverse=True):remaining=remaining[:a]+remaining[b:]
- if name=='CM7/Device/Src/ov5640_device.c':
+ if name=='CM7/Device/Camera/ov5640_device.c':
   a=remaining.index('//复用旧组件');b=remaining.index('//按旧工程',a)
   globals1=remaining[a:b].strip();remaining=remaining[:a]+remaining[b:]
   a=remaining.index('//按旧工程');globals2=remaining[a:].strip();remaining=remaining[:a]
   point=remaining.index('//绑定设备生命周期')
   remaining=remaining[:point]+globals1+'\n\n'+globals2+'\n\n'+remaining[point:]
   point=remaining.index('//绑定设备生命周期')
- elif name=='CM4/Device/Src/oled_device.c':point=remaining.index('//通用生命周期回调')
+ elif name=='CM4/Device/OLED/oled_device.c':point=remaining.index('//通用生命周期回调')
  else:
   public=funcs(remaining)
   if public:point=comment_start(remaining,public[0]['start'])
