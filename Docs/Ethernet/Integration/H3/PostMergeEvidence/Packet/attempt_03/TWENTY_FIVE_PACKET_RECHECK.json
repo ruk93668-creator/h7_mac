@@ -1,0 +1,602 @@
+{
+  "audit_status": "MATCHED_ORIGINAL_BYTES",
+  "historical_h3_status": "FAIL_PRESERVED",
+  "pcap_sha256": "601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4",
+  "packet_numbering": "one-based all Enhanced Packet Blocks, same as Wireshark frame.number",
+  "payload_sha256_definition": "entire UDP application payload, including the 28-byte H7 header; fragment SHA excludes that header",
+  "first_journal_anchor_pcap_packet": 400,
+  "last_journal_anchor_pcap_packet": 76742,
+  "packets": [
+    {
+      "pcap_packet_number": 53621,
+      "frame_id": 5841,
+      "jpeg_fragment_offset": 6820,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "13ded39e23bf9b6ca65da6d8944b982537c24085475aac5b1ad867e5c42bbb40",
+      "jpeg_fragment_sha256": "4f26be1af5114e2383309cf36dc3aa21f4cd5942a1083df2a81222389617d181",
+      "frame_info": {
+        "frame_id": 5841,
+        "length": 11548,
+        "timestamp_ms": 1979322,
+        "crc32": 3691559670
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 53622,
+      "frame_id": 5841,
+      "jpeg_fragment_offset": 8184,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "5ccbc1f25b6abd44bfb1e2c456375390288301bd2eba94f4a12f733cc65afaba",
+      "jpeg_fragment_sha256": "162e99e2edc10ae50d8fd06175a7510eb4ebbc22c179875ba262d3c8c019f818",
+      "frame_info": {
+        "frame_id": 5841,
+        "length": 11548,
+        "timestamp_ms": 1979322,
+        "crc32": 3691559670
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 53623,
+      "frame_id": 5841,
+      "jpeg_fragment_offset": 9548,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "72198c0314eb1ce7bfb05c74f6c4794b3cc4810294a50c4fcc19572ef19092ba",
+      "jpeg_fragment_sha256": "51d3953dbe467e7789e607dbf360f0f630dba752f5ada646b833d2cf620acf2e",
+      "frame_info": {
+        "frame_id": 5841,
+        "length": 11548,
+        "timestamp_ms": 1979322,
+        "crc32": 3691559670
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 53624,
+      "frame_id": 5841,
+      "jpeg_fragment_offset": 10912,
+      "udp_payload_length": 664,
+      "jpeg_fragment_length": 636,
+      "udp_payload_sha256": "3f65f0ec29a57fce561e96edc2bf78bc6cfc12798dbab29a96d3418c31a6bccb",
+      "jpeg_fragment_sha256": "ecf37a413de4a49e6a9f7871700317ed89d815f0ceb9544875cb66de561512fc",
+      "frame_info": {
+        "frame_id": 5841,
+        "length": 11548,
+        "timestamp_ms": 1979322,
+        "crc32": 3691559670
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 53625,
+      "frame_id": 5842,
+      "jpeg_fragment_offset": 0,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "bfc2303f5f9f4769991b060e45f1a0a00f974dec0f7cedcc6b451ea34bf467d2",
+      "jpeg_fragment_sha256": "7a42fe036ce909b91b78cf048570fbdbd8d774acc1c24cb5add29f2f36e9b839",
+      "frame_info": {
+        "frame_id": 5842,
+        "length": 11558,
+        "timestamp_ms": 1979365,
+        "crc32": 1068119990
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65042,
+      "frame_id": 7109,
+      "jpeg_fragment_offset": 10912,
+      "udp_payload_length": 647,
+      "jpeg_fragment_length": 619,
+      "udp_payload_sha256": "f8e968c2ad66b0736d3d8856f57e9c784186ea56460f35cab1bdbc5fba4b52f4",
+      "jpeg_fragment_sha256": "f5156f40d10a1e2a39f38c949af49cdc796efadcc16bb6c6f2a26910c0d46015",
+      "frame_info": {
+        "frame_id": 7109,
+        "length": 11531,
+        "timestamp_ms": 2031397,
+        "crc32": 636414985
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65043,
+      "frame_id": 7110,
+      "jpeg_fragment_offset": 0,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "436f882b93bf16a84ada8783a24ce6d41bb3296c4554b7011c094a687e345185",
+      "jpeg_fragment_sha256": "32b6c5da2a7e360640965ed687502acd576bb4f99c30425318df3c2b0af66a15",
+      "frame_info": {
+        "frame_id": 7110,
+        "length": 11533,
+        "timestamp_ms": 2031437,
+        "crc32": 2038068172
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65044,
+      "frame_id": 7110,
+      "jpeg_fragment_offset": 1364,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "205f1cd4d63a6026022b9becd4eac6d7124cfabaddf9d530621c32ab783720ce",
+      "jpeg_fragment_sha256": "27f6d0f345160b968d52d6c86e489eaa05dce65b918e6672b27564e8a36dc1c6",
+      "frame_info": {
+        "frame_id": 7110,
+        "length": 11533,
+        "timestamp_ms": 2031437,
+        "crc32": 2038068172
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65045,
+      "frame_id": 7110,
+      "jpeg_fragment_offset": 2728,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "d61ad6ef471f1747c666b2b40a3507a4681867227bc7fc0f459fe1491bda728e",
+      "jpeg_fragment_sha256": "0b01b6ca59d33eb7f1c65b7ef193afca221f0f0fe74201d2e4279f5a39513a95",
+      "frame_info": {
+        "frame_id": 7110,
+        "length": 11533,
+        "timestamp_ms": 2031437,
+        "crc32": 2038068172
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65046,
+      "frame_id": 7110,
+      "jpeg_fragment_offset": 4092,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "078d638aafec8e1ea62023a7c5bbb80a2e73eaebf0d4c21578cf51f82b356bf9",
+      "jpeg_fragment_sha256": "793f622aad31fa2533ec08142c94ebbe54afcb5a02acf7419fb13f73f69135c0",
+      "frame_info": {
+        "frame_id": 7110,
+        "length": 11533,
+        "timestamp_ms": 2031437,
+        "crc32": 2038068172
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65047,
+      "frame_id": 7110,
+      "jpeg_fragment_offset": 5456,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "38b1985a6442e54c07715a81fdf5c60ad1b423d31433b6e684bc0bc51f06fd19",
+      "jpeg_fragment_sha256": "0b7ef3e8758182cd8939abd28b864aeebd8766ec9e2b238ffc1b7a1ef069a247",
+      "frame_info": {
+        "frame_id": 7110,
+        "length": 11533,
+        "timestamp_ms": 2031437,
+        "crc32": 2038068172
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65048,
+      "frame_id": 7110,
+      "jpeg_fragment_offset": 6820,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "75a49006230ea336a20a0f64084776932f56734137b69097f7756b24e48570ba",
+      "jpeg_fragment_sha256": "483ecf7e7bef344a7719550cb3a634f7f205d0ff587219c8a6e72e347e646f05",
+      "frame_info": {
+        "frame_id": 7110,
+        "length": 11533,
+        "timestamp_ms": 2031437,
+        "crc32": 2038068172
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65049,
+      "frame_id": 7110,
+      "jpeg_fragment_offset": 8184,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "eff0efd1c19534dca95b531fa0d5e8824145d5f9ef015c7eff363262a403a6cd",
+      "jpeg_fragment_sha256": "3535fdb1428554eb74093357006fa262b8a4055450a94f9ec91a0b99844a0452",
+      "frame_info": {
+        "frame_id": 7110,
+        "length": 11533,
+        "timestamp_ms": 2031437,
+        "crc32": 2038068172
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65050,
+      "frame_id": 7110,
+      "jpeg_fragment_offset": 9548,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "6233b462abbaf9c13940d0a34e30ef89bb84baad44e3e8223bfacfe3eb43342f",
+      "jpeg_fragment_sha256": "edb0135f01461a9ee93002e45017aed23d6fbc5a4a2e6330f524d55c7ef2c463",
+      "frame_info": {
+        "frame_id": 7110,
+        "length": 11533,
+        "timestamp_ms": 2031437,
+        "crc32": 2038068172
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 65051,
+      "frame_id": 7110,
+      "jpeg_fragment_offset": 10912,
+      "udp_payload_length": 649,
+      "jpeg_fragment_length": 621,
+      "udp_payload_sha256": "79c682761ddbd060e71b2d9fee95ea6dd34e9c7fe995c401bf7dfcf07c417402",
+      "jpeg_fragment_sha256": "d8190071dc72697dab9bfa0e0acb9814b657140749c0a1c64a74b9f0cbe6d6cf",
+      "frame_info": {
+        "frame_id": 7110,
+        "length": 11533,
+        "timestamp_ms": 2031437,
+        "crc32": 2038068172
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74912,
+      "frame_id": 8205,
+      "jpeg_fragment_offset": 6820,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "842ac092f26bbca0a3b1a26a2c7f64e3c6d4c65fa100c82e066ee3a66582268b",
+      "jpeg_fragment_sha256": "b71a6c2eb9789609ebe9bad623cea123d8576508ce7c68de7121299b4e028dff",
+      "frame_info": {
+        "frame_id": 8205,
+        "length": 11496,
+        "timestamp_ms": 2076293,
+        "crc32": 3259864409
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74913,
+      "frame_id": 8205,
+      "jpeg_fragment_offset": 8184,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "e18529a830104d393c340c57f665e461bef405875689eb5de289a9667d8d2e93",
+      "jpeg_fragment_sha256": "dc9034fc461b30db71c70f824f077f0d29c84323a8bab760da0387879eff24e1",
+      "frame_info": {
+        "frame_id": 8205,
+        "length": 11496,
+        "timestamp_ms": 2076293,
+        "crc32": 3259864409
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74914,
+      "frame_id": 8205,
+      "jpeg_fragment_offset": 9548,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "a7548850f24b6cbea1176311bfc7b98ba8c8ed5fe1b252b1aeabab3ee4253d89",
+      "jpeg_fragment_sha256": "da90ab7853b2a32c1750f18e6830171cd2d04268beeee572375d40eaa07d4472",
+      "frame_info": {
+        "frame_id": 8205,
+        "length": 11496,
+        "timestamp_ms": 2076293,
+        "crc32": 3259864409
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74915,
+      "frame_id": 8205,
+      "jpeg_fragment_offset": 10912,
+      "udp_payload_length": 612,
+      "jpeg_fragment_length": 584,
+      "udp_payload_sha256": "9af29e2b6400de42952d9d222de60ff97088c31689c06a14bc3da360af797fdd",
+      "jpeg_fragment_sha256": "12d4ac8939faabb3eb4324f9cc30c69b1f84fe0a76b3c59d6fb391ddb38e467f",
+      "frame_info": {
+        "frame_id": 8205,
+        "length": 11496,
+        "timestamp_ms": 2076293,
+        "crc32": 3259864409
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74916,
+      "frame_id": 8206,
+      "jpeg_fragment_offset": 0,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "76d66f9909fed57fff06b97bce8ba3f367a5daec6e8f0c6eb3dfeb7924efaaa2",
+      "jpeg_fragment_sha256": "e419c4a67b845e01533b648c90ce4b4e6568415c3dc9dca0ddb66cb8a9be78d1",
+      "frame_info": {
+        "frame_id": 8206,
+        "length": 11545,
+        "timestamp_ms": 2076340,
+        "crc32": 1601286232
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74917,
+      "frame_id": 8206,
+      "jpeg_fragment_offset": 1364,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "d0b2ec67d34b8e1ccb8dbdbdc1843fff452fe475ad757510b081f294995404ff",
+      "jpeg_fragment_sha256": "3ce457da786eceed966bae9dda05123087cc822fb71091d50833425d9dc4deaa",
+      "frame_info": {
+        "frame_id": 8206,
+        "length": 11545,
+        "timestamp_ms": 2076340,
+        "crc32": 1601286232
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74918,
+      "frame_id": 8206,
+      "jpeg_fragment_offset": 2728,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "30ffdb3459f0497c0985ac8add48db582693c52e40fba69a7039a04de716e540",
+      "jpeg_fragment_sha256": "614e4b23d527b5a3341e76f0bb776c154a119ad468c2eb95ac0a0901bd270d98",
+      "frame_info": {
+        "frame_id": 8206,
+        "length": 11545,
+        "timestamp_ms": 2076340,
+        "crc32": 1601286232
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74919,
+      "frame_id": 8206,
+      "jpeg_fragment_offset": 4092,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "16179f86823d94faf8fd8117ce5c85fdb54e7967809033ea4eb35e416571e517",
+      "jpeg_fragment_sha256": "b2dbd76c625d751ac5724eb216f5d76f2eddf1e5bbf326422a1a9c050ea35d6d",
+      "frame_info": {
+        "frame_id": 8206,
+        "length": 11545,
+        "timestamp_ms": 2076340,
+        "crc32": 1601286232
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74920,
+      "frame_id": 8206,
+      "jpeg_fragment_offset": 5456,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "be368ca3e96999a75891b8a212e5ca31c06b03f0c88007f48349922ef2f6f476",
+      "jpeg_fragment_sha256": "69c3c305892c5848dade58ba2fe39dabb1f7b06129e793e67e520fa713c50d50",
+      "frame_info": {
+        "frame_id": 8206,
+        "length": 11545,
+        "timestamp_ms": 2076340,
+        "crc32": 1601286232
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    },
+    {
+      "pcap_packet_number": 74921,
+      "frame_id": 8206,
+      "jpeg_fragment_offset": 6820,
+      "udp_payload_length": 1392,
+      "jpeg_fragment_length": 1364,
+      "udp_payload_sha256": "cad842a82e193aba8c2d4c56d2a35c4553fe84e6e32cb3b9ae2849f8f9ce571a",
+      "jpeg_fragment_sha256": "6ee9e973f73b5d3aa154f0af9d8ca8833462c42e2b1c4b16cb1550b52a28dbd1",
+      "frame_info": {
+        "frame_id": 8206,
+        "length": 11545,
+        "timestamp_ms": 2076340,
+        "crc32": 1601286232
+      },
+      "peer": [
+        "192.168.50.2",
+        49153
+      ],
+      "journal_sha256_match_count": 0,
+      "journal_payload_absent": true
+    }
+  ],
+  "groups": [
+    {
+      "packet_numbers": [
+        53621,
+        53622,
+        53623,
+        53624,
+        53625
+      ],
+      "frame_ids": [
+        5841,
+        5842
+      ],
+      "packet_count": 5,
+      "before_matched_pcap_packet": 53620,
+      "after_matched_pcap_packet": 53626,
+      "before_journal_index": 53000,
+      "after_journal_index": 53001
+    },
+    {
+      "packet_numbers": [
+        65042,
+        65043,
+        65044,
+        65045,
+        65046,
+        65047,
+        65048,
+        65049,
+        65050,
+        65051
+      ],
+      "frame_ids": [
+        7109,
+        7110
+      ],
+      "packet_count": 10,
+      "before_matched_pcap_packet": 65041,
+      "after_matched_pcap_packet": 65052,
+      "before_journal_index": 64404,
+      "after_journal_index": 64405
+    },
+    {
+      "packet_numbers": [
+        74912,
+        74913,
+        74914,
+        74915,
+        74916,
+        74917,
+        74918,
+        74919,
+        74920,
+        74921
+      ],
+      "frame_ids": [
+        8205,
+        8206
+      ],
+      "packet_count": 10,
+      "before_matched_pcap_packet": 74911,
+      "after_matched_pcap_packet": 74922,
+      "before_journal_index": 74255,
+      "after_journal_index": 74256
+    }
+  ]
+}

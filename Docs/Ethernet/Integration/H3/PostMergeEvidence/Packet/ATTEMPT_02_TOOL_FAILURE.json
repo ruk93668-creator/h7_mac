@@ -1,0 +1,9 @@
+{
+  "audit_execution": "FAIL",
+  "scope": "new audit report adapter only; not payload mismatch",
+  "error": "KeyError pcap_has_unjournaled_offsets at line255 after all76075 mapping and25payload checks completed",
+  "root_cause": "Old missing-frame report uses journal=null/pcap when an entire frame is absent (7110), rather than pcap_same_header+extra offsets.",
+  "script_sha256": "36e1f66259cdab21657040a0d4fee196f68c206f27a8ea073261ec0309e72d70",
+  "originals_modified": false,
+  "tests_or_production_modified": false
+}

@@ -1,0 +1,70 @@
+{
+  "refs": {
+    "manifest_source": "0ee86d81996c6f3bd835f4ffff89f62f7bc476c9",
+    "report_source_freeze": "8ef538de2d31295d8104bf5e6f3d9f2ef0a9aed6",
+    "m1_final_delivery": "50ed5bcdcd4e680ad551d7a8975dda7771dd9d07",
+    "merged_build_commit": "e5c99ff274b5f99792a9a8d31dffc21deee6ac09"
+  },
+  "root_tree_ids": {
+    "CM7": {
+      "manifest_source": "a47962f15f1f26b926fe50bb5610dd86142d599e",
+      "report_source_freeze": "a47962f15f1f26b926fe50bb5610dd86142d599e",
+      "m1_final_delivery": "a47962f15f1f26b926fe50bb5610dd86142d599e",
+      "merged_build_commit": "a47962f15f1f26b926fe50bb5610dd86142d599e"
+    },
+    "CM4": {
+      "manifest_source": "70a8a95ec23e0fbf0569e4f311ff743ee18bce8a",
+      "report_source_freeze": "70a8a95ec23e0fbf0569e4f311ff743ee18bce8a",
+      "m1_final_delivery": "70a8a95ec23e0fbf0569e4f311ff743ee18bce8a",
+      "merged_build_commit": "70a8a95ec23e0fbf0569e4f311ff743ee18bce8a"
+    },
+    "Common": {
+      "manifest_source": "f44c634f2558cf6deb4e371ffc2a3063c2bfab5d",
+      "report_source_freeze": "f44c634f2558cf6deb4e371ffc2a3063c2bfab5d",
+      "m1_final_delivery": "f44c634f2558cf6deb4e371ffc2a3063c2bfab5d",
+      "merged_build_commit": "f44c634f2558cf6deb4e371ffc2a3063c2bfab5d"
+    },
+    "Board": {
+      "manifest_source": "cbba9a5e17eafe8e923be1b9b572e87eca031b39",
+      "report_source_freeze": "cbba9a5e17eafe8e923be1b9b572e87eca031b39",
+      "m1_final_delivery": "cbba9a5e17eafe8e923be1b9b572e87eca031b39",
+      "merged_build_commit": "cbba9a5e17eafe8e923be1b9b572e87eca031b39"
+    },
+    "Drivers": {
+      "manifest_source": "2f3dd0cf6d5859cad458016dc45d2d301fd8e7da",
+      "report_source_freeze": "2f3dd0cf6d5859cad458016dc45d2d301fd8e7da",
+      "m1_final_delivery": "2f3dd0cf6d5859cad458016dc45d2d301fd8e7da",
+      "merged_build_commit": "2f3dd0cf6d5859cad458016dc45d2d301fd8e7da"
+    },
+    "Middlewares": {
+      "manifest_source": "27c81087792a70d54636580536fad5f2fec90b98",
+      "report_source_freeze": "27c81087792a70d54636580536fad5f2fec90b98",
+      "m1_final_delivery": "27c81087792a70d54636580536fad5f2fec90b98",
+      "merged_build_commit": "27c81087792a70d54636580536fad5f2fec90b98"
+    },
+    "ThirdParty": {
+      "manifest_source": "6c1ea6926d76e2ffcc5aeb8166d54adfff5d849e",
+      "report_source_freeze": "6c1ea6926d76e2ffcc5aeb8166d54adfff5d849e",
+      "m1_final_delivery": "6c1ea6926d76e2ffcc5aeb8166d54adfff5d849e",
+      "merged_build_commit": "6c1ea6926d76e2ffcc5aeb8166d54adfff5d849e"
+    },
+    "Platform": {
+      "manifest_source": "95dc8825baa978d80a75eab26008f4e913ae0d39",
+      "report_source_freeze": "95dc8825baa978d80a75eab26008f4e913ae0d39",
+      "m1_final_delivery": "95dc8825baa978d80a75eab26008f4e913ae0d39",
+      "merged_build_commit": "95dc8825baa978d80a75eab26008f4e913ae0d39"
+    },
+    "MDK-ARM": {
+      "manifest_source": "f72f12ff50a8fb8e0c6b5e200d36c0b4e64d175a",
+      "report_source_freeze": "f72f12ff50a8fb8e0c6b5e200d36c0b4e64d175a",
+      "m1_final_delivery": "f72f12ff50a8fb8e0c6b5e200d36c0b4e64d175a",
+      "merged_build_commit": "f72f12ff50a8fb8e0c6b5e200d36c0b4e64d175a"
+    }
+  },
+  "all_formal_roots_identical": true,
+  "manifest_matches_committed_m1_final_bytes": true,
+  "manifest_sha256": "404c39cde1ae6e21cb2065b4a008db332d03c18d523d89f2cca3cb918dbb3159",
+  "manifest_product_reference": "37d2a36dafb8ae53d1c79c42c640664f1acd8d3c",
+  "manifest_product_diff_from_reference": [],
+  "provenance_note": "Manifest declares 0ee86d8; report labels 8ef538d; final delivery is 50ed5bc. They are audited separately, not treated as the same commit."
+}

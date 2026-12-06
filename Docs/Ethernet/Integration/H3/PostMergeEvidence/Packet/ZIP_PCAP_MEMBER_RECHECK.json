@@ -1,0 +1,112 @@
+{
+  "audit_execution_status": "PASS",
+  "historical_h3_acceptance": "FAIL_PRESERVED",
+  "zip_path": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_FAIL_20261205_archive_01\\H3_FAIL_20261205_ORIGINALS_01.zip",
+  "zip_sha256_before": "bf50ee567d9f828e5f6824f71032eb835a13537be81a4c7c06aa507c4d09b854",
+  "zip_sha256_after": "bf50ee567d9f828e5f6824f71032eb835a13537be81a4c7c06aa507c4d09b854",
+  "zip_entries": 8504,
+  "zip_file_entries": 8504,
+  "matched_member_count": 1,
+  "member_name": "H3_V3_20261205_02_session/H3_VIDEO_02_original.pcapng",
+  "member_declared_bytes": 170146908,
+  "member_stream_read_bytes": 170146908,
+  "member_sha256": "601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4",
+  "member_zip_crc32": "59edc0b6",
+  "zip_member_stream_completed_without_crc_error": true,
+  "member_equals_external_original_pcap_by_size_and_sha": true,
+  "external_original_pcap_sha256": "601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4",
+  "original_index_record": {
+    "path": "H3_V3_20261205_02_session/H3_VIDEO_02_original.pcapng",
+    "bytes": 170146908,
+    "sha256": "601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4"
+  },
+  "original_archive_report_pcap_status": "NOT_PROVIDED",
+  "original_archive_report_field_assessment": "INCORRECT_METADATA: ZIP and original input index both include this exact PCAP; NOT_PROVIDED does not describe archive contents.",
+  "metadata_generation_root_cause": "NOT_PROVEN; no claim about ZIP/PCAP delivery chronology.",
+  "full_8504_member_rehash": "NOT_RUN; central directory counted, only named PCAP member streamed here.",
+  "protected_files_before": {
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_FAIL_20261205_archive_01\\H3_FAIL_20261205_ORIGINALS_01.zip": {
+      "bytes": 620438538,
+      "sha256": "bf50ee567d9f828e5f6824f71032eb835a13537be81a4c7c06aa507c4d09b854"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_V3_20261205_02_session\\H3_VIDEO_02_original.pcapng": {
+      "bytes": 170146908,
+      "sha256": "601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_FAIL_20261205_archive_01\\ARCHIVE_REPORT.json": {
+      "bytes": 753,
+      "sha256": "0f2affc15d0fa63a78cbd6d816584e580115e77fdf4739d9e7224d132ee6ebb2"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_FAIL_20261205_archive_01\\ORIGINAL_INPUT_INDEX.json": {
+      "bytes": 1666236,
+      "sha256": "60098971841f2e5f73de569b00f507c205d6704065f2281e3503af6bc5683ab4"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\PACKET_RECHECK_REPORT.md": {
+      "bytes": 4862,
+      "sha256": "a5acc3f2ebf4b80a7898b743fe03a845a7ba0d05155958bd76fd7ea10c932ff1"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\PACKET_RECHECK_SUMMARY.json": {
+      "bytes": 3605,
+      "sha256": "ceb584dd67a8be5da24e5d7d866ef6e8b90f5179b5c3ca08d9d500a90ee8c2e0"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\finalize_packet_recheck.py": {
+      "bytes": 8928,
+      "sha256": "6274747a7accb9ab764403ff89f824c8bc1afe53cae3628bc0940a01a676228e"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\OUTPUT_SHA256.json": {
+      "bytes": 3206,
+      "sha256": "2417dc7bea39991f27df9ad23d51638467602fa3d41ae23674bbb49ebfee490f"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\OUTPUT_SHA256SUMS.txt": {
+      "bytes": 1801,
+      "sha256": "f8ecce30dac5155d2fc449b36fb9bfc59de6ae07d3a655b4189367baaf95bfb1"
+    }
+  },
+  "protected_files_after": {
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_FAIL_20261205_archive_01\\H3_FAIL_20261205_ORIGINALS_01.zip": {
+      "bytes": 620438538,
+      "sha256": "bf50ee567d9f828e5f6824f71032eb835a13537be81a4c7c06aa507c4d09b854"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_V3_20261205_02_session\\H3_VIDEO_02_original.pcapng": {
+      "bytes": 170146908,
+      "sha256": "601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_FAIL_20261205_archive_01\\ARCHIVE_REPORT.json": {
+      "bytes": 753,
+      "sha256": "0f2affc15d0fa63a78cbd6d816584e580115e77fdf4739d9e7224d132ee6ebb2"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_FAIL_20261205_archive_01\\ORIGINAL_INPUT_INDEX.json": {
+      "bytes": 1666236,
+      "sha256": "60098971841f2e5f73de569b00f507c205d6704065f2281e3503af6bc5683ab4"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\PACKET_RECHECK_REPORT.md": {
+      "bytes": 4862,
+      "sha256": "a5acc3f2ebf4b80a7898b743fe03a845a7ba0d05155958bd76fd7ea10c932ff1"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\PACKET_RECHECK_SUMMARY.json": {
+      "bytes": 3605,
+      "sha256": "ceb584dd67a8be5da24e5d7d866ef6e8b90f5179b5c3ca08d9d500a90ee8c2e0"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\finalize_packet_recheck.py": {
+      "bytes": 8928,
+      "sha256": "6274747a7accb9ab764403ff89f824c8bc1afe53cae3628bc0940a01a676228e"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\OUTPUT_SHA256.json": {
+      "bytes": 3206,
+      "sha256": "2417dc7bea39991f27df9ad23d51638467602fa3d41ae23674bbb49ebfee490f"
+    },
+    "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_post_merge_closure_20261206_01\\packet_recheck\\OUTPUT_SHA256SUMS.txt": {
+      "bytes": 1801,
+      "sha256": "f8ecce30dac5155d2fc449b36fb9bfc59de6ae07d3a655b4189367baaf95bfb1"
+    }
+  },
+  "protected_bytes_unchanged": true,
+  "old_draft_files_preserved_but_superseded": [
+    "PACKET_RECHECK_REPORT.md",
+    "PACKET_RECHECK_SUMMARY.json",
+    "finalize_packet_recheck.py"
+  ],
+  "packet_recheck_rerun": "NOT_RUN; R1 refers to unchanged successful attempt_03 packet evidence.",
+  "completed_utc": "2026-12-06T03:39:07.505296+00:00",
+  "code_sha256": "8b2ec8b3833b60b6191bf64c8c6c76b40e7efb8a421e60b88fbe7b88eaf6c76b"
+}

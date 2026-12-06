@@ -1,0 +1,112 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "repository_input_consistency": "PASS",
+  "refs": {
+    "manifest_source": "0ee86d81996c6f3bd835f4ffff89f62f7bc476c9",
+    "report_source_freeze": "8ef538de2d31295d8104bf5e6f3d9f2ef0a9aed6",
+    "m1_final_delivery": "50ed5bcdcd4e680ad551d7a8975dda7771dd9d07",
+    "merged_build_commit": "e5c99ff274b5f99792a9a8d31dffc21deee6ac09"
+  },
+  "manifest_product_reference": "37d2a36dafb8ae53d1c79c42c640664f1acd8d3c",
+  "head_before": "e5c99ff274b5f99792a9a8d31dffc21deee6ac09",
+  "head_after": "e5c99ff274b5f99792a9a8d31dffc21deee6ac09",
+  "head_remained_exact_merge": true,
+  "tracked_status_before": "",
+  "all_consumed_current_files_stable_during_audit": true,
+  "formal_root_tree_identity": true,
+  "m1_to_merge_changed_paths_by_class": {
+    "DOCS_EVIDENCE": 43,
+    "TEST_ONLY": 1164
+  },
+  "profile_summary": {
+    "cm7_jpeg": {
+      "status": "PASS",
+      "repository_inputs": 351,
+      "dependency_units": 135,
+      "c_units": 134,
+      "external_headers": 10,
+      "checks": {
+        "manifest_record_bound_to_committed_result": true,
+        "repository_consumed_path_set_matches_m1": true,
+        "retained_m1_consumed_path_set_matches_manifest": true,
+        "every_consumed_repo_input_matches_m1_and_current": true,
+        "same_per_unit_dependency_sets": true,
+        "actual_C_ASM_LINK_response_options_match_except_roots": true,
+        "complete_project_semantic_differences_only_output_paths": true,
+        "external_consumed_headers_match_recorded_m1_hashes": true,
+        "scatter_bytes_match_m1_snapshot_and_four_commits": true,
+        "no_rte_components_header_consumed": true,
+        "native_complete_input_binding_pass": true,
+        "all_artifacts_match_saved_native_records": true,
+        "hex_bytes_identical_to_frozen_m1": true
+      }
+    },
+    "cm7_raw": {
+      "status": "PASS",
+      "repository_inputs": 351,
+      "dependency_units": 135,
+      "c_units": 134,
+      "external_headers": 10,
+      "checks": {
+        "manifest_record_bound_to_committed_result": true,
+        "repository_consumed_path_set_matches_m1": true,
+        "retained_m1_consumed_path_set_matches_manifest": true,
+        "every_consumed_repo_input_matches_m1_and_current": true,
+        "same_per_unit_dependency_sets": true,
+        "actual_C_ASM_LINK_response_options_match_except_roots": true,
+        "complete_project_semantic_differences_only_output_paths": true,
+        "external_consumed_headers_match_recorded_m1_hashes": true,
+        "scatter_bytes_match_m1_snapshot_and_four_commits": true,
+        "no_rte_components_header_consumed": true,
+        "native_complete_input_binding_pass": true,
+        "all_artifacts_match_saved_native_records": true,
+        "hex_bytes_identical_to_frozen_m1": true
+      }
+    },
+    "cm4": {
+      "status": "PASS",
+      "repository_inputs": 116,
+      "dependency_units": 50,
+      "c_units": 49,
+      "external_headers": 5,
+      "checks": {
+        "manifest_record_bound_to_committed_result": true,
+        "repository_consumed_path_set_matches_m1": true,
+        "retained_m1_consumed_path_set_matches_manifest": true,
+        "every_consumed_repo_input_matches_m1_and_current": true,
+        "same_per_unit_dependency_sets": true,
+        "actual_C_ASM_LINK_response_options_match_except_roots": true,
+        "complete_project_semantic_differences_only_output_paths": true,
+        "external_consumed_headers_match_recorded_m1_hashes": true,
+        "scatter_bytes_match_m1_snapshot_and_four_commits": true,
+        "no_rte_components_header_consumed": true,
+        "native_complete_input_binding_pass": true,
+        "all_artifacts_match_saved_native_records": true,
+        "hex_bytes_identical_to_frozen_m1": true
+      }
+    }
+  },
+  "toolchain_current_bindings": [
+    {
+      "path": "D:\\32\\UV4\\UV4.exe",
+      "current_sha256": "73b936708c112a607171467f9e89c61314761d277f22b7d3be5e715f151b0e00",
+      "native_build_record_sha256": "73b936708c112a607171467f9e89c61314761d277f22b7d3be5e715f151b0e00",
+      "matches_native_record": true
+    },
+    {
+      "path": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe",
+      "current_sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+      "native_build_record_sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+      "matches_native_record": true
+    }
+  ],
+  "external_binary_historical_identity": "NOT_PROVEN",
+  "external_binary_boundary": "Audited M1 FINAL_INPUTS and formal RawRuns record compiler version/path, consumed external header hashes and projects, not historical UV4/ARMCC/linker/runtime-library binary hashes. Current native tool hashes are bound, but binary identity across M1 and merge builds is not inferred from equal version strings.",
+  "pack_boundary": "Complete generated-project semantics, include order and consumed .d inputs are checked. An installed pack search path is not proof that every pack file was consumed. No full historical external pack installation identity is claimed.",
+  "artifact_boundary": "All three full HEX files match frozen M1 SHA-256 exactly. AXF/MAP differ and no whole-AXF debug-data equivalence is claimed.",
+  "historical_fail_boundary": "Original JPEG/CM4 collector FAIL diagnostics remain unchanged; independent complete-input acceptance is a separate result.",
+  "hardware": "NOT_RUN",
+  "source_write": "NONE",
+  "git_write": "NONE",
+  "rebuild": "NOT_RUN"
+}

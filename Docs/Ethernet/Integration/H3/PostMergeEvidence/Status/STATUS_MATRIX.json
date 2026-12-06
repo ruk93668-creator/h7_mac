@@ -1,0 +1,107 @@
+{
+  "review_kind": "POST_MERGE_READ_ONLY_STATUS_ALIGNMENT",
+  "observed_head": "e5c99ff274b5f99792a9a8d31dffc21deee6ac09",
+  "merge_sha": "e5c99ff274b5f99792a9a8d31dffc21deee6ac09",
+  "status": "EVIDENCE_ALIGNED_WITH_OPEN_ISSUES",
+  "hardware_operation": "NONE",
+  "items": [
+    {
+      "id": "S01",
+      "area": "Approved merge",
+      "status": "MERGED_WITH_KNOWN_ISSUES",
+      "scope": "Recorded local and remote main e5c99ff; merge parents 851c111 + 9f26610. This read-only review did not contact remote.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\push_verification\\MERGE_RESULT.json"
+    },
+    {
+      "id": "S02",
+      "area": "Formal CM7 JPEG / Raw / CM4",
+      "status": "PASS",
+      "scope": "3 fresh native ARMCC5 builds; each exit0, Error0, Warning0; complete committed input binding independently accepted. Original collector FAIL retained, not rewritten.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\formal_builds\\FINAL_BUILD_RESULTS.json"
+    },
+    {
+      "id": "S03",
+      "area": "Executed host case matrix",
+      "status": "FAIL",
+      "scope": "514 case runs: 512 PASS, 2 historical FAIL (ApplicationV3 scenario143 O0/O2 line3877); no skipped or reclassified case. Not all software tests PASS.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\host_regressions\\POST_MERGE_HOST_REGRESSION_SUMMARY.json"
+    },
+    {
+      "id": "S04",
+      "area": "Additional E5/E6/E7/E7-QVGA native runners",
+      "status": "PASS",
+      "scope": "4 unchanged runner invocations exit0 with deterministic fixtures; separate from 514 case count; no claim every repository test executed.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\host_regressions\\POST_MERGE_HOST_REGRESSION_REPORT.md"
+    },
+    {
+      "id": "S05",
+      "area": "Test fixture compiler diagnostics",
+      "status": "KNOWN_WARNING",
+      "scope": "6 ARMCC #111-D unreachable-statement instances at MediaLease/media_lease_test.c:541, O0/O2 in three fixtures. They are not formal firmware warnings.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\host_regressions\\POST_MERGE_HOST_REGRESSION_REPORT.md"
+    },
+    {
+      "id": "S06",
+      "area": "Historical H3 fixed data window",
+      "status": "PASS_IN_LIMITED_WINDOW",
+      "scope": "Run H3_20261205_02, first300 frames IDs1..300, 25.345426803424598 FPS, CRC/missing/duplicate/reorder/invalid0. This subset is not overall hardware acceptance.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_V3_20261205_02\\DATA_WINDOW.json"
+    },
+    {
+      "id": "S07",
+      "area": "Historical H3 complete receiver/display run",
+      "status": "FAIL",
+      "scope": "operator_closed_before_stop_evidence; full Raw receiver76075 datagrams/8401 JPEG/6 missing frame IDs/3timeouts/2evictions; diagnostic full-stream23.392203712676903 FPS. Original FAIL retained.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_V3_20261205_02\\CAPTURE_SUMMARY.json"
+    },
+    {
+      "id": "S08",
+      "area": "Historical STOP closure",
+      "status": "PARTIAL_EVIDENCE",
+      "scope": "User normal-STOP public values agree with retirement gates; complete terminal command/requester/sequence identity and all planned proof were not captured. No invented lease count or reconstructed original capture manifest.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_V3_20261205_02_session\\OfflineMdioStopAudit_01\\OFFLINE_MDIO_STOP_AUDIT.json"
+    },
+    {
+      "id": "S09",
+      "area": "Physical E2E latency",
+      "status": "NOT_VERIFIED",
+      "scope": "External11.1332s video does not cover11.797s fixed window; clipped reference and endpoint/exposure/readout evidence inadequate. P50/P95/max remain null, not software decoding age.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_V3_20261205_02_session\\OfflineVideoAudit_01\\OFFLINE_VIDEO_AUDIT.json"
+    },
+    {
+      "id": "S10",
+      "area": "MDIO root cause and loss attribution",
+      "status": "NOT_PROVEN",
+      "scope": "Recorded0->3 stage2 plus historical+66 remain open; first-fault scene incomplete and warm-reset attribution unresolved. No proven causal link to receiving omissions.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\Ethernet\\hardware\\H3_V3_20261205_02_session\\OfflineMdioStopAudit_01\\OFFLINE_MDIO_STOP_AUDIT.json"
+    },
+    {
+      "id": "S11",
+      "area": "Post-merge hardware / GUI / real socket rerun",
+      "status": "NOT_RUN",
+      "scope": "No board download/reset/network/GUI/hardware test in this post-merge review. This does not replace the earlier actual H3 FAIL.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\host_regressions\\POST_MERGE_HOST_REGRESSION_SUMMARY.json"
+    },
+    {
+      "id": "S12",
+      "area": "Temporary H3 source cleanup",
+      "status": "NOT_DONE_ACCEPTED_RETAINED",
+      "scope": "Five Temp C/H files still tracked and unchanged. Formal projects/MAP have no active H3 test symbols/references. Repository cleanup is distinct from compile isolation.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\preservation_audit\\TEMP_FIVE_PRESERVATION.json"
+    },
+    {
+      "id": "S13",
+      "area": "Historical PCAP/archive preservation",
+      "status": "BYTE_PRESERVED_WITH_METADATA_INCONSISTENCY",
+      "scope": "PCAP and ZIP/index all byte-verified; archive has8504 files incl originals and later analyses. Old ARCHIVE_REPORT pcap_status NOT_PROVIDED contradicts included PCAP. Large raw originals remain local; not uploaded by this merge.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_merge_closure_audit_20261206_01\\pcap_consistency\\PCAP_CONSISTENCY_AUDIT.md"
+    },
+    {
+      "id": "S14",
+      "area": "Old committed H3 phase documents",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "scope": "82072eb/fffa7/9f documents precede run02; NOT_RUN/architecture blocker were stage-specific, not present-run facts. New post-merge entry should link exact runtime evidence without rewriting old documents.",
+      "evidence": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\main_worktree\\Docs\\Ethernet\\Integration\\H3\\CURRENT_STATUS.md"
+    }
+  ]
+}

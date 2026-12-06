@@ -1,0 +1,50 @@
+{
+  "audit_status": "PROTECTED_FILES_UNCHANGED",
+  "protected_files": 25,
+  "pcap_sha256_expected": "601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4",
+  "zip_sha256_expected": "bf50ee567d9f828e5f6824f71032eb835a13537be81a4c7c06aa507c4d09b854",
+  "protected_before_after_equal": true,
+  "temp_five": [
+    {
+      "path": "Tests/Ethernet/MainH3/Temp/h3_control_bridge.c",
+      "expected": "71dc77f9114c0818877d16569a4f320ea008c85016e10c40d34a129fca521d3d",
+      "actual": "71dc77f9114c0818877d16569a4f320ea008c85016e10c40d34a129fca521d3d",
+      "preserved": true
+    },
+    {
+      "path": "Tests/Ethernet/MainH3/Temp/h3_control_bridge.h",
+      "expected": "f104a63fb5c0364cf844fa143cfa5fa7ae1e39dd201a2c09cca2042321bbe6e0",
+      "actual": "f104a63fb5c0364cf844fa143cfa5fa7ae1e39dd201a2c09cca2042321bbe6e0",
+      "preserved": true
+    },
+    {
+      "path": "Tests/Ethernet/MainH3/Temp/h3_poll_link.c",
+      "expected": "48c9e363b4109c0485f753faf5c3b6da3f0bced36ac04457ca3145fc03c995fb",
+      "actual": "48c9e363b4109c0485f753faf5c3b6da3f0bced36ac04457ca3145fc03c995fb",
+      "preserved": true
+    },
+    {
+      "path": "Tests/Ethernet/MainH3/Temp/h3_test_service.c",
+      "expected": "4e6548406a46d47db32829e2d434795d5958fa9f4ee4887764f5c0f719bcbc66",
+      "actual": "4e6548406a46d47db32829e2d434795d5958fa9f4ee4887764f5c0f719bcbc66",
+      "preserved": true
+    },
+    {
+      "path": "Tests/Ethernet/MainH3/Temp/h3_test_service.h",
+      "expected": "64acb5a2de5c4df284594e7e929f1e402099ba01df24e824c873f06db0e2e3e8",
+      "actual": "64acb5a2de5c4df284594e7e929f1e402099ba01df24e824c873f06db0e2e3e8",
+      "preserved": true
+    }
+  ],
+  "historical_archive_report_pcap_status": "NOT_PROVIDED",
+  "original_h3_status": "FAIL",
+  "original_failure_reason": null,
+  "all_zip_members_reverified": "NOT_RUN; only original ZIP file SHA rechecked, no new all-8504 archive audit",
+  "historical_8504_archive_index_sha256": "60098971841f2e5f73de569b00f507c205d6704065f2281e3503af6bc5683ab4",
+  "root_cause": "NOT_PROVEN: specific Windows driver/socket-buffer/scheduling/persistence mechanism not independently reproduced",
+  "proved_boundary": "These exact 25 UDP payloads exist at PC capture point but are absent from all 76075 journal records and the original persisted datagrams.bin.",
+  "physical_latency": "NOT_VERIFIED",
+  "board": "NOT_RUN",
+  "socket": "NOT_RUN",
+  "gui": "NOT_RUN"
+}

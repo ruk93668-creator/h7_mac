@@ -1,0 +1,422 @@
+{
+  "audit_status": "SIX_PCAP_FRAMES_CRC_DECODE_MATCH",
+  "historical_h3_status": "FAIL_PRESERVED",
+  "evidence_kind": "OFFLINE_ORIGINAL_PCAP_NOT_NEW_HARDWARE",
+  "frames": [
+    {
+      "frame_id": 5841,
+      "frame_bytes": 11548,
+      "fragment_count": 9,
+      "pcap_packet_numbers": [
+        53616,
+        53617,
+        53618,
+        53619,
+        53620,
+        53621,
+        53622,
+        53623,
+        53624
+      ],
+      "missing_from_journal_packet_numbers": [
+        53621,
+        53622,
+        53623,
+        53624
+      ],
+      "missing_from_journal_offsets": [
+        6820,
+        8184,
+        9548,
+        10912
+      ],
+      "journal_present_fragments": [
+        {
+          "journal_index": 52996,
+          "offset": 0,
+          "length": 1364,
+          "udp_payload_sha256": "a2492dc09cf67d56fa42f9bb8e8f8120228578b4dfb29dd644118c9a9d9c6e20"
+        },
+        {
+          "journal_index": 52997,
+          "offset": 1364,
+          "length": 1364,
+          "udp_payload_sha256": "1ca6a2e1579d30a589f022cea02aabcf79dd8c2cf217ae3669d38a909514bd90"
+        },
+        {
+          "journal_index": 52998,
+          "offset": 2728,
+          "length": 1364,
+          "udp_payload_sha256": "362a133f8f7c45faf486f45440fdf12d9cb37abe78e26978e71e0c14994fab64"
+        },
+        {
+          "journal_index": 52999,
+          "offset": 4092,
+          "length": 1364,
+          "udp_payload_sha256": "15b161f76e1caf55139500c74096fe87f101a58f0d0c19f324472c9b771c1eaf"
+        },
+        {
+          "journal_index": 53000,
+          "offset": 5456,
+          "length": 1364,
+          "udp_payload_sha256": "485dd40c7963843fe4c36905467d14b8a9255efea92e1b6f559d89afdb9b599c"
+        }
+      ],
+      "crc32_computed": "dc08baf6",
+      "crc32_header": "dc08baf6",
+      "crc32_equal": true,
+      "jpeg_decoded": true,
+      "dimensions": [
+        320,
+        240
+      ],
+      "jpeg_sha256": "fc4bd5191ac05be1a01c0bcdafe025e127063ed541544f6097a58160f08402e3",
+      "equal_previous_reconstruction": true
+    },
+    {
+      "frame_id": 5842,
+      "frame_bytes": 11558,
+      "fragment_count": 9,
+      "pcap_packet_numbers": [
+        53625,
+        53626,
+        53627,
+        53628,
+        53629,
+        53630,
+        53631,
+        53632,
+        53633
+      ],
+      "missing_from_journal_packet_numbers": [
+        53625
+      ],
+      "missing_from_journal_offsets": [
+        0
+      ],
+      "journal_present_fragments": [
+        {
+          "journal_index": 53001,
+          "offset": 1364,
+          "length": 1364,
+          "udp_payload_sha256": "ca9a62a0fa5f1e3fceb998f7c35d5198630cf19112522c2c72249c714768d420"
+        },
+        {
+          "journal_index": 53002,
+          "offset": 2728,
+          "length": 1364,
+          "udp_payload_sha256": "f8246b418d591f76d3102f89e453d3e844703dfbafaef8c06c52e09e137055d8"
+        },
+        {
+          "journal_index": 53003,
+          "offset": 4092,
+          "length": 1364,
+          "udp_payload_sha256": "a6538727cc034f2a7d5406479e5cf12e6481b93b39950884ae670db11c1e97bf"
+        },
+        {
+          "journal_index": 53004,
+          "offset": 5456,
+          "length": 1364,
+          "udp_payload_sha256": "2c58cb85f71a3c36f9ecc12d7380114f3cfd43c0def2557c208412055ae745a0"
+        },
+        {
+          "journal_index": 53005,
+          "offset": 6820,
+          "length": 1364,
+          "udp_payload_sha256": "f66201b5c88d06735238837db17a486891652e104ea16c34b7d8e331756b1753"
+        },
+        {
+          "journal_index": 53006,
+          "offset": 8184,
+          "length": 1364,
+          "udp_payload_sha256": "8446780306401bf660adf03741bc5832d9c5c15ebb88cbb6ebe2409bb1eaeb9a"
+        },
+        {
+          "journal_index": 53007,
+          "offset": 9548,
+          "length": 1364,
+          "udp_payload_sha256": "3f53ec1869d390fc77b63b2eb996794502b9879f1883e7ec914baf37eafbc094"
+        },
+        {
+          "journal_index": 53008,
+          "offset": 10912,
+          "length": 646,
+          "udp_payload_sha256": "557684451fb63c9ee3b8d16d915695f3baba2730356bd55b0505219aa5473ee7"
+        }
+      ],
+      "crc32_computed": "3faa37b6",
+      "crc32_header": "3faa37b6",
+      "crc32_equal": true,
+      "jpeg_decoded": true,
+      "dimensions": [
+        320,
+        240
+      ],
+      "jpeg_sha256": "533a6553c3cb6168f02e8457a0d3e55f97776e32798e59939d84859394e63b8f",
+      "equal_previous_reconstruction": true
+    },
+    {
+      "frame_id": 7109,
+      "frame_bytes": 11531,
+      "fragment_count": 9,
+      "pcap_packet_numbers": [
+        65034,
+        65035,
+        65036,
+        65037,
+        65038,
+        65039,
+        65040,
+        65041,
+        65042
+      ],
+      "missing_from_journal_packet_numbers": [
+        65042
+      ],
+      "missing_from_journal_offsets": [
+        10912
+      ],
+      "journal_present_fragments": [
+        {
+          "journal_index": 64397,
+          "offset": 0,
+          "length": 1364,
+          "udp_payload_sha256": "d8dcd739989c24e4189f51dc045a3ea95f50cb4957fa24aada6087401833d4f2"
+        },
+        {
+          "journal_index": 64398,
+          "offset": 1364,
+          "length": 1364,
+          "udp_payload_sha256": "b1680bb89505617541e3b70c6af7e5528f6a9dac75381c54385805af6d618664"
+        },
+        {
+          "journal_index": 64399,
+          "offset": 2728,
+          "length": 1364,
+          "udp_payload_sha256": "d44c0c9a615b23b49c1259d3eccfbd9becb2b123544f1b7cce06e11ced62ba61"
+        },
+        {
+          "journal_index": 64400,
+          "offset": 4092,
+          "length": 1364,
+          "udp_payload_sha256": "02444932dc31e104a5d5692e0ccdafbf98008e690056db04310d171e9495f2e0"
+        },
+        {
+          "journal_index": 64401,
+          "offset": 5456,
+          "length": 1364,
+          "udp_payload_sha256": "b892330322b84739d9c9c51a0320264524fee814d702e72b846fc5fc20d4b460"
+        },
+        {
+          "journal_index": 64402,
+          "offset": 6820,
+          "length": 1364,
+          "udp_payload_sha256": "85918f52a85f842990725fca9239d80c8050825c7524c0818511080f0fc74ba6"
+        },
+        {
+          "journal_index": 64403,
+          "offset": 8184,
+          "length": 1364,
+          "udp_payload_sha256": "471ffc718cf53aa00809bf38450f961807de7a9112aad0eb5a11ebea17f2678d"
+        },
+        {
+          "journal_index": 64404,
+          "offset": 9548,
+          "length": 1364,
+          "udp_payload_sha256": "1120557186a42c3e3c1a18f20d7e0d1b5a0bc5db7b267e53fa327854e1715c90"
+        }
+      ],
+      "crc32_computed": "25eeec09",
+      "crc32_header": "25eeec09",
+      "crc32_equal": true,
+      "jpeg_decoded": true,
+      "dimensions": [
+        320,
+        240
+      ],
+      "jpeg_sha256": "bf83e527c2f857a605045a355d818b9cf5d3d295fccd5dd499867faebf07a7f2",
+      "equal_previous_reconstruction": true
+    },
+    {
+      "frame_id": 7110,
+      "frame_bytes": 11533,
+      "fragment_count": 9,
+      "pcap_packet_numbers": [
+        65043,
+        65044,
+        65045,
+        65046,
+        65047,
+        65048,
+        65049,
+        65050,
+        65051
+      ],
+      "missing_from_journal_packet_numbers": [
+        65043,
+        65044,
+        65045,
+        65046,
+        65047,
+        65048,
+        65049,
+        65050,
+        65051
+      ],
+      "missing_from_journal_offsets": [
+        0,
+        1364,
+        2728,
+        4092,
+        5456,
+        6820,
+        8184,
+        9548,
+        10912
+      ],
+      "journal_present_fragments": [],
+      "crc32_computed": "797a73cc",
+      "crc32_header": "797a73cc",
+      "crc32_equal": true,
+      "jpeg_decoded": true,
+      "dimensions": [
+        320,
+        240
+      ],
+      "jpeg_sha256": "d672c6f74235f33c79856cf372d672b8c7cda9aebe5f40c7dd6fcca9aa169173",
+      "equal_previous_reconstruction": true
+    },
+    {
+      "frame_id": 8205,
+      "frame_bytes": 11496,
+      "fragment_count": 9,
+      "pcap_packet_numbers": [
+        74907,
+        74908,
+        74909,
+        74910,
+        74911,
+        74912,
+        74913,
+        74914,
+        74915
+      ],
+      "missing_from_journal_packet_numbers": [
+        74912,
+        74913,
+        74914,
+        74915
+      ],
+      "missing_from_journal_offsets": [
+        6820,
+        8184,
+        9548,
+        10912
+      ],
+      "journal_present_fragments": [
+        {
+          "journal_index": 74251,
+          "offset": 0,
+          "length": 1364,
+          "udp_payload_sha256": "ffeb16368b97c5f3dfb7ae6d4f06ced3fad3593b9ace312f7513ecdc9a4cdd34"
+        },
+        {
+          "journal_index": 74252,
+          "offset": 1364,
+          "length": 1364,
+          "udp_payload_sha256": "5a179509da4758b06004c07c0ac1cf055a664e149397a68a29d1f6530784f271"
+        },
+        {
+          "journal_index": 74253,
+          "offset": 2728,
+          "length": 1364,
+          "udp_payload_sha256": "ad6e25aa6a962a7b468111bad42780641a581f9694246454698b552127a9a885"
+        },
+        {
+          "journal_index": 74254,
+          "offset": 4092,
+          "length": 1364,
+          "udp_payload_sha256": "e40c6223bc949745e5d51c6451bebe5d2d2a448e9e4a582c7e80d6a2171712a0"
+        },
+        {
+          "journal_index": 74255,
+          "offset": 5456,
+          "length": 1364,
+          "udp_payload_sha256": "c57d9abffbd86750e494c72422c6ab58da9872923faf7acd721cf227dc242ff8"
+        }
+      ],
+      "crc32_computed": "c24d9559",
+      "crc32_header": "c24d9559",
+      "crc32_equal": true,
+      "jpeg_decoded": true,
+      "dimensions": [
+        320,
+        240
+      ],
+      "jpeg_sha256": "73b5cc2f44106e44b96e914a2d8a9d7b45f4af48c304fd199dda3ff3dbf7b01b",
+      "equal_previous_reconstruction": true
+    },
+    {
+      "frame_id": 8206,
+      "frame_bytes": 11545,
+      "fragment_count": 9,
+      "pcap_packet_numbers": [
+        74916,
+        74917,
+        74918,
+        74919,
+        74920,
+        74921,
+        74922,
+        74923,
+        74924
+      ],
+      "missing_from_journal_packet_numbers": [
+        74916,
+        74917,
+        74918,
+        74919,
+        74920,
+        74921
+      ],
+      "missing_from_journal_offsets": [
+        0,
+        1364,
+        2728,
+        4092,
+        5456,
+        6820
+      ],
+      "journal_present_fragments": [
+        {
+          "journal_index": 74256,
+          "offset": 8184,
+          "length": 1364,
+          "udp_payload_sha256": "689d2d3659abde555dfee05f2889261f96ba24cf6c3e5ea7ee0abd4d516e1c4a"
+        },
+        {
+          "journal_index": 74257,
+          "offset": 9548,
+          "length": 1364,
+          "udp_payload_sha256": "1184827e593823dd0eb1094edce0a44a2069ae23a6142aba10fd559925d8788e"
+        },
+        {
+          "journal_index": 74258,
+          "offset": 10912,
+          "length": 633,
+          "udp_payload_sha256": "3da6ba64993e46c00b414e8583b9f66c5c2a12578c76c5d00f727909500a13c0"
+        }
+      ],
+      "crc32_computed": "5f71b058",
+      "crc32_header": "5f71b058",
+      "crc32_equal": true,
+      "jpeg_decoded": true,
+      "dimensions": [
+        320,
+        240
+      ],
+      "jpeg_sha256": "c9ad485f9498c201cb1ef164a193a4baff73f378b10ddc614a0157dd13f7e8f8",
+      "equal_previous_reconstruction": true
+    }
+  ]
+}

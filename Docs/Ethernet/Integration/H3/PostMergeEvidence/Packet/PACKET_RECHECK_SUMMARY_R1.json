@@ -1,0 +1,133 @@
+{
+  "audit_execution_status": "PASS",
+  "historical_hardware_acceptance": "FAIL_PRESERVED",
+  "scope": "offline existing files only; no live capture, board, socket, GUI, production/test edit or Git write",
+  "frozen_pcap_sha256": "601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4",
+  "frozen_zip_sha256": "bf50ee567d9f828e5f6824f71032eb835a13537be81a4c7c06aa507c4d09b854",
+  "original_capture_errors": [
+    {
+      "kind": "operator_closed_before_stop_evidence",
+      "utc": "2026-12-05T11:00:38.546344+00:00"
+    }
+  ],
+  "original_fixed_window_frames": 300,
+  "original_fixed_window_fps": 25.345426803424598,
+  "original_full_completed_frames": 8401,
+  "original_full_span_seconds": 359.094,
+  "original_full_completion_fps_diagnostic": 23.392203712676903,
+  "original_receiver_closure": "3 timed out frames, 2 evicted frames; six completed-frame IDs missing",
+  "verified_original_journal_datagrams": 76075,
+  "pcap_filtered_datagrams": 121820,
+  "unjournaled_captured_datagrams": 25,
+  "missing_frame_ids": [
+    5841,
+    5842,
+    7109,
+    7110,
+    8205,
+    8206
+  ],
+  "groups": [
+    {
+      "packet_numbers": [
+        53621,
+        53622,
+        53623,
+        53624,
+        53625
+      ],
+      "frame_ids": [
+        5841,
+        5842
+      ],
+      "packet_count": 5,
+      "before_matched_pcap_packet": 53620,
+      "after_matched_pcap_packet": 53626,
+      "before_journal_index": 53000,
+      "after_journal_index": 53001
+    },
+    {
+      "packet_numbers": [
+        65042,
+        65043,
+        65044,
+        65045,
+        65046,
+        65047,
+        65048,
+        65049,
+        65050,
+        65051
+      ],
+      "frame_ids": [
+        7109,
+        7110
+      ],
+      "packet_count": 10,
+      "before_matched_pcap_packet": 65041,
+      "after_matched_pcap_packet": 65052,
+      "before_journal_index": 64404,
+      "after_journal_index": 64405
+    },
+    {
+      "packet_numbers": [
+        74912,
+        74913,
+        74914,
+        74915,
+        74916,
+        74917,
+        74918,
+        74919,
+        74920,
+        74921
+      ],
+      "frame_ids": [
+        8205,
+        8206
+      ],
+      "packet_count": 10,
+      "before_matched_pcap_packet": 74911,
+      "after_matched_pcap_packet": 74922,
+      "before_journal_index": 74255,
+      "after_journal_index": 74256
+    }
+  ],
+  "six_pcap_frames_crc_length_jpeg_decode_verified": true,
+  "jpeg_sha256_equal_prior_reconstruction": true,
+  "protected_before_after_equal": true,
+  "temp_five_sha256_equal_frozen_merge_preservation_manifest": true,
+  "root_cause": "NOT_PROVEN: concrete Windows driver, socket buffer, scheduler or persistence failure not independently reproduced.",
+  "proven_boundary": "25 exact datagrams are present in original PCAP but absent from original 76075-row receiver journal and persisted length-prefixed binary.",
+  "excluded_claims": [
+    "No proof that board failed to emit these25 datagrams.",
+    "No attribution of this25-packet gap to physical link loss.",
+    "No proof of a specific OS/socket/capture/drop mechanism.",
+    "No physical latency acceptance or STOP acceptance created."
+  ],
+  "old_archive_pcap_note": "Original ZIP contains the named170146908B PCAP member with SHA601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4. Original ARCHIVE_REPORT.pcap_status=NOT_PROVIDED is incorrect metadata and is preserved unchanged. The prior draft chronology claim is withdrawn; metadata-generation cause is NOT_PROVEN.",
+  "audit_tool_failed_attempts_preserved": [
+    "ATTEMPT_01_TOOL_FAILURE.json",
+    "ATTEMPT_02_TOOL_FAILURE.json"
+  ],
+  "completed_utc": "2026-12-06T03:34:38.952364+00:00",
+  "archive_metadata_field_status": "INCORRECT_METADATA_PRESERVED",
+  "archive_metadata_root_cause": "NOT_PROVEN",
+  "zip_pcap_member_verified": {
+    "member": "H3_V3_20261205_02_session/H3_VIDEO_02_original.pcapng",
+    "bytes": 170146908,
+    "sha256": "601e8fffc11ae691e6a3d35b62156606eec51c2c3dd78c1aa36516ce6b9f00e4",
+    "zip_entries": 8504,
+    "zip_file_entries": 8504
+  },
+  "supersedes_unpublished_draft": {
+    "path": "PACKET_RECHECK_SUMMARY.json",
+    "sha256": "ceb584dd67a8be5da24e5d7d866ef6e8b90f5179b5c3ca08d9d500a90ee8c2e0"
+  },
+  "packet_evidence_unchanged": [
+    "attempt_03/TWENTY_FIVE_PACKET_RECHECK.json",
+    "attempt_03/SIX_FRAME_RECHECK.json",
+    "attempt_03/FULL_JOURNAL_MAP_RECHECK.json"
+  ],
+  "revision_utc": "2026-12-06T03:39:07.507295+00:00"
+}

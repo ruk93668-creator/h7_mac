@@ -1,0 +1,28 @@
+{
+  "audit_status": "76075_OF_76075_EXACT",
+  "journal_datagrams": 76075,
+  "matched_packets": 76075,
+  "filtered_pcap_datagrams": 121820,
+  "original_map_sha256": "a9bc6735ee203d1a174f8ca38cd5ea46dfc1fcccf09f8139700fa36b916d74db",
+  "packet_order_preserved": true,
+  "journal_payload_sha256_all_verified": true,
+  "length_prefixed_journal_records_sha256": "a8830eac797e12654dbe3d17baf9a0543b67e60e596b00b97fbf13f2d4820d00",
+  "length_prefixed_matched_pcap_records_sha256": "a8830eac797e12654dbe3d17baf9a0543b67e60e596b00b97fbf13f2d4820d00",
+  "equals_original_datagrams_bin_sha256": true,
+  "original_map_reused_but_every_mapped_payload_independently_read_from_original_pcap": true,
+  "pcap_metadata": {
+    "packet_count": 123030,
+    "block_counts": {
+      "0xa0d0d0a": 1,
+      "0x1": 1,
+      "0x6": 123030,
+      "0x5": 1
+    },
+    "interfaces": [
+      {
+        "link_type": 1,
+        "snaplen": 262144
+      }
+    ]
+  }
+}

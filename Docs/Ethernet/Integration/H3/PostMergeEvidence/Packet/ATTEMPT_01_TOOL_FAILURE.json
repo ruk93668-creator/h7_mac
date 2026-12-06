@@ -1,0 +1,9 @@
+{
+  "audit_execution": "FAIL",
+  "scope": "new offline audit tool only; not a new hardware/source-integrity failure",
+  "error": "AssertionError at line178 on first journal record",
+  "root_cause": "Audit tool omitted 4-byte big-endian length prefix used by frozen h3_common.DatagramArchive.append/read_archive.",
+  "first_script_sha256": "9d68f4e12393a4504e17cc154dd2b5b21055d138fbf616fad6780ad447ce51fa",
+  "originals_modified": false,
+  "tests_or_production_modified": false
+}

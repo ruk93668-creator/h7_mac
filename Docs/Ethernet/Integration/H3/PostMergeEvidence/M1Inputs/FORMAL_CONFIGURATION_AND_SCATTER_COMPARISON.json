@@ -1,0 +1,89 @@
+{
+  "cm7_jpeg": {
+    "m1_project_sha256": "88194e87b40188440034fbff4fca0537a1d5f05257f11ab73e5ceedbb220e415",
+    "merge_project_sha256": "1439967f00f894cb3a36d9ad3b8f40a5d81eae22d475582db004932826468b97",
+    "complete_xml_differences": [
+      {
+        "path": "/Targets[2]/Target[1]/TargetOption[5]/TargetCommonOption[0]/ListingPath[35]",
+        "before": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_jpeg\\",
+          "attributes": {}
+        },
+        "after": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\formal_builds\\cm7_jpeg\\artifacts\\",
+          "attributes": {}
+        }
+      },
+      {
+        "path": "/Targets[2]/Target[1]/TargetOption[5]/TargetCommonOption[0]/OutputDirectory[28]",
+        "before": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_jpeg\\",
+          "attributes": {}
+        },
+        "after": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\formal_builds\\cm7_jpeg\\artifacts\\",
+          "attributes": {}
+        }
+      }
+    ],
+    "differences_limited_to_output_and_listing_paths": true
+  },
+  "cm7_raw": {
+    "m1_project_sha256": "32e5fa55728f8d92e08b92bb4754c7df5d2934359272a452062fa55183fb9eb3",
+    "merge_project_sha256": "c07886c1493c81460538d89ad2466568f0c3fd7944675a3bb52989a5b1365797",
+    "complete_xml_differences": [
+      {
+        "path": "/Targets[2]/Target[1]/TargetOption[5]/TargetCommonOption[0]/ListingPath[35]",
+        "before": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_raw\\",
+          "attributes": {}
+        },
+        "after": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\formal_builds\\cm7_raw\\artifacts\\",
+          "attributes": {}
+        }
+      },
+      {
+        "path": "/Targets[2]/Target[1]/TargetOption[5]/TargetCommonOption[0]/OutputDirectory[28]",
+        "before": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm7_raw\\",
+          "attributes": {}
+        },
+        "after": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\formal_builds\\cm7_raw\\artifacts\\",
+          "attributes": {}
+        }
+      }
+    ],
+    "differences_limited_to_output_and_listing_paths": true
+  },
+  "cm4": {
+    "m1_project_sha256": "dd5752c65a4009cc2ee75869af0feeb7c5fc2db4e0fdb2e47c56dadb66cb7148",
+    "merge_project_sha256": "1d2797dce24e466ae2fdc26a5b264cde34758dd9f64ed207a8ae929801c9bb09",
+    "complete_xml_differences": [
+      {
+        "path": "/Targets[2]/Target[0]/TargetOption[5]/TargetCommonOption[0]/ListingPath[35]",
+        "before": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm4\\",
+          "attributes": {}
+        },
+        "after": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\formal_builds\\cm4\\artifacts\\",
+          "attributes": {}
+        }
+      },
+      {
+        "path": "/Targets[2]/Target[0]/TargetOption[5]/TargetCommonOption[0]/OutputDirectory[28]",
+        "before": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\ethernet_m1_validation_20261205_02\\formal\\cm4\\",
+          "attributes": {}
+        },
+        "after": {
+          "text": "D:\\32\\STM32H7\\h7_mac_wk\\output\\H3_approved_merge_20261206_01\\formal_builds\\cm4\\artifacts\\",
+          "attributes": {}
+        }
+      }
+    ],
+    "differences_limited_to_output_and_listing_paths": true
+  }
+}
