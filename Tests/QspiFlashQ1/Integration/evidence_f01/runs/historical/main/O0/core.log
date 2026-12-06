@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_qflash\output\QspiMainlineR1\worktree\output\QspiF01\run02\main_tree\Tests\UsbUvcDescriptors\run_string_tests.py", line 62, in <module>
+    run(["D:/32/ARM/ARMCC/Bin/armlink.exe", *objects, "--entry", "UvcString_TestRun", "--scatter",
+  File "D:\32\STM32H7\h7_mac_qflash\output\QspiMainlineR1\worktree\output\QspiF01\run02\main_tree\Tests\UsbUvcDescriptors\run_string_tests.py", line 46, in run
+    raise RuntimeError(output)
+RuntimeError: Error: L6218E: Undefined symbol Platform_SyncDisableIrq (referred from string_control_test.o).
+Error: L6218E: Undefined symbol Platform_SyncGetPrimask (referred from string_control_test.o).
+Error: L6218E: Undefined symbol Platform_SyncMemoryBarrier (referred from string_control_test.o).
+Error: L6218E: Undefined symbol Platform_SyncRestoreIrq (referred from string_control_test.o).
+Finished: 0 information, 0 warning and 4 error messages.
+

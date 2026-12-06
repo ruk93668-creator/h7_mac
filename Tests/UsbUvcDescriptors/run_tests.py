@@ -1,4 +1,5 @@
 """Compile the actual descriptor module; execute getters as ARM code, then audit bytes."""
+import argparse
 import hashlib
 import io
 import json
@@ -20,14 +21,28 @@ from elftools.elf.elffile import ELFFile
 
 COMMANDS = []
 TOOL = Path('D:/32/ARM/ARMCC/Bin')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--optimization', choices=('O0','O2'), default='O0')
+parser.add_argument('--output-dir', type=Path)
+parser.add_argument('--dependency-profile', choices=('historical','current-layout'), default='historical')
+CONFIG = parser.parse_args()
+OUTPUT = CONFIG.output_dir.resolve() if CONFIG.output_dir else HERE
+if CONFIG.output_dir:
+    OUTPUT.mkdir(parents=True, exist_ok=False)
+OPTIMIZATION = '-' + CONFIG.optimization
+
 
 
 def run(command):
     command = list(map(str, command))
     result = subprocess.run(command, cwd=ROOT, capture_output=True)
     output = (result.stdout + result.stderr).decode('utf-8', errors='replace')
-    COMMANDS.append(dict(command=subprocess.list2cmdline(command), returncode=result.returncode, output=output))
-    (HERE / 'commands.json').write_text(json.dumps(COMMANDS, indent=2), encoding='utf-8')
+    phase = 'COMPILE' if '-c' in command else 'LINK' if Path(command[0]).name.lower() == 'armlink.exe' else 'TOOL'
+    actual_opt = [a for a in command if a in ('-O0','-O1','-O2','-O3')]
+    COMMANDS.append(dict(command=subprocess.list2cmdline(command), argv=command, phase=phase, optimization=actual_opt, returncode=result.returncode, output=output))
+    (OUTPUT / 'commands.json').write_text(json.dumps(COMMANDS, indent=2), encoding='utf-8')
+    if phase == 'COMPILE':
+        assert actual_opt == [OPTIMIZATION], (CONFIG.optimization, command)
     if result.returncode or 'warning' in output.lower():
         raise RuntimeError(output)
 
@@ -38,15 +53,18 @@ def compile_module():
         temp = Path(temp)
         scatter = temp / 'test.sct'
         scatter.write_text('LR_TEST 0x08000000 0x100000 {\n ER_TEST 0x08000000 { .ANY (+RO) }\n RW_TEST 0x20000000 0x40000 { .ANY (+RW +ZI) }\n}\n')
-        args = [TOOL / 'armcc.exe', '--cpu', 'Cortex-M7', '--c99', '-O0',
+        args = [TOOL / 'armcc.exe', '--cpu', 'Cortex-M7', '--c99', OPTIMIZATION,
                 '-DSTM32H747xx', '-DCORE_CM7']
         for include in ['CM7/Media/JPEG', 'CM7/Service/IPC', 'CM7/Service/Storage', 'CM7/Service/USB', 'CM7/Platform/IPC', 'CM7/Platform/RTOS', 'CM7/Platform/Storage', 'CM7/Platform/Sync', 'CM7/Platform/Time', 'CM7/Platform/USB', 'CM7/Application', 'Common/Framework/Inc', 'Common/IPC/Inc', 'Common/Inc', 'Common/Media/Inc', 'Common/Runtime/Inc', 'Drivers/CMSIS/Include', 'Drivers/CMSIS/Device/ST/STM32H7xx/Include', 'Middlewares/ST/STM32_USB_Device_Library/Core/Inc']:
             args += ['-I', ROOT / include]
+        if CONFIG.dependency_profile == 'current-layout':
+            args += ['-I', ROOT / 'CM7/ApplicationV3/Core']
         obj, image = temp / 'descriptor.o', temp / 'descriptor.axf'
         helper = temp / 'config.c'
         helper.write_text('#include "video_config.h"\n#include "usb_uvc_desc.h"\nint P0Test_Configure(void){const VideoConfig_t *v=VideoConfig_GetDefault();VideoStreamConfig_t c;c.camera=v->camera;c.fps=v->output_fps;return USB_UVC_ConfigureFSDescriptor(&c);}\n')
         run(args + ['-c', helper, '-o', temp / 'config.o'])
-        run(args + ['-c', ROOT / 'CM7/Application/video_config.c', '-o', temp / 'default.o'])
+        video_source = 'CM7/ApplicationV3/Core/video_config.c' if CONFIG.dependency_profile == 'current-layout' else 'CM7/Application/video_config.c'
+        run(args + ['-c', ROOT / video_source, '-o', temp / 'default.o'])
         run(args + ['-c', ROOT / 'CM7/Service/USB/usb_uvc_desc.c', '-o', obj])
         run([TOOL / 'armlink.exe', obj, temp / 'config.o', temp / 'default.o', '--keep=P0Test_Configure', '--entry', 'USB_UVC_GetFSConfigDescriptor',
              '--keep=USB_UVC_GetDeviceDescriptor', '--keep=USB_UVC_GetLangIDStrDescriptor',
@@ -339,30 +357,52 @@ class DescriptorTests(unittest.TestCase):
                          '46d26e057a5505aeed5b2bac3f8d1f740548f6419586f66590babb89e1561813')
 
 
+class ObservedResult(unittest.TextTestResult):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.outcomes = {}
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        self.outcomes[test.id()] = 'PASS'
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        self.outcomes[test.id()] = 'FAIL'
+    def addError(self, test, err):
+        super().addError(test, err)
+        self.outcomes[test.id()] = 'ERROR'
+
+
 if __name__ == '__main__':
     capture = io.StringIO()
+    names = unittest.defaultTestLoader.getTestCaseNames(DescriptorTests)
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(DescriptorTests)
-    result = unittest.TextTestRunner(stream=capture, verbosity=2).run(suite)
+    result = unittest.TextTestRunner(stream=capture, verbosity=2, resultclass=ObservedResult).run(suite)
     output = capture.getvalue()
     print(output)
-    # Execute real Core string requests as part of this same acceptance command.
-    core_path = HERE / 'string_results.json'
-    core_path.unlink(missing_ok=True)
-    core_run = subprocess.run([sys.executable, str(HERE / 'run_string_tests.py')], cwd=ROOT, capture_output=True)
+    descriptor_cases = [dict(name=name, status=result.outcomes.get('__main__.DescriptorTests.'+name, 'NOT_RUN')) for name in names]
+    # Explicitly propagate the requested mode and isolated dependency profile.
+    core_dir = OUTPUT / 'core'
+    core_command = [sys.executable, str(HERE / 'run_string_tests.py'),
+                    '--optimization', CONFIG.optimization, '--output-dir', str(core_dir),
+                    '--dependency-profile', CONFIG.dependency_profile]
+    core_run = subprocess.run(core_command, cwd=ROOT, capture_output=True)
     core_output = (core_run.stdout + core_run.stderr).decode('utf-8', errors='replace')
     print(core_output)
-    if (HERE / 'string_commands.json').exists():
-        COMMANDS.extend(json.loads((HERE / 'string_commands.json').read_text(encoding='utf-8')))
-        (HERE / 'commands.json').write_text(json.dumps(COMMANDS, indent=2), encoding='utf-8')
-    core = json.loads(core_path.read_text(encoding='utf-8')) if core_path.exists() else {'summary': {'total': 8, 'passed': 0, 'failed': 0}, 'cases': []}
-    core_cases = core.get('cases', [])
-    summary = dict(total=result.testsRun + 8,
-                   passed=result.testsRun - len(result.failures) - len(result.errors) + core['summary']['passed'],
-                   failures=len(result.failures) + core['summary']['failed'],
-                   errors=len(result.errors) + 8 - len(core_cases))
-    sources = ['CM7/Service/USB/usb_uvc_desc.c', 'CM7/Service/USB/usb_uvc_desc.h', 'CM7/Service/USB/usb_uvc_class.c']
-    record = dict(summary=summary, original_descriptor_tests=24, new_native_string_tests=8, new_core_string_tests=8,
-                  source_sha256={p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sources},
-                  core_returncode=core_run.returncode, core_cases=core_cases, output=output + core_output)
-    (HERE / 'results.json').write_text(json.dumps(record, indent=2), encoding='utf-8')
-    sys.exit(not result.wasSuccessful() or core_run.returncode != 0 or summary['failures'] != 0 or summary['errors'] != 0)
+    (OUTPUT / 'core.log').write_bytes(core_run.stdout + core_run.stderr)
+    child_commands = json.loads((core_dir/'string_commands.json').read_text(encoding='utf-8')) if (core_dir/'string_commands.json').exists() else []
+    COMMANDS.extend(child_commands)
+    (OUTPUT/'commands.json').write_text(json.dumps(COMMANDS, indent=2), encoding='utf-8')
+    core_path = core_dir/'string_results.json'
+    core_cases = json.loads(core_path.read_text(encoding='utf-8'))['cases'] if core_path.exists() else [dict(id=i, status='NOT_RUN', passed=False) for i in range(8)]
+    for case in core_cases:
+        case.setdefault('status', 'ERROR' if case.get('error') else 'PASS' if case.get('passed') else 'FAIL')
+    all_cases = descriptor_cases + core_cases
+    summary = dict(total=len(all_cases), passed=sum(c['status']=='PASS' for c in all_cases),
+                   failures=sum(c['status']=='FAIL' for c in all_cases), errors=sum(c['status']=='ERROR' for c in all_cases),
+                   not_run=sum(c['status']=='NOT_RUN' for c in all_cases), unittest_errors=len(result.errors))
+    record = dict(optimization=CONFIG.optimization, dependency_profile=CONFIG.dependency_profile,
+                  summary=summary, descriptor_cases=descriptor_cases, core_cases=core_cases,
+                  core_command=core_command, core_returncode=core_run.returncode,
+                  output=output+core_output)
+    (OUTPUT/'results.json').write_text(json.dumps(record, indent=2), encoding='utf-8')
+    sys.exit(not result.wasSuccessful() or core_run.returncode != 0)

@@ -1,0 +1,284 @@
+{
+  "variant": "candidate",
+  "revision": "f814e1b0582e30470afa54a508c8e5121ac88e3e",
+  "optimization": "O0",
+  "profile": "historical",
+  "exit": 1,
+  "command": [
+    "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Tests\\UsbUvcDescriptors\\run_tests.py",
+    "--optimization",
+    "O0",
+    "--dependency-profile",
+    "historical",
+    "--output-dir",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\runs\\historical\\candidate\\O0"
+  ],
+  "runner_sha256": {
+    "Tests/UsbUvcDescriptors/run_tests.py": "b36c1bc9496023c3a910c1ae2d19b393641d9fa9cd3378bc23000b525ab89d96",
+    "Tests/UsbUvcDescriptors/run_string_tests.py": "a49c41b9c3bb3dba9baf40d36336e114a1a98368578ddb136aebad0338f28613"
+  },
+  "summary": {
+    "total": 40,
+    "passed": 0,
+    "failures": 0,
+    "errors": 0,
+    "not_run": 40,
+    "unittest_errors": 1
+  },
+  "descriptor_cases": [
+    {
+      "name": "test_01_configuration_length",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_02_all_descriptor_boundaries",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_03_iad",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_04_interfaces_and_alternates",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_05_vc_length_and_version",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_06_terminal_topology",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_07_camera_controls",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_08_processing_controls",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_09_vs_length_and_link",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_10_yuy2_format",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_11_frame_dimensions",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_12_frame_rate_size_bitrate",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_13_color_matching",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_14_endpoint",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_15_iad_device_identity",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_16_null_length",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_17_unsupported_speeds",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_18_static_pointers",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_19_alignment_and_pio_padding",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_20_initializer_count",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_21_deprecated_clock_bytes_preserved",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_22_processing_unit_field_offsets",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_23_compiled_storage_and_last_pio_word",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_24_only_intended_wire_changes",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_25_langid_descriptor",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_26_function_name_utf16le",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_27_function_and_interface_indices",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_28_static_string_pointers",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_29_string_storage_alignment_and_pio_tail",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_30_string_null_length_and_unsupported_speed",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_31_optional_identity_and_entity_strings_remain_zero",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_32_only_two_configuration_string_indices_changed",
+      "status": "NOT_RUN"
+    }
+  ],
+  "core_cases": [
+    {
+      "id": 0,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 1,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 2,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 3,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 4,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 5,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 6,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 7,
+      "status": "NOT_RUN",
+      "passed": false
+    }
+  ],
+  "failures": [
+    {
+      "process": "parent",
+      "stage": "COMPILE",
+      "returncode": 1,
+      "command": [
+        "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe",
+        "--cpu",
+        "Cortex-M7",
+        "--c99",
+        "-O0",
+        "-DSTM32H747xx",
+        "-DCORE_CM7",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Media\\JPEG",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Service\\IPC",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Service\\Storage",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Service\\USB",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Platform\\IPC",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Platform\\RTOS",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Platform\\Storage",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Platform\\Sync",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Platform\\Time",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Platform\\USB",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\CM7\\Application",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Common\\Framework\\Inc",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Common\\IPC\\Inc",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Common\\Inc",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Common\\Media\\Inc",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Common\\Runtime\\Inc",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Drivers\\CMSIS\\Include",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include",
+        "-I",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Middlewares\\ST\\STM32_USB_Device_Library\\Core\\Inc",
+        "-c",
+        "C:\\Users\\29062\\AppData\\Local\\Temp\\UsbUvcDescriptors_blo7f02z\\config.c",
+        "-o",
+        "C:\\Users\\29062\\AppData\\Local\\Temp\\UsbUvcDescriptors_blo7f02z\\config.o"
+      ]
+    },
+    {
+      "process": "core",
+      "stage": "LINK",
+      "returncode": 1,
+      "command": [
+        "D:/32/ARM/ARMCC/Bin/armlink.exe",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\runs\\historical\\candidate\\O0\\core\\string_control_test.o",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\runs\\historical\\candidate\\O0\\core\\usb_uvc_desc.o",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\runs\\historical\\candidate\\O0\\core\\usb_uvc_payload.o",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\runs\\historical\\candidate\\O0\\core\\usbd_core.o",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\runs\\historical\\candidate\\O0\\core\\usbd_ctlreq.o",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\runs\\historical\\candidate\\O0\\core\\usbd_ioreq.o",
+        "--entry",
+        "UvcString_TestRun",
+        "--scatter",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\candidate_tree\\Tests\\UsbDeviceStage1\\test.sct",
+        "--keep=*(.framework_init)",
+        "--no_scanlib",
+        "-o",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\runs\\historical\\candidate\\O0\\core\\string_control.axf"
+      ]
+    }
+  ],
+  "compile_commands": 7,
+  "core_compile_commands": 6,
+  "all_actual_optimizations_match": true
+}

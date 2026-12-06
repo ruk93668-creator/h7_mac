@@ -1,0 +1,196 @@
+{
+  "optimization": "O0",
+  "dependency_profile": "historical",
+  "summary": {
+    "total": 40,
+    "passed": 0,
+    "failures": 0,
+    "errors": 0,
+    "not_run": 40,
+    "unittest_errors": 1
+  },
+  "descriptor_cases": [
+    {
+      "name": "test_01_configuration_length",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_02_all_descriptor_boundaries",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_03_iad",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_04_interfaces_and_alternates",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_05_vc_length_and_version",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_06_terminal_topology",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_07_camera_controls",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_08_processing_controls",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_09_vs_length_and_link",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_10_yuy2_format",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_11_frame_dimensions",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_12_frame_rate_size_bitrate",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_13_color_matching",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_14_endpoint",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_15_iad_device_identity",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_16_null_length",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_17_unsupported_speeds",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_18_static_pointers",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_19_alignment_and_pio_padding",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_20_initializer_count",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_21_deprecated_clock_bytes_preserved",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_22_processing_unit_field_offsets",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_23_compiled_storage_and_last_pio_word",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_24_only_intended_wire_changes",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_25_langid_descriptor",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_26_function_name_utf16le",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_27_function_and_interface_indices",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_28_static_string_pointers",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_29_string_storage_alignment_and_pio_tail",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_30_string_null_length_and_unsupported_speed",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_31_optional_identity_and_entity_strings_remain_zero",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_32_only_two_configuration_string_indices_changed",
+      "status": "NOT_RUN"
+    }
+  ],
+  "core_cases": [
+    {
+      "id": 0,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 1,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 2,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 3,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 4,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 5,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 6,
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    {
+      "id": 7,
+      "status": "NOT_RUN",
+      "passed": false
+    }
+  ],
+  "core_command": [
+    "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\main_tree\\Tests\\UsbUvcDescriptors\\run_string_tests.py",
+    "--optimization",
+    "O0",
+    "--output-dir",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\runs\\historical\\main\\O0\\core",
+    "--dependency-profile",
+    "historical"
+  ],
+  "core_returncode": 1,
+  "output": "setUpClass (__main__.DescriptorTests) ... ERROR\n\n======================================================================\nERROR: setUpClass (__main__.DescriptorTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\main_tree\\Tests\\UsbUvcDescriptors\\run_tests.py\", line 84, in setUpClass\n    cls.symbols, cls.sizes, sections = compile_module()\n                                       ^^^^^^^^^^^^^^^^\n  File \"D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\main_tree\\Tests\\UsbUvcDescriptors\\run_tests.py\", line 65, in compile_module\n    run(args + ['-c', helper, '-o', temp / 'config.o'])\n  File \"D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\main_tree\\Tests\\UsbUvcDescriptors\\run_tests.py\", line 47, in run\n    raise RuntimeError(output)\nRuntimeError: \"C:\\Users\\29062\\AppData\\Local\\Temp\\UsbUvcDescriptors_igkl1422\\config.c\", line 1: Error:  #5: cannot open source input file \"video_config.h\": No such file or directory\r\n  #include \"video_config.h\"\r\n                           ^\r\nC:\\Users\\29062\\AppData\\Local\\Temp\\UsbUvcDescriptors_igkl1422\\config.c: 0 warnings, 1 error\r\n\n\n----------------------------------------------------------------------\nRan 0 tests in 0.187s\n\nFAILED (errors=1)\nTraceback (most recent call last):\r\n  File \"D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\main_tree\\Tests\\UsbUvcDescriptors\\run_string_tests.py\", line 62, in <module>\r\n    run([\"D:/32/ARM/ARMCC/Bin/armlink.exe\", *objects, \"--entry\", \"UvcString_TestRun\", \"--scatter\",\r\n  File \"D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiF01\\run02\\main_tree\\Tests\\UsbUvcDescriptors\\run_string_tests.py\", line 46, in run\r\n    raise RuntimeError(output)\r\nRuntimeError: Error: L6218E: Undefined symbol Platform_SyncDisableIrq (referred from string_control_test.o).\r\r\nError: L6218E: Undefined symbol Platform_SyncGetPrimask (referred from string_control_test.o).\r\r\nError: L6218E: Undefined symbol Platform_SyncMemoryBarrier (referred from string_control_test.o).\r\r\nError: L6218E: Undefined symbol Platform_SyncRestoreIrq (referred from string_control_test.o).\r\r\nFinished: 0 information, 0 warning and 4 error messages.\r\r\n\r\n"
+}
