@@ -1,0 +1,43 @@
+{
+  "identical_results": true,
+  "baseline_failures": [
+    {
+      "optimization": "O0",
+      "id": 143,
+      "pass": false,
+      "return": 3877,
+      "failure_line": 3877,
+      "error": null,
+      "trace": []
+    },
+    {
+      "optimization": "O2",
+      "id": 143,
+      "pass": false,
+      "return": 3877,
+      "failure_line": 3877,
+      "error": null,
+      "trace": []
+    }
+  ],
+  "candidate_failures": [
+    {
+      "optimization": "O0",
+      "id": 143,
+      "pass": false,
+      "return": 3877,
+      "failure_line": 3877,
+      "error": null,
+      "trace": []
+    },
+    {
+      "optimization": "O2",
+      "id": 143,
+      "pass": false,
+      "return": 3877,
+      "failure_line": 3877,
+      "error": null,
+      "trace": []
+    }
+  ]
+}

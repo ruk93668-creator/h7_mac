@@ -1,0 +1,163 @@
+{
+  "optimization": "O0",
+  "mapping": {
+    "CM7/BSP/bsp_qspi.c": "CM7/BSP/QSPI/bsp_qspi.c",
+    "CM7/BSP/bsp_qspi.h": "CM7/BSP/QSPI/bsp_qspi.h",
+    "CM7/BSP/bsp_camera.c": "CM7/BSP/Camera/bsp_camera.c",
+    "CM7/BSP/bsp_camera.h": "CM7/BSP/Camera/bsp_camera.h",
+    "CM7/BSP/bsp_dcmi.c": "CM7/BSP/Camera/bsp_dcmi.c",
+    "CM7/BSP/bsp_dcmi.h": "CM7/BSP/Camera/bsp_dcmi.h",
+    "CM7/BSP/bsp_dcmi_hal_config.h": "CM7/BSP/Camera/bsp_dcmi_hal_config.h",
+    "CM7/BSP/bsp_sdmmc.c": "CM7/BSP/SDMMC/bsp_sdmmc.c",
+    "CM7/BSP/bsp_sdmmc.h": "CM7/BSP/SDMMC/bsp_sdmmc.h",
+    "CM7/BSP/bsp_sdmmc_hal_config.h": "CM7/BSP/SDMMC/bsp_sdmmc_hal_config.h",
+    "CM7/BSP/bsp_sdmmc_memory.c": "CM7/BSP/SDMMC/bsp_sdmmc_memory.c",
+    "CM7/BSP/bsp_sdram.c": "CM7/BSP/SDRAM/bsp_sdram.c",
+    "CM7/BSP/bsp_sdram.h": "CM7/BSP/SDRAM/bsp_sdram.h",
+    "CM7/BSP/bsp_sdram_hal_config.h": "CM7/BSP/SDRAM/bsp_sdram_hal_config.h",
+    "CM7/BSP/bsp_usb.c": "CM7/BSP/USB/bsp_usb.c",
+    "CM7/BSP/bsp_usb.h": "CM7/BSP/USB/bsp_usb.h",
+    "CM7/BSP/bsp_usb_hal_config.h": "CM7/BSP/USB/bsp_usb_hal_config.h",
+    "CM7/Device/Src/ov5640_device.c": "CM7/Device/Camera/ov5640_device.c",
+    "CM7/Device/Inc/ov5640_device.h": "CM7/Device/Camera/ov5640_device.h",
+    "CM7/Device/Src/device.c": "CM7/Device/Core/device.c",
+    "CM7/Device/Inc/device.h": "CM7/Device/Core/device.h",
+    "CM7/Media/Src/camera_capture.c": "CM7/Media/Camera/camera_capture.c",
+    "CM7/Media/Inc/camera_capture.h": "CM7/Media/Camera/camera_capture.h",
+    "CM7/Media/Src/camera_mjpeg_fifo.c": "CM7/Media/Camera/camera_mjpeg_fifo.c",
+    "CM7/Media/Inc/camera_mjpeg_fifo.h": "CM7/Media/Camera/camera_mjpeg_fifo.h",
+    "CM7/Service/jpeg_frame.c": "CM7/Media/JPEG/jpeg_frame.c",
+    "CM7/Service/jpeg_frame.h": "CM7/Media/JPEG/jpeg_frame.h",
+    "CM7/Platform/ipc_platform.c": "CM7/Platform/IPC/ipc_platform.c",
+    "CM7/Platform/ipc_platform.h": "CM7/Platform/IPC/ipc_platform.h",
+    "CM7/Platform/FreeRTOSConfig.h": "CM7/Platform/RTOS/FreeRTOSConfig.h",
+    "CM7/Platform/platform_rtos.c": "CM7/Platform/RTOS/platform_rtos.c",
+    "CM7/Platform/platform_rtos.h": "CM7/Platform/RTOS/platform_rtos.h",
+    "CM7/Platform/diskio.c": "CM7/Platform/Storage/diskio.c",
+    "CM7/Platform/fatfs_diskio.h": "CM7/Platform/Storage/fatfs_diskio.h",
+    "CM7/Platform/ffconf.h": "CM7/Platform/Storage/ffconf.h",
+    "CM7/Platform/sd_block.c": "CM7/Platform/Storage/sd_block.c",
+    "CM7/Platform/sd_block.h": "CM7/Platform/Storage/sd_block.h",
+    "CM7/Platform/storage_fs.c": "CM7/Platform/Storage/storage_fs.c",
+    "CM7/Platform/storage_fs.h": "CM7/Platform/Storage/storage_fs.h",
+    "CM7/Platform/platform_sync.c": "CM7/Platform/Sync/platform_sync.c",
+    "CM7/Platform/platform_sync.h": "CM7/Platform/Sync/platform_sync.h",
+    "CM7/Platform/platform_hal_timebase.c": "CM7/Platform/Time/platform_hal_timebase.c",
+    "CM7/Platform/platform_time.c": "CM7/Platform/Time/platform_time.c",
+    "CM7/Platform/platform_time.h": "CM7/Platform/Time/platform_time.h",
+    "CM7/Platform/usb_device.c": "CM7/Platform/USB/usb_device.c",
+    "CM7/Platform/usb_device.h": "CM7/Platform/USB/usb_device.h",
+    "CM7/Platform/usbd_conf.h": "CM7/Platform/USB/usbd_conf.h",
+    "CM7/Service/ipc_service.c": "CM7/Service/IPC/ipc_service.c",
+    "CM7/Service/ipc_service.h": "CM7/Service/IPC/ipc_service.h",
+    "CM7/Service/mjpeg_avi.c": "CM7/Service/Storage/mjpeg_avi.c",
+    "CM7/Service/mjpeg_avi.h": "CM7/Service/Storage/mjpeg_avi.h",
+    "CM7/Service/usb_mode.c": "CM7/Service/USB/usb_mode.c",
+    "CM7/Service/usb_mode.h": "CM7/Service/USB/usb_mode.h",
+    "CM7/Service/usb_test_device.c": "CM7/Service/USB/usb_test_device.c",
+    "CM7/Service/usb_uvc.h": "CM7/Service/USB/usb_uvc.h",
+    "CM7/Service/usb_uvc_class.c": "CM7/Service/USB/usb_uvc_class.c",
+    "CM7/Service/usb_uvc_desc.c": "CM7/Service/USB/usb_uvc_desc.c",
+    "CM7/Service/usb_uvc_desc.h": "CM7/Service/USB/usb_uvc_desc.h",
+    "CM7/Service/usb_uvc_payload.c": "CM7/Service/USB/usb_uvc_payload.c",
+    "CM7/Service/usb_uvc_payload.h": "CM7/Service/USB/usb_uvc_payload.h",
+    "Common/Inc/framework_event.h": "Common/Framework/Inc/framework_event.h",
+    "Common/Inc/framework_list.h": "Common/Framework/Inc/framework_list.h",
+    "Common/Inc/framework_runtime.h": "Common/Framework/Inc/framework_runtime.h",
+    "Common/Inc/framework_timer.h": "Common/Framework/Inc/framework_timer.h",
+    "Common/Inc/ipc_application.h": "Common/IPC/Inc/ipc_application.h",
+    "Common/Inc/ipc_config.h": "Common/IPC/Inc/ipc_config.h",
+    "Common/Inc/ipc_core.h": "Common/IPC/Inc/ipc_core.h",
+    "Common/Inc/ipc_fault.h": "Common/IPC/Inc/ipc_fault.h",
+    "Common/Inc/ipc_runtime.h": "Common/IPC/Inc/ipc_runtime.h",
+    "Common/Inc/ipc_shared.h": "Common/IPC/Inc/ipc_shared.h",
+    "Common/Inc/ipc_status.h": "Common/IPC/Inc/ipc_status.h",
+    "Common/Src/ipc_application.c": "Common/IPC/Src/ipc_application.c",
+    "Common/Src/ipc_core.c": "Common/IPC/Src/ipc_core.c",
+    "Common/Src/ipc_runtime.c": "Common/IPC/Src/ipc_runtime.c",
+    "Common/Src/ipc_shared.c": "Common/IPC/Src/ipc_shared.c",
+    "Common/Inc/camera_config.h": "Common/Media/Inc/camera_config.h",
+    "Common/Inc/video_config_types.h": "Common/Media/Inc/video_config_types.h",
+    "Common/Inc/video_frame_view.h": "Common/Media/Inc/video_frame_view.h",
+    "Common/Inc/runtime_event.h": "Common/Runtime/Inc/runtime_event.h",
+    "Common/Src/runtime_event.c": "Common/Runtime/Src/runtime_event.c"
+  },
+  "files": {
+    "Tests/QspiFlashQ1/audit_scope.py": {
+      "before": "105942df143b82c6b2c4e2340dfbdfed8af983d117f5422c3143ff134b6f1e59",
+      "after": "7d95d93b19e3e42019ca24f8e357ad1b210d17da85989dc9f410f782be0548c3"
+    },
+    "Tests/QspiFlashQ1/behavior_test.c": {
+      "before": "3291774b6559b1ee627e62b496df301766d34d0152b97f74176677ac259df974",
+      "after": "be3241bbb478b621f265838e0bbe4367303805e85517eed7b6f59da4d35226bc"
+    },
+    "Tests/QspiFlashQ1/collect_h1_evidence.py": {
+      "before": "66b2e0d5c29edc5a653e31204c10cb69807692703230894a43c55a1cd1d01bd6",
+      "after": "3445e2f13e23f2587b5f87ecbec288bd0fa9464a3fe9894a201ef27008266cfc"
+    },
+    "Tests/QspiFlashQ1/collect_q12_evidence.py": {
+      "before": "72311fd556ca3c4f23e7da5b4396a12c013376aef8049f3c98bd15b074e0c037",
+      "after": "9f14cf07f806da10b7b1fbf3f082b06e4e342e5dde1afba8c63d29ec35816683"
+    },
+    "Tests/QspiFlashQ1/collect_q13_evidence.py": {
+      "before": "54a10e9b68b17dd94efc57ab560ed9f290c4f9df284c38ad21a7bc8f795eb36d",
+      "after": "7c0c773c7ea26ecaf5ead9197bce649d1169842b15a6398015f34e242938a119"
+    },
+    "Tests/QspiFlashQ1/collect_q14_evidence.py": {
+      "before": "923450775d2966217b8929b5efdf758e18adced3728bd9f8f21179832acaa9a6",
+      "after": "701894ae1991366a8685b8890a035e1a1dd532f596b2f8aca23c23e6e8ce593d"
+    },
+    "Tests/QspiFlashQ1/run_build.py": {
+      "before": "fe52b8bca9c7d6d9cccc7b3ffdc6d9c858422a0cdf19542b5c997dc75dc752ca",
+      "after": "41bda7d20777bc5745862b19940245cf7d51ea5b3bc6e0d1412d43e70bbccc90"
+    },
+    "Tests/QspiFlashQ1/run_h1_build.py": {
+      "before": "a9244240ceacb58b0b2f4eb7fc7141821c719b28cb80f477fea102240c5cf64b",
+      "after": "1823c114cad7803b0cd36c7ab6b8fe2bc5eb5e071bbef9ffdaa108fe89d640e6"
+    },
+    "Tests/QspiFlashQ1/run_hal_link.py": {
+      "before": "d6b48d64aac4ad91e6c33d7e78eb144bc18f493bc988bcf343e4a3c111c3f4f5",
+      "after": "ad70bc2e5f5d3b59c265c60a2d608d7d808dc1a6ce7c7f1f25c4fe227104d456"
+    },
+    "Tests/QspiFlashQ1/run_q12_build.py": {
+      "before": "0e820f6be21bfbc189b41a9596a38468fdaa015713faa2ea69a22750c1d02155",
+      "after": "db2d3a47deedca94a863ecf7f3ceba8749b397461ecbed32d265ff3c29b33937"
+    },
+    "Tests/QspiFlashQ1/run_q14_build.py": {
+      "before": "a522e7f9c5c6830b8df2470218db8e00535e5d633ef3bf2d6e3bbb5f25cc8004",
+      "after": "817eaad8513fb4ea79f7b91878726ba9ce5011e1fd49b1290ef7e993732d8847"
+    },
+    "Tests/QspiFlashQ1/run_q14_r1_build.py": {
+      "before": "7e1ec7e1330943a4b5fc9676e530670425ab5414906f6ea73d75c97b1822f142",
+      "after": "d6efc823706285261e146100caf5a6c0cf216f9915cfa7f33f4fdb02c245e232"
+    },
+    "Tests/QspiFlashQ1/run_quad_id_build.py": {
+      "before": "56d1382999063d39c7a2cab9ab37d1e03a6d0a9a861aaaa40639f433432ae061",
+      "after": "f73a6461c4968fef88452cf547fed9fbda9766f0b278e66b8f27b85241332870"
+    },
+    "Tests/QspiFlashQ1/run_sfdp_build.py": {
+      "before": "6f5512c1a22e5035e3d6b8c681e2d3ffeb68ce091bd0386c5751e80918ddcc28",
+      "after": "d916bf03f6dc74520c6bf8517b6b2a2597c0d8c20194e08cbfcdde919cf9985c"
+    },
+    "Tests/QspiFlashQ1/run_tests.py": {
+      "before": "3c611c2b0febefb1cb189bac6d906b38ff1e56cbfaac0f9c50eed514be86c01a",
+      "after": "7c209d6a309ab2d085908b60c693a9ce33422258129d8cfb19d54fe31afe4697"
+    },
+    "Tests/QspiFlashQ1/h2/bsp_qspi_h2.c": {
+      "before": "e773d0bcf0dbbacc775bc1448918639976f2050db48ea24fbe035c0557512a00",
+      "after": "c9f1d990cba31ce91727c3ba5bc36c84061b150088440899ebc3500695dc280b"
+    },
+    "Tests/QspiFlashQ1/h2/build.py": {
+      "before": "608836823b052359fd669d6ec8419e592f706e35b837caa326b2aafe4990e185",
+      "after": "0b42d0b360c570eada9202d9bee8a992fccb2d51b7a68f442d332ca4fd79c5a3"
+    },
+    "Tests/QspiFlashQ1/h2/run_hal.py": {
+      "before": "a902ef8d213d64347ca6281f379a96ca516bd977c3e712df7105c7376543dacc",
+      "after": "a3fab320bebd1ac98c34d75634cefb2a0bc390b2d5016b559e90d1ed8ef54f65"
+    },
+    "Tests/QspiFlashQ1/hardware/verify_candidate.py": {
+      "before": "f66042d78f3bd481022fac10b6a8f008bb8bf617a8099d3714bc94607d1bb473",
+      "after": "9d14072eceda312d3471a19b17a0d81bd3a53d58a4f7b74d997d71da62142e24"
+    }
+  }
+}

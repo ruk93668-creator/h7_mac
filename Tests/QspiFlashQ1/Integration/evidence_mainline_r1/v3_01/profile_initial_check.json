@@ -1,0 +1,11 @@
+{
+  "command": [
+    "git",
+    "apply",
+    "--check",
+    "--whitespace=nowarn",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\MainlineR1\\v3_01\\historical_tree\\Tests\\ApplicationV3\\BoardProfiles\\test_only.patch"
+  ],
+  "exit": 1,
+  "scope": "read-only replay of original stale-path preparation failure"
+}

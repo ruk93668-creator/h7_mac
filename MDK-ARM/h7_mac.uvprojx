@@ -5004,6 +5004,15 @@
             </File>
           </Files>
         </Group>
+        <Group>
+          <GroupName>CM7 / BSP / QSPI</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <IncludeInBuild>0</IncludeInBuild>
+            </CommonProperty>
+          </GroupOption>
+          <Files />
+        </Group>
       </Groups>
     </Target>
     <Target>
@@ -5336,10 +5345,10 @@
             <v6WtE>0</v6WtE>
             <v6Rtti>0</v6Rtti>
             <VariousControls>
-              <MiscControls>--preinclude ../CM7/BSP/SDRAM/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/Camera/bsp_dcmi_hal_config.h --preinclude ../CM7/BSP/USB/bsp_usb_hal_config.h --preinclude ../CM7/BSP/SDMMC/bsp_sdmmc_hal_config.h </MiscControls>
+              <MiscControls>--preinclude ../CM7/BSP/SDRAM/bsp_sdram_hal_config.h --preinclude ../CM7/BSP/Camera/bsp_dcmi_hal_config.h --preinclude ../CM7/BSP/USB/bsp_usb_hal_config.h --preinclude ../CM7/BSP/SDMMC/bsp_sdmmc_hal_config.h --preinclude ../CM7/BSP/QSPI/bsp_qspi_hal_config.h </MiscControls>
               <Define>CORE_CM7,USE_HAL_DRIVER,STM32H747xx,USE_PWR_LDO_SUPPLY,APP_VIDEO_MJPEG_MODE=1,ETH_NETWORK_SERVICE</Define>
               <Undefine />
-              <IncludePath>../CM7/Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;../Common/Framework/Inc;../Common/IPC/Inc;../Common/Inc;../Common/Media/Inc;../Common/Runtime/Inc;../Board/Inc;../CM7/ApplicationV3/Core;../CM7/Media/JPEG;../CM7/Service/IPC;../CM7/Service/Storage;../CM7/Service/USB;../CM7/Device/Camera;../CM7/Device/Core;../CM7/Media/Camera;../CM7/Platform/IPC;../CM7/Platform/RTOS;../CM7/Platform/Storage;../CM7/Platform/Sync;../CM7/Platform/Time;../CM7/Platform/USB;../CM7/BSP/Camera;../CM7/BSP/SDMMC;../CM7/BSP/SDRAM;../CM7/BSP/USB;../CM7/Framework;../CM7/Device/Components/OV5640;../Middlewares/ST/STM32_USB_Device_Library/Core/Inc;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1;../Middlewares/Third_Party/FatFs;../CM7/Platform/Network/Driver;../CM7/Platform/Network/LwIP;../CM7/Platform/Network/Transport;../CM7/Service/Network;../ThirdParty/lwip/src/include</IncludePath>
+              <IncludePath>../CM7/Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;../Common/Framework/Inc;../Common/IPC/Inc;../Common/Inc;../Common/Media/Inc;../Common/Runtime/Inc;../Board/Inc;../CM7/ApplicationV3/Core;../CM7/Media/JPEG;../CM7/Service/IPC;../CM7/Service/Storage;../CM7/Service/USB;../CM7/Device/Camera;../CM7/Device/Core;../CM7/Media/Camera;../CM7/Platform/IPC;../CM7/Platform/RTOS;../CM7/Platform/Storage;../CM7/Platform/Sync;../CM7/Platform/Time;../CM7/Platform/USB;../CM7/BSP/Camera;../CM7/BSP/SDMMC;../CM7/BSP/SDRAM;../CM7/BSP/USB;../CM7/Framework;../CM7/Device/Components/OV5640;../Middlewares/ST/STM32_USB_Device_Library/Core/Inc;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1;../Middlewares/Third_Party/FatFs;../CM7/Platform/Network/Driver;../CM7/Platform/Network/LwIP;../CM7/Platform/Network/Transport;../CM7/Service/Network;../ThirdParty/lwip/src/include;../CM7/BSP/QSPI</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -7603,6 +7612,31 @@
               <FileName>tcp_out.c</FileName>
               <FileType>1</FileType>
               <FilePath>../ThirdParty/lwip/src/core/tcp_out.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / BSP / QSPI</GroupName>
+          <Files>
+            <File>
+              <FileName>bsp_qspi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\CM7\BSP\QSPI\bsp_qspi.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_qspi.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\CM7\BSP\QSPI\bsp_qspi.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_qspi_hal_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\CM7\BSP\QSPI\bsp_qspi_hal_config.h</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7xx_hal_qspi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_qspi.c</FilePath>
             </File>
           </Files>
         </Group>

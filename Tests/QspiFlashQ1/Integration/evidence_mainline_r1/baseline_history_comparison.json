@@ -1,0 +1,22 @@
+{
+  "equal": true,
+  "exit": 1,
+  "failures": [
+    {
+      "optimization": "O0",
+      "id": 31,
+      "pass": false,
+      "return": 4990,
+      "failure_line": 4990,
+      "error": null
+    },
+    {
+      "optimization": "O2",
+      "id": 31,
+      "pass": false,
+      "return": 4990,
+      "failure_line": 4990,
+      "error": null
+    }
+  ]
+}

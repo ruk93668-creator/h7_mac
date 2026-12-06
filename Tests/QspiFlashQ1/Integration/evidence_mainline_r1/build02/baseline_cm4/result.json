@@ -1,0 +1,31 @@
+{
+  "target": "h7_mac_CM4",
+  "input_binding_sha256": "5872079e7b07199ee2d640ebd6e8ec53d958d5e7678a54649439255aa80c1b31",
+  "sizes": [
+    41578,
+    20474,
+    1040,
+    3712
+  ],
+  "rom": 63092,
+  "ram": 4752,
+  "maximum_static_stack": 852,
+  "errors": 0,
+  "warnings": 0,
+  "load_image_sha256": "1fe4c6292e3ddd6049e92b322990208c028af7edb7fb02060973aa3a9073039a",
+  "loads": [
+    [
+      135266304,
+      135328404
+    ]
+  ],
+  "symbols": {},
+  "artifacts": {
+    "h7_mac_CM4.axf": "b937ecebcb342e4753a16647aafe2e895ba1e4bfb9956c4d6a3cb79a6e239d71",
+    "h7_mac_CM4.hex": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+    "h7_mac_CM4.htm": "f08e91685f663316c6fa7e682fca85bd265fbc7a9f0390eb4df65f654e68cf0e",
+    "h7_mac_CM4.map": "700769ced465db3e7690923985e69cbee9c9a115aaebb95d9248bf44f656c60f",
+    "input_binding.json": "5872079e7b07199ee2d640ebd6e8ec53d958d5e7678a54649439255aa80c1b31",
+    "rebuild.log": "6f889eeed47d83146c069838889b17aff9285d6b85dcb26506afaab9bf9bf617"
+  }
+}
