@@ -46,8 +46,7 @@ unsigned HistoryRun(unsigned id) { if (id < 15U) Run(id+1U); else PayloadCase();
 ''')
         cc=['D:/32/ARM/ARMCC/Bin/armcc.exe','--cpu','Cortex-M7','--c99','--split_sections','-'+opt,
             '-D__disable_irq=Test_FifoDisableIrq','-I',str(dest),'-I',str(tree/'Tests/MjpegSdramFifo/stubs')]
-        for inc in ('Common/Inc','CM7/Media/Inc','CM7/BSP','CM7/Service','CM7/Platform'):
-            cc+=['-I',str(tree/inc)]
+        # Only host fixture overrides are manual; product paths come from Keil.
         cc += include_options(tree)
         scatter=dest/'history.sct'
         scatter.write_text('LR_TEST 0x08000000 0x100000 { ER_TEST 0x08000000 { .ANY (+RO) } RW_TEST 0x20000000 0x80000 { .ANY (+RW +ZI) } }\n')
@@ -86,6 +85,7 @@ unsigned HistoryRun(unsigned id) { if (id < 15U) Run(id+1U); else PayloadCase();
             cases.append(dict(case=case+1,failure=failure,error=error,
                               passed=not error and not failure and u.reg_read(UC_ARM_REG_PC)==0x01000000))
         (dest/'results.json').write_text(json.dumps(cases,indent=2)+'\n')
+        (dest/'run.log').write_text('\n'.join(json.dumps(case) for case in cases)+'\n',encoding='utf-8')
         print(variant,opt,'FIFO',sum(r['passed'] for r in cases),'PASS',flush=True)
 comparison=[]
 for opt in ('O0','O2'):

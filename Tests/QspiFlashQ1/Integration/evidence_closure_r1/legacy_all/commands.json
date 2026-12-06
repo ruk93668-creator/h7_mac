@@ -1,0 +1,158 @@
+[
+  {
+    "variant": "baseline",
+    "revision": "ad559e33c7bb9985be1f5d968069dd32b50ab237",
+    "optimization": "O0",
+    "suite": "SdramRange",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\baseline_tree\\\\Tests\\\\SdramRange\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O0'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "fb79bb6deaa9d99e82a36ea3a717822096e984f4950210466d260fc3bba9c5e7"
+  },
+  {
+    "variant": "baseline",
+    "revision": "ad559e33c7bb9985be1f5d968069dd32b50ab237",
+    "optimization": "O0",
+    "suite": "DcmiReplaceTarget",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\baseline_tree\\\\Tests\\\\DcmiReplaceTarget\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O0'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "b63e54d150c5b5037deabb9ba5bc20404876ae01a3e131a5707ebb8f8ded9872"
+  },
+  {
+    "variant": "baseline",
+    "revision": "ad559e33c7bb9985be1f5d968069dd32b50ab237",
+    "optimization": "O0",
+    "suite": "UsbUvcDescriptors",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\baseline_tree\\\\Tests\\\\UsbUvcDescriptors\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O0'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "8be4956caaeb406b207be6a85d8994de9247c8f53c47e1271c7793fb722d644c"
+  },
+  {
+    "variant": "baseline",
+    "revision": "ad559e33c7bb9985be1f5d968069dd32b50ab237",
+    "optimization": "O2",
+    "suite": "SdramRange",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\baseline_tree\\\\Tests\\\\SdramRange\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O2'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "fb79bb6deaa9d99e82a36ea3a717822096e984f4950210466d260fc3bba9c5e7"
+  },
+  {
+    "variant": "baseline",
+    "revision": "ad559e33c7bb9985be1f5d968069dd32b50ab237",
+    "optimization": "O2",
+    "suite": "DcmiReplaceTarget",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\baseline_tree\\\\Tests\\\\DcmiReplaceTarget\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O2'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "b63e54d150c5b5037deabb9ba5bc20404876ae01a3e131a5707ebb8f8ded9872"
+  },
+  {
+    "variant": "baseline",
+    "revision": "ad559e33c7bb9985be1f5d968069dd32b50ab237",
+    "optimization": "O2",
+    "suite": "UsbUvcDescriptors",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\baseline_tree\\\\Tests\\\\UsbUvcDescriptors\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O2'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "8be4956caaeb406b207be6a85d8994de9247c8f53c47e1271c7793fb722d644c"
+  },
+  {
+    "variant": "candidate",
+    "revision": "f814e1b0582e30470afa54a508c8e5121ac88e3e",
+    "optimization": "O0",
+    "suite": "SdramRange",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\candidate_tree\\\\Tests\\\\SdramRange\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O0'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "fb79bb6deaa9d99e82a36ea3a717822096e984f4950210466d260fc3bba9c5e7"
+  },
+  {
+    "variant": "candidate",
+    "revision": "f814e1b0582e30470afa54a508c8e5121ac88e3e",
+    "optimization": "O0",
+    "suite": "DcmiReplaceTarget",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\candidate_tree\\\\Tests\\\\DcmiReplaceTarget\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O0'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "b63e54d150c5b5037deabb9ba5bc20404876ae01a3e131a5707ebb8f8ded9872"
+  },
+  {
+    "variant": "candidate",
+    "revision": "f814e1b0582e30470afa54a508c8e5121ac88e3e",
+    "optimization": "O0",
+    "suite": "UsbUvcDescriptors",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\candidate_tree\\\\Tests\\\\UsbUvcDescriptors\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O0'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "8be4956caaeb406b207be6a85d8994de9247c8f53c47e1271c7793fb722d644c"
+  },
+  {
+    "variant": "candidate",
+    "revision": "f814e1b0582e30470afa54a508c8e5121ac88e3e",
+    "optimization": "O2",
+    "suite": "SdramRange",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\candidate_tree\\\\Tests\\\\SdramRange\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O2'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "fb79bb6deaa9d99e82a36ea3a717822096e984f4950210466d260fc3bba9c5e7"
+  },
+  {
+    "variant": "candidate",
+    "revision": "f814e1b0582e30470afa54a508c8e5121ac88e3e",
+    "optimization": "O2",
+    "suite": "DcmiReplaceTarget",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\candidate_tree\\\\Tests\\\\DcmiReplaceTarget\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O2'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "b63e54d150c5b5037deabb9ba5bc20404876ae01a3e131a5707ebb8f8ded9872"
+  },
+  {
+    "variant": "candidate",
+    "revision": "f814e1b0582e30470afa54a508c8e5121ac88e3e",
+    "optimization": "O2",
+    "suite": "UsbUvcDescriptors",
+    "exit": 1,
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; p=Path('D:\\\\32\\\\STM32H7\\\\h7_mac_qflash\\\\output\\\\QspiMainlineR1\\\\worktree\\\\output\\\\MainlineClosureR1\\\\legacy_all\\\\candidate_tree\\\\Tests\\\\UsbUvcDescriptors\\\\run_tests.py'); s=p.read_text(encoding='utf-8'); s=s.replace(\"'-O0'\", \"'-O2'\"); exec(compile(s,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})"
+    ],
+    "runner_sha256": "8be4956caaeb406b207be6a85d8994de9247c8f53c47e1271c7793fb722d644c"
+  }
+]

@@ -97,3 +97,7 @@ FIFO O0/O2原16项保持13 PASS/3 FAIL（5/7/8），main与候选每例一致。
 所有板上下载、供电/波形、实际CPU竞争、Camera/USB/Storage/Network共存、帧数据正确性、运行栈和长期稳定性均NOT_RUN。没有改Option Bytes、触发门闩、擦写W25Q128、恢复相机固件或更改原H1/H2现场数据。
 
 最终仅提交并推送新分支，保持单父提交且不修改main或原QSPI分支；不建立正式合并提交。完成后停止，等待GPT独立审核。
+
+## Final Closure：测试路径收口
+
+后续仅清理run_history.py的历史/重复IncludePath，生产源码和工程不变。main与候选的完整O0/O2历史回归及新SHA清单见 [Final Closure Report](MainlineIntegrationR1_Closure.md)。本报告中的原始R1结果与失败记录继续保留，Closure证据独立归档。
