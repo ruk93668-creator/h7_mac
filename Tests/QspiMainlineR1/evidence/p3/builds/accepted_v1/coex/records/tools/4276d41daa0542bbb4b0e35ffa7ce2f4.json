@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "record_id": "4276d41daa0542bbb4b0e35ffa7ce2f4",
+  "cell_id": "keil/h7_mac_CM7/COEX",
+  "input_set_id": "65374d697102d7d5703d8c27f212f8ce1487beac248fa381f79e71a9a97b1141",
+  "attempt_id": "5598846d308c6b0a636a2eef3193835973e954e4582cc72cec860ccbf7ead94a",
+  "build_record_id": "785e7cc7cc5c42208f3e74effb56ff2a",
+  "process_id": "49ebae84a6d451ee8d123078398208d7",
+  "capture_parent_process_id": "ca3dd21c534a4566b312e4f92d46485f",
+  "pid": 182740,
+  "parent_pid": 109428,
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\ArmAsm",
+    "--Via",
+    "h7_mac_cm7\\startup_stm32h747xx_cm7._ia"
+  ],
+  "argv_raw": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\ArmAsm",
+    "--Via",
+    "h7_mac_cm7\\startup_stm32h747xx_cm7._ia"
+  ],
+  "effective_argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\ArmAsm",
+    "--cpu",
+    "Cortex-M7.fp.dp",
+    "-g",
+    "--apcs=interwork",
+    "-I.\\RTE\\_h7_mac_CM7",
+    "-ID:\\32\\ARM\\CMSIS\\5.7.0\\CMSIS\\Core\\Include",
+    "--pd",
+    "__UVISION_VERSION SETA 532",
+    "--pd",
+    "_RTE_ SETA 1",
+    "--pd",
+    "CORE_CM7 SETA 1",
+    "--pd",
+    "STM32H747xx SETA 1",
+    "--pd",
+    "_RTE_ SETA 1",
+    "--list",
+    "startup_stm32h747xx_cm7.lst",
+    "--xref",
+    "-o",
+    "h7_mac_cm7\\startup_stm32h747xx_cm7.o",
+    "--depend",
+    "h7_mac_cm7\\startup_stm32h747xx_cm7.d",
+    "../MDK-ARM/startup_stm32h747xx_CM7.s"
+  ],
+  "cwd_raw": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\",
+  "response_files": [
+    {
+      "logical_path": "artifacts/881dccd29e7b6bb8becfe5aff2698be599a534a913aa53e39975b64d30f5c91e/startup_stm32h747xx_cm7._ia",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\startup_stm32h747xx_cm7._ia",
+      "artifact_ref": "inputs/blobs/881dccd29e7b6bb8becfe5aff2698be599a534a913aa53e39975b64d30f5c91e",
+      "role": "response_file",
+      "sha256": "881dccd29e7b6bb8becfe5aff2698be599a534a913aa53e39975b64d30f5c91e",
+      "bytes": 399
+    }
+  ],
+  "executable": {
+    "logical_path": "tools/ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7/armasm.exe",
+    "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armasm.exe",
+    "artifact_ref": "inputs/blobs/ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+    "role": "tool",
+    "sha256": "ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+    "bytes": 6100432
+  },
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "status": "SUCCEEDED",
+  "validation_status": "VALID",
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/objects/20dd9f6ad2234fdc4f19d7fab1c916973fbddb00f4ea8e7a15f6390c25b553ae.o",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\startup_stm32h747xx_cm7.o",
+      "artifact_ref": "inputs/blobs/9b844c10ea820645e2c2818c4dd8c696afebe4878731a008739f30f8bbb4ee57",
+      "role": "object",
+      "sha256": "9b844c10ea820645e2c2818c4dd8c696afebe4878731a008739f30f8bbb4ee57",
+      "bytes": 11120
+    }
+  ],
+  "diagnostics_artifacts": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/182740-8.stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\keil\\279d526ffaf641cf881ff3cc8f91678a\\capture\\182740-8.stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/182740-8.stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\keil\\279d526ffaf641cf881ff3cc8f91678a\\capture\\182740-8.stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "diagnostic_stream_scope": "HOST_PROCESS_PARAMETERS_TEE_BEFORE_FIRST_INSTRUCTION",
+  "warning_count": 0,
+  "error_count": 0,
+  "count_evidence_refs": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/182740-8.stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\keil\\279d526ffaf641cf881ff3cc8f91678a\\capture\\182740-8.stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/182740-8.stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\keil\\279d526ffaf641cf881ff3cc8f91678a\\capture\\182740-8.stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "kind": "ASSEMBLE",
+  "expected_unit_id": "20dd9f6ad2234fdc4f19d7fab1c916973fbddb00f4ea8e7a15f6390c25b553ae",
+  "source": {
+    "logical_path": "product/MDK-ARM/startup_stm32h747xx_CM7.s",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\startup_stm32h747xx_CM7.s",
+    "sha256": "26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4"
+  },
+  "effective_config_digest": "ae5a455aec2c9d51507413ec5dac51cfb1d605d895f5659a1b39ec547d603f6f",
+  "translation_unit": {
+    "logical_path": "product/MDK-ARM/startup_stm32h747xx_CM7.s",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\startup_stm32h747xx_CM7.s",
+    "artifact_ref": "inputs/blobs/26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+    "role": "source",
+    "sha256": "26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+    "bytes": 45729
+  },
+  "requested_optimization": "NOT_APPLICABLE",
+  "observed_optimization": "NOT_APPLICABLE",
+  "assembler": {
+    "logical_tool_id": "armasm",
+    "executable_artifact": {
+      "logical_path": "tools/ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7/armasm.exe",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armasm.exe",
+      "artifact_ref": "inputs/blobs/ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+      "role": "tool",
+      "sha256": "ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+      "bytes": 6100432
+    },
+    "sha256": "ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+    "version_artifact": {
+      "logical_path": "artifacts/cd52b08c1f7b1d5b5e663d1927bbacb248b746f42d0a831b0ff59ae96d74dc66/armasm_6dc2d54d96cb4aba982f887de4607896.json",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\tool_versions\\armasm_6dc2d54d96cb4aba982f887de4607896.json",
+      "artifact_ref": "inputs/blobs/cd52b08c1f7b1d5b5e663d1927bbacb248b746f42d0a831b0ff59ae96d74dc66",
+      "role": "tool_version",
+      "sha256": "cd52b08c1f7b1d5b5e663d1927bbacb248b746f42d0a831b0ff59ae96d74dc66",
+      "bytes": 445
+    }
+  },
+  "original_source": {
+    "logical_path": "product/MDK-ARM/startup_stm32h747xx_CM7.s",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\startup_stm32h747xx_CM7.s",
+    "artifact_ref": "inputs/blobs/26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+    "role": "source",
+    "sha256": "26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+    "bytes": 45729
+  },
+  "assembled_source": {
+    "logical_path": "product/MDK-ARM/startup_stm32h747xx_CM7.s",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\startup_stm32h747xx_CM7.s",
+    "artifact_ref": "inputs/blobs/26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+    "role": "source",
+    "sha256": "26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+    "bytes": 45729
+  },
+  "preprocessing": null,
+  "effective_config": {
+    "cpu": "Cortex-M7.fp.dp",
+    "instruction_set": "SOURCE_DIRECTIVES",
+    "fpu": null,
+    "abi": "interwork",
+    "endianness": null,
+    "defines": [
+      "__UVISION_VERSION SETA 532",
+      "_RTE_ SETA 1",
+      "CORE_CM7 SETA 1",
+      "STM32H747xx SETA 1",
+      "_RTE_ SETA 1"
+    ],
+    "includes": [
+      ".\\RTE\\_h7_mac_CM7",
+      "D:\\32\\ARM\\CMSIS\\5.7.0\\CMSIS\\Core\\Include"
+    ],
+    "extra_flags": [
+      "--cpu",
+      "Cortex-M7.fp.dp",
+      "-g",
+      "--apcs=interwork",
+      "-I.\\RTE\\_h7_mac_CM7",
+      "-ID:\\32\\ARM\\CMSIS\\5.7.0\\CMSIS\\Core\\Include",
+      "--pd",
+      "__UVISION_VERSION SETA 532",
+      "--pd",
+      "_RTE_ SETA 1",
+      "--pd",
+      "CORE_CM7 SETA 1",
+      "--pd",
+      "STM32H747xx SETA 1",
+      "--pd",
+      "_RTE_ SETA 1",
+      "--list",
+      "startup_stm32h747xx_cm7.lst",
+      "--xref",
+      "-o",
+      "h7_mac_cm7\\startup_stm32h747xx_cm7.o",
+      "--depend",
+      "h7_mac_cm7\\startup_stm32h747xx_cm7.d",
+      "../MDK-ARM/startup_stm32h747xx_CM7.s"
+    ]
+  },
+  "listing_artifact": null,
+  "config_evidence_note": "Instruction directives and flags retained; absent explicit FPU/endianness flags remain null, not inferred",
+  "dependency_files": [
+    {
+      "logical_path": "product/26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4/startup_stm32h747xx_CM7.s",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\startup_stm32h747xx_CM7.s",
+      "artifact_ref": "inputs/blobs/26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+      "role": "dependency",
+      "sha256": "26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+      "bytes": 45729
+    }
+  ],
+  "dependency_manifest_id": "a400a3255b92463d87abbdfb13adb443"
+}

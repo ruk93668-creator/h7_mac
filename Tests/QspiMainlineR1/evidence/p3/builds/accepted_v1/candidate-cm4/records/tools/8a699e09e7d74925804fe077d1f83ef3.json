@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_id": "8a699e09e7d74925804fe077d1f83ef3",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "keil/h7_mac_CM4/CM4",
+  "input_set_id": "28064f51ade4a7864cef01301349b8018cc9a54759256fd9f1dc31571ea1674a",
+  "attempt_id": "9f64ea6a411467932304d7d4fcc90a861833c55158b72144b065ae40dbd679d5",
+  "process_id": "84250bda7c6550d5aa085245b33e38d6",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/d410e058ea8dcbce1d2afc298eb760c22e4b8914ef1d4569e4430a15176824b1/framework_init.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\CM4\\Framework\\framework_init.c",
+      "artifact_ref": "inputs/blobs/d410e058ea8dcbce1d2afc298eb760c22e4b8914ef1d4569e4430a15176824b1",
+      "role": "dependency",
+      "sha256": "d410e058ea8dcbce1d2afc298eb760c22e4b8914ef1d4569e4430a15176824b1",
+      "bytes": 1738
+    },
+    {
+      "logical_path": "product/5632d8e8bba9dc49ab29648227723d300902d86d2a783c894dfebd2859e2d003/framework_init.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\CM4\\Framework\\framework_init.h",
+      "artifact_ref": "inputs/blobs/5632d8e8bba9dc49ab29648227723d300902d86d2a783c894dfebd2859e2d003",
+      "role": "dependency",
+      "sha256": "5632d8e8bba9dc49ab29648227723d300902d86d2a783c894dfebd2859e2d003",
+      "bytes": 1308
+    },
+    {
+      "logical_path": "product/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b/sys_result.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\Common\\Inc\\sys_result.h",
+      "artifact_ref": "inputs/blobs/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "role": "dependency",
+      "sha256": "c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "bytes": 1139
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee/stddef.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stddef.h",
+      "artifact_ref": "inputs/blobs/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "role": "dependency",
+      "sha256": "f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "bytes": 3642
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/600a2b116487f43527babb9f89a971206be1bc826373629dbac014da9506506d/framework_init.d",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\MDK-ARM\\h7_mac_CM4\\framework_init.d",
+    "artifact_ref": "inputs/blobs/600a2b116487f43527babb9f89a971206be1bc826373629dbac014da9506506d",
+    "role": "dependency_list",
+    "sha256": "600a2b116487f43527babb9f89a971206be1bc826373629dbac014da9506506d",
+    "bytes": 325
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "record_id": "f95f618bef6342dc9006ceb7f087de18",
+  "kind": "FROMELF",
+  "cell_id": "coex/firmware-preparation",
+  "input_set_id": "4ab497f1eb1b71e85b2f8f4ab963f91d1b1c662f3a0a194210caf47df4ebf40a",
+  "attempt_id": "5f5be83a21448eee82d7122d1d7cc1a2774368eefdef2d7bd2b53a05d2b71b89",
+  "build_record_id": null,
+  "process_id": "257a203c4ed04c3bb7aad7e07550b346",
+  "expected_unit_id": null,
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\bin\\fromelf.exe",
+    "--i32combined",
+    "--output",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\artifacts\\coex_m7.hex",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\inputs\\coex\\image.axf"
+  ],
+  "argv_raw": [
+    "D:\\32\\ARM\\ARMCC\\bin\\fromelf.exe",
+    "--i32combined",
+    "--output",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\artifacts\\coex_m7.hex",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\inputs\\coex\\image.axf"
+  ],
+  "cwd_raw": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\artifacts",
+  "response_files": [],
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "warning_count": 0,
+  "error_count": 0,
+  "count_evidence_refs": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\processes\\257a203c4ed04c3bb7aad7e07550b346\\stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\processes\\257a203c4ed04c3bb7aad7e07550b346\\stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "diagnostics_artifacts": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\processes\\257a203c4ed04c3bb7aad7e07550b346\\stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\processes\\257a203c4ed04c3bb7aad7e07550b346\\stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/929fd9400bd5e4bcab73874322c79e7ca70b322a8a29321235149e0dc0f62c95/coex_m7.hex",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\artifacts\\coex_m7.hex",
+      "artifact_ref": "inputs/blobs/929fd9400bd5e4bcab73874322c79e7ca70b322a8a29321235149e0dc0f62c95",
+      "role": "hex",
+      "sha256": "929fd9400bd5e4bcab73874322c79e7ca70b322a8a29321235149e0dc0f62c95",
+      "bytes": 652398
+    }
+  ],
+  "status": "SUCCEEDED",
+  "validation_status": "VALID",
+  "source": {
+    "logical_path": "artifacts/906f00fce24505bfd6b20ee753a8886b4aab241cc42588c69992e62449260f7f/image.axf",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f\\inputs\\coex\\image.axf",
+    "artifact_ref": "inputs/blobs/906f00fce24505bfd6b20ee753a8886b4aab241cc42588c69992e62449260f7f",
+    "role": "axf",
+    "sha256": "906f00fce24505bfd6b20ee753a8886b4aab241cc42588c69992e62449260f7f",
+    "bytes": 4293232
+  }
+}

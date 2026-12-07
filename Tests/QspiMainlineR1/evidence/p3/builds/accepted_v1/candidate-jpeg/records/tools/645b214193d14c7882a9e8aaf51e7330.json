@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "record_id": "645b214193d14c7882a9e8aaf51e7330",
+  "kind": "COMPILER_INTERNAL",
+  "cell_id": "keil/h7_mac_CM7/JPEG",
+  "input_set_id": "5536001590d8fa9f5407fc8510a1a575fe0a596a7a69b5e6ecc922d8597407be",
+  "attempt_id": "4a3b56ec8f26a9bed81e75879de35179c4ea67a172f0f9ed0face6f4b77edf8b",
+  "process_id": "8728231ec0f7535990eca33d4460ea33",
+  "parent_compile_record_id": "60ea8ae664544cf193560b3c9bc5ea2c",
+  "parent_compile_process_id": "618472f2106e5e26bc51e6ca55177366",
+  "owner_expected_unit_id": "7bf20d013ba8ecd31b13104cba653edfd683cbddcae48a56dfcc4a93081d8e33",
+  "operation": "PARTIAL_LINK",
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\armlink.exe",
+    "-o",
+    "h7_mac_cm7\\stm32h7xx_hal_hsem.o",
+    "C:\\Users\\29062\\AppData\\Local\\Temp\\p1c024-3",
+    "h7_mac_cm7\\stm32h7xx_hal_hsem.o",
+    "--diag_suppress=9931",
+    "--fpu=FPv5_D16",
+    "--cpu=Cortex-M7.fp.dp",
+    "--li",
+    "--partial",
+    "--no_generate_mapping_symbols",
+    "--vfemode=force",
+    "--diag_suppress=6642",
+    "--no_add_relocs_to_undefined"
+  ],
+  "effective_argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\armlink.exe",
+    "-o",
+    "h7_mac_cm7\\stm32h7xx_hal_hsem.o",
+    "C:\\Users\\29062\\AppData\\Local\\Temp\\p1c024-3",
+    "h7_mac_cm7\\stm32h7xx_hal_hsem.o",
+    "--diag_suppress=9931",
+    "--fpu=FPv5_D16",
+    "--cpu=Cortex-M7.fp.dp",
+    "--li",
+    "--partial",
+    "--no_generate_mapping_symbols",
+    "--vfemode=force",
+    "--diag_suppress=6642",
+    "--no_add_relocs_to_undefined"
+  ],
+  "cwd_raw": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\inputs\\product\\MDK-ARM\\",
+  "executable": {
+    "logical_path": "tools/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb/armlink.exe",
+    "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armlink.exe",
+    "artifact_ref": "inputs/blobs/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+    "role": "tool",
+    "sha256": "774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+    "bytes": 6634448
+  },
+  "ordered_inputs": [
+    {
+      "logical_path": "artifacts/compiler-internal/7bf20d013ba8ecd31b13104cba653edfd683cbddcae48a56dfcc4a93081d8e33/44/input/0",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\keil\\a4f7cbf99d534a7686178aba7ea95708\\capture\\bound_inputs\\f5cbc2bac1a61fe097511c0f39b9bb2113c0bd2ca0ea3b72b645c7b4ced76711",
+      "artifact_ref": "inputs/blobs/f5cbc2bac1a61fe097511c0f39b9bb2113c0bd2ca0ea3b72b645c7b4ced76711",
+      "role": "input",
+      "sha256": "f5cbc2bac1a61fe097511c0f39b9bb2113c0bd2ca0ea3b72b645c7b4ced76711",
+      "bytes": 4528,
+      "observed_path": "C:\\Users\\29062\\AppData\\Local\\Temp\\p1c024-3",
+      "producer_record_id": "e66d72e2cb074601b4105d248a823b6e",
+      "provenance": "PRIOR_COMPILER_INTERNAL_OUTPUT"
+    },
+    {
+      "logical_path": "artifacts/compiler-internal/7bf20d013ba8ecd31b13104cba653edfd683cbddcae48a56dfcc4a93081d8e33/44/input/1",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\keil\\a4f7cbf99d534a7686178aba7ea95708\\capture\\bound_inputs\\4cb56b26539fc1fc2108673f2d3281326695f514fa05220b1369e5d7f8bb928e",
+      "artifact_ref": "inputs/blobs/4cb56b26539fc1fc2108673f2d3281326695f514fa05220b1369e5d7f8bb928e",
+      "role": "input",
+      "sha256": "4cb56b26539fc1fc2108673f2d3281326695f514fa05220b1369e5d7f8bb928e",
+      "bytes": 1891500,
+      "observed_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\stm32h7xx_hal_hsem.o",
+      "generated_by_compile_process_id": "618472f2106e5e26bc51e6ca55177366",
+      "provenance": "OBSERVED_GENERATED_INPUT_DURING_PARENT_COMPILATION"
+    }
+  ],
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/compiler-internal/7bf20d013ba8ecd31b13104cba653edfd683cbddcae48a56dfcc4a93081d8e33/44/output/0",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\keil\\a4f7cbf99d534a7686178aba7ea95708\\capture\\bound_inputs\\e7232c4c27c462da26f0986cb25d0fa0bbb94aec164905390babf6c223a5ae87",
+      "artifact_ref": "inputs/blobs/e7232c4c27c462da26f0986cb25d0fa0bbb94aec164905390babf6c223a5ae87",
+      "role": "output",
+      "sha256": "e7232c4c27c462da26f0986cb25d0fa0bbb94aec164905390babf6c223a5ae87",
+      "bytes": 1896028,
+      "observed_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\stm32h7xx_hal_hsem.o",
+      "producer_process_id": "8728231ec0f7535990eca33d4460ea33"
+    }
+  ],
+  "diagnostics_artifacts": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/89336-44.stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\keil\\a4f7cbf99d534a7686178aba7ea95708\\capture\\89336-44.stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/89336-44.stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\keil\\a4f7cbf99d534a7686178aba7ea95708\\capture\\89336-44.stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "status": "SUCCEEDED",
+  "validation_status": "VALID",
+  "planning_scope": "COMPILER_INTERNAL_PROCESS; not an additional ExpectedUnit or final ExpectedLink"
+}

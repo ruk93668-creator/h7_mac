@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "record_id": "6d809ac9c352457eb6cb65772898942b",
+  "kind": "FROMELF",
+  "cell_id": "p3/sealed-image-comparison",
+  "input_set_id": "09649accfd50bb44dbd4b192da6e806b0af22bf23a758b25b0565c1679a7df64",
+  "attempt_id": "e82d1e6347661816aad87e7618a6cc78d3630d40065fdf608221f501cf9622b6",
+  "build_record_id": null,
+  "process_id": "067af52919024f2faf654bd57ffbb124",
+  "expected_unit_id": null,
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\bin\\fromelf.exe",
+    "--i32combined",
+    "--output",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\inputs\\images\\candidate-RAW\\image.derived.hex",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\inputs\\images\\candidate-RAW\\image.axf"
+  ],
+  "argv_raw": [
+    "D:\\32\\ARM\\ARMCC\\bin\\fromelf.exe",
+    "--i32combined",
+    "--output",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\inputs\\images\\candidate-RAW\\image.derived.hex",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\inputs\\images\\candidate-RAW\\image.axf"
+  ],
+  "cwd_raw": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\inputs\\images\\candidate-RAW",
+  "response_files": [],
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "warning_count": 0,
+  "error_count": 0,
+  "count_evidence_refs": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\processes\\067af52919024f2faf654bd57ffbb124\\stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\processes\\067af52919024f2faf654bd57ffbb124\\stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "diagnostics_artifacts": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\processes\\067af52919024f2faf654bd57ffbb124\\stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\processes\\067af52919024f2faf654bd57ffbb124\\stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/83d1bca94c13ae7b4bebb7ffc9db812496d3dd73e902477f018256d57e10b88b/image.derived.hex",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\inputs\\images\\candidate-RAW\\image.derived.hex",
+      "artifact_ref": "inputs/blobs/83d1bca94c13ae7b4bebb7ffc9db812496d3dd73e902477f018256d57e10b88b",
+      "role": "hex",
+      "sha256": "83d1bca94c13ae7b4bebb7ffc9db812496d3dd73e902477f018256d57e10b88b",
+      "bytes": 631788
+    }
+  ],
+  "status": "SUCCEEDED",
+  "validation_status": "VALID",
+  "source": {
+    "logical_path": "artifacts/8e8e7c3c489e6cfce8a3b6b34157c2965f4e05a3510eaa38e36c201c8b15b86f/image.axf",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47\\inputs\\images\\candidate-RAW\\image.axf",
+    "artifact_ref": "inputs/blobs/8e8e7c3c489e6cfce8a3b6b34157c2965f4e05a3510eaa38e36c201c8b15b86f",
+    "role": "axf",
+    "sha256": "8e8e7c3c489e6cfce8a3b6b34157c2965f4e05a3510eaa38e36c201c8b15b86f",
+    "bytes": 4209828
+  }
+}

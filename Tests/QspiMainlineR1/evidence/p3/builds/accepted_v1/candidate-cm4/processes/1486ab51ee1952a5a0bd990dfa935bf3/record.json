@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "process_id": "1486ab51ee1952a5a0bd990dfa935bf3",
+  "parent_process_id": "d367fbbc3ad951e1bfe3fcf0ce644f42",
+  "run_id": "B804d3e77e6c8",
+  "cell_id": "keil/h7_mac_CM4/CM4",
+  "input_set_id": "28064f51ade4a7864cef01301349b8018cc9a54759256fd9f1dc31571ea1674a",
+  "attempt_id": "9f64ea6a411467932304d7d4fcc90a861833c55158b72144b065ae40dbd679d5",
+  "role": "COMPILER_INTERNAL",
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\armasm.exe",
+    "-o",
+    "C:\\Users\\29062\\AppData\\Local\\Temp\\p12874-3",
+    "C:\\Users\\29062\\AppData\\Local\\Temp\\p12874-2",
+    "--diag_suppress=9931",
+    "--fpu=VFPv4_SP_D16",
+    "--cpu=Cortex-M4.fp.sp",
+    "--li",
+    "--apcs=/interwork",
+    "--apcs=interwork",
+    "--debug",
+    "--diag_suppress=1602,1073",
+    "--divide"
+  ],
+  "cwd": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\MDK-ARM\\",
+  "pid": 90928,
+  "host_parent_pid": 75892,
+  "allowed_environment": {
+    "TIR_RUN_ID": "B804d3e77e6c8",
+    "TIR_CELL_ID": "keil/h7_mac_CM4/CM4",
+    "TIR_INPUT_SET_ID": "28064f51ade4a7864cef01301349b8018cc9a54759256fd9f1dc31571ea1674a",
+    "TIR_ATTEMPT_ID": "9f64ea6a411467932304d7d4fcc90a861833c55158b72144b065ae40dbd679d5",
+    "TIR_PARENT_PROCESS_ID": "97048cbfa69142c0b6ebf2d50fc6aeac"
+  },
+  "environment_capture_scope": "ACTUAL_REMOTE_TIR_IDENTITY_ALLOWLIST; other inherited values bound by observer ProcessRecord",
+  "executable_sha256": "ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+  "executable_path": "D:\\32\\ARM\\ARMCC\\bin\\armasm.exe",
+  "utc_started": "2026-12-07T04:11:46.731836+00:00",
+  "monotonic_started": 376871375000000,
+  "monotonic_elapsed": 93000000,
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "stdout_artifact": {
+    "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/90928-110.stdout.bin",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\keil\\3a7d50e04dc34385b95bd887c56605c8\\capture\\90928-110.stdout.bin",
+    "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "role": "stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "stderr_artifact": {
+    "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/90928-110.stderr.bin",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\keil\\3a7d50e04dc34385b95bd887c56605c8\\capture\\90928-110.stderr.bin",
+    "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "role": "stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "stdout_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\keil\\3a7d50e04dc34385b95bd887c56605c8\\capture\\90928-110.stdout.bin",
+  "stderr_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\keil\\3a7d50e04dc34385b95bd887c56605c8\\capture\\90928-110.stderr.bin",
+  "stream_capture": "HOST_PROCESS_PARAMETERS_TEE_BEFORE_FIRST_INSTRUCTION; *.absent.bin means observed absent standard handle, not a captured pipe",
+  "stream_presence": {
+    "stdout": "PIPE_TEE",
+    "stderr": "PIPE_TEE"
+  },
+  "tree_containment": "OBSERVER_PARENT_WINDOWS_JOB",
+  "tree_reaped": true,
+  "child_command_coverage": "DEBUG_PROCESS_START_EXIT",
+  "status": "SUCCEEDED",
+  "validation_status": "VALID"
+}

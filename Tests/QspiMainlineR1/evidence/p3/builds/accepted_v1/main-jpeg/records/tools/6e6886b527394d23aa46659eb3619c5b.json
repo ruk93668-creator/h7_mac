@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "record_id": "6e6886b527394d23aa46659eb3619c5b",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "keil/h7_mac_CM7/JPEG",
+  "input_set_id": "d6c9819e10546dd8cc298ef46c5042be26af106c243cf87f477de860cdfffe86",
+  "attempt_id": "87ee05d9a853eb555655c0db8a618250b9a2a060fa6904598631dd81c09709d5",
+  "process_id": "25e51f5097e35c21bb6076ec268480c8",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/e18900b0d91d79d8eea02d60eec865ea0eada440a053354c81b709c33f5e890a/stm32h7xx_ll_usb.c",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Src\\stm32h7xx_ll_usb.c",
+      "artifact_ref": "inputs/blobs/e18900b0d91d79d8eea02d60eec865ea0eada440a053354c81b709c33f5e890a",
+      "role": "dependency",
+      "sha256": "e18900b0d91d79d8eea02d60eec865ea0eada440a053354c81b709c33f5e890a",
+      "bytes": 62217
+    },
+    {
+      "logical_path": "product/6f97520dea9488ea46c2bba489eb5556aa9c0053fe04d8e31581524be8fa272d/bsp_sdram_hal_config.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\BSP\\SDRAM\\bsp_sdram_hal_config.h",
+      "artifact_ref": "inputs/blobs/6f97520dea9488ea46c2bba489eb5556aa9c0053fe04d8e31581524be8fa272d",
+      "role": "dependency",
+      "sha256": "6f97520dea9488ea46c2bba489eb5556aa9c0053fe04d8e31581524be8fa272d",
+      "bytes": 207
+    },
+    {
+      "logical_path": "product/0018bb7ca820862f2e70107cc896e723d4ae5a4bde53cde48f135508c6fc8047/bsp_dcmi_hal_config.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\BSP\\Camera\\bsp_dcmi_hal_config.h",
+      "artifact_ref": "inputs/blobs/0018bb7ca820862f2e70107cc896e723d4ae5a4bde53cde48f135508c6fc8047",
+      "role": "dependency",
+      "sha256": "0018bb7ca820862f2e70107cc896e723d4ae5a4bde53cde48f135508c6fc8047",
+      "bytes": 203
+    },
+    {
+      "logical_path": "product/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8/bsp_usb_hal_config.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\BSP\\USB\\bsp_usb_hal_config.h",
+      "artifact_ref": "inputs/blobs/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "role": "dependency",
+      "sha256": "bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "bytes": 198
+    },
+    {
+      "logical_path": "product/3ff5a20805bcbb3ce163393561b5576f6301cd91bb8ab3d8125f8e9b9717a576/bsp_sdmmc_hal_config.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\BSP\\SDMMC\\bsp_sdmmc_hal_config.h",
+      "artifact_ref": "inputs/blobs/3ff5a20805bcbb3ce163393561b5576f6301cd91bb8ab3d8125f8e9b9717a576",
+      "role": "dependency",
+      "sha256": "3ff5a20805bcbb3ce163393561b5576f6301cd91bb8ab3d8125f8e9b9717a576",
+      "bytes": 326
+    },
+    {
+      "logical_path": "product/97aeb9e9e0c3acde0c91d025e89c7972b9ad13ab3cb735d40ad852dc395f6980/stm32h7xx_hal.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal.h",
+      "artifact_ref": "inputs/blobs/97aeb9e9e0c3acde0c91d025e89c7972b9ad13ab3cb735d40ad852dc395f6980",
+      "role": "dependency",
+      "sha256": "97aeb9e9e0c3acde0c91d025e89c7972b9ad13ab3cb735d40ad852dc395f6980",
+      "bytes": 67326
+    },
+    {
+      "logical_path": "product/681f3e7e690a8275c9da4f4934d859be146e8e9c50677b5cc6327def0b6b9682/stm32h7xx_hal_conf.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\Core\\Inc\\stm32h7xx_hal_conf.h",
+      "artifact_ref": "inputs/blobs/681f3e7e690a8275c9da4f4934d859be146e8e9c50677b5cc6327def0b6b9682",
+      "role": "dependency",
+      "sha256": "681f3e7e690a8275c9da4f4934d859be146e8e9c50677b5cc6327def0b6b9682",
+      "bytes": 19620
+    },
+    {
+      "logical_path": "product/27c198869e9a02d059427189d0897130172c10d64a8c993cb57ee9231ebd44cf/stm32h7xx_hal_rcc.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_rcc.h",
+      "artifact_ref": "inputs/blobs/27c198869e9a02d059427189d0897130172c10d64a8c993cb57ee9231ebd44cf",
+      "role": "dependency",
+      "sha256": "27c198869e9a02d059427189d0897130172c10d64a8c993cb57ee9231ebd44cf",
+      "bytes": 504470
+    },
+    {
+      "logical_path": "product/f7e6ad2cff1b770393ad76961fbb220bef0a52593e9035746e7961137061ebfc/stm32h7xx_hal_def.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_def.h",
+      "artifact_ref": "inputs/blobs/f7e6ad2cff1b770393ad76961fbb220bef0a52593e9035746e7961137061ebfc",
+      "role": "dependency",
+      "sha256": "f7e6ad2cff1b770393ad76961fbb220bef0a52593e9035746e7961137061ebfc",
+      "bytes": 7972
+    },
+    {
+      "logical_path": "product/9bad4fffca7a09b179e6be9d55204eff634cda7e2cec620a79002f6f4d0e0bcf/stm32h7xx.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include\\stm32h7xx.h",
+      "artifact_ref": "inputs/blobs/9bad4fffca7a09b179e6be9d55204eff634cda7e2cec620a79002f6f4d0e0bcf",
+      "role": "dependency",
+      "sha256": "9bad4fffca7a09b179e6be9d55204eff634cda7e2cec620a79002f6f4d0e0bcf",
+      "bytes": 11835
+    },
+    {
+      "logical_path": "product/07675267559bfc8ef162a932f937488289a45b6f007fa5476c53fbd5b6d4c199/stm32h747xx.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include\\stm32h747xx.h",
+      "artifact_ref": "inputs/blobs/07675267559bfc8ef162a932f937488289a45b6f007fa5476c53fbd5b6d4c199",
+      "role": "dependency",
+      "sha256": "07675267559bfc8ef162a932f937488289a45b6f007fa5476c53fbd5b6d4c199",
+      "bytes": 2390442
+    },
+    {
+      "logical_path": "product/34d91327a5f1b251c54fa6bb532d9f5ec0423bf3b7f2b679c8f7b3df95af0fc8/core_cm7.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\CMSIS\\Include\\core_cm7.h",
+      "artifact_ref": "inputs/blobs/34d91327a5f1b251c54fa6bb532d9f5ec0423bf3b7f2b679c8f7b3df95af0fc8",
+      "role": "dependency",
+      "sha256": "34d91327a5f1b251c54fa6bb532d9f5ec0423bf3b7f2b679c8f7b3df95af0fc8",
+      "bytes": 149036
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/1b2c47a90e9ae741c8fd4d0f323495327b25ff5d555a6c7afd6749a65ba1bb8e/cmsis_version.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\CMSIS\\Include\\cmsis_version.h",
+      "artifact_ref": "inputs/blobs/1b2c47a90e9ae741c8fd4d0f323495327b25ff5d555a6c7afd6749a65ba1bb8e",
+      "role": "dependency",
+      "sha256": "1b2c47a90e9ae741c8fd4d0f323495327b25ff5d555a6c7afd6749a65ba1bb8e",
+      "bytes": 1676
+    },
+    {
+      "logical_path": "product/b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8/cmsis_compiler.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\CMSIS\\Include\\cmsis_compiler.h",
+      "artifact_ref": "inputs/blobs/b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+      "role": "dependency",
+      "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+      "bytes": 9481
+    },
+    {
+      "logical_path": "product/5a80286d68d0b4478895a222da683c8ca561d3bcf6392aaaea225d4a117c843e/cmsis_armcc.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\CMSIS\\Include\\cmsis_armcc.h",
+      "artifact_ref": "inputs/blobs/5a80286d68d0b4478895a222da683c8ca561d3bcf6392aaaea225d4a117c843e",
+      "role": "dependency",
+      "sha256": "5a80286d68d0b4478895a222da683c8ca561d3bcf6392aaaea225d4a117c843e",
+      "bytes": 28132
+    },
+    {
+      "logical_path": "product/c9ad7cc99ba0481365550ae997c63cde9732d067d9ec0de28b0d6ac39280656d/mpu_armv7.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\CMSIS\\Include\\mpu_armv7.h",
+      "artifact_ref": "inputs/blobs/c9ad7cc99ba0481365550ae997c63cde9732d067d9ec0de28b0d6ac39280656d",
+      "role": "dependency",
+      "sha256": "c9ad7cc99ba0481365550ae997c63cde9732d067d9ec0de28b0d6ac39280656d",
+      "bytes": 11690
+    },
+    {
+      "logical_path": "product/edbd2ae253530241ca82470fde1db4de1b0ba856590d69b17d3342b952c1fcba/system_stm32h7xx.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include\\system_stm32h7xx.h",
+      "artifact_ref": "inputs/blobs/edbd2ae253530241ca82470fde1db4de1b0ba856590d69b17d3342b952c1fcba",
+      "role": "dependency",
+      "sha256": "edbd2ae253530241ca82470fde1db4de1b0ba856590d69b17d3342b952c1fcba",
+      "bytes": 2275
+    },
+    {
+      "logical_path": "product/7fff96faed90c81364225132389b1865f67ceac8e65381b60459264c4136ee6e/stm32_hal_legacy.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\Legacy\\stm32_hal_legacy.h",
+      "artifact_ref": "inputs/blobs/7fff96faed90c81364225132389b1865f67ceac8e65381b60459264c4136ee6e",
+      "role": "dependency",
+      "sha256": "7fff96faed90c81364225132389b1865f67ceac8e65381b60459264c4136ee6e",
+      "bytes": 240589
+    },
+    {
+      "logical_path": "product/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee/stddef.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stddef.h",
+      "artifact_ref": "inputs/blobs/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "role": "dependency",
+      "sha256": "f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "bytes": 3642
+    },
+    {
+      "logical_path": "product/e19a7b0080d06db8b9503bef793325bdf86cd7f081c027289b14252f18ef5d39/math.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\math.h",
+      "artifact_ref": "inputs/blobs/e19a7b0080d06db8b9503bef793325bdf86cd7f081c027289b14252f18ef5d39",
+      "role": "dependency",
+      "sha256": "e19a7b0080d06db8b9503bef793325bdf86cd7f081c027289b14252f18ef5d39",
+      "bytes": 48845
+    },
+    {
+      "logical_path": "product/cbebc9c87db8acada7da2fd06994a998528d447960ec62737fd65cace4fd34bf/stm32h7xx_hal_rcc_ex.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_rcc_ex.h",
+      "artifact_ref": "inputs/blobs/cbebc9c87db8acada7da2fd06994a998528d447960ec62737fd65cace4fd34bf",
+      "role": "dependency",
+      "sha256": "cbebc9c87db8acada7da2fd06994a998528d447960ec62737fd65cace4fd34bf",
+      "bytes": 211252
+    },
+    {
+      "logical_path": "product/75c7e634ec0b5fa2ad6ef90b9b010a4dbac1cdd9876daf80cab2253774c092bb/stm32h7xx_hal_gpio.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_gpio.h",
+      "artifact_ref": "inputs/blobs/75c7e634ec0b5fa2ad6ef90b9b010a4dbac1cdd9876daf80cab2253774c092bb",
+      "role": "dependency",
+      "sha256": "75c7e634ec0b5fa2ad6ef90b9b010a4dbac1cdd9876daf80cab2253774c092bb",
+      "bytes": 15082
+    },
+    {
+      "logical_path": "product/81b441ab0ef72718230fc3b259a120c57e253018863d9aa9e50f4f6456c866f3/stm32h7xx_hal_gpio_ex.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_gpio_ex.h",
+      "artifact_ref": "inputs/blobs/81b441ab0ef72718230fc3b259a120c57e253018863d9aa9e50f4f6456c866f3",
+      "role": "dependency",
+      "sha256": "81b441ab0ef72718230fc3b259a120c57e253018863d9aa9e50f4f6456c866f3",
+      "bytes": 23448
+    },
+    {
+      "logical_path": "product/564d6d26015155743f4990a354d26124d5d434673813c75df5da9572e4ac2eae/stm32h7xx_hal_dma.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_dma.h",
+      "artifact_ref": "inputs/blobs/564d6d26015155743f4990a354d26124d5d434673813c75df5da9572e4ac2eae",
+      "role": "dependency",
+      "sha256": "564d6d26015155743f4990a354d26124d5d434673813c75df5da9572e4ac2eae",
+      "bytes": 72371
+    },
+    {
+      "logical_path": "product/bc906d5cf9ed149185aa77a80a793e50aa4b2c7e0606f88df1a4b8900a8a26fa/stm32h7xx_hal_dma_ex.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_dma_ex.h",
+      "artifact_ref": "inputs/blobs/bc906d5cf9ed149185aa77a80a793e50aa4b2c7e0606f88df1a4b8900a8a26fa",
+      "role": "dependency",
+      "sha256": "bc906d5cf9ed149185aa77a80a793e50aa4b2c7e0606f88df1a4b8900a8a26fa",
+      "bytes": 16002
+    },
+    {
+      "logical_path": "product/580b7f7d97482fe435f5c3c4086f017a090ba186201db2af7c68567094e868e8/stm32h7xx_hal_mdma.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_mdma.h",
+      "artifact_ref": "inputs/blobs/580b7f7d97482fe435f5c3c4086f017a090ba186201db2af7c68567094e868e8",
+      "role": "dependency",
+      "sha256": "580b7f7d97482fe435f5c3c4086f017a090ba186201db2af7c68567094e868e8",
+      "bytes": 47211
+    },
+    {
+      "logical_path": "product/99906552f4055a5f82e8e429b581118fe7efa7eedbebdf450d2c6937868d0157/stm32h7xx_hal_dcmi.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_dcmi.h",
+      "artifact_ref": "inputs/blobs/99906552f4055a5f82e8e429b581118fe7efa7eedbebdf450d2c6937868d0157",
+      "role": "dependency",
+      "sha256": "99906552f4055a5f82e8e429b581118fe7efa7eedbebdf450d2c6937868d0157",
+      "bytes": 28311
+    },
+    {
+      "logical_path": "product/24a13bdf1e9010068e8bb123c28421f4e009c86ab949ca5df86a7065a96f0498/stm32h7xx_hal_exti.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_exti.h",
+      "artifact_ref": "inputs/blobs/24a13bdf1e9010068e8bb123c28421f4e009c86ab949ca5df86a7065a96f0498",
+      "role": "dependency",
+      "sha256": "24a13bdf1e9010068e8bb123c28421f4e009c86ab949ca5df86a7065a96f0498",
+      "bytes": 28613
+    },
+    {
+      "logical_path": "product/8b61853cb8eb65dabf5181e9f4a2effb3be70974800f6ddc38ae62f0310e78ae/stm32h7xx_hal_cortex.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_cortex.h",
+      "artifact_ref": "inputs/blobs/8b61853cb8eb65dabf5181e9f4a2effb3be70974800f6ddc38ae62f0310e78ae",
+      "role": "dependency",
+      "sha256": "8b61853cb8eb65dabf5181e9f4a2effb3be70974800f6ddc38ae62f0310e78ae",
+      "bytes": 19018
+    },
+    {
+      "logical_path": "product/96340bb9572f6c53554323795b3aa8c86962d14b0596dab550322f34dfccba7c/stm32h7xx_hal_flash.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_flash.h",
+      "artifact_ref": "inputs/blobs/96340bb9572f6c53554323795b3aa8c86962d14b0596dab550322f34dfccba7c",
+      "role": "dependency",
+      "sha256": "96340bb9572f6c53554323795b3aa8c86962d14b0596dab550322f34dfccba7c",
+      "bytes": 50128
+    },
+    {
+      "logical_path": "product/a5634068e887b72f39c9f18816d5ca4534b1c0103c9847db5067dd866fa42ba6/stm32h7xx_hal_flash_ex.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_flash_ex.h",
+      "artifact_ref": "inputs/blobs/a5634068e887b72f39c9f18816d5ca4534b1c0103c9847db5067dd866fa42ba6",
+      "role": "dependency",
+      "sha256": "a5634068e887b72f39c9f18816d5ca4534b1c0103c9847db5067dd866fa42ba6",
+      "bytes": 48309
+    },
+    {
+      "logical_path": "product/9375fc3023cde3f3ccf0a77a21d571d63acbe47f23149c2f226972cecdffdc6f/stm32h7xx_hal_hsem.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_hsem.h",
+      "artifact_ref": "inputs/blobs/9375fc3023cde3f3ccf0a77a21d571d63acbe47f23149c2f226972cecdffdc6f",
+      "role": "dependency",
+      "sha256": "9375fc3023cde3f3ccf0a77a21d571d63acbe47f23149c2f226972cecdffdc6f",
+      "bytes": 6827
+    },
+    {
+      "logical_path": "product/6741b4870c9e870e3293996b968419b7edbd2c3477183e44663086ec6f069398/stm32h7xx_hal_i2c.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_i2c.h",
+      "artifact_ref": "inputs/blobs/6741b4870c9e870e3293996b968419b7edbd2c3477183e44663086ec6f069398",
+      "role": "dependency",
+      "sha256": "6741b4870c9e870e3293996b968419b7edbd2c3477183e44663086ec6f069398",
+      "bytes": 38822
+    },
+    {
+      "logical_path": "product/445dcca6512f91fa60903605c52f19c2792e3d00e6eba9db3a234901a9dd8c40/stm32h7xx_hal_i2c_ex.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_i2c_ex.h",
+      "artifact_ref": "inputs/blobs/445dcca6512f91fa60903605c52f19c2792e3d00e6eba9db3a234901a9dd8c40",
+      "role": "dependency",
+      "sha256": "445dcca6512f91fa60903605c52f19c2792e3d00e6eba9db3a234901a9dd8c40",
+      "bytes": 6137
+    },
+    {
+      "logical_path": "product/65a883328691a724d5163403e5e7db38d5a1e8ec11f7bdcf5620329bf779cdfa/stm32h7xx_hal_pwr.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_pwr.h",
+      "artifact_ref": "inputs/blobs/65a883328691a724d5163403e5e7db38d5a1e8ec11f7bdcf5620329bf779cdfa",
+      "role": "dependency",
+      "sha256": "65a883328691a724d5163403e5e7db38d5a1e8ec11f7bdcf5620329bf779cdfa",
+      "bytes": 38412
+    },
+    {
+      "logical_path": "product/76ec9d62421667db5a499309f50c8145d086d76b5529a7ece37331fe5de05842/stm32h7xx_hal_pwr_ex.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_pwr_ex.h",
+      "artifact_ref": "inputs/blobs/76ec9d62421667db5a499309f50c8145d086d76b5529a7ece37331fe5de05842",
+      "role": "dependency",
+      "sha256": "76ec9d62421667db5a499309f50c8145d086d76b5529a7ece37331fe5de05842",
+      "bytes": 31837
+    },
+    {
+      "logical_path": "product/281216df932d67a3598b067479d3a4dedf478ccfc54914e1d0af9cfd38405784/stm32h7xx_hal_sd.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_sd.h",
+      "artifact_ref": "inputs/blobs/281216df932d67a3598b067479d3a4dedf478ccfc54914e1d0af9cfd38405784",
+      "role": "dependency",
+      "sha256": "281216df932d67a3598b067479d3a4dedf478ccfc54914e1d0af9cfd38405784",
+      "bytes": 42359
+    },
+    {
+      "logical_path": "product/3998613e1fa2b12c5eaae2089f0ea4538b6b47838d59c3f9b331116ab311f04a/stm32h7xx_ll_sdmmc.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_ll_sdmmc.h",
+      "artifact_ref": "inputs/blobs/3998613e1fa2b12c5eaae2089f0ea4538b6b47838d59c3f9b331116ab311f04a",
+      "role": "dependency",
+      "sha256": "3998613e1fa2b12c5eaae2089f0ea4538b6b47838d59c3f9b331116ab311f04a",
+      "bytes": 73148
+    },
+    {
+      "logical_path": "product/af9cfe4b9f1f2b55a27f59b8a965e967adbb7ababba38a2f85e897698575d8f9/stm32h7xx_ll_delayblock.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_ll_delayblock.h",
+      "artifact_ref": "inputs/blobs/af9cfe4b9f1f2b55a27f59b8a965e967adbb7ababba38a2f85e897698575d8f9",
+      "role": "dependency",
+      "sha256": "af9cfe4b9f1f2b55a27f59b8a965e967adbb7ababba38a2f85e897698575d8f9",
+      "bytes": 2133
+    },
+    {
+      "logical_path": "product/cb3118ec6cdeea6892a49f60a552ac88ed02dad465215503ca5d569d0c4bee92/stm32h7xx_hal_sd_ex.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_sd_ex.h",
+      "artifact_ref": "inputs/blobs/cb3118ec6cdeea6892a49f60a552ac88ed02dad465215503ca5d569d0c4bee92",
+      "role": "dependency",
+      "sha256": "cb3118ec6cdeea6892a49f60a552ac88ed02dad465215503ca5d569d0c4bee92",
+      "bytes": 3468
+    },
+    {
+      "logical_path": "product/7f4bd8c16fe9c0f0cccd96b9abd752226e53b7a3cfd5c843ceebc2da8a67086d/stm32h7xx_hal_sdram.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_sdram.h",
+      "artifact_ref": "inputs/blobs/7f4bd8c16fe9c0f0cccd96b9abd752226e53b7a3cfd5c843ceebc2da8a67086d",
+      "role": "dependency",
+      "sha256": "7f4bd8c16fe9c0f0cccd96b9abd752226e53b7a3cfd5c843ceebc2da8a67086d",
+      "bytes": 9292
+    },
+    {
+      "logical_path": "product/ebefe6988dbe215e2c5a8c8f69ba15550e60d2118211eb3711eb32c3f9852df5/stm32h7xx_ll_fmc.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_ll_fmc.h",
+      "artifact_ref": "inputs/blobs/ebefe6988dbe215e2c5a8c8f69ba15550e60d2118211eb3711eb32c3f9852df5",
+      "role": "dependency",
+      "sha256": "ebefe6988dbe215e2c5a8c8f69ba15550e60d2118211eb3711eb32c3f9852df5",
+      "bytes": 49994
+    },
+    {
+      "logical_path": "product/70f865192e52b3d001a4ea32e0e95dd06fc449ac393fe8ab2a51b730a64c3824/stm32h7xx_hal_pcd.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_pcd.h",
+      "artifact_ref": "inputs/blobs/70f865192e52b3d001a4ea32e0e95dd06fc449ac393fe8ab2a51b730a64c3824",
+      "role": "dependency",
+      "sha256": "70f865192e52b3d001a4ea32e0e95dd06fc449ac393fe8ab2a51b730a64c3824",
+      "bytes": 18496
+    },
+    {
+      "logical_path": "product/1214fcc2d4046842942f3e74c0219d24be038184a2a5c395519d30f11da4e97d/stm32h7xx_ll_usb.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_ll_usb.h",
+      "artifact_ref": "inputs/blobs/1214fcc2d4046842942f3e74c0219d24be038184a2a5c395519d30f11da4e97d",
+      "role": "dependency",
+      "sha256": "1214fcc2d4046842942f3e74c0219d24be038184a2a5c395519d30f11da4e97d",
+      "bytes": 23090
+    },
+    {
+      "logical_path": "product/b063cfb05de32e8c0b573edd1231eae3f27e6e7cd5e57508346ee7b4c0763726/stm32h7xx_hal_pcd_ex.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\stm32h7xx_hal_pcd_ex.h",
+      "artifact_ref": "inputs/blobs/b063cfb05de32e8c0b573edd1231eae3f27e6e7cd5e57508346ee7b4c0763726",
+      "role": "dependency",
+      "sha256": "b063cfb05de32e8c0b573edd1231eae3f27e6e7cd5e57508346ee7b4c0763726",
+      "bytes": 2591
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/2ed3cbf0592884ad5bc69d859a44a1c6da0befae3ca1ba00f3fa8212df8e806a/stm32h7xx_ll_usb.d",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\stm32h7xx_ll_usb.d",
+    "artifact_ref": "inputs/blobs/2ed3cbf0592884ad5bc69d859a44a1c6da0befae3ca1ba00f3fa8212df8e806a",
+    "role": "dependency_list",
+    "sha256": "2ed3cbf0592884ad5bc69d859a44a1c6da0befae3ca1ba00f3fa8212df8e806a",
+    "bytes": 3965
+  }
+}

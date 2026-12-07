@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "f0ef1fa6a85d4135acaaa069ddb18135",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "keil/h7_mac_CM7/JPEG",
+  "input_set_id": "5536001590d8fa9f5407fc8510a1a575fe0a596a7a69b5e6ecc922d8597407be",
+  "attempt_id": "4a3b56ec8f26a9bed81e75879de35179c4ea67a172f0f9ed0face6f4b77edf8b",
+  "process_id": "591b42f39ec65333ab3dcdb91187db1e",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4/startup_stm32h747xx_CM7.s",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\inputs\\product\\MDK-ARM\\startup_stm32h747xx_CM7.s",
+      "artifact_ref": "inputs/blobs/26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+      "role": "dependency",
+      "sha256": "26c06de19c24f681e6679bc58596cc81976c68cb72ac3031c84ccb6f1fb868c4",
+      "bytes": 45729
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/9eb4679de3bb3ab2b9d392024fba84519185c878ae501788e58d1f6c186cf864/startup_stm32h747xx_cm7.d",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\startup_stm32h747xx_cm7.d",
+    "artifact_ref": "inputs/blobs/9eb4679de3bb3ab2b9d392024fba84519185c878ae501788e58d1f6c186cf864",
+    "role": "dependency_list",
+    "sha256": "9eb4679de3bb3ab2b9d392024fba84519185c878ae501788e58d1f6c186cf864",
+    "bytes": 76
+  }
+}

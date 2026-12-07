@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "record_id": "1f704c2578844e14839c3596b401be47",
+  "kind": "TOOLCHAIN_SNAPSHOT",
+  "tools": {
+    "armasm": {
+      "logical_tool_id": "armasm",
+      "executable_artifact": {
+        "logical_path": "tools/ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7/armasm.exe",
+        "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armasm.exe",
+        "artifact_ref": "inputs/blobs/ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+        "role": "tool",
+        "sha256": "ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+        "bytes": 6100432
+      },
+      "sha256": "ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+      "version_artifact": {
+        "logical_path": "artifacts/627d9c99e0299b669b3353d7d1ad872b831b2cbd94c33b7b9a729102fae25740/armasm_0a96fc91eed547249208cdd8e9c00f0e.json",
+        "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Ba321aa183d42\\inputs\\tool_versions\\armasm_0a96fc91eed547249208cdd8e9c00f0e.json",
+        "artifact_ref": "inputs/blobs/627d9c99e0299b669b3353d7d1ad872b831b2cbd94c33b7b9a729102fae25740",
+        "role": "tool_version",
+        "sha256": "627d9c99e0299b669b3353d7d1ad872b831b2cbd94c33b7b9a729102fae25740",
+        "bytes": 445
+      }
+    },
+    "armcc": {
+      "logical_tool_id": "armcc",
+      "executable_artifact": {
+        "logical_path": "tools/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963/armcc.exe",
+        "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armcc.exe",
+        "artifact_ref": "inputs/blobs/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+        "role": "tool",
+        "sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+        "bytes": 16039376
+      },
+      "sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+      "version_artifact": {
+        "logical_path": "artifacts/704963b563e4e6762da5a3d446b36e74e8a767a72d7904ba6e248dd9a3cc1670/armcc_39ffec5846db4d29ba36374c92e2e1f0.json",
+        "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Ba321aa183d42\\inputs\\tool_versions\\armcc_39ffec5846db4d29ba36374c92e2e1f0.json",
+        "artifact_ref": "inputs/blobs/704963b563e4e6762da5a3d446b36e74e8a767a72d7904ba6e248dd9a3cc1670",
+        "role": "tool_version",
+        "sha256": "704963b563e4e6762da5a3d446b36e74e8a767a72d7904ba6e248dd9a3cc1670",
+        "bytes": 445
+      }
+    },
+    "armlink": {
+      "logical_tool_id": "armlink",
+      "executable_artifact": {
+        "logical_path": "tools/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb/armlink.exe",
+        "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armlink.exe",
+        "artifact_ref": "inputs/blobs/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+        "role": "tool",
+        "sha256": "774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+        "bytes": 6634448
+      },
+      "sha256": "774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+      "version_artifact": {
+        "logical_path": "artifacts/d7ff3bdfb06d40b013e6f20619e4de4e7c7846bcc4486b83466f20254f4183ff/armlink_b7164c1ddd9d43fbb00f334c38a14f36.json",
+        "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Ba321aa183d42\\inputs\\tool_versions\\armlink_b7164c1ddd9d43fbb00f334c38a14f36.json",
+        "artifact_ref": "inputs/blobs/d7ff3bdfb06d40b013e6f20619e4de4e7c7846bcc4486b83466f20254f4183ff",
+        "role": "tool_version",
+        "sha256": "d7ff3bdfb06d40b013e6f20619e4de4e7c7846bcc4486b83466f20254f4183ff",
+        "bytes": 445
+      }
+    }
+  }
+}

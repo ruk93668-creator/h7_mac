@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "record_id": "df1fabb309804626b49499997026a8af",
+  "kind": "COMPILER_INTERNAL",
+  "cell_id": "keil/h7_mac_CM7/RAW",
+  "input_set_id": "7fc47eab2c1f6dd004db50df27cba47546558870239c2bac54e0ec3977578aa0",
+  "attempt_id": "0bb580352de19b5d04e3816aa5becf30464ec2b86e13c5a27aa0f06f2e48dea1",
+  "process_id": "12f27b6db7c15e8f9d4b73306ed6c130",
+  "parent_compile_record_id": "410f27fc39814dd49ac86cd65e3d4e2f",
+  "parent_compile_process_id": "fe4e24ab50985ae3ad867c24f9e4f741",
+  "owner_expected_unit_id": "7acb8da4a520c340390c38e7fde35e8d972b066fc7cd18bb3d15c0e3d58c861a",
+  "operation": "PARTIAL_LINK",
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\armlink.exe",
+    "-o",
+    "h7_mac_cm7\\camera_capture.o",
+    "C:\\Users\\29062\\AppData\\Local\\Temp\\p2a6a4-3",
+    "h7_mac_cm7\\camera_capture.o",
+    "--diag_suppress=9931",
+    "--fpu=FPv5_D16",
+    "--cpu=Cortex-M7.fp.dp",
+    "--li",
+    "--partial",
+    "--no_generate_mapping_symbols",
+    "--vfemode=force",
+    "--diag_suppress=6642",
+    "--no_add_relocs_to_undefined"
+  ],
+  "effective_argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\armlink.exe",
+    "-o",
+    "h7_mac_cm7\\camera_capture.o",
+    "C:\\Users\\29062\\AppData\\Local\\Temp\\p2a6a4-3",
+    "h7_mac_cm7\\camera_capture.o",
+    "--diag_suppress=9931",
+    "--fpu=FPv5_D16",
+    "--cpu=Cortex-M7.fp.dp",
+    "--li",
+    "--partial",
+    "--no_generate_mapping_symbols",
+    "--vfemode=force",
+    "--diag_suppress=6642",
+    "--no_add_relocs_to_undefined"
+  ],
+  "cwd_raw": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\inputs\\product\\MDK-ARM\\",
+  "executable": {
+    "logical_path": "tools/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb/armlink.exe",
+    "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armlink.exe",
+    "artifact_ref": "inputs/blobs/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+    "role": "tool",
+    "sha256": "774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+    "bytes": 6634448
+  },
+  "ordered_inputs": [
+    {
+      "logical_path": "artifacts/compiler-internal/7acb8da4a520c340390c38e7fde35e8d972b066fc7cd18bb3d15c0e3d58c861a/159/input/0",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\bound_inputs\\eff6c948cfe5daada1200f46e4815de668690dcc3176c726a6d375e10ec8666a",
+      "artifact_ref": "inputs/blobs/eff6c948cfe5daada1200f46e4815de668690dcc3176c726a6d375e10ec8666a",
+      "role": "input",
+      "sha256": "eff6c948cfe5daada1200f46e4815de668690dcc3176c726a6d375e10ec8666a",
+      "bytes": 4356,
+      "observed_path": "C:\\Users\\29062\\AppData\\Local\\Temp\\p2a6a4-3",
+      "producer_record_id": "f7ab48e4e6bb4f8fa2692b7de35b84d8",
+      "provenance": "PRIOR_COMPILER_INTERNAL_OUTPUT"
+    },
+    {
+      "logical_path": "artifacts/compiler-internal/7acb8da4a520c340390c38e7fde35e8d972b066fc7cd18bb3d15c0e3d58c861a/159/input/1",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\bound_inputs\\38f4cf08eed17c347a6bfa839adabb05738701bb3ff592a3bc46bf752bb164be",
+      "artifact_ref": "inputs/blobs/38f4cf08eed17c347a6bfa839adabb05738701bb3ff592a3bc46bf752bb164be",
+      "role": "input",
+      "sha256": "38f4cf08eed17c347a6bfa839adabb05738701bb3ff592a3bc46bf752bb164be",
+      "bytes": 1954352,
+      "observed_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\camera_capture.o",
+      "generated_by_compile_process_id": "fe4e24ab50985ae3ad867c24f9e4f741",
+      "provenance": "OBSERVED_GENERATED_INPUT_DURING_PARENT_COMPILATION"
+    }
+  ],
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/compiler-internal/7acb8da4a520c340390c38e7fde35e8d972b066fc7cd18bb3d15c0e3d58c861a/159/output/0",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\bound_inputs\\6c048bdc33a3129b67d840eebf0bf0df6717bf2f207b673944a5e4ddd15fa891",
+      "artifact_ref": "inputs/blobs/6c048bdc33a3129b67d840eebf0bf0df6717bf2f207b673944a5e4ddd15fa891",
+      "role": "output",
+      "sha256": "6c048bdc33a3129b67d840eebf0bf0df6717bf2f207b673944a5e4ddd15fa891",
+      "bytes": 1959324,
+      "observed_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\camera_capture.o",
+      "producer_process_id": "12f27b6db7c15e8f9d4b73306ed6c130"
+    }
+  ],
+  "diagnostics_artifacts": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/87240-159.stdout.bin",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\87240-159.stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/87240-159.stderr.bin",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\87240-159.stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "status": "SUCCEEDED",
+  "validation_status": "VALID",
+  "planning_scope": "COMPILER_INTERNAL_PROCESS; not an additional ExpectedUnit or final ExpectedLink"
+}

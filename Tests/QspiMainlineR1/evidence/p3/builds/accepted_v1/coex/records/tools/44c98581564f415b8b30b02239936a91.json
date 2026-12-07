@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "record_id": "44c98581564f415b8b30b02239936a91",
+  "cell_id": "keil/h7_mac_CM7/COEX",
+  "input_set_id": "65374d697102d7d5703d8c27f212f8ce1487beac248fa381f79e71a9a97b1141",
+  "attempt_id": "5598846d308c6b0a636a2eef3193835973e954e4582cc72cec860ccbf7ead94a",
+  "build_record_id": "785e7cc7cc5c42208f3e74effb56ff2a",
+  "process_id": "464a534e9ff05d558a70f308dc5514be",
+  "capture_parent_process_id": "ca3dd21c534a4566b312e4f92d46485f",
+  "pid": 28948,
+  "parent_pid": 109428,
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\ArmCC",
+    "--Via",
+    "h7_mac_cm7\\ov5640.__i"
+  ],
+  "argv_raw": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\ArmCC",
+    "--Via",
+    "h7_mac_cm7\\ov5640.__i"
+  ],
+  "effective_argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\ArmCC",
+    "--c99",
+    "--gnu",
+    "-c",
+    "--cpu",
+    "Cortex-M7.fp.dp",
+    "-g",
+    "-O0",
+    "--apcs=interwork",
+    "--split_sections",
+    "-I",
+    "../CM7/Core/Inc",
+    "-I",
+    "../Drivers/STM32H7xx_HAL_Driver/Inc",
+    "-I",
+    "../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy",
+    "-I",
+    "../Drivers/CMSIS/Device/ST/STM32H7xx/Include",
+    "-I",
+    "../Drivers/CMSIS/Include",
+    "-I",
+    "../Common/Framework/Inc",
+    "-I",
+    "../Common/IPC/Inc",
+    "-I",
+    "../Common/Inc",
+    "-I",
+    "../Common/Media/Inc",
+    "-I",
+    "../Common/Runtime/Inc",
+    "-I",
+    "../Board/Inc",
+    "-I",
+    "../CM7/ApplicationV3/Core",
+    "-I",
+    "../CM7/Media/JPEG",
+    "-I",
+    "../CM7/Service/IPC",
+    "-I",
+    "../CM7/Service/Storage",
+    "-I",
+    "../CM7/Service/USB",
+    "-I",
+    "../CM7/Device/Camera",
+    "-I",
+    "../CM7/Device/Core",
+    "-I",
+    "../CM7/Media/Camera",
+    "-I",
+    "../CM7/Platform/IPC",
+    "-I",
+    "../CM7/Platform/RTOS",
+    "-I",
+    "../CM7/Platform/Storage",
+    "-I",
+    "../CM7/Platform/Sync",
+    "-I",
+    "../CM7/Platform/Time",
+    "-I",
+    "../CM7/Platform/USB",
+    "-I",
+    "../CM7/BSP/Camera",
+    "-I",
+    "../CM7/BSP/SDMMC",
+    "-I",
+    "../CM7/BSP/SDRAM",
+    "-I",
+    "../CM7/BSP/USB",
+    "-I",
+    "../CM7/Framework",
+    "-I",
+    "../CM7/Device/Components/OV5640",
+    "-I",
+    "../Middlewares/ST/STM32_USB_Device_Library/Core/Inc",
+    "-I",
+    "../Middlewares/Third_Party/FreeRTOS/Source/include",
+    "-I",
+    "../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1",
+    "-I",
+    "../Middlewares/Third_Party/FatFs",
+    "-I",
+    "../CM7/Platform/Network/Driver",
+    "-I",
+    "../CM7/Platform/Network/LwIP",
+    "-I",
+    "../CM7/Platform/Network/Transport",
+    "-I",
+    "../CM7/Service/Network",
+    "-I",
+    "../ThirdParty/lwip/src/include",
+    "-I",
+    "../CM7/BSP/QSPI",
+    "--preinclude",
+    "../CM7/BSP/SDRAM/bsp_sdram_hal_config.h",
+    "--preinclude",
+    "../CM7/BSP/Camera/bsp_dcmi_hal_config.h",
+    "--preinclude",
+    "../CM7/BSP/USB/bsp_usb_hal_config.h",
+    "--preinclude",
+    "../CM7/BSP/SDMMC/bsp_sdmmc_hal_config.h",
+    "--preinclude",
+    "../CM7/BSP/QSPI/bsp_qspi_hal_config.h",
+    "-I.\\RTE\\_h7_mac_CM7",
+    "-ID:\\32\\ARM\\CMSIS\\5.7.0\\CMSIS\\Core\\Include",
+    "-D__UVISION_VERSION=532",
+    "-D_RTE_",
+    "-DCORE_CM7",
+    "-DSTM32H747xx",
+    "-D_RTE_",
+    "-DCORE_CM7",
+    "-DUSE_HAL_DRIVER",
+    "-DSTM32H747xx",
+    "-DUSE_PWR_LDO_SUPPLY",
+    "-DETH_NETWORK_SERVICE",
+    "-DAPP_VIDEO_MJPEG_MODE=1",
+    "-o",
+    "h7_mac_cm7\\ov5640.o",
+    "--omf_browse",
+    "h7_mac_cm7\\ov5640.crf",
+    "--depend",
+    "h7_mac_cm7\\ov5640.d",
+    "../CM7/Device/Components/OV5640/ov5640.c"
+  ],
+  "cwd_raw": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\",
+  "response_files": [
+    {
+      "logical_path": "artifacts/a12f8ed682de5676cf7456ec31cabd8ea96c42a0524787954aeb673c4b4aaf4e/ov5640.__i",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\ov5640.__i",
+      "artifact_ref": "inputs/blobs/a12f8ed682de5676cf7456ec31cabd8ea96c42a0524787954aeb673c4b4aaf4e",
+      "role": "response_file",
+      "sha256": "a12f8ed682de5676cf7456ec31cabd8ea96c42a0524787954aeb673c4b4aaf4e",
+      "bytes": 1890
+    }
+  ],
+  "executable": {
+    "logical_path": "tools/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963/armcc.exe",
+    "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armcc.exe",
+    "artifact_ref": "inputs/blobs/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+    "role": "tool",
+    "sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+    "bytes": 16039376
+  },
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "status": "SUCCEEDED",
+  "validation_status": "VALID",
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/objects/d5a677de0e725a11986f6574c4943a06c10da2c2433b4167e9cd284d8f3588dc.o",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\ov5640.o",
+      "artifact_ref": "inputs/blobs/1ba25b20099746da476b3f89f5d4f3787b819ff0ac97b01977a71d9f3ee10d15",
+      "role": "object",
+      "sha256": "1ba25b20099746da476b3f89f5d4f3787b819ff0ac97b01977a71d9f3ee10d15",
+      "bytes": 123120
+    }
+  ],
+  "diagnostics_artifacts": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/28948-148.stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\keil\\279d526ffaf641cf881ff3cc8f91678a\\capture\\28948-148.stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/28948-148.stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\keil\\279d526ffaf641cf881ff3cc8f91678a\\capture\\28948-148.stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "diagnostic_stream_scope": "HOST_PROCESS_PARAMETERS_TEE_BEFORE_FIRST_INSTRUCTION",
+  "warning_count": 0,
+  "error_count": 0,
+  "count_evidence_refs": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/28948-148.stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\keil\\279d526ffaf641cf881ff3cc8f91678a\\capture\\28948-148.stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/28948-148.stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\keil\\279d526ffaf641cf881ff3cc8f91678a\\capture\\28948-148.stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "kind": "COMPILE",
+  "expected_unit_id": "d5a677de0e725a11986f6574c4943a06c10da2c2433b4167e9cd284d8f3588dc",
+  "source": {
+    "logical_path": "product/CM7/Device/Components/OV5640/ov5640.c",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\Device\\Components\\OV5640\\ov5640.c",
+    "sha256": "f13efaeb4e51343e443d4c19965bb47826cec6b32ada980dff9c84f1f918a121"
+  },
+  "effective_config_digest": "ae5a455aec2c9d51507413ec5dac51cfb1d605d895f5659a1b39ec547d603f6f",
+  "translation_unit": {
+    "logical_path": "product/CM7/Device/Components/OV5640/ov5640.c",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\Device\\Components\\OV5640\\ov5640.c",
+    "artifact_ref": "inputs/blobs/f13efaeb4e51343e443d4c19965bb47826cec6b32ada980dff9c84f1f918a121",
+    "role": "source",
+    "sha256": "f13efaeb4e51343e443d4c19965bb47826cec6b32ada980dff9c84f1f918a121",
+    "bytes": 59116
+  },
+  "requested_optimization": "PROJECT",
+  "observed_optimization": "-O0",
+  "compiler_sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+  "compiler": {
+    "logical_tool_id": "armcc",
+    "executable_artifact": {
+      "logical_path": "tools/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963/armcc.exe",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armcc.exe",
+      "artifact_ref": "inputs/blobs/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+      "role": "tool",
+      "sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+      "bytes": 16039376
+    },
+    "sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+    "version_artifact": {
+      "logical_path": "artifacts/9a735bbd084fbbacb2af0092afeb9af87546b11a3a8d1dc4eeee8990d10fbf0f/armcc_14d8d4b0e20d45179eca5bfc0433a9d1.json",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\tool_versions\\armcc_14d8d4b0e20d45179eca5bfc0433a9d1.json",
+      "artifact_ref": "inputs/blobs/9a735bbd084fbbacb2af0092afeb9af87546b11a3a8d1dc4eeee8990d10fbf0f",
+      "role": "tool_version",
+      "sha256": "9a735bbd084fbbacb2af0092afeb9af87546b11a3a8d1dc4eeee8990d10fbf0f",
+      "bytes": 445
+    }
+  },
+  "compiler_internal_record_ids": [
+    "a1334d37a5c2441eab7a275f8d754e86",
+    "cae4949b5d4d483294114b455afe25fe"
+  ],
+  "compiler_internal_process_ids": [
+    "4087bd0f69f858c7b26d9d3abaf662da",
+    "7f3ad80ce48c5be8b2d7480499843c9b"
+  ],
+  "completed_object_observation": {
+    "logical_path": "artifacts/compiler-internal/d5a677de0e725a11986f6574c4943a06c10da2c2433b4167e9cd284d8f3588dc/148/parent-completed-object/0",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\keil\\279d526ffaf641cf881ff3cc8f91678a\\capture\\bound_inputs\\1ba25b20099746da476b3f89f5d4f3787b819ff0ac97b01977a71d9f3ee10d15",
+    "artifact_ref": "inputs/blobs/1ba25b20099746da476b3f89f5d4f3787b819ff0ac97b01977a71d9f3ee10d15",
+    "role": "parent-completed-object",
+    "sha256": "1ba25b20099746da476b3f89f5d4f3787b819ff0ac97b01977a71d9f3ee10d15",
+    "bytes": 123120,
+    "observed_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\ov5640.o"
+  },
+  "dependency_files": [
+    {
+      "logical_path": "product/f13efaeb4e51343e443d4c19965bb47826cec6b32ada980dff9c84f1f918a121/ov5640.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\Device\\Components\\OV5640\\ov5640.c",
+      "artifact_ref": "inputs/blobs/f13efaeb4e51343e443d4c19965bb47826cec6b32ada980dff9c84f1f918a121",
+      "role": "dependency",
+      "sha256": "f13efaeb4e51343e443d4c19965bb47826cec6b32ada980dff9c84f1f918a121",
+      "bytes": 59116
+    },
+    {
+      "logical_path": "product/6f97520dea9488ea46c2bba489eb5556aa9c0053fe04d8e31581524be8fa272d/bsp_sdram_hal_config.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\BSP\\SDRAM\\bsp_sdram_hal_config.h",
+      "artifact_ref": "inputs/blobs/6f97520dea9488ea46c2bba489eb5556aa9c0053fe04d8e31581524be8fa272d",
+      "role": "dependency",
+      "sha256": "6f97520dea9488ea46c2bba489eb5556aa9c0053fe04d8e31581524be8fa272d",
+      "bytes": 207
+    },
+    {
+      "logical_path": "product/0018bb7ca820862f2e70107cc896e723d4ae5a4bde53cde48f135508c6fc8047/bsp_dcmi_hal_config.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\BSP\\Camera\\bsp_dcmi_hal_config.h",
+      "artifact_ref": "inputs/blobs/0018bb7ca820862f2e70107cc896e723d4ae5a4bde53cde48f135508c6fc8047",
+      "role": "dependency",
+      "sha256": "0018bb7ca820862f2e70107cc896e723d4ae5a4bde53cde48f135508c6fc8047",
+      "bytes": 203
+    },
+    {
+      "logical_path": "product/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8/bsp_usb_hal_config.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\BSP\\USB\\bsp_usb_hal_config.h",
+      "artifact_ref": "inputs/blobs/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "role": "dependency",
+      "sha256": "bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "bytes": 198
+    },
+    {
+      "logical_path": "product/3ff5a20805bcbb3ce163393561b5576f6301cd91bb8ab3d8125f8e9b9717a576/bsp_sdmmc_hal_config.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\BSP\\SDMMC\\bsp_sdmmc_hal_config.h",
+      "artifact_ref": "inputs/blobs/3ff5a20805bcbb3ce163393561b5576f6301cd91bb8ab3d8125f8e9b9717a576",
+      "role": "dependency",
+      "sha256": "3ff5a20805bcbb3ce163393561b5576f6301cd91bb8ab3d8125f8e9b9717a576",
+      "bytes": 326
+    },
+    {
+      "logical_path": "product/4254e1e7f864748e923422da10b40e639f2529e967877adc013789146368afed/bsp_qspi_hal_config.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\BSP\\QSPI\\bsp_qspi_hal_config.h",
+      "artifact_ref": "inputs/blobs/4254e1e7f864748e923422da10b40e639f2529e967877adc013789146368afed",
+      "role": "dependency",
+      "sha256": "4254e1e7f864748e923422da10b40e639f2529e967877adc013789146368afed",
+      "bytes": 227
+    },
+    {
+      "logical_path": "product/dd2b71c5cd673d78ac7bafd71d400f21e112c49e2c3a0e58393459f50ca3f750/ov5640.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\Device\\Components\\OV5640\\ov5640.h",
+      "artifact_ref": "inputs/blobs/dd2b71c5cd673d78ac7bafd71d400f21e112c49e2c3a0e58393459f50ca3f750",
+      "role": "dependency",
+      "sha256": "dd2b71c5cd673d78ac7bafd71d400f21e112c49e2c3a0e58393459f50ca3f750",
+      "bytes": 10539
+    },
+    {
+      "logical_path": "product/20fe313b8d990361603ca5b19d3f98d0efb1a3f471d7d8d72a7678b75539f5ed/ov5640_reg.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\CM7\\Device\\Components\\OV5640\\ov5640_reg.h",
+      "artifact_ref": "inputs/blobs/20fe313b8d990361603ca5b19d3f98d0efb1a3f471d7d8d72a7678b75539f5ed",
+      "role": "dependency",
+      "sha256": "20fe313b8d990361603ca5b19d3f98d0efb1a3f471d7d8d72a7678b75539f5ed",
+      "bytes": 39355
+    },
+    {
+      "logical_path": "product/b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8/cmsis_compiler.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\Drivers\\CMSIS\\Include\\cmsis_compiler.h",
+      "artifact_ref": "inputs/blobs/b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+      "role": "dependency",
+      "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+      "bytes": 9481
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/5a80286d68d0b4478895a222da683c8ca561d3bcf6392aaaea225d4a117c843e/cmsis_armcc.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd\\inputs\\product\\Drivers\\CMSIS\\Include\\cmsis_armcc.h",
+      "artifact_ref": "inputs/blobs/5a80286d68d0b4478895a222da683c8ca561d3bcf6392aaaea225d4a117c843e",
+      "role": "dependency",
+      "sha256": "5a80286d68d0b4478895a222da683c8ca561d3bcf6392aaaea225d4a117c843e",
+      "bytes": 28132
+    },
+    {
+      "logical_path": "product/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee/stddef.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stddef.h",
+      "artifact_ref": "inputs/blobs/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "role": "dependency",
+      "sha256": "f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "bytes": 3642
+    }
+  ],
+  "dependency_manifest_id": "37523bf923b7467e833c1b9567fca83a"
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "record_id": "c7c22419686d40b7a0be08ba0e79accd",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "keil/h7_mac_CM7/JPEG",
+  "input_set_id": "d6c9819e10546dd8cc298ef46c5042be26af106c243cf87f477de860cdfffe86",
+  "attempt_id": "87ee05d9a853eb555655c0db8a618250b9a2a060fa6904598631dd81c09709d5",
+  "process_id": "4fbcf743f07c50908b35c59935b2d69e",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/c1b2d44759a6b748a161f8ff851cfe27f02fc355c4af9c50d2e1296153a935b1/framework_timer.c",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\Framework\\framework_timer.c",
+      "artifact_ref": "inputs/blobs/c1b2d44759a6b748a161f8ff851cfe27f02fc355c4af9c50d2e1296153a935b1",
+      "role": "dependency",
+      "sha256": "c1b2d44759a6b748a161f8ff851cfe27f02fc355c4af9c50d2e1296153a935b1",
+      "bytes": 12361
+    },
+    {
+      "logical_path": "product/6f97520dea9488ea46c2bba489eb5556aa9c0053fe04d8e31581524be8fa272d/bsp_sdram_hal_config.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\BSP\\SDRAM\\bsp_sdram_hal_config.h",
+      "artifact_ref": "inputs/blobs/6f97520dea9488ea46c2bba489eb5556aa9c0053fe04d8e31581524be8fa272d",
+      "role": "dependency",
+      "sha256": "6f97520dea9488ea46c2bba489eb5556aa9c0053fe04d8e31581524be8fa272d",
+      "bytes": 207
+    },
+    {
+      "logical_path": "product/0018bb7ca820862f2e70107cc896e723d4ae5a4bde53cde48f135508c6fc8047/bsp_dcmi_hal_config.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\BSP\\Camera\\bsp_dcmi_hal_config.h",
+      "artifact_ref": "inputs/blobs/0018bb7ca820862f2e70107cc896e723d4ae5a4bde53cde48f135508c6fc8047",
+      "role": "dependency",
+      "sha256": "0018bb7ca820862f2e70107cc896e723d4ae5a4bde53cde48f135508c6fc8047",
+      "bytes": 203
+    },
+    {
+      "logical_path": "product/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8/bsp_usb_hal_config.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\BSP\\USB\\bsp_usb_hal_config.h",
+      "artifact_ref": "inputs/blobs/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "role": "dependency",
+      "sha256": "bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "bytes": 198
+    },
+    {
+      "logical_path": "product/3ff5a20805bcbb3ce163393561b5576f6301cd91bb8ab3d8125f8e9b9717a576/bsp_sdmmc_hal_config.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\BSP\\SDMMC\\bsp_sdmmc_hal_config.h",
+      "artifact_ref": "inputs/blobs/3ff5a20805bcbb3ce163393561b5576f6301cd91bb8ab3d8125f8e9b9717a576",
+      "role": "dependency",
+      "sha256": "3ff5a20805bcbb3ce163393561b5576f6301cd91bb8ab3d8125f8e9b9717a576",
+      "bytes": 326
+    },
+    {
+      "logical_path": "product/38661f946649b224074921190c7233a81b0daada44ec7e4148cff1e045efd193/framework_timer.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Common\\Framework\\Inc\\framework_timer.h",
+      "artifact_ref": "inputs/blobs/38661f946649b224074921190c7233a81b0daada44ec7e4148cff1e045efd193",
+      "role": "dependency",
+      "sha256": "38661f946649b224074921190c7233a81b0daada44ec7e4148cff1e045efd193",
+      "bytes": 2453
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b/sys_result.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\Common\\Inc\\sys_result.h",
+      "artifact_ref": "inputs/blobs/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "role": "dependency",
+      "sha256": "c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "bytes": 1139
+    },
+    {
+      "logical_path": "product/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee/stddef.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stddef.h",
+      "artifact_ref": "inputs/blobs/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "role": "dependency",
+      "sha256": "f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "bytes": 3642
+    },
+    {
+      "logical_path": "product/d96b1cae6c854bb70dba5e585b98b691ab9b14367f68304c4e0cd3a0803346fc/platform_time.h",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\CM7\\Platform\\Time\\platform_time.h",
+      "artifact_ref": "inputs/blobs/d96b1cae6c854bb70dba5e585b98b691ab9b14367f68304c4e0cd3a0803346fc",
+      "role": "dependency",
+      "sha256": "d96b1cae6c854bb70dba5e585b98b691ab9b14367f68304c4e0cd3a0803346fc",
+      "bytes": 222
+    },
+    {
+      "logical_path": "product/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa/stdbool.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdbool.h",
+      "artifact_ref": "inputs/blobs/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "role": "dependency",
+      "sha256": "a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "bytes": 668
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/1d053d73dcab6f5d1d01036546ae15b4603d9a87951fcab6acebab75c7205c6f/framework_timer_1.d",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\framework_timer_1.d",
+    "artifact_ref": "inputs/blobs/1d053d73dcab6f5d1d01036546ae15b4603d9a87951fcab6acebab75c7205c6f",
+    "role": "dependency_list",
+    "sha256": "1d053d73dcab6f5d1d01036546ae15b4603d9a87951fcab6acebab75c7205c6f",
+    "bytes": 781
+  }
+}

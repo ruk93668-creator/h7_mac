@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "record_id": "e51a60faa5d34dba8a92a2a76ff39e6a",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "keil/h7_mac_CM4/CM4",
+  "input_set_id": "28064f51ade4a7864cef01301349b8018cc9a54759256fd9f1dc31571ea1674a",
+  "attempt_id": "9f64ea6a411467932304d7d4fcc90a861833c55158b72144b065ae40dbd679d5",
+  "process_id": "b3fe6d8bad2e5b7390a97b28f4db6988",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/6ba82d61952f8b2a45153e010f3bcf389e4983f3266b684086af645a8566417d/oled_ui_input.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\CM4\\Application\\UI\\oled_ui_input.c",
+      "artifact_ref": "inputs/blobs/6ba82d61952f8b2a45153e010f3bcf389e4983f3266b684086af645a8566417d",
+      "role": "dependency",
+      "sha256": "6ba82d61952f8b2a45153e010f3bcf389e4983f3266b684086af645a8566417d",
+      "bytes": 4146
+    },
+    {
+      "logical_path": "product/220944b77ce2bace6a6ccc61f867351e7ead9256581ff22a0fd4d727c6745a7a/oled_ui_input.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\CM4\\Application\\UI\\oled_ui_input.h",
+      "artifact_ref": "inputs/blobs/220944b77ce2bace6a6ccc61f867351e7ead9256581ff22a0fd4d727c6745a7a",
+      "role": "dependency",
+      "sha256": "220944b77ce2bace6a6ccc61f867351e7ead9256581ff22a0fd4d727c6745a7a",
+      "bytes": 1390
+    },
+    {
+      "logical_path": "product/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa/stdbool.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdbool.h",
+      "artifact_ref": "inputs/blobs/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "role": "dependency",
+      "sha256": "a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "bytes": 668
+    },
+    {
+      "logical_path": "product/21ca2aeaa9472f32ce9b8ae1ff196a2cbb6bef0e9d826ec476b416974be0db6f/oled_ui_page.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\CM4\\Application\\UI\\oled_ui_page.h",
+      "artifact_ref": "inputs/blobs/21ca2aeaa9472f32ce9b8ae1ff196a2cbb6bef0e9d826ec476b416974be0db6f",
+      "role": "dependency",
+      "sha256": "21ca2aeaa9472f32ce9b8ae1ff196a2cbb6bef0e9d826ec476b416974be0db6f",
+      "bytes": 2806
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b/sys_result.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\Common\\Inc\\sys_result.h",
+      "artifact_ref": "inputs/blobs/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "role": "dependency",
+      "sha256": "c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "bytes": 1139
+    },
+    {
+      "logical_path": "product/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee/stddef.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stddef.h",
+      "artifact_ref": "inputs/blobs/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "role": "dependency",
+      "sha256": "f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "bytes": 3642
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/37cb252de82197f7c0f3d675df8e0ba5bcf4acbd815aa58284de35051a9e3f46/oled_ui_input.d",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\MDK-ARM\\h7_mac_CM4\\oled_ui_input.d",
+    "artifact_ref": "inputs/blobs/37cb252de82197f7c0f3d675df8e0ba5bcf4acbd815aa58284de35051a9e3f46",
+    "role": "dependency_list",
+    "sha256": "37cb252de82197f7c0f3d675df8e0ba5bcf4acbd815aa58284de35051a9e3f46",
+    "bytes": 464
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "process_id": "23f4b98f38085aa5ab19bb97426c27b3",
+  "parent_process_id": "5360d2c307b356979d828a372b30c4ed",
+  "run_id": "B2cab91511c6c",
+  "cell_id": "keil/h7_mac_CM7/JPEG",
+  "input_set_id": "d6c9819e10546dd8cc298ef46c5042be26af106c243cf87f477de860cdfffe86",
+  "attempt_id": "87ee05d9a853eb555655c0db8a618250b9a2a060fa6904598631dd81c09709d5",
+  "role": "ASSEMBLE",
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\ArmAsm",
+    "--Via",
+    "h7_mac_cm7\\startup_stm32h747xx_cm7._ia"
+  ],
+  "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\inputs\\product\\MDK-ARM\\",
+  "pid": 122456,
+  "host_parent_pid": 157276,
+  "allowed_environment": {
+    "TIR_RUN_ID": "B2cab91511c6c",
+    "TIR_CELL_ID": "keil/h7_mac_CM7/JPEG",
+    "TIR_INPUT_SET_ID": "d6c9819e10546dd8cc298ef46c5042be26af106c243cf87f477de860cdfffe86",
+    "TIR_ATTEMPT_ID": "87ee05d9a853eb555655c0db8a618250b9a2a060fa6904598631dd81c09709d5",
+    "TIR_PARENT_PROCESS_ID": "3cd8241218e243faa102c495a1fb98b4"
+  },
+  "environment_capture_scope": "ACTUAL_REMOTE_TIR_IDENTITY_ALLOWLIST; other inherited values bound by observer ProcessRecord",
+  "executable_sha256": "ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+  "executable_path": "D:\\32\\ARM\\ARMCC\\bin\\armasm.exe",
+  "utc_started": "2026-12-07T03:31:17.795304+00:00",
+  "monotonic_started": 374442437000000,
+  "monotonic_elapsed": 219000000,
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "stdout_artifact": {
+    "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/122456-8.stdout.bin",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\keil\\90c66978053346699fae2478bb3a1268\\capture\\122456-8.stdout.bin",
+    "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "role": "stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "stderr_artifact": {
+    "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/122456-8.stderr.bin",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\keil\\90c66978053346699fae2478bb3a1268\\capture\\122456-8.stderr.bin",
+    "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "role": "stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "stdout_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\keil\\90c66978053346699fae2478bb3a1268\\capture\\122456-8.stdout.bin",
+  "stderr_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c\\keil\\90c66978053346699fae2478bb3a1268\\capture\\122456-8.stderr.bin",
+  "stream_capture": "HOST_PROCESS_PARAMETERS_TEE_BEFORE_FIRST_INSTRUCTION; *.absent.bin means observed absent standard handle, not a captured pipe",
+  "stream_presence": {
+    "stdout": "PIPE_TEE",
+    "stderr": "PIPE_TEE"
+  },
+  "tree_containment": "OBSERVER_PARENT_WINDOWS_JOB",
+  "tree_reaped": true,
+  "child_command_coverage": "DEBUG_PROCESS_START_EXIT",
+  "status": "SUCCEEDED",
+  "validation_status": "VALID"
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "record_id": "ba49e9925c984d7a8515e38ab8500abe",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "keil/h7_mac_CM4/CM4",
+  "input_set_id": "28064f51ade4a7864cef01301349b8018cc9a54759256fd9f1dc31571ea1674a",
+  "attempt_id": "9f64ea6a411467932304d7d4fcc90a861833c55158b72144b065ae40dbd679d5",
+  "process_id": "833306822a3c503e93f8f3c6d01d70d1",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/afb69a7ee002c0468d77d8eb7dfb7d968ca32ed7f5a9549a8a092627a8e7b70b/framework_runtime.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\CM4\\Framework\\framework_runtime.c",
+      "artifact_ref": "inputs/blobs/afb69a7ee002c0468d77d8eb7dfb7d968ca32ed7f5a9549a8a092627a8e7b70b",
+      "role": "dependency",
+      "sha256": "afb69a7ee002c0468d77d8eb7dfb7d968ca32ed7f5a9549a8a092627a8e7b70b",
+      "bytes": 177
+    },
+    {
+      "logical_path": "product/55f40765ebf4ecf770753a102b2cb04afe981d2a6c1f32aa85d4e2c5c0402003/framework_runtime.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\Common\\Framework\\Inc\\framework_runtime.h",
+      "artifact_ref": "inputs/blobs/55f40765ebf4ecf770753a102b2cb04afe981d2a6c1f32aa85d4e2c5c0402003",
+      "role": "dependency",
+      "sha256": "55f40765ebf4ecf770753a102b2cb04afe981d2a6c1f32aa85d4e2c5c0402003",
+      "bytes": 122
+    },
+    {
+      "logical_path": "product/38661f946649b224074921190c7233a81b0daada44ec7e4148cff1e045efd193/framework_timer.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\Common\\Framework\\Inc\\framework_timer.h",
+      "artifact_ref": "inputs/blobs/38661f946649b224074921190c7233a81b0daada44ec7e4148cff1e045efd193",
+      "role": "dependency",
+      "sha256": "38661f946649b224074921190c7233a81b0daada44ec7e4148cff1e045efd193",
+      "bytes": 2453
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b/sys_result.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\Common\\Inc\\sys_result.h",
+      "artifact_ref": "inputs/blobs/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "role": "dependency",
+      "sha256": "c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "bytes": 1139
+    },
+    {
+      "logical_path": "product/09d4ded2d80fa317a42b118bbc77671e8cce2a56b144506974822fe56fa43702/framework_event.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\Common\\Framework\\Inc\\framework_event.h",
+      "artifact_ref": "inputs/blobs/09d4ded2d80fa317a42b118bbc77671e8cce2a56b144506974822fe56fa43702",
+      "role": "dependency",
+      "sha256": "09d4ded2d80fa317a42b118bbc77671e8cce2a56b144506974822fe56fa43702",
+      "bytes": 706
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/7c6e0d0830d011dee2fdf9f9d3ac1c942fecebb4184434aaeec5d6e581d27b70/framework_runtime.d",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8\\inputs\\product\\MDK-ARM\\h7_mac_CM4\\framework_runtime.d",
+    "artifact_ref": "inputs/blobs/7c6e0d0830d011dee2fdf9f9d3ac1c942fecebb4184434aaeec5d6e581d27b70",
+    "role": "dependency_list",
+    "sha256": "7c6e0d0830d011dee2fdf9f9d3ac1c942fecebb4184434aaeec5d6e581d27b70",
+    "bytes": 430
+  }
+}

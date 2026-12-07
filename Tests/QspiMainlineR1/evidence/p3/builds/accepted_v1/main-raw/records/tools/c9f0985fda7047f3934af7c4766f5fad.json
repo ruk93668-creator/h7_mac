@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "record_id": "c9f0985fda7047f3934af7c4766f5fad",
+  "kind": "COMPILER_INTERNAL",
+  "cell_id": "keil/h7_mac_CM7/RAW",
+  "input_set_id": "7fc47eab2c1f6dd004db50df27cba47546558870239c2bac54e0ec3977578aa0",
+  "attempt_id": "0bb580352de19b5d04e3816aa5becf30464ec2b86e13c5a27aa0f06f2e48dea1",
+  "process_id": "0dab06f8f1e45fff85fb568e4c1adaa7",
+  "parent_compile_record_id": "c520ae8c81604bbc8beb399028da2d8e",
+  "parent_compile_process_id": "8020e8700a11590da2535788ca3bf520",
+  "owner_expected_unit_id": "7fe05993abc967f22eb18f242818190ea63cab91b30512e5da9096f93c1c0d02",
+  "operation": "PARTIAL_LINK",
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\armlink.exe",
+    "-o",
+    "h7_mac_cm7\\eth_memory.o",
+    "C:\\Users\\29062\\AppData\\Local\\Temp\\p28b44-3",
+    "h7_mac_cm7\\eth_memory.o",
+    "--diag_suppress=9931",
+    "--fpu=FPv5_D16",
+    "--cpu=Cortex-M7.fp.dp",
+    "--li",
+    "--partial",
+    "--no_generate_mapping_symbols",
+    "--vfemode=force",
+    "--diag_suppress=6642",
+    "--no_add_relocs_to_undefined"
+  ],
+  "effective_argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\armlink.exe",
+    "-o",
+    "h7_mac_cm7\\eth_memory.o",
+    "C:\\Users\\29062\\AppData\\Local\\Temp\\p28b44-3",
+    "h7_mac_cm7\\eth_memory.o",
+    "--diag_suppress=9931",
+    "--fpu=FPv5_D16",
+    "--cpu=Cortex-M7.fp.dp",
+    "--li",
+    "--partial",
+    "--no_generate_mapping_symbols",
+    "--vfemode=force",
+    "--diag_suppress=6642",
+    "--no_add_relocs_to_undefined"
+  ],
+  "cwd_raw": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\inputs\\product\\MDK-ARM\\",
+  "executable": {
+    "logical_path": "tools/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb/armlink.exe",
+    "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armlink.exe",
+    "artifact_ref": "inputs/blobs/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+    "role": "tool",
+    "sha256": "774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+    "bytes": 6634448
+  },
+  "ordered_inputs": [
+    {
+      "logical_path": "artifacts/compiler-internal/7fe05993abc967f22eb18f242818190ea63cab91b30512e5da9096f93c1c0d02/224/input/0",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\bound_inputs\\0fccabcfe1489cafbed98e427e7f9089a4a42e73ee1f08672a8243112afa73fe",
+      "artifact_ref": "inputs/blobs/0fccabcfe1489cafbed98e427e7f9089a4a42e73ee1f08672a8243112afa73fe",
+      "role": "input",
+      "sha256": "0fccabcfe1489cafbed98e427e7f9089a4a42e73ee1f08672a8243112afa73fe",
+      "bytes": 4364,
+      "observed_path": "C:\\Users\\29062\\AppData\\Local\\Temp\\p28b44-3",
+      "producer_record_id": "18aeab2a51ff4a06bb6ae76fddc2d343",
+      "provenance": "PRIOR_COMPILER_INTERNAL_OUTPUT"
+    },
+    {
+      "logical_path": "artifacts/compiler-internal/7fe05993abc967f22eb18f242818190ea63cab91b30512e5da9096f93c1c0d02/224/input/1",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\bound_inputs\\7933118766e6a9002337f0bb13d75e1399dfcf4ac3ad4b0673fadf5cbe47265a",
+      "artifact_ref": "inputs/blobs/7933118766e6a9002337f0bb13d75e1399dfcf4ac3ad4b0673fadf5cbe47265a",
+      "role": "input",
+      "sha256": "7933118766e6a9002337f0bb13d75e1399dfcf4ac3ad4b0673fadf5cbe47265a",
+      "bytes": 1872020,
+      "observed_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\eth_memory.o",
+      "generated_by_compile_process_id": "8020e8700a11590da2535788ca3bf520",
+      "provenance": "OBSERVED_GENERATED_INPUT_DURING_PARENT_COMPILATION"
+    }
+  ],
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/compiler-internal/7fe05993abc967f22eb18f242818190ea63cab91b30512e5da9096f93c1c0d02/224/output/0",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\bound_inputs\\fade8f80e343334daa5cd25e8403a7efbe9f1889ccee86d606a4386cc6005458",
+      "artifact_ref": "inputs/blobs/fade8f80e343334daa5cd25e8403a7efbe9f1889ccee86d606a4386cc6005458",
+      "role": "output",
+      "sha256": "fade8f80e343334daa5cd25e8403a7efbe9f1889ccee86d606a4386cc6005458",
+      "bytes": 1876248,
+      "observed_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\eth_memory.o",
+      "producer_process_id": "0dab06f8f1e45fff85fb568e4c1adaa7"
+    }
+  ],
+  "diagnostics_artifacts": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/86592-224.stdout.bin",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\86592-224.stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/86592-224.stderr.bin",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4\\keil\\739ac75573df4914a7446cc4337f38d9\\capture\\86592-224.stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "status": "SUCCEEDED",
+  "validation_status": "VALID",
+  "planning_scope": "COMPILER_INTERNAL_PROCESS; not an additional ExpectedUnit or final ExpectedLink"
+}

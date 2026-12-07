@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CaseSpec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "suite_id",
+    "case_id",
+    "display_name",
+    "test_revision",
+    "test_path",
+    "source_line",
+    "schema_version"
+  ],
+  "properties": {
+    "suite_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "test_revision": {
+      "type": "string"
+    },
+    "test_path": {
+      "type": "string"
+    },
+    "source_line": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "assertion_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "profile": {
+      "type": "string"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "expected_terminal_marker": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    }
+  }
+}

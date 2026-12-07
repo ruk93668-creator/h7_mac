@@ -1,0 +1,196 @@
+{
+  "exporter_revision": "9ffcd65a905f53a84529d4293971b3384bdbda82",
+  "frozen_framework": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e",
+  "run_py_sha256": "dd6ab823f72f06dcd2b0efb26ce948e50b2df155a66b3ababbcb0a4251028417",
+  "scope": "TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL",
+  "retained_runner_plans": "TIR infrastructure configuration metadata; no product, SDK, fixture or firmware payload",
+  "rows": [
+    {
+      "label": "main-jpeg",
+      "source_run": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\main-jpeg",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3n\\B80db82385324\\builds\\main-JPEG\\B2cab91511c6c",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\main-jpeg",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 689, \"excluded\": 4612, \"selection_sha256\": \"4d33b07ef23596f8798b2f801893595f780a4e0f72bc1409eccbcfe541957588\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "main-raw",
+      "source_run": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\main-raw",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3s\\B8729136ba18f\\builds\\main-RAW\\B10138124e6d4",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\main-raw",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 689, \"excluded\": 4612, \"selection_sha256\": \"acffc8a3541cdec3b1bd5656b9650f4fc363c9a4b668f384cb535f241d93bdc9\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "main-cm4",
+      "source_run": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B5f31fb649d0b",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\main-cm4",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B5f31fb649d0b",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\main-cm4",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 292, \"excluded\": 2994, \"selection_sha256\": \"644ed791d2d8266a0fa2eacf6b4ab6afde737c712aa32e5967bb1fd2b29fe788\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "candidate-jpeg",
+      "source_run": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\candidate-jpeg",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B2fc9ab0d5459",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\candidate-jpeg",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 703, \"excluded\": 4665, \"selection_sha256\": \"4a9948bb04720f6cb0db99eb1e9cc2b40bc137b584f515a16dfa51278da6ad6c\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "candidate-raw",
+      "source_run": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Ba321aa183d42",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\candidate-raw",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Ba321aa183d42",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\candidate-raw",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 703, \"excluded\": 4665, \"selection_sha256\": \"e42750ef4c6227f04798d74f2c5f5f7fc421ec0abbc17108a81959f63c0b4c25\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "candidate-cm4",
+      "source_run": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\candidate-cm4",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\B804d3e77e6c8",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\candidate-cm4",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 292, \"excluded\": 2997, \"selection_sha256\": \"807df26f32fd4f4f5b24eba3bba04c766f9a49ea9a07c5e563eae4723d44078b\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "coex",
+      "source_run": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\coex",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\K\\Bf9a3040afebd",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\coex",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 711, \"excluded\": 4689, \"selection_sha256\": \"c0a6d53e5cde9fde4e91ac6a80082c39f0e7607ae01301bf3a33b83951fc9fcb\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "comparison",
+      "source_run": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\comparison",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\M\\Bee1e1d858a47",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\comparison",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 80, \"excluded\": 168, \"selection_sha256\": \"af114006d40fcbe26c6dfc2cb5bd64966b06ce453f505811c7a9cadbaec27d1c\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "coex-firmware-prep",
+      "source_run": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\coex-firmware-prep",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\A\\Aa2984184157f",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\coex-firmware-prep",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 16, \"excluded\": 18, \"selection_sha256\": \"7beb0092d57112339b5113e03ba97cd0ea054ccc1a435a5b5dbe80373702addb\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "coex-mock",
+      "source_run": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3r\\coex\\Bc493cde6c534",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\coex-mock",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T3r\\coex\\Bc493cde6c534",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\coex-mock",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 92, \"excluded\": 4109, \"selection_sha256\": \"61328b95273da6d2b93853882f4d66b287a8de2ff96e9d6b172001559289287a\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "label": "coex-pc-bridge",
+      "source_run": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\CPB\\P34675056888f",
+      "destination": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\coex-pc-bridge",
+      "argv": [
+        "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\EX9_a5685d4e\\Tests\\QspiMainlineR1\\run.py",
+        "export-review",
+        "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\CPB\\P34675056888f",
+        "--output",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\Tests\\QspiMainlineR1\\evidence\\p3\\builds\\accepted_v1\\coex-pc-bridge",
+        "--metadata-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"scope\": \"TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL\", \"files\": 24, \"excluded\": 24, \"selection_sha256\": \"30109f2a41f7f98174b0035c71276181b1ec0ce5493de08778d6e2f6df3ab46e\"}\r\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExpectedUnit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit_id",
+    "cell_id",
+    "input_set_id",
+    "target",
+    "mode",
+    "kind",
+    "source",
+    "effective_config_digest",
+    "project_origin",
+    "build_spec_ref",
+    "expected_outputs",
+    "schema_version"
+  ],
+  "properties": {
+    "unit_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_set_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "COMPILE",
+        "ASSEMBLE",
+        "EXTERNAL_OBJECT",
+        "EXTERNAL_LIBRARY"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": {}
+    },
+    "effective_config_digest": {
+      "type": "string"
+    },
+    "project_origin": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "build_spec_ref": {
+      "type": "string"
+    },
+    "expected_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "required_auxiliary_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_link_memberships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "provenance_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    }
+  }
+}
