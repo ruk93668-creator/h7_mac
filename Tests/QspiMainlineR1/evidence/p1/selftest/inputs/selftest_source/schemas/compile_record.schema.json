@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compile_record",
+  "description": "Approved P0 required fields; additive implementation metadata permitted, missing approved fields remain invalid.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "cell_id": {
+      "type": "string"
+    },
+    "input_set_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "build_record_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attempt_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_unit_id": {
+      "type": "string"
+    },
+    "translation_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "logical_path",
+            "artifact_ref",
+            "sha256"
+          ],
+          "properties": {
+            "logical_path": {
+              "type": "string"
+            },
+            "artifact_ref": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "dependency_manifest_id": {
+      "type": "string"
+    },
+    "compiler_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "requested_optimization": {
+      "type": "string",
+      "enum": [
+        "O0",
+        "O1",
+        "O2",
+        "O3",
+        "PROJECT"
+      ]
+    },
+    "observed_optimization": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "O0",
+            "O1",
+            "O2",
+            "O3",
+            "-O0",
+            "-O1",
+            "-O2",
+            "-O3"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "argv": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "response_files": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "exit_code": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "termination_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "output_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "logical_path": {
+            "type": "string"
+          },
+          "artifact_ref": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "role",
+          "logical_path",
+          "artifact_ref",
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "status": {
+      "type": "string"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "INVALID"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "cell_id",
+    "input_set_id",
+    "process_id",
+    "build_record_id",
+    "attempt_id",
+    "expected_unit_id",
+    "translation_unit",
+    "dependency_manifest_id",
+    "compiler_sha256",
+    "requested_optimization",
+    "observed_optimization",
+    "argv",
+    "response_files",
+    "exit_code",
+    "termination_reason",
+    "output_artifacts",
+    "status",
+    "validation_status"
+  ],
+  "additionalProperties": true
+}

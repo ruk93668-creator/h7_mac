@@ -1,0 +1,117 @@
+"""统一运行、验证和报告入口。禁止隐式下载、重试或删除旧证据。"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+from .evidence import render_report, seal, verify, write_new
+from .hashes import raw_sha256, structural_digest
+from .runner import Runner
+
+
+def source_binding(root: Path) -> list[dict]:
+    return [{'path': p.relative_to(root).as_posix(), 'sha256': raw_sha256(p), 'bytes': p.stat().st_size}
+            for p in sorted(root.rglob('*')) if p.is_file() and '__pycache__' not in p.parts
+            and p.suffix in {'.py', '.json', '.c', '.s', '.sct'}]
+
+
+def selftest(args) -> int:
+    source = Path(__file__).resolve().parents[1]
+    before = source_binding(source)
+    plan_digest = structural_digest('tir.infrastructure.selftest', before)
+    runner = Runner.create(args.output, plan_digest=plan_digest)
+    try:
+        for entry in before:
+            target = runner.root / 'inputs/selftest_source' / entry['path']
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open('xb') as stream:
+                stream.write((source / entry['path']).read_bytes())
+        write_new(runner.root / 'inputs/selftest_sources.json', {'files': before, 'python': sys.executable,
+                                                               'python_sha256': raw_sha256(Path(sys.executable))})
+        attempt = runner.attempts.allocate('infrastructure/selftest', plan_digest, plan_digest)
+        report = runner.root / 'results/selftest.json'
+        paths = [str(source), *[str(p.resolve()) for p in args.dependencies]]
+        process = runner.processes.spawn([sys.executable, '-m', 'tir.test_worker', '--output', str(report),
+                                          '--start', str(source / 'tests')], source,
+                                         attempt_id=attempt['attempt_id'], role='INFRASTRUCTURE_TEST',
+                                         timeout_ms=args.timeout_ms,
+                                         environment={'PYTHONPATH': os.pathsep.join(paths), 'PYTHONIOENCODING': 'utf-8'})
+        unchanged = source_binding(source) == before
+        success = process['status'] == 'SUCCEEDED' and unchanged and report.is_file()
+        if report.is_file():
+            success &= json.loads(report.read_bytes())['status'] == 'PASS'
+        if success:
+            success = runner.attempts.finish(attempt['attempt_id'])['state'] == 'SUCCEEDED'
+        else:
+            runner.attempts.transition(attempt['attempt_id'], 'FAILED',
+                                      reason='infrastructure self-test; source immutable=' + str(unchanged))
+        write_new(runner.root / 'results/status.json', {'status': 'PASS' if success else 'NEEDS_FIX',
+                                                      'source_unchanged': unchanged, 'hardware': 'NOT_RUN'})
+    finally:
+        runner.close()
+    result = seal(runner.root)
+    print(json.dumps({'run': str(runner.root), 'selftest': 'PASS' if success else 'NEEDS_FIX', 'integrity': result}, ensure_ascii=False))
+    return int(not success)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='command', required=True)
+    test = sub.add_parser('selftest')
+    test.add_argument('--output', type=Path, required=True)
+    test.add_argument('--dependencies', type=Path, action='append', default=[])
+    test.add_argument('--timeout-ms', type=int, default=300000)
+    vertical = sub.add_parser('vertical')
+    vertical.add_argument('--output', type=Path, required=True)
+    keil = sub.add_parser('keil')
+    keil.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+    keil.add_argument('--revision', required=True)
+    keil.add_argument('--target', choices=['h7_mac_CM7', 'h7_mac_CM4'], required=True)
+    keil.add_argument('--mode', choices=['JPEG', 'RAW', 'CM4', 'COEX'], required=True)
+    keil.add_argument('--output', type=Path, required=True)
+    audit_parser = sub.add_parser('audit')
+    audit_parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+    audit_parser.add_argument('--output', type=Path, required=True)
+    record_audit = sub.add_parser('audit-records')
+    record_audit.add_argument('run', type=Path)
+    record_audit.add_argument('--output', type=Path, required=True)
+    export = sub.add_parser('export-review')
+    export.add_argument('run', type=Path)
+    export.add_argument('--output', type=Path, required=True)
+    for command in ('verify', 'report'):
+        p = sub.add_parser(command); p.add_argument('run', type=Path)
+    args = parser.parse_args(argv)
+    if args.command == 'selftest':
+        return selftest(args)
+    if args.command == 'vertical':
+        from .vertical import run_vertical
+        root, result = run_vertical(args.output, Path(__file__).resolve().parents[1] / 'fixtures/vertical')
+        print(json.dumps({'run': str(root), **result}, ensure_ascii=False))
+        return int(result['status'] != 'PASS')
+    if args.command == 'audit':
+        from .audit import audit
+        result = audit(args.repo)
+        write_new(args.output, result)
+        print(json.dumps(result, ensure_ascii=False))
+        return int(result['status'] != 'PASS')
+    if args.command == 'audit-records':
+        from .schema_audit import audit_records
+        result = audit_records(args.run, args.output)
+        print(json.dumps(result, ensure_ascii=False))
+        return int(result['status'] != 'PASS')
+    if args.command == 'keil':
+        from .keil_run import run_keil
+        root, result = run_keil(args.repo, args.revision, args.target, args.mode, args.output)
+        print(json.dumps({'run': str(root), **result}, ensure_ascii=False))
+        return int(result['status'] != 'PASS')
+    if args.command == 'export-review':
+        from .evidence import export_review
+        print(json.dumps(export_review(args.run, args.output), ensure_ascii=False)); return 0
+    if args.command == 'verify':
+        print(json.dumps(verify(args.run), ensure_ascii=False, indent=2)); return 0
+    if args.command == 'report':
+        print(render_report(args.run)); return 0
+    raise ValueError(args.command)

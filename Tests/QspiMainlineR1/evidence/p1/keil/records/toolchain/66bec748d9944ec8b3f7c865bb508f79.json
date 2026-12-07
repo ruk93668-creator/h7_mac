@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "record_id": "66bec748d9944ec8b3f7c865bb508f79",
+  "kind": "TOOLCHAIN_SNAPSHOT",
+  "tools": {
+    "armcc": {
+      "logical_tool_id": "armcc",
+      "executable_artifact": {
+        "logical_path": "tools/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963/armcc.exe",
+        "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armcc.exe",
+        "artifact_ref": "inputs/blobs/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+        "role": "tool",
+        "sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+        "bytes": 16039376
+      },
+      "sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+      "version_artifact": {
+        "logical_path": "artifacts/5517a03303bed0acb0b6ff634e060371aff224d329e1d66ff0985dec8fcebbee/armcc_c56f363ce8ce447f80f3d44fbd54c855.json",
+        "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\tool_versions\\armcc_c56f363ce8ce447f80f3d44fbd54c855.json",
+        "artifact_ref": "inputs/blobs/5517a03303bed0acb0b6ff634e060371aff224d329e1d66ff0985dec8fcebbee",
+        "role": "tool_version",
+        "sha256": "5517a03303bed0acb0b6ff634e060371aff224d329e1d66ff0985dec8fcebbee",
+        "bytes": 445
+      }
+    },
+    "armasm": {
+      "logical_tool_id": "armasm",
+      "executable_artifact": {
+        "logical_path": "tools/ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7/armasm.exe",
+        "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armasm.exe",
+        "artifact_ref": "inputs/blobs/ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+        "role": "tool",
+        "sha256": "ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+        "bytes": 6100432
+      },
+      "sha256": "ad8265161b9bbca255bbbc8c2b64a34a7def3bc3501c83c9eda188aacdea03d7",
+      "version_artifact": {
+        "logical_path": "artifacts/c21b340c3ffd3764ed7294574b216e7cf6c9c3d7c3defcdd532c70b03868ebac/armasm_29aac40187ac4e1da710bcef223a4382.json",
+        "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\tool_versions\\armasm_29aac40187ac4e1da710bcef223a4382.json",
+        "artifact_ref": "inputs/blobs/c21b340c3ffd3764ed7294574b216e7cf6c9c3d7c3defcdd532c70b03868ebac",
+        "role": "tool_version",
+        "sha256": "c21b340c3ffd3764ed7294574b216e7cf6c9c3d7c3defcdd532c70b03868ebac",
+        "bytes": 445
+      }
+    },
+    "armlink": {
+      "logical_tool_id": "armlink",
+      "executable_artifact": {
+        "logical_path": "tools/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb/armlink.exe",
+        "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armlink.exe",
+        "artifact_ref": "inputs/blobs/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+        "role": "tool",
+        "sha256": "774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+        "bytes": 6634448
+      },
+      "sha256": "774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+      "version_artifact": {
+        "logical_path": "artifacts/0ba492cebb1f9bafd53cf2ec3dc7bf1b03ea78746d3dcbd758b48887f1a3121d/armlink_a160f85cb90a403b8ee08f410f98d0e5.json",
+        "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\tool_versions\\armlink_a160f85cb90a403b8ee08f410f98d0e5.json",
+        "artifact_ref": "inputs/blobs/0ba492cebb1f9bafd53cf2ec3dc7bf1b03ea78746d3dcbd758b48887f1a3121d",
+        "role": "tool_version",
+        "sha256": "0ba492cebb1f9bafd53cf2ec3dc7bf1b03ea78746d3dcbd758b48887f1a3121d",
+        "bytes": 445
+      }
+    }
+  }
+}

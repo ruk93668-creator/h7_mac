@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "f0781fd42a2a4180addc76aef42df44a",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "vertical/O2",
+  "input_set_id": "24ade1ff0ca0fa26e664c74cb7ad2d5709f452ff3976c0fe8daf8759c4be2fae",
+  "attempt_id": "5fd7ef85aafa5f95dd5c34b045da6b5a63de730dc7ccc7c3d53a49bf8c593561",
+  "process_id": "a8f2de93ab4e46f299df65498a252a1a",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/c1e97509cbddb806ac61804c45810573207041672972da892d6dcca647d5dc4d/sample.c",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\inputs\\fixture\\sample.c",
+      "artifact_ref": "inputs/blobs/c1e97509cbddb806ac61804c45810573207041672972da892d6dcca647d5dc4d",
+      "role": "dependency",
+      "sha256": "c1e97509cbddb806ac61804c45810573207041672972da892d6dcca647d5dc4d",
+      "bytes": 246
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/7a4b8f2308681902647c1e1b2715017846f4133e64cfe93b85333b9aaf9a1d0f/sample.o.d",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\5fd7ef85aafa5f95dd5c34b045da6b5a63de730dc7ccc7c3d53a49bf8c593561\\sample.o.d",
+    "artifact_ref": "inputs/blobs/7a4b8f2308681902647c1e1b2715017846f4133e64cfe93b85333b9aaf9a1d0f",
+    "role": "dependency_list",
+    "sha256": "7a4b8f2308681902647c1e1b2715017846f4133e64cfe93b85333b9aaf9a1d0f",
+    "bytes": 423
+  }
+}

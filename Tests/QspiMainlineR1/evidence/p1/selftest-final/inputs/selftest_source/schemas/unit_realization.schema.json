@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UnitRealization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "expected_unit_id",
+    "attempt_id",
+    "state",
+    "producer_record_id",
+    "schema_version"
+  ],
+  "properties": {
+    "expected_unit_id": {
+      "type": "string"
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "type": "string"
+    },
+    "producer_record_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "output_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocked_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reason": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    }
+  }
+}

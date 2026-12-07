@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "6584e546b3db4428bd957df9588702d0",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "vertical/O0",
+  "input_set_id": "24ade1ff0ca0fa26e664c74cb7ad2d5709f452ff3976c0fe8daf8759c4be2fae",
+  "attempt_id": "129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790",
+  "process_id": "1a58ac5fed994cfab97fcb9354df2851",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/e3f457de546854de52ab0e37790c0156d3a9bb521878160e356acb878b462422/sample.s",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\inputs\\fixture\\sample.s",
+      "artifact_ref": "inputs/blobs/e3f457de546854de52ab0e37790c0156d3a9bb521878160e356acb878b462422",
+      "role": "dependency",
+      "sha256": "e3f457de546854de52ab0e37790c0156d3a9bb521878160e356acb878b462422",
+      "bytes": 148
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/942b6619c10746580195c4f3dfa874640547baacce90db11f18b86fa00ef498f/asm.o.d",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\asm.o.d",
+    "artifact_ref": "inputs/blobs/942b6619c10746580195c4f3dfa874640547baacce90db11f18b86fa00ef498f",
+    "role": "dependency_list",
+    "sha256": "942b6619c10746580195c4f3dfa874640547baacce90db11f18b86fa00ef498f",
+    "bytes": 420
+  }
+}

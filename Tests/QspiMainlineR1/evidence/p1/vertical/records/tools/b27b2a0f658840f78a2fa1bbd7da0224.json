@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "record_id": "b27b2a0f658840f78a2fa1bbd7da0224",
+  "kind": "LINK",
+  "cell_id": "vertical/O0",
+  "input_set_id": "24ade1ff0ca0fa26e664c74cb7ad2d5709f452ff3976c0fe8daf8759c4be2fae",
+  "attempt_id": "129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790",
+  "build_record_id": null,
+  "process_id": "7e9bdbcb75a34450b10847435a95f60a",
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\bin\\armlink.exe",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.o",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\asm.o",
+    "--verbose",
+    "--entry",
+    "Test_Entry",
+    "--scatter",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\inputs\\fixture\\test.sct",
+    "--map",
+    "--symbols",
+    "--list",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.map",
+    "-o",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.axf"
+  ],
+  "argv_raw": [
+    "D:\\32\\ARM\\ARMCC\\bin\\armlink.exe",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.o",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\asm.o",
+    "--verbose",
+    "--entry",
+    "Test_Entry",
+    "--scatter",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\inputs\\fixture\\test.sct",
+    "--map",
+    "--symbols",
+    "--list",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.map",
+    "-o",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.axf"
+  ],
+  "cwd_raw": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790",
+  "response_files": [],
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "warning_count": 0,
+  "error_count": 0,
+  "count_evidence_refs": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stdout.bin",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\processes\\7e9bdbcb75a34450b10847435a95f60a\\stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stderr.bin",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\processes\\7e9bdbcb75a34450b10847435a95f60a\\stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "diagnostics_artifacts": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stdout.bin",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\processes\\7e9bdbcb75a34450b10847435a95f60a\\stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stderr.bin",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\processes\\7e9bdbcb75a34450b10847435a95f60a\\stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/78eca97753d6b965ba4477f61ba338eeda1ed5a91d031b0073afec77235c1d65/sample.axf",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.axf",
+      "artifact_ref": "inputs/blobs/78eca97753d6b965ba4477f61ba338eeda1ed5a91d031b0073afec77235c1d65",
+      "role": "axf",
+      "sha256": "78eca97753d6b965ba4477f61ba338eeda1ed5a91d031b0073afec77235c1d65",
+      "bytes": 3164
+    },
+    {
+      "logical_path": "artifacts/9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea/sample.map",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.map",
+      "artifact_ref": "inputs/blobs/9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea",
+      "role": "map",
+      "sha256": "9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea",
+      "bytes": 3487
+    }
+  ],
+  "status": "SUCCEEDED",
+  "validation_status": "VALID",
+  "expected_link_id": "f91f8035fa454986c3977b9591d9afdf9ba8c836f1ebffa02956da1c819c6d4e",
+  "linker": {
+    "logical_tool_id": "armlink",
+    "executable_artifact": {
+      "logical_path": "tools/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb/armlink.exe",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armlink.exe",
+      "artifact_ref": "inputs/blobs/774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+      "role": "tool",
+      "sha256": "774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+      "bytes": 6634448
+    },
+    "sha256": "774e28f6ee703cf6793d0d014fc24fae05be3a5de733095bcb0d4fd6dac9eadb",
+    "version_artifact": {
+      "logical_path": "artifacts/23fc35553c94c5d178caa447a98e79a7d4c1aa0e647b02ef74d2e70320087a61/armlink_2f098d90ee9341dca9041db909085b67.json",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\inputs\\tool_versions\\armlink_2f098d90ee9341dca9041db909085b67.json",
+      "artifact_ref": "inputs/blobs/23fc35553c94c5d178caa447a98e79a7d4c1aa0e647b02ef74d2e70320087a61",
+      "role": "tool_version",
+      "sha256": "23fc35553c94c5d178caa447a98e79a7d4c1aa0e647b02ef74d2e70320087a61",
+      "bytes": 445
+    }
+  },
+  "effective_argv": [
+    "D:\\32\\ARM\\ARMCC\\bin\\armlink.exe",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.o",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\asm.o",
+    "--verbose",
+    "--entry",
+    "Test_Entry",
+    "--scatter",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\inputs\\fixture\\test.sct",
+    "--map",
+    "--symbols",
+    "--list",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.map",
+    "-o",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.axf"
+  ],
+  "ordered_inputs": [
+    {
+      "kind": "OBJECT",
+      "logical_path": "artifacts/objects/4b02c5c644a3c839b29d9333c88ca9f50c70e97abd4edbf0cc30e65024a169b8.o",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.o",
+      "artifact_ref": "inputs/blobs/4f9cea8e35aeff153dfb95219ae5484ee14d97c907bf8474fd7b909bdb9c4e9b",
+      "sha256": "4f9cea8e35aeff153dfb95219ae5484ee14d97c907bf8474fd7b909bdb9c4e9b",
+      "producer_kind": "COMPILE",
+      "producer_record_id": "975678fffced417cbc557ea758dc486e",
+      "expected_unit_id": "4b02c5c644a3c839b29d9333c88ca9f50c70e97abd4edbf0cc30e65024a169b8",
+      "output_role": "object",
+      "occurrence": 1
+    },
+    {
+      "kind": "OBJECT",
+      "logical_path": "artifacts/objects/cf85192aa7c0286c6da008859320fd5be908a6e609594996e38e141f648a12ac.o",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\asm.o",
+      "artifact_ref": "inputs/blobs/9974eb8d3b907a48f4ca9c420e9b6e285cd0279ceb47e63536ee5b220764aaad",
+      "sha256": "9974eb8d3b907a48f4ca9c420e9b6e285cd0279ceb47e63536ee5b220764aaad",
+      "producer_kind": "ASSEMBLE",
+      "producer_record_id": "b3dacab6973142b38cb2e156234e4337",
+      "expected_unit_id": "cf85192aa7c0286c6da008859320fd5be908a6e609594996e38e141f648a12ac",
+      "output_role": "object",
+      "occurrence": 1
+    }
+  ],
+  "expected_inputs": [
+    {
+      "expected_unit_id": "4b02c5c644a3c839b29d9333c88ca9f50c70e97abd4edbf0cc30e65024a169b8",
+      "output_role": "object",
+      "occurrence": 1
+    },
+    {
+      "expected_unit_id": "cf85192aa7c0286c6da008859320fd5be908a6e609594996e38e141f648a12ac",
+      "output_role": "object",
+      "occurrence": 1
+    }
+  ],
+  "resolved_libraries": [],
+  "scatter": {
+    "logical_path": "artifacts/f16a65a4deeff093e24c86b648295735c205995c3a8b1a6c9a643c8389f47164/test.sct",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\inputs\\fixture\\test.sct",
+    "artifact_ref": "inputs/blobs/f16a65a4deeff093e24c86b648295735c205995c3a8b1a6c9a643c8389f47164",
+    "role": "scatter",
+    "sha256": "f16a65a4deeff093e24c86b648295735c205995c3a8b1a6c9a643c8389f47164",
+    "bytes": 105,
+    "included_files": [],
+    "resolved_symbols": {}
+  },
+  "entry": {
+    "requested": "Test_Entry",
+    "resolved_symbol": "Test_Entry",
+    "resolved_address": 134217729
+  },
+  "map_artifact": {
+    "logical_path": "artifacts/9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea/sample.map",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.map",
+    "artifact_ref": "inputs/blobs/9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea",
+    "role": "map",
+    "sha256": "9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea",
+    "bytes": 3487
+  },
+  "symbol_report_artifact": {
+    "logical_path": "artifacts/9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea/sample.map",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\attempts\\129351a5cc10a85ddf021aa320afbc8a0b6c269fa54c4cf5b5c66ad01bb1c790\\sample.map",
+    "artifact_ref": "inputs/blobs/9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea",
+    "role": "map",
+    "sha256": "9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea",
+    "bytes": 3487
+  },
+  "started": true,
+  "resources": {
+    "map_sha256": "9dbae08c63eeb19ac5770e77290716ae465f31bee66d299934eb7d6bc7c515ea",
+    "rom": null,
+    "ram": null,
+    "zi": null,
+    "static_stack": null,
+    "symbols": {
+      "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\inputs\\fixture\\sample.c": 0,
+      "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\vertical\\20261206T142838Z-24ade1ff0ca0-b14ba594abcc4174919016e0fdcf9785\\inputs\\fixture\\sample.s": 0,
+      "BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi5$EXTD16$VFPS$VFMA$PE$PLD8$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$~IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$EBA8$STANDARDLIB$REQ8$PRES8$EABIv2": 0,
+      "Test_Entry": 134217729,
+      "AsmValue": 134217761,
+      "g_vertical_result": 536870912,
+      "0x20000000": 4
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "62f3e897ad8d448f84428091c3d4c877",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "keil/CM4",
+  "input_set_id": "fixture",
+  "attempt_id": "c0deba5fb89332b8a3f511a3afdded1957b829effeee832934abe304385516d1",
+  "process_id": "c139138379a0590ba5c31ea7a1ccfffb",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/bb7474906f0833f6f7be4c4089d1b81c7094997ecae1e91f7202305d49ac5b74/sample.c",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\sample.c",
+      "artifact_ref": "inputs/blobs/bb7474906f0833f6f7be4c4089d1b81c7094997ecae1e91f7202305d49ac5b74",
+      "role": "dependency",
+      "sha256": "bb7474906f0833f6f7be4c4089d1b81c7094997ecae1e91f7202305d49ac5b74",
+      "bytes": 70
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/02a4d6e4f47e5647e79fa2b4b3960057c41999f3728352d235e7e5f58d3d4d40/sample.d",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects\\sample.d",
+    "artifact_ref": "inputs/blobs/02a4d6e4f47e5647e79fa2b4b3960057c41999f3728352d235e7e5f58d3d4d40",
+    "role": "dependency_list",
+    "sha256": "02a4d6e4f47e5647e79fa2b4b3960057c41999f3728352d235e7e5f58d3d4d40",
+    "bytes": 31
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "record_id": "a90d16e4d9ff457f9c592ec97f5ecefa",
+  "run_id": "20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c",
+  "cell_id": "keil/CM4",
+  "input_set_id": "fixture",
+  "attempt_id": "c0deba5fb89332b8a3f511a3afdded1957b829effeee832934abe304385516d1",
+  "kind": "KEIL_BUILD",
+  "process_id": "c3ba28c4f6af4536838061de4e15ee37",
+  "project": {
+    "logical_path": "artifacts/9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2/h7_mac.uvprojx",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\h7_mac.uvprojx",
+    "artifact_ref": "inputs/blobs/9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2",
+    "role": "project",
+    "sha256": "9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2",
+    "bytes": 13792,
+    "target_name": "Fixture_CM4",
+    "target_options_digest": "836507e389a6dabcac59863025b2dad198ac548ef282096785694f640239f394"
+  },
+  "uv4": {
+    "logical_tool_id": "uv4",
+    "executable_artifact": {
+      "logical_path": "tools/73b936708c112a607171467f9e89c61314761d277f22b7d3be5e715f151b0e00/UV4.exe",
+      "physical_path": "D:\\32\\UV4\\UV4.exe",
+      "artifact_ref": "inputs/blobs/73b936708c112a607171467f9e89c61314761d277f22b7d3be5e715f151b0e00",
+      "role": "tool",
+      "sha256": "73b936708c112a607171467f9e89c61314761d277f22b7d3be5e715f151b0e00",
+      "bytes": 11984256
+    },
+    "sha256": "73b936708c112a607171467f9e89c61314761d277f22b7d3be5e715f151b0e00",
+    "version_artifact": {
+      "logical_path": "artifacts/7d42cd0c48b508cd88dac1d6f28d74d50801e6450f555e9d3f11e3a404d70ddb/uv4.version.bin",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\keil\\2f70b490f6dd400e9e28afc841c534c4\\uv4.version.bin",
+      "artifact_ref": "inputs/blobs/7d42cd0c48b508cd88dac1d6f28d74d50801e6450f555e9d3f11e3a404d70ddb",
+      "role": "tool_version",
+      "sha256": "7d42cd0c48b508cd88dac1d6f28d74d50801e6450f555e9d3f11e3a404d70ddb",
+      "bytes": 1540
+    }
+  },
+  "target": "Fixture_CM4",
+  "mode": "CM4",
+  "invocation": {
+    "argv_raw": [
+      "D:\\32\\UV4\\UV4.exe",
+      "-j2",
+      "-r",
+      "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\h7_mac.uvprojx",
+      "-t",
+      "Fixture_CM4",
+      "-o",
+      "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\keil\\2f70b490f6dd400e9e28afc841c534c4\\rebuild.log"
+    ],
+    "cwd_raw": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM",
+    "requested_action": "REBUILD"
+  },
+  "prepared": {
+    "schema_version": 1,
+    "tree": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product",
+    "project": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\h7_mac.uvprojx",
+    "target": "Fixture_CM4",
+    "mode": "CM4",
+    "original_project_sha256": "7e95785e0de6a00b2f229ba274377a95d8cddb9b166ef8e84706227d12b128d6",
+    "project_sha256": "9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2",
+    "original_target_sha256": "63b0f14159bbeee7698249f73285a7742200a8df0367de4321064cbbc5c2adf5",
+    "overlay": [
+      "CreateBatchFile=1",
+      "LDads/Misc += --verbose",
+      "CM7 product mode selection"
+    ],
+    "target_options_xml": "<TargetOption>\n        <TargetCommonOption>\n          <Device>STM32H747XIHx:CM4</Device>\n          <Vendor>STMicroelectronics</Vendor>\n          <PackID>Keil.STM32H7xx_DFP.4.1.3</PackID>\n          <PackURL>https://www.keil.com/pack/</PackURL>\n          <Cpu>IRAM(0x10000000-0x10047FFF) IROM(0x8100000-0x81FFFFF) CLOCK(12000000) FPU3(SFPU) CPUTYPE(\"Cortex-M4\") TZ</Cpu>\n          <FlashUtilSpec />\n          <StartupFile />\n          <FlashDriverDll />\n          <DeviceId>0</DeviceId>\n          <RegisterFile />\n          <MemoryEnv />\n          <Cmp />\n          <Asm />\n          <Linker />\n          <OHString />\n          <InfinionOptionDll />\n          <SLE66CMisc />\n          <SLE66AMisc />\n          <SLE66LinkerMisc />\n          <SFDFile>$$Device:STM32H747XIHx$CMSIS\\SVD\\STM32H747_CM4.svd</SFDFile>\n          <bCustSvd>0</bCustSvd>\n          <UseEnv>0</UseEnv>\n          <BinPath />\n          <IncludePath />\n          <LibPath />\n          <RegisterFilePath />\n          <DBRegisterFilePath />\n          <TargetStatus>\n            <Error>0</Error>\n            <ExitCodeStop>0</ExitCodeStop>\n            <ButtonStop>0</ButtonStop>\n            <NotGenerated>0</NotGenerated>\n            <InvalidFlash>1</InvalidFlash>\n          </TargetStatus>\n          <OutputDirectory>Objects\\</OutputDirectory>\n          <OutputName>fixture</OutputName>\n          <CreateExecutable>1</CreateExecutable>\n          <CreateLib>0</CreateLib>\n          <CreateHexFile>1</CreateHexFile>\n          <DebugInformation>1</DebugInformation>\n          <BrowseInformation>1</BrowseInformation>\n          <ListingPath />\n          <HexFormatSelection>1</HexFormatSelection>\n          <Merge32K>0</Merge32K>\n          <CreateBatchFile>1</CreateBatchFile>\n          <BeforeCompile>\n            <RunUserProg1>0</RunUserProg1>\n            <RunUserProg2>0</RunUserProg2>\n            <UserProg1Name />\n            <UserProg2Name />\n            <UserProg1Dos16Mode>0</UserProg1Dos16Mode>\n            <UserProg2Dos16Mode>0</UserProg2Dos16Mode>\n            <nStopU1X>0</nStopU1X>\n            <nStopU2X>0</nStopU2X>\n          </BeforeCompile>\n          <BeforeMake>\n            <RunUserProg1>0</RunUserProg1>\n            <RunUserProg2>0</RunUserProg2>\n            <UserProg1Name />\n            <UserProg2Name />\n            <UserProg1Dos16Mode>0</UserProg1Dos16Mode>\n            <UserProg2Dos16Mode>0</UserProg2Dos16Mode>\n            <nStopB1X>0</nStopB1X>\n            <nStopB2X>0</nStopB2X>\n          </BeforeMake>\n          <AfterMake>\n            <RunUserProg1>0</RunUserProg1>\n            <RunUserProg2>0</RunUserProg2>\n            <UserProg1Name />\n            <UserProg2Name />\n            <UserProg1Dos16Mode>0</UserProg1Dos16Mode>\n            <UserProg2Dos16Mode>0</UserProg2Dos16Mode>\n            <nStopA1X>0</nStopA1X>\n            <nStopA2X>0</nStopA2X>\n          </AfterMake>\n          <SelectedForBatchBuild>1</SelectedForBatchBuild>\n          <SVCSIdString />\n        </TargetCommonOption>\n        <CommonProperty>\n          <UseCPPCompiler>0</UseCPPCompiler>\n          <RVCTCodeConst>0</RVCTCodeConst>\n          <RVCTZI>0</RVCTZI>\n          <RVCTOtherData>0</RVCTOtherData>\n          <ModuleSelection>0</ModuleSelection>\n          <IncludeInBuild>1</IncludeInBuild>\n          <AlwaysBuild>0</AlwaysBuild>\n          <GenerateAssemblyFile>0</GenerateAssemblyFile>\n          <AssembleAssemblyFile>0</AssembleAssemblyFile>\n          <PublicsOnly>0</PublicsOnly>\n          <StopOnExitCode>3</StopOnExitCode>\n          <CustomArgument />\n          <IncludeLibraryModules />\n          <ComprImg>0</ComprImg>\n        </CommonProperty>\n        <DllOption>\n          <SimDllName>SARMCM3.DLL</SimDllName>\n          <SimDllArguments>-REMAP -MPU</SimDllArguments>\n          <SimDlgDll>DCM.DLL</SimDlgDll>\n          <SimDlgDllArguments>-pCM4</SimDlgDllArguments>\n          <TargetDllName>SARMCM3.DLL</TargetDllName>\n          <TargetDllArguments>-MPU</TargetDllArguments>\n          <TargetDlgDll>TCM.DLL</TargetDlgDll>\n          <TargetDlgDllArguments>-pCM4</TargetDlgDllArguments>\n        </DllOption>\n        <DebugOption>\n          <OPTHX>\n            <HexSelection>1</HexSelection>\n            <HexRangeLowAddress>0</HexRangeLowAddress>\n            <HexRangeHighAddress>0</HexRangeHighAddress>\n            <HexOffset>0</HexOffset>\n            <Oh166RecLen>16</Oh166RecLen>\n          </OPTHX>\n        </DebugOption>\n        <Utilities>\n          <Flash1>\n            <UseTargetDll>1</UseTargetDll>\n            <UseExternalTool>0</UseExternalTool>\n            <RunIndependent>0</RunIndependent>\n            <UpdateFlashBeforeDebugging>1</UpdateFlashBeforeDebugging>\n            <Capability>1</Capability>\n            <DriverSelection>4101</DriverSelection>\n          </Flash1>\n          <bUseTDR>1</bUseTDR>\n          <Flash2>BIN\\UL2V8M.DLL</Flash2>\n          <Flash3 />\n          <Flash4 />\n          <pFcarmOut />\n          <pFcarmGrp />\n          <pFcArmRoot />\n          <FcArmLst>0</FcArmLst>\n        </Utilities>\n        <TargetArmAds>\n          <ArmAdsMisc>\n            <GenerateListings>0</GenerateListings>\n            <asHll>1</asHll>\n            <asAsm>1</asAsm>\n            <asMacX>1</asMacX>\n            <asSyms>1</asSyms>\n            <asFals>1</asFals>\n            <asDbgD>1</asDbgD>\n            <asForm>1</asForm>\n            <ldLst>0</ldLst>\n            <ldmm>1</ldmm>\n            <ldXref>1</ldXref>\n            <BigEnd>0</BigEnd>\n            <AdsALst>1</AdsALst>\n            <AdsACrf>1</AdsACrf>\n            <AdsANop>0</AdsANop>\n            <AdsANot>0</AdsANot>\n            <AdsLLst>1</AdsLLst>\n            <AdsLmap>1</AdsLmap>\n            <AdsLcgr>1</AdsLcgr>\n            <AdsLsym>1</AdsLsym>\n            <AdsLszi>1</AdsLszi>\n            <AdsLtoi>1</AdsLtoi>\n            <AdsLsun>1</AdsLsun>\n            <AdsLven>1</AdsLven>\n            <AdsLsxf>1</AdsLsxf>\n            <RvctClst>0</RvctClst>\n            <GenPPlst>0</GenPPlst>\n            <AdsCpuType>\"Cortex-M4\"</AdsCpuType>\n            <RvctDeviceName />\n            <mOS>0</mOS>\n            <uocRom>0</uocRom>\n            <uocRam>0</uocRam>\n            <hadIROM>1</hadIROM>\n            <hadIRAM>1</hadIRAM>\n            <hadXRAM>0</hadXRAM>\n            <uocXRam>0</uocXRam>\n            <RvdsVP>2</RvdsVP>\n            <RvdsMve>0</RvdsMve>\n            <RvdsCdeCp>0</RvdsCdeCp>\n            <hadIRAM2>0</hadIRAM2>\n            <hadIROM2>0</hadIROM2>\n            <StupSel>8</StupSel>\n            <useUlib>0</useUlib>\n            <EndSel>0</EndSel>\n            <uLtcg>0</uLtcg>\n            <nSecure>0</nSecure>\n            <RoSelD>3</RoSelD>\n            <RwSelD>4</RwSelD>\n            <CodeSel>0</CodeSel>\n            <OptFeed>0</OptFeed>\n            <NoZi1>0</NoZi1>\n            <NoZi2>0</NoZi2>\n            <NoZi3>0</NoZi3>\n            <NoZi4>0</NoZi4>\n            <NoZi5>0</NoZi5>\n            <Ro1Chk>0</Ro1Chk>\n            <Ro2Chk>0</Ro2Chk>\n            <Ro3Chk>0</Ro3Chk>\n            <Ir1Chk>1</Ir1Chk>\n            <Ir2Chk>0</Ir2Chk>\n            <Ra1Chk>0</Ra1Chk>\n            <Ra2Chk>0</Ra2Chk>\n            <Ra3Chk>0</Ra3Chk>\n            <Im1Chk>1</Im1Chk>\n            <Im2Chk>0</Im2Chk>\n            <OnChipMemories>\n              <Ocm1>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </Ocm1>\n              <Ocm2>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </Ocm2>\n              <Ocm3>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </Ocm3>\n              <Ocm4>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </Ocm4>\n              <Ocm5>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </Ocm5>\n              <Ocm6>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </Ocm6>\n              <IRAM>\n                <Type>0</Type>\n                <StartAddress>0x10000000</StartAddress>\n                <Size>0x48000</Size>\n              </IRAM>\n              <IROM>\n                <Type>1</Type>\n                <StartAddress>0x8100000</StartAddress>\n                <Size>0x100000</Size>\n              </IROM>\n              <XRAM>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </XRAM>\n              <OCR_RVCT1>\n                <Type>1</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </OCR_RVCT1>\n              <OCR_RVCT2>\n                <Type>1</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </OCR_RVCT2>\n              <OCR_RVCT3>\n                <Type>1</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </OCR_RVCT3>\n              <OCR_RVCT4>\n                <Type>1</Type>\n                <StartAddress>0x8100000</StartAddress>\n                <Size>0x100000</Size>\n              </OCR_RVCT4>\n              <OCR_RVCT5>\n                <Type>1</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </OCR_RVCT5>\n              <OCR_RVCT6>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </OCR_RVCT6>\n              <OCR_RVCT7>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </OCR_RVCT7>\n              <OCR_RVCT8>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </OCR_RVCT8>\n              <OCR_RVCT9>\n                <Type>0</Type>\n                <StartAddress>0x10000000</StartAddress>\n                <Size>0x48000</Size>\n              </OCR_RVCT9>\n              <OCR_RVCT10>\n                <Type>0</Type>\n                <StartAddress>0x0</StartAddress>\n                <Size>0x0</Size>\n              </OCR_RVCT10>\n            </OnChipMemories>\n            <RvctStartVector />\n          </ArmAdsMisc>\n          <Cads>\n            <interw>1</interw>\n            <Optim>1</Optim>\n            <oTime>0</oTime>\n            <SplitLS>0</SplitLS>\n            <OneElfS>1</OneElfS>\n            <Strict>0</Strict>\n            <EnumInt>0</EnumInt>\n            <PlainCh>0</PlainCh>\n            <Ropi>0</Ropi>\n            <Rwpi>0</Rwpi>\n            <wLevel>2</wLevel>\n            <uThumb>0</uThumb>\n            <uSurpInc>0</uSurpInc>\n            <uC99>1</uC99>\n            <uGnu>1</uGnu>\n            <useXO>0</useXO>\n            <v6Lang>5</v6Lang>\n            <v6LangP>3</v6LangP>\n            <vShortEn>1</vShortEn>\n            <vShortWch>1</vShortWch>\n            <v6Lto>0</v6Lto>\n            <v6WtE>0</v6WtE>\n            <v6Rtti>0</v6Rtti>\n            <VariousControls>\n              <MiscControls />\n              <Define />\n              <Undefine />\n              <IncludePath />\n            </VariousControls>\n          </Cads>\n          <Aads>\n            <interw>1</interw>\n            <Ropi>0</Ropi>\n            <Rwpi>0</Rwpi>\n            <thumb>0</thumb>\n            <SplitLS>0</SplitLS>\n            <SwStkChk>0</SwStkChk>\n            <NoWarn>0</NoWarn>\n            <uSurpInc>0</uSurpInc>\n            <useXO>0</useXO>\n            <ClangAsOpt>4</ClangAsOpt>\n            <VariousControls>\n              <MiscControls />\n              <Define />\n              <Undefine />\n              <IncludePath />\n            </VariousControls>\n          </Aads>\n          <LDads>\n            <umfTarg>0</umfTarg>\n            <Ropi>0</Ropi>\n            <Rwpi>0</Rwpi>\n            <noStLib>0</noStLib>\n            <RepFail>1</RepFail>\n            <useFile>0</useFile>\n            <TextAddressRange />\n            <DataAddressRange />\n            <pXoBase />\n            <ScatterFile>.\\test.sct</ScatterFile>\n            <IncludeLibs />\n            <IncludeLibsPath />\n            <Misc>--entry=Test_Entry\n--verbose</Misc>\n            <LinkerInputFile />\n            <DisabledWarnings />\n          </LDads>\n        </TargetArmAds>\n      </TargetOption>\n      ",
+    "expected_units": [
+      {
+        "unit_id": "6baf8331e8c99a1624725a449df9e3899df1da790fbf9b84afe811952828692d",
+        "cell_id": "keil/CM4",
+        "input_set_id": "fixture",
+        "target": "Fixture_CM4",
+        "mode": "CM4",
+        "kind": "COMPILE",
+        "source": {
+          "logical_path": "product/sample.c",
+          "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\sample.c",
+          "sha256": "bb7474906f0833f6f7be4c4089d1b81c7094997ecae1e91f7202305d49ac5b74"
+        },
+        "effective_config_digest": "b685bf4cc8ff2a257eb4852363e6b36423bfd7f26e206371e83aac95d95dfd22",
+        "project_origin": {
+          "project_sha256": "9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2",
+          "group": "Fixture",
+          "file_entry": "..\\sample.c"
+        },
+        "build_spec_ref": "inputs/keil-fixture-plan.json",
+        "expected_outputs": [
+          {
+            "role": "object",
+            "logical_path": "artifacts/objects/6baf8331e8c99a1624725a449df9e3899df1da790fbf9b84afe811952828692d.o"
+          }
+        ],
+        "required_auxiliary_steps": [],
+        "expected_link_memberships": [
+          {
+            "expected_link_id": "2defc3a72ae336e680b72f2b4b62caf61af26d98408657449ac8faa7f1864ae6",
+            "input_role": "object",
+            "occurrences": 1
+          }
+        ],
+        "provenance_ref": null,
+        "schema_version": 1
+      },
+      {
+        "unit_id": "18702d5233633d927f451f167d085fdf8618937bd6c7747d325c8ddec2ec71da",
+        "cell_id": "keil/CM4",
+        "input_set_id": "fixture",
+        "target": "Fixture_CM4",
+        "mode": "CM4",
+        "kind": "ASSEMBLE",
+        "source": {
+          "logical_path": "product/sample.s",
+          "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\sample.s",
+          "sha256": "a80f1a17125c8e7d9947cc0d46eb85f8a4362ff7c00a52c6343a9b6acb2aef65"
+        },
+        "effective_config_digest": "b685bf4cc8ff2a257eb4852363e6b36423bfd7f26e206371e83aac95d95dfd22",
+        "project_origin": {
+          "project_sha256": "9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2",
+          "group": "Fixture",
+          "file_entry": "..\\sample.s"
+        },
+        "build_spec_ref": "inputs/keil-fixture-plan.json",
+        "expected_outputs": [
+          {
+            "role": "object",
+            "logical_path": "artifacts/objects/18702d5233633d927f451f167d085fdf8618937bd6c7747d325c8ddec2ec71da.o"
+          }
+        ],
+        "required_auxiliary_steps": [],
+        "expected_link_memberships": [
+          {
+            "expected_link_id": "2defc3a72ae336e680b72f2b4b62caf61af26d98408657449ac8faa7f1864ae6",
+            "input_role": "object",
+            "occurrences": 1
+          }
+        ],
+        "provenance_ref": null,
+        "schema_version": 1
+      }
+    ],
+    "excluded_inputs": [],
+    "expected_link_id": "2defc3a72ae336e680b72f2b4b62caf61af26d98408657449ac8faa7f1864ae6",
+    "expected_input_units": [
+      "6baf8331e8c99a1624725a449df9e3899df1da790fbf9b84afe811952828692d",
+      "18702d5233633d927f451f167d085fdf8618937bd6c7747d325c8ddec2ec71da"
+    ],
+    "output_directory": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects",
+    "output_name": "fixture",
+    "expected_links": [
+      {
+        "expected_link_id": "2defc3a72ae336e680b72f2b4b62caf61af26d98408657449ac8faa7f1864ae6",
+        "cell_id": "keil/CM4",
+        "input_set_id": "fixture",
+        "entry": "Test_Entry",
+        "scatter_digest": "b72c64e7fcb52379c7ae27744b56c6188090688100e6e7a6e5be3f3cd910ea26",
+        "ordered_unit_inputs": [
+          {
+            "expected_unit_id": "6baf8331e8c99a1624725a449df9e3899df1da790fbf9b84afe811952828692d",
+            "output_role": "object",
+            "occurrence": 1
+          },
+          {
+            "expected_unit_id": "18702d5233633d927f451f167d085fdf8618937bd6c7747d325c8ddec2ec71da",
+            "output_role": "object",
+            "occurrence": 1
+          }
+        ],
+        "expected_output_roles": [
+          "axf",
+          "map"
+        ],
+        "schema_version": 1
+      }
+    ]
+  },
+  "effective_config": {
+    "defines": [],
+    "includes": [],
+    "preincludes": [],
+    "file_overrides": [
+      {
+        "unit_id": "6baf8331e8c99a1624725a449df9e3899df1da790fbf9b84afe811952828692d",
+        "effective_config_digest": "b685bf4cc8ff2a257eb4852363e6b36423bfd7f26e206371e83aac95d95dfd22",
+        "project_origin": {
+          "project_sha256": "9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2",
+          "group": "Fixture",
+          "file_entry": "..\\sample.c"
+        }
+      },
+      {
+        "unit_id": "18702d5233633d927f451f167d085fdf8618937bd6c7747d325c8ddec2ec71da",
+        "effective_config_digest": "b685bf4cc8ff2a257eb4852363e6b36423bfd7f26e206371e83aac95d95dfd22",
+        "project_origin": {
+          "project_sha256": "9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2",
+          "group": "Fixture",
+          "file_entry": "..\\sample.s"
+        }
+      }
+    ],
+    "toolchain_ref": "66bec748d9944ec8b3f7c865bb508f79",
+    "rte_inputs": [
+      {
+        "logical_path": "artifacts/3d840a267f296b81ee7e5b1a9409b47f97f5b201573ad0095fd20184bc631589/RTE_Components.h",
+        "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\RTE\\_Fixture_CM4\\RTE_Components.h",
+        "artifact_ref": "inputs/blobs/3d840a267f296b81ee7e5b1a9409b47f97f5b201573ad0095fd20184bc631589",
+        "role": "rte_input",
+        "sha256": "3d840a267f296b81ee7e5b1a9409b47f97f5b201573ad0095fd20184bc631589",
+        "bytes": 264
+      }
+    ],
+    "scatter_ref": "inputs/blobs/b72c64e7fcb52379c7ae27744b56c6188090688100e6e7a6e5be3f3cd910ea26"
+  },
+  "expected_units": [
+    {
+      "unit_id": "6baf8331e8c99a1624725a449df9e3899df1da790fbf9b84afe811952828692d",
+      "cell_id": "keil/CM4",
+      "input_set_id": "fixture",
+      "target": "Fixture_CM4",
+      "mode": "CM4",
+      "kind": "COMPILE",
+      "source": {
+        "logical_path": "product/sample.c",
+        "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\sample.c",
+        "sha256": "bb7474906f0833f6f7be4c4089d1b81c7094997ecae1e91f7202305d49ac5b74"
+      },
+      "effective_config_digest": "b685bf4cc8ff2a257eb4852363e6b36423bfd7f26e206371e83aac95d95dfd22",
+      "project_origin": {
+        "project_sha256": "9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2",
+        "group": "Fixture",
+        "file_entry": "..\\sample.c"
+      },
+      "build_spec_ref": "inputs/keil-fixture-plan.json",
+      "expected_outputs": [
+        {
+          "role": "object",
+          "logical_path": "artifacts/objects/6baf8331e8c99a1624725a449df9e3899df1da790fbf9b84afe811952828692d.o"
+        }
+      ],
+      "required_auxiliary_steps": [],
+      "expected_link_memberships": [
+        {
+          "expected_link_id": "2defc3a72ae336e680b72f2b4b62caf61af26d98408657449ac8faa7f1864ae6",
+          "input_role": "object",
+          "occurrences": 1
+        }
+      ],
+      "provenance_ref": null,
+      "schema_version": 1
+    },
+    {
+      "unit_id": "18702d5233633d927f451f167d085fdf8618937bd6c7747d325c8ddec2ec71da",
+      "cell_id": "keil/CM4",
+      "input_set_id": "fixture",
+      "target": "Fixture_CM4",
+      "mode": "CM4",
+      "kind": "ASSEMBLE",
+      "source": {
+        "logical_path": "product/sample.s",
+        "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\sample.s",
+        "sha256": "a80f1a17125c8e7d9947cc0d46eb85f8a4362ff7c00a52c6343a9b6acb2aef65"
+      },
+      "effective_config_digest": "b685bf4cc8ff2a257eb4852363e6b36423bfd7f26e206371e83aac95d95dfd22",
+      "project_origin": {
+        "project_sha256": "9ecb29e68d0f83ccf105707dd93f116914efe41a786085195118d501890766a2",
+        "group": "Fixture",
+        "file_entry": "..\\sample.s"
+      },
+      "build_spec_ref": "inputs/keil-fixture-plan.json",
+      "expected_outputs": [
+        {
+          "role": "object",
+          "logical_path": "artifacts/objects/18702d5233633d927f451f167d085fdf8618937bd6c7747d325c8ddec2ec71da.o"
+        }
+      ],
+      "required_auxiliary_steps": [],
+      "expected_link_memberships": [
+        {
+          "expected_link_id": "2defc3a72ae336e680b72f2b4b62caf61af26d98408657449ac8faa7f1864ae6",
+          "input_role": "object",
+          "occurrences": 1
+        }
+      ],
+      "provenance_ref": null,
+      "schema_version": 1
+    }
+  ],
+  "expected_links": [
+    {
+      "expected_link_id": "2defc3a72ae336e680b72f2b4b62caf61af26d98408657449ac8faa7f1864ae6",
+      "cell_id": "keil/CM4",
+      "input_set_id": "fixture",
+      "entry": "Test_Entry",
+      "scatter_digest": "b72c64e7fcb52379c7ae27744b56c6188090688100e6e7a6e5be3f3cd910ea26",
+      "ordered_unit_inputs": [
+        {
+          "expected_unit_id": "6baf8331e8c99a1624725a449df9e3899df1da790fbf9b84afe811952828692d",
+          "output_role": "object",
+          "occurrence": 1
+        },
+        {
+          "expected_unit_id": "18702d5233633d927f451f167d085fdf8618937bd6c7747d325c8ddec2ec71da",
+          "output_role": "object",
+          "occurrence": 1
+        }
+      ],
+      "expected_output_roles": [
+        "axf",
+        "map"
+      ],
+      "schema_version": 1
+    }
+  ],
+  "unit_realizations": [
+    {
+      "expected_unit_id": "6baf8331e8c99a1624725a449df9e3899df1da790fbf9b84afe811952828692d",
+      "attempt_id": "c0deba5fb89332b8a3f511a3afdded1957b829effeee832934abe304385516d1",
+      "state": "SUCCEEDED",
+      "producer_record_id": "e7cbe0573db34bdb9162d9da6a4fd06f"
+    },
+    {
+      "expected_unit_id": "18702d5233633d927f451f167d085fdf8618937bd6c7747d325c8ddec2ec71da",
+      "attempt_id": "c0deba5fb89332b8a3f511a3afdded1957b829effeee832934abe304385516d1",
+      "state": "SUCCEEDED",
+      "producer_record_id": "39bbed4daafd43ca9af77f207ed86b8e"
+    }
+  ],
+  "isolated_output_root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects",
+  "snapshot_digest_before": "40b59967d99405bc7d9f0f229c779a14a68708a6d61189df48da238f6aff1e40",
+  "snapshot_digest_after": "40b59967d99405bc7d9f0f229c779a14a68708a6d61189df48da238f6aff1e40",
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/b9f7ea452bbce00c2e031aa277c47338cf62f0d9a3777cb7b2271d3ec8e5d941/fixture.axf",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects\\fixture.axf",
+      "artifact_ref": "inputs/blobs/b9f7ea452bbce00c2e031aa277c47338cf62f0d9a3777cb7b2271d3ec8e5d941",
+      "role": "axf",
+      "sha256": "b9f7ea452bbce00c2e031aa277c47338cf62f0d9a3777cb7b2271d3ec8e5d941",
+      "bytes": 4832
+    },
+    {
+      "logical_path": "artifacts/98322a81b6790f5ad01ed6badff0eaeb99911bab4f3358fe9559352810471407/fixture.build_log.htm",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects\\fixture.build_log.htm",
+      "artifact_ref": "inputs/blobs/98322a81b6790f5ad01ed6badff0eaeb99911bab4f3358fe9559352810471407",
+      "role": "htm",
+      "sha256": "98322a81b6790f5ad01ed6badff0eaeb99911bab4f3358fe9559352810471407",
+      "bytes": 1909
+    },
+    {
+      "logical_path": "artifacts/c7b60e1fca07bcd1a3edcb4b40bfb6435c1dadf36eaeb986420bdcdd3ab8ca71/fixture.hex",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects\\fixture.hex",
+      "artifact_ref": "inputs/blobs/c7b60e1fca07bcd1a3edcb4b40bfb6435c1dadf36eaeb986420bdcdd3ab8ca71",
+      "role": "hex",
+      "sha256": "c7b60e1fca07bcd1a3edcb4b40bfb6435c1dadf36eaeb986420bdcdd3ab8ca71",
+      "bytes": 88
+    },
+    {
+      "logical_path": "artifacts/60e8b539ae94a0b2b0b97516149cc2726fbaef2a2c532cdc556d35e77453b7ee/fixture.htm",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects\\fixture.htm",
+      "artifact_ref": "inputs/blobs/60e8b539ae94a0b2b0b97516149cc2726fbaef2a2c532cdc556d35e77453b7ee",
+      "role": "htm",
+      "sha256": "60e8b539ae94a0b2b0b97516149cc2726fbaef2a2c532cdc556d35e77453b7ee",
+      "bytes": 1011
+    },
+    {
+      "logical_path": "artifacts/5dcde930734121ca244a4eefdc4e201647ae9b92b408a4bca3babec6f63cba89/fixture.map",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects\\fixture.map",
+      "artifact_ref": "inputs/blobs/5dcde930734121ca244a4eefdc4e201647ae9b92b408a4bca3babec6f63cba89",
+      "role": "map",
+      "sha256": "5dcde930734121ca244a4eefdc4e201647ae9b92b408a4bca3babec6f63cba89",
+      "bytes": 5322
+    }
+  ],
+  "resource_report": {
+    "map_sha256": "5dcde930734121ca244a4eefdc4e201647ae9b92b408a4bca3babec6f63cba89",
+    "rom": 12,
+    "ram": 0,
+    "zi": 0,
+    "static_stack": 8,
+    "symbols": {
+      "..\\sample.c": 0,
+      "..\\sample.s": 0,
+      "$v0": 134217728,
+      "BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi3$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$EBA8$STANDARDLIB$REQ8$PRES8$EABIv2": 0,
+      "AsmValue": 134217729,
+      "Test_Entry": 134217733
+    },
+    "units": "bytes",
+    "static_stack_evidence": "LINKER_CALLGRAPH_MAXIMUM; not dynamic task stack usage",
+    "callgraph_artifact": {
+      "logical_path": "artifacts/60e8b539ae94a0b2b0b97516149cc2726fbaef2a2c532cdc556d35e77453b7ee/fixture.htm",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects\\fixture.htm",
+      "artifact_ref": "inputs/blobs/60e8b539ae94a0b2b0b97516149cc2726fbaef2a2c532cdc556d35e77453b7ee",
+      "role": "callgraph",
+      "sha256": "60e8b539ae94a0b2b0b97516149cc2726fbaef2a2c532cdc556d35e77453b7ee",
+      "bytes": 1011
+    }
+  },
+  "build_batch_artifacts": [
+    {
+      "logical_path": "artifacts/dce7138213b90f23d4355649baa50c0095d08c1f67f4eb94d8760c4513a4faaf/Fixture_CM4.BAT",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Fixture_CM4.BAT",
+      "artifact_ref": "inputs/blobs/dce7138213b90f23d4355649baa50c0095d08c1f67f4eb94d8760c4513a4faaf",
+      "role": "build_batch",
+      "sha256": "dce7138213b90f23d4355649baa50c0095d08c1f67f4eb94d8760c4513a4faaf",
+      "bytes": 3451
+    },
+    {
+      "logical_path": "artifacts/4f94fd6ba9140691fafcfcc1710b9e1cc33a21f8480009354a9b6f25fea20aaf/fixture.lnp",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\Objects\\fixture.lnp",
+      "artifact_ref": "inputs/blobs/4f94fd6ba9140691fafcfcc1710b9e1cc33a21f8480009354a9b6f25fea20aaf",
+      "role": "build_batch",
+      "sha256": "4f94fd6ba9140691fafcfcc1710b9e1cc33a21f8480009354a9b6f25fea20aaf",
+      "bytes": 321
+    }
+  ],
+  "count_evidence_refs": [
+    {
+      "logical_path": "artifacts/358b2cc5d472c3912525d2af57c674ac6b9b172bb50259e8bb5c31178e49779d/rebuild.log",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\keil\\2f70b490f6dd400e9e28afc841c534c4\\rebuild.log",
+      "artifact_ref": "inputs/blobs/358b2cc5d472c3912525d2af57c674ac6b9b172bb50259e8bb5c31178e49779d",
+      "role": "build_log",
+      "sha256": "358b2cc5d472c3912525d2af57c674ac6b9b172bb50259e8bb5c31178e49779d",
+      "bytes": 439
+    }
+  ],
+  "observed_compile_record_ids": [
+    "e7cbe0573db34bdb9162d9da6a4fd06f"
+  ],
+  "assembly_record_refs": [
+    "39bbed4daafd43ca9af77f207ed86b8e"
+  ],
+  "link_record_ids": [
+    "57e32c9423944e5ea25c6f23d237d48f"
+  ],
+  "actual_process_trace": {
+    "logical_path": "artifacts/b2fc95ed2a540aedd7e3954d607b4cd9126a5486935bca5b5bdfcb7a3dc8c9d1/process_trace.json",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\keil\\2f70b490f6dd400e9e28afc841c534c4\\capture\\process_trace.json",
+    "artifact_ref": "inputs/blobs/b2fc95ed2a540aedd7e3954d607b4cd9126a5486935bca5b5bdfcb7a3dc8c9d1",
+    "role": "process_trace",
+    "sha256": "b2fc95ed2a540aedd7e3954d607b4cd9126a5486935bca5b5bdfcb7a3dc8c9d1",
+    "bytes": 102141
+  },
+  "build_log_artifacts": [
+    {
+      "logical_path": "artifacts/358b2cc5d472c3912525d2af57c674ac6b9b172bb50259e8bb5c31178e49779d/rebuild.log",
+      "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\keil\\2f70b490f6dd400e9e28afc841c534c4\\rebuild.log",
+      "artifact_ref": "inputs/blobs/358b2cc5d472c3912525d2af57c674ac6b9b172bb50259e8bb5c31178e49779d",
+      "role": "build_log",
+      "sha256": "358b2cc5d472c3912525d2af57c674ac6b9b172bb50259e8bb5c31178e49779d",
+      "bytes": 439
+    }
+  ],
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "error_count": 0,
+  "warning_count": 0,
+  "actual_command_capture_complete": true,
+  "status": "SUCCEEDED",
+  "coverage_status": "COMPLETE",
+  "validation_status": "VALID",
+  "issues": []
+}

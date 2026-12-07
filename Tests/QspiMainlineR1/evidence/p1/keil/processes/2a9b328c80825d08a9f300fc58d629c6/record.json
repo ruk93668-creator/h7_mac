@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "process_id": "2a9b328c80825d08a9f300fc58d629c6",
+  "parent_process_id": "aa752ff8c29a53f492e30a0ba3513cdc",
+  "run_id": "20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c",
+  "cell_id": "keil/CM4",
+  "input_set_id": "fixture",
+  "attempt_id": "c0deba5fb89332b8a3f511a3afdded1957b829effeee832934abe304385516d1",
+  "role": "TOOL_IDENTITY",
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\Bin\\FromElf.exe",
+    "--vsn"
+  ],
+  "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\inputs\\product\\MDK-ARM\\",
+  "pid": 125300,
+  "host_parent_pid": 6040,
+  "allowed_environment": {
+    "TIR_RUN_ID": "20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c",
+    "TIR_CELL_ID": "keil/CM4",
+    "TIR_INPUT_SET_ID": "fixture",
+    "TIR_ATTEMPT_ID": "c0deba5fb89332b8a3f511a3afdded1957b829effeee832934abe304385516d1",
+    "TIR_PARENT_PROCESS_ID": "c3ba28c4f6af4536838061de4e15ee37"
+  },
+  "environment_capture_scope": "ACTUAL_REMOTE_TIR_IDENTITY_ALLOWLIST; other inherited values bound by observer ProcessRecord",
+  "executable_sha256": "65145272c817c19d9fc3c498a8ff26765e09a86ed82b307bb0cccf65767a8b51",
+  "executable_path": "D:\\32\\ARM\\ARMCC\\bin\\fromelf.exe",
+  "utc_started": "2026-12-06T14:50:33.424427+00:00",
+  "monotonic_started": 328798062000000,
+  "monotonic_elapsed": 125000000,
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "stdout_artifact": {
+    "logical_path": "artifacts/e336f4d3390ec0180c095151d565fe6424e66dd1679d50c0b713580d92fd2aa8/125300.stdout.bin",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\keil\\2f70b490f6dd400e9e28afc841c534c4\\capture\\125300.stdout.bin",
+    "artifact_ref": "inputs/blobs/e336f4d3390ec0180c095151d565fe6424e66dd1679d50c0b713580d92fd2aa8",
+    "role": "stdout",
+    "sha256": "e336f4d3390ec0180c095151d565fe6424e66dd1679d50c0b713580d92fd2aa8",
+    "bytes": 178
+  },
+  "stderr_artifact": {
+    "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/125300.stderr.bin",
+    "physical_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\keil\\2f70b490f6dd400e9e28afc841c534c4\\capture\\125300.stderr.bin",
+    "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "role": "stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "stdout_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\keil\\2f70b490f6dd400e9e28afc841c534c4\\capture\\125300.stdout.bin",
+  "stderr_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1\\P1\\keil-minimal\\20261206T145026Z-3fd5955dd68e-db94c7a8bb3e4538a4a245f2bd39f66c\\keil\\2f70b490f6dd400e9e28afc841c534c4\\capture\\125300.stderr.bin",
+  "stream_capture": "HOST_PROCESS_PARAMETERS_TEE_BEFORE_FIRST_INSTRUCTION; *.absent.bin means observed absent standard handle, not a captured pipe",
+  "stream_presence": {
+    "stdout": "PIPE_TEE",
+    "stderr": "PIPE_TEE"
+  },
+  "tree_containment": "OBSERVER_PARENT_WINDOWS_JOB",
+  "tree_reaped": true,
+  "child_command_coverage": "DEBUG_PROCESS_START_EXIT",
+  "status": "SUCCEEDED",
+  "validation_status": "VALID"
+}

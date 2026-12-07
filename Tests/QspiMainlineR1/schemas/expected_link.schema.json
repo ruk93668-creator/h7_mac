@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExpectedLink",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "expected_link_id",
+    "cell_id",
+    "input_set_id",
+    "entry",
+    "scatter_digest",
+    "ordered_unit_inputs",
+    "expected_output_roles",
+    "schema_version"
+  ],
+  "properties": {
+    "expected_link_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_set_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entry": {
+      "type": "string"
+    },
+    "scatter_digest": {
+      "type": "string"
+    },
+    "ordered_unit_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "expected_output_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    }
+  }
+}

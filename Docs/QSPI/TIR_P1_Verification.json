@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "P1_SOFTWARE_INFRASTRUCTURE_ONLY",
+  "baseline": "3f02925785c0dfda3fadbd155b01abcf46fd0e32",
+  "selftest": {
+    "cases": 117,
+    "passed": 117,
+    "fail": 0,
+    "error": 0,
+    "not_run": 0,
+    "assertion_count": null,
+    "assertion_count_kind": "NOT_RECORDED",
+    "run": "output/QspiMainlineR1Full/selftests/20261206T150338Z-e7a27886d454-ba31ded2a48e4f58b069335b46aeeed2",
+    "manifest_sha256": "bb8b73126a1c0c8a5c7a304799a4c64c1b200b357a4071fb3775b5983ed558d9"
+  },
+  "sources": [
+    {
+      "path": "Tests/QspiMainlineR1/fixtures/vertical/sample.c",
+      "bytes": 246,
+      "sha256": "c1e97509cbddb806ac61804c45810573207041672972da892d6dcca647d5dc4d"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/fixtures/vertical/sample.s",
+      "bytes": 148,
+      "sha256": "e3f457de546854de52ab0e37790c0156d3a9bb521878160e356acb878b462422"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/fixtures/vertical/test.sct",
+      "bytes": 105,
+      "sha256": "f16a65a4deeff093e24c86b648295735c205995c3a8b1a6c9a643c8389f47164"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/README.md",
+      "bytes": 3359,
+      "sha256": "b3a0b2ef9caeb45cf32f665ca24f19a3c945d316b5c8b98be840b453ede5021a"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/run.py",
+      "bytes": 155,
+      "sha256": "dd6ab823f72f06dcd2b0efb26ce948e50b2df155a66b3ababbcb0a4251028417"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/assembly_record.schema.json",
+      "bytes": 11576,
+      "sha256": "949bd070308965c006496d6ba112b8a68d4f67d07674c89d5ebd98b35e80aff4"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/build_attempt.schema.json",
+      "bytes": 2982,
+      "sha256": "170a207ade25932dda8f4dd1af3030351379646c21f0ce9554ef5a54a3b649e4"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/case_spec.schema.json",
+      "bytes": 1142,
+      "sha256": "742764968a8f307d94132b5eaab05cdf85a4e2762cf85f6539fd34566c5a939b"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/cell.schema.json",
+      "bytes": 1113,
+      "sha256": "f9f6e49bfdabb5f9ce4a557317c0a684a29e5d220ac1def530093752e387d65c"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/compile_record.schema.json",
+      "bytes": 3949,
+      "sha256": "b5373f6546d00bf32abe122708ffe30c798a1c85af7f7b8b0ac96d447ee669ae"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/event.schema.json",
+      "bytes": 890,
+      "sha256": "9634b4581211f04a893dcf77dda20ea90b416df1d5e9879c26a14342af5de699"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/expected_link.schema.json",
+      "bytes": 1007,
+      "sha256": "110dbeec7a2557b51cf09429b920cf907caf071cc854ebdc37940f7af238aafe"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/expected_unit.schema.json",
+      "bytes": 1886,
+      "sha256": "3d54e30fec488bc7bbd09356d8daef8b4bb698493e3e007f3c7d6706ef06ba3a"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/input_manifest.schema.json",
+      "bytes": 1416,
+      "sha256": "17610d1d62021d81eb6688258b728fc1b78e31659e3de661280a79c0130013f3"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/keil_build_record.schema.json",
+      "bytes": 10902,
+      "sha256": "f7e2cc142dce080b8ec52b1a51bba403defe8a233426e5774d6a03475540f1f6"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/link_record.schema.json",
+      "bytes": 12273,
+      "sha256": "e055a9cf34649c8628a073c56b40d9b19b696297a266d233ce1d8b840c515e94"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/manifest.schema.json",
+      "bytes": 769,
+      "sha256": "22f7bcbf96e26dbbf8104c0aa406a732f0184ac749b0db06d9ddbe4bb720067f"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/plan.schema.json",
+      "bytes": 2173,
+      "sha256": "7e0be344334633bd8e953dfaab3cc84ed56d03a4422d2002aaa75f77a6b2ee65"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/result.schema.json",
+      "bytes": 3580,
+      "sha256": "34c7241700c8a4f168bb45917d45ffaa76fe06a3c3b9f1f6eec9e931eb7459c6"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/toolchain_snapshot.schema.json",
+      "bytes": 756,
+      "sha256": "6ebd6e9e43bce5ccbacb817cd8d8ee4592eee2cb4e01c3c3d6ef2073d0c0b75f"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/schemas/unit_realization.schema.json",
+      "bytes": 938,
+      "sha256": "512a6540e17c1cbc0045b55aca16104d43bb3c9ed3d39a85e63b569abfc5d2b8"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tests/test_attempts.py",
+      "bytes": 8677,
+      "sha256": "3edb1ec8334456e8e927ed3bc7b4770b728e4a17d5ab82800c4cdc15a859de56"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tests/test_compare.py",
+      "bytes": 6597,
+      "sha256": "9a70276d625dc6af49d3c206086f45793729b98d208e530ff0e5b297e3700327"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tests/test_core.py",
+      "bytes": 16261,
+      "sha256": "d68f18db90e17bf4c9f09bb332234e4061c82bcf3448c5c2f01863fbe6c83647"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tests/test_evidence.py",
+      "bytes": 6881,
+      "sha256": "77f63aae32f895827a7d9e625b63356501514351b5d13450d8da0e8fbd447104"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tests/test_images.py",
+      "bytes": 2215,
+      "sha256": "b20a229f9820f48ded4f215ae9603d85f75e924ad2ce9ab9f9d43fac1240c55c"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tests/test_process.py",
+      "bytes": 7923,
+      "sha256": "a00672be115e2197ccdbca4e98a65eeb286880a980b17a2b12a1767dcc0fcaec"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tests/test_toolchain.py",
+      "bytes": 13512,
+      "sha256": "3fd5955dd68ed38c99fe137a4c9e85582b11a290bae6004792e3b3593c0156e9"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/__init__.py",
+      "bytes": 108,
+      "sha256": "a294064222067e829eaf59a139d0b120751b4bba11983c07d8f7f16a3c20395f"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/adapters/__init__.py",
+      "bytes": 84,
+      "sha256": "526051f54a036315c0b2a9556bedac6b17f8899a457272877ea25a3a2567964b"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/adapters/base.py",
+      "bytes": 332,
+      "sha256": "3820a05831f6a1fc107807d1e5256fa2c1af2ae1c4833b3b7b3de6b5444eba42"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/adapters/keil_build.py",
+      "bytes": 28563,
+      "sha256": "544c344f3c1dbda1381f9bedb9a49c8b3628ef87b7051874e7248c6ba59fb6f8"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/adapters/keil_capture.py",
+      "bytes": 22303,
+      "sha256": "b81753f461a02d4d0b7da89ef4ceba17f5263168c1a94b426ef3a5cd98e73b59"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/attempts.py",
+      "bytes": 23957,
+      "sha256": "d9b466143d91ec0b744626446fddddd22788fd1cad890072542bc5f39f94fe1a"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/audit.py",
+      "bytes": 2414,
+      "sha256": "0da6f78b93b3d48e7ebcf3ca1679cf9fe4bfdd7f6dd8ea54356cfc4629eec46d"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/cli.py",
+      "bytes": 6321,
+      "sha256": "bd91c5c4f43a620516b7262b2f41d9c5fbef2628470aff218667b2a8f1b430fc"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/compare.py",
+      "bytes": 8670,
+      "sha256": "e3ae8ae163bf675406ca5278d649aead6b49c1b6e7801d02caf16414afb909ac"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/events.py",
+      "bytes": 4005,
+      "sha256": "926a7ea7ad109069c71a70ac726d9761472054725ecd8c1d1bf6edf447eb6ed7"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/evidence.py",
+      "bytes": 16213,
+      "sha256": "33ba99db8d8d6cfc0611989b98e19f2d4473f0e3b13dc692a6ee18cbf1aeba07"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/hashes.py",
+      "bytes": 7634,
+      "sha256": "5f9a4320e7f1381471903f351e0da2e9c13a726cf88e996c5a5a56ae43c8d311"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/images.py",
+      "bytes": 6438,
+      "sha256": "792afc993b675a1f04f75137c4c2e7122cda91b6c3042203fcdf14ba7477d1ca"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/keil_run.py",
+      "bytes": 4715,
+      "sha256": "1972fa676eea74e84ed310e81d60f3f4d6930c86afab7f4d7b8d8eea32281947"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/model.py",
+      "bytes": 15933,
+      "sha256": "64db1ba389d2da654d030c201b9633d54f37c40b148f6b0014940e782dc93582"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/planner.py",
+      "bytes": 11567,
+      "sha256": "f3134409a2fa096aed5e107de7dd4493f37b59bbe544322dbf1107930325a919"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/process.py",
+      "bytes": 17383,
+      "sha256": "208a8b5cee12bccb243c7eb6793ce9138fc02bc1192f92c1f34d21bf22ab63d9"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/runner.py",
+      "bytes": 5895,
+      "sha256": "0fe4e3d34186e97d5438767cbf0294af38fa225d7617f3937ee1f3f832fa9477"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/schema_audit.py",
+      "bytes": 5080,
+      "sha256": "994cd0f4558ad61e56d1e9883cd18a1845b19b4adc5e6d67f34e7912338db7e2"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/snapshot.py",
+      "bytes": 12765,
+      "sha256": "9424e16766d9f4d4602355793195a0bc8b8b3fc4c870d9550ad9a00867df6e83"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/test_worker.py",
+      "bytes": 2402,
+      "sha256": "c29f6536ac63f36703be7732e049dc47b0f55978133e07c14a292460fcb864f0"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/toolchain.py",
+      "bytes": 22697,
+      "sha256": "1c160612ad38cc4afe5b0ee3d59b7762708e6e0ade68fb7a9c76e374975708cb"
+    },
+    {
+      "path": "Tests/QspiMainlineR1/tir/vertical.py",
+      "bytes": 9295,
+      "sha256": "7945f9475d2b0ae33467eeb10ef36b95c2df039d8f184a06f7790771d030f45f"
+    }
+  ],
+  "hardware": "NOT_RUN",
+  "P2": "NOT_RUN",
+  "P3": "NOT_RUN",
+  "P4": "NOT_RUN",
+  "P5": "NOT_RUN",
+  "P6": "NOT_RUN"
+}

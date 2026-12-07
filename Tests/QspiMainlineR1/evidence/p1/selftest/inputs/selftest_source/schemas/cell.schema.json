@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cell",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cell_id",
+    "variant",
+    "product_revision",
+    "test_revision",
+    "overlay_set_id",
+    "optimization_requested",
+    "compiler_policy_id",
+    "case_ids",
+    "deadline_ms"
+  ],
+  "properties": {
+    "cell_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variant": {
+      "type": "string"
+    },
+    "product_revision": {
+      "type": "string"
+    },
+    "test_revision": {
+      "type": "string"
+    },
+    "overlay_set_id": {
+      "type": "string"
+    },
+    "optimization_requested": {
+      "type": "string",
+      "enum": [
+        "O0",
+        "O2",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "compiler_policy_id": {
+      "type": "string"
+    },
+    "case_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "deadline_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    }
+  }
+}

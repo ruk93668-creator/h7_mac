@@ -1,0 +1,546 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "assembly_record",
+  "description": "Approved P0 required fields; additive implementation metadata permitted, missing approved fields remain invalid.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "cell_id": {
+      "type": "string"
+    },
+    "input_set_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "build_record_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attempt_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_unit_id": {
+      "type": "string"
+    },
+    "assembler": {
+      "type": "object",
+      "properties": {
+        "logical_tool_id": {
+          "type": "string"
+        },
+        "executable_artifact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "logical_path",
+                "artifact_ref",
+                "sha256"
+              ],
+              "properties": {
+                "logical_path": {
+                  "type": "string"
+                },
+                "artifact_ref": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "version_artifact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "logical_path",
+                "artifact_ref",
+                "sha256"
+              ],
+              "properties": {
+                "logical_path": {
+                  "type": "string"
+                },
+                "artifact_ref": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "logical_tool_id",
+        "executable_artifact",
+        "sha256",
+        "version_artifact"
+      ],
+      "additionalProperties": true
+    },
+    "original_source": {
+      "type": "object",
+      "properties": {
+        "logical_path": {
+          "type": "string"
+        },
+        "artifact_ref": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "logical_path",
+        "artifact_ref",
+        "sha256"
+      ],
+      "additionalProperties": true
+    },
+    "assembled_source": {
+      "type": "object",
+      "properties": {
+        "logical_path": {
+          "type": "string"
+        },
+        "artifact_ref": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "logical_path",
+        "artifact_ref",
+        "sha256"
+      ],
+      "additionalProperties": true
+    },
+    "preprocessing": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "process_record_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tool_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "argv_raw": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "response_files": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "dependency_manifest_id": {
+              "type": "string"
+            },
+            "generated_source_artifact": {
+              "type": "string"
+            },
+            "generated_source_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "required",
+            "process_record_ids",
+            "tool_refs",
+            "argv_raw",
+            "response_files",
+            "dependency_manifest_id",
+            "generated_source_artifact",
+            "generated_source_sha256"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "argv_raw": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cwd_raw": {
+      "type": "string"
+    },
+    "response_files": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "effective_argv": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "effective_config": {
+      "type": "object",
+      "properties": {
+        "cpu": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instruction_set": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fpu": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "abi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endianness": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "defines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "includes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extra_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "cpu",
+        "instruction_set",
+        "fpu",
+        "abi",
+        "endianness",
+        "defines",
+        "includes",
+        "extra_flags"
+      ],
+      "additionalProperties": true
+    },
+    "dependency_manifest_id": {
+      "type": "string"
+    },
+    "requested_optimization": {
+      "type": "string",
+      "const": "NOT_APPLICABLE"
+    },
+    "observed_optimization": {
+      "type": "string",
+      "const": "NOT_APPLICABLE"
+    },
+    "listing_artifact": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "logical_path",
+            "artifact_ref",
+            "sha256"
+          ],
+          "properties": {
+            "logical_path": {
+              "type": "string"
+            },
+            "artifact_ref": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "diagnostics_artifacts": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "logical_path",
+              "artifact_ref",
+              "sha256"
+            ],
+            "properties": {
+              "logical_path": {
+                "type": "string"
+              },
+              "artifact_ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "count_evidence_refs": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "logical_path",
+              "artifact_ref",
+              "sha256"
+            ],
+            "properties": {
+              "logical_path": {
+                "type": "string"
+              },
+              "artifact_ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "warning_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "exit_code": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "termination_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "output_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "logical_path": {
+            "type": "string"
+          },
+          "artifact_ref": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "role",
+          "logical_path",
+          "artifact_ref",
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "status": {
+      "type": "string"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "INVALID"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "cell_id",
+    "input_set_id",
+    "process_id",
+    "build_record_id",
+    "attempt_id",
+    "expected_unit_id",
+    "assembler",
+    "original_source",
+    "assembled_source",
+    "preprocessing",
+    "argv_raw",
+    "cwd_raw",
+    "response_files",
+    "effective_argv",
+    "effective_config",
+    "dependency_manifest_id",
+    "requested_optimization",
+    "observed_optimization",
+    "listing_artifact",
+    "diagnostics_artifacts",
+    "count_evidence_refs",
+    "warning_count",
+    "error_count",
+    "exit_code",
+    "termination_reason",
+    "output_artifacts",
+    "status",
+    "validation_status"
+  ],
+  "additionalProperties": true
+}
