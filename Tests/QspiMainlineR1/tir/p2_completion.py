@@ -41,6 +41,15 @@ def complete(inventory, registry, output):
     def add(kind, entry, opt, native_id, root, case, result_path):
         # 部分构建适配器在包层保存根目录；只补传输定位，不改规范结果字段。
         case = dict(case, evidence_root=case.get('evidence_root', str(root)))
+        if not any(r['kind']=='CASE_RESULT' for r in case['raw_artifact_refs']):
+            # 早期共存汇总未附自引用；只能定位其真实已封存 record_id 文件。
+            reference = Path('records')/(case['record_id']+'.json')
+            original = root/reference
+            stored = _read(original)
+            if stored != {k:v for k,v in case.items() if k!='evidence_root'}:
+                raise IntegrityError('未带自引用的汇总与原 CaseResult 不同')
+            case['raw_artifact_refs'] = [*case['raw_artifact_refs'], dict(kind='CASE_RESULT',
+                artifact_ref=reference.as_posix(), sha256=raw_sha256(original),bytes=original.stat().st_size)]
         key = (entry, opt, str(native_id))
         if key in index:
             raise IntegrityError('重复执行上下文：' + repr(key))
@@ -63,10 +72,9 @@ def complete(inventory, registry, output):
 
     for kind, package in packages.items():
         root = Path(package['root']).resolve()
-        integrity = verify(root)
-        if integrity['manifest_sha256'] != package['manifest_sha256']:
+        if raw_sha256(root/'manifest.json') != package['manifest_sha256']:
             raise IntegrityError('封存摘要不是冻结输入：' + kind)
-        inputs.append(dict(kind=kind, root=str(root), integrity=integrity))
+        inputs.append(dict(kind=kind, root=str(root), integrity=None))
         result_path = package['result']
         result = _read(root / result_path)
         if kind in {'core', 'hal', 'diagnostics'}:
@@ -115,6 +123,11 @@ def complete(inventory, registry, output):
             assertion_count_kind=case['assertion_count_kind'], hardware='NOT_RUN'))
     if set(index) != used:
         raise IntegrityError('实际用例不在冻结清单：' + repr(set(index) - used))
+    # 先拒绝定位/映射缺口；发布前再独立核验全部原封包，不以静态预检代替封存。
+    for item in inputs:
+        item['integrity'] = verify(Path(item['root']))
+        if item['integrity']['manifest_sha256'] != packages[item['kind']]['manifest_sha256']:
+            raise IntegrityError('最终封存摘要不是冻结输入：' + item['kind'])
     statuses = dict(Counter(row['execution_status'] for row in mappings))
     recorded = sum(row['assertion_count'] or 0 for row in mappings)
     result = dict(schema_version=1, phase='P2',
