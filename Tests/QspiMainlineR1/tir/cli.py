@@ -154,6 +154,9 @@ def main(argv=None) -> int:
     completion=sub.add_parser('p2-complete')
     for name in ('inventory','registry','output'):
         completion.add_argument('--'+name,type=Path,required=True)
+    v3_bridge=sub.add_parser('p4-v3-bridge')
+    for name in ('legacy','candidate','output'):
+        v3_bridge.add_argument('--'+name,type=Path,required=True)
     builds = sub.add_parser('p3-builds')
     builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock','compare-sealed'])
     builds.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
@@ -261,6 +264,11 @@ def main(argv=None) -> int:
         result=complete(args.inventory,args.registry,args.output)
         print(json.dumps({k:result[k] for k in ('status','mapping_count','statuses','recorded_assertion_counter_sum')},ensure_ascii=False))
         return 0
+    if args.command=='p4-v3-bridge':
+        from .p4_v3_bridge import compare_v3
+        result=compare_v3(args.legacy,args.candidate,args.output)
+        print(json.dumps({k:result[k] for k in ('status','rows','mapping_statuses','complete_equivalence')},ensure_ascii=False))
+        return int(result['status']=='BLOCKED')
     if args.command in {'p4-history-reference','p4-usb-reference'}:
         from .p4_history_reference import run_history_reference,run_usb_reference
         if args.command=='p4-history-reference':

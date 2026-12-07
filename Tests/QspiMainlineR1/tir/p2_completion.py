@@ -115,7 +115,8 @@ def complete(inventory, registry, output):
         raise IntegrityError('实际用例不在冻结清单：' + repr(set(index) - used))
     statuses = dict(Counter(row['execution_status'] for row in mappings))
     recorded = sum(row['assertion_count'] or 0 for row in mappings)
-    result = dict(schema_version=1, phase='P2', status='SOFTWARE_REVIEW_READY',
+    result = dict(schema_version=1, phase='P2',
+        status='NOT_VERIFIED' if statuses.get('NOT_RUN', 0) else 'PASS', mapping_status='PASS',
         scope='1511 frozen execution contexts; skips remain NOT_RUN; not hardware acceptance',
         inventory=dict(path=str(inventory), sha256=raw_sha256(inventory)),
         registry=dict(path=str(registry), sha256=raw_sha256(registry)),
