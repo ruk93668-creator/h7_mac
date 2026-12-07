@@ -46,12 +46,19 @@ def emulate(axf: Path, request: dict) -> dict:
         symbols={s.name:s["st_value"] for s in elf.get_section_by_name(".symtab").iter_symbols()}
         sections=[(s["sh_addr"],s.data()) for s in elf.iter_sections()
                   if s["sh_flags"] & 2 and s["sh_type"]=="SHT_PROGBITS" and s["sh_size"]]
-    startup=request["profile"] in ("product","raw")
-    helper=load(request["helpers"]["c1_execute" if startup else "media_execute"],"tir_v3_original_execute")
+    startup=request["entry"]=="AppV3_TestRun"
+    trace=request["profile"]=="usb_trace"
+    reader=request["profile"]=="uvc_reader"
+    helper=load(request["helpers"]["uvc_execute" if reader else "c1_execute" if startup or trace else "media_execute"],"tir_v3_original_execute")
     original_uc=helper.Uc
     captured={}
     def observe_instance(*args,**kwargs):
-        cpu=original_uc(*args,**kwargs);captured["cpu"]=cpu;return cpu
+        cpu=original_uc(*args,**kwargs)
+        if trace:
+            cpu.mem_map(0x40000000,0x100000)
+            cpu.mem_map(0x58000000,0x100000)
+        captured["cpu"]=cpu
+        return cpu
     helper.Uc=observe_instance
     if startup:
         helper.images[request["image_name"]]=(symbols,sections)
@@ -61,7 +68,10 @@ def emulate(axf: Path, request: dict) -> dict:
         class Harness:
             execute=staticmethod(helper.execute)
         harness=Harness()
-    else:
+    elif trace:
+        helper.images[request["image_name"]]=(symbols,sections)
+        helper.EXTRA_REGIONS=[]
+    elif not reader:
         helper.ENTRY=request["entry"]
         helper.OBSERVATIONS=tuple(request["observations"])
     rows=[]
@@ -71,6 +81,10 @@ def emulate(axf: Path, request: dict) -> dict:
         try:
             if startup:
                 raw=observers.run_case(harness,request["image_name"],native,request["optimization"],axf.parent,root)
+            elif trace:
+                raw=helper.execute(request["image_name"],request["entry"],native)
+            elif reader:
+                raw,_=helper.execute(symbols[request["entry"]],sections,native)
             else:
                 raw=helper.execute((symbols,sections),native)
         except AssertionError as failure:

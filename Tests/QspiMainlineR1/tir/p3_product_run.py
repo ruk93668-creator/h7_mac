@@ -6,6 +6,7 @@ from .audit import audit
 from .evidence import seal, write_new
 from .hashes import structural_digest
 from .runner import Runner
+from .runtime_inputs import prepare_runtime,verify_runtime
 
 
 def run_product(repo: Path, output: Path, profiles: list[str], optimizations: list[str],
@@ -26,12 +27,20 @@ def run_product(repo: Path, output: Path, profiles: list[str], optimizations: li
     try:
         write_new(runner.root / "inputs/plan.json", plan)
         write_new(runner.root / "inputs/admission.json", admission)
+        runtime=prepare_runtime(runner.root,dependencies)
         blocked = False
+        shared_product_snapshot = None
+        shared_historical_snapshot = None
         for profile in profiles:
             for optimization in optimizations:
                 try:
                     prepared = v3_product.prepare(repo, runner.root / "inputs" / (profile + "-" + optimization),
-                        profile, optimization, product_revision=product_revision, variant=variant)
+                        profile, optimization, product_revision=product_revision, variant=variant,
+                        shared_product_snapshot=shared_product_snapshot,shared_historical_snapshot=shared_historical_snapshot,
+                        runtime_inputs=runtime)
+                    shared_product_snapshot = prepared["product_snapshot"]
+                    if prepared.get("historical_snapshot"):
+                        shared_historical_snapshot = prepared["historical_snapshot"]
                     result = v3_product.run_prepared(runner, prepared, dependencies=dependencies, deadline_ms=deadline_ms)
                 except Exception as exc:
                     result = {"profile": profile, "optimization": optimization, "status": "BLOCKED",
@@ -47,6 +56,7 @@ def run_product(repo: Path, output: Path, profiles: list[str], optimizations: li
                  and all(row["status"] == "PASS" for row in rows) else "NEEDS_FIX",
                  "scope": "P3_V3_PRODUCT_SUBSET_NOT_FULL_P3", "rows": rows, "hardware": "NOT_RUN"}
         write_new(runner.root / "results/p3-product.json", final)
+        verify_runtime(runtime)
     finally:
         runner.close()
     try:
