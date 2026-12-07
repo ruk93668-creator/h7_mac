@@ -233,7 +233,9 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=600000) -> 
     build_digest=freeze_build_spec(runner.root,build_ref,{"schema_version":1,"expected_units":full_units,"expected_links":full_links,"configuration":configuration})
     attempt=runner.attempts.allocate(cell,prepared["input_set_id"],build_digest,units,[link_id],build_spec_ref=build_ref,
         expected_units=full_units,expected_links={link_id:full_links[0]["ordered_unit_inputs"]},expected_link_specs=full_links)
-    folder=runner.root/"attempts"/attempt["attempt_id"];scatter=folder/"test.sct";scatter.write_text(prepared["scatter_text"],encoding="ascii")
+    folder=runner.root/"attempts"/attempt["attempt_id"];scatter=folder/"test.sct"
+    #按冻结字节输出，避免 Windows 换行转换使实际 Scatter 与计划摘要不一致。
+    scatter.write_bytes(prepared["scatter_text"].encode("ascii"))
     deadline=time.monotonic_ns()+deadline_ms*1_000_000
     class Budget:
         log=runner.log;attempts=runner.attempts
