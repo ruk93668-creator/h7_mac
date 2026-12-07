@@ -18,7 +18,7 @@ from .snapshot import materialize
 
 BASE="ad559e33c7bb9985be1f5d968069dd32b50ab237"
 VARIANTS={"main":BASE,"candidate":FROZEN}
-ROOTS=["CM7","CM4","Common","Board","Drivers","MDK-ARM","Middlewares","ThirdParty","RTE"]
+ROOTS=["CM7","CM4","Common","Board","Drivers","MDK-ARM","Middlewares","ThirdParty"]
 TEST_PREFIXES=["Tests/MjpegSdramFifo","Tests/SdramRange","Tests/DcmiReplaceTarget","Tests/UsbUvcDescriptors",
                "Tests/UsbCoreDecoupling","Tests/UsbDeviceStage1","Tests/CameraStreamState/stubs","Tests/CameraMjpegStage03B/jpeg_fixture.inc"]
 DRIVERS=["Tests/QspiFlashQ1/Integration/"+p for p in ("run_history.py","build.py","paths.py")]
@@ -53,6 +53,14 @@ def _setup(repo,output,kind,dependencies):
     plan=dict(scope="P4_UNMODIFIED_OLD_"+kind.upper(),driver_revision=FROZEN,product_revisions=VARIANTS,hardware="NOT_RUN")
     runner=Runner.create(output,plan_digest=structural_digest("tir.p4-history-plan",plan),run_id="r"+kind[0]+"-"+uuid.uuid4().hex[:16])
     write_new(runner.root/"inputs/plan.json",plan);write_new(runner.root/"inputs/admission.json",admission)
+    try:return _prepare_control(repo,runner,dependencies)
+    except BaseException as exc:
+        write_new(runner.root/"results/setup-blocked.json",dict(status="BLOCKED",reason=type(exc).__name__+": "+str(exc)))
+        runner.close()
+        raise
+
+
+def _prepare_control(repo,runner,dependencies):
     runtime=prepare_runtime(runner.root,dependencies);overlays=_overlays(repo)
     products={variant:materialize(repo,revision,runner.root/"trees"/("baseline_tree" if variant=="main" else "candidate_tree"),paths=ROOTS,overlays=overlays) for variant,revision in VARIANTS.items()}
     write_new(runner.root/"inputs/source_bindings.json",dict(driver_revision=FROZEN,overlays=overlays,variants={k:dict(product_revision=v.revision,files=_source_rows(v)) for k,v in products.items()}))
