@@ -136,8 +136,8 @@ def main(argv=None) -> int:
     reference.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     reference.add_argument('--reference-root', type=Path, required=True)
     reference.add_argument('--output', type=Path, required=True)
-    reference.add_argument('--group', choices=['bsp','v3'], required=True)
-    reference.add_argument('--optimization', choices=['O0','O2'], required=True)
+    reference.add_argument('--group', choices=['bsp','v3','coex'], required=True)
+    reference.add_argument('--optimization', choices=['O0','O2','BOTH'], required=True)
     reference.add_argument('--dependencies', type=Path, action='append', default=[])
     for name in ('p4-history-reference','p4-usb-reference'):
         legacy=sub.add_parser(name)
@@ -157,6 +157,12 @@ def main(argv=None) -> int:
     v3_bridge=sub.add_parser('p4-v3-bridge')
     for name in ('legacy','candidate','output'):
         v3_bridge.add_argument('--'+name,type=Path,required=True)
+    history_closure=sub.add_parser('p4-history-closure')
+    history_closure.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[3])
+    for name in ('history','usb','output'):
+        history_closure.add_argument('--'+name,type=Path,required=True)
+    for name in ('legacy-history','legacy-usb'):
+        history_closure.add_argument('--'+name,type=Path)
     builds = sub.add_parser('p3-builds')
     builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock','compare-sealed'])
     builds.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
@@ -269,6 +275,12 @@ def main(argv=None) -> int:
         result=compare_v3(args.legacy,args.candidate,args.output)
         print(json.dumps({k:result[k] for k in ('status','rows','mapping_statuses','complete_equivalence')},ensure_ascii=False))
         return int(result['status']=='BLOCKED')
+    if args.command=='p4-history-closure':
+        from .p4_history_closure import build_closure
+        result=build_closure(args.repo,args.history,args.usb,args.output,
+            legacy_history=args.legacy_history,legacy_usb=args.legacy_usb)
+        print(json.dumps(result,ensure_ascii=False))
+        return int(result.get('status')=='BLOCKED')
     if args.command in {'p4-history-reference','p4-usb-reference'}:
         from .p4_history_reference import run_history_reference,run_usb_reference
         if args.command=='p4-history-reference':
