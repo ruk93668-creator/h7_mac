@@ -562,9 +562,15 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=600000) -> 
     proof(compare_config,"tests/configuration.json","CONFIG")
     for generated in prepared["generated_inputs"]:
         proof(Path(generated["path"]),"tests/generated/"+Path(generated["path"]).name,"ASSERTION")
+    from ..comparison_aliases import normalize_manifest
+    comparison_input={"schema_version":1,"files":proof_files,
+        "cases":[{k:r[k] for k in ("suite_id","profile","case_id","optimization","source_binding")} for r in records]}
+    comparison_input,alias_ledger=normalize_manifest(runner.root,comparison_input)
+    ledger_path=folder/"comparison_alias_ledger.json"
+    ledger_path.write_bytes(canonical_bytes(alias_ledger)+b"\n")
     manifest=folder/"comparison_inputs.json"
-    manifest.write_bytes(canonical_bytes({"schema_version":1,"files":proof_files,
-        "cases":[{k:r[k] for k in ("suite_id","profile","case_id","optimization","source_binding")} for r in records]})+b"\n")
+    manifest.write_bytes(canonical_bytes(comparison_input)+b"\n")
+    result["comparison_alias_ledger"]={"artifact_ref":ledger_path.relative_to(runner.root).as_posix(),"sha256":raw_sha256(ledger_path)}
     result["comparison_binding"]={"root":str(runner.root),"manifest":{"artifact_ref":manifest.relative_to(runner.root).as_posix(),"sha256":raw_sha256(manifest)}}
     (folder/"case_results.json").write_bytes(canonical_bytes(result)+b"\n")
     return result
