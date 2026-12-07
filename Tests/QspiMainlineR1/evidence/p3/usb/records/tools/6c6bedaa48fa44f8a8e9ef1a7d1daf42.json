@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "6c6bedaa48fa44f8a8e9ef1a7d1daf42",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "usb-descriptor/historical/main/O0",
+  "input_set_id": "0f109a5a59b9f01dfff6029733b2529d67823d0556aba2dd1a550f14d1338c4a",
+  "attempt_id": "9a7c62cbbf7891e27583b35a0e44a1d20d7f83bb6279d86489b5fdb725913d23",
+  "process_id": "57e9d03f20a54a07bc7f0cb1e5097d71",
+  "complete": false,
+  "coverage": "KNOWN_INPUTS_ONLY",
+  "dependency_files": [
+    {
+      "logical_path": "product/bbec9fbe4aacce28373cb5b2b3b2486e1d034acc3ab4538faa9641a212d5bd10/config.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\historical-O0-main\\config.c",
+      "artifact_ref": "inputs/blobs/bbec9fbe4aacce28373cb5b2b3b2486e1d034acc3ab4538faa9641a212d5bd10",
+      "role": "source",
+      "sha256": "bbec9fbe4aacce28373cb5b2b3b2486e1d034acc3ab4538faa9641a212d5bd10",
+      "bytes": 231
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/bcaf246ef909ab01b0c281570688bb66f1be9ef20bfff9a5ddae14859a44512d/unit_000.o.d",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\attempts\\9a7c62cbbf7891e27583b35a0e44a1d20d7f83bb6279d86489b5fdb725913d23\\unit_000.o.d",
+    "artifact_ref": "inputs/blobs/bcaf246ef909ab01b0c281570688bb66f1be9ef20bfff9a5ddae14859a44512d",
+    "role": "dependency_list",
+    "sha256": "bcaf246ef909ab01b0c281570688bb66f1be9ef20bfff9a5ddae14859a44512d",
+    "bytes": 348
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "record_id": "64d670c3aa98404e85c611708054a78d",
+  "kind": "COMPILE",
+  "cell_id": "usb-descriptor/current-layout/main/O2",
+  "input_set_id": "cd375012213e980728c8ed98d3b1cce1ab6222878371b966831e0d2273dc3cfa",
+  "attempt_id": "0abdacab0d0f57390895dfa52704837473720f7c6be88ee8a4f64bdea5e352c2",
+  "build_record_id": null,
+  "process_id": "11ec2823d26b4335a55f7305a2c9fade",
+  "expected_unit_id": "8bcb017895ff3a70db3f0bc1b07e7137f9cb46daacd3512423dc4ce684f2d97c",
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\bin\\armcc.exe",
+    "--cpu",
+    "Cortex-M7",
+    "--c99",
+    "-DSTM32H747xx",
+    "-DCORE_CM7",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Media\\JPEG",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\IPC",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\Storage",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\USB",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\IPC",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\RTOS",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\Storage",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\Sync",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\Time",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\USB",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Application",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Framework\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\IPC\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Media\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Runtime\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Include",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Middlewares\\ST\\STM32_USB_Device_Library\\Core\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\ApplicationV3\\Core",
+    "-O2",
+    "--depend=C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\attempts\\0abdacab0d0f57390895dfa52704837473720f7c6be88ee8a4f64bdea5e352c2\\unit_002.o.d",
+    "-c",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\USB\\usb_uvc_desc.c",
+    "-o",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\attempts\\0abdacab0d0f57390895dfa52704837473720f7c6be88ee8a4f64bdea5e352c2\\unit_002.o"
+  ],
+  "argv_raw": [
+    "D:\\32\\ARM\\ARMCC\\bin\\armcc.exe",
+    "--cpu",
+    "Cortex-M7",
+    "--c99",
+    "-DSTM32H747xx",
+    "-DCORE_CM7",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Media\\JPEG",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\IPC",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\Storage",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\USB",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\IPC",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\RTOS",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\Storage",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\Sync",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\Time",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\USB",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Application",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Framework\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\IPC\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Media\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Runtime\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Include",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Middlewares\\ST\\STM32_USB_Device_Library\\Core\\Inc",
+    "-I",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\ApplicationV3\\Core",
+    "-O2",
+    "--depend=C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\attempts\\0abdacab0d0f57390895dfa52704837473720f7c6be88ee8a4f64bdea5e352c2\\unit_002.o.d",
+    "-c",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\USB\\usb_uvc_desc.c",
+    "-o",
+    "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\attempts\\0abdacab0d0f57390895dfa52704837473720f7c6be88ee8a4f64bdea5e352c2\\unit_002.o"
+  ],
+  "cwd_raw": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\USB",
+  "response_files": [],
+  "exit_code": 0,
+  "termination_reason": "EXITED",
+  "warning_count": 0,
+  "error_count": 0,
+  "count_evidence_refs": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\processes\\11ec2823d26b4335a55f7305a2c9fade\\stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\processes\\11ec2823d26b4335a55f7305a2c9fade\\stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "diagnostics_artifacts": [
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stdout.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\processes\\11ec2823d26b4335a55f7305a2c9fade\\stdout.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "logical_path": "artifacts/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/stderr.bin",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\processes\\11ec2823d26b4335a55f7305a2c9fade\\stderr.bin",
+      "artifact_ref": "inputs/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "diagnostic_stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "output_artifacts": [
+    {
+      "logical_path": "artifacts/objects/8bcb017895ff3a70db3f0bc1b07e7137f9cb46daacd3512423dc4ce684f2d97c.o",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\attempts\\0abdacab0d0f57390895dfa52704837473720f7c6be88ee8a4f64bdea5e352c2\\unit_002.o",
+      "artifact_ref": "inputs/blobs/839c6c5f750e553cf32cfa688a1ae0ea41a6597870b699a9669ed077fbec24b9",
+      "role": "object",
+      "sha256": "839c6c5f750e553cf32cfa688a1ae0ea41a6597870b699a9669ed077fbec24b9",
+      "bytes": 9272
+    }
+  ],
+  "status": "SUCCEEDED",
+  "validation_status": "VALID",
+  "translation_unit": {
+    "logical_path": "product/35bd71fb7611eb9031dfe79a504a65e687e52f5ff8f33385cdfd8eb496947178/usb_uvc_desc.c",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\USB\\usb_uvc_desc.c",
+    "artifact_ref": "inputs/blobs/35bd71fb7611eb9031dfe79a504a65e687e52f5ff8f33385cdfd8eb496947178",
+    "role": "source",
+    "sha256": "35bd71fb7611eb9031dfe79a504a65e687e52f5ff8f33385cdfd8eb496947178",
+    "bytes": 16653
+  },
+  "compiler_sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+  "compiler": {
+    "logical_tool_id": "armcc",
+    "executable_artifact": {
+      "logical_path": "tools/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963/armcc.exe",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\bin\\armcc.exe",
+      "artifact_ref": "inputs/blobs/52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+      "role": "tool",
+      "sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+      "bytes": 16039376
+    },
+    "sha256": "52fcff95b164ef766b7ba8931b6fc4cc9504018db94d7f10f8b62107df74f963",
+    "version_artifact": {
+      "logical_path": "artifacts/73e2735bc1ba3d48240a48fb12a377ea40ace208ef70f55f4a9ba0cfb17ec0dc/armcc_8b1ec44d02164ff5b4bfb1b2ffc4218d.json",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\tool_versions\\armcc_8b1ec44d02164ff5b4bfb1b2ffc4218d.json",
+      "artifact_ref": "inputs/blobs/73e2735bc1ba3d48240a48fb12a377ea40ace208ef70f55f4a9ba0cfb17ec0dc",
+      "role": "tool_version",
+      "sha256": "73e2735bc1ba3d48240a48fb12a377ea40ace208ef70f55f4a9ba0cfb17ec0dc",
+      "bytes": 445
+    }
+  },
+  "requested_optimization": "O2",
+  "observed_optimization": "-O2",
+  "dependency_manifest_id": "80640078a1524c8bb3cb25e94990374f",
+  "dependency_files": [
+    {
+      "logical_path": "product/35bd71fb7611eb9031dfe79a504a65e687e52f5ff8f33385cdfd8eb496947178/usb_uvc_desc.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\USB\\usb_uvc_desc.c",
+      "artifact_ref": "inputs/blobs/35bd71fb7611eb9031dfe79a504a65e687e52f5ff8f33385cdfd8eb496947178",
+      "role": "dependency",
+      "sha256": "35bd71fb7611eb9031dfe79a504a65e687e52f5ff8f33385cdfd8eb496947178",
+      "bytes": 16653
+    },
+    {
+      "logical_path": "product/6be5f452c3530defbfde48f4ca94e8ead436b21d7d76b4873e06a6ae9c5d2ec3/usb_uvc_desc.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Service\\USB\\usb_uvc_desc.h",
+      "artifact_ref": "inputs/blobs/6be5f452c3530defbfde48f4ca94e8ead436b21d7d76b4873e06a6ae9c5d2ec3",
+      "role": "dependency",
+      "sha256": "6be5f452c3530defbfde48f4ca94e8ead436b21d7d76b4873e06a6ae9c5d2ec3",
+      "bytes": 1361
+    },
+    {
+      "logical_path": "product/137b6e33174a789dab6a29798a32545e14593818756267b81783cb905589a904/usbd_def.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Middlewares\\ST\\STM32_USB_Device_Library\\Core\\Inc\\usbd_def.h",
+      "artifact_ref": "inputs/blobs/137b6e33174a789dab6a29798a32545e14593818756267b81783cb905589a904",
+      "role": "dependency",
+      "sha256": "137b6e33174a789dab6a29798a32545e14593818756267b81783cb905589a904",
+      "bytes": 16309
+    },
+    {
+      "logical_path": "product/2d4bab3c143c99ff8e0bcab9dbf8c4a7659c2556809440087d858e54c597c091/usbd_conf.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\CM7\\Platform\\USB\\usbd_conf.h",
+      "artifact_ref": "inputs/blobs/2d4bab3c143c99ff8e0bcab9dbf8c4a7659c2556809440087d858e54c597c091",
+      "role": "dependency",
+      "sha256": "2d4bab3c143c99ff8e0bcab9dbf8c4a7659c2556809440087d858e54c597c091",
+      "bytes": 706
+    },
+    {
+      "logical_path": "product/9bad4fffca7a09b179e6be9d55204eff634cda7e2cec620a79002f6f4d0e0bcf/stm32h7xx.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include\\stm32h7xx.h",
+      "artifact_ref": "inputs/blobs/9bad4fffca7a09b179e6be9d55204eff634cda7e2cec620a79002f6f4d0e0bcf",
+      "role": "dependency",
+      "sha256": "9bad4fffca7a09b179e6be9d55204eff634cda7e2cec620a79002f6f4d0e0bcf",
+      "bytes": 11835
+    },
+    {
+      "logical_path": "product/07675267559bfc8ef162a932f937488289a45b6f007fa5476c53fbd5b6d4c199/stm32h747xx.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include\\stm32h747xx.h",
+      "artifact_ref": "inputs/blobs/07675267559bfc8ef162a932f937488289a45b6f007fa5476c53fbd5b6d4c199",
+      "role": "dependency",
+      "sha256": "07675267559bfc8ef162a932f937488289a45b6f007fa5476c53fbd5b6d4c199",
+      "bytes": 2390442
+    },
+    {
+      "logical_path": "product/34d91327a5f1b251c54fa6bb532d9f5ec0423bf3b7f2b679c8f7b3df95af0fc8/core_cm7.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Include\\core_cm7.h",
+      "artifact_ref": "inputs/blobs/34d91327a5f1b251c54fa6bb532d9f5ec0423bf3b7f2b679c8f7b3df95af0fc8",
+      "role": "dependency",
+      "sha256": "34d91327a5f1b251c54fa6bb532d9f5ec0423bf3b7f2b679c8f7b3df95af0fc8",
+      "bytes": 149036
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/1b2c47a90e9ae741c8fd4d0f323495327b25ff5d555a6c7afd6749a65ba1bb8e/cmsis_version.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Include\\cmsis_version.h",
+      "artifact_ref": "inputs/blobs/1b2c47a90e9ae741c8fd4d0f323495327b25ff5d555a6c7afd6749a65ba1bb8e",
+      "role": "dependency",
+      "sha256": "1b2c47a90e9ae741c8fd4d0f323495327b25ff5d555a6c7afd6749a65ba1bb8e",
+      "bytes": 1676
+    },
+    {
+      "logical_path": "product/b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8/cmsis_compiler.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Include\\cmsis_compiler.h",
+      "artifact_ref": "inputs/blobs/b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+      "role": "dependency",
+      "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+      "bytes": 9481
+    },
+    {
+      "logical_path": "product/5a80286d68d0b4478895a222da683c8ca561d3bcf6392aaaea225d4a117c843e/cmsis_armcc.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Include\\cmsis_armcc.h",
+      "artifact_ref": "inputs/blobs/5a80286d68d0b4478895a222da683c8ca561d3bcf6392aaaea225d4a117c843e",
+      "role": "dependency",
+      "sha256": "5a80286d68d0b4478895a222da683c8ca561d3bcf6392aaaea225d4a117c843e",
+      "bytes": 28132
+    },
+    {
+      "logical_path": "product/c9ad7cc99ba0481365550ae997c63cde9732d067d9ec0de28b0d6ac39280656d/mpu_armv7.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Include\\mpu_armv7.h",
+      "artifact_ref": "inputs/blobs/c9ad7cc99ba0481365550ae997c63cde9732d067d9ec0de28b0d6ac39280656d",
+      "role": "dependency",
+      "sha256": "c9ad7cc99ba0481365550ae997c63cde9732d067d9ec0de28b0d6ac39280656d",
+      "bytes": 11690
+    },
+    {
+      "logical_path": "product/edbd2ae253530241ca82470fde1db4de1b0ba856590d69b17d3342b952c1fcba/system_stm32h7xx.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include\\system_stm32h7xx.h",
+      "artifact_ref": "inputs/blobs/edbd2ae253530241ca82470fde1db4de1b0ba856590d69b17d3342b952c1fcba",
+      "role": "dependency",
+      "sha256": "edbd2ae253530241ca82470fde1db4de1b0ba856590d69b17d3342b952c1fcba",
+      "bytes": 2275
+    },
+    {
+      "logical_path": "product/8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782/string.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\string.h",
+      "artifact_ref": "inputs/blobs/8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782",
+      "role": "dependency",
+      "sha256": "8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782",
+      "bytes": 25116
+    },
+    {
+      "logical_path": "product/5357844a21a2001e6adb18d26631b286261a3a2af8d67e0654c49dd7c6f11af2/video_config_types.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Media\\Inc\\video_config_types.h",
+      "artifact_ref": "inputs/blobs/5357844a21a2001e6adb18d26631b286261a3a2af8d67e0654c49dd7c6f11af2",
+      "role": "dependency",
+      "sha256": "5357844a21a2001e6adb18d26631b286261a3a2af8d67e0654c49dd7c6f11af2",
+      "bytes": 745
+    },
+    {
+      "logical_path": "product/4afaae14b8a2137cbe29dabc8f7220885bad11ad4349c6ad73ac70768e16cf05/camera_config.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Media\\Inc\\camera_config.h",
+      "artifact_ref": "inputs/blobs/4afaae14b8a2137cbe29dabc8f7220885bad11ad4349c6ad73ac70768e16cf05",
+      "role": "dependency",
+      "sha256": "4afaae14b8a2137cbe29dabc8f7220885bad11ad4349c6ad73ac70768e16cf05",
+      "bytes": 3063
+    },
+    {
+      "logical_path": "product/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa/stdbool.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdbool.h",
+      "artifact_ref": "inputs/blobs/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "role": "dependency",
+      "sha256": "a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "bytes": 668
+    },
+    {
+      "logical_path": "product/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee/stddef.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stddef.h",
+      "artifact_ref": "inputs/blobs/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "role": "dependency",
+      "sha256": "f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "bytes": 3642
+    },
+    {
+      "logical_path": "product/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b/sys_result.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\U2\\p3u-2f9fcbd636434e3f\\inputs\\shared-main\\Common\\Inc\\sys_result.h",
+      "artifact_ref": "inputs/blobs/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "role": "dependency",
+      "sha256": "c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "bytes": 1139
+    }
+  ]
+}
