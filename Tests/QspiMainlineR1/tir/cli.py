@@ -98,6 +98,14 @@ def main(argv=None) -> int:
     pc.add_argument('--dependencies', type=Path, action='append', default=[])
     pc.add_argument('--h2-evidence-root', type=Path)
     pc.add_argument('--mock-optimization', choices=['O0', 'O2'], default='O0')
+    product = sub.add_parser('p3-product')
+    product.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+    product.add_argument('--output', type=Path, required=True)
+    product.add_argument('--profile', choices=['product','raw','media_lease','dispatcher','storage_fs'], action='append')
+    product.add_argument('--optimization', choices=['O0','O2'], action='append')
+    product.add_argument('--dependencies', type=Path, action='append', default=[])
+    product.add_argument('--product-revision', default='3f02925785c0dfda3fadbd155b01abcf46fd0e32')
+    product.add_argument('--variant', choices=['candidate','main'], default='candidate')
     audit_parser = sub.add_parser('audit')
     audit_parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     audit_parser.add_argument('--output', type=Path, required=True)
@@ -142,6 +150,16 @@ def main(argv=None) -> int:
         root, result = run_pc(args.repo, args.output, args.kind, args.dependencies,
                               h2_evidence_root=args.h2_evidence_root, mock_optimization=args.mock_optimization)
         print(json.dumps({'run': str(root), **{k:v for k,v in result.items() if k != 'results'}}, ensure_ascii=False))
+        return int(result['status'] != 'PASS')
+    if args.command == 'p3-product':
+        from .p3_product_run import run_product
+        root, result = run_product(args.repo, args.output,
+            args.profile or ['product','raw','media_lease','dispatcher','storage_fs'],
+            args.optimization or ['O0','O2'], args.dependencies,
+            product_revision=args.product_revision, variant=args.variant)
+        rows = [{k:(len(v) if k == 'cases' and isinstance(v,list) else v)
+                 for k,v in row.items() if k not in {'results','comparison_binding'}} for row in result['rows']]
+        print(json.dumps({'run':str(root), **{k:v for k,v in result.items() if k != 'rows'}, 'rows':rows}, ensure_ascii=False))
         return int(result['status'] != 'PASS')
     if args.command in {'p2-core', 'p2-hal', 'p2-diagnostics'}:
         from .p2_run import run_core
