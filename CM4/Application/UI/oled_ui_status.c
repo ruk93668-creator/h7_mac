@@ -266,7 +266,8 @@ static void OledUi_SystemTask(const OledUiSystemStatus_t *system,
     char name[17];
 
     OledUi_SystemValue(status->lines[0],
-        system->total > system->count ? "TRUNCATED " : "TASKS ", true, system->total);
+        system->total > system->count ? "TRUNCATED " :
+        ((system->flags & OLED_UI_SYSTEM_REGISTERED_ONLY) != 0U ? "REGISTERED " : "TASKS "), true, system->total);
     if (system->count == 0U)
         return;
     if (cursor != NULL)
@@ -295,7 +296,8 @@ static void OledUi_SystemTask(const OledUiSystemStatus_t *system,
     {
         OledUi_StatusAppend(status->lines[2], task->state < sizeof(names) / sizeof(names[0]) ?
             names[task->state] : "STATE N/A");
-        OledUi_SystemValue(status->lines[2], " P", true, task->priority);
+        OledUi_SystemValue(status->lines[2], task->priority == OLED_UI_TASK_VALUE_UNKNOWN ? " P " : " P",
+            task->priority != OLED_UI_TASK_VALUE_UNKNOWN, task->priority);
         OledUi_SystemValue(status->lines[2], " CPU ", (task->flags & OLED_UI_TASK_CPU) != 0U &&
             task->cpu_permille <= 1000U, task->cpu_permille / 10U);
         if ((task->flags & OLED_UI_TASK_CPU) != 0U && task->cpu_permille <= 1000U)
