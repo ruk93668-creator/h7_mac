@@ -139,6 +139,9 @@ def main(argv=None) -> int:
     reference.add_argument('--group', choices=['bsp','v3'], required=True)
     reference.add_argument('--optimization', choices=['O0','O2'], required=True)
     reference.add_argument('--dependencies', type=Path, action='append', default=[])
+    bridge=sub.add_parser('p4-p2-bridge')
+    for name in ('legacy-o0','legacy-o2','core','hal','diagnostics','output'):
+        bridge.add_argument('--'+name,type=Path,required=True)
     builds = sub.add_parser('p3-builds')
     builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock','compare-sealed'])
     builds.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
@@ -156,6 +159,10 @@ def main(argv=None) -> int:
     record_audit = sub.add_parser('audit-records')
     record_audit.add_argument('run', type=Path)
     record_audit.add_argument('--output', type=Path, required=True)
+    config_audit=sub.add_parser('audit-config')
+    config_audit.add_argument('run',type=Path)
+    config_audit.add_argument('--kind',choices=['native','keil'],required=True)
+    config_audit.add_argument('--output',type=Path,required=True)
     export = sub.add_parser('export-review')
     export.add_argument('run', type=Path)
     export.add_argument('--output', type=Path, required=True)
@@ -181,6 +188,13 @@ def main(argv=None) -> int:
         result = audit_records(args.run, args.output)
         print(json.dumps(result, ensure_ascii=False))
         return int(result['status'] != 'PASS')
+    if args.command=='audit-config':
+        from .native_config_audit import audit_native_configuration,audit_keil_configuration
+        verify(args.run)
+        result=(audit_native_configuration if args.kind=='native' else audit_keil_configuration)(args.run,args.output)
+        print(json.dumps({'status':result['status'],'scope':result['scope'],'units':len(result.get('units',[])),
+                          'output':str(args.output)},ensure_ascii=False))
+        return int(result['status'] not in {'PASS','NOT_VERIFIED'})
     if args.command == 'keil':
         from .keil_run import run_keil
         root, result = run_keil(args.repo, args.revision, args.target, args.mode, args.output)
@@ -225,6 +239,11 @@ def main(argv=None) -> int:
                                      args.optimization,args.dependencies)
         print(json.dumps({'run':str(root), **{k:v for k,v in result.items() if k != 'actual_compile_commands'}}, ensure_ascii=False))
         return int(result['status'] == 'BLOCKED')
+    if args.command=='p4-p2-bridge':
+        from .p4_bridge import compare_p2
+        result=compare_p2(args.legacy_o0,args.legacy_o2,args.core,args.hal,args.diagnostics,args.output)
+        print(json.dumps({k:result[k] for k in ('status','scope','selected_semantics_status','observed_rows','all_observed_equal')},ensure_ascii=False))
+        return int(result['status']=='NEEDS_FIX')
     if args.command == 'p3-builds':
         from .p3_builds import run_matrix, run_coex_build, run_coex_mock, run_formal_build, compare_sealed
         if args.action == 'matrix':
