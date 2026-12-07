@@ -43,6 +43,10 @@ bool OledUi_StatusBuild(OledUiPageId_t page, const IpcApplicationView_t *view,
 #define OLED_UI_SYSTEM_UPTIME 8U
 //有效位，内存分配失败计数可用
 #define OLED_UI_SYSTEM_ALLOC_FAILURES 16U
+//只包含既有登记业务任务，不代表含Idle的全部RTOS任务。
+#define OLED_UI_SYSTEM_REGISTERED_ONLY 32U
+//没有实际优先级或状态时使用明确未知值，合法旧输入不变。
+#define OLED_UI_TASK_VALUE_UNKNOWN UINT8_MAX
 //有效位，任务栈容量与水位可用
 #define OLED_UI_TASK_STACK 1U
 //有效位，任务运行占比可用
