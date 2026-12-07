@@ -1,5 +1,6 @@
 """透明旧入口的临时 include 超集取证；不改命令、返回值或原源码。"""
 import hashlib
+import ctypes
 import json
 import os
 from pathlib import Path
@@ -7,7 +8,16 @@ import sys
 import time
 import uuid
 
-import legacy_import_observer
+def parse_argv(value):
+    if isinstance(value,(list,tuple)):return list(map(str,value))
+    if not isinstance(value,str) or os.name!="nt":raise ValueError("unsupported subprocess audit argv representation")
+    shell=ctypes.WinDLL("shell32",use_last_error=True);kernel=ctypes.WinDLL("kernel32",use_last_error=True)
+    shell.CommandLineToArgvW.argtypes=[ctypes.c_wchar_p,ctypes.POINTER(ctypes.c_int)];shell.CommandLineToArgvW.restype=ctypes.POINTER(ctypes.c_wchar_p)
+    kernel.LocalFree.argtypes=[ctypes.c_void_p];kernel.LocalFree.restype=ctypes.c_void_p
+    count=ctypes.c_int();arguments=shell.CommandLineToArgvW(value,ctypes.byref(count))
+    if not arguments:raise ctypes.WinError(ctypes.get_last_error())
+    try:return [arguments[i] for i in range(count.value)]
+    finally:kernel.LocalFree(arguments)
 
 
 def observe(event,args):
@@ -15,8 +25,9 @@ def observe(event,args):
     row=dict(pid=os.getpid(),monotonic_ns=time.monotonic_ns(),coverage="EXPLICIT_EXTERNAL_INCLUDE_SUPERSET_NOT_ACTUAL_DEPENDENCIES",inputs=[],errors=[])
     try:
         _,argv,cwd,_=args
-        if not isinstance(argv,(list,tuple)) or not argv or Path(argv[0]).name.lower()!="armcc.exe":return
-        argv=list(map(str,argv));row["argv"]=argv
+        argv=parse_argv(argv)
+        if not argv or Path(argv[0]).name.lower()!="armcc.exe":return
+        row["argv"]=argv
         roots=[Path(p).resolve() for p in json.loads(os.environ["TIR_LEGACY_CONTROL_ROOTS"])]
         base=Path(cwd or os.getcwd());output=Path(os.environ["TIR_LEGACY_HEADER_AUDIT"]);blobs=output/"blobs";blobs.mkdir(exist_ok=True)
         candidates=[]
@@ -41,4 +52,6 @@ def observe(event,args):
     except BaseException:pass
 
 
-sys.addaudithook(observe)
+if __name__=="sitecustomize":
+    import legacy_import_observer
+    sys.addaudithook(observe)
