@@ -24,7 +24,9 @@ def execution_fingerprint(root, matrix):
         if record.get('kind') == 'COMPILE':
             compiles.append({'record_id': record['record_id'], 'raw_record_sha256': raw_sha256(path),
                 'translation_unit': record['translation_unit'], 'argv_raw': record['argv_raw'],
-                'compiler_sha256': record['compiler_sha256'], 'effective_config_digest': record['effective_config_digest']})
+                'compiler_sha256': record['compiler_sha256'], 'expected_unit_id': record['expected_unit_id'],
+                'dependency_manifest_id': record['dependency_manifest_id'],
+                'dependency_files_digest': structural_digest('tir.alias-compile-dependencies', record['dependency_files'])})
     for key in sorted(matrix):
         for case in matrix[key]['cases']:
             refs = [ref for ref in case['raw_artifact_refs'] if ref['kind'] == 'CASE_RESULT']
