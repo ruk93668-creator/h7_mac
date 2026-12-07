@@ -114,7 +114,7 @@ def _helpers(original: Path,output: Path,profile: str) -> dict:
             "symbol_parameterization":parameterization,"probes":list(snippets),"scope":"Original native emulator/return assertions; no original compiler or top-level Runner execution"}
 
 
-def prepare(repo: Path | str,workspace: Path | str,profile: str,optimization: str,*,product_snapshot=None) -> dict:
+def prepare(repo: Path | str,workspace: Path | str,profile: str,optimization: str,*,product_snapshot=None,runtime=None) -> dict:
     repo,workspace=Path(repo).resolve(),Path(workspace).resolve();discovered=discover(repo,profile,optimization);spec=PROFILES[profile]
     workspace.mkdir(parents=True,exist_ok=False)
     product=product_input(repo,workspace,product_snapshot)
@@ -146,13 +146,13 @@ def prepare(repo: Path | str,workspace: Path | str,profile: str,optimization: st
         for prefix,root in [("product",product.root),("tests/work",source_root)]:
             if path.is_absolute() and path.is_relative_to(root):return prefix+"/"+path.relative_to(root).as_posix()
         return str(value)
-    configuration={"profile":profile,"optimization":optimization,"product_snapshot":product.input_set_id,"fixture_snapshot":original.input_set_id,
+    configuration={"profile":profile,"optimization":optimization,"runtime_id":runtime['runtime_id'] if runtime else None,"product_snapshot":product.input_set_id,"fixture_snapshot":original.input_set_id,
         "sources":[{"logical_path":logical(p),"sha256":raw_sha256(p)} for p in sources],"logical_flags":[logical(f) for f in flags],
         "adapted_sources":adapted,"relocation":relocation,"helper":{"sha256":helper["sha256"],"assert_ast_sha256":helper["assert_ast_sha256"],"symbol_parameterization":helper["symbol_parameterization"]},
         "entry":spec["entry"],"cases":discovered["cases"],"scatter_sha256":hashlib.sha256(SCATTER_TEXT.encode()).hexdigest(),"runner_sources":_runner_bindings()}
     result={**discovered,"input_set_id":structural_digest("tir.qspi-hal-input",configuration),"configuration":configuration,
         "product_snapshot":product.to_dict(),"fixture_snapshot":original.to_dict(),"fixture_workspace":str(source_root),"sources":[str(p) for p in sources],
-        "flags":flags,"helper":helper,"scatter_text":SCATTER_TEXT,"entry":spec["entry"]}
+        "flags":flags,"helper":helper,"scatter_text":SCATTER_TEXT,"entry":spec["entry"],"runtime":runtime}
     (workspace/"prepared.json").write_bytes(canonical_bytes(result)+b"\n")
     verify_snapshot(product);verify_snapshot(original)
     return result
@@ -202,6 +202,10 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=300000) -> 
     from ..planner import bind_build_plan
     from ..model import CaseResult,validate_record
     from ..evidence import RecordStore,freeze_build_spec
+    from ..runtime_inputs import verify_runtime,worker_environment,comparison_files
+    runtime=prepared.get('runtime')
+    if not runtime:raise IntegrityError('runtime package bytes must be frozen before HAL Prepare')
+    verify_runtime(runtime)
     configuration=prepared["configuration"];profile=prepared["profile"]
     if _runner_bindings()!=configuration["runner_sources"]:raise IntegrityError("real-HAL Runner changed after prepare")
     cell=f"qspi-hal/{profile}/candidate/{prepared['optimization']}"
@@ -253,13 +257,14 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=300000) -> 
         output=folder/"observations.json"
         process=Budget().spawn([sys.executable,"-m","tir.adapters.qspi_hal","--axf",str(folder/"real_hal.axf"),"--request",str(request),"--output",str(output),"--optimization",prepared["optimization"]],copied,
             attempt_id=attempt["attempt_id"],role="EMULATE",timeout_ms=deadline_ms,
-            environment={"PYTHONPATH":os.pathsep.join([str(copied),*[str(Path(p).resolve()) for p in dependencies]]),"PYTHONIOENCODING":"utf-8"})
+            environment={**worker_environment(runtime),"PYTHONPATH":os.pathsep.join([str(copied),runtime['pythonpath']]),"PYTHONIOENCODING":"utf-8"})
         if output.exists():observations=strict_loads(output.read_bytes())
     verify_snapshot(prepared["product_snapshot"]);verify_snapshot(prepared["fixture_snapshot"])
     if _runner_bindings()!=configuration["runner_sources"]:raise IntegrityError("real-HAL Runner changed during transaction")
     if raw_sha256(prepared["helper"]["path"])!=prepared["helper"]["sha256"]:raise IntegrityError("real-HAL helper changed during transaction")
     for source in configuration["adapted_sources"]:
         if raw_sha256(Path(prepared["fixture_workspace"])/source["path"])!=source["sha256"]:raise IntegrityError("real-HAL fixture changed during transaction")
+    verify_runtime(runtime)
     closure=runner.attempts.finish(attempt["attempt_id"])
     rows=observations["cases"] if observations else [{**c,"status":"NOT_RUN","reason":"compile/link/worker precondition failed"} for c in prepared["cases"]]
     if observations and ([r["native_id"] for r in rows]!=[c["native_id"] for c in prepared["cases"]] or observations["profile"]!=profile or observations["optimization"]!=prepared["optimization"]):
@@ -312,7 +317,7 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=300000) -> 
     result={"schema_version":1,"profile":profile,"optimization":prepared["optimization"],"cases":results,"attempt_id":attempt["attempt_id"],
         "coverage_relation":prepared["coverage_relation"],"build_attempt_state":closure["state"],
         "status":"PASS" if closure["state"]=="SUCCEEDED" and all(r["status"]=="PASS" for r in results) else "NEEDS_FIX","hardware":"NOT_RUN"}
-    proof_files=[];used=set()
+    proof_files=comparison_files(runtime);used={r['path'] for r in proof_files}
     def proof(path,logical,role):
         bound=tools._bind(path,"comparison_input");reference=bound["artifact_ref"]
         if reference in used:
@@ -335,7 +340,7 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=300000) -> 
         path=Path(library.get("physical_path",library.get("path","")))
         if path.is_file():proof(path,"tools/libraries/"+library["sha256"]+"/"+path.name,"TOOL")
     config=folder/"comparison_configuration.json"
-    config.write_bytes(canonical_bytes({k:configuration[k] for k in ("profile","optimization","logical_flags","entry","scatter_sha256")})+b"\n")
+    config.write_bytes(canonical_bytes({k:configuration[k] for k in ("profile","optimization","logical_flags","entry","scatter_sha256","runtime_id")})+b"\n")
     proof(config,"tests/configuration.json","CONFIG")
     manifest=folder/"comparison_inputs.json"
     manifest.write_bytes(canonical_bytes({"schema_version":1,"files":proof_files,
@@ -352,7 +357,10 @@ def main(argv=None):
     args=parser.parse_args(argv);request=strict_loads(args.request.read_bytes())
     if request["optimization"]!=args.optimization:raise IntegrityError("real-HAL optimization metadata mismatch")
     if raw_sha256(request["helper"]["path"])!=request["helper"]["sha256"]:raise IntegrityError("real-HAL worker helper changed")
-    result=emulate(args.axf,request)
+    from ..runtime_inputs import worker_attest
+    before=worker_attest();result=emulate(args.axf,request)
+    result['runtime_attestation_before']=before
+    result['runtime_attestation_after']=worker_attest()
     with args.output.open("xb") as stream:stream.write(canonical_bytes(result)+b"\n")
     return 0 if result["status"]=="PASS" else 1
 

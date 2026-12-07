@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -81,13 +82,24 @@ def discover(repo: Path | str, profile: str, *, profile_spec=None, fixture_names
         cases.append(dict(case_id=expected, original_test_id=f"{profile}/{expected}", display_name=original["name"]))
     bindings = []
     indexed = {(r["revision"],r["path"]):r for r in inventory["sources"]}
-    for name in (*fixture_names, spec.legacy_entry):
+    for name in dict.fromkeys((*fixture_names, spec.legacy_entry)):
         path = FIXTURE_ROOT+name
         blob = _git(repo,"show",FIXTURE_REVISION+":"+path)
         digest = hashlib.sha256(blob).hexdigest()
         if indexed[(FIXTURE_REVISION,path)]["sha256"] != digest:
             raise IntegrityError("fixture/script differs from approved source inventory")
         bindings.append(dict(path=path, revision=FIXTURE_REVISION, sha256=digest, bytes=len(blob)))
+    from ..model import CaseSpec,validate_record
+    source=_git(repo,'show',FIXTURE_REVISION+':'+FIXTURE_ROOT+spec.fixture).decode('utf-8-sig')
+    entry=re.search(r'(?m)^int\s+'+re.escape(spec.arm_entry)+r'\s*\(',source)
+    if entry is None:raise IntegrityError('native dispatch entry source line is not verifiable')
+    for case in cases:
+        case_spec=CaseSpec(suite_id='QSPI-'+profile.upper(),case_id=case['original_test_id'],
+            display_name=case['display_name'],test_revision=FIXTURE_REVISION,test_path=FIXTURE_ROOT+spec.fixture,
+            source_line=source[:entry.start()].count('\n')+1,profile='core',
+            assertion_sources=[dict(source_path=b['path'],revision=b['revision'],sha256=b['sha256']) for b in bindings],
+            required_capabilities=['ARMCC5','UNICORN_SYNTHETIC_MMIO'],expected_terminal_marker='RETURN_0x01000000_R0_ZERO')
+        validate_record('case_spec',case_spec.to_dict());case['case_spec']=case_spec.to_dict()
     return dict(profile=profile, cases=cases, original_source_bindings=bindings,
                 inventory_sha256=hashlib.sha256(data).hexdigest(), source=FIXTURE_ROOT+spec.fixture,
                 legacy_entry=FIXTURE_ROOT+spec.legacy_entry, legacy_entry_executed=False)
@@ -106,13 +118,14 @@ def product_input(repo, workspace, shared=None):
     return materialize(repo, PRODUCTION_REVISION, workspace / "product", paths=PRODUCT_PATHS)
 
 
-def prepare(repo: Path | str, workspace: Path | str, profile: str, optimization: str, *, profile_spec=None, fixture_names=None, product_snapshot=None) -> dict:
+def prepare(repo: Path | str, workspace: Path | str, profile: str, optimization: str, *, profile_spec=None, fixture_names=None, product_snapshot=None, runtime=None) -> dict:
     """只物化 Git 字节和声明的 include 重定位；不编译、不执行。"""
     if optimization not in {"O0","O2"}:
         raise IntegrityError("optimization must be explicit O0 or O2")
     repo, workspace = Path(repo).resolve(), Path(workspace).resolve()
     workspace.mkdir(parents=True,exist_ok=False)
-    spec=profile_spec or PROFILES[profile];fixture_names=tuple(fixture_names or FIXTURES)
+    spec=profile_spec or PROFILES[profile]
+    fixture_names=tuple(dict.fromkeys([*(fixture_names or FIXTURES),'run_tests.py',spec.legacy_entry]))
     discovered=discover(repo,profile,profile_spec=spec,fixture_names=fixture_names)
     product=product_input(repo,workspace,product_snapshot)
     original=materialize(repo,FIXTURE_REVISION,workspace/"legacy_original",
@@ -157,6 +170,7 @@ def prepare(repo: Path | str, workspace: Path | str, profile: str, optimization:
     flags.extend("-D"+definition for definition in spec.defines)
     logical_flags.extend("-D"+definition for definition in spec.defines)
     configuration=dict(profile=profile,optimization=optimization,logical_flags=logical_flags,
+                       runtime_id=runtime['runtime_id'] if runtime else None,
                        product_snapshot=product.input_set_id,fixture_snapshot=original.input_set_id,
                        adapted_sources=bindings,relocation=relocation,cases=discovered["cases"],
                        runner_sources=_runner_bindings(),
@@ -169,6 +183,7 @@ def prepare(repo: Path | str, workspace: Path | str, profile: str, optimization:
                 product_snapshot=product.to_dict(),fixture_snapshot=original.to_dict(),
                 fixture_workspace=str(work),source_path=str(work/spec.fixture),flags=flags,
                 entry=spec.arm_entry,instruction_limit=spec.instruction_limit,scatter_text=SCATTER_TEXT)
+    result['runtime']=runtime
     if profile_spec is not None:
         from dataclasses import asdict
         result["profile_spec"]=asdict(spec)
@@ -186,6 +201,10 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
     from ..model import CaseResult,validate_record
     from ..planner import bind_build_plan
     from ..evidence import freeze_build_spec
+    from ..runtime_inputs import verify_runtime, worker_environment, comparison_files
+    runtime=prepared.get('runtime')
+    if not runtime:raise IntegrityError('runtime package bytes must be frozen before Prepare')
+    verify_runtime(runtime)
     spec=Profile(**prepared["profile_spec"]) if "profile_spec" in prepared else PROFILES[prepared["profile"]]
     if _runner_bindings()!=prepared["configuration"]["runner_sources"]:
         raise IntegrityError("new Runner input changed after Prepare")
@@ -242,7 +261,7 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
             process=runner.processes.spawn([sys.executable,"-m",prepared.get("worker_module","tir.adapters.qspi_mock"),"--axf",str(folder/"fixture.axf"),
                  "--request",str(request),"--output",str(output),"--optimization",prepared["optimization"]],copied,
                  attempt_id=attempt["attempt_id"],role="EMULATE",timeout_ms=remaining,
-                 environment={"PYTHONPATH":os.pathsep.join([str(copied),*[str(Path(d).resolve()) for d in dependencies]]),"PYTHONIOENCODING":"utf-8"})
+                 environment={**worker_environment(runtime),"PYTHONPATH":os.pathsep.join([str(copied),runtime['pythonpath']]),"PYTHONIOENCODING":"utf-8"})
             if output.is_file():observations=json.loads(output.read_bytes())
     # 原始输入与新执行器在结束时再次核对；失败不追认新摘要。
     for extra in prepared.get("additional_generated_inputs",[]):
@@ -252,6 +271,7 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
     work=Path(prepared["fixture_workspace"])
     for binding in prepared["configuration"]["adapted_sources"]:
         if raw_sha256(work/binding["path"].removeprefix(FIXTURE_ROOT))!=binding["sha256"]:raise IntegrityError("adapted fixture changed during run")
+    verify_runtime(runtime)
     closure=runner.attempts.finish(attempt["attempt_id"])
     rows=[];store=RecordStore(runner.root)
     raw_refs=[]
@@ -264,6 +284,7 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
     if required is None:
         required={"q11":["behavior_test.c"],"q12":["read_test.c","behavior_test.c"],"q13":["write_test.c","behavior_test.c"],
                   "q14":["recovery_test.c","write_test.c","behavior_test.c"],"r2":["recovery_test.c","write_test.c","behavior_test.c"]}[prepared["profile"]]
+    required=list(dict.fromkeys([*required,'run_tests.py',spec.legacy_entry]))
     original_root=Path(prepared["fixture_snapshot"]["root"])
     for name in required:
         bound=tools._bind(original_root/FIXTURE_ROOT/name,"assertion_source")
@@ -291,20 +312,53 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
              compile_record_ids=(compiled["record_id"],),link_record_ids=(linked["record_id"],) if linked else (),
              process_ids=(process["process_id"],) if process else ())
         validate_record("result",core.to_dict())
+        import copy
+        case_spec=copy.deepcopy(case['case_spec'])
+        for assertion in case_spec['assertion_sources']:
+            path=original_root/assertion['source_path']
+            if raw_sha256(path)!=assertion['sha256']:raise IntegrityError('original assertion source changed')
+            b=tools._bind(path,'assertion_source');assertion.update(artifact_ref=b['artifact_ref'],bytes=b['bytes'])
+        validate_record('case_spec',case_spec)
         record=dict(**core.to_dict(),record_type="CaseResult",record_id=structural_digest("tir.qspi-case",dict(attempt_id=attempt["attempt_id"],case_id=case["case_id"])),
                     suite_id="QSPI-"+prepared["profile"].upper(),profile="core",optimization=prepared["optimization"],
                     attempt_id=attempt["attempt_id"],input_set_id=prepared["input_set_id"],native_case_id=case["case_id"],display_name=case["display_name"],
                     source_binding=source_binding,terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,
-                    observations={k:v for k,v in observed.items() if k!="elapsed_ns"} if observed else None,
+                    case_spec=case_spec,observations={k:v for k,v in observed.items() if k not in {'elapsed_ns','case_spec'}} if observed else None,
                     original_observation=observed,source_revision=FIXTURE_REVISION,source_path=prepared["source"],hardware="NOT_RUN")
         path=store.put(record)
         record["raw_artifact_refs"]=[*record["raw_artifact_refs"],dict(artifact_ref=path,sha256=raw_sha256(runner.root/path),kind="CASE_RESULT")]
         record["evidence_root"]=str(runner.root)
         rows.append(record)
-    return dict(profile=prepared["profile"],optimization=prepared["optimization"],cell_id=cell_id,attempt_id=attempt["attempt_id"],
+    result=dict(profile=prepared["profile"],optimization=prepared["optimization"],cell_id=cell_id,attempt_id=attempt["attempt_id"],
                 status="PASS" if closure["state"]=="SUCCEEDED" and all(r["status"]=="PASS" for r in rows) else "NEEDS_FIX",
                 cases=len(rows),passed=sum(r["status"]=="PASS" for r in rows),assertions=sum(r["assertion_count"] or 0 for r in rows),
                 build_attempt_state=closure["state"],results=rows,hardware="NOT_RUN")
+    files=comparison_files(runtime);used={r['path'] for r in files}
+    def proof(path,logical,role):
+        bound=tools._bind(Path(path),'comparison_input');ref=bound['artifact_ref']
+        if ref in used:
+            alias=folder/'comparison_aliases'/f'{len(files):04d}.bin';alias.parent.mkdir(exist_ok=True)
+            with alias.open('xb') as stream:stream.write(Path(path).read_bytes())
+            ref=alias.relative_to(runner.root).as_posix()
+            if raw_sha256(alias)!=bound['sha256']:raise IntegrityError('comparison alias changed')
+        used.add(ref)
+        files.append(dict(path=ref,logical_path=logical,role=role,bytes=bound['bytes'],sha256=bound['sha256']))
+    for name in required:proof(original_root/FIXTURE_ROOT/name,'tests/original/'+name,'TEST' if name==spec.fixture else 'ASSERTION')
+    for row in prepared['configuration']['adapted_sources']:
+        proof(work/row['path'].removeprefix(FIXTURE_ROOT),'adapters/working_fixture/'+row['path'].removeprefix(FIXTURE_ROOT),'ADAPTER')
+    source_root=Path(__file__).resolve().parents[2]
+    for row in prepared['configuration']['runner_sources']:proof(source_root/row['path'],'adapters/'+row['path'],'ADAPTER')
+    for name,path in tools.tools.items():proof(path,'tools/'+name+'.exe','TOOL')
+    for lib in linked.get('resolved_libraries',[]) if linked else []:
+        path=Path(lib.get('physical_path',lib.get('path','')))
+        if path.is_file():proof(path,'tools/libraries/'+lib['sha256']+'/'+path.name,'TOOL')
+    cfg=folder/'comparison_configuration.json'
+    cfg.write_bytes(canonical_bytes({k:prepared['configuration'][k] for k in ('profile','optimization','logical_flags','entry','instruction_limit','scatter_sha256','runtime_id')})+b'\n')
+    proof(cfg,'tests/configuration.json','CONFIG')
+    manifest=folder/'comparison_inputs.json'
+    manifest.write_bytes(canonical_bytes(dict(schema_version=1,files=files,cases=[{k:r[k] for k in ('suite_id','profile','case_id','optimization','source_binding')} for r in rows]))+b'\n')
+    result['comparison_binding']=dict(root=str(runner.root),manifest=dict(artifact_ref=manifest.relative_to(runner.root).as_posix(),sha256=raw_sha256(manifest)))
+    return result
 
 
 def emulate(axf: Path, request: dict, *, profile_spec=None, export_dir=None) -> dict:
@@ -368,7 +422,10 @@ def worker(argv=None) -> int:
     args=parser.parse_args(argv)
     request=json.loads(args.request.read_bytes())
     if request["optimization"]!=args.optimization:raise IntegrityError("worker optimization metadata mismatch")
-    result=emulate(args.axf,request)
+    from ..runtime_inputs import worker_attest
+    before=worker_attest();result=emulate(args.axf,request)
+    result['runtime_attestation_before']=before
+    result['runtime_attestation_after']=worker_attest()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with args.output.open("xb") as stream:stream.write(canonical_bytes(result)+b"\n")
     return int(result["status"]!="PASS")

@@ -152,7 +152,12 @@ def worker_attest(reference=None):
     interpreter=Path(sys.executable).resolve()
     executable=next(r for r in manifest["files"] if r["kind"]=="PYTHON_EXECUTABLE")
     if str(interpreter)!=manifest["python_executable_original"] or raw_sha256(interpreter)!=executable["sha256"]:raise IntegrityError("worker interpreter is not the declared executable")
-    modules=[];libraries=[]
+    modules=[];libraries=[];python_libraries=[]
+    declared_dlls={str(Path(r["original_path"]).resolve()):r for r in manifest["files"] if r["kind"]=="PYTHON_RUNTIME"}
+    for path in _python_dlls():
+        row=declared_dlls.get(str(path))
+        if row is None or raw_sha256(path)!=row["sha256"]:raise IntegrityError("worker loaded an undeclared Python DLL")
+        python_libraries.append(dict(file=str(path),logical_path=row["logical_path"],sha256=row["sha256"]))
     for package in manifest["packages"]:
         name=package["import_name"];base=resolve_inside(root,package["copied_root"]);module=importlib.import_module(name)
         version=str(getattr(module,"__version__",""))
@@ -172,7 +177,7 @@ def worker_attest(reference=None):
             if not path.is_relative_to(base) or str(path) not in rows or raw_sha256(path)!=rows[str(path)]["sha256"]:raise IntegrityError("Unicorn DLL loaded outside declared package")
             libraries.append(dict(file=str(path),logical_path=rows[str(path)]["logical_path"],sha256=rows[str(path)]["sha256"]))
     verify_runtime(reference,check_original=False)
-    return dict(status="PASS",runtime_id=manifest["runtime_id"],python_executable=str(interpreter),python_sha256=executable["sha256"],modules=modules,libraries=libraries)
+    return dict(status="PASS",runtime_id=manifest["runtime_id"],python_executable=str(interpreter),python_sha256=executable["sha256"],python_libraries=python_libraries,modules=modules,libraries=libraries)
 
 
 def comparison_files(reference):
