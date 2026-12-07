@@ -275,7 +275,7 @@ def build_component(runner,prepared,component,*,dependencies=(),deadline_ms=3000
         value=index.get(case["case_id"]);status=value["status"] if value else "NOT_RUN" if process is None else "ERROR"
         if value and (process["termination_reason"]!="EXITED" or not process["tree_reaped"] or process["exit_code"]!=(0 if observations["status"]=="PASS" else 1)):status="INVALID"
         native_id=str(case.get("original_test_id",case["case_id"]))
-        core=CaseResult(cell_id=cell_id,case_id=native_id,lifecycle="NOT_RUN" if status=="NOT_RUN" else "COMPLETED" if value else "UNKNOWN",status=status,cause_stage=stage or "ASSERTIONS",assertion_count=value.get("assertion_count") if value else None,assertion_count_kind=value.get("assertion_count_kind","NOT_RECORDED") if value else "NOT_RECORDED",first_failure=None if status=="PASS" else dict(error=value.get("error") if value else None,failure=value.get("failure") if value else None,blocking_stage=stage),exit_observation=dict(process_exit_code=process["exit_code"] if process else None),terminal_marker_seen=status=="PASS",raw_artifact_refs=tuple(refs),compile_record_ids=tuple(r["record_id"] for r in compiled),link_record_ids=(linked["record_id"],) if linked else (),process_ids=(process["process_id"],) if process else ())
+        core=CaseResult(cell_id=cell_id,case_id=native_id,lifecycle="NOT_RUN" if status=="NOT_RUN" else "INCOMPLETE" if status=="TIMEOUT" else "COMPLETED" if value else "UNKNOWN",status=status,cause_stage=stage or ("INSTRUCTION_BUDGET" if status=="TIMEOUT" else "ASSERTIONS"),assertion_count=value.get("assertion_count") if value else None,assertion_count_kind=value.get("assertion_count_kind","NOT_RECORDED") if value else "NOT_RECORDED",first_failure=None if status=="PASS" else dict(error=value.get("error") if value else None,failure=value.get("failure") if value else None,blocking_stage=stage,execution_termination=value.get("execution_termination") if value else None),exit_observation=dict(process_exit_code=process["exit_code"] if process else None),terminal_marker_seen=status=="PASS",raw_artifact_refs=tuple(refs),compile_record_ids=tuple(r["record_id"] for r in compiled),link_record_ids=(linked["record_id"],) if linked else (),process_ids=(process["process_id"],) if process else ())
         validate_record("result",core.to_dict())
         record=dict(**core.to_dict(),record_type="CaseResult",record_id=structural_digest("tir.history-case",dict(attempt_id=attempt["attempt_id"],case_id=native_id)),suite_id="HISTORY-"+component.upper(),profile="original",optimization=prepared["optimization"],variant=prepared["variant"],attempt_id=attempt["attempt_id"],input_set_id=prepared["input_set_id"],native_case_id=case["case_id"],display_name=case["display_name"],source_revision=BASE,source_binding=source_binding,terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,observations=value,blocked_by=blocked_by,hardware="NOT_RUN")
         path=store.put(record);record["raw_artifact_refs"]=[*record["raw_artifact_refs"],dict(artifact_ref=path,sha256=raw_sha256(runner.root/path),kind="CASE_RESULT")];record["evidence_root"]=str(runner.root);rows.append(record)
@@ -320,9 +320,13 @@ def fifo_worker(image):
         error=None
         try:u.emu_start(syms['HistoryRun']|1,0x01000000,count=100000000)
         except Exception as exc:error=str(exc)
-        passed=not error and not failure and u.reg_read(UC_ARM_REG_PC)==0x01000000
-        cases.append(dict(case_id=case+1,status='PASS' if passed else 'ERROR' if error else 'FAIL',original_pass_predicate=passed,
-                          failure=failure,error=error,assertion_count=None,assertion_count_kind='NOT_RECORDED',terminal_marker_seen=u.reg_read(UC_ARM_REG_PC)==0x01000000))
+        pc=u.reg_read(UC_ARM_REG_PC);marker=pc==0x01000000
+        passed=not error and not failure and marker
+        exhausted=not error and not failure and not marker
+        cases.append(dict(case_id=case+1,status='PASS' if passed else 'ERROR' if error else 'TIMEOUT' if exhausted else 'FAIL',original_pass_predicate=passed,legacy_status='PASS' if passed else 'FAIL',
+                          failure=failure,error=error,assertion_count=None,assertion_count_kind='NOT_RECORDED',terminal_marker_seen=marker,
+                          execution_termination='INSTRUCTION_BUDGET_EXHAUSTED' if exhausted else 'EXCEPTION' if error else 'ASSERTION_HOOK' if failure else 'RETURN_MARKER',
+                          pc=pc,instruction_limit=100000000,instruction_budget_exhausted=exhausted))
     return dict(cases=cases,status='PASS' if all(r['status']=='PASS' for r in cases) else 'NEEDS_FIX',hardware='NOT_RUN')
 
 
