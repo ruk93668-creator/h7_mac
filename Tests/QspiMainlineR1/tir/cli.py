@@ -171,6 +171,12 @@ def main(argv=None) -> int:
     product_compare=sub.add_parser('p3-product-compare')
     for name in ('main','candidate','output'):
         product_compare.add_argument('--'+name,type=Path,required=True)
+    firmware=sub.add_parser('p3-coex-firmware')
+    for name in ('coex-root','cm4-root','output'):
+        firmware.add_argument('--'+name,type=Path,required=True)
+    coex_bridge=sub.add_parser('p4-coex-pc-bridge')
+    for name in ('old-coex','new-coex','old-pc-o0','old-pc-o2','new-h1','new-h2','output'):
+        coex_bridge.add_argument('--'+name,type=Path,required=True)
     builds = sub.add_parser('p3-builds')
     builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock','compare-sealed'])
     builds.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
@@ -299,6 +305,17 @@ def main(argv=None) -> int:
         result=compare_product(args.main,args.candidate,args.output)
         print(json.dumps({k:v for k,v in result.items() if k not in {'cells','comparisons'}},ensure_ascii=False))
         return int(result.get('status')=='BLOCKED')
+    if args.command=='p3-coex-firmware':
+        from .coex_firmware import prepare
+        root,result=prepare(args.coex_root,args.cm4_root,args.output)
+        print(json.dumps({'run':str(root),'status':result['status'],'hardware':'NOT_RUN'},ensure_ascii=False))
+        return 0
+    if args.command=='p4-coex-pc-bridge':
+        from .coex_pc_bridge import bridge
+        root,result=bridge(args.old_coex,args.new_coex,[args.old_pc_o0,args.old_pc_o2],args.new_h1,args.new_h2,args.output)
+        print(json.dumps({'run':str(root),'status':result['status'],'executed_pairs_matching':result['executed_pairs_matching'],
+            'not_run_pairs_preserved':result['not_run_pairs_preserved']},ensure_ascii=False))
+        return int(result['status']=='MISMATCH')
     if args.command in {'p4-history-reference','p4-usb-reference'}:
         from .p4_history_reference import run_history_reference,run_usb_reference
         if args.command=='p4-history-reference':

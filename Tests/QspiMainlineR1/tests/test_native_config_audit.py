@@ -76,5 +76,34 @@ class NativeConfigurationClosureTests(unittest.TestCase):
         values=self.fixture("mock");values[3]["cell_id"]=values[4]["cell_id"]="unknown/adapter"
         self.assertEqual(self.audit(values)["status"],"NOT_VERIFIED")
 
+    def test_cfg_07_unique_actual_source_filters_unrelated_bindings_without_changing_uid(self):
+        values=self.fixture('v3');spec,prepared,unit,record,process=values
+        configuration=spec['configuration'];binding=configuration['sources'][0]
+        configuration['sources'].insert(0,{'path':'CM7/unrelated.c','sha256':'c'*64})
+        prepared['sources'].insert(0,'C:/f/product/CM7/unrelated.c')
+        identity=structural_digest('tir.v3-unit',{'cell_id':record['cell_id'],'source':binding,'configuration':configuration})
+        unit['unit_id']=record['expected_unit_id']=identity
+        result=self.audit(values)
+        self.assertEqual(result['status'],'PASS')
+        self.assertEqual(result['recomputed_unit_id'],identity)
+
+    def test_cfg_08_source_cannot_borrow_another_units_full_uid(self):
+        values=self.fixture('v3');spec,prepared,unit,record,process=values
+        configuration=spec['configuration'];binding=configuration['sources'][0]
+        configuration['sources'].append({'path':'CM7/other.c','sha256':'c'*64})
+        prepared['sources'].append('C:/f/product/CM7/other.c')
+        identity=structural_digest('tir.v3-unit',{'cell_id':record['cell_id'],'source':binding,'configuration':configuration})
+        unit['unit_id']=record['expected_unit_id']=identity
+        argv=record['argv'].copy();argv[-3]='C:/f/product/CM7/other.c'
+        record['argv']=record['argv_raw']=process['argv']=argv
+        record['translation_unit']['physical_path']=argv[-3]
+        self.assertEqual(self.audit(values)['status'],'NEEDS_FIX')
+
+    def test_cfg_09_ambiguous_actual_source_binding_is_rejected(self):
+        values=self.fixture('hal');configuration=values[0]['configuration']
+        configuration['sources'].append(copy.deepcopy(configuration['sources'][0]))
+        values[1]['sources'].append(values[1]['sources'][0])
+        self.assertEqual(self.audit(values)['status'],'NEEDS_FIX')
+
 
 if __name__=="__main__":unittest.main()

@@ -12,6 +12,14 @@ from .hashes import IntegrityError,canonical_bytes,raw_sha256,resolve_inside,str
 def _path(value):return ntpath.normcase(ntpath.normpath(str(value).replace("/","\\")))
 
 
+def _unique_source(configuration,prepared,actual):
+    bindings,physical=configuration['sources'],prepared['sources']
+    if len(bindings)!=len(physical):raise IntegrityError('declared logical/physical source lists differ in length')
+    candidates=[(binding,path) for binding,path in zip(bindings,physical) if _path(path)==_path(actual)]
+    if len(candidates)!=1:raise IntegrityError('actual compile source does not have one unique frozen source binding')
+    return candidates
+
+
 def _logical(value,roots):
     text=str(value)
     if not ntpath.isabs(text):return text
@@ -71,14 +79,14 @@ def audit_unit(spec,prepared,unit,record,process,*,prepared_file):
         elif cell.startswith("qspi-hal/"):
             domain="tir.qspi-hal-compile-config";expected=configuration["logical_flags"]
             payload={"flags":observed,"optimization":optimization};expected_physical=prepared["flags"]
-            for binding,physical in zip(configuration["sources"],prepared["sources"]):
+            for binding,physical in _unique_source(configuration,prepared,argv[-3]):
                 candidate=structural_digest("tir.qspi-hal-unit",{"cell_id":cell,"source":binding,"config":configuration})
                 if candidate==unit["unit_id"]:
                     expected_unit=candidate
                     if _path(physical)!=_path(argv[-3]):raise IntegrityError("HAL unit mapping points at another source")
         elif cell.startswith("v3/"):
             domain="tir.v3-compile-config"
-            for binding,physical in zip(configuration["sources"],prepared["sources"]):
+            for binding,physical in _unique_source(configuration,prepared,argv[-3]):
                 candidate=structural_digest("tir.v3-unit",{"cell_id":cell,"source":binding,"configuration":configuration})
                 if candidate==unit["unit_id"]:
                     expected_unit=candidate
@@ -152,7 +160,7 @@ def audit_native_configuration(root,output=None):
             if relative.startswith("inputs/") and relative.rsplit("/",1)[-1] in {"prepared.json","diagnostic_prepared.json","runtime_prepared.json"}:
                 value=load(relative)
                 if value.get("input_set_id"):prepared.setdefault(value["input_set_id"],[]).append((relative,value))
-        rows=[];keil=[]
+        rows=[];keil=[];checked_specs={}
         for relative in entries:
             if not relative.startswith("records/tools/") or not relative.endswith(".json"):continue
             record=load(relative)
@@ -162,8 +170,12 @@ def audit_native_configuration(root,output=None):
                     "reason":"Keil XML inheritance is not independently interpreted by this explicit native-flag audit"});continue
             try:
                 attempt=attempts[record["attempt_id"]];reference=attempt["build_spec_ref"];envelope=load(reference)
-                if envelope.get("domain")!="tir.build-spec" or structural_digest("tir.build-spec",envelope["value"])!=attempt["build_spec_digest"]:
-                    raise IntegrityError("frozen BuildSpec digest/domain differs")
+                if reference not in checked_specs:
+                    if envelope.get("domain")!="tir.build-spec" or structural_digest("tir.build-spec",envelope["value"])!=attempt["build_spec_digest"]:
+                        raise IntegrityError("frozen BuildSpec digest/domain differs")
+                    checked_specs[reference]=attempt['build_spec_digest']
+                elif checked_specs[reference]!=attempt['build_spec_digest']:
+                    raise IntegrityError('one frozen BuildSpec is claimed by conflicting attempt digests')
                 spec=envelope["value"];unit=next(unit for unit in spec["expected_units"] if unit["unit_id"]==record["expected_unit_id"])
                 options=prepared.get(record["input_set_id"],[])
                 if len(options)!=1:raise IntegrityError("prepared.json identity is absent or ambiguous")
