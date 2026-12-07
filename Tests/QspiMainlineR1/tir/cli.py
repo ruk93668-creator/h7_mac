@@ -106,6 +106,18 @@ def main(argv=None) -> int:
     product.add_argument('--dependencies', type=Path, action='append', default=[])
     product.add_argument('--product-revision', default='3f02925785c0dfda3fadbd155b01abcf46fd0e32')
     product.add_argument('--variant', choices=['candidate','main'], default='candidate')
+    for name in ('p3-history', 'p3-usb'):
+        migration = sub.add_parser(name)
+        migration.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+        migration.add_argument('--output', type=Path, required=True)
+        migration.add_argument('--optimization', choices=['O0','O2'], action='append')
+        migration.add_argument('--dependencies', type=Path, action='append', default=[])
+        migration.add_argument('--variant', choices=['main','candidate'], action='append')
+        if name == 'p3-history':
+            migration.add_argument('--component', choices=['fifo','sdram','dcmi'], action='append')
+        else:
+            migration.add_argument('--profile', choices=['historical','current-layout'], action='append')
+            migration.add_argument('--component', choices=['descriptor','core'], action='append')
     audit_parser = sub.add_parser('audit')
     audit_parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     audit_parser.add_argument('--output', type=Path, required=True)
@@ -160,6 +172,19 @@ def main(argv=None) -> int:
         rows = [{k:(len(v) if k == 'cases' and isinstance(v,list) else v)
                  for k,v in row.items() if k not in {'results','comparison_binding'}} for row in result['rows']]
         print(json.dumps({'run':str(root), **{k:v for k,v in result.items() if k != 'rows'}, 'rows':rows}, ensure_ascii=False))
+        return int(result['status'] != 'PASS')
+    if args.command in {'p3-history', 'p3-usb'}:
+        from .p3_run import run_history, run_usb
+        options = dict(variants=args.variant or ['main','candidate'])
+        if args.command == 'p3-history':
+            root, result = run_history(args.repo, args.output, args.component or ['fifo','sdram','dcmi'],
+                args.optimization or ['O0','O2'], args.dependencies, **options)
+        else:
+            root, result = run_usb(args.repo, args.output, args.profile or ['historical','current-layout'],
+                args.optimization or ['O0','O2'], args.dependencies,
+                components=args.component or ['descriptor','core'], **options)
+        print(json.dumps({'run':str(root), 'status':result['status'], 'scope':result.get('scope'),
+                          'summary_artifact':str(root/'results'), 'hardware':'NOT_RUN'}, ensure_ascii=False))
         return int(result['status'] != 'PASS')
     if args.command in {'p2-core', 'p2-hal', 'p2-diagnostics'}:
         from .p2_run import run_core
