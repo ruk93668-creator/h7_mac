@@ -94,8 +94,8 @@ def run_reference(repo: Path, reference: Path, output: Path, group: str,
             'process_exit_code':process.get('exit_code'), 'capture_complete':capture_ok,
             'original_sources_unchanged':bool(unchanged), 'tool_processes':len(tools),
             'actual_compile_commands':actual_optimization, 'build_attempt_state':final_attempt['state'],
-            'trace_artifact':str((trace/'process_trace.json').relative_to(runner.root)),
-            'legacy_output':str(control.relative_to(runner.root)), 'hardware':'NOT_RUN'}
+            'trace_artifact':(trace/'process_trace.json').relative_to(runner.root).as_posix(),
+            'legacy_output':control.relative_to(runner.root).as_posix(), 'hardware':'NOT_RUN'}
         write_new(runner.root/'results/reference.json', result)
     finally:
         runner.close()

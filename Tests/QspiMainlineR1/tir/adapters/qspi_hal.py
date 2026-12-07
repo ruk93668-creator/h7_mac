@@ -47,7 +47,7 @@ def discover(repo: Path | str,profile: str,optimization: str) -> dict:
         if match is None:raise IntegrityError("original HAL native probe entry cannot be located")
         case=CaseSpec(suite_id="QSPI-REAL-HAL",case_id=spec["script"]+"::"+probe,display_name=probe,test_revision=FIXTURE_REVISION,
             test_path=FIXTURE_ROOT+source,source_line=text[:match.start()].count("\n")+1,profile=profile,
-            assertion_sources=[{"path":b["path"],"revision":b["revision"],"sha256":b["sha256"]} for b in bindings],
+            assertion_sources=[{"source_path":b["path"],"revision":b["revision"],"sha256":b["sha256"]} for b in bindings],
             required_capabilities=["ARMCC5","UNICORN_SYNTHETIC_MMIO","REAL_ST_HAL"],expected_terminal_marker="RETURN_0x01000000_R0_ZERO")
         validate_record("case_spec",case.to_dict())
         cases.append({"native_id":probe,"original_test_id":case.case_id,"display_name":probe,"case_spec":case.to_dict()})
@@ -281,7 +281,7 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=300000) -> 
         spec=copy.deepcopy(case["case_spec"])
         bound_sources=[]
         for original in spec["assertion_sources"]:
-            source_path=original["path"]
+            source_path=original["source_path"]
             source=Path(prepared["fixture_snapshot"]["root"])/source_path
             if raw_sha256(source)!=original["sha256"]:
                 raise IntegrityError("original HAL assertion source changed before publication")
