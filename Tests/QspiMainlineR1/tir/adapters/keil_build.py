@@ -146,16 +146,35 @@ class KeilRebuildAdapter:
         rawlog=log.read_bytes() if log.exists() else b''
         summary=re.findall(rb'(\d+) Error\(s\), (\d+) Warning\(s\)',rawlog)
         all_rows=sorted(trace['processes'],key=lambda row:row.get('started_monotonic_ns',0))
-        process_ids={r['pid']:uuid.uuid5(uuid.NAMESPACE_URL,process['process_id']+'/'+str(r['pid'])).hex for r in all_rows}
+        process_ids={r['capture_id']:uuid.uuid5(uuid.NAMESPACE_URL,process['process_id']+'/'+str(r['capture_id'])).hex for r in all_rows}
+        tool_record_ids={r['capture_id']:uuid.uuid4().hex for r in all_rows}
+        rows_by_pid={r['capture_id']:r for r in all_rows}
+        compilation_owners={}
+        for row in all_rows:
+            if Path(row.get('executable_path','')).name.lower()!='armcc.exe':continue
+            sources=[_path(row['cwd'],x) for x in row.get('effective_argv',[])[1:] if not x.startswith('-') and x.lower().endswith(('.c','.cpp'))]
+            unit=next((by_source.get(os.path.normcase(str(s))) for s in sources if os.path.normcase(str(s)) in by_source),None)
+            if unit and unit['kind']=='COMPILE':compilation_owners[row['capture_id']]=unit
+        helper_owners={}
+        for row in all_rows:
+            if row['capture_id'] in compilation_owners:continue
+            tool=Path(row.get('executable_path','')).name.lower()
+            if tool not in ('armasm.exe','armlink.exe'):continue
+            parent=row.get('parent_capture_id');visited=set()
+            while parent in rows_by_pid and parent not in visited:
+                if parent in compilation_owners:
+                    helper_owners[row['capture_id']]=parent;break
+                visited.add(parent);parent=rows_by_pid[parent].get('parent_capture_id')
         # Host events were captured before execution; materialize their exact observations.
         for row in all_rows:
             if not row.get('argv'):continue
             tool=Path(row.get('executable_path',row['argv'][0])).name.lower()
             identity='--vsn' in row.get('effective_argv',[])
             role='TOOL_IDENTITY' if identity else {'armcc.exe':'COMPILE','armasm.exe':'ASSEMBLE','armlink.exe':'LINK','fromelf.exe':'FROMELF'}.get(tool,'HOST_AUXILIARY')
+            if row['capture_id'] in helper_owners:role='COMPILER_INTERNAL'
             streams=row.get('raw_stream_artifacts',{})
             if set(streams)!={'stdout','stderr'}:issues.append('raw stream observation incomplete: '+str(row['pid']));continue
-            observed=dict(schema_version=1,process_id=process_ids[row['pid']],parent_process_id=process_ids.get(row.get('parent_pid'),process['process_id']),
+            observed=dict(schema_version=1,process_id=process_ids[row['capture_id']],parent_process_id=process_ids.get(row.get('parent_capture_id'),process['process_id']),
                 run_id=attempt['run_id'],cell_id=self.context['cell_id'],input_set_id=self.context['input_set_id'],attempt_id=self.context['attempt_id'],
                 role=role,argv=row['argv'],cwd=row['cwd'],pid=row['pid'],host_parent_pid=row.get('parent_pid'),
                 allowed_environment=row.get('identity_environment',{}),environment_capture_scope='ACTUAL_REMOTE_TIR_IDENTITY_ALLOWLIST; other inherited values bound by observer ProcessRecord',
@@ -173,16 +192,66 @@ class KeilRebuildAdapter:
             self.manager.attempts.attach_process(self.context['attempt_id'],observed['process_id'])
             _write(self.root/'processes'/observed['process_id']/'record.json',observed)
             self.manager.log.append('process_finished',observed)
+        internal_records={}
+        def preserved(observation,role,owner,pid,index):
+            saved=Path(observation.get('snapshot_path',''))
+            if not saved.is_file() or raw_hash(saved)!=observation['sha256']:
+                issues.append('compiler internal temporary bytes not preserved before deletion: '+observation['path']);return None
+            bound=binder._bind(saved,role)
+            bound['logical_path']=f'artifacts/compiler-internal/{compilation_owners[owner]["unit_id"]}/{pid}/{role}/{index}'
+            bound['observed_path']=observation['path']
+            return bound
+        # 编译器内部汇编及部分链接属于所属 C 单元，不重复计入工程汇编单元或最终链接。
+        for row in all_rows:
+            owner=helper_owners.get(row['capture_id'])
+            if owner is None:continue
+            argv=row.get('effective_argv',[]);cwd=Path(row['cwd'])
+            snapshots={os.path.normcase(str(Path(x['path']).resolve())):x for x in row.get('prelaunch_inputs',[])}
+            ordered=[];skip=set()
+            for i,flag in enumerate(argv[:-1]):
+                if flag in ('-o','--output','--list'):skip.add(i+1)
+            for i,token in enumerate(argv[1:],1):
+                if i in skip or token.startswith('-'):continue
+                observation=snapshots.get(os.path.normcase(str(_path(cwd,token))))
+                if observation is None:continue
+                bound=preserved(observation,'input',owner,row['capture_id'],len(ordered))
+                if bound is not None:
+                    predecessor=next((previous for previous in reversed(internal_records.get(owner,[]))
+                        if any(os.path.normcase(item['observed_path'])==os.path.normcase(bound['observed_path'])
+                               and item['sha256']==bound['sha256'] for item in previous['output_artifacts'])),None)
+                    if predecessor:
+                        bound['producer_record_id']=predecessor['record_id'];bound['provenance']='PRIOR_COMPILER_INTERNAL_OUTPUT'
+                    else:
+                        bound['generated_by_compile_process_id']=process_ids[owner];bound['provenance']='OBSERVED_GENERATED_INPUT_DURING_PARENT_COMPILATION'
+                    ordered.append(bound)
+            outputs=[preserved(x,'output',owner,row['capture_id'],i) for i,x in enumerate(row.get('completed_outputs',[]))]
+            outputs=[x for x in outputs if x is not None]
+            if not ordered or (row.get('exit_code')==0 and not outputs):issues.append('compiler internal input/output closure incomplete: '+str(row['pid']))
+            for output_item in outputs:
+                output_item['producer_process_id']=process_ids[row['capture_id']]
+            helper=dict(schema_version=1,record_id=tool_record_ids[row['capture_id']],kind='COMPILER_INTERNAL',
+                cell_id=self.context['cell_id'],input_set_id=self.context['input_set_id'],attempt_id=self.context['attempt_id'],
+                process_id=process_ids[row['capture_id']],parent_compile_record_id=tool_record_ids[owner],
+                parent_compile_process_id=process_ids[owner],owner_expected_unit_id=compilation_owners[owner]['unit_id'],
+                operation='PARTIAL_LINK' if '--partial' in argv else 'GENERATED_ASSEMBLY',
+                argv=row['argv'],effective_argv=argv,cwd_raw=row['cwd'],executable=binder._bind(row['executable_path'],'tool'),
+                ordered_inputs=ordered,output_artifacts=outputs,
+                diagnostics_artifacts=[binder._bind(x['path'],'diagnostic_stream') for x in row.get('raw_stream_artifacts',{}).values()],
+                exit_code=row['exit_code'],termination_reason='EXITED' if row['exit_code'] is not None else 'UNKNOWN',
+                status='SUCCEEDED' if row['exit_code']==0 else 'ERROR',validation_status='VALID' if ordered and outputs else 'INVALID',
+                planning_scope='COMPILER_INTERNAL_PROCESS; not an additional ExpectedUnit or final ExpectedLink')
+            binder._publish(helper);internal_records.setdefault(owner,[]).append(helper)
         # Child process arguments and exits were observed at OS debug stop points, never guessed from this summary.
         for row in all_rows:
             if not row.get('argv'):issues.append('process argv unavailable');continue
             executable=Path(row.get('executable_path',row['argv'][0]));tool=executable.name.lower()
             if tool not in ('armcc.exe','armasm.exe','armlink.exe','fromelf.exe'):continue
             if '--vsn' in row.get('effective_argv',[]):continue
+            if row['capture_id'] in helper_owners:continue
             argv=row['effective_argv'];cwd=Path(row['cwd'])
-            record=dict(schema_version=1,record_id=uuid.uuid4().hex,cell_id=self.context['cell_id'],input_set_id=self.context['input_set_id'],
+            record=dict(schema_version=1,record_id=tool_record_ids[row['capture_id']],cell_id=self.context['cell_id'],input_set_id=self.context['input_set_id'],
                 attempt_id=self.context['attempt_id'],build_record_id=build_id,
-                process_id=process_ids[row['pid']],capture_parent_process_id=process['process_id'],
+                process_id=process_ids[row['capture_id']],capture_parent_process_id=process['process_id'],
                 pid=row['pid'],parent_pid=row['parent_pid'],argv=row['argv'],argv_raw=row['argv'],effective_argv=argv,cwd_raw=row['cwd'],
                 response_files=[binder._bind(f['path'],'response_file') for f in row['response_files']],
                 executable=binder._bind(executable,'tool'),exit_code=row['exit_code'],
@@ -212,7 +281,11 @@ class KeilRebuildAdapter:
                 opts=[x for x in argv if re.fullmatch(r'-O[0-3]',x)]
                 record['observed_optimization']=opts[0] if kind=='COMPILE' and len(opts)==1 else ('NOT_APPLICABLE' if kind=='ASSEMBLE' else None)
                 if kind=='COMPILE' and len(opts)!=1:issues.append('compiler optimization not explicit')
-                if kind=='COMPILE':record['compiler_sha256']=row['executable_sha256'];record['compiler']=identity
+                if kind=='COMPILE':
+                    record['compiler_sha256']=row['executable_sha256'];record['compiler']=identity
+                    owned=internal_records.get(row['capture_id'],[])
+                    record['compiler_internal_record_ids']=[r['record_id'] for r in owned]
+                    record['compiler_internal_process_ids']=[r['process_id'] for r in owned]
                 else:
                     bound=record['translation_unit']
                     record.update(assembler=identity,original_source=bound,assembled_source=bound,preprocessing=None,
@@ -226,6 +299,16 @@ class KeilRebuildAdapter:
                         if candidate.is_file():record['listing_artifact']=binder._bind(candidate,'assembly_listing')
                 if outpath and outpath.is_file():
                     record['output_artifacts']=[binder._object_artifact(outpath,unit['unit_id'])];producers[os.path.normcase(str(outpath))]=record
+                    if kind=='COMPILE' and internal_records.get(row['capture_id']):
+                        completed=next((x for x in row.get('completed_outputs',[]) if os.path.normcase(str(Path(x['path']).resolve()))==os.path.normcase(str(outpath))),None)
+                        if completed is None or completed['sha256']!=record['output_artifacts'][0]['sha256']:
+                            issues.append('parent compiler completed object does not match actual TU output')
+                        else:
+                            record['completed_object_observation']=preserved(completed,'parent-completed-object',row['capture_id'],row['capture_id'],0)
+                        partials=[r for r in internal_records[row['capture_id']] if r['operation']=='PARTIAL_LINK']
+                        final=[x for r in partials for x in r['output_artifacts'] if os.path.normcase(x['observed_path'])==os.path.normcase(str(outpath))]
+                        if partials and (not final or final[-1]['sha256']!=record['output_artifacts'][0]['sha256']):
+                            issues.append('last internal partial link output differs from parent compiler object')
                 elif record['status']=='SUCCEEDED':issues.append('compiler object absent')
                 depname=_arg(argv,'--depend');dep=_path(cwd,depname) if depname else tree/'absent-dependency-list'
                 if dep.is_file():
@@ -235,7 +318,7 @@ class KeilRebuildAdapter:
                 binder._dependency_record(record,Path(unit['source']['physical_path']),dep)
                 (compiled if kind=='COMPILE' else assembled).append(record)
             elif tool=='armlink.exe':
-                record.update(kind='LINK',expected_link_id=p['expected_link_id'],ordered_inputs=[],resolved_libraries=[])
+                record.update(kind='LINK',expected_link_id=p['expected_link_id'],ordered_inputs=[],resolved_libraries=[],map_artifact=None,symbol_report_artifact=None)
                 binder.tools['armlink']=executable;record['linker']=binder._identity('armlink');record['started']=True
                 for token in argv[1:]:
                     if token.lower().endswith(('.o','.obj')):

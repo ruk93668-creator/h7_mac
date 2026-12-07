@@ -224,10 +224,24 @@ def capture(argv: list[str], cwd: Path, destination: Path, timeout_s: int) -> di
             return out
         return expand(arguments), records
 
+    def preserve_file(path):
+        # 在主机调试停点保存临时文件，不能等编译器删除后只保留摘要。
+        path=Path(path);raw=path.read_bytes();digest=hashlib.sha256(raw).hexdigest()
+        saved=destination/'bound_inputs'/digest
+        saved.parent.mkdir(exist_ok=True)
+        if not saved.exists():
+            with saved.open('xb') as stream:
+                stream.write(raw);stream.flush();os.fsync(stream.fileno())
+        elif saved.read_bytes()!=raw:
+            raise ValueError('Immutable host file snapshot differs')
+        return dict(path=str(path),sha256=digest,bytes=len(raw),snapshot_path=str(saved))
+
     def bind_tool_inputs(arguments, work):
         """Capture linker objects before execution and tool outputs at exit."""
         tool = Path(arguments[0]).name.lower()
-        inputs = []; outputs = []
+        inputs = []; outputs = [];output_value_indexes=set()
+        for i,arg in enumerate(arguments[:-1]):
+            if arg in ('-o','--output','--list'):output_value_indexes.add(i+1)
         for i, arg in enumerate(arguments[1:], 1):
             name = None
             if arg in ('-o','--output','--list') and i+1 < len(arguments):
@@ -237,12 +251,13 @@ def capture(argv: list[str], cwd: Path, destination: Path, timeout_s: int) -> di
                 name = arguments[i+1]
             elif arg.startswith('--scatter='):
                 name = arg.split('=',1)[1]
-            elif arg.lower().endswith(('.c','.cpp','.s','.o','.obj','.l','.lib','.sct')):
+            elif i not in output_value_indexes and not arg.startswith('-') and (
+                arg.lower().endswith(('.c','.cpp','.s','.o','.obj','.l','.lib','.sct')) or (Path(work)/arg).is_file()):
                 name = arg
             if name:
                 path = (Path(work)/name).resolve()
                 if path.is_file() and str(path) not in [p['path'] for p in inputs]:
-                    inputs.append(dict(path=str(path),sha256=_sha(path),bytes=path.stat().st_size))
+                    inputs.append(preserve_file(path))
         libraries = {}
         if Path(tool).stem == 'armlink':
             base = Path(arguments[0]).resolve().parent.parent/'lib'
@@ -258,7 +273,7 @@ def capture(argv: list[str], cwd: Path, destination: Path, timeout_s: int) -> di
                                   0x00000001 | 0x08000000, None, str(cwd), ctypes.byref(si), ctypes.byref(pi)):
         raise ctypes.WinError(ctypes.get_last_error())
     kernel.DebugSetProcessKillOnExit(True)
-    handles = {}; rows = {}; errors = []; start = time.monotonic(); timed_out = False
+    handles = {}; rows = {}; active_instances={}; errors = []; start = time.monotonic(); timed_out = False
     trace_file = destination / 'process_trace.json'
     host_journal=destination/'host_events.jsonl';host_journal.touch(exist_ok=False)
     journal_sequence=0;previous_event=None
@@ -298,16 +313,17 @@ def capture(argv: list[str], cwd: Path, destination: Path, timeout_s: int) -> di
                     for initial in (pi.hThread,pi.hProcess):
                         if initial not in (c.hThread,c.hProcess):kernel.CloseHandle(initial)
                 handles[event.pid] = c.hProcess
-                row = dict(pid=event.pid, started_monotonic_ns=time.monotonic_ns(), started_utc=datetime.now(timezone.utc).isoformat(),exit_code=None)
+                instance=len(rows)+1
+                row = dict(pid=event.pid,capture_id=instance,started_monotonic_ns=time.monotonic_ns(), started_utc=datetime.now(timezone.utc).isoformat(),exit_code=None)
                 try:
                     parent, command, work, parameter_location,identity_environment = process_info(c.hProcess)
                     arguments = windows_argv(command)
-                    row.update(parent_pid=parent,command_line=command,argv=arguments,cwd=work)
+                    row.update(parent_pid=parent,parent_capture_id=active_instances.get(parent),command_line=command,argv=arguments,cwd=work)
                     image=ctypes.create_unicode_buffer(32768);size=w.DWORD(len(image))
                     if not kernel.QueryFullProcessImageNameW(c.hProcess,0,image,ctypes.byref(size)):
                         raise ctypes.WinError(ctypes.get_last_error())
                     executable = Path(image.value).resolve()
-                    effective, via = responses(arguments, work, event.pid)
+                    effective, via = responses(arguments, work, str(event.pid)+'-'+str(instance))
                     observed_inputs, outputs, libraries = bind_tool_inputs(effective, work)
                     row.update(parent_pid=parent, command_line=command, argv=arguments, cwd=work,
                                executable_path=str(executable),executable_sha256=_sha(executable), effective_argv=effective, response_files=via)
@@ -318,24 +334,25 @@ def capture(argv: list[str], cwd: Path, destination: Path, timeout_s: int) -> di
                         for key in ('TIR_RUN_ID','TIR_CELL_ID','TIR_INPUT_SET_ID','TIR_ATTEMPT_ID'):
                             if key in os.environ and identity_environment.get(key)!=os.environ[key]:
                                 raise ValueError('Child identity environment differs: '+key)
-                    row['raw_streams']=observe_streams(c.hProcess,*parameter_location,event.pid,allow_absent=not is_tool)
+                    row['raw_streams']=observe_streams(c.hProcess,*parameter_location,str(event.pid)+'-'+str(instance),allow_absent=not is_tool)
                     row['stream_capture']='HOST_PROCESS_PARAMETERS_TEE_BEFORE_FIRST_INSTRUCTION; *.absent.bin means observed absent standard handle, not a captured pipe'
                 except Exception as exc:
                     row['capture_error'] = repr(exc); errors.append(dict(pid=event.pid,stage='CREATE',error=repr(exc)))
-                rows[event.pid] = row
+                rows[instance] = row;active_instances[event.pid]=instance
                 if c.hFile: kernel.CloseHandle(c.hFile)
                 journal('host_process_started',row)
                 publish()
             elif event.code == 5:
-                if event.pid not in rows: errors.append(dict(pid=event.pid,stage='EXIT_WITHOUT_CREATE'))
+                instance=active_instances.pop(event.pid,None)
+                if instance is None: errors.append(dict(pid=event.pid,stage='EXIT_WITHOUT_CREATE'))
                 else:
-                    rows[event.pid].update(exit_code=int(event.data.exit_code), ended_monotonic_ns=time.monotonic_ns())
-                    rows[event.pid]['completed_outputs'] = [dict(path=p,sha256=_sha(Path(p)),bytes=Path(p).stat().st_size)
-                        for p in rows[event.pid].get('expected_output_paths',[]) if Path(p).is_file()]
+                    rows[instance].update(exit_code=int(event.data.exit_code), ended_monotonic_ns=time.monotonic_ns())
+                    rows[instance]['completed_outputs'] = [preserve_file(Path(p))
+                        for p in rows[instance].get('expected_output_paths',[]) if Path(p).is_file()]
                 handle = handles.pop(event.pid, None)
                 # ContinueDebugEvent closes debug process/thread handles on EXIT.
                 # Closing them here races stream threads opening files at reused handles.
-                journal('host_process_finished',rows.get(event.pid,dict(pid=event.pid)))
+                journal('host_process_finished',rows.get(instance,dict(pid=event.pid)))
                 publish()
             elif event.code == 6:
                 if event.data.handle: kernel.CloseHandle(event.data.handle)
@@ -345,7 +362,7 @@ def capture(argv: list[str], cwd: Path, destination: Path, timeout_s: int) -> di
         finally:
             if not kernel.ContinueDebugEvent(event.pid, event.tid, status):
                 errors.append(dict(stage='CONTINUE', winerror=ctypes.get_last_error()))
-        if not handles and pi.dwProcessId in rows: break
+        if not handles and any(r['pid']==pi.dwProcessId for r in rows.values()): break
     for handle in handles.values():
         kernel.TerminateProcess(handle, 125); kernel.CloseHandle(handle)
     for thread in stream_threads:thread.join(timeout=10)

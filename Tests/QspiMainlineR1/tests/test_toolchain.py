@@ -140,6 +140,22 @@ class CaptureTests(unittest.TestCase):
         self.assertTrue(any(r['exit_code']==7 for r in result['processes']))
         self.assertTrue(all(r.get('argv') and r.get('cwd') and r.get('executable_sha256') for r in result['processes']))
 
+    def test_actual_process_instances_have_unique_capture_identity(self):
+        workspace=Path(__file__).resolve().parents[3]
+        dest=workspace/'output/QspiMainlineR1/P1/capture-tests'/uuid.uuid4().hex
+        command=[sys.executable,'-c','import subprocess,sys; [subprocess.run([sys.executable,"-c","raise SystemExit(0)",str(i)]) for i in range(24)]']
+        result=capture(command,workspace,dest,90)
+        self.assertTrue(result['capture_complete'],result)
+        # Windows 可以另建真实 conhost；要求指定的 24 个子进程逐个存在，不能把宿主误计为测试子进程。
+        native=[r for r in result['processes'] if r.get('argv',[])[1:3]==['-c','raise SystemExit(0)']]
+        self.assertEqual(sorted(int(r['argv'][3]) for r in native),list(range(24)))
+        self.assertTrue(all(r['pid']==result['root_pid'] or r in native or Path(r['executable_path']).name.lower()=='conhost.exe' for r in result['processes']))
+        self.assertEqual(len({r['capture_id'] for r in result['processes']}),len(result['processes']))
+        root=next(r for r in result['processes'] if r['pid']==result['root_pid'])
+        self.assertTrue(all(r['parent_capture_id']==root['capture_id'] for r in result['processes'] if r is not root))
+        streams=[p for r in result['processes'] for p in r.get('raw_streams',{}).values()]
+        self.assertEqual(len(streams),len(set(streams)))
+
 
 @unittest.skipUnless(Path('D:/32/UV4/UV4.exe').is_file(),'Keil UV4 required')
 class KeilActualTests(unittest.TestCase):
@@ -165,6 +181,8 @@ class KeilActualTests(unittest.TestCase):
             node=selected.find('.//Cads/VariousControls/'+tag)
             if node is not None:node.text=''
         (tree/'sample.c').write_text('extern int AsmValue(void);\nint Test_Entry(void){return AsmValue();}\n')
+        if self._testMethodName=='test_actual_keil_inline_assembly_rebuild':
+            (tree/'sample.c').write_text('extern int AsmValue(void);\n__asm int EmbeddedValue(void)\n{\n MOVS r0,#3\n BX lr\n}\nint Test_Entry(void){return EmbeddedValue()+AsmValue();}\n')
         (tree/'sample.s').write_text(' AREA |.text|, CODE, READONLY\n THUMB\n EXPORT AsmValue\nAsmValue PROC\n MOVS r0,#7\n BX lr\n ENDP\n END\n')
         (mdk/'test.sct').write_text('LR 0x08000000 0x100000 { ER 0x08000000 { .ANY (+RO) } RW 0x20000000 0x10000 { .ANY (+RW +ZI) } }\n')
         ET.ElementTree(document).write(mdk/'h7_mac.uvprojx',encoding='utf-8',xml_declaration=True)
@@ -196,11 +214,25 @@ class KeilActualTests(unittest.TestCase):
             self.assertEqual(len(result['observed_compile_record_ids']),1)
             self.assertEqual(len(result['assembly_record_refs']),1)
             self.assertEqual(len(result['link_record_ids']),1)
+            if self._testMethodName=='test_actual_keil_inline_assembly_rebuild':
+                records=[json.loads(p.read_text(encoding='utf-8')) for p in (root/'records/tools').glob('*.json')]
+                helpers=[r for r in records if r['kind']=='COMPILER_INTERNAL']
+                self.assertEqual({r['operation'] for r in helpers},{'GENERATED_ASSEMBLY','PARTIAL_LINK'})
+                self.assertTrue(all(r['ordered_inputs'] and r['output_artifacts'] and r['exit_code']==0 for r in helpers))
+                parent=next(r for r in records if r['kind']=='COMPILE')
+                self.assertEqual(set(parent['compiler_internal_record_ids']),{r['record_id'] for r in helpers})
+                self.assertEqual(parent['completed_object_observation']['sha256'],parent['output_artifacts'][0]['sha256'])
+                for helper in helpers:
+                    for artifact in helper['ordered_inputs']+helper['output_artifacts']:
+                        self.assertEqual(raw_hash(root/artifact['artifact_ref']),artifact['sha256'])
             closure=store.finish(attempt['attempt_id'])
             self.assertEqual(closure['state'],'SUCCEEDED',closure)
         sealed=seal(root)
         self.assertEqual(sealed['status'],'PASS',sealed)
         self.assertEqual(verify(root),sealed)
+
+    def test_actual_keil_inline_assembly_rebuild(self):
+        self.test_actual_keil_rebuild()
 
 
 if __name__=='__main__':unittest.main()
