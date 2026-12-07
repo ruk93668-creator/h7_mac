@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "source_candidate": "26e0f84fc891a5f41d90bf1e9844775450c45e92",
+  "baseline": "e9f20cfa14f3e226904d0f1db5c5f9803ebd42aa",
+  "hardware": "NOT_RUN",
+  "persistence": "BLOCKED",
+  "builds": [
+    {
+      "mode": "JPEG",
+      "source_revision": "a188ea8f8c6aed3df8855d6b61f0127518617da7",
+      "subsequent_paths": [
+        "CM4/Application/UI/product_menu.c",
+        "Docs/ProductIntegration/Final_Acceptance.md",
+        "Docs/ProductIntegration/Integration_Test_Report.md"
+      ],
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "expected_units": 147,
+      "realized_units": 147,
+      "run_root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3C\\Bdc62e664364f",
+      "result_sha256": "446fbd1b5c6baa0bd2e529a7457787a9372bb90aa9d7a1c443a8663826af19bc",
+      "keil_record_sha256": "b5ad52db4a0734bc48a5959a0946b3e56b7b51c777e7226466e44438aa8a9afd",
+      "manifest_sha256": "9b25154b6202ec8922fbde3f4cae81d79f34065c277e00949f67449d54fe8119",
+      "resources": {
+        "rom": 236984,
+        "ram": 246156,
+        "zi": 244004,
+        "static_stack": 1336
+      },
+      "baseline_delta": {
+        "rom": 12388,
+        "ram": 10752,
+        "zi": 10240,
+        "static_stack": 16
+      },
+      "declared_startup_stack_bytes": 4096,
+      "resources_note": "Static known call-chain; untraced calls and IRQ overlap are unverified.",
+      "effective_defines": [
+        "CORE_CM7",
+        "USE_HAL_DRIVER",
+        "STM32H747xx",
+        "USE_PWR_LDO_SUPPLY",
+        "ETH_NETWORK_SERVICE",
+        "APP_VIDEO_MJPEG_MODE=1"
+      ],
+      "old_shared": "0x38000000",
+      "product_shared": "0x38000200",
+      "product_shared_bytes": 416,
+      "artifacts": [
+        {
+          "logical_path": "artifacts/836439a8fd0f958e3f7907ade37a616570b75140e3963d551ebcde56d83a6a86/h7_mac_CM7.axf",
+          "role": "axf",
+          "sha256": "836439a8fd0f958e3f7907ade37a616570b75140e3963d551ebcde56d83a6a86",
+          "artifact_ref": "inputs/blobs/836439a8fd0f958e3f7907ade37a616570b75140e3963d551ebcde56d83a6a86"
+        },
+        {
+          "logical_path": "artifacts/f745007af7a01a77b4063af4206109168ef4a8cc022ac4ed60640f3b50bbc6c6/h7_mac_CM7.map",
+          "role": "map",
+          "sha256": "f745007af7a01a77b4063af4206109168ef4a8cc022ac4ed60640f3b50bbc6c6",
+          "artifact_ref": "inputs/blobs/f745007af7a01a77b4063af4206109168ef4a8cc022ac4ed60640f3b50bbc6c6"
+        },
+        {
+          "logical_path": "artifacts/0041f8c2a422b0f8213129523c749d3350532154a2b57f296015a140f3a0f160/rebuild.log",
+          "role": "build_log",
+          "sha256": "0041f8c2a422b0f8213129523c749d3350532154a2b57f296015a140f3a0f160",
+          "artifact_ref": "inputs/blobs/0041f8c2a422b0f8213129523c749d3350532154a2b57f296015a140f3a0f160"
+        }
+      ]
+    },
+    {
+      "mode": "RAW",
+      "source_revision": "a188ea8f8c6aed3df8855d6b61f0127518617da7",
+      "subsequent_paths": [
+        "CM4/Application/UI/product_menu.c",
+        "Docs/ProductIntegration/Final_Acceptance.md",
+        "Docs/ProductIntegration/Integration_Test_Report.md"
+      ],
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "expected_units": 147,
+      "realized_units": 147,
+      "run_root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3C\\Bf7cd5eace3b6",
+      "result_sha256": "7b991768e108886aa06abf7ec8d08dc0f80565408f34772fd870c3c24239fd8d",
+      "keil_record_sha256": "5cdce9512389c8a285f907ad04c08c83a611e8c981d8a40f84e3fece856a3590",
+      "manifest_sha256": "8e09e776ac4a3f50771241e2ce8ed5470033b12817f0d354b04c87e6ee768d51",
+      "resources": {
+        "rom": 236984,
+        "ram": 246156,
+        "zi": 244004,
+        "static_stack": 1336
+      },
+      "baseline_delta": {
+        "rom": 12388,
+        "ram": 10752,
+        "zi": 10240,
+        "static_stack": 16
+      },
+      "declared_startup_stack_bytes": 4096,
+      "resources_note": "Static known call-chain; untraced calls and IRQ overlap are unverified.",
+      "effective_defines": [
+        "CORE_CM7",
+        "USE_HAL_DRIVER",
+        "STM32H747xx",
+        "USE_PWR_LDO_SUPPLY",
+        "ETH_NETWORK_SERVICE",
+        "APP_VIDEO_MJPEG_MODE=0"
+      ],
+      "old_shared": "0x38000000",
+      "product_shared": "0x38000200",
+      "product_shared_bytes": 416,
+      "artifacts": [
+        {
+          "logical_path": "artifacts/eb3605329ff331dd1e579f2fd07e6e8dea6f4916740da3454488bf1db908a8c0/h7_mac_CM7.axf",
+          "role": "axf",
+          "sha256": "eb3605329ff331dd1e579f2fd07e6e8dea6f4916740da3454488bf1db908a8c0",
+          "artifact_ref": "inputs/blobs/eb3605329ff331dd1e579f2fd07e6e8dea6f4916740da3454488bf1db908a8c0"
+        },
+        {
+          "logical_path": "artifacts/d7d4c0eb733aacdafe7fa588d28f4995f03d760f5e0cb0de0e77d1e90db9dacc/h7_mac_CM7.map",
+          "role": "map",
+          "sha256": "d7d4c0eb733aacdafe7fa588d28f4995f03d760f5e0cb0de0e77d1e90db9dacc",
+          "artifact_ref": "inputs/blobs/d7d4c0eb733aacdafe7fa588d28f4995f03d760f5e0cb0de0e77d1e90db9dacc"
+        },
+        {
+          "logical_path": "artifacts/14d1413cbfb84ee86b7b5fa13176afed3c61273fda0c84247420f5b9a7405e59/rebuild.log",
+          "role": "build_log",
+          "sha256": "14d1413cbfb84ee86b7b5fa13176afed3c61273fda0c84247420f5b9a7405e59",
+          "artifact_ref": "inputs/blobs/14d1413cbfb84ee86b7b5fa13176afed3c61273fda0c84247420f5b9a7405e59"
+        }
+      ]
+    },
+    {
+      "mode": "CM4",
+      "source_revision": "26e0f84fc891a5f41d90bf1e9844775450c45e92",
+      "subsequent_paths": [],
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "expected_units": 59,
+      "realized_units": 59,
+      "run_root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3M\\B79999fd6610c",
+      "result_sha256": "cb49f85cb732f423e6815d06c0e0b2f63aac5b5b55a688f275e7f45275aecd42",
+      "keil_record_sha256": "ec4278910a1af3294d8e81158ddac2ea9b62c87739cb968e24b030bf6f6c4888",
+      "manifest_sha256": "5a88c16c1c6654b39b60282d26bb41736cf84196c47cf3d039609af33311e89b",
+      "resources": {
+        "rom": 72184,
+        "ram": 6864,
+        "zi": 5408,
+        "static_stack": 852
+      },
+      "baseline_delta": {
+        "rom": 10084,
+        "ram": 2112,
+        "zi": 1696,
+        "static_stack": 0
+      },
+      "declared_startup_stack_bytes": 1024,
+      "resources_note": "Static known call-chain; untraced calls and IRQ overlap are unverified.",
+      "effective_defines": [
+        "CORE_CM4",
+        "USE_HAL_DRIVER",
+        "STM32H747xx",
+        "USE_PWR_LDO_SUPPLY"
+      ],
+      "old_shared": "0x38000000",
+      "product_shared": "0x38000200",
+      "product_shared_bytes": 416,
+      "artifacts": [
+        {
+          "logical_path": "artifacts/27818b8cd7286972abfba49aa4253766ef85526da4118c3c1bda288f183aa9f9/h7_mac_CM4.axf",
+          "role": "axf",
+          "sha256": "27818b8cd7286972abfba49aa4253766ef85526da4118c3c1bda288f183aa9f9",
+          "artifact_ref": "inputs/blobs/27818b8cd7286972abfba49aa4253766ef85526da4118c3c1bda288f183aa9f9"
+        },
+        {
+          "logical_path": "artifacts/efd5699d38df1f5777809c9a24dce18cac388e10158000b9338abbdc7a12fbdc/h7_mac_CM4.hex",
+          "role": "hex",
+          "sha256": "efd5699d38df1f5777809c9a24dce18cac388e10158000b9338abbdc7a12fbdc",
+          "artifact_ref": "inputs/blobs/efd5699d38df1f5777809c9a24dce18cac388e10158000b9338abbdc7a12fbdc"
+        },
+        {
+          "logical_path": "artifacts/b3c138a6f87c5bdde91b900c72a344df594bf1106b421d11d8c7e7fc24dfe307/h7_mac_CM4.map",
+          "role": "map",
+          "sha256": "b3c138a6f87c5bdde91b900c72a344df594bf1106b421d11d8c7e7fc24dfe307",
+          "artifact_ref": "inputs/blobs/b3c138a6f87c5bdde91b900c72a344df594bf1106b421d11d8c7e7fc24dfe307"
+        },
+        {
+          "logical_path": "artifacts/24b509dc5f48b4a1f4ee1cd5c2555a64a70089d152c48f36d0e06e16946fdb8a/rebuild.log",
+          "role": "build_log",
+          "sha256": "24b509dc5f48b4a1f4ee1cd5c2555a64a70089d152c48f36d0e06e16946fdb8a",
+          "artifact_ref": "inputs/blobs/24b509dc5f48b4a1f4ee1cd5c2555a64a70089d152c48f36d0e06e16946fdb8a"
+        }
+      ]
+    }
+  ]
+}
