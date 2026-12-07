@@ -56,6 +56,7 @@ flowchart LR
 | `p2-complete` | 冻结 P0 的 1,511 上下文逐项绑定到规范 CaseResult |
 | `p3-product` | 19 个 V3 profile 的独立 main/candidate O0/O2 |
 | `p3-history`、`p3-usb` | 历史原生回归及 USB 历史/当前布局双轨 |
+| `p3-alias-closure` | 生成有全别名账本的独立规范视图，保留原BLOCKED，不改原执行 |
 | `p3-product-compare` | 完整19×O0/O2双侧严格记录与实际输入比较 |
 | `p3-coex-firmware` | 只准备并绑定共存HEX/配对CM4与下载范围，绝不下载 |
 | `p3-builds` | 正式六构建、独立共存构建、共存 Mock 和封存镜像比较 |
@@ -64,6 +65,7 @@ flowchart LR
 | `p4-coex-pc-bridge` | 32个共存Mock与15个PC逻辑方法的独立旧新桥 |
 | `p4-p2-bridge`、`p4-v3-bridge`、`p4-history-closure` | 保留缺口的逐项语义、原源码与实际优化对照 |
 | `audit-config`、`audit-records` | 配置域及严格 schema/图审计 |
+| `package-review`、`verify-review-package`、`restore-review` | 对超大原始日志无损分片并验证重组，独立scope不冒充全封包 |
 | `verify`、`report`、`export-review` | 全封包复核、报告与非独立审计子集导出 |
 
 新适配器不调用旧 Runner 来取得产品测试结果。旧 Runner 只在标识明确的 P4 独立控制中执行；不会把这类 raw 控制记录伪装成新体系的 typed 编译链。

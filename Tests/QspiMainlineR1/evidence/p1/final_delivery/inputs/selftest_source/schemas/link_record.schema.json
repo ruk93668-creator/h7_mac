@@ -1,0 +1,575 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "link_record",
+  "description": "Approved P0 required fields; additive implementation metadata permitted, missing approved fields remain invalid.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "cell_id": {
+      "type": "string"
+    },
+    "input_set_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "build_record_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attempt_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_link_id": {
+      "type": "string"
+    },
+    "linker": {
+      "type": "object",
+      "properties": {
+        "logical_tool_id": {
+          "type": "string"
+        },
+        "executable_artifact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "logical_path",
+                "artifact_ref",
+                "sha256"
+              ],
+              "properties": {
+                "logical_path": {
+                  "type": "string"
+                },
+                "artifact_ref": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "version_artifact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "logical_path",
+                "artifact_ref",
+                "sha256"
+              ],
+              "properties": {
+                "logical_path": {
+                  "type": "string"
+                },
+                "artifact_ref": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "logical_tool_id",
+        "executable_artifact",
+        "sha256",
+        "version_artifact"
+      ],
+      "additionalProperties": true
+    },
+    "argv_raw": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cwd_raw": {
+      "type": "string"
+    },
+    "response_files": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "effective_argv": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ordered_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "logical_path": {
+            "type": "string"
+          },
+          "artifact_ref": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "producer_kind": {
+            "type": "string",
+            "enum": [
+              "COMPILE",
+              "ASSEMBLE",
+              "EXTERNAL"
+            ]
+          },
+          "producer_record_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "external_provenance": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected_unit_id": {
+            "type": "string"
+          },
+          "output_role": {
+            "type": "string"
+          },
+          "occurrence": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "kind",
+          "logical_path",
+          "artifact_ref",
+          "sha256",
+          "producer_kind",
+          "expected_unit_id",
+          "output_role",
+          "occurrence"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "resolved_libraries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "logical_path": {
+            "type": "string"
+          },
+          "artifact_ref": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "selected_members": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "name"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "logical_path",
+          "artifact_ref",
+          "sha256",
+          "selected_members"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "scatter": {
+      "type": "object",
+      "properties": {
+        "artifact_ref": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "included_files": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "resolved_symbols": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "artifact_ref",
+        "sha256",
+        "included_files",
+        "resolved_symbols"
+      ],
+      "additionalProperties": true
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "requested": {
+          "type": "string"
+        },
+        "resolved_symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resolved_address": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "requested",
+        "resolved_symbol",
+        "resolved_address"
+      ],
+      "additionalProperties": true
+    },
+    "map_artifact": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "logical_path",
+            "artifact_ref",
+            "sha256"
+          ],
+          "properties": {
+            "logical_path": {
+              "type": "string"
+            },
+            "artifact_ref": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "symbol_report_artifact": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "logical_path",
+            "artifact_ref",
+            "sha256"
+          ],
+          "properties": {
+            "logical_path": {
+              "type": "string"
+            },
+            "artifact_ref": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "diagnostics_artifacts": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "logical_path",
+              "artifact_ref",
+              "sha256"
+            ],
+            "properties": {
+              "logical_path": {
+                "type": "string"
+              },
+              "artifact_ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "started": {
+      "type": "boolean"
+    },
+    "warning_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "count_evidence_refs": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "logical_path",
+              "artifact_ref",
+              "sha256"
+            ],
+            "properties": {
+              "logical_path": {
+                "type": "string"
+              },
+              "artifact_ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "exit_code": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "termination_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "output_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "logical_path": {
+            "type": "string"
+          },
+          "artifact_ref": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "role",
+          "logical_path",
+          "artifact_ref",
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "status": {
+      "type": "string"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "INVALID"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "cell_id",
+    "input_set_id",
+    "process_id",
+    "build_record_id",
+    "attempt_id",
+    "expected_link_id",
+    "linker",
+    "argv_raw",
+    "cwd_raw",
+    "response_files",
+    "effective_argv",
+    "ordered_inputs",
+    "resolved_libraries",
+    "scatter",
+    "entry",
+    "map_artifact",
+    "symbol_report_artifact",
+    "diagnostics_artifacts",
+    "started",
+    "warning_count",
+    "error_count",
+    "count_evidence_refs",
+    "exit_code",
+    "termination_reason",
+    "output_artifacts",
+    "status",
+    "validation_status"
+  ],
+  "additionalProperties": true
+}

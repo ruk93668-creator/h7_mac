@@ -43,3 +43,9 @@ python Tests/QspiMainlineR1/run.py report <run目录>
 ## 阶段门禁
 
 按 FullExecutionPlan 的 P1→P2→P3→P4→P5→P6 依赖执行。未通过 P4 不能将旧入口标为已替代；即使 P5 通过也没有物理删除许可。P6 需要明确板卡、固件、授权扇区及备份，且未执行项保持 NOT_RUN。工具链/来源或历史断言出现阻塞时，只继续不依赖它的非破坏性准备，不宣称整个项目 PASS。
+
+## 本次交付及后续复核
+
+完整结果、实际版本、原始失败和停止门槛见 `Docs/QSPI/TIR_FinalMainlineR1_Report.md`。原P0/计划初始状态不追改；实际1511映射、V3/历史逐例、原BLOCKED及派生清单分别索引。大日志包使用正式 `package-review`、`verify-review-package`、`restore-review`，需要期望manifest SHA；还原是原字节拼接，禁止按UTF8重新编码。
+
+191项基础设施方法通过不代表全TIR或硬件验收通过。native根ARMCC参数已审计，但短寿命内部工具只有ROOT_ONLY/POLLED_INCOMPLETE证据；完整Keil捕获仅证明相应正式构建。旧Runner尚未全部等价，不宣称全退役，不删除历史数据。

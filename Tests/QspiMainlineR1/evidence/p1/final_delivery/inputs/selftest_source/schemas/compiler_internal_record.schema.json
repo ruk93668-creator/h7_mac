@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CompilerInternalRecord",
+  "description": "Additive P0 compiler-internal operation evidence; ownership remains the original CompileRecord/ExpectedUnit. Graph closure is independently mandatory.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "cell_id",
+    "input_set_id",
+    "process_id",
+    "parent_compile_record_id",
+    "parent_compile_process_id",
+    "owner_expected_unit_id",
+    "cwd_raw",
+    "planning_scope",
+    "schema_version",
+    "kind",
+    "attempt_id",
+    "operation",
+    "argv",
+    "effective_argv",
+    "executable",
+    "ordered_inputs",
+    "output_artifacts",
+    "diagnostics_artifacts",
+    "exit_code",
+    "termination_reason",
+    "status",
+    "validation_status"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_set_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "process_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parent_compile_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parent_compile_process_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner_expected_unit_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cwd_raw": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planning_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "kind": {
+      "const": "COMPILER_INTERNAL"
+    },
+    "attempt_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "GENERATED_ASSEMBLY",
+        "PARTIAL_LINK"
+      ]
+    },
+    "argv": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "effective_argv": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "executable": {
+      "type": "object",
+      "required": [
+        "logical_path",
+        "physical_path",
+        "artifact_ref",
+        "role",
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "logical_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "physical_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "ordered_inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "logical_path",
+          "physical_path",
+          "artifact_ref",
+          "role",
+          "sha256",
+          "bytes",
+          "observed_path",
+          "provenance"
+        ],
+        "properties": {
+          "logical_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "physical_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "observed_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "PRIOR_COMPILER_INTERNAL_OUTPUT",
+              "OBSERVED_GENERATED_INPUT_DURING_PARENT_COMPILATION"
+            ]
+          },
+          "producer_record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "generated_by_compile_process_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "producer_record_id"
+            ],
+            "properties": {
+              "provenance": {
+                "const": "PRIOR_COMPILER_INTERNAL_OUTPUT"
+              }
+            }
+          },
+          {
+            "required": [
+              "generated_by_compile_process_id"
+            ],
+            "properties": {
+              "provenance": {
+                "const": "OBSERVED_GENERATED_INPUT_DURING_PARENT_COMPILATION"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "logical_path",
+          "physical_path",
+          "artifact_ref",
+          "role",
+          "sha256",
+          "bytes",
+          "observed_path",
+          "producer_process_id"
+        ],
+        "properties": {
+          "logical_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "physical_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "observed_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "producer_process_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "diagnostics_artifacts": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "logical_path",
+          "physical_path",
+          "artifact_ref",
+          "role",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "logical_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "physical_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "exit_code": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "termination_reason": {
+      "type": "string",
+      "enum": [
+        "EXITED",
+        "UNKNOWN"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "SUCCEEDED",
+        "ERROR",
+        "TIMEOUT",
+        "ABORTED"
+      ]
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "INVALID"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

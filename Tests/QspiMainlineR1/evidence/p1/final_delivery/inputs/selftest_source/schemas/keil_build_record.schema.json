@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "keil_build_record",
+  "description": "Approved P0 required fields; additive implementation metadata permitted, missing approved fields remain invalid.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "cell_id": {
+      "type": "string"
+    },
+    "input_set_id": {
+      "type": "string"
+    },
+    "process_id": {
+      "type": "string"
+    },
+    "attempt_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "uv4": {
+      "type": "object",
+      "properties": {
+        "executable_artifact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "logical_path",
+                "artifact_ref",
+                "sha256"
+              ],
+              "properties": {
+                "logical_path": {
+                  "type": "string"
+                },
+                "artifact_ref": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "version_artifact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "logical_path",
+                "artifact_ref",
+                "sha256"
+              ],
+              "properties": {
+                "logical_path": {
+                  "type": "string"
+                },
+                "artifact_ref": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "executable_artifact",
+        "sha256",
+        "version_artifact"
+      ],
+      "additionalProperties": true
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "artifact_ref": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "target_name": {
+          "type": "string"
+        },
+        "target_options_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "artifact_ref",
+        "sha256",
+        "target_name",
+        "target_options_digest"
+      ],
+      "additionalProperties": true
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "JPEG",
+        "RAW",
+        "CM4",
+        "COEX"
+      ]
+    },
+    "invocation": {
+      "type": "object",
+      "properties": {
+        "argv_raw": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cwd_raw": {
+          "type": "string"
+        },
+        "requested_action": {
+          "type": "string",
+          "const": "REBUILD"
+        }
+      },
+      "required": [
+        "argv_raw",
+        "cwd_raw",
+        "requested_action"
+      ],
+      "additionalProperties": true
+    },
+    "effective_config": {
+      "type": "object",
+      "properties": {
+        "defines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "includes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preincludes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "file_overrides": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "toolchain_ref": {
+          "type": "string"
+        },
+        "rte_inputs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "scatter_ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "defines",
+        "includes",
+        "preincludes",
+        "file_overrides",
+        "toolchain_ref",
+        "rte_inputs",
+        "scatter_ref"
+      ],
+      "additionalProperties": true
+    },
+    "snapshot_digest_before": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "snapshot_digest_after": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "isolated_output_root": {
+      "type": "string"
+    },
+    "expected_units": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "expected_links": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unit_realizations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "observed_compile_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assembly_record_refs": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "logical_path",
+              "artifact_ref",
+              "sha256"
+            ],
+            "properties": {
+              "logical_path": {
+                "type": "string"
+              },
+              "artifact_ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "link_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "build_batch_artifacts": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "logical_path",
+              "artifact_ref",
+              "sha256"
+            ],
+            "properties": {
+              "logical_path": {
+                "type": "string"
+              },
+              "artifact_ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "build_log_artifacts": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "logical_path",
+              "artifact_ref",
+              "sha256"
+            ],
+            "properties": {
+              "logical_path": {
+                "type": "string"
+              },
+              "artifact_ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "resource_report": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "warning_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "count_evidence_refs": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "logical_path",
+              "artifact_ref",
+              "sha256"
+            ],
+            "properties": {
+              "logical_path": {
+                "type": "string"
+              },
+              "artifact_ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "coverage_status": {
+      "type": "string",
+      "enum": [
+        "COMPLETE",
+        "INCOMPLETE"
+      ]
+    },
+    "exit_code": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "termination_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "output_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "logical_path": {
+            "type": "string"
+          },
+          "artifact_ref": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "role",
+          "logical_path",
+          "artifact_ref",
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "status": {
+      "type": "string"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "INVALID"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "cell_id",
+    "input_set_id",
+    "process_id",
+    "attempt_id",
+    "run_id",
+    "uv4",
+    "project",
+    "mode",
+    "invocation",
+    "effective_config",
+    "snapshot_digest_before",
+    "snapshot_digest_after",
+    "isolated_output_root",
+    "expected_units",
+    "expected_links",
+    "unit_realizations",
+    "observed_compile_record_ids",
+    "assembly_record_refs",
+    "link_record_ids",
+    "build_batch_artifacts",
+    "build_log_artifacts",
+    "resource_report",
+    "warning_count",
+    "error_count",
+    "count_evidence_refs",
+    "coverage_status",
+    "exit_code",
+    "termination_reason",
+    "output_artifacts",
+    "status",
+    "validation_status"
+  ],
+  "additionalProperties": true
+}

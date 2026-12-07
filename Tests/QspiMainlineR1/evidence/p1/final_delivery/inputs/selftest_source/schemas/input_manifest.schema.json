@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InputManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "input_set_id",
+    "schema_version"
+  ],
+  "properties": {
+    "input_set_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "test_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "adapter_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "generated_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "project_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "actual_dependency_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": {}
+    },
+    "environment_allowlist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    }
+  }
+}
