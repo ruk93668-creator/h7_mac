@@ -36,7 +36,11 @@ class RecordStore:
 
 
 def validate_records(records: list[dict], root: Path, frozen_attempts: dict | None = None,
-                     *, strict_tool_schemas: bool = True) -> list[str]:
+                     *, strict_tool_schemas: bool = True, file_cache=None) -> list[str]:
+    from .verification_cache import VerificationCache
+    owned_cache=file_cache is None
+    cache=file_cache or VerificationCache(root)
+    if cache.root!=Path(root).resolve():raise IntegrityError('记录缓存属于另一个证据根')
     errors: list[str] = []
     index: dict[str, dict] = {}
     for record in records:
@@ -72,11 +76,7 @@ def validate_records(records: list[dict], root: Path, frozen_attempts: dict | No
             for key, child in value.items():
                 if key == 'artifact_ref' and child is not None:
                     try:
-                        path = resolve_inside(root, child)
-                        if not path.is_file():
-                            errors.append(f'悬空 artifact_ref: {child}')
-                        elif 'sha256' in value and raw_sha256(path) != value['sha256']:
-                            errors.append(f'产物摘要失配: {child}')
+                        cache.verify(child,value.get('sha256'),value.get('bytes'))
                     except (ValueError, OSError) as exc:
                         errors.append(str(exc))
                 elif ((key.endswith('_record_id') or key == 'dependency_manifest_id') and child is not None and key != 'record_id'):
@@ -88,15 +88,15 @@ def validate_records(records: list[dict], root: Path, frozen_attempts: dict | No
                             errors.append(f'悬空记录: {identifier}')
                 elif key in {'raw_artifact_refs', 'diagnostics_artifacts', 'build_batch_artifacts', 'build_log_artifacts'} and isinstance(child, list):
                     for item in child:
-                        if isinstance(item, str) and not resolve_inside(root, item).is_file():
-                            errors.append(f'悬空产物: {item}')
+                        if isinstance(item, str):
+                            try:cache.verify(item)
+                            except (ValueError,OSError) as exc:errors.append(f'悬空产物: {item}: {exc}')
                 elif key.endswith('_artifact') and isinstance(child, str):
-                    if not resolve_inside(root, child).is_file():
-                        errors.append(f'悬空产物: {child}')
+                    try:cache.verify(child)
+                    except (ValueError,OSError) as exc:errors.append(f'悬空产物: {child}: {exc}')
                 if 'path' in value and 'sha256' in value and isinstance(value['path'], str):
-                    artifact = resolve_inside(root, value['path'])
-                    if not artifact.is_file() or raw_sha256(artifact) != value['sha256']:
-                        errors.append(f'原始产物失配: {value["path"]}')
+                    try:cache.verify(value['path'],value['sha256'],value.get('bytes'))
+                    except (ValueError,OSError) as exc:errors.append(f'原始产物失配: {value["path"]}: {exc}')
                 visit(child, owner)
 
     for record in records:
@@ -143,6 +143,7 @@ def validate_records(records: list[dict], root: Path, frozen_attempts: dict | No
                 errors.append('未到终结标记的用例声称 PASS')
     from .compiler_internal import validate_compiler_internal
     errors.extend(validate_compiler_internal(records,index,frozen_attempts))
+    if owned_cache:cache.fresh_recheck()
     return errors
 
 
@@ -234,23 +235,22 @@ def verify(root: Path) -> dict:
     ensure_unique_paths(f['path'] for f in files)
     if [f['path'] for f in files] != sorted((f['path'] for f in files), key=lambda p: p.encode('utf-8')):
         raise IntegrityError('清单文件未按逻辑路径 UTF-8 字节序排序')
-    actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
-    declared = {f['path'] for f in files} | {'manifest.json', 'manifest.sha256'}
-    if actual != declared:
-        raise IntegrityError('封存文件缺失或存在未声明文件')
-    for file in files:
-        path = resolve_inside(root, file['path'])
-        if path.stat().st_size != file['bytes'] or raw_sha256(path) != file['sha256']:
-            raise IntegrityError(f'封存字节失配: {file["path"]}')
+    from .verification_cache import VerificationCache
+    cache=VerificationCache(root,files,ignored_paths=('manifest.json','manifest.sha256'))
+    cache.verify('manifest.json',expected,manifest_path.stat().st_size)
+    checksum=root/'manifest.sha256'
+    cache.verify('manifest.sha256',raw_sha256(checksum),checksum.stat().st_size)
     _journal_closed(root)
     records = _records(root)
     if sorted(r.get('record_id', r.get('process_id')) for r in records) != manifest['records']:
         raise IntegrityError('记录清单不一致')
     if set(manifest['required_records']) - {r.get('record_id', r.get('process_id')) for r in records}:
         raise IntegrityError('必需记录缺失')
-    errors = validate_records(records, root, _frozen_attempts(root))
+    errors = validate_records(records, root, _frozen_attempts(root),file_cache=cache)
     if errors:
+        cache.close()
         raise IntegrityError('; '.join(errors))
+    cache.fresh_recheck()
     return {'status': 'PASS', 'files': len(files), 'records': len(records), 'manifest_sha256': expected,
             'meaning': '封存完整性通过，不代表测试全部通过或硬件验收通过'}
 

@@ -140,7 +140,7 @@ def main(argv=None) -> int:
     reference.add_argument('--optimization', choices=['O0','O2'], required=True)
     reference.add_argument('--dependencies', type=Path, action='append', default=[])
     builds = sub.add_parser('p3-builds')
-    builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock'])
+    builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock','compare-sealed'])
     builds.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     builds.add_argument('--output', type=Path, required=True)
     builds.add_argument('--dependencies', type=Path, action='append', default=[])
@@ -148,6 +148,8 @@ def main(argv=None) -> int:
     builds.add_argument('--revision')
     builds.add_argument('--target', choices=['h7_mac_CM7','h7_mac_CM4'])
     builds.add_argument('--mode', choices=['JPEG','RAW','CM4'])
+    builds.add_argument('--matrix-root', type=Path)
+    builds.add_argument('--prior-matrix-root', type=Path)
     audit_parser = sub.add_parser('audit')
     audit_parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     audit_parser.add_argument('--output', type=Path, required=True)
@@ -224,9 +226,13 @@ def main(argv=None) -> int:
         print(json.dumps({'run':str(root), **{k:v for k,v in result.items() if k != 'actual_compile_commands'}}, ensure_ascii=False))
         return int(result['status'] == 'BLOCKED')
     if args.command == 'p3-builds':
-        from .p3_builds import run_matrix, run_coex_build, run_coex_mock, run_formal_build
+        from .p3_builds import run_matrix, run_coex_build, run_coex_mock, run_formal_build, compare_sealed
         if args.action == 'matrix':
-            root, result = run_matrix(args.repo,args.output,dependencies=args.dependencies)
+            root, result = run_matrix(args.repo,args.output,dependencies=args.dependencies,prior_matrix_root=args.prior_matrix_root)
+        elif args.action == 'compare-sealed':
+            if not args.matrix_root:
+                raise ValueError('compare-sealed requires matrix-root')
+            root, result = compare_sealed(args.matrix_root,args.output,dependencies=args.dependencies)
         elif args.action == 'coex-build':
             root, result = run_coex_build(args.repo,args.output)
         elif args.action == 'coex-mock':
