@@ -125,6 +125,15 @@ def main(argv=None) -> int:
     reference.add_argument('--group', choices=['bsp','v3'], required=True)
     reference.add_argument('--optimization', choices=['O0','O2'], required=True)
     reference.add_argument('--dependencies', type=Path, action='append', default=[])
+    builds = sub.add_parser('p3-builds')
+    builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock'])
+    builds.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+    builds.add_argument('--output', type=Path, required=True)
+    builds.add_argument('--dependencies', type=Path, action='append', default=[])
+    builds.add_argument('--optimization', choices=['O0','O2'], action='append')
+    builds.add_argument('--revision')
+    builds.add_argument('--target', choices=['h7_mac_CM7','h7_mac_CM4'])
+    builds.add_argument('--mode', choices=['JPEG','RAW','CM4'])
     audit_parser = sub.add_parser('audit')
     audit_parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     audit_parser.add_argument('--output', type=Path, required=True)
@@ -199,6 +208,20 @@ def main(argv=None) -> int:
                                      args.optimization,args.dependencies)
         print(json.dumps({'run':str(root), **{k:v for k,v in result.items() if k != 'actual_compile_commands'}}, ensure_ascii=False))
         return int(result['status'] == 'BLOCKED')
+    if args.command == 'p3-builds':
+        from .p3_builds import run_matrix, run_coex_build, run_coex_mock, run_formal_build
+        if args.action == 'matrix':
+            root, result = run_matrix(args.repo,args.output,dependencies=args.dependencies)
+        elif args.action == 'coex-build':
+            root, result = run_coex_build(args.repo,args.output)
+        elif args.action == 'coex-mock':
+            root, result = run_coex_mock(args.repo,args.output,args.optimization or ['O0','O2'],args.dependencies)
+        else:
+            if not all((args.revision,args.target,args.mode)):
+                raise ValueError('formal-build requires revision, target and mode')
+            root, result = run_formal_build(args.repo,args.revision,args.target,args.mode,args.output)
+        print(json.dumps({'run':str(root),'status':result['status'],'hardware':'NOT_RUN'},ensure_ascii=False))
+        return int(result['status'] != 'PASS')
     if args.command in {'p2-core', 'p2-hal', 'p2-diagnostics'}:
         from .p2_run import run_core
         kind = args.command.removeprefix('p2-')
