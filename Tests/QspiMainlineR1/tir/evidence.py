@@ -45,7 +45,7 @@ def validate_records(records: list[dict], root: Path, frozen_attempts: dict | No
             errors.append(f'重复/缺少 record_id: {identifier}')
         else:
             index[identifier] = record
-        schema = {'COMPILE': 'compile_record', 'ASSEMBLE': 'assembly_record', 'LINK': 'link_record',
+        schema = {'COMPILER_INTERNAL': 'compiler_internal_record', 'COMPILE': 'compile_record', 'ASSEMBLE': 'assembly_record', 'LINK': 'link_record',
                   'KEIL_BUILD': 'keil_build_record'}.get(record.get('kind'))
         schema = schema or {'CompileRecord': 'compile_record', 'AssemblyRecord': 'assembly_record',
                             'LinkRecord': 'link_record', 'KeilBuildRecord': 'keil_build_record'}.get(record.get('record_type'))
@@ -141,6 +141,8 @@ def validate_records(records: list[dict], root: Path, frozen_attempts: dict | No
         if record.get('record_type') == 'CaseResult' and record.get('status') == 'PASS':
             if not record.get('terminal_marker_seen'):
                 errors.append('未到终结标记的用例声称 PASS')
+    from .compiler_internal import validate_compiler_internal
+    errors.extend(validate_compiler_internal(records,index,frozen_attempts))
     return errors
 
 

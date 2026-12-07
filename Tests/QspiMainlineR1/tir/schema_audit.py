@@ -10,6 +10,7 @@ from .model import validate_record
 
 
 SCHEMAS = {
+    "COMPILER_INTERNAL": "compiler_internal_record",
     "COMPILE": "compile_record", "CompileRecord": "compile_record",
     "ASSEMBLE": "assembly_record", "AssemblyRecord": "assembly_record",
     "LINK": "link_record", "LinkRecord": "link_record",

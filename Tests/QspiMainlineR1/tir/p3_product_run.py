@@ -1,5 +1,6 @@
 """V3 原始断言的隔离执行；历史失败保留，不代表实板验收。"""
 from pathlib import Path
+import uuid
 
 from .adapters import v3_product
 from .audit import audit
@@ -22,7 +23,7 @@ def run_product(repo: Path, output: Path, profiles: list[str], optimizations: li
     plan = {"scope": "P3_V3_PRODUCT_SOFTWARE", "profiles": profiles, "optimizations": optimizations,
             "product_revision": product_revision, "fixture_revision": v3_product.REVISION,
             "variant": variant, "hardware": "NOT_RUN", "deadline_ms": deadline_ms}
-    runner = Runner.create(output, plan_digest=structural_digest("tir.p3-v3-plan", plan))
+    runner = Runner.create(output, plan_digest=structural_digest("tir.p3-v3-plan", plan),run_id="v3-"+uuid.uuid4().hex[:16])
     rows = []
     try:
         write_new(runner.root / "inputs/plan.json", plan)
