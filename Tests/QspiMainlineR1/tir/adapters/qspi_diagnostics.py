@@ -51,9 +51,9 @@ def discover(repo,profile):
     return result
 
 
-def prepare(repo,workspace,profile,optimization):
+def prepare(repo,workspace,profile,optimization,*,product_snapshot=None):
     spec=PROFILES[profile]
-    result=engine.prepare(repo,workspace,profile,optimization,profile_spec=spec,fixture_names=fixture_names(repo,profile))
+    result=engine.prepare(repo,workspace,profile,optimization,profile_spec=spec,fixture_names=fixture_names(repo,profile),product_snapshot=product_snapshot)
     result["worker_module"]="tir.adapters.qspi_diagnostics"
     config=result["configuration"]
     config["input_profile"]="unmodified-production-bsp" if profile=="h2mock" else "historical-diagnostic-wrapper"

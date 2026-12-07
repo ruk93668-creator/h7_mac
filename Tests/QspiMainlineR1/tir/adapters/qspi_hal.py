@@ -15,7 +15,7 @@ import time
 
 from ..hashes import IntegrityError, canonical_bytes, raw_sha256, strict_loads, structural_digest
 from ..snapshot import materialize, verify_snapshot
-from .qspi_mock import _git, _runner_bindings, PRODUCTION_REVISION, FIXTURE_REVISION, FIXTURE_ROOT, SCATTER_TEXT
+from .qspi_mock import _git, _runner_bindings, product_input, PRODUCTION_REVISION, FIXTURE_REVISION, FIXTURE_ROOT, SCATTER_TEXT
 
 PROFILES={
     "q11": {"script":"run_hal_link.py","fixture":"hal_link_test.c","entry":"Q1_LinkEntry","probes":["init_timeout"]},
@@ -114,10 +114,10 @@ def _helpers(original: Path,output: Path,profile: str) -> dict:
             "symbol_parameterization":parameterization,"probes":list(snippets),"scope":"Original native emulator/return assertions; no original compiler or top-level Runner execution"}
 
 
-def prepare(repo: Path | str,workspace: Path | str,profile: str,optimization: str) -> dict:
+def prepare(repo: Path | str,workspace: Path | str,profile: str,optimization: str,*,product_snapshot=None) -> dict:
     repo,workspace=Path(repo).resolve(),Path(workspace).resolve();discovered=discover(repo,profile,optimization);spec=PROFILES[profile]
     workspace.mkdir(parents=True,exist_ok=False)
-    product=materialize(repo,PRODUCTION_REVISION,workspace/"product",paths=["CM7","Common","Board","Drivers","MDK-ARM","Middlewares","ThirdParty"])
+    product=product_input(repo,workspace,product_snapshot)
     original=materialize(repo,FIXTURE_REVISION,workspace/"legacy_original",paths=[FIXTURE_ROOT+p for p in dict.fromkeys((*FIXTURE_FILES,"run_hal_link.py",spec["script"]))])
     source_root=workspace/"legacy_work"/FIXTURE_ROOT;source_root.mkdir(parents=True)
     adapted=[];relocation=None

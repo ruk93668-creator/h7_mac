@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "NOT_VERIFIED",
+  "scope": "P2_CORE_ONLY_NOT_FULL_P2",
+  "date": "2026-12-07",
+  "run": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree\\output\\QspiMainlineR1Full\\p2-core-frozen\\20261207T024128Z-2d4049b6a3a4-2d14a32d2c954feca6f592e8f09f4b31",
+  "run_manifest_sha256": "ddd3ae699a912d37bee9efebb52f2bb28ca23afd44ec10e9ade4d944f0597d02",
+  "executor_revision": "3640378e015369733bec7b290f9c13a9f698573b",
+  "product_revision": "3f02925785c0dfda3fadbd155b01abcf46fd0e32",
+  "fixture_revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+  "rows": [
+    {
+      "profile": "q11",
+      "optimization": "O0",
+      "cases": 51,
+      "passed": 51,
+      "assertions": 989,
+      "status": "PASS",
+      "attempt_id": "ebbd94c11a362ee509e4c70133984bbf5f7ccdabf4e02a8d548d8c44771e641e",
+      "build_attempt_state": "SUCCEEDED"
+    },
+    {
+      "profile": "q11",
+      "optimization": "O2",
+      "cases": 51,
+      "passed": 51,
+      "assertions": 989,
+      "status": "PASS",
+      "attempt_id": "a90d85ed815956ec892245eb2f48cb7301714b4827161eeb77e14b39deb4da9e",
+      "build_attempt_state": "SUCCEEDED"
+    },
+    {
+      "profile": "q12",
+      "optimization": "O0",
+      "cases": 516,
+      "passed": 516,
+      "assertions": 285723,
+      "status": "PASS",
+      "attempt_id": "c024547f5d396db8f61ca348f0ac06b0d4a4b9d021d0820b33c671d9265e0ce2",
+      "build_attempt_state": "SUCCEEDED"
+    },
+    {
+      "profile": "q12",
+      "optimization": "O2",
+      "cases": 516,
+      "passed": 516,
+      "assertions": 285723,
+      "status": "PASS",
+      "attempt_id": "4f4e443c3dbfd28b3b8620d6ec3f1205643e1d5e6dbbb0dbc4733fedb0447b02",
+      "build_attempt_state": "SUCCEEDED"
+    },
+    {
+      "profile": "q13",
+      "optimization": "O0",
+      "cases": 48,
+      "passed": 48,
+      "assertions": 25971,
+      "status": "PASS",
+      "attempt_id": "6fbba54e7bfe6dc3ecc5f021de20e74a4295424b366ba59be6077563655166fb",
+      "build_attempt_state": "SUCCEEDED"
+    },
+    {
+      "profile": "q13",
+      "optimization": "O2",
+      "cases": 48,
+      "passed": 48,
+      "assertions": 25971,
+      "status": "PASS",
+      "attempt_id": "d1c8f61f0ab6ab5ceb7054864d8dd8d02f1082e8e984a3fc9a9bd4c938e4582e",
+      "build_attempt_state": "SUCCEEDED"
+    },
+    {
+      "profile": "q14",
+      "optimization": "O0",
+      "cases": 45,
+      "passed": 45,
+      "assertions": 12757,
+      "status": "PASS",
+      "attempt_id": "2e89b856f5db76b24d2dfc1709ca0c3c5f27e76d09b08f1f29586fe5211b770e",
+      "build_attempt_state": "SUCCEEDED"
+    },
+    {
+      "profile": "q14",
+      "optimization": "O2",
+      "cases": 45,
+      "passed": 45,
+      "assertions": 12757,
+      "status": "PASS",
+      "attempt_id": "d7ff3810b837951d60a53adce1dc5282a0d35da09d53e85f372174b665246f85",
+      "build_attempt_state": "SUCCEEDED"
+    },
+    {
+      "profile": "r2",
+      "optimization": "O0",
+      "cases": 11,
+      "passed": 11,
+      "assertions": 1349,
+      "status": "PASS",
+      "attempt_id": "61adb4dab92c4b6b8530e6f9ae61cc97ea0076cf8d28958b9a818011de17f8fc",
+      "build_attempt_state": "SUCCEEDED"
+    },
+    {
+      "profile": "r2",
+      "optimization": "O2",
+      "cases": 11,
+      "passed": 11,
+      "assertions": 1349,
+      "status": "PASS",
+      "attempt_id": "0aa5d052447490202023cc8a907684bc1500627ea75015f940b9da8b7940cae5",
+      "build_attempt_state": "SUCCEEDED"
+    }
+  ],
+  "cases": 1342,
+  "assertions": 653578,
+  "record_types": {
+    "CaseResult": 1342,
+    "DEPENDENCY_MANIFEST": 10,
+    "LINK": 10,
+    "COMPILE": 10,
+    "ProcessRecord": 70
+  },
+  "hardware": "NOT_RUN",
+  "full_p2": "NOT_VERIFIED",
+  "notes": [
+    "每个组合独立 Attempt，实际 ARMCC O0/O2，原始 C、ID 与运行时断言保留。",
+    "完整封存在本地；Git 文本审计子集不是独立完整封存包。",
+    "早期 q11/O0 首样本另存，不替代本次冻结框架完整10组合。",
+    "后续审计发现本批次未绑定 Unicorn/pyelftools 包的运行前后全部文件字节；此批保留为执行观察，不能替代补齐依赖绑定后的新接受批次。"
+  ],
+  "execution_status": "PASS",
+  "integrity_status": "PASS",
+  "runtime_dependency_byte_binding": "NOT_VERIFIED"
+}

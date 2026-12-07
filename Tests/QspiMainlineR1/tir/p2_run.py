@@ -6,6 +6,7 @@ from .audit import audit
 from .evidence import seal, write_new
 from .hashes import structural_digest
 from .runner import Runner
+from .snapshot import materialize, verify_snapshot
 
 
 def run_core(repo: Path, output: Path, profiles: list[str], optimizations: list[str], dependencies: list[Path], *, kind='core'):
@@ -28,11 +29,13 @@ def run_core(repo: Path, output: Path, profiles: list[str], optimizations: list[
     try:
         write_new(runner.root / 'inputs/plan.json', plan)
         write_new(runner.root / 'inputs/admission.json', admission)
+        product = materialize(repo,qspi_mock.PRODUCTION_REVISION,runner.root/'inputs/shared_product',
+                              paths=qspi_mock.PRODUCT_PATHS)
         for profile in profiles:
             for optimization in optimizations:
                 workspace = runner.root / 'inputs' / (profile + '-' + optimization)
                 try:
-                    prepared = adapter.prepare(repo, workspace, profile, optimization)
+                    prepared = adapter.prepare(repo, workspace, profile, optimization,product_snapshot=product)
                     result = adapter.run_prepared(runner, prepared, dependencies=dependencies)
                     rows.append(result)
                 except Exception as exc:
@@ -45,6 +48,7 @@ def run_core(repo: Path, output: Path, profiles: list[str], optimizations: list[
                  and all(r['status'] == 'PASS' for r in rows) else 'BLOCKED' if any(r['status'] == 'BLOCKED' for r in rows) else 'NEEDS_FIX',
                  'scope': 'P2_' + kind.upper() + '_ONLY_NOT_FULL_P2', 'rows': rows, 'hardware': 'NOT_RUN'}
         write_new(runner.root / ('results/p2-' + kind + '.json'), final)
+        verify_snapshot(product)
     finally:
         runner.close()
     try:

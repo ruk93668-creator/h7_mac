@@ -93,7 +93,20 @@ def discover(repo: Path | str, profile: str, *, profile_spec=None, fixture_names
                 legacy_entry=FIXTURE_ROOT+spec.legacy_entry, legacy_entry_executed=False)
 
 
-def prepare(repo: Path | str, workspace: Path | str, profile: str, optimization: str, *, profile_spec=None, fixture_names=None) -> dict:
+PRODUCT_PATHS = ["CM7","Common","Board","Drivers","MDK-ARM","Middlewares","ThirdParty"]
+
+
+def product_input(repo, workspace, shared=None):
+    """共享同一批次的只读 Git 基础源；每个 Cell 仍独立配置与执行。"""
+    if shared is not None:
+        if shared.revision != PRODUCTION_REVISION:
+            raise IntegrityError("shared product revision mismatch")
+        verify_snapshot(shared)
+        return shared
+    return materialize(repo, PRODUCTION_REVISION, workspace / "product", paths=PRODUCT_PATHS)
+
+
+def prepare(repo: Path | str, workspace: Path | str, profile: str, optimization: str, *, profile_spec=None, fixture_names=None, product_snapshot=None) -> dict:
     """只物化 Git 字节和声明的 include 重定位；不编译、不执行。"""
     if optimization not in {"O0","O2"}:
         raise IntegrityError("optimization must be explicit O0 or O2")
@@ -101,8 +114,7 @@ def prepare(repo: Path | str, workspace: Path | str, profile: str, optimization:
     workspace.mkdir(parents=True,exist_ok=False)
     spec=profile_spec or PROFILES[profile];fixture_names=tuple(fixture_names or FIXTURES)
     discovered=discover(repo,profile,profile_spec=spec,fixture_names=fixture_names)
-    product=materialize(repo,PRODUCTION_REVISION,workspace/"product",
-                        paths=["CM7","Common","Board","Drivers","MDK-ARM","Middlewares","ThirdParty"])
+    product=product_input(repo,workspace,product_snapshot)
     original=materialize(repo,FIXTURE_REVISION,workspace/"legacy_original",
                          paths=[FIXTURE_ROOT+name for name in fixture_names])
     work=workspace/"legacy_work"/FIXTURE_ROOT
