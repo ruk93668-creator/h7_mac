@@ -276,7 +276,21 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=300000) -> 
     for name in assertions:
         bound=tools._bind(Path(prepared["fixture_snapshot"]["root"])/FIXTURE_ROOT/name,"assertion_source")
         raw_refs.append({"artifact_ref":bound["artifact_ref"],"sha256":bound["sha256"],"kind":"ASSERTION_SOURCE","bytes":bound["bytes"],"logical_path":"tests/original/"+name})
-    case_specs={c["native_id"]:c["case_spec"] for c in prepared["cases"]}
+    case_specs={}
+    for case in prepared["cases"]:
+        spec=copy.deepcopy(case["case_spec"])
+        bound_sources=[]
+        for original in spec["assertion_sources"]:
+            source_path=original["path"]
+            source=Path(prepared["fixture_snapshot"]["root"])/source_path
+            if raw_sha256(source)!=original["sha256"]:
+                raise IntegrityError("original HAL assertion source changed before publication")
+            bound=tools._bind(source,"assertion_source")
+            bound_sources.append({"source_path":source_path,"revision":original["revision"],
+                "artifact_ref":bound["artifact_ref"],"sha256":bound["sha256"],"bytes":bound["bytes"]})
+        spec["assertion_sources"]=bound_sources
+        validate_record("case_spec",spec)
+        case_specs[case["native_id"]]=spec
     store=RecordStore(runner.root);results=[]
     for row in rows:
         status=row["status"]
