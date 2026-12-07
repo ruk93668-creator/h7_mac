@@ -13,6 +13,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import unittest
@@ -65,8 +66,18 @@ def prepare(repo,workspace,profile,optimization):
         marker="//首次 HAL Init".encode("utf-8")
         end=legacy.index(marker);first=original.index("//产品固定".encode("utf-8"));last=original.index(marker)
         tail=legacy[legacy.rindex(b"#if defined(QSPI_H1_BACKUP)"):]
-        prologue=legacy[start:end].replace(b"../../Tests/",b"../../../Tests/")
-        epilogue=tail.replace(b"../../Tests/",b"../../../Tests/")
+        # ARMCC 对未化简的长路径也受 MAX_PATH 限制；只重定位旧测试 include。
+        relocations=[]
+        def relocate(match):
+            old=match.group(0);suffix=match.group(1).decode("utf-8")
+            target=(work/suffix).resolve()
+            if not target.is_relative_to(work) or not target.is_file():raise IntegrityError("legacy diagnostic include input missing")
+            new=b'#include "'+target.as_posix().encode("utf-8")+b'"'
+            relocations.append(dict(before=old.decode("utf-8"),after=new.decode("utf-8"),fixture_path=suffix,sha256=raw_sha256(target)))
+            return new
+        pattern=rb'#include "\.\./\.\./Tests/QspiFlashQ1/([^"\r\n]+)"'
+        prologue=re.sub(pattern,relocate,legacy[start:end])
+        epilogue=re.sub(pattern,relocate,tail)
         wrapper=original[:first]+prologue+original[last:]+epilogue
         body_start=len(original[:first])+len(prologue);body_end=len(wrapper)-len(epilogue)
         if wrapper[body_start:body_end]!=original[last:]:raise IntegrityError("production BSP function body was altered")
@@ -88,7 +99,8 @@ def prepare(repo,workspace,profile,optimization):
              original_production_sha256=hashlib.sha256(original).hexdigest(),legacy_bsp_sha256=hashlib.sha256(legacy).hexdigest(),
              production_body_offset=last,wrapper_body_start=body_start,wrapper_body_end=body_end,
              production_body_sha256=hashlib.sha256(original[last:]).hexdigest(),
-             transformation="Approved P0 prologue/epilogue only; historical ../../Tests -> ../../../Tests; product snapshot untouched")
+             include_relocations=relocations,
+             transformation="Approved P0 prologue/epilogue only; historical test includes canonically relocated to frozen fixture inputs; product snapshot untouched")
         result["additional_generated_inputs"]=[dict(path=str(destination),sha256=hashlib.sha256(wrapper).hexdigest())]
         if raw_sha256(product/"CM7/BSP/QSPI/bsp_qspi.c")!=config["historical_wrapper"]["original_production_sha256"]:
             raise IntegrityError("product BSP snapshot was modified")
