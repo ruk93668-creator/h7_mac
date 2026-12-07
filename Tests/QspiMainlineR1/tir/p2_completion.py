@@ -39,6 +39,8 @@ def complete(inventory, registry, output):
     index, inputs, observed = {}, [], []
 
     def add(kind, entry, opt, native_id, root, case, result_path):
+        # 部分构建适配器在包层保存根目录；只补传输定位，不改规范结果字段。
+        case = dict(case, evidence_root=case.get('evidence_root', str(root)))
         key = (entry, opt, str(native_id))
         if key in index:
             raise IntegrityError('重复执行上下文：' + repr(key))
