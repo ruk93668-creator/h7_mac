@@ -14,3 +14,9 @@
 CM4 页表位于 `CM4/Application/UI/oled_ui_page.c`，输入分发位于 `CM4/Application/app_oled.c`。旧的 INFO 选择事件统一走只读提示，需在应用分发层接入产品页适配，不下沉至按键驱动或页面绘图。
 
 CM7 业务流程以 `CM7/ApplicationV3/Tasks/service_tasks.c` 的 Control 和 Supervisor 为准。任何成功入队都只表示申请已提交。终结必须匹配真实服务身份、命令号和执行事实，超时会保留对后续迟到回执的处理。
+
+## 第一批页面接线
+
+Camera Status 和 USB 在原信息页按确认键进入启停确认。返回键取消。确认前后由本核检查状态副本，已过期或已变化的状态不能产生旧请求。Camera Format 显示当前固件登记的模式。USB 通过旋钮切换连接及枚举视图和传输计数及故障视图。现有页面布局与异步刷新不变。
+
+Control 仅在原任务中执行命令入口。Camera、USB 及 Storage 生命周期仍由现有 Supervisor 调度，Storage 只读挂载与录像持有互斥的同一个实例。第一批页面证据只覆盖 Camera 和 USB 软件模块，实板与其余页面联动仍待验证。

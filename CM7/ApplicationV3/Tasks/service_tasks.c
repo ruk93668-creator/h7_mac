@@ -5,6 +5,7 @@
 #include "platform_sync.h"
 #include "service_tasks.h"
 #include "supervisor.h"
+#include "product_control.h"
 #include "../Services/Camera/camera_service.h"
 #include "../Services/USB/usb_service.h"
 #include "../Services/Storage/storage_service.h"
@@ -145,6 +146,10 @@ static const SupervisorService_t s_supervisor_services[] =
     {
         APP_V3_PIPE_RECORD, APP_V3_PIPE_CAMERA, RUNTIME_TARGET_STORAGE,
         {STORAGE_SERVICE_RECORD_START, STORAGE_SERVICE_RECORD_STOP, STORAGE_SERVICE_RECOVER, STORAGE_SERVICE_RECORD_QUERY, 0U}
+    },
+    {
+        APP_V3_PIPE_SD_MOUNT, 0U, RUNTIME_TARGET_STORAGE,
+        {STORAGE_SERVICE_START, STORAGE_SERVICE_STOP, STORAGE_SERVICE_RECOVER, STORAGE_SERVICE_HARDWARE_QUERY, 0U}
     },
     {
         APP_V3_PIPE_NETWORK, APP_V3_PIPE_CAMERA, RUNTIME_TARGET_NETWORK,
@@ -608,6 +613,9 @@ SysResult_t AppV3Supervisor_Set(uint32_t components, uint32_t file_number)
         supported |= s_supervisor_services[index].bit;
     if ((components & ~supported) != 0U)
         return SYS_ERR_NOT_SUPPORTED;
+    if ((components & (APP_V3_PIPE_SD_MOUNT | APP_V3_PIPE_RECORD)) ==
+        (APP_V3_PIPE_SD_MOUNT | APP_V3_PIPE_RECORD))
+        return SYS_ERR_BUSY;
     if ((components & APP_V3_PIPE_NETWORK) != 0U)
     {
         if (!network->desired_valid)
@@ -661,6 +669,35 @@ SysResult_t AppV3Supervisor_Set(uint32_t components, uint32_t file_number)
     return SYS_OK;
 }
 
+//在同一个Supervisor内调整单组件，禁止关闭仍被显式消费者请求的采集。
+SysResult_t AppV3Supervisor_SetProductComponent(uint32_t component, bool enabled, uint32_t file_number)
+{
+    const uint32_t storage = APP_V3_PIPE_SD_MOUNT | APP_V3_PIPE_RECORD;
+    uint32_t requested;
+    uint32_t recording_number;
+
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
+        return SYS_ERR_INVALID_STATE;
+    if (component == APP_V3_PIPE_NETWORK)
+        return enabled ? AppV3Supervisor_StartNetwork() : AppV3Supervisor_StopNetwork();
+    if (component != APP_V3_PIPE_CAMERA && component != APP_V3_PIPE_USB &&
+        component != APP_V3_PIPE_RECORD && component != APP_V3_PIPE_SD_MOUNT)
+        return SYS_ERR_INVALID_ARG;
+
+    requested = enabled ? s_supervisor.requested | component : s_supervisor.requested & ~component;
+    if (!enabled && component == APP_V3_PIPE_CAMERA &&
+        (Supervisor_Expand(requested) & component) != 0U)
+        return SYS_ERR_BUSY;
+    //录像和只读挂载共用卷与租约，切换必须先取得前一所有者的真实退休结果。
+    if ((component & storage) != 0U &&
+        ((s_supervisor.status.active | s_supervisor.status.uncertain | requested) & (storage & ~component)) != 0U)
+        return SYS_ERR_BUSY;
+
+    recording_number = component == APP_V3_PIPE_RECORD && enabled ? file_number : s_supervisor.file_number;
+    return AppV3Supervisor_Set(requested, recording_number);
+}
+
+//只申请正式业务服务支持的单次查询或恢复。
 static SysResult_t Supervisor_Single(uint32_t component, SupervisorOperation_t operation)
 {
     uint32_t index;
@@ -904,6 +941,7 @@ static void AppV3_ControlRun(void *argument)
             (void)AppV3Business_Drain(&business_consumed);
             AppV3Supervisor_Poll();
         }
+        AppV3_ProductControlPoll();
         if (business_consumed >= 4U)
             vTaskDelay(1U);
 

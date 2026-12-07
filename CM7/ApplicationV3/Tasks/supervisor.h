@@ -12,6 +12,8 @@
 #define APP_V3_PIPE_RECORD  4U
 //网络视频消费者依赖Camera，启动先相机、停止先网络
 #define APP_V3_PIPE_NETWORK 8U
+//只读挂载独占Storage实例，不持有Camera依赖。
+#define APP_V3_PIPE_SD_MOUNT 16U
 
 //网络配置和状态均由Control持有，快照不借用调用者的存储
 //active仅在START/RESTART真实终结且当前模式端点就绪后确认
@@ -67,6 +69,8 @@ typedef struct
 
 //仅ControlTask调用。Set返回计划已受理；实际启停结果通过Read取得。
 SysResult_t AppV3Supervisor_Set(uint32_t components, uint32_t file_number);
+//只修改一个明确业务组件的期望值，保留其他业务及现有录像编号。
+SysResult_t AppV3Supervisor_SetProductComponent(uint32_t component, bool enabled, uint32_t file_number);
 //由Control请求显式恢复；Network等同StopNetwork，重新启动须显式Restart
 SysResult_t AppV3Supervisor_Recover(uint32_t component);
 //由Control请求刷新指定组件的真实状态

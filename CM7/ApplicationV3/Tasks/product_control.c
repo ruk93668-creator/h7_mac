@@ -1,0 +1,212 @@
+#include "product_control.h"
+#include "supervisor.h"
+#include "ipc_product_server.h"
+#include "ipc_service.h"
+#include "platform_time.h"
+#include "../Core/app_services.h"
+#include "../Services/Camera/camera_service.h"
+#include "../Services/USB/usb_service.h"
+#include <stddef.h>
+
+//Control独占当前业务身份，响应必须等待对应服务的真实终结。
+static struct
+{
+    AppV3SupervisorStatus_t supervisor; //当前轮使用的本地监督状态。
+    IpcRuntimeStatus_t ipc; //原IPC服务已发布的连接观察。
+    uint32_t component; //当前协调的业务组件位。
+    uint32_t command_id; //单步查询或恢复在原邮箱中的真实命令号。
+    bool enabled; //生命周期动作的预期结果。
+} s_control;
+
+static bool ProductControl_IsOwner(void);
+static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool *pending);
+static SysResult_t ProductControl_Poll(bool *pending);
+static void ProductControl_Snapshot(IpcProductSnapshot_t *snapshot);
+static uint32_t ProductControl_Component(const IpcProductCommand_t *command);
+static const AppV3ServiceEvent_t *ProductControl_Event(uint32_t component);
+static SysResult_t ProductControl_Configure(const IpcProductCommand_t *command);
+
+//端口永久绑定现有ControlTask，不创建独立执行者。
+static const IpcProductServerPort_t s_business = {
+    ProductControl_Begin, ProductControl_Poll, ProductControl_Snapshot, ProductControl_IsOwner
+};
+
+//只允许已登记的Control任务驱动命令和采样。
+static bool ProductControl_IsOwner(void)
+{
+    return App_MessagesIsOwner(RUNTIME_TARGET_CONTROL);
+}
+
+//只读挂载与录像采用同一Storage服务的不同正式动作。
+static uint32_t ProductControl_Component(const IpcProductCommand_t *command)
+{
+    switch (command->target)
+    {
+    case IPC_PRODUCT_CAMERA:
+        return APP_V3_PIPE_CAMERA;
+    case IPC_PRODUCT_USB:
+        return APP_V3_PIPE_USB;
+    case IPC_PRODUCT_STORAGE:
+        if (command->operation == IPC_PRODUCT_SET_RECORDING ||
+            (command->operation != IPC_PRODUCT_SET_ENABLED &&
+             ((s_control.supervisor.active | s_control.supervisor.uncertain) & APP_V3_PIPE_RECORD) != 0U))
+            return APP_V3_PIPE_RECORD;
+        return APP_V3_PIPE_SD_MOUNT;
+    case IPC_PRODUCT_NETWORK:
+        return APP_V3_PIPE_NETWORK;
+    default:
+        return 0U;
+    }
+}
+
+//只取与原命令所属目标一致的事件槽。
+static const AppV3ServiceEvent_t *ProductControl_Event(uint32_t component)
+{
+    switch (component)
+    {
+    case APP_V3_PIPE_CAMERA:
+        return &s_control.supervisor.camera;
+    case APP_V3_PIPE_USB:
+        return &s_control.supervisor.usb;
+    case APP_V3_PIPE_RECORD:
+    case APP_V3_PIPE_SD_MOUNT:
+        return &s_control.supervisor.storage;
+    case APP_V3_PIPE_NETWORK:
+        return &s_control.supervisor.network;
+    default:
+        return NULL;
+    }
+}
+
+//当前Camera只接受已登记的编译模式；Network复用正式配置校验与启动策略。
+static SysResult_t ProductControl_Configure(const IpcProductCommand_t *command)
+{
+    const uint32_t *value = command->arguments;
+    NetworkServiceConfig_t network = {0};
+
+    if (command->target == IPC_PRODUCT_CAMERA)
+        return CameraService_ValidateProductProfile(value[0], value[1], value[2], value[3]);
+    if (command->target != IPC_PRODUCT_NETWORK)
+        return SYS_ERR_NOT_SUPPORTED;
+    if (value[0] > UINT8_MAX || value[1] > UINT8_MAX || value[3] > UINT16_MAX || value[4] > UINT8_MAX)
+        return SYS_ERR_INVALID_ARG;
+
+    network.version = NETWORK_SERVICE_CONFIG_VERSION;
+    network.size = NETWORK_SERVICE_CONFIG_BYTES;
+    network.address_mode = (uint8_t)value[0];
+    network.service_mode = (uint8_t)value[1];
+    network.peer_ipv4 = value[2];
+    network.peer_port = (uint16_t)value[3];
+    network.profile = (uint8_t)value[4];
+    return AppV3Supervisor_ConfigureNetwork(network);
+}
+
+//受理结果与业务终结分开，系统查询只刷新增量快照。
+static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool *pending)
+{
+    SysResult_t result;
+
+    *pending = false;
+    if (command->operation == IPC_PRODUCT_QUERY &&
+        (command->target == IPC_PRODUCT_SYSTEM || command->target == IPC_PRODUCT_CONFIG))
+        return SYS_OK;
+    if (!AppV3_BusinessReady())
+        return SYS_ERR_INVALID_STATE;
+    if (command->operation == IPC_PRODUCT_SET_PROFILE)
+        return ProductControl_Configure(command);
+    result = AppV3Supervisor_Read(&s_control.supervisor);
+    if (result != SYS_OK)
+        return result;
+
+    s_control.component = ProductControl_Component(command);
+    s_control.command_id = 0U;
+    s_control.enabled = command->arguments[0] != 0U;
+    switch (command->operation)
+    {
+    case IPC_PRODUCT_SET_ENABLED:
+    case IPC_PRODUCT_SET_RECORDING:
+        result = AppV3Supervisor_SetProductComponent(s_control.component, s_control.enabled, command->arguments[1]);
+        break;
+    case IPC_PRODUCT_QUERY:
+        result = AppV3Supervisor_Query(s_control.component);
+        break;
+    case IPC_PRODUCT_RECOVER:
+        s_control.enabled = false;
+        result = AppV3Supervisor_Recover(s_control.component);
+        break;
+    default:
+        return SYS_ERR_NOT_SUPPORTED;
+    }
+    if (result != SYS_OK)
+        return result;
+
+    *pending = true;
+    if (command->operation == IPC_PRODUCT_QUERY ||
+        (command->operation == IPC_PRODUCT_RECOVER && s_control.component != APP_V3_PIPE_NETWORK))
+    {
+        result = AppV3Supervisor_Read(&s_control.supervisor);
+        if (result == SYS_OK)
+            s_control.command_id = s_control.supervisor.pending_id;
+        return s_control.command_id != 0U ? SYS_OK : SYS_ERR_PROTOCOL;
+    }
+    return SYS_OK;
+}
+
+//等待真实邮箱身份或完整依赖计划；未证明目标状态时不得发布成功。
+static SysResult_t ProductControl_Poll(bool *pending)
+{
+    AppV3SupervisorStatus_t *status = &s_control.supervisor;
+    const AppV3ServiceEvent_t *event;
+    SysResult_t result = AppV3Supervisor_Read(status);
+
+    *pending = false;
+    if (result != SYS_OK)
+        return result;
+    if (s_control.command_id != 0U)
+    {
+        if (status->pending_id == s_control.command_id && !status->timed_out)
+        {
+            *pending = true;
+            return SYS_ERR_BUSY;
+        }
+        if (status->timed_out)
+            return SYS_ERR_TIMEOUT;
+        event = ProductControl_Event(s_control.component);
+        if (event != NULL && event->real_hardware && event->command_id == s_control.command_id)
+            return event->result != SYS_OK ? event->result : event->hardware.first_fault;
+        return status->first_fault != SYS_OK ? status->first_fault : SYS_ERR_PROTOCOL;
+    }
+    if (status->planning && !status->timed_out)
+    {
+        *pending = true;
+        return SYS_ERR_BUSY;
+    }
+    if (status->first_fault != SYS_OK)
+        return status->first_fault;
+    if ((status->uncertain & s_control.component) != 0U ||
+        ((status->active & s_control.component) != 0U) != s_control.enabled)
+        return SYS_ERR_PROTOCOL;
+    return SYS_OK;
+}
+
+//各模块提供所属任务发布的本地副本，查询失败时有效位保持空。
+static void ProductControl_Snapshot(IpcProductSnapshot_t *snapshot)
+{
+    snapshot->system.uptime_ms = Platform_TimeGetMs();
+    snapshot->system.ipc_peer_state = s_control.ipc.peer_state;
+    snapshot->system.ipc_result = s_control.ipc.read_result;
+    snapshot->config.last_result = SYS_ERR_NOT_SUPPORTED;
+    if (!AppV3_BusinessReady())
+        return;
+
+    (void)CameraService_ReadProductStatus(&snapshot->camera);
+    (void)UsbService_ReadProductStatus(&snapshot->usb);
+}
+
+//仅推进一次异步协调，不在IPC轮次阻塞Control。
+void AppV3_ProductControlPoll(void)
+{
+    if (IPC_Service_GetRuntimeStatus(&s_control.ipc) != SYS_OK)
+        return;
+    (void)IPC_ProductServer_Poll(&s_business, Platform_TimeGetMs(), s_control.ipc.peer_state == IPC_PEER_ONLINE);
+}

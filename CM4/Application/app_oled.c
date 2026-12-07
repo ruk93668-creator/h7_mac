@@ -9,6 +9,7 @@
 #include "oled_ui_menu.h"
 #include "oled_ui_input.h"
 #include "oled_ui_tools.h"
+#include "product_menu.h"
 #include "platform_time.h"
 #include "bsp_u7.h"
 
@@ -39,8 +40,14 @@ static SysResult_t App_OledConsumeInput(void)
     uint32_t now = Platform_TimeGetMs();
     SysResult_t result = SYS_OK;
 
+    ProductMenu_Poll((OledUiPageId_t)s_page_state.current, now, &s_oled_popup);
     while ((event = OledUi_InputTake(&s_oled_input_queue)) != 0U)
     {
+        if (ProductMenu_Handle((OledUiPageId_t)s_page_state.current, event, now, &s_oled_popup))
+        {
+            OledUi_InputDiscard(&s_oled_input_queue);
+            break;
+        }
         if (OledUi_PopupEvent(&s_oled_popup, event, now))
         {
             OledUi_InputDiscard(&s_oled_input_queue);
@@ -368,7 +375,8 @@ static void App_OledRefresh(void *context)
             if (counters.heartbeat_valid)
                 counters.peer_heartbeat = runtime.peer_heartbeat;
             result = OledUi_MenuRenderVisual(oled, &s_page_state, &visual,
-                (OledUi_StatusBuild(page->id, &view, &counters, &status) ||
+                (ProductMenu_BuildStatus(page->id, now, &status) ||
+                 OledUi_StatusBuild(page->id, &view, &counters, &status) ||
                  //公共IPC尚未发布任务诊断，NULL在窗口显示为未发布。
                  OledUi_SystemBuild(page->id, &view, NULL, NULL, now, &status)) ? &status : NULL, &style);
         }
