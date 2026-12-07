@@ -259,6 +259,10 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=300000) -> 
             attempt_id=attempt["attempt_id"],role="EMULATE",timeout_ms=deadline_ms,
             environment={**worker_environment(runtime),"PYTHONPATH":os.pathsep.join([str(copied),runtime['pythonpath']]),"PYTHONIOENCODING":"utf-8"})
         if output.exists():observations=strict_loads(output.read_bytes())
+    if observations and any(observations.get(k,{}).get('status')!='PASS' or
+                            observations.get(k,{}).get('runtime_id')!=runtime['runtime_id']
+                            for k in ('runtime_before','runtime_after')):
+        raise IntegrityError('real-HAL worker runtime attestation missing or mismatched')
     verify_snapshot(prepared["product_snapshot"]);verify_snapshot(prepared["fixture_snapshot"])
     if _runner_bindings()!=configuration["runner_sources"]:raise IntegrityError("real-HAL Runner changed during transaction")
     if raw_sha256(prepared["helper"]["path"])!=prepared["helper"]["sha256"]:raise IntegrityError("real-HAL helper changed during transaction")
@@ -273,6 +277,7 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=300000) -> 
                     or process["exit_code"]!=(0 if observations and observations["status"]=="PASS" else 1)):
         rows=[{**row,"status":"INVALID","reason":"worker process not validated"} for row in rows]
     raw_refs=[]
+    raw_refs.append(dict(**runtime['manifest'],kind='RUNTIME_INPUT_MANIFEST'))
     if observations:
         path=folder/"observations.json";raw_refs.append({"artifact_ref":path.relative_to(runner.root).as_posix(),"sha256":raw_sha256(path),"kind":"OBSERVATIONS"})
     for reference in ([process["stdout_artifact"],process["stderr_artifact"]] if process else []):
@@ -309,13 +314,13 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=300000) -> 
             raw_artifact_refs=raw_refs,compile_record_ids=[r["record_id"] for r in records],link_record_ids=[linked["record_id"]] if linked else [],process_ids=[process["process_id"]] if process else [])
         validate_record("result",core.to_dict())
         record={**core.to_dict(),"record_type":"CaseResult","record_id":structural_digest("tir.qspi-hal-case",{"attempt_id":attempt["attempt_id"],"native_id":row["native_id"]}),
-            "suite_id":"QSPI-REAL-HAL","profile":profile,"optimization":prepared["optimization"],"attempt_id":attempt["attempt_id"],"input_set_id":prepared["input_set_id"],
+            "suite_id":"QSPI-REAL-HAL","profile":profile,"optimization":prepared["optimization"],"attempt_id":attempt["attempt_id"],"input_set_id":prepared["input_set_id"],"runtime_id":runtime['runtime_id'],
             "native_case_id":row["native_id"],"source_binding":source_binding,"terminal_marker":source_binding["expected_terminal_marker"] if status=="PASS" else None,
             "case_spec":case_spec,"observations":row,"coverage_relation":prepared["coverage_relation"],"hardware":"NOT_RUN"}
         path=store.put(record);record["raw_artifact_refs"] += [{"artifact_ref":path,"sha256":raw_sha256(runner.root/path),"kind":"CASE_RESULT"}]
         record["evidence_root"]=str(runner.root);results.append(record)
     result={"schema_version":1,"profile":profile,"optimization":prepared["optimization"],"cases":results,"attempt_id":attempt["attempt_id"],
-        "coverage_relation":prepared["coverage_relation"],"build_attempt_state":closure["state"],
+        "coverage_relation":prepared["coverage_relation"],"build_attempt_state":closure["state"],"runtime_id":runtime['runtime_id'],"runtime_binding":runtime,
         "status":"PASS" if closure["state"]=="SUCCEEDED" and all(r["status"]=="PASS" for r in results) else "NEEDS_FIX","hardware":"NOT_RUN"}
     proof_files=comparison_files(runtime);used={r['path'] for r in proof_files}
     def proof(path,logical,role):
@@ -359,8 +364,8 @@ def main(argv=None):
     if raw_sha256(request["helper"]["path"])!=request["helper"]["sha256"]:raise IntegrityError("real-HAL worker helper changed")
     from ..runtime_inputs import worker_attest
     before=worker_attest();result=emulate(args.axf,request)
-    result['runtime_attestation_before']=before
-    result['runtime_attestation_after']=worker_attest()
+    result['runtime_before']=before
+    result['runtime_after']=worker_attest()
     with args.output.open("xb") as stream:stream.write(canonical_bytes(result)+b"\n")
     return 0 if result["status"]=="PASS" else 1
 

@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 @unittest.skipUnless(Path('D:/32/ARM/ARMCC/Bin/armcc.exe').is_file(), 'ARMCC5 is required')
 class RealToolchainTests(unittest.TestCase):
     def setUp(self):
-        workspace = Path(__file__).resolve().parents[3]
+        workspace = Path(os.environ.get('TIR_TEST_REPO', Path(__file__).resolve().parents[3])).resolve()
         self.root = workspace/'output/QspiMainlineR1/P1/toolchain-tests'/uuid.uuid4().hex
         self.root.mkdir(parents=True, exist_ok=False)
         self.log = EventLog(self.root/'journal/events.jsonl')
@@ -132,7 +132,7 @@ class RealToolchainTests(unittest.TestCase):
 @unittest.skipUnless(os.name=='nt' and sys.maxsize>2**32,'64-bit Windows process observation')
 class CaptureTests(unittest.TestCase):
     def test_actual_nested_process_exit(self):
-        workspace=Path(__file__).resolve().parents[3]
+        workspace=Path(os.environ.get('TIR_TEST_REPO', Path(__file__).resolve().parents[3])).resolve()
         dest=workspace/'output/QspiMainlineR1/P1/capture-tests'/uuid.uuid4().hex
         command=[sys.executable,'-c','import subprocess,sys; subprocess.run([sys.executable,"-c","raise SystemExit(7)"]); raise SystemExit(0)']
         result=capture(command,workspace,dest,30)
@@ -141,7 +141,7 @@ class CaptureTests(unittest.TestCase):
         self.assertTrue(all(r.get('argv') and r.get('cwd') and r.get('executable_sha256') for r in result['processes']))
 
     def test_actual_process_instances_have_unique_capture_identity(self):
-        workspace=Path(__file__).resolve().parents[3]
+        workspace=Path(os.environ.get('TIR_TEST_REPO', Path(__file__).resolve().parents[3])).resolve()
         dest=workspace/'output/QspiMainlineR1/P1/capture-tests'/uuid.uuid4().hex
         command=[sys.executable,'-c','import subprocess,sys; [subprocess.run([sys.executable,"-c","raise SystemExit(0)",str(i)]) for i in range(24)]']
         result=capture(command,workspace,dest,90)
@@ -160,7 +160,7 @@ class CaptureTests(unittest.TestCase):
 @unittest.skipUnless(Path('D:/32/UV4/UV4.exe').is_file(),'Keil UV4 required')
 class KeilActualTests(unittest.TestCase):
     def test_actual_keil_rebuild(self):
-        workspace=Path(__file__).resolve().parents[3]
+        workspace=Path(os.environ.get('TIR_TEST_REPO', Path(__file__).resolve().parents[3])).resolve()
         runner=Runner.create(workspace/'output/QspiMainlineR1/P1/keil-minimal',plan_digest=raw_hash(__file__))
         root=runner.root
         tree=root/'inputs/product';mdk=tree/'MDK-ARM';mdk.mkdir(parents=True)

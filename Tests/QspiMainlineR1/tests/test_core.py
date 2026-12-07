@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -17,7 +18,8 @@ from tir.model import CaseResult, Cell, ExpectedLink, ExpectedUnit, Status, vali
 from tir.planner import attempt_id, bind_build_plan, expand, validate_build_plan
 from tir.snapshot import capture_files, identify_tool, materialize, verify_snapshot
 
-REPO = Path(__file__).resolve().parents[3]
+#冻结框架可以位于无 Git 的隔离树，源码仓库由正式自测入口显式提供。
+REPO = Path(os.environ.get("TIR_TEST_REPO",str(Path(__file__).resolve().parents[3]))).resolve()
 FROZEN = "3f02925785c0dfda3fadbd155b01abcf46fd0e32"
 
 

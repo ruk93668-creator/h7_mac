@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import subprocess
 
 from .evidence import render_report, seal, verify, write_new
 from .hashes import raw_sha256, structural_digest
@@ -20,11 +21,18 @@ def source_binding(root: Path) -> list[dict]:
 
 
 def selftest(args) -> int:
+    from .runtime_inputs import prepare_runtime,verify_runtime,worker_environment
     source = Path(__file__).resolve().parents[1]
     before = source_binding(source)
     plan_digest = structural_digest('tir.infrastructure.selftest', before)
     runner = Runner.create(args.output, plan_digest=plan_digest)
     try:
+        runtime=prepare_runtime(runner.root,args.dependencies)
+        repo=args.repo.resolve(strict=True)
+        revision=subprocess.check_output(['git','-c','safe.directory='+str(repo),'rev-parse','HEAD'],cwd=repo).decode().strip()
+        project=repo/'MDK-ARM/h7_mac.uvprojx'
+        write_new(runner.root/'inputs/selftest_repository.json',{'root':str(repo),'revision':revision,
+            'project_sha256':raw_sha256(project),'runtime_id':runtime['runtime_id']})
         for entry in before:
             target = runner.root / 'inputs/selftest_source' / entry['path']
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -32,14 +40,19 @@ def selftest(args) -> int:
                 stream.write((source / entry['path']).read_bytes())
         write_new(runner.root / 'inputs/selftest_sources.json', {'files': before, 'python': sys.executable,
                                                                'python_sha256': raw_sha256(Path(sys.executable))})
-        attempt = runner.attempts.allocate('infrastructure/selftest', plan_digest, plan_digest)
+        input_digest=structural_digest('tir.infrastructure-selftest-input',{'sources':before,'runtime_id':runtime['runtime_id'],
+            'repository_revision':revision,'project_sha256':raw_sha256(project)})
+        attempt = runner.attempts.allocate('infrastructure/selftest', input_digest, plan_digest)
         report = runner.root / 'results/selftest.json'
-        paths = [str(source), *[str(p.resolve()) for p in args.dependencies]]
+        paths = [str(source), runtime['pythonpath']]
         process = runner.processes.spawn([sys.executable, '-m', 'tir.test_worker', '--output', str(report),
                                           '--start', str(source / 'tests')], source,
                                          attempt_id=attempt['attempt_id'], role='INFRASTRUCTURE_TEST',
                                          timeout_ms=args.timeout_ms,
-                                         environment={'PYTHONPATH': os.pathsep.join(paths), 'PYTHONIOENCODING': 'utf-8'})
+                                         environment={**worker_environment(runtime),'PYTHONPATH': os.pathsep.join(paths),
+                                            'PYTHONIOENCODING':'utf-8','TIR_TEST_REPO':str(repo),
+                                            'GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'safe.directory','GIT_CONFIG_VALUE_0':str(repo)})
+        verify_runtime(runtime)
         unchanged = source_binding(source) == before
         success = process['status'] == 'SUCCEEDED' and unchanged and report.is_file()
         if report.is_file():
@@ -63,6 +76,7 @@ def main(argv=None) -> int:
     sub = parser.add_subparsers(dest='command', required=True)
     test = sub.add_parser('selftest')
     test.add_argument('--output', type=Path, required=True)
+    test.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     test.add_argument('--dependencies', type=Path, action='append', default=[])
     test.add_argument('--timeout-ms', type=int, default=300000)
     vertical = sub.add_parser('vertical')

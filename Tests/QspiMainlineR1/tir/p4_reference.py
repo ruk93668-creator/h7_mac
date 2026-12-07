@@ -11,6 +11,7 @@ from .audit import FROZEN, audit
 from .evidence import freeze_build_spec, seal, write_new
 from .hashes import IntegrityError, raw_sha256, strict_loads, structural_digest
 from .runner import Runner
+from .runtime_inputs import prepare_runtime,verify_runtime,worker_environment
 
 
 def _git(root: Path, *arguments: str) -> bytes:
@@ -44,11 +45,17 @@ def run_reference(repo: Path, reference: Path, output: Path, group: str,
                            run_id='ref-' + group + '-' + optimization + '-' + uuid.uuid4().hex)
     result = None
     try:
+        runtime = prepare_runtime(runner.root,dependencies)
+        input_value['runtime_id'] = runtime['runtime_id']
+        input_id = structural_digest('tir.legacy-reference-input',input_value)
         write_new(runner.root / 'inputs/admission.json', admission)
         write_new(runner.root / 'inputs/originals.json', input_value)
         helper = Path(__file__).with_name('adapters') / 'keil_capture.py'
         helper_copy = runner.root / 'inputs/observer.py'
         helper_copy.write_bytes(helper.read_bytes())
+        bootstrap = runner.root/'inputs/import_observer'
+        bootstrap.mkdir()
+        (bootstrap/'sitecustomize.py').write_bytes(Path(__file__).with_name('legacy_sitecustomize.py').read_bytes())
         write_new(runner.root / 'inputs/observer.json', {'sha256':raw_sha256(helper_copy),
             'source_path':str(helper), 'role':'TRANSPARENT_HOST_DEBUG_PROCESS_OBSERVER',
             'prior_validation':'P1 real compiler/assembler/linker and UV4 nested capture',
@@ -62,6 +69,8 @@ def run_reference(repo: Path, reference: Path, output: Path, group: str,
         # 输出树仅由原入口创建；每次新 run/new attempt，从不覆盖历史输出。
         folder = runner.root / 'attempts' / attempt['attempt_id']
         trace = folder / 'capture'
+        imports = folder/'import_audit'
+        imports.mkdir()
         control = runner.root / 'legacy_output'
         command = [sys.executable, str(reference/'Tests/QspiFlashQ1/Integration/regression.py'),
                    str(control), '--group', group, '--optimization', optimization]
@@ -71,8 +80,9 @@ def run_reference(repo: Path, reference: Path, output: Path, group: str,
             'observer_command':invoke, 'reference_root':str(reference), 'input_set_id':input_id})
         process = runner.processes.spawn(invoke, reference, attempt_id=attempt['attempt_id'],
             role='INDEPENDENT_LEGACY_REFERENCE', timeout_ms=timeout_ms + 20000,
-            environment={'PYTHONPATH':os.pathsep.join(str(p.resolve()) for p in dependencies),
+            environment={**worker_environment(runtime),'PYTHONPATH':os.pathsep.join([str(bootstrap),runtime['pythonpath']]),
                          'PYTHONIOENCODING':'utf-8', 'PYTHONDONTWRITEBYTECODE':'1',
+                         'TIR_LEGACY_IMPORT_AUDIT':str(imports),
                          'GIT_CONFIG_COUNT':'1', 'GIT_CONFIG_KEY_0':'safe.directory',
                          'GIT_CONFIG_VALUE_0':str(reference)})
         observed = strict_loads((trace/'process_trace.json').read_bytes()) if (trace/'process_trace.json').is_file() else None
@@ -84,15 +94,27 @@ def run_reference(repo: Path, reference: Path, output: Path, group: str,
                 actual_optimization.append({'pid':row['pid'], 'argv':row.get('effective_argv'),
                     'optimization':[a for a in row.get('effective_argv',[]) if a in {'-O0','-O1','-O2','-O3'}],
                     'executable_sha256':row.get('executable_sha256'), 'exit_code':row.get('exit_code')})
+        import_rows = [strict_loads(p.read_bytes()) for p in imports.glob('*.json')]
+        python_processes = [r for r in (observed or {}).get('processes',[])
+                            if Path(r.get('executable_path','')).name.lower() in {'python.exe','python3.exe'}]
+        missing = [r.get('capture_id',r['pid']) for r in python_processes if not any(
+            x['pid']==r['pid'] and r['started_monotonic_ns']<=x['started_monotonic_ns']<=r.get('ended_monotonic_ns',0)
+            for x in import_rows)]
+        observer_rows=[r for r in import_rows if r['pid']==process['pid']]
+        imports_ok = (not missing and len(import_rows)==len(python_processes)+len(observer_rows)
+                      and len(observer_rows)<=1 and all(x['status']=='PASS' for x in import_rows))
+        verify_runtime(runtime)
         unchanged = not _git(reference, 'status', '--porcelain', '--untracked-files=no')
         unchanged &= all(raw_sha256(reference/r['source_path']) == r['sha256'] for r in originals)
-        capture_ok = bool(observed and observed.get('capture_complete') and unchanged and tools)
+        capture_ok = bool(observed and observed.get('capture_complete') and unchanged and tools and imports_ok)
         final_attempt = runner.attempts.finish(attempt['attempt_id'])
         result = {'status':'NOT_VERIFIED' if capture_ok else 'BLOCKED',
             'scope':'INDEPENDENT_OLD_CONTROL_NOT_P4_EQUIVALENCE', 'group':group,
             'optimization_requested':optimization, 'old_hal_optimization':'O2_FIXED_NOT_OUTER_LABEL',
             'process_exit_code':process.get('exit_code'), 'capture_complete':capture_ok,
             'original_sources_unchanged':bool(unchanged), 'tool_processes':len(tools),
+            'runtime_id':runtime['runtime_id'],'import_audit_complete':imports_ok,'missing_import_records':missing,
+            'import_audit_records':len(import_rows),
             'actual_compile_commands':actual_optimization, 'build_attempt_state':final_attempt['state'],
             'trace_artifact':(trace/'process_trace.json').relative_to(runner.root).as_posix(),
             'legacy_output':control.relative_to(runner.root).as_posix(), 'hardware':'NOT_RUN'}

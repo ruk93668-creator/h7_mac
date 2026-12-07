@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 from dataclasses import dataclass
 import hashlib
 import json
@@ -263,6 +264,10 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
                  attempt_id=attempt["attempt_id"],role="EMULATE",timeout_ms=remaining,
                  environment={**worker_environment(runtime),"PYTHONPATH":os.pathsep.join([str(copied),runtime['pythonpath']]),"PYTHONIOENCODING":"utf-8"})
             if output.is_file():observations=json.loads(output.read_bytes())
+    if observations and any(observations.get(k,{}).get('status')!='PASS' or
+                            observations.get(k,{}).get('runtime_id')!=runtime['runtime_id']
+                            for k in ('runtime_before','runtime_after')):
+        raise IntegrityError('worker runtime attestation missing or mismatched')
     # 原始输入与新执行器在结束时再次核对；失败不追认新摘要。
     for extra in prepared.get("additional_generated_inputs",[]):
         if raw_sha256(Path(extra["path"]))!=extra["sha256"]:raise IntegrityError("diagnostic generated input changed during run")
@@ -275,6 +280,7 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
     closure=runner.attempts.finish(attempt["attempt_id"])
     rows=[];store=RecordStore(runner.root)
     raw_refs=[]
+    raw_refs.append(dict(**runtime['manifest'],kind='RUNTIME_INPUT_MANIFEST'))
     if observations:
         observation_path=folder/"observations.json"
         raw_refs.append(dict(artifact_ref=observation_path.relative_to(runner.root).as_posix(),sha256=raw_sha256(observation_path),kind="OBSERVATIONS",bytes=observation_path.stat().st_size))
@@ -312,7 +318,6 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
              compile_record_ids=(compiled["record_id"],),link_record_ids=(linked["record_id"],) if linked else (),
              process_ids=(process["process_id"],) if process else ())
         validate_record("result",core.to_dict())
-        import copy
         case_spec=copy.deepcopy(case['case_spec'])
         for assertion in case_spec['assertion_sources']:
             path=original_root/assertion['source_path']
@@ -321,7 +326,7 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
         validate_record('case_spec',case_spec)
         record=dict(**core.to_dict(),record_type="CaseResult",record_id=structural_digest("tir.qspi-case",dict(attempt_id=attempt["attempt_id"],case_id=case["case_id"])),
                     suite_id="QSPI-"+prepared["profile"].upper(),profile="core",optimization=prepared["optimization"],
-                    attempt_id=attempt["attempt_id"],input_set_id=prepared["input_set_id"],native_case_id=case["case_id"],display_name=case["display_name"],
+                    attempt_id=attempt["attempt_id"],input_set_id=prepared["input_set_id"],runtime_id=runtime['runtime_id'],native_case_id=case["case_id"],display_name=case["display_name"],
                     source_binding=source_binding,terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,
                     case_spec=case_spec,observations={k:v for k,v in observed.items() if k not in {'elapsed_ns','case_spec'}} if observed else None,
                     original_observation=observed,source_revision=FIXTURE_REVISION,source_path=prepared["source"],hardware="NOT_RUN")
@@ -332,7 +337,7 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
     result=dict(profile=prepared["profile"],optimization=prepared["optimization"],cell_id=cell_id,attempt_id=attempt["attempt_id"],
                 status="PASS" if closure["state"]=="SUCCEEDED" and all(r["status"]=="PASS" for r in rows) else "NEEDS_FIX",
                 cases=len(rows),passed=sum(r["status"]=="PASS" for r in rows),assertions=sum(r["assertion_count"] or 0 for r in rows),
-                build_attempt_state=closure["state"],results=rows,hardware="NOT_RUN")
+                build_attempt_state=closure["state"],runtime_id=runtime['runtime_id'],runtime_binding=runtime,results=rows,hardware="NOT_RUN")
     files=comparison_files(runtime);used={r['path'] for r in files}
     def proof(path,logical,role):
         bound=tools._bind(Path(path),'comparison_input');ref=bound['artifact_ref']
@@ -424,8 +429,8 @@ def worker(argv=None) -> int:
     if request["optimization"]!=args.optimization:raise IntegrityError("worker optimization metadata mismatch")
     from ..runtime_inputs import worker_attest
     before=worker_attest();result=emulate(args.axf,request)
-    result['runtime_attestation_before']=before
-    result['runtime_attestation_after']=worker_attest()
+    result['runtime_before']=before
+    result['runtime_after']=worker_attest()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with args.output.open("xb") as stream:stream.write(canonical_bytes(result)+b"\n")
     return int(result["status"]!="PASS")
