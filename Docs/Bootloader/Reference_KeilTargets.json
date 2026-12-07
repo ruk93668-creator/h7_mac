@@ -1,0 +1,1442 @@
+[
+  {
+    "application_rom": {
+      "size": "0xd800",
+      "start": "0x8004000"
+    },
+    "create_hex": "1",
+    "defines": "USE_HAL_DRIVER,PY32F071xB,APPLICATION_A_BUILD",
+    "device": "PY32F071xB",
+    "groups": [
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "startup_py32f071xx.s",
+            "path": "..\\core\\Startup\\startup_py32f071xx.s"
+          }
+        ],
+        "include_in_build": null,
+        "name": "STARTUP"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "main.c",
+            "path": "..\\core\\Src\\main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_msp.c",
+            "path": "..\\core\\Src\\py32f071_hal_msp.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_timebase_tim.c",
+            "path": "..\\core\\Src\\py32f071_hal_timebase_tim.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_it.c",
+            "path": "..\\core\\Src\\py32f071_it.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "system_py32f071.c",
+            "path": "..\\core\\Src\\system_py32f071.c"
+          }
+        ],
+        "include_in_build": null,
+        "name": "CORE"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_adc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_adc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_adc_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_adc_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_comp.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_comp.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_cortex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_cortex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_crc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_crc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_ctc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_ctc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_dac.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_dac.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_dac_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_dac_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_div.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_div.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_dma.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_dma.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_exti.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_exti.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_flash.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_flash.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_gpio.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_gpio.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_i2c.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_i2c.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_i2s.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_i2s.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_irda.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_irda.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_iwdg.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_iwdg.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_lcd.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_lcd.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_lptim.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_lptim.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_opa.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_opa.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_opa_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_opa_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_pwr.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_pwr.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rcc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rcc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rcc_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rcc_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rtc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rtc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rtc_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rtc_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_smartcard.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_smartcard.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_spi.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_spi.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_tim.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_tim.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_tim_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_tim_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_uart.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_uart.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_usart.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_usart.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_wwdg.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_wwdg.c"
+          }
+        ],
+        "include_in_build": null,
+        "name": "HAL"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "croutine.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\croutine.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "event_groups.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\event_groups.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "list.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\list.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "queue.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\queue.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "stream_buffer.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\stream_buffer.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "tasks.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\tasks.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "timers.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\timers.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "port.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\portable\\RVDS\\ARM_CM0\\port.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "heap_4.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\portable\\MemMang\\heap_4.c"
+          }
+        ],
+        "include_in_build": null,
+        "name": "Middlewares"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "bsp_gpio.c",
+            "path": "..\\BSP\\bsp_gpio.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "bsp_iic.c",
+            "path": "..\\BSP\\bsp_iic.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "bsp_init.c",
+            "path": "..\\BSP\\bsp_init.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "bsp_usart.c",
+            "path": "..\\BSP\\bsp_usart.c"
+          }
+        ],
+        "include_in_build": "1",
+        "name": "BSP"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": "0",
+            "name": "driver_main.c",
+            "path": "..\\Driver\\driver_main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "key.c",
+            "path": "..\\Driver\\key.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "mpu_6050.c",
+            "path": "..\\Driver\\mpu_6050.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "oled.c",
+            "path": "..\\Driver\\oled.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ota_uart.c",
+            "path": "..\\Driver\\ota_uart.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ble.c",
+            "path": "..\\Driver\\ble.c"
+          }
+        ],
+        "include_in_build": null,
+        "name": "Driver"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "service_display.c",
+            "path": "..\\Service\\service_display.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "service_enmu.c",
+            "path": "..\\Service\\service_enmu.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "service_main.c",
+            "path": "..\\Service\\service_main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "service_mpu_6050.c",
+            "path": "..\\Service\\service_mpu_6050.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ota_protocol.c",
+            "path": "..\\Service\\ota_protocol.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ota_receiver.c",
+            "path": "..\\Service\\ota_receiver.c"
+          }
+        ],
+        "include_in_build": null,
+        "name": "service"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "app_main.c",
+            "path": "..\\App\\app_main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "app_settings.c",
+            "path": "..\\App\\app_settings.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_arcade.c",
+            "path": "..\\App\\game_arcade.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_snake.c",
+            "path": "..\\App\\game_snake.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_dino.c",
+            "path": "..\\App\\game_dino.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_manager.c",
+            "path": "..\\App\\game_manager.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_util.c",
+            "path": "..\\App\\game_util.c"
+          }
+        ],
+        "include_in_build": null,
+        "name": "App"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": "0",
+            "name": "boot_mian.c",
+            "path": "..\\boot\\boot_mian.c"
+          },
+          {
+            "include_in_build": "0",
+            "name": "boot_jump.c",
+            "path": "..\\boot\\boot_jump.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "boot_flash.c",
+            "path": "..\\boot\\boot_flash.c"
+          },
+          {
+            "include_in_build": "0",
+            "name": "boot_it.c",
+            "path": "..\\boot\\boot_it.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_config.h",
+            "path": "..\\boot\\boot_config.h"
+          },
+          {
+            "include_in_build": "0",
+            "name": "boot_select.c",
+            "path": "..\\boot\\boot_select.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "boot_metadata.c",
+            "path": "..\\boot\\boot_metadata.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "boot_crc.c",
+            "path": "..\\boot\\boot_crc.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "app_update.c",
+            "path": "..\\boot\\app_update.c"
+          }
+        ],
+        "include_in_build": "0",
+        "name": "boot"
+      }
+    ],
+    "include_paths": "..\\Core\\Inc;..\\Platform\\CMSIS\\Include;..\\Platform\\CMSIS\\Device\\PY32F071\\Include;..\\Platform\\PY32F071_HAL_Driver\\Inc;..\\Middlewares\\FreeRTOS\\Source\\include;..\\Middlewares\\FreeRTOS\\Source\\portable\\RVDS\\ARM_CM0;..\\App;..\\BSP;..\\Service;..\\Driver;..\\boot",
+    "output": ".\\Objects\\ApplicationA\\",
+    "output_name": "yxj",
+    "ram": {
+      "size": "0x4000",
+      "start": "0x20000000"
+    },
+    "scatter": "",
+    "target": "Application_A",
+    "use_memory_layout": "1"
+  },
+  {
+    "application_rom": {
+      "size": "0xd800",
+      "start": "0x8011800"
+    },
+    "create_hex": "1",
+    "defines": "USE_HAL_DRIVER,PY32F071xB,APPLICATION_B_BUILD",
+    "device": "PY32F071xB",
+    "groups": [
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "startup_py32f071xx.s",
+            "path": "..\\core\\Startup\\startup_py32f071xx.s"
+          }
+        ],
+        "include_in_build": null,
+        "name": "STARTUP"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": "1",
+            "name": "main.c",
+            "path": "..\\core\\Src\\main.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "py32f071_hal_msp.c",
+            "path": "..\\core\\Src\\py32f071_hal_msp.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "py32f071_hal_timebase_tim.c",
+            "path": "..\\core\\Src\\py32f071_hal_timebase_tim.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "py32f071_it.c",
+            "path": "..\\core\\Src\\py32f071_it.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "system_py32f071.c",
+            "path": "..\\core\\Src\\system_py32f071.c"
+          }
+        ],
+        "include_in_build": null,
+        "name": "CORE"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": "1",
+            "name": "py32f071_hal.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_adc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_adc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_adc_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_adc_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_comp.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_comp.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "py32f071_hal_cortex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_cortex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_crc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_crc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_ctc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_ctc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_dac.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_dac.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_dac_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_dac_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_div.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_div.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_dma.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_dma.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_exti.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_exti.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "py32f071_hal_flash.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_flash.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_gpio.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_gpio.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_i2c.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_i2c.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_i2s.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_i2s.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_irda.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_irda.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_iwdg.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_iwdg.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_lcd.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_lcd.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_lptim.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_lptim.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_opa.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_opa.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_opa_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_opa_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_pwr.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_pwr.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rcc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rcc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rcc_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rcc_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rtc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rtc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rtc_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rtc_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_smartcard.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_smartcard.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_spi.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_spi.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_tim.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_tim.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_tim_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_tim_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_uart.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_uart.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_usart.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_usart.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_wwdg.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_wwdg.c"
+          }
+        ],
+        "include_in_build": "1",
+        "name": "HAL"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "croutine.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\croutine.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "event_groups.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\event_groups.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "list.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\list.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "queue.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\queue.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "stream_buffer.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\stream_buffer.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "tasks.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\tasks.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "timers.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\timers.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "port.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\portable\\RVDS\\ARM_CM0\\port.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "heap_4.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\portable\\MemMang\\heap_4.c"
+          }
+        ],
+        "include_in_build": "1",
+        "name": "Middlewares"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "bsp_gpio.c",
+            "path": "..\\BSP\\bsp_gpio.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "bsp_iic.c",
+            "path": "..\\BSP\\bsp_iic.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "bsp_init.c",
+            "path": "..\\BSP\\bsp_init.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "bsp_usart.c",
+            "path": "..\\BSP\\bsp_usart.c"
+          }
+        ],
+        "include_in_build": "1",
+        "name": "BSP"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": "0",
+            "name": "driver_main.c",
+            "path": "..\\Driver\\driver_main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "key.c",
+            "path": "..\\Driver\\key.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "mpu_6050.c",
+            "path": "..\\Driver\\mpu_6050.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "oled.c",
+            "path": "..\\Driver\\oled.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ota_uart.c",
+            "path": "..\\Driver\\ota_uart.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ble.c",
+            "path": "..\\Driver\\ble.c"
+          }
+        ],
+        "include_in_build": "1",
+        "name": "Driver"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "service_display.c",
+            "path": "..\\Service\\service_display.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "service_enmu.c",
+            "path": "..\\Service\\service_enmu.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "service_main.c",
+            "path": "..\\Service\\service_main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "service_mpu_6050.c",
+            "path": "..\\Service\\service_mpu_6050.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ota_protocol.c",
+            "path": "..\\Service\\ota_protocol.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ota_receiver.c",
+            "path": "..\\Service\\ota_receiver.c"
+          }
+        ],
+        "include_in_build": "1",
+        "name": "service"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "app_main.c",
+            "path": "..\\App\\app_main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "app_settings.c",
+            "path": "..\\App\\app_settings.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_arcade.c",
+            "path": "..\\App\\game_arcade.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_snake.c",
+            "path": "..\\App\\game_snake.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_dino.c",
+            "path": "..\\App\\game_dino.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_manager.c",
+            "path": "..\\App\\game_manager.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_util.c",
+            "path": "..\\App\\game_util.c"
+          }
+        ],
+        "include_in_build": "1",
+        "name": "App"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "boot_mian.c",
+            "path": "..\\boot\\boot_mian.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_jump.c",
+            "path": "..\\boot\\boot_jump.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "boot_flash.c",
+            "path": "..\\boot\\boot_flash.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_it.c",
+            "path": "..\\boot\\boot_it.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_config.h",
+            "path": "..\\boot\\boot_config.h"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_select.c",
+            "path": "..\\boot\\boot_select.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "boot_metadata.c",
+            "path": "..\\boot\\boot_metadata.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "boot_crc.c",
+            "path": "..\\boot\\boot_crc.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "app_update.c",
+            "path": "..\\boot\\app_update.c"
+          }
+        ],
+        "include_in_build": "0",
+        "name": "boot"
+      }
+    ],
+    "include_paths": "..\\Core\\Inc;..\\Platform\\CMSIS\\Include;..\\Platform\\CMSIS\\Device\\PY32F071\\Include;..\\Platform\\PY32F071_HAL_Driver\\Inc;..\\Middlewares\\FreeRTOS\\Source\\include;..\\Middlewares\\FreeRTOS\\Source\\portable\\RVDS\\ARM_CM0;..\\App;..\\BSP;..\\Service;..\\Driver;..\\boot",
+    "output": ".\\Objects\\ApplicationB\\",
+    "output_name": "yxj",
+    "ram": {
+      "size": "0x4000",
+      "start": "0x20000000"
+    },
+    "scatter": "",
+    "target": "Application_B",
+    "use_memory_layout": "1"
+  },
+  {
+    "application_rom": {
+      "size": "0x4000",
+      "start": "0x8000000"
+    },
+    "create_hex": "0",
+    "defines": "USE_HAL_DRIVER,PY32F071xB,BOOTLOADER_BUILD",
+    "device": "PY32F071xB",
+    "groups": [
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "startup_py32f071xx.s",
+            "path": "..\\core\\Startup\\startup_py32f071xx.s"
+          }
+        ],
+        "include_in_build": null,
+        "name": "STARTUP"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": "0",
+            "name": "main.c",
+            "path": "..\\core\\Src\\main.c"
+          },
+          {
+            "include_in_build": "0",
+            "name": "py32f071_hal_msp.c",
+            "path": "..\\core\\Src\\py32f071_hal_msp.c"
+          },
+          {
+            "include_in_build": "0",
+            "name": "py32f071_hal_timebase_tim.c",
+            "path": "..\\core\\Src\\py32f071_hal_timebase_tim.c"
+          },
+          {
+            "include_in_build": "0",
+            "name": "py32f071_it.c",
+            "path": "..\\core\\Src\\py32f071_it.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "system_py32f071.c",
+            "path": "..\\core\\Src\\system_py32f071.c"
+          }
+        ],
+        "include_in_build": null,
+        "name": "CORE"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": "1",
+            "name": "py32f071_hal.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_adc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_adc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_adc_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_adc_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_comp.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_comp.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "py32f071_hal_cortex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_cortex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_crc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_crc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_ctc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_ctc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_dac.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_dac.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_dac_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_dac_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_div.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_div.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_dma.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_dma.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_exti.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_exti.c"
+          },
+          {
+            "include_in_build": "1",
+            "name": "py32f071_hal_flash.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_flash.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_gpio.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_gpio.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_i2c.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_i2c.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_i2s.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_i2s.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_irda.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_irda.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_iwdg.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_iwdg.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_lcd.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_lcd.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_lptim.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_lptim.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_opa.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_opa.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_opa_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_opa_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_pwr.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_pwr.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rcc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rcc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rcc_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rcc_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rtc.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rtc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_rtc_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_rtc_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_smartcard.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_smartcard.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_spi.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_spi.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_tim.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_tim.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_tim_ex.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_tim_ex.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_uart.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_uart.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_usart.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_usart.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "py32f071_hal_wwdg.c",
+            "path": "..\\Platform\\PY32F071_HAL_Driver\\Src\\py32f071_hal_wwdg.c"
+          }
+        ],
+        "include_in_build": "0",
+        "name": "HAL"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "croutine.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\croutine.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "event_groups.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\event_groups.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "list.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\list.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "queue.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\queue.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "stream_buffer.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\stream_buffer.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "tasks.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\tasks.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "timers.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\timers.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "port.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\portable\\RVDS\\ARM_CM0\\port.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "heap_4.c",
+            "path": "..\\Middlewares\\FreeRTOS\\Source\\portable\\MemMang\\heap_4.c"
+          }
+        ],
+        "include_in_build": "0",
+        "name": "Middlewares"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "bsp_gpio.c",
+            "path": "..\\BSP\\bsp_gpio.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "bsp_iic.c",
+            "path": "..\\BSP\\bsp_iic.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "bsp_init.c",
+            "path": "..\\BSP\\bsp_init.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "bsp_usart.c",
+            "path": "..\\BSP\\bsp_usart.c"
+          }
+        ],
+        "include_in_build": "0",
+        "name": "BSP"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "driver_main.c",
+            "path": "..\\Driver\\driver_main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "key.c",
+            "path": "..\\Driver\\key.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "mpu_6050.c",
+            "path": "..\\Driver\\mpu_6050.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "oled.c",
+            "path": "..\\Driver\\oled.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ota_uart.c",
+            "path": "..\\Driver\\ota_uart.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ble.c",
+            "path": "..\\Driver\\ble.c"
+          }
+        ],
+        "include_in_build": "0",
+        "name": "Driver"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "service_display.c",
+            "path": "..\\Service\\service_display.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "service_enmu.c",
+            "path": "..\\Service\\service_enmu.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "service_main.c",
+            "path": "..\\Service\\service_main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "service_mpu_6050.c",
+            "path": "..\\Service\\service_mpu_6050.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ota_protocol.c",
+            "path": "..\\Service\\ota_protocol.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "ota_receiver.c",
+            "path": "..\\Service\\ota_receiver.c"
+          }
+        ],
+        "include_in_build": "0",
+        "name": "service"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "app_main.c",
+            "path": "..\\App\\app_main.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "app_settings.c",
+            "path": "..\\App\\app_settings.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_arcade.c",
+            "path": "..\\App\\game_arcade.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_snake.c",
+            "path": "..\\App\\game_snake.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_dino.c",
+            "path": "..\\App\\game_dino.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_manager.c",
+            "path": "..\\App\\game_manager.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "game_util.c",
+            "path": "..\\App\\game_util.c"
+          }
+        ],
+        "include_in_build": "0",
+        "name": "App"
+      },
+      {
+        "files": [
+          {
+            "include_in_build": null,
+            "name": "boot_mian.c",
+            "path": "..\\boot\\boot_mian.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_jump.c",
+            "path": "..\\boot\\boot_jump.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_flash.c",
+            "path": "..\\boot\\boot_flash.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_it.c",
+            "path": "..\\boot\\boot_it.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_config.h",
+            "path": "..\\boot\\boot_config.h"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_select.c",
+            "path": "..\\boot\\boot_select.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_metadata.c",
+            "path": "..\\boot\\boot_metadata.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "boot_crc.c",
+            "path": "..\\boot\\boot_crc.c"
+          },
+          {
+            "include_in_build": null,
+            "name": "app_update.c",
+            "path": "..\\boot\\app_update.c"
+          }
+        ],
+        "include_in_build": null,
+        "name": "boot"
+      }
+    ],
+    "include_paths": "..\\Core\\Inc;..\\Platform\\CMSIS\\Include;..\\Platform\\CMSIS\\Device\\PY32F071\\Include;..\\Platform\\PY32F071_HAL_Driver\\Inc;..\\Middlewares\\FreeRTOS\\Source\\include;..\\Middlewares\\FreeRTOS\\Source\\portable\\RVDS\\ARM_CM0;..\\App;..\\BSP;..\\Service;..\\Driver",
+    "output": ".\\Objects\\Bootloader\\",
+    "output_name": "yxj",
+    "ram": {
+      "size": "0x4000",
+      "start": "0x20000000"
+    },
+    "scatter": "",
+    "target": "Bootloader",
+    "use_memory_layout": "1"
+  }
+]

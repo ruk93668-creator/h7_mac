@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\Tools\\run_tests.ps1",
+    "-OutputDirectory",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\audit\\20261207T093941Z-dcf27cd5f2ad\\generated\\host_games"
+  ],
+  "coverage": "Original host App/Service/OLED tests; OTA/boot implementations explicitly excluded",
+  "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference",
+  "executable_sha256": "0ff6f2c94bc7e2833a5f7e16de1622e5dba70396f31c7d5f56381870317e8c46",
+  "hardware": "NOT_RUN",
+  "name": "host_games",
+  "started_utc": "2026-12-07T09:39:48.522095+00:00"
+}

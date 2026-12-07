@@ -1,0 +1,18 @@
+test_firmware.c
+oled.c
+app_main.c
+app_settings.c
+game_arcade.c
+game_dino.c
+game_manager.c
+game_snake.c
+game_util.c
+service_display.c
+service_enmu.c
+service_main.c
+service_mpu_6050.c
+正在生成代码...
+app_settings.obj : error LNK2019: 无法解析的外部符号 OtaUart_SetPort，函数 AppSettings_Init 中引用了该符号
+app_settings.obj : error LNK2019: 无法解析的外部符号 BLE_Wakeup，函数 AppSettings_SetUart 中引用了该符号
+app_settings.obj : error LNK2019: 无法解析的外部符号 BLE_Sleep，函数 AppSettings_SetUart 中引用了该符号
+D:\32\STM32H7\h7_mac_qflash\output\H747Bootloader\audit\20261207T093941Z-dcf27cd5f2ad\generated\host_games\firmware_tests.exe : fatal error LNK1120: 3 个无法解析的外部命令

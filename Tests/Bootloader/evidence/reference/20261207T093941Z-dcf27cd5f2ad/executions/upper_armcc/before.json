@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\Tools\\check_upper_armcc.ps1",
+    "-OutputDirectory",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\audit\\20261207T093941Z-dcf27cd5f2ad\\generated\\upper_armcc"
+  ],
+  "coverage": "Original Cortex-M0+ App/Service compile-only; no boot link or H747 execution",
+  "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference",
+  "executable_sha256": "0ff6f2c94bc7e2833a5f7e16de1622e5dba70396f31c7d5f56381870317e8c46",
+  "hardware": "NOT_RUN",
+  "name": "upper_armcc",
+  "started_utc": "2026-12-07T09:39:53.383230+00:00"
+}

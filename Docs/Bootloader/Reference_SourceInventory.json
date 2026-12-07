@@ -1,0 +1,3743 @@
+{
+  "files": [
+    {
+      "bytes": 496,
+      "lines": 33,
+      "path": ".gitignore",
+      "sha256": "c4fd09e859480f6d69469a468c3865b3735802ee8da080f7db80ef46c7af36e7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1658,
+      "lines": 77,
+      "path": "App/app_main.c",
+      "sha256": "41e59676d24e21a8cb1e4302d52c14981a355ff55350b05b5a16224cfcfcee48",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 140,
+      "lines": 9,
+      "path": "App/app_main.h",
+      "sha256": "6c4a07c0f4d7d280eb53065e47cc9cec20755de1277e94d541f30aa29441ff39",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2834,
+      "lines": 124,
+      "path": "App/app_settings.c",
+      "sha256": "543bfe2f7a5d6f1004b4566bb42dff5ce9471fb53abba2056e0178f5dc977226",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 828,
+      "lines": 29,
+      "path": "App/app_settings.h",
+      "sha256": "d872f15af52053e560c2b93dfb2eecc91531582bd76ce7d480aba66ebd0349f0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 18969,
+      "lines": 475,
+      "path": "App/game_arcade.c",
+      "sha256": "2a048c50b577550e3c94283da9e74c7fa8d981c0d2eb4d3ed674e1922f88cd69",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1085,
+      "lines": 41,
+      "path": "App/game_arcade.h",
+      "sha256": "bf5a5ae0817c46de01c45b23c18d0ca298685136dbc4f3f4d4a12379bc6d83cb",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6732,
+      "lines": 173,
+      "path": "App/game_dino.c",
+      "sha256": "f763b060d12b9e79d2a0628b52b10345454d118a0089754dc0471c6264b2ff13",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 489,
+      "lines": 22,
+      "path": "App/game_dino.h",
+      "sha256": "ed81e85cca1a028dcf6d2d638a914437734c3f7cd10e5f57ba8a17cb9cf08adc",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 248,
+      "lines": 16,
+      "path": "App/game_id.h",
+      "sha256": "6ba1739fa0c69d5308c723daad98ade2052c356cbbce7a94e1b92eed1d323218",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2881,
+      "lines": 107,
+      "path": "App/game_manager.c",
+      "sha256": "fec1931c1580ddea2871f376363abeed006a51d54f99588b03fdb696fc5a9633",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 508,
+      "lines": 23,
+      "path": "App/game_manager.h",
+      "sha256": "7272230f2eef9ca047ed908c7fb78b85beb97000ffeece4ebfa35aa9b014ce25",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6160,
+      "lines": 168,
+      "path": "App/game_snake.c",
+      "sha256": "47947d56b5ba3106c3f9746e766cababda51134ece647264aeda0b8215787053",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 801,
+      "lines": 26,
+      "path": "App/game_snake.h",
+      "sha256": "986bfc1dd6de8ee334deed3bfc7a4694dee415c9ed0d15b1d9a30a9fe163cfb3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1174,
+      "lines": 50,
+      "path": "App/game_util.c",
+      "sha256": "c6f73530ad0b3767ae06ccc1e41a969ca1ff125e6e97833ffeac8737dbbb3a1e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 448,
+      "lines": 14,
+      "path": "App/game_util.h",
+      "sha256": "c4cba7a57aa30ceecb1ad9577e349c465344b0097cd91ca186251bdf256109c2",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3033,
+      "lines": 91,
+      "path": "BSP/bsp_gpio.c",
+      "sha256": "7fede0b64e19b7eab0f0dbadfede7f089cbf662ba80691cb98bc40f80efc3bf8",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 443,
+      "lines": 28,
+      "path": "BSP/bsp_gpio.h",
+      "sha256": "2135d4aba681c3f20edb55a424af7064880f5d06cf41731a6c1a488dfafb178c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4351,
+      "lines": 128,
+      "path": "BSP/bsp_iic.c",
+      "sha256": "a824b279f6a440de9d20888ad6c4281173203e4e866497ab6ac09c3f4382070e",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 1061,
+      "lines": 36,
+      "path": "BSP/bsp_iic.h",
+      "sha256": "2c69d50b08458e234f49abea5f487094ed95ed64684cd8243cbf2fc7e52222e3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 546,
+      "lines": 24,
+      "path": "BSP/bsp_init.c",
+      "sha256": "dfa5e5b4e532f1fc4622b5bf25e6cf74a1afff5e208f93ac91599f04e97f34ad",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 118,
+      "lines": 6,
+      "path": "BSP/bsp_init.h",
+      "sha256": "4587cd87aeec519f32302d660e9665e7a0b5f5de1ba079f13b096172a682fb66",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14668,
+      "lines": 458,
+      "path": "BSP/bsp_usart.c",
+      "sha256": "2af5b5738a9ab9dfd5981dbeff75216156314ee1ff64ecc2d85f3a339c1a356f",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 2233,
+      "lines": 68,
+      "path": "BSP/bsp_usart.h",
+      "sha256": "46bcffbbe5a1f1fdb1626012812bd860fa8d859c4d8806a9770a706c72de5705",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7923,
+      "lines": 70,
+      "path": "Docs/INTEGRATION_REVIEW.md",
+      "sha256": "a39b902ad1d096b7b7da89fa02194e084a0201497d0f2f852ebdfa9b3da6feb4",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7870,
+      "lines": 74,
+      "path": "Docs/OTA_AB_WORK_REPORT_2026-09-09.md",
+      "sha256": "91800560ceff334240f616baadd115da0f3d7d76e4a21784fb646d53cfb985a1",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4443,
+      "lines": 43,
+      "path": "Docs/OTA_WORK_REPORT_2026-09-09.md",
+      "sha256": "12f87f02559a29dac6da39dfa7ffdcf508d76da3c824c2df03dee854cb5ca3c2",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 49173,
+      "lines": 384,
+      "path": "Docs/PY32F071_FreeRTOS_AB_OTA工作报告.docx",
+      "sha256": "bb4c62bcf29752e3dd640cab35f26ddd9a81623430f58828d4a6151b5c7278c0",
+      "text_encoding": "BINARY"
+    },
+    {
+      "bytes": 5354,
+      "lines": 170,
+      "path": "Docs/proposed_low_level.patch",
+      "sha256": "abc623fe8b00ef59c85821180fbc998e9e09853105dff09ab32dead3fd4fc8a4",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 81508,
+      "lines": 653,
+      "path": "Docs/protected_files.sha256.json",
+      "sha256": "22be5f94aa12ddb5fa656dfa3f960e7ae7a3905b4d55135b55e25756f859bd5a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 230,
+      "lines": 17,
+      "path": "Driver/ble.c",
+      "sha256": "893834451dc4629903d10cbbf8b1583328993729372c58517343aac3b2d6b22a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 135,
+      "lines": 10,
+      "path": "Driver/ble.h",
+      "sha256": "2260e60f4c0905ba93686cf05b0870f3a92b66b06bcddcba1e3c3574fe1ed789",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 493,
+      "lines": 23,
+      "path": "Driver/driver_main.c",
+      "sha256": "9d507d2d98726478c3e0b6f406d37f77cef690e98ebfc1591d2b17fb640a2a9c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 395,
+      "lines": 20,
+      "path": "Driver/driver_main.h",
+      "sha256": "c833eda0dcdbfa688577a1c7dc5beb97c7a3eda5b8221cb418e294aaa0b6d002",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5296,
+      "lines": 313,
+      "path": "Driver/key.c",
+      "sha256": "c70aec7f0c79df9e1755f1bbf82d1118c61ba01f0b50c8c9b4d4d2a1ff30e877",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 260,
+      "lines": 15,
+      "path": "Driver/key.h",
+      "sha256": "feb4ccb4a0276c5cc7196350f7b9a20ce52dabd29eaeb6c3c22275d7c4c03118",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 7964,
+      "lines": 434,
+      "path": "Driver/mpu_6050.c",
+      "sha256": "a5f7209fad20435247395d0c408787b1fa72f9d1cf4a4d0250a05bc19e2a30a1",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 2750,
+      "lines": 68,
+      "path": "Driver/mpu_6050.h",
+      "sha256": "ec545ba8f920fd311cb5f9b4c21573436310b664ad4688bcb98a90df16dc90d6",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 9317,
+      "lines": 373,
+      "path": "Driver/oled.c",
+      "sha256": "f78186fdba8e0d97c31252e1a3ff60ebe102fbf1aecffcb2fe337ff96d105970",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 804,
+      "lines": 22,
+      "path": "Driver/oled.h",
+      "sha256": "76e74e4f17addd5d2e65fb1cecceb04b5680fbb0cc6056cf1ad52c1ccbe84244",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4926,
+      "lines": 271,
+      "path": "Driver/ota_uart.c",
+      "sha256": "191e4a900cf950b49c77919f5a580aec48a11fd10047e2325a7d7d956bc98b11",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 428,
+      "lines": 20,
+      "path": "Driver/ota_uart.h",
+      "sha256": "0e3b54327b5890685de3149dc04b087a9f63e239ece8405841e1c0044bbe02df",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1978,
+      "lines": 42,
+      "path": "MDK-ARM/DebugConfig/Application_A_PY32F071xB.dbgconf",
+      "sha256": "d12a957e54bb4dfff7ea357a29057c0e9cc59a7153443d6c1f752ba95200cab8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1978,
+      "lines": 42,
+      "path": "MDK-ARM/DebugConfig/Application_B_PY32F071xB.dbgconf",
+      "sha256": "d12a957e54bb4dfff7ea357a29057c0e9cc59a7153443d6c1f752ba95200cab8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1978,
+      "lines": 42,
+      "path": "MDK-ARM/DebugConfig/Application_PY32F071xB.dbgconf",
+      "sha256": "d12a957e54bb4dfff7ea357a29057c0e9cc59a7153443d6c1f752ba95200cab8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1978,
+      "lines": 42,
+      "path": "MDK-ARM/DebugConfig/Bootloader_PY32F071xB.dbgconf",
+      "sha256": "d12a957e54bb4dfff7ea357a29057c0e9cc59a7153443d6c1f752ba95200cab8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1978,
+      "lines": 42,
+      "path": "MDK-ARM/DebugConfig/Project_PY32F071xB.dbgconf",
+      "sha256": "d12a957e54bb4dfff7ea357a29057c0e9cc59a7153443d6c1f752ba95200cab8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1978,
+      "lines": 42,
+      "path": "MDK-ARM/DebugConfig/Target_1_PY32F071xB.dbgconf",
+      "sha256": "d12a957e54bb4dfff7ea357a29057c0e9cc59a7153443d6c1f752ba95200cab8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 339,
+      "lines": 9,
+      "path": "MDK-ARM/EventRecorderStub.scvd",
+      "sha256": "c0bc76c307786ae399f79bf32d410f7d6c46e0ac1208cc882f60ac2649cba601",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 196723,
+      "lines": 4967,
+      "path": "MDK-ARM/yxj.uvprojx",
+      "sha256": "5410271db275261557f98c2679082e12edca9e9237f4238c72c1f583dcbcefde",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 396,
+      "lines": 6,
+      "path": "Middlewares/FreeRTOS/Source/.gitmodules",
+      "sha256": "3417e7dba3a75e76b29c95b404c87153be09df9ff85fb1abad408cc1ef625d40",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 50890,
+      "lines": 1727,
+      "path": "Middlewares/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c",
+      "sha256": "e6db7400ae929cde3fa111288ed7ea19d87c4a414c7a9712b71305019f5662c4",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 50433,
+      "lines": 1026,
+      "path": "Middlewares/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h",
+      "sha256": "cdae7d2889b17b0b7222f0796b4ef7f63030e5b46f4f42c839445149bee0ca5b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 36739,
+      "lines": 846,
+      "path": "Middlewares/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h",
+      "sha256": "9f18b2e616411def39b415994b7fbe8e782a185e045c894ad2645c1ab7e83100",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 60451,
+      "lines": 2482,
+      "path": "Middlewares/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c",
+      "sha256": "0dd9ec29eb5862c4520eede87b05e063a4c80223555140c0187e80f97ae9e8aa",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 35868,
+      "lines": 734,
+      "path": "Middlewares/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h",
+      "sha256": "f116a1a3f842194aabbbeddf3d0f9f345ab7d35d4de7be0f04af289f9b1fdfc8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2458,
+      "lines": 63,
+      "path": "Middlewares/FreeRTOS/Source/CMSIS_RTOS_V2/freertos_mpool.h",
+      "sha256": "eed1c836ed2f0cde7d41a93da7e7e208c539d59162e872351526e1ddbd56b1b3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 13122,
+      "lines": 310,
+      "path": "Middlewares/FreeRTOS/Source/CMSIS_RTOS_V2/freertos_os2.h",
+      "sha256": "3ddb74193daf32483caee33e31a3ef0d40703e909e0e41e896839ccf37edcffc",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 17002,
+      "lines": 208,
+      "path": "Middlewares/FreeRTOS/Source/CMakeLists.txt",
+      "sha256": "e6a418d4708d2f0fee3386888bf8523d1385b786e359301e9321a3eeea5b8fad",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16174,
+      "lines": 363,
+      "path": "Middlewares/FreeRTOS/Source/croutine.c",
+      "sha256": "ebf0cdce261dc4a256c06c0d4ad2582e6026a6da0e973d4cb92092e94ce8f370",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 31755,
+      "lines": 778,
+      "path": "Middlewares/FreeRTOS/Source/event_groups.c",
+      "sha256": "76e967b14d231e4f31f014f1564f359a7bfd36bfa263ee6f437afa8c056df657",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 51577,
+      "lines": 1440,
+      "path": "Middlewares/FreeRTOS/Source/include/FreeRTOS.h",
+      "sha256": "2433021d433b87386cac9cb61392b1e78c6658f3a4a8427c0eaec65c03792ffd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3709,
+      "lines": 88,
+      "path": "Middlewares/FreeRTOS/Source/include/FreeRTOSConfig.h",
+      "sha256": "f0adb1cd9cd9954a241ddf4a69e7e5cffeb82c09d32d7c9301c68dc435f91697",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1608,
+      "lines": 34,
+      "path": "Middlewares/FreeRTOS/Source/include/StackMacros.h",
+      "sha256": "6460e81c910496d51bc39011e35d17f5b5437b5deb03f9e91222f796d8c8bf79",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 13261,
+      "lines": 419,
+      "path": "Middlewares/FreeRTOS/Source/include/atomic.h",
+      "sha256": "e6eb26727c6cd0a87e4dec91cc55b2b1313cc3829e06662a0c73e62cafd1e751",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 28908,
+      "lines": 753,
+      "path": "Middlewares/FreeRTOS/Source/include/croutine.h",
+      "sha256": "cf52c15fa26a8d4f82b55909b75ebfe2aab25468ba7780748912ddead9812b4e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7800,
+      "lines": 281,
+      "path": "Middlewares/FreeRTOS/Source/include/deprecated_definitions.h",
+      "sha256": "35000a143464bbbd8df7c9a6f066a64598a24da5174a7be33972e62bfbd75f4d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 33312,
+      "lines": 783,
+      "path": "Middlewares/FreeRTOS/Source/include/event_groups.h",
+      "sha256": "7b3dd12a50d649c124c1af8be742671b9965b6f924310bda7984fe1b65c7f54a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 24332,
+      "lines": 503,
+      "path": "Middlewares/FreeRTOS/Source/include/list.h",
+      "sha256": "dc572f54391c0407fc25db360d912fca9118cddae7bd2e3099eb13f18804e5a9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 41008,
+      "lines": 856,
+      "path": "Middlewares/FreeRTOS/Source/include/message_buffer.h",
+      "sha256": "9a8141d3d6c8044a57d7e448180c9bd2ed32e45ded32be288d095a39dced91ab",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 18344,
+      "lines": 264,
+      "path": "Middlewares/FreeRTOS/Source/include/mpu_prototypes.h",
+      "sha256": "2b46a2511ce5d23a56bc83079333d8d0a2e33763e5829c9383252806887a3dc0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11134,
+      "lines": 184,
+      "path": "Middlewares/FreeRTOS/Source/include/mpu_wrappers.h",
+      "sha256": "5014408cc33f0f616215f2b48c67b0d47ccc35bfd5f0044ac653b5bbc6cf5778",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10158,
+      "lines": 238,
+      "path": "Middlewares/FreeRTOS/Source/include/portable.h",
+      "sha256": "7ade8f368002778c723b3c4e14084910b7225cd36363ed0c948e9ea36c6f251f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6397,
+      "lines": 122,
+      "path": "Middlewares/FreeRTOS/Source/include/projdefs.h",
+      "sha256": "8faf4220ded25b00fd72424a2fa4e63e154713ae7b42f7270f1e3289362a6312",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 67468,
+      "lines": 1722,
+      "path": "Middlewares/FreeRTOS/Source/include/queue.h",
+      "sha256": "1b61c1669091e59798a34c32c0f1e234d3f6a645f47641753eceeb7e1d9ce628",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 50523,
+      "lines": 1193,
+      "path": "Middlewares/FreeRTOS/Source/include/semphr.h",
+      "sha256": "c624e8cdfc07844d4cf35382f3cc908c872375c7a3048482bdc110bda88cc4f2",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8660,
+      "lines": 137,
+      "path": "Middlewares/FreeRTOS/Source/include/stack_macros.h",
+      "sha256": "3cddf2b3d47ae387e376ac75eb468f9d8ffb575d68c143e08d54af4087474cce",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2235,
+      "lines": 58,
+      "path": "Middlewares/FreeRTOS/Source/include/stdint.readme",
+      "sha256": "69af0e53a019583b7638cd83d588179f4900693bf9c4680f4b85ad71454eca41",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 42757,
+      "lines": 913,
+      "path": "Middlewares/FreeRTOS/Source/include/stream_buffer.h",
+      "sha256": "b876d839460197d94d0f95fb93c6aeb457f6fc572d32258480fed7d4de686b6b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 140563,
+      "lines": 3122,
+      "path": "Middlewares/FreeRTOS/Source/include/task.h",
+      "sha256": "f226d31183f4c9a6367c1b2583157a6db1168945bbf1aee0cb2ca25b45b63c5e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 64691,
+      "lines": 1369,
+      "path": "Middlewares/FreeRTOS/Source/include/timers.h",
+      "sha256": "ee0f596a54137e26ca806ebf067c4c6219a61348f1cbae8861a43d2d4891e1f9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10338,
+      "lines": 226,
+      "path": "Middlewares/FreeRTOS/Source/list.c",
+      "sha256": "db5c169cf3efd68da1c6a923ac84eebc724d602c940bde0b9b5f01f05028fde4",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 95,
+      "lines": 4,
+      "path": "Middlewares/FreeRTOS/Source/manifest.yml",
+      "sha256": "46a099398235640305de9bc7c9d6e544e39791b2c546fdc287969a2fa870d711",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 27612,
+      "lines": 633,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM0/port.c",
+      "sha256": "77dd5f9b47495242ed6c37a80fcd0a366bb292092c01afb3f1d7bbb18b508cd3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5293,
+      "lines": 125,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM0/portmacro.h",
+      "sha256": "12067303139aca6ff922678a4be9fb152f0780eb6d0897c1a85527c5fa0cbb73",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 26821,
+      "lines": 478,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/non_secure/portasm.c",
+      "sha256": "d5a3733c0f7e9f590efeead1a11b46684fb6aade994a4d15e01f4e4187b2d8ea",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2560,
+      "lines": 71,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/non_secure/portmacro.h",
+      "sha256": "f8dddfe2d258338e1180fdc299e2200f5f568480e47dbd66b3ea3fb96a9cde61",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14848,
+      "lines": 351,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/secure/secure_context.c",
+      "sha256": "f02d9865272423ef884534f26868ce2027ff8a478def76a33c965cfe455a62c9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5035,
+      "lines": 135,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/secure/secure_context.h",
+      "sha256": "13d3a5a04d29fc0f4063f925f5b87132d228a0fe925c3d2858daa3d344524f3d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5038,
+      "lines": 99,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/secure/secure_context_port.c",
+      "sha256": "5432f55c36b0aa1db1d33485097dcd11774f9e4470983e81b870a613f7946789",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16405,
+      "lines": 454,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/secure/secure_heap.c",
+      "sha256": "f7f84216c169d7044f63e9beb62f8267e0cdcddc6f714557e19a2b3537dc3ba6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2136,
+      "lines": 66,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/secure/secure_heap.h",
+      "sha256": "f231f2ace9f2f0830551970803c0507042a716475dc1e09f5525fa28cb279d0c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4926,
+      "lines": 106,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/secure/secure_init.c",
+      "sha256": "2d73838a2d5f25d1393ada5bd824037971e869ed2a75c9d74d626beb9bd1a61c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2148,
+      "lines": 54,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/secure/secure_init.h",
+      "sha256": "18ccc503c6085d4f9b1759ade241b2d5810c61d0a5cfa9393c36718e282e812c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4816,
+      "lines": 140,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23/secure/secure_port_macros.h",
+      "sha256": "bbf060910331b1f92cec8d8915d1d7a007ae077264e3ad860be6b3105180f2ff",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23_NTZ/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 20117,
+      "lines": 381,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23_NTZ/non_secure/portasm.c",
+      "sha256": "08bc295464b1f80505f415f5c1e6334223eecc4271ffb85c8ffc5861d842149c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23_NTZ/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2560,
+      "lines": 71,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23_NTZ/non_secure/portmacro.h",
+      "sha256": "f8dddfe2d258338e1180fdc299e2200f5f568480e47dbd66b3ea3fb96a9cde61",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM23_NTZ/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 34718,
+      "lines": 761,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c",
+      "sha256": "c19997f45b237334784065319363e02fd4433e8c374d31c57a45a38d020d1391",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9837,
+      "lines": 247,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM3/portmacro.h",
+      "sha256": "24f651754b3e3c46d5d0ab34e655dc7d38b1b4688048099952cf640cf18d50ad",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 26806,
+      "lines": 470,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/non_secure/portasm.c",
+      "sha256": "35798f81359c02b90839542cd39091c32e84b31fc67f1d0fea8b46b358181285",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2341,
+      "lines": 66,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/non_secure/portmacro.h",
+      "sha256": "707806f0daf9d35abd7de52d1a2fe3fba796b4bdb786c76bce924342bfab6b36",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14848,
+      "lines": 351,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context.c",
+      "sha256": "f02d9865272423ef884534f26868ce2027ff8a478def76a33c965cfe455a62c9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5035,
+      "lines": 135,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context.h",
+      "sha256": "13d3a5a04d29fc0f4063f925f5b87132d228a0fe925c3d2858daa3d344524f3d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4992,
+      "lines": 97,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context_port.c",
+      "sha256": "53c5e5caf57023f82d02222db11cb2ed7d17cb1b86a3ba2f761a0ee402f01634",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16405,
+      "lines": 454,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_heap.c",
+      "sha256": "f7f84216c169d7044f63e9beb62f8267e0cdcddc6f714557e19a2b3537dc3ba6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2136,
+      "lines": 66,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_heap.h",
+      "sha256": "f231f2ace9f2f0830551970803c0507042a716475dc1e09f5525fa28cb279d0c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4926,
+      "lines": 106,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_init.c",
+      "sha256": "2d73838a2d5f25d1393ada5bd824037971e869ed2a75c9d74d626beb9bd1a61c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2148,
+      "lines": 54,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_init.h",
+      "sha256": "18ccc503c6085d4f9b1759ade241b2d5810c61d0a5cfa9393c36718e282e812c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4816,
+      "lines": 140,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_port_macros.h",
+      "sha256": "bbf060910331b1f92cec8d8915d1d7a007ae077264e3ad860be6b3105180f2ff",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 19270,
+      "lines": 365,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c",
+      "sha256": "7e37689c29c87e40f0557c3e40f532a867a4c9a74f8b9a9f8d494cd32eefdf11",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2341,
+      "lines": 66,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portmacro.h",
+      "sha256": "707806f0daf9d35abd7de52d1a2fe3fba796b4bdb786c76bce924342bfab6b36",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 40021,
+      "lines": 921,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM3_MPU/port.c",
+      "sha256": "bcdad8f8ddd261aed7414141029285680fac2bf0ffac145c8709c4b38222f4fd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12990,
+      "lines": 309,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM3_MPU/portmacro.h",
+      "sha256": "b1d5a01235e5e55769b495951815398bdb8b3a0323ba98f19bd3ced32a601b25",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 37539,
+      "lines": 839,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c",
+      "sha256": "11f2202099ed9a73f5ae5ef9dac414f6d9b257d6480bd9c9a1e38a71b3ee8d41",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9770,
+      "lines": 245,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h",
+      "sha256": "d569e2a29af1c742b69cb16e15d256611fa7979bda2b355e03426d3c40369e42",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 46200,
+      "lines": 1044,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM4_MPU/port.c",
+      "sha256": "9860304f095c269cf92ac938e5840be249f1f0d6ba5c098a8f1df45b4b9c64af",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 19596,
+      "lines": 414,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM4_MPU/portmacro.h",
+      "sha256": "1c9e0a3216e602289e33bbc5fa6a7b1c1c3998603a3682710f61fd136a869ba3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 26806,
+      "lines": 470,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/non_secure/portasm.c",
+      "sha256": "35798f81359c02b90839542cd39091c32e84b31fc67f1d0fea8b46b358181285",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2600,
+      "lines": 71,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/non_secure/portmacro.h",
+      "sha256": "7bb7039c82d6f8f9c0c1b4491e04fcaec1d127a327e2b2d9c63843558d0127bd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14848,
+      "lines": 351,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/secure/secure_context.c",
+      "sha256": "f02d9865272423ef884534f26868ce2027ff8a478def76a33c965cfe455a62c9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5035,
+      "lines": 135,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/secure/secure_context.h",
+      "sha256": "13d3a5a04d29fc0f4063f925f5b87132d228a0fe925c3d2858daa3d344524f3d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4992,
+      "lines": 97,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/secure/secure_context_port.c",
+      "sha256": "53c5e5caf57023f82d02222db11cb2ed7d17cb1b86a3ba2f761a0ee402f01634",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16405,
+      "lines": 454,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/secure/secure_heap.c",
+      "sha256": "f7f84216c169d7044f63e9beb62f8267e0cdcddc6f714557e19a2b3537dc3ba6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2136,
+      "lines": 66,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/secure/secure_heap.h",
+      "sha256": "f231f2ace9f2f0830551970803c0507042a716475dc1e09f5525fa28cb279d0c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4926,
+      "lines": 106,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/secure/secure_init.c",
+      "sha256": "2d73838a2d5f25d1393ada5bd824037971e869ed2a75c9d74d626beb9bd1a61c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2148,
+      "lines": 54,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/secure/secure_init.h",
+      "sha256": "18ccc503c6085d4f9b1759ade241b2d5810c61d0a5cfa9393c36718e282e812c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4816,
+      "lines": 140,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55/secure/secure_port_macros.h",
+      "sha256": "bbf060910331b1f92cec8d8915d1d7a007ae077264e3ad860be6b3105180f2ff",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55_NTZ/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 19270,
+      "lines": 365,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55_NTZ/non_secure/portasm.c",
+      "sha256": "7e37689c29c87e40f0557c3e40f532a867a4c9a74f8b9a9f8d494cd32eefdf11",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55_NTZ/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2600,
+      "lines": 71,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55_NTZ/non_secure/portmacro.h",
+      "sha256": "7bb7039c82d6f8f9c0c1b4491e04fcaec1d127a327e2b2d9c63843558d0127bd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM55_NTZ/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1062,
+      "lines": 18,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM7/ReadMe.txt",
+      "sha256": "5a828312387be7050ba91547f9070171ba6b8ff284759e7d534f8478e9ad75fe",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 37061,
+      "lines": 829,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.c",
+      "sha256": "ed3868ee6c8e1c8f6645a3e03b9de3aaf3aca28417321f5d324420f9c1b736fc",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9930,
+      "lines": 249,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/portmacro.h",
+      "sha256": "df927dd0711b4846b47c858a456715d828dcbfdcd5e195e1903398db7fdb5166",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 26806,
+      "lines": 470,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/non_secure/portasm.c",
+      "sha256": "35798f81359c02b90839542cd39091c32e84b31fc67f1d0fea8b46b358181285",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2600,
+      "lines": 71,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/non_secure/portmacro.h",
+      "sha256": "a693795c51ade00dcb864b233e93b1a7b43c1ff2463a4b52dc21fde7520d5722",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14848,
+      "lines": 351,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/secure/secure_context.c",
+      "sha256": "f02d9865272423ef884534f26868ce2027ff8a478def76a33c965cfe455a62c9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5035,
+      "lines": 135,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/secure/secure_context.h",
+      "sha256": "13d3a5a04d29fc0f4063f925f5b87132d228a0fe925c3d2858daa3d344524f3d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4992,
+      "lines": 97,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/secure/secure_context_port.c",
+      "sha256": "53c5e5caf57023f82d02222db11cb2ed7d17cb1b86a3ba2f761a0ee402f01634",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16405,
+      "lines": 454,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/secure/secure_heap.c",
+      "sha256": "f7f84216c169d7044f63e9beb62f8267e0cdcddc6f714557e19a2b3537dc3ba6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2136,
+      "lines": 66,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/secure/secure_heap.h",
+      "sha256": "f231f2ace9f2f0830551970803c0507042a716475dc1e09f5525fa28cb279d0c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4926,
+      "lines": 106,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/secure/secure_init.c",
+      "sha256": "2d73838a2d5f25d1393ada5bd824037971e869ed2a75c9d74d626beb9bd1a61c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2148,
+      "lines": 54,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/secure/secure_init.h",
+      "sha256": "18ccc503c6085d4f9b1759ade241b2d5810c61d0a5cfa9393c36718e282e812c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4816,
+      "lines": 140,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85/secure/secure_port_macros.h",
+      "sha256": "bbf060910331b1f92cec8d8915d1d7a007ae077264e3ad860be6b3105180f2ff",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85_NTZ/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 19270,
+      "lines": 365,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85_NTZ/non_secure/portasm.c",
+      "sha256": "7e37689c29c87e40f0557c3e40f532a867a4c9a74f8b9a9f8d494cd32eefdf11",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85_NTZ/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2600,
+      "lines": 71,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85_NTZ/non_secure/portmacro.h",
+      "sha256": "a693795c51ade00dcb864b233e93b1a7b43c1ff2463a4b52dc21fde7520d5722",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/ARM_CM85_NTZ/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 144,
+      "lines": 5,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/Documentation.url",
+      "sha256": "dd983c0ac696fc7d92683f846b5bfe21e1d8759cd633e816fd30f06bfc28e883",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4551,
+      "lines": 108,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/chip_specific_extensions/Pulpino_Vega_RV32M1RM/freertos_risc_v_chip_specific_extensions.h",
+      "sha256": "996bb2516510578e98bdc2af51fc2019b4dca1647e1cbb1ecab5baa50a69b795",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3130,
+      "lines": 69,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/chip_specific_extensions/RISCV_MTIME_CLINT_no_extensions/freertos_risc_v_chip_specific_extensions.h",
+      "sha256": "ce7df1b94cea266b5e3340df04cd7fde4bd5f5304bc79f82b938a9eb9d063536",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3130,
+      "lines": 69,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/chip_specific_extensions/RISCV_no_extensions/freertos_risc_v_chip_specific_extensions.h",
+      "sha256": "07b7b4e63d6244716098df0c9939ff3ddebbbfc1af3aba63ddbfdc13085a45ea",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3141,
+      "lines": 69,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/chip_specific_extensions/RV32I_CLINT_no_extensions/freertos_risc_v_chip_specific_extensions.h",
+      "sha256": "f49a5cff1836c03606d40da2e0298c6fe77f5416e741d8302e02903ed6002903",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1293,
+      "lines": 23,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/chip_specific_extensions/readme.txt",
+      "sha256": "c0e58e0d580f3268bb7d115b9b58de44696e9ba05d5212635404a333acda146d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10185,
+      "lines": 203,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/port.c",
+      "sha256": "7511adcdf218fffdbeadcddf4de14db8f00b0c52dc7efdcfb1be33490ee9e08b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 18343,
+      "lines": 384,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/portASM.S",
+      "sha256": "e8a85ce5b9398385ca21a9d31612d1587bf50ea28d39e3f242bfb7bde65fa7c8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7906,
+      "lines": 192,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/portContext.h",
+      "sha256": "330137b838468b079c79cfb2f48d5d32e41cc090052c8e8860ddb118561945df",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8158,
+      "lines": 191,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/portmacro.h",
+      "sha256": "c643be15f1e7812d4b610793d59b0115f1e21ad5b6c8b298f1e95c93a4ce16a6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1293,
+      "lines": 23,
+      "path": "Middlewares/FreeRTOS/Source/portable/GCC/RISC-V/readme.txt",
+      "sha256": "c0e58e0d580f3268bb7d115b9b58de44696e9ba05d5212635404a333acda146d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 21698,
+      "lines": 498,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM0/port.c",
+      "sha256": "b197aff6e28545ff738f7c0211673a85ecab827ffe076d8fb4db7132d9c66149",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4300,
+      "lines": 132,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM0/portasm.s",
+      "sha256": "c73535bb6c47f60e246b9fe30c867ad0e4e025de1f9d477491a3bcaa9723a249",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5290,
+      "lines": 128,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM0/portmacro.h",
+      "sha256": "750efb8253bd00cb03359573b1157b4f323cddfb1a81a90527a9ba4fc7031d06",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 19497,
+      "lines": 391,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/non_secure/portasm.s",
+      "sha256": "e338cdb5f6c09169c4ba3f511c4e60a0cd6cd2cff9a719a366bbd0e79b44f93c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2842,
+      "lines": 78,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/non_secure/portmacro.h",
+      "sha256": "0b3202b903cb65a2710bfd7fe1d85cd15cee076d41e3d8bc467862bd70563876",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14848,
+      "lines": 351,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/secure/secure_context.c",
+      "sha256": "f02d9865272423ef884534f26868ce2027ff8a478def76a33c965cfe455a62c9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5035,
+      "lines": 135,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/secure/secure_context.h",
+      "sha256": "13d3a5a04d29fc0f4063f925f5b87132d228a0fe925c3d2858daa3d344524f3d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4158,
+      "lines": 88,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/secure/secure_context_port_asm.s",
+      "sha256": "b4614d26b11c53853ff8fcdbf1d7cf2fea8a0fad7daa74128d7a53a385f7b6c7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16405,
+      "lines": 454,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/secure/secure_heap.c",
+      "sha256": "f7f84216c169d7044f63e9beb62f8267e0cdcddc6f714557e19a2b3537dc3ba6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2136,
+      "lines": 66,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/secure/secure_heap.h",
+      "sha256": "f231f2ace9f2f0830551970803c0507042a716475dc1e09f5525fa28cb279d0c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4926,
+      "lines": 106,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/secure/secure_init.c",
+      "sha256": "2d73838a2d5f25d1393ada5bd824037971e869ed2a75c9d74d626beb9bd1a61c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2148,
+      "lines": 54,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/secure/secure_init.h",
+      "sha256": "18ccc503c6085d4f9b1759ade241b2d5810c61d0a5cfa9393c36718e282e812c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4816,
+      "lines": 140,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23/secure/secure_port_macros.h",
+      "sha256": "bbf060910331b1f92cec8d8915d1d7a007ae077264e3ad860be6b3105180f2ff",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23_NTZ/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23_NTZ/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14306,
+      "lines": 310,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23_NTZ/non_secure/portasm.s",
+      "sha256": "792064c907fdc753b2fe3f8c4465d225afb2293db0f2e874b4213c4842326f90",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2842,
+      "lines": 78,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23_NTZ/non_secure/portmacro.h",
+      "sha256": "0b3202b903cb65a2710bfd7fe1d85cd15cee076d41e3d8bc467862bd70563876",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM23_NTZ/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 30283,
+      "lines": 664,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM3/port.c",
+      "sha256": "63cbfda5b9d54b02ac8ec48a9c56494297f6d41aa0915ff225499157fdb816f6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2929,
+      "lines": 104,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM3/portasm.s",
+      "sha256": "0e6dfdba7ca3be9242ff2860fd58653d359c1a61b3b58881b860e1b7427103f1",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8389,
+      "lines": 208,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM3/portmacro.h",
+      "sha256": "c6079d6ebcae8ad8a9bae60082294c5b9919ab2ca10e76424338495e1ee5db57",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 17806,
+      "lines": 353,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/non_secure/portasm.s",
+      "sha256": "467e41cddcca22fbd933314293fd2e76128c5c91e69fbec1a92734c389cdd500",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2800,
+      "lines": 78,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/non_secure/portmacro.h",
+      "sha256": "60444947342935bb080c0a5d6d56b3b81c75b883b005834fd5727403e86ca324",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14848,
+      "lines": 351,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/secure/secure_context.c",
+      "sha256": "f02d9865272423ef884534f26868ce2027ff8a478def76a33c965cfe455a62c9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5035,
+      "lines": 135,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/secure/secure_context.h",
+      "sha256": "13d3a5a04d29fc0f4063f925f5b87132d228a0fe925c3d2858daa3d344524f3d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4129,
+      "lines": 86,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/secure/secure_context_port_asm.s",
+      "sha256": "c23302d4bedca4feb41458a58d452ecce10a9f3d32434ba3a84e67d606b57201",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16405,
+      "lines": 454,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/secure/secure_heap.c",
+      "sha256": "f7f84216c169d7044f63e9beb62f8267e0cdcddc6f714557e19a2b3537dc3ba6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2136,
+      "lines": 66,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/secure/secure_heap.h",
+      "sha256": "f231f2ace9f2f0830551970803c0507042a716475dc1e09f5525fa28cb279d0c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4926,
+      "lines": 106,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/secure/secure_init.c",
+      "sha256": "2d73838a2d5f25d1393ada5bd824037971e869ed2a75c9d74d626beb9bd1a61c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2148,
+      "lines": 54,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/secure/secure_init.h",
+      "sha256": "18ccc503c6085d4f9b1759ade241b2d5810c61d0a5cfa9393c36718e282e812c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4816,
+      "lines": 140,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33/secure/secure_port_macros.h",
+      "sha256": "bbf060910331b1f92cec8d8915d1d7a007ae077264e3ad860be6b3105180f2ff",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55909,
+      "lines": 1261,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33_NTZ/non_secure/port.c",
+      "sha256": "05ff1eac6e7643927dcdabcb5179f6cca6736a0d30aa1a465b3192e030c005e0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3873,
+      "lines": 114,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33_NTZ/non_secure/portasm.h",
+      "sha256": "756c5d5f467ba8e6e56d3ed288b913a7e5865226083c4bd327cb04a2b1db41a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11948,
+      "lines": 262,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33_NTZ/non_secure/portasm.s",
+      "sha256": "ddeb6ee4efb6c1f11fd63956e429e059155a659953c5479019dfc11ab1534b12",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2800,
+      "lines": 78,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33_NTZ/non_secure/portmacro.h",
+      "sha256": "60444947342935bb080c0a5d6d56b3b81c75b883b005834fd5727403e86ca324",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12947,
+      "lines": 311,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM33_NTZ/non_secure/portmacrocommon.h",
+      "sha256": "092ada632d0d217b194ba3e1344b814c0ca80913ee3546b40e5c5914a100cd87",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 31437,
+      "lines": 701,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM4F/port.c",
+      "sha256": "3373009a199e21825329df7c69dabf7593a619ff3068a4c290d1f99fdaf2ac31",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3883,
+      "lines": 150,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM4F/portasm.s",
+      "sha256": "9b7f54981b558b618019fee97a8d5b336700d80bb1c8452a6006205854669653",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8387,
+      "lines": 207,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM4F/portmacro.h",
+      "sha256": "a58bd48a87c3a3c87516e290dfbaec3cd510448daf69f9ab8b4f6692284774bd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 36441,
+      "lines": 837,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM4F_MPU/port.c",
+      "sha256": "2f9ed5998280e9144eb2a99053600244ea22e6ee1519da6164b133726b986ad0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8596,
+      "lines": 264,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM4F_MPU/portasm.s",
+      "sha256": "ce7b6be92b708774a4b96e001e036a38e4f051516453199be6138c581eaa173a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 18170,
+      "lines": 369,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM4F_MPU/portmacro.h",
+      "sha256": "7226141cd3fdaa70512b72d6783e5d129f37a42eb6d5605d5f87d028ffaba3fc",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1062,
+      "lines": 18,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM7/ReadMe.txt",
+      "sha256": "1fd36bd9ea373b6fa53ea29fed81381801325b6f5b49e4240dc5b97bd762b65e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 30793,
+      "lines": 689,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM7/r0p1/port.c",
+      "sha256": "4a557118ba704419b427fa5934d4188a0586b39f25804e61b662090627a7695e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3903,
+      "lines": 152,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM7/r0p1/portasm.s",
+      "sha256": "8b8deed6dd70e688df1d29d233e5ecca1d0e0539cc10415cc1256e1a7cf22f19",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8585,
+      "lines": 210,
+      "path": "Middlewares/FreeRTOS/Source/portable/IAR/ARM_CM7/r0p1/portmacro.h",
+      "sha256": "b16d50a80f5a5ed73de31b87a01271e5f98d0f383b3ef427b6c67fd2c5689731",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 20,
+      "lines": 1,
+      "path": "Middlewares/FreeRTOS/Source/portable/Keil/See-also-the-RVDS-directory.txt",
+      "sha256": "d872e8e4176213ea84ebc76d8fb621c31b4ca116fd0a51258813e804fe110ca4",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 125,
+      "lines": 5,
+      "path": "Middlewares/FreeRTOS/Source/portable/MemMang/ReadMe.url",
+      "sha256": "8ad2111987bdd099785099e9f57edaa2260ef3b60a52545b14992aa070615d2f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5599,
+      "lines": 152,
+      "path": "Middlewares/FreeRTOS/Source/portable/MemMang/heap_1.c",
+      "sha256": "286e3fee81c9107fc6dec40405f500cabdca56836d29747c182f0899bb8997fd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16326,
+      "lines": 362,
+      "path": "Middlewares/FreeRTOS/Source/portable/MemMang/heap_2.c",
+      "sha256": "a7b035b9ed786593143c8317acfb49de21b6450f246036a72331593577e5408b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3012,
+      "lines": 94,
+      "path": "Middlewares/FreeRTOS/Source/portable/MemMang/heap_3.c",
+      "sha256": "e2d5dbb3f3ccbadd8e7ae778f30c18d28b0532ebfe81b03aa6a20e3f75242853",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 20608,
+      "lines": 537,
+      "path": "Middlewares/FreeRTOS/Source/portable/MemMang/heap_4.c",
+      "sha256": "d48a51e34caed771e6650d95f6c2527e52fde2a6ebc6f83b49d003aef0135e05",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 22876,
+      "lines": 594,
+      "path": "Middlewares/FreeRTOS/Source/portable/MemMang/heap_5.c",
+      "sha256": "71b7988059e801a962dc76b956666aab5564788d5ae437f590080dcb3fdf1881",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 25773,
+      "lines": 616,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM0/port.c",
+      "sha256": "76be44d607e9e2cb32743386f1a97ff98e7463744daf687773a0967b00b7f20f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5094,
+      "lines": 125,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM0/portmacro.h",
+      "sha256": "8e89f1a754eff06cdcc206a4bdc13f41211d31a432981759fa25b184941078de",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 33339,
+      "lines": 772,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM3/port.c",
+      "sha256": "0f5a2323e1bdc135d37fa40dafac766095c46fe623f9a20cbf2f0d92405b4067",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9885,
+      "lines": 266,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM3/portmacro.h",
+      "sha256": "7b6eefbba5194658cf11b14f97dd540b1ceedcb40178f0c97244a063ac53f4e2",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 35850,
+      "lines": 864,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM4F/port.c",
+      "sha256": "6493bdbcd8ac57b5739edb5cecc8e55ef9c82a8f978fc2f05be19b2faf46cedf",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9906,
+      "lines": 267,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h",
+      "sha256": "e9fd64ab48343cb812dab582ef0174522327caeabf29567ce2889a4166719780",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 42298,
+      "lines": 1043,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM4_MPU/port.c",
+      "sha256": "1ebeb0a72801d79fab99f4d1c43b5d2f34dc75c34e9d39a25f057b304e40685c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 19188,
+      "lines": 427,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM4_MPU/portmacro.h",
+      "sha256": "4149e8c08e5ae89f05e1e1e8c5b3bd87143321fdf4510f5693885624b8148dde",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1064,
+      "lines": 18,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM7/ReadMe.txt",
+      "sha256": "710c88c6d9bfcc4645c414f151ee23f4c28fb8b4932308b5eb7109ef07b1d1c6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 35019,
+      "lines": 850,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1/port.c",
+      "sha256": "0b428c045198d97cbf2c7b4becb063fb067ee8f765f263a37ef3286839b4fe12",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9967,
+      "lines": 269,
+      "path": "Middlewares/FreeRTOS/Source/portable/RVDS/ARM_CM7/r0p1/portmacro.h",
+      "sha256": "641ccd46a7eba0e476defe30b350847fee8044dfbf503b6e1ecb9ce3cdacf9f9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 867,
+      "lines": 20,
+      "path": "Middlewares/FreeRTOS/Source/portable/readme.txt",
+      "sha256": "a1a3d054203d05c5ec147a3acb67c70d5089cc54a6b40989ce8884fed4782ba4",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 125614,
+      "lines": 3087,
+      "path": "Middlewares/FreeRTOS/Source/queue.c",
+      "sha256": "5cdf4fa35fe059446effff5bf20deaf83ddffb08921bc198fda106b1d17dd894",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 56558,
+      "lines": 1561,
+      "path": "Middlewares/FreeRTOS/Source/sbom.spdx",
+      "sha256": "3e30af12cec9ba7fbbbb73bc936f70d2af9f86b7ff5865a886fada641c4a3a10",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 62920,
+      "lines": 1427,
+      "path": "Middlewares/FreeRTOS/Source/stream_buffer.c",
+      "sha256": "0ec303ba296caca5de955dc470bcadd134fb15b192ddf61c9afc92070bc1039a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 223695,
+      "lines": 5429,
+      "path": "Middlewares/FreeRTOS/Source/tasks.c",
+      "sha256": "14020d617b96dd2814e1211f6e3b645bcf5e2bd3179c23fe7dd16bc666fe9463",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 50145,
+      "lines": 1124,
+      "path": "Middlewares/FreeRTOS/Source/timers.c",
+      "sha256": "24962ef361f396aaa5e6e33776eeeddaf2fb251c87b6fe50602acc56c537b093",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 532395,
+      "lines": 6844,
+      "path": "Platform/CMSIS/Device/PY32F071/Include/py32f071x6.h",
+      "sha256": "9f8f52d53bc7d965614c95be1f503a93fdcd7c374b5fd721aaee3cbfc1f5d6ae",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 532395,
+      "lines": 6844,
+      "path": "Platform/CMSIS/Device/PY32F071/Include/py32f071x8.h",
+      "sha256": "14f5d9d9b69493962fd968abf0569eb692ac679d0e352f5ff3571829c769eba7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 532395,
+      "lines": 6844,
+      "path": "Platform/CMSIS/Device/PY32F071/Include/py32f071x9.h",
+      "sha256": "b4fc1ed246bf22354c812242bcfd5f729bdff67c96e25522b128739b5bf4f9fd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 532396,
+      "lines": 6844,
+      "path": "Platform/CMSIS/Device/PY32F071/Include/py32f071xB.h",
+      "sha256": "aad05d66993ce8a36cbeef2c62167e1da6a2310624fadb59cd07617d8021ff56",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 13338,
+      "lines": 305,
+      "path": "Platform/CMSIS/Device/PY32F071/Include/py32f0xx.h",
+      "sha256": "e4e2daeb05f87eb33539cab5569a0715673bcc80a67cce5f7256fcd3f60bb693",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2355,
+      "lines": 66,
+      "path": "Platform/CMSIS/Device/PY32F071/Include/system_py32f0xx.h",
+      "sha256": "f15bb36391d1030e960678b7d5d76810c073673c03fb814ee9fd2fc30bea909c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7265,
+      "lines": 136,
+      "path": "Platform/CMSIS/Include/arm_common_tables.h",
+      "sha256": "f72ba38e903aa120c1d616376e20ce16c034608aaa81d23c0a9ab73551cc2790",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3942,
+      "lines": 79,
+      "path": "Platform/CMSIS/Include/arm_const_structs.h",
+      "sha256": "7b5f63fa5ed80a98068c4157c5f9073cdc1a432016c3916ae3028140c617583c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 252339,
+      "lines": 7154,
+      "path": "Platform/CMSIS/Include/arm_math.h",
+      "sha256": "b43af47de79e6530b89d5d4e76bdb92bc720aa93e30f9edbd6e9498234453ad5",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 28796,
+      "lines": 885,
+      "path": "Platform/CMSIS/Include/cmsis_armcc.h",
+      "sha256": "7c372d38b5028e591fa8cb754ad86bcb0ba76c87326e7792728181fbf827fd07",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 55083,
+      "lines": 1800,
+      "path": "Platform/CMSIS/Include/cmsis_armcc_V6.h",
+      "sha256": "839baa3a7250e43e1fba483fad7991f82f080663ae2f4770b60d2aa0578bc727",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 21413,
+      "lines": 707,
+      "path": "Platform/CMSIS/Include/cmsis_armclang.h",
+      "sha256": "578fe027f4e7e56647492b07e62133b7747128984edac2c06d2bd0c2ca5bd306",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9764,
+      "lines": 283,
+      "path": "Platform/CMSIS/Include/cmsis_compiler.h",
+      "sha256": "869640702d811c4c63abb52206715c891a93fd03be954df5ad40d378355af3d6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 64889,
+      "lines": 2177,
+      "path": "Platform/CMSIS/Include/cmsis_gcc.h",
+      "sha256": "4c99eb8880070cbee3d6f1c32681959872334ae47970839883e168e47871a923",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 29302,
+      "lines": 968,
+      "path": "Platform/CMSIS/Include/cmsis_iccarm.h",
+      "sha256": "65b7f71bd2e7bc5f31f050703dda2b81a83ff2c5d301bfbcc1a02d595edbd203",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1715,
+      "lines": 39,
+      "path": "Platform/CMSIS/Include/cmsis_version.h",
+      "sha256": "2de01ae2556a38eb82c389de23c701805ec63308cfbcf3f84cb12141589b0858",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 37218,
+      "lines": 798,
+      "path": "Platform/CMSIS/Include/core_cm0.h",
+      "sha256": "3575b8cbf75a3098a238aa0d9bb707b648620d3bd6605873a94502eec0fcda1a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 50964,
+      "lines": 1087,
+      "path": "Platform/CMSIS/Include/core_cm0plus.h",
+      "sha256": "a19e24c136145b4c72630d0ab7c83a7aef010f3ba165e34c56a05057a2d9fed5",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 103909,
+      "lines": 1763,
+      "path": "Platform/CMSIS/Include/core_cm3.h",
+      "sha256": "bebfc543eaaecdf1b65a2bf0c6972ffc4aca70e23e51a77ba32c22ba03d9c1da",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 114498,
+      "lines": 1937,
+      "path": "Platform/CMSIS/Include/core_cm4.h",
+      "sha256": "71ff7bdf773aad4a5577e600a7e153f0c456989ede0392d602d0fe97a65a83bb",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 139660,
+      "lines": 2512,
+      "path": "Platform/CMSIS/Include/core_cm7.h",
+      "sha256": "3d2ee831b70f0c048c8990a6f44a0af6929459338ebbe5b386aa23c3fc273dd0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3620,
+      "lines": 87,
+      "path": "Platform/CMSIS/Include/core_cmFunc.h",
+      "sha256": "86612ceb6e46e6a283bff6f6f6a9ca6fdbad84558c5397fa4e94e33c9b6584bb",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3636,
+      "lines": 87,
+      "path": "Platform/CMSIS/Include/core_cmInstr.h",
+      "sha256": "64ac7b35052b73765e2bb38e95ad1888ab89bc120fa61a8c17d974eede6ceea7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3662,
+      "lines": 96,
+      "path": "Platform/CMSIS/Include/core_cmSimd.h",
+      "sha256": "34f1242c7c66131f3b080584ff7121b9ce745ebf7d83efa10d38b50d5d554de7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 45262,
+      "lines": 926,
+      "path": "Platform/CMSIS/Include/core_sc000.h",
+      "sha256": "827cab99e4ad309e38ef8aef318dc2cb5a971e29a4cbad0815ccedcd5fff9762",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 102809,
+      "lines": 1745,
+      "path": "Platform/CMSIS/Include/core_sc300.h",
+      "sha256": "ca8ae454a26c29c9ebcde4e138176d9806eafd0bafde332faa66b36a27c92df3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 13471,
+      "lines": 439,
+      "path": "Platform/CMSIS/Include/m-profile/armv7m_cachel1.h",
+      "sha256": "1d038e917d12d106da818c2d44ea692d2f6dc1f401aa65b776bbf4fd7629e9f7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11731,
+      "lines": 273,
+      "path": "Platform/CMSIS/Include/m-profile/armv7m_mpu.h",
+      "sha256": "a3a658d8e8df70b019484fb3780bbc4f56b3d93230737c798b78db89597903cd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6035,
+      "lines": 203,
+      "path": "Platform/CMSIS/Include/m-profile/armv81m_pac.h",
+      "sha256": "736a0f368a4103d608bdad122ec4dac890c5952b56aac9257f351435c0b25a83",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14399,
+      "lines": 421,
+      "path": "Platform/CMSIS/Include/m-profile/armv8m_mpu.h",
+      "sha256": "8d4fb0ee1831c67fffc81d4c2850dbd79e8a8233e4f2f3b30d6390292355412e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 22872,
+      "lines": 335,
+      "path": "Platform/CMSIS/Include/m-profile/armv8m_pmu.h",
+      "sha256": "98912a62b02c3234acdc01e4acd71c52c0ef675da59cb97c4c24fe1b780f77c2",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 24434,
+      "lines": 818,
+      "path": "Platform/CMSIS/Include/m-profile/cmsis_armclang_m.h",
+      "sha256": "405acc720157e8cae59ecae57ca1d800f0c1d8b52d1d03b172940f82f2790e42",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 24456,
+      "lines": 824,
+      "path": "Platform/CMSIS/Include/m-profile/cmsis_clang_m.h",
+      "sha256": "87e8f84ad67b5787d0ba3a7f84da77ba302e6390d5ae9bffef8a1724fc0fa769",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 21431,
+      "lines": 717,
+      "path": "Platform/CMSIS/Include/m-profile/cmsis_gcc_m.h",
+      "sha256": "633891a11ad2df3796332ee7830645585cf4ea46b6bd6be94cb822ab9126d8ea",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 31709,
+      "lines": 1043,
+      "path": "Platform/CMSIS/Include/m-profile/cmsis_iccarm_m.h",
+      "sha256": "cec813562c030b4abb1b344d317c325ea1cbe7e50b1ece033c5fc32187e7ddd8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 43266,
+      "lines": 1451,
+      "path": "Platform/CMSIS/Include/m-profile/cmsis_tiarmclang_m.h",
+      "sha256": "7d7f97dc89fdde9333169e903a35feabb4d31f1675681b2f9cf81614c480d5e9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 37800,
+      "lines": 707,
+      "path": "Platform/CMSIS/RTOS/Template/cmsis_os.h",
+      "sha256": "9c1b75b1874fee669bb1bcd14471d532c5295417b22802d3a60a54659af7c717",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 59203,
+      "lines": 1125,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_adc.h",
+      "sha256": "6d9114401fc782ac4cef4b04b98c900c052dfec2119fb4774b92252820edcf57",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 27663,
+      "lines": 465,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_adc_ex.h",
+      "sha256": "2bacc745be190a5b14d85fc53bb5800688e2c55b1b7b0e56af4a4b93eafa0698",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 56844,
+      "lines": 954,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_comp.h",
+      "sha256": "00a76e19d3765d3c4296f24a5705111f743de9b9b9a214990feec9e0175cb9dd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4561,
+      "lines": 156,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_cortex.h",
+      "sha256": "12bc742ecc3d4fe617a749015ef51d27ad5bc0ca69f33c8b71f6923f97658edc",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5741,
+      "lines": 195,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_crc.h",
+      "sha256": "4b70967ea71716e9336341397c82e46985932ecb9d554c8ddb98a87e0bcbfdf8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 17956,
+      "lines": 422,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_ctc.h",
+      "sha256": "1a9b6a418838cabf1dad98987fc5b51b69962c73a8eb28b9060df38c2ccdbe1b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16758,
+      "lines": 461,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_dac.h",
+      "sha256": "6bb5c248c270921c13d3415255132e7a6db161be78d4ea1000e63b7811b9ed79",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12855,
+      "lines": 222,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_dac_ex.h",
+      "sha256": "b83fda31697d4ee220473206041925e330bec89f01cc8195fd1e2e5789778ad4",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7676,
+      "lines": 215,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_def.h",
+      "sha256": "a7e35587d9de49d81fac0292ce282e39dd703bcb78ab4dd713616559c39bb662",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5045,
+      "lines": 192,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_div.h",
+      "sha256": "a753bb502306f95a0ee61b2c06428cbc4a5a1b6cf5150b996bf6bb2d5c2a4cd9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 21586,
+      "lines": 544,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_dma.h",
+      "sha256": "5e4dc24e89575a11c0e064a3e3a81ae215a708871241ff4a20397d6ac2b618a2",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6472,
+      "lines": 164,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_dma_ex.h",
+      "sha256": "1b9a3051af22c454cc337ed5dc367d8db03a4a980a107b536d1625cc1c397513",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 13021,
+      "lines": 350,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_exti.h",
+      "sha256": "690610a03c81796e24e06c69988e97822633b285e665eeec828ca4dd45c3eb91",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 33527,
+      "lines": 695,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_flash.h",
+      "sha256": "60d923ab2a9d9e6babe8a53dc1ac6db089f6c448f4ac4bb0df7d3628f1f85b0d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12844,
+      "lines": 313,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_gpio.h",
+      "sha256": "0b3f50e2e8d23d3e9588518d17c3a8988e0b756c04a16fcc6c6a596c4a1f36f5",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11279,
+      "lines": 250,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_gpio_ex.h",
+      "sha256": "94e6f9adf494dbffbe5aa0492e303c7bc90832734030007824343390322f8744",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 36365,
+      "lines": 759,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_i2c.h",
+      "sha256": "6a11ab1a26dabc774f70d14c50434ff3953f565e16edbe27a16098d2759c8b83",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 23690,
+      "lines": 552,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_i2s.h",
+      "sha256": "2b49b3a9622f60f8bebd7d3ac7f4a1517477eda3d9c1d4b1c24a07ec8345d8ec",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 32265,
+      "lines": 683,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_irda.h",
+      "sha256": "41bbf242ea0917a92e0c0b8460091dcd994734ef6ac4f34db515c494e4a79c8f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7346,
+      "lines": 233,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_iwdg.h",
+      "sha256": "cde49c14cecd63118fec2d31a5963d32e23e4e5dd9c441cb7cb70176e264b8ff",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 20920,
+      "lines": 520,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_lcd.h",
+      "sha256": "4fcdf55fe006fc8edf48751d6339e9e099c96549262b40984a45a52a0342dae6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 17163,
+      "lines": 478,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_lptim.h",
+      "sha256": "ef634be3ba6f35f06f330fec0606e990b9c40c4a40fc8244b70e7a4bb66f434f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7423,
+      "lines": 250,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_opa.h",
+      "sha256": "70f4c9805adfc83651b5dabbba2aa90bf992c5961fc3f01a2da542cba8eb4724",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2525,
+      "lines": 85,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_opa_ex.h",
+      "sha256": "5d126422826efcb1e8cfb767ed673ed5ae195dd3b0b3a244f1eabd9adb9429fe",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 23355,
+      "lines": 552,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_pwr.h",
+      "sha256": "1097385d8791c1fed80c55794a18a063424e34919e996abf65860d4058106503",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 114111,
+      "lines": 2236,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_rcc.h",
+      "sha256": "d8a678fea5fec0d81faf79e9b6e7acd7cffe3ac92f4a1f2e61b1d3757f0324c6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 24997,
+      "lines": 599,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_rcc_ex.h",
+      "sha256": "e1ec4c5e46ac19061e030248742f55d06f6800ec6f34aed6c6fb249f1ddee4e9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 21844,
+      "lines": 614,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_rtc.h",
+      "sha256": "df288c2674692c930ace0d01b0d3b351f4e70bff91ca456221eb6c3c02d1ec8a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7864,
+      "lines": 224,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_rtc_ex.h",
+      "sha256": "79c014fb946cbac2b00f812e7ecc2e4e8a6dc9c69d2c5589d13e3315c32d3b69",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 38737,
+      "lines": 756,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_smartcard.h",
+      "sha256": "4759ebd3b9aeb2d18cb171816b294dc9d18b4348fb51e0d954f361daa3e7f1c5",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 34068,
+      "lines": 751,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_spi.h",
+      "sha256": "51118b9508bc3e44fbd0fc3e8f129f57319d705bd2d1b9a84d28eba64784f8fb",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 118530,
+      "lines": 2090,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_tim.h",
+      "sha256": "b6a63cabfd027abd1c56d12989fc187c25496401a1bdc5eee8dc65de23063258",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10674,
+      "lines": 280,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_tim_ex.h",
+      "sha256": "7c2a128e312c185226d60eac0a28da9c6beb32721f0279556f542faacadafbda",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 47665,
+      "lines": 939,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_uart.h",
+      "sha256": "40b7656274c2dd6f81c8692cc9456df56ec8c5475614ca32e0c2b5692fe85b83",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 29323,
+      "lines": 635,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_usart.h",
+      "sha256": "d3089553355e5eba06400a4a04374320a8dd1dc379c107a27750de2279a9e934",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10769,
+      "lines": 313,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_hal_wwdg.h",
+      "sha256": "43ecf993f5aa9183b1394b65ead256ac354fb17fa334168a613fd5218540eb61",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 224620,
+      "lines": 3999,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_adc.h",
+      "sha256": "315699169f3ce8622e32ccdf7e9bc6f93659a28ec7f6d79b38313f752256e0e6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 26345,
+      "lines": 731,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_bus.h",
+      "sha256": "97d4db10414fb298401ca5cc57e38aa449eaa153ce11649f973a436668a012f2",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 59929,
+      "lines": 1172,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_comp.h",
+      "sha256": "26e946183e04a04dff14bd92dd0209f12b2efb1198b4bcd0001387964a3aff97",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9629,
+      "lines": 318,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_cortex.h",
+      "sha256": "8c3fa55d3a00251e23dfbf15775ebbe01084ec44386e77a140530ad20c194126",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5958,
+      "lines": 212,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_crc.h",
+      "sha256": "18f6fa7d61874362b4f78df7dd655facbca4fde71e44d66453c46527d6eeeafc",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 20878,
+      "lines": 658,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_ctc.h",
+      "sha256": "5af6d0eff98086ad76aceb395cdddf81a9fb8702be23048c2c9eb4cf7c76f3f4",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 63486,
+      "lines": 1343,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_dac.h",
+      "sha256": "bf42c9b2d20ebb2774ee627f989595b439a13ca0d622b50056c2800ace128795",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6880,
+      "lines": 242,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_div.h",
+      "sha256": "2e619efabfc9b0470c8e3ebcaabebc0629da99dd3fce0bca98ae45ea07343056",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 86055,
+      "lines": 2141,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_dma.h",
+      "sha256": "05db22bdd238649f5f48772d059a731d97fb9160335cd159715aa18e55b66543",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 36021,
+      "lines": 950,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_exti.h",
+      "sha256": "30a8532162681e1c4467ad622b49507218644d33b64d6d8161dfdab3d2000a52",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 42468,
+      "lines": 1148,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_flash.h",
+      "sha256": "4efd752413030ef30fed52b4ae5a290ca16d595fcaf4bea63e4caf0c3746adae",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 47147,
+      "lines": 1154,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_gpio.h",
+      "sha256": "5c138df398ff0f9b27a0b91bfbcc38b89d3b5b9455261ccd8711d9482603a0e9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 65344,
+      "lines": 1795,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_i2c.h",
+      "sha256": "8d4db48f4c26a347478343251d71c5fab8e3f25a41d5c90006f54f90625abdcb",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10127,
+      "lines": 321,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_iwdg.h",
+      "sha256": "81555e36af5b376ebd85857026c0df5865c63c27ceeea0a9d8a8032481947bce",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 23255,
+      "lines": 695,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_lcd.h",
+      "sha256": "ec84829e99be2fe61a608ec3106d1c3ba9cc3133f39743f379ad7c2845d969ec",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 19710,
+      "lines": 575,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_lptim.h",
+      "sha256": "df2c781140729c36ae47543f108085ce0ea4863412f62fe029693ff2eaf4a576",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8210,
+      "lines": 327,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_opa.h",
+      "sha256": "60cd0142fae47651583cb2531b13ae0a0a3a8bd68da8d3d8bd4928fc3d09f277",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 18830,
+      "lines": 575,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_pwr.h",
+      "sha256": "0d91809877ce7e5aa6dc2912a6fea7800f3d3c8d760bc16bfebc218a4664dd15",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 72413,
+      "lines": 2141,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_rcc.h",
+      "sha256": "e567be13b2266bfc54fb4ea70b41d7b1101c2bff3df647e432894df299543d70",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 20756,
+      "lines": 667,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_rtc.h",
+      "sha256": "5d4eb86b5dec8ea239ae95347d83b832e53c1e39314ec268a12174f8766bd903",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 66510,
+      "lines": 1982,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_spi.h",
+      "sha256": "8e9628dfd20b0f06cc83899b8e0bd683e192c51a7b40a7a50b6e5a58890fe357",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 52548,
+      "lines": 1290,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_system.h",
+      "sha256": "cb0d201578466f871c9d2877db5eebe7c14a26fe5930de087cd1d8b7981757f9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 176234,
+      "lines": 4116,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_tim.h",
+      "sha256": "830c72fc5c1da72d823ea30627a37100e13303f95202c8e844370c48a3102609",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 103834,
+      "lines": 2639,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_usart.h",
+      "sha256": "79836ccf074b8dcfcbe31544689243abff146331c7c7229bf38149d1497678b1",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7698,
+      "lines": 259,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_utils.h",
+      "sha256": "6e4ee1712e257e98f97c51941600524764bbbbf01a48d482cf65158edc3ed973",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11043,
+      "lines": 329,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f071_ll_wwdg.h",
+      "sha256": "25eb72c31caaac440bd5c6474509b26505ea74e0378ed1c3d50c8f86f271b6bb",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 20292,
+      "lines": 554,
+      "path": "Platform/PY32F071_HAL_Driver/Inc/py32f0xx_hal.h",
+      "sha256": "cec343f7d8adf22b13883a0c43b42bb2f85d28ed7deb27ae84b782b8702e8348",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 23867,
+      "lines": 753,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal.c",
+      "sha256": "c6ec62b34bdc9723f157f6e552a4f9a1a79d468bdfa370f43fa69631be824ea3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 96338,
+      "lines": 2542,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_adc.c",
+      "sha256": "78f075327cf90b93989217310c3a32807809d053658f09fe316f2a7e627d9afa",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 59663,
+      "lines": 1545,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_adc_ex.c",
+      "sha256": "1b006e8ba8ac4794e81de5265024989f63d5e3318cfef468933d670e573e7305",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 37318,
+      "lines": 1168,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_comp.c",
+      "sha256": "d35815d61559f2c89cf67451f591673b588ec227c0908884681d116ca8298dd6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11373,
+      "lines": 342,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_cortex.c",
+      "sha256": "14ccaceda56487f60502e429eebc4be4b08a5307069af212c477804549554de1",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10630,
+      "lines": 341,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_crc.c",
+      "sha256": "dd74ee2c193b61d9489ec6f54aa8f210f145eb90396ca43d3e85047f67bceca0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 18562,
+      "lines": 698,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_ctc.c",
+      "sha256": "85b8f6a1ae35a1c124b6ad515a21550cab6180ad4620c630751f5878d749ffe8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 49151,
+      "lines": 1409,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_dac.c",
+      "sha256": "4004b79f93e54ba05a8cf74cbbf4063621ef44b6d07d4f4c4fe29b4de841a386",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16048,
+      "lines": 428,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_dac_ex.c",
+      "sha256": "2a10a83acf32669f71ccefdc7d7e9ec925f7183591826d378de5602363f0b711",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6883,
+      "lines": 274,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_div.c",
+      "sha256": "ad89dc87dbb803c4b5a6a900bc9b59d559a891953b9505607504f71d13cb3981",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 28719,
+      "lines": 916,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_dma.c",
+      "sha256": "6241641fc85c1ade07d8cb536d7d7a89198944e1afa9894d3c9807608b90b780",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 16119,
+      "lines": 569,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_exti.c",
+      "sha256": "a660ffafbb21d7218c5f0516271102ee7e98d858fd398d3d70a0b5bcc635d32f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 34934,
+      "lines": 1180,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_flash.c",
+      "sha256": "1f4a75607687534e557833d51f5602fa78a3dce06416da2b37463ee7ccc10d4b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 19499,
+      "lines": 540,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_gpio.c",
+      "sha256": "352831ec1ff63a3a52355efa039331e355ef8431713f2e4f0bd26148b1ed1dd5",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 255844,
+      "lines": 7599,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_i2c.c",
+      "sha256": "5d0536bbbe844e1c4e095ba8a0c065a208cbf16be1c41d25c0a38ad7f24cc804",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 62552,
+      "lines": 1819,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_i2s.c",
+      "sha256": "52bf24d919d7621c0a340b580ec7971f124d381753c87da228c6c2d838d88652",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 97607,
+      "lines": 2671,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_irda.c",
+      "sha256": "05dd73afcbb431e7ca5607c7e9b0232aadbe360274e253b5ba7e2440080167a8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9234,
+      "lines": 250,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_iwdg.c",
+      "sha256": "2963f0a6757cde30dace1bd6381d32df70acd12b2e129654b2bdaa15852e9bd8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11714,
+      "lines": 410,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_lcd.c",
+      "sha256": "d689f3a222708b99183953f6e764c4bba1574c2e06c9a77c6460668d51f5d79d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 30542,
+      "lines": 980,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_lptim.c",
+      "sha256": "1f74c1bff81c9bd7d7aa9ff9f248a4e07431a699a16d898a3fad338f5c749639",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 17737,
+      "lines": 648,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_opa.c",
+      "sha256": "ced677dec530decb934ca004e873b8a155a6b00d9b73463953617d5eb14d5c23",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3856,
+      "lines": 128,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_opa_ex.c",
+      "sha256": "e89481f1180cab293d5738a4a582087bf755d7f0695cd1db8872dc5ac344c753",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 21614,
+      "lines": 596,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_pwr.c",
+      "sha256": "30beedd058fc933796c5857270523520db220316272675c6a351784ebc8a6375",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 52665,
+      "lines": 1494,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_rcc.c",
+      "sha256": "226c4a07a8c717895a1115175d0d9c1528e274ed9fd2d1e1d3a7bf1dab2d9a5b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 26587,
+      "lines": 760,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_rcc_ex.c",
+      "sha256": "39dbceebcb25de14d61b3c989318f2f2c698552e5f12ccb8b27f12bf7914b744",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 59558,
+      "lines": 1930,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_rtc.c",
+      "sha256": "5c93c064011307772c8ad5f419852a163ef2f34b1f8160b6aafc78a457a2c208",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9102,
+      "lines": 311,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_rtc_ex.c",
+      "sha256": "adc9ffcfd41d42966aa5ca117a6fbe960f3b1a113a4ed639aca1944fa32bbe4c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 87148,
+      "lines": 2358,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_smartcard.c",
+      "sha256": "abb71ef3dcbc4154cca725143644983deab76f8e879e01d89284f1eb2109dd44",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 136278,
+      "lines": 4178,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_spi.c",
+      "sha256": "8e4459764433a2837e5c78f065e850922a6642febdfeb88856e88ab0ca52641b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 220611,
+      "lines": 6799,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_tim.c",
+      "sha256": "31f4c2eef2b85629f0e375e40d5558342bf1ad9899d09ed18399d6c501305ceb",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 65900,
+      "lines": 1967,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_tim_ex.c",
+      "sha256": "58309379e679561ad93abcd7d647d33d4294afd9b8a67511265f3c551c143517",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11384,
+      "lines": 321,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_timebase_rtc_alarm_template.c",
+      "sha256": "70fa64430bebaeb18c0fd77520e290cc7577a5039dd0d34b99539835ff9cc992",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6089,
+      "lines": 190,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_timebase_tim_template.c",
+      "sha256": "902bc7c43ebf9fa88775cd1acf69c88f7afd2c124f673821257bc0531e276597",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 120733,
+      "lines": 3314,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_uart.c",
+      "sha256": "7f1ead8799a3a4c030965b431b3ef2ea7445ebe1e6c2efc17ace15ee6d1bcc78",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 106175,
+      "lines": 2878,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_usart.c",
+      "sha256": "472de219ce9172046a9dbd7e16a4e2a478a92e2d28e50d0cf30b9aa409a3e582",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14801,
+      "lines": 403,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_hal_wwdg.c",
+      "sha256": "b302548143cf5252b0efefa4a43b6e245e61df49818c4a4c981fa41f0c2e17f0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 32532,
+      "lines": 757,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_adc.c",
+      "sha256": "82aa724ad3c50acc2ffecddcbbb8e712a94f53bee8d9dcb9e5c31b38ffdd54ec",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10117,
+      "lines": 267,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_comp.c",
+      "sha256": "40b50514df9fdd092c2042a55593a0b5d49ad7ddf28d91c88719ac191a1bd71e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3185,
+      "lines": 119,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_crc.c",
+      "sha256": "faa3a8d6d2f02ff511f2bc33967ef015f8e52d85c7f6453a752487bbd4023dd6",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7180,
+      "lines": 197,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_ctc.c",
+      "sha256": "7fdd657a026700b7ce0b1a547320a36c69bf6a03f5fba64b304eb0756ec70a78",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 12597,
+      "lines": 282,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_dac.c",
+      "sha256": "71cb2027998b2442f84d4583205c7555eb8482b631bb1cd43e408c79a9be12c8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 13860,
+      "lines": 322,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_dma.c",
+      "sha256": "843f7b0b597163f5bcd3381987329cb2565b0b1eea2fce4d88f706bfdd8247ab",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9562,
+      "lines": 247,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_exti.c",
+      "sha256": "158689fbe8b01f6243f86e5f44c417b52f80e5d8f9fc7297096d9f73c5cfda6f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10339,
+      "lines": 284,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_gpio.c",
+      "sha256": "41882da740b08b88d3fd6f8558b74299db631b73e9e09e2e7e97e6c965d6d91b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7987,
+      "lines": 230,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_i2c.c",
+      "sha256": "34823d36eb8f4fc8b31606dc3059e6d9b1bca389e35ca9f83e5b98fdb0b851b7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8499,
+      "lines": 211,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_lcd.c",
+      "sha256": "bf2f8dc55b0ae06f00272de6704ca31b65476e0e4d5b63f157dd549fb9847b64",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6232,
+      "lines": 191,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_lptim.c",
+      "sha256": "edda49a183874ddc8fd855b1d19940172e2341075e54122632376454077817e1",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2835,
+      "lines": 96,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_pwr.c",
+      "sha256": "e68e962a65b4ee8d26f2c4b39fe0244948857b181bceba46b58ee28fd6701bca",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 20690,
+      "lines": 661,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_rcc.c",
+      "sha256": "b3d21813c43fbe77a1ac6b77be1c1bed9a6e9166f957d69e1eb5a16c9c19c4f1",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 18067,
+      "lines": 548,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_rtc.c",
+      "sha256": "9a06f646200d13cfe52c74f6fc0c34845b48c6f899ee023e5a93fc9b54207c0a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 20700,
+      "lines": 526,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_spi.c",
+      "sha256": "7f2d8d50547f8d15302eb36c621a53ac06efcd360afa898b34078bef1cfec7a3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 45512,
+      "lines": 1154,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_tim.c",
+      "sha256": "dacb240570af0c8fafec0d546a810f9698de80ba8fe3f1be7be2913859901a48",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 17446,
+      "lines": 414,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_usart.c",
+      "sha256": "67b9b8518929ec1ba592ae6b99916d53813cbd89cf0eb65c7fbe15679135c88c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 19528,
+      "lines": 577,
+      "path": "Platform/PY32F071_HAL_Driver/Src/py32f071_ll_utils.c",
+      "sha256": "46ca57e3855cfdacb6c30bb578720791266a2a442a031d2d41f50e9946c2c93b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 989,
+      "lines": 21,
+      "path": "README.md",
+      "sha256": "438f0ef6f293588ea84cc9d7cec739f46b63600634bedf614a7f67ce067a110c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 15752,
+      "lines": 278,
+      "path": "Service/menu_icons.h",
+      "sha256": "1638d48f7361894ffe641e3b40f37c2c123d260ba29f53db1c42f8da71437da7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6584,
+      "lines": 377,
+      "path": "Service/ota_protocol.c",
+      "sha256": "b14a5015937c437353a1b464183bfc258dad8127fefc4291d8c890e3ef4ea0b7",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 2770,
+      "lines": 101,
+      "path": "Service/ota_protocol.h",
+      "sha256": "89aa4b426ffd86706989348785b4ae93ba0ff7deb7ee06f012051860f19913bf",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 3420,
+      "lines": 185,
+      "path": "Service/ota_receiver.c",
+      "sha256": "f4580fe82d39055473ac18c20a2cda00fe8b18b32ea8a80e7dcbfaa296f8558c",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 494,
+      "lines": 27,
+      "path": "Service/ota_receiver.h",
+      "sha256": "f38661451dbf32c9c57eaeb35c170ebfef84c753971fe9335da9906497d20164",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1157,
+      "lines": 28,
+      "path": "Service/service_config.h",
+      "sha256": "924bf8674dac235029301584c4d5ee33fd75ffd6aabd705bcfaa531c93fb4c4f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1625,
+      "lines": 54,
+      "path": "Service/service_display.c",
+      "sha256": "3b1eac901e2dc3c9afae05b03fcc900ea006e70294714dd175ac5c4411793631",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 715,
+      "lines": 15,
+      "path": "Service/service_display.h",
+      "sha256": "80b5dabbdcb81a5d8fd4986d26bebffc328499079deca3c7005fcbad5385439c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11377,
+      "lines": 346,
+      "path": "Service/service_enmu.c",
+      "sha256": "03696f63cf58bca657a22391d1a90933ef3ea203739e451c533104d034fa33f5",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1773,
+      "lines": 59,
+      "path": "Service/service_enmu.h",
+      "sha256": "94b8d8a0a1dc2d5477dda34a2c1bad05f9cd9e392348c999975288cc0965922e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 394,
+      "lines": 20,
+      "path": "Service/service_main.c",
+      "sha256": "fa3bbe42985aae95ddbfc6a453b28d660f93a15c4b18aa525044dbb1f1b1ecd7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 269,
+      "lines": 7,
+      "path": "Service/service_main.h",
+      "sha256": "b7aaaa6fd59c0023de93881cc27c4839569a339b60f8ce8e425728bbf11bfb2c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6745,
+      "lines": 189,
+      "path": "Service/service_mpu_6050.c",
+      "sha256": "187622385e92d88b46e3089057a682348088fc4ff8a592d88883f569e8e29e2e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 985,
+      "lines": 33,
+      "path": "Service/service_mpu_6050.h",
+      "sha256": "4bea9562d9a9726ebd8c39565e95c30ded238b5da18800144c0ae47ef9a021ae",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7,
+      "lines": 1,
+      "path": "Tests/.gitignore",
+      "sha256": "3de249b96018dabc9a9d8ada4d06798c12f1a286d4275ac4a62438b26b8b6de0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 242,
+      "lines": 8,
+      "path": "Tests/stubs/FreeRTOS.h",
+      "sha256": "56cdfdcbd6faa2b2dbcb1e97740e224a1154c0334a59f316d12e2408b50c3eb8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 279,
+      "lines": 7,
+      "path": "Tests/stubs/bsp_iic.h",
+      "sha256": "b9bcc3671d8d9cb6e6f79025080e7f8b4d0ac71c8967948147493639a82fd151",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 223,
+      "lines": 7,
+      "path": "Tests/stubs/py32f0xx_hal.h",
+      "sha256": "344cd8ca7b4fff62a929dc85dfa4ce289919cca7d2bb09070510a2939b7496d5",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 73,
+      "lines": 4,
+      "path": "Tests/stubs/task.h",
+      "sha256": "3d9b3ab5a9a5f73eaaaca1638b5c7d8e20e7bfb17f7ca8a1a2d68521a6f12d0e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 18245,
+      "lines": 404,
+      "path": "Tests/test_firmware.c",
+      "sha256": "127a915bd6b3cb3e7b36b4cb4e92e73d1eb5c6454813615fb624237f3e37d121",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6702,
+      "lines": 141,
+      "path": "Tools/check_proposed_firmware.py",
+      "sha256": "5ee4fa078c3d9493ab9513b17be28693de315760af379f30601e0177bf5dc57b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2041,
+      "lines": 36,
+      "path": "Tools/check_upper_armcc.ps1",
+      "sha256": "4a6bd8cf2189750f19ee132caaf50d0cfea8ed0995a2b2402c5a8c204168a611",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2813,
+      "lines": 52,
+      "path": "Tools/run_tests.ps1",
+      "sha256": "203f0c791e3b40e0a5fb2089cad048d793c88e22c18c6216a7aad2b951ce022f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6292,
+      "lines": 346,
+      "path": "boot/app_update.c",
+      "sha256": "c98c3927a5e044c85ae9e8d8a5b9504612a25dab08e76d0fd5ab7437e30f4dc5",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 446,
+      "lines": 18,
+      "path": "boot/app_update.h",
+      "sha256": "662166a554075964196ff627df62c5d0bf5f9239efc22133d3c7eeed691a03a0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 982,
+      "lines": 33,
+      "path": "boot/boot_config.h",
+      "sha256": "8e876b4805b0a64e9408901be69a22067596e961672262e6be9fef7e25cf2b34",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 752,
+      "lines": 39,
+      "path": "boot/boot_crc.c",
+      "sha256": "e4328899bd0d7c5b206b442316fa5e0b84df669d201ab5b4e74bc9071d560cd8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 324,
+      "lines": 12,
+      "path": "boot/boot_crc.h",
+      "sha256": "5d165ea703c99a92576bc635550b78bb47148c6e60314a9921d4e5cf78bc8a62",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1899,
+      "lines": 78,
+      "path": "boot/boot_flash.c",
+      "sha256": "e267aaf4653c62646d218157635173f9af9f58cee93d7bf402fb26d82bf04503",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 306,
+      "lines": 12,
+      "path": "boot/boot_flash.h",
+      "sha256": "889198dd9e8cc4983207f01730edd5e6a387ecb5f9a60980cfb9b8a445cc9b4c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 83,
+      "lines": 6,
+      "path": "boot/boot_it.c",
+      "sha256": "7b52d1d381c4c04b5d1a3eb2c6a5819ef4d508fb01cfaf4b0dced7fe0b1a9537",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1223,
+      "lines": 55,
+      "path": "boot/boot_jump.c",
+      "sha256": "7417aba9424a9239f608912f3c1a3bbd405d6bca5b31898c1851425acdc04282",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 348,
+      "lines": 18,
+      "path": "boot/boot_jump.h",
+      "sha256": "20013610bf5a20b3637f65fa900cf45be183e3f3e766711adbc9c8801c90be32",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3965,
+      "lines": 221,
+      "path": "boot/boot_metadata.c",
+      "sha256": "7d5769d59ec5b728e9a6702672b8d4dda1980263cdd90a2ab390ba77b23b2aa1",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 1139,
+      "lines": 44,
+      "path": "boot/boot_metadata.h",
+      "sha256": "8a5cc6544ae6329d9da798acfe308a565bb84eed84fa70e10ce8ffbed68a044f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2549,
+      "lines": 153,
+      "path": "boot/boot_mian.c",
+      "sha256": "f90987c123893a3aaf678a99c3d27fa190865dfed5ff464b1887923e7ee0355f",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 82,
+      "lines": 5,
+      "path": "boot/boot_protocol.c",
+      "sha256": "ff2b89d9956de6721977d3ea171c99c4cd15be038cac71741d02ca3b85c3f427",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1076,
+      "lines": 51,
+      "path": "boot/boot_protocol.h",
+      "sha256": "4d7268459264bcf1d9987137e506f15e29cfe7c71ac6a951eaf5b3e58705cccf",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 772,
+      "lines": 29,
+      "path": "boot/boot_select.c",
+      "sha256": "56d318acd94a1f0db1cee81cd729f63de0c80776e516849c5b1c1e1eebaaf358",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1077,
+      "lines": 36,
+      "path": "boot/boot_select.h",
+      "sha256": "d7937f1f2e71fb8e29305d22d1abf015cbd08fad1cf95fffe63de2c9c34547fc",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 1658,
+      "lines": 77,
+      "path": "comment_workbench/App/app_main.c",
+      "sha256": "41e59676d24e21a8cb1e4302d52c14981a355ff55350b05b5a16224cfcfcee48",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 140,
+      "lines": 9,
+      "path": "comment_workbench/App/app_main.h",
+      "sha256": "6c4a07c0f4d7d280eb53065e47cc9cec20755de1277e94d541f30aa29441ff39",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2834,
+      "lines": 124,
+      "path": "comment_workbench/App/app_settings.c",
+      "sha256": "543bfe2f7a5d6f1004b4566bb42dff5ce9471fb53abba2056e0178f5dc977226",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 828,
+      "lines": 29,
+      "path": "comment_workbench/App/app_settings.h",
+      "sha256": "d872f15af52053e560c2b93dfb2eecc91531582bd76ce7d480aba66ebd0349f0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 248,
+      "lines": 16,
+      "path": "comment_workbench/App/game_id.h",
+      "sha256": "6ba1739fa0c69d5308c723daad98ade2052c356cbbce7a94e1b92eed1d323218",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 508,
+      "lines": 23,
+      "path": "comment_workbench/App/game_manager.h",
+      "sha256": "7272230f2eef9ca047ed908c7fb78b85beb97000ffeece4ebfa35aa9b014ce25",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3033,
+      "lines": 91,
+      "path": "comment_workbench/BSP/bsp_gpio.c",
+      "sha256": "7fede0b64e19b7eab0f0dbadfede7f089cbf662ba80691cb98bc40f80efc3bf8",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 443,
+      "lines": 28,
+      "path": "comment_workbench/BSP/bsp_gpio.h",
+      "sha256": "2135d4aba681c3f20edb55a424af7064880f5d06cf41731a6c1a488dfafb178c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1061,
+      "lines": 36,
+      "path": "comment_workbench/BSP/bsp_iic.h",
+      "sha256": "2c69d50b08458e234f49abea5f487094ed95ed64684cd8243cbf2fc7e52222e3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 546,
+      "lines": 24,
+      "path": "comment_workbench/BSP/bsp_init.c",
+      "sha256": "dfa5e5b4e532f1fc4622b5bf25e6cf74a1afff5e208f93ac91599f04e97f34ad",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 118,
+      "lines": 6,
+      "path": "comment_workbench/BSP/bsp_init.h",
+      "sha256": "4587cd87aeec519f32302d660e9665e7a0b5f5de1ba079f13b096172a682fb66",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 14668,
+      "lines": 458,
+      "path": "comment_workbench/BSP/bsp_usart.c",
+      "sha256": "2af5b5738a9ab9dfd5981dbeff75216156314ee1ff64ecc2d85f3a339c1a356f",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 2233,
+      "lines": 68,
+      "path": "comment_workbench/BSP/bsp_usart.h",
+      "sha256": "46bcffbbe5a1f1fdb1626012812bd860fa8d859c4d8806a9770a706c72de5705",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 230,
+      "lines": 17,
+      "path": "comment_workbench/Driver/ble.c",
+      "sha256": "893834451dc4629903d10cbbf8b1583328993729372c58517343aac3b2d6b22a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 135,
+      "lines": 10,
+      "path": "comment_workbench/Driver/ble.h",
+      "sha256": "2260e60f4c0905ba93686cf05b0870f3a92b66b06bcddcba1e3c3574fe1ed789",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4926,
+      "lines": 271,
+      "path": "comment_workbench/Driver/ota_uart.c",
+      "sha256": "191e4a900cf950b49c77919f5a580aec48a11fd10047e2325a7d7d956bc98b11",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 428,
+      "lines": 20,
+      "path": "comment_workbench/Driver/ota_uart.h",
+      "sha256": "0e3b54327b5890685de3149dc04b087a9f63e239ece8405841e1c0044bbe02df",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5334,
+      "lines": 87,
+      "path": "comment_workbench/README.md",
+      "sha256": "313ddc32d8099b64ca8761aefecd2c2ec02f5cdc5c0eb26518269f22396a416c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6584,
+      "lines": 377,
+      "path": "comment_workbench/Service/ota_protocol.c",
+      "sha256": "b14a5015937c437353a1b464183bfc258dad8127fefc4291d8c890e3ef4ea0b7",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 2770,
+      "lines": 101,
+      "path": "comment_workbench/Service/ota_protocol.h",
+      "sha256": "89aa4b426ffd86706989348785b4ae93ba0ff7deb7ee06f012051860f19913bf",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 3420,
+      "lines": 185,
+      "path": "comment_workbench/Service/ota_receiver.c",
+      "sha256": "f4580fe82d39055473ac18c20a2cda00fe8b18b32ea8a80e7dcbfaa296f8558c",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 494,
+      "lines": 27,
+      "path": "comment_workbench/Service/ota_receiver.h",
+      "sha256": "f38661451dbf32c9c57eaeb35c170ebfef84c753971fe9335da9906497d20164",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 715,
+      "lines": 15,
+      "path": "comment_workbench/Service/service_display.h",
+      "sha256": "80b5dabbdcb81a5d8fd4986d26bebffc328499079deca3c7005fcbad5385439c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1773,
+      "lines": 59,
+      "path": "comment_workbench/Service/service_enmu.h",
+      "sha256": "94b8d8a0a1dc2d5477dda34a2c1bad05f9cd9e392348c999975288cc0965922e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 269,
+      "lines": 7,
+      "path": "comment_workbench/Service/service_main.h",
+      "sha256": "b7aaaa6fd59c0023de93881cc27c4839569a339b60f8ce8e425728bbf11bfb2c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6292,
+      "lines": 346,
+      "path": "comment_workbench/boot/app_update.c",
+      "sha256": "c98c3927a5e044c85ae9e8d8a5b9504612a25dab08e76d0fd5ab7437e30f4dc5",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 446,
+      "lines": 18,
+      "path": "comment_workbench/boot/app_update.h",
+      "sha256": "662166a554075964196ff627df62c5d0bf5f9239efc22133d3c7eeed691a03a0",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 982,
+      "lines": 33,
+      "path": "comment_workbench/boot/boot_config.h",
+      "sha256": "8e876b4805b0a64e9408901be69a22067596e961672262e6be9fef7e25cf2b34",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 752,
+      "lines": 39,
+      "path": "comment_workbench/boot/boot_crc.c",
+      "sha256": "e4328899bd0d7c5b206b442316fa5e0b84df669d201ab5b4e74bc9071d560cd8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 324,
+      "lines": 12,
+      "path": "comment_workbench/boot/boot_crc.h",
+      "sha256": "5d165ea703c99a92576bc635550b78bb47148c6e60314a9921d4e5cf78bc8a62",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1899,
+      "lines": 78,
+      "path": "comment_workbench/boot/boot_flash.c",
+      "sha256": "e267aaf4653c62646d218157635173f9af9f58cee93d7bf402fb26d82bf04503",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 306,
+      "lines": 12,
+      "path": "comment_workbench/boot/boot_flash.h",
+      "sha256": "889198dd9e8cc4983207f01730edd5e6a387ecb5f9a60980cfb9b8a445cc9b4c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 83,
+      "lines": 6,
+      "path": "comment_workbench/boot/boot_it.c",
+      "sha256": "7b52d1d381c4c04b5d1a3eb2c6a5819ef4d508fb01cfaf4b0dced7fe0b1a9537",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1223,
+      "lines": 55,
+      "path": "comment_workbench/boot/boot_jump.c",
+      "sha256": "7417aba9424a9239f608912f3c1a3bbd405d6bca5b31898c1851425acdc04282",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 348,
+      "lines": 18,
+      "path": "comment_workbench/boot/boot_jump.h",
+      "sha256": "20013610bf5a20b3637f65fa900cf45be183e3f3e766711adbc9c8801c90be32",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3965,
+      "lines": 221,
+      "path": "comment_workbench/boot/boot_metadata.c",
+      "sha256": "7d5769d59ec5b728e9a6702672b8d4dda1980263cdd90a2ab390ba77b23b2aa1",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 1139,
+      "lines": 44,
+      "path": "comment_workbench/boot/boot_metadata.h",
+      "sha256": "8a5cc6544ae6329d9da798acfe308a565bb84eed84fa70e10ce8ffbed68a044f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2549,
+      "lines": 153,
+      "path": "comment_workbench/boot/boot_mian.c",
+      "sha256": "f90987c123893a3aaf678a99c3d27fa190865dfed5ff464b1887923e7ee0355f",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 82,
+      "lines": 5,
+      "path": "comment_workbench/boot/boot_protocol.c",
+      "sha256": "ff2b89d9956de6721977d3ea171c99c4cd15be038cac71741d02ca3b85c3f427",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1076,
+      "lines": 51,
+      "path": "comment_workbench/boot/boot_protocol.h",
+      "sha256": "4d7268459264bcf1d9987137e506f15e29cfe7c71ac6a951eaf5b3e58705cccf",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 772,
+      "lines": 29,
+      "path": "comment_workbench/boot/boot_select.c",
+      "sha256": "56d318acd94a1f0db1cee81cd729f63de0c80776e516849c5b1c1e1eebaaf358",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1077,
+      "lines": 36,
+      "path": "comment_workbench/boot/boot_select.h",
+      "sha256": "d7937f1f2e71fb8e29305d22d1abf015cbd08fad1cf95fffe63de2c9c34547fc",
+      "text_encoding": "gb18030"
+    },
+    {
+      "bytes": 2130,
+      "lines": 56,
+      "path": "comment_workbench/core/Inc/main.h",
+      "sha256": "d24830fd21692c96f751cba8cf593fe8b56c2b4b1ac60430fcf9c9eaac80d6ee",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8538,
+      "lines": 278,
+      "path": "comment_workbench/core/Src/main.c",
+      "sha256": "53c0a7e8027f993604474cb34a200360a9786752116958dd98a1f408c2bfe157",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 11147,
+      "lines": 263,
+      "path": "comment_workbench/manifest.json",
+      "sha256": "22fd060e3b9822ac6662e2877bf1e8af26186df4d9714e1ab28b9c0952dee3c7",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2130,
+      "lines": 56,
+      "path": "core/Inc/main.h",
+      "sha256": "d24830fd21692c96f751cba8cf593fe8b56c2b4b1ac60430fcf9c9eaac80d6ee",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9986,
+      "lines": 291,
+      "path": "core/Inc/py32f071_hal_conf.h",
+      "sha256": "58dc1e25a5a70d5418efe867e1e898bcdeee06c819fcea8ae8eb3b6f8113f814",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2168,
+      "lines": 56,
+      "path": "core/Inc/py32f071_it.h",
+      "sha256": "2cf9771ebfab913cdb3ab1c0fc0e6dbc0b262bac0ae44840358f5d3b0c758053",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8538,
+      "lines": 278,
+      "path": "core/Src/main.c",
+      "sha256": "53c0a7e8027f993604474cb34a200360a9786752116958dd98a1f408c2bfe157",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2154,
+      "lines": 51,
+      "path": "core/Src/py32f071_hal_msp.c",
+      "sha256": "ad55233f9bcb41f6f22b67b7221af03167f652933fc5ca3127fb5a94bc2cce30",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5544,
+      "lines": 162,
+      "path": "core/Src/py32f071_hal_timebase_tim.c",
+      "sha256": "fcc9f08f412ed9a2a3c76fc17c2228cc3ec4bd7108320e6222215e9290e0af38",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 3920,
+      "lines": 118,
+      "path": "core/Src/py32f071_it.c",
+      "sha256": "7adf6973ae1734e502f01d9ee59568af297cb40c1d94c7f1780d348cd5012cd9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 6390,
+      "lines": 167,
+      "path": "core/Src/system_py32f071.c",
+      "sha256": "b58c7808d5f4df41e9c98da2a7624e178fd5ce6b8d8115e319e9b483df6ad2d8",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 10983,
+      "lines": 264,
+      "path": "core/Startup/startup_py32f071xx.s",
+      "sha256": "f4d17eee854573e2e7eb36cef2eda6fc24d920981014f291337ce437d279f79f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 47082,
+      "lines": 1285,
+      "path": "roxy_ota_send.py",
+      "sha256": "80eb24141d07a3b40a98ec5c0d50cc8a3763706f4bd9e2e6a7f55353ea8b009e",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1828,
+      "lines": 72,
+      "path": "shangweiji/RoxyOTA.spec",
+      "sha256": "79b84a2c76af862a48632ea3abfb8230705ed4d344fab02bf9696af6d65e5a85",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1638,
+      "lines": 46,
+      "path": "shangweiji/build_release.ps1",
+      "sha256": "e1ebc5788e4fed573518b95eea2bdc4f4a80a06610759edaea43a29a03105765",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 697158,
+      "lines": 4471,
+      "path": "shangweiji/e221ec38138fda53cbb4bc72ccbd3b5e.jpg",
+      "sha256": "0d753a3dbf9b3c1f03d7e5176fa3505b9a68c062655307cbdfd6a1269df674b7",
+      "text_encoding": "BINARY"
+    },
+    {
+      "bytes": 1154,
+      "lines": 29,
+      "path": "shangweiji/pyi_rth_roxy.py",
+      "sha256": "bd5f33e26dfae849a60c988afcec3ac260d1600b14fbef7fbe45b2c754921533",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 38,
+      "lines": 2,
+      "path": "shangweiji/roxy_ota/__init__.py",
+      "sha256": "50582639255766db1ab02000edb9ac377d5ad279d2729600d678d4b262926801",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1531,
+      "lines": 76,
+      "path": "shangweiji/roxy_ota/core/__init__.py",
+      "sha256": "77b8c52054277f8bd0e6f2a4ba5681e57d350ba6fe85b286537a599f7a562027",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 2039,
+      "lines": 85,
+      "path": "shangweiji/roxy_ota/core/device.py",
+      "sha256": "8e35cda6fb115ded98cdfe545151116ac0b5ad281dd11a49f482f4b5987b9724",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7015,
+      "lines": 193,
+      "path": "shangweiji/roxy_ota/core/ota_updater.py",
+      "sha256": "5af7496d607b48ffb548be149e628ca3e6bd16dfa5add82c15b05aee9d7e9908",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8634,
+      "lines": 257,
+      "path": "shangweiji/roxy_ota/core/protocol.py",
+      "sha256": "f6502c6c2da8540173850e0d78f14b1c29787bd063db26fff2156f69844208a5",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5573,
+      "lines": 165,
+      "path": "shangweiji/roxy_ota/core/serial_transport.py",
+      "sha256": "c4bb2f19a35c660aa594e434f0298e1e3ba01cdc1e314013ed16c1375ea9565d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 282,
+      "lines": 16,
+      "path": "shangweiji/roxy_ota/firmware/__init__.py",
+      "sha256": "410f5c70b1ad3b9d9752f2cb655b5a2336f3d67452fd507a22fbe76f95ae1831",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 7626,
+      "lines": 199,
+      "path": "shangweiji/roxy_ota/firmware/ciallo.py",
+      "sha256": "9e19591ae43cc69f1cc7cfb8d5fef368151d93d8f6d3c99afb94ee15867cb253",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 64,
+      "lines": 1,
+      "path": "shangweiji/roxy_ota/gui/__init__.py",
+      "sha256": "0b22ce088754b1ded39b78a20d68f5a9357864680a08359ac6c5d5c862057cd3",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 8867,
+      "lines": 237,
+      "path": "shangweiji/roxy_ota/gui/ble_worker.py",
+      "sha256": "b27a03e498d8056b773b753339a8b671aa542d8b960a81328218306beb1986fd",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 851,
+      "lines": 36,
+      "path": "shangweiji/roxy_ota/gui/connection_mode.py",
+      "sha256": "a5efbc2eb4f5cd5dba831af301293c1c48eb4224a83628a0ce0a6136a159cb47",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 39872,
+      "lines": 965,
+      "path": "shangweiji/roxy_ota/gui/main_window.py",
+      "sha256": "a8585253d30515bb1567d1cbfb0e5aaa73634db75866d9d4a61937db10b8f4d9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5877,
+      "lines": 157,
+      "path": "shangweiji/roxy_ota/gui/workers.py",
+      "sha256": "b6be31b846d6c1b56d6422420fec9e032a38b4f70359b47e03e4bcb6456ef00f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 289,
+      "lines": 10,
+      "path": "shangweiji/roxy_ota/utils/__init__.py",
+      "sha256": "7ffd68f1c39d674fdb04f72f718977adbc9a3bb31f078035788ae5b7c535e22c",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1190,
+      "lines": 36,
+      "path": "shangweiji/roxy_ota/utils/paths.py",
+      "sha256": "d755d4b90d53c6906d30e987618ee61017bde1359440764d7a3162ebcc03a58f",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 240,
+      "lines": 7,
+      "path": "shangweiji/roxy_ota/version.py",
+      "sha256": "bb50685e0e1c6f0c5ddc20a7f618fa858b6d2c3ae4a8a8d896b157ea900c2099",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1725,
+      "lines": 59,
+      "path": "shangweiji/roxy_ota_gui.py",
+      "sha256": "06d2dfb001ccdcd89a99e8589485ea0ec8d5a0dbd3b7118a1ee174c6e117228d",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 58,
+      "lines": 2,
+      "path": "shangweiji/tests/__init__.py",
+      "sha256": "6ab82586a40f1bc74b88dc12a2152be91f4953349af8e3f36143c30a0be1a348",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1889,
+      "lines": 47,
+      "path": "shangweiji/tests/test_ble_worker.py",
+      "sha256": "69a56a3a2089e05d8545ed70e048f01f654d837effdbab8b28d0b2f7e9cbf36a",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4758,
+      "lines": 116,
+      "path": "shangweiji/tests/test_ciallo.py",
+      "sha256": "f27a7b86f854b4f450572fb75f69116a2c9df859d67ab3f4b9f3efbcbd1b30cf",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 4086,
+      "lines": 120,
+      "path": "shangweiji/tests/test_core.py",
+      "sha256": "2b8513dded45af465384daf41c04b3c343cc771174e83c5015fc924f97cec964",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 5950,
+      "lines": 146,
+      "path": "shangweiji/tests/test_ota_updater.py",
+      "sha256": "042c0c66530277d9aba6bfe04272695a8417e76b1a0ecfa08d6861ec7a3f16f1",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 1875,
+      "lines": 44,
+      "path": "shangweiji/tests/test_paths.py",
+      "sha256": "bc0427a6be83659e5cbbd33a9234b214ba17d4fa57d2f49ce02c54eb495306e9",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 457,
+      "lines": 16,
+      "path": "shangweiji/tests/test_version.py",
+      "sha256": "d1542220c3ad50edcdbc37fbc7ec837ad9e06a05575884d23b214c34aae6786b",
+      "text_encoding": "utf-8"
+    },
+    {
+      "bytes": 9495,
+      "lines": 125,
+      "path": "使用手册.md",
+      "sha256": "8e4171010a36ccb7dbc2616ba368dee501ef8c912e3f3ee112a4e45f61de6403",
+      "text_encoding": "utf-8"
+    }
+  ],
+  "revision": "f11cc4ff6943932421dc12fd5f44ce4de0668564"
+}

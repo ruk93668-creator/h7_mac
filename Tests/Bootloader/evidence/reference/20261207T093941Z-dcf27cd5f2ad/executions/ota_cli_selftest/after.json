@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\roxy_ota_send.py",
+    "--self-test"
+  ],
+  "coverage": "Original assert-based synthetic protocol/package self-test; no pyserial imported",
+  "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference",
+  "elapsed_seconds": 0.203,
+  "ended_utc": "2026-12-07T09:39:48.063359+00:00",
+  "executable_sha256": "c42d93504af87179011bdf7cbd81a1fd1e834ce8df36e49e34f12148e32c368d",
+  "exit_code": 0,
+  "hardware": "NOT_RUN",
+  "name": "ota_cli_selftest",
+  "started_utc": "2026-12-07T09:39:47.856161+00:00",
+  "status": "PASS",
+  "stderr": {
+    "bytes": 0,
+    "path": "executions/ota_cli_selftest/stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 25,
+    "path": "executions/ota_cli_selftest/stdout.bin",
+    "sha256": "a33849bb0c7e383aa34f2834b4c7231e149e40824bf07c42222139f9082d545e"
+  }
+}

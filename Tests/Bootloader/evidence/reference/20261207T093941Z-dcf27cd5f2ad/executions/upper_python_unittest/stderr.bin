@@ -1,0 +1,49 @@
+tests.test_ble_worker (unittest.loader._FailedTest.tests.test_ble_worker) ... ERROR
+test_corrupt_bin_is_rejected (tests.test_ciallo.CialloTests.test_corrupt_bin_is_rejected) ... ok
+test_manifest_crc_error_is_rejected (tests.test_ciallo.CialloTests.test_manifest_crc_error_is_rejected) ... ok
+test_missing_application_a_is_rejected (tests.test_ciallo.CialloTests.test_missing_application_a_is_rejected) ... ok
+test_valid_package_roundtrip_and_metadata (tests.test_ciallo.CialloTests.test_valid_package_roundtrip_and_metadata) ... ok
+test_wrong_linked_slot_is_rejected (tests.test_ciallo.CialloTests.test_wrong_linked_slot_is_rejected) ... ok
+test_bad_frame_crc_is_rejected (tests.test_core.CoreTests.test_bad_frame_crc_is_rejected) ... ok
+test_info_parse_and_names (tests.test_core.CoreTests.test_info_parse_and_names) ... ok
+test_info_size_must_be_exact (tests.test_core.CoreTests.test_info_size_must_be_exact) ... ok
+test_query_frame_vector (tests.test_core.CoreTests.test_query_frame_vector) ... ok
+test_stream_parser_handles_split_info (tests.test_core.CoreTests.test_stream_parser_handles_split_info) ... ok
+test_transport_query_reuses_frame_and_parser (tests.test_core.CoreTests.test_transport_query_reuses_frame_and_parser) ... ok
+test_unknown_state_is_displayable (tests.test_core.CoreTests.test_unknown_state_is_displayable) ... ok
+test_upgrade_target_and_version_rules (tests.test_core.CoreTests.test_upgrade_target_and_version_rules) ... ok
+test_begin_failure_sends_no_data (tests.test_ota_updater.OtaUpdaterTests.test_begin_failure_sends_no_data) ... ok
+test_data_nack_stops_without_retry (tests.test_ota_updater.OtaUpdaterTests.test_data_nack_stops_without_retry) ... ok
+test_data_timeout_stops_without_retry (tests.test_ota_updater.OtaUpdaterTests.test_data_timeout_stops_without_retry) ... ok
+test_end_failure_is_not_success (tests.test_ota_updater.OtaUpdaterTests.test_end_failure_is_not_success) ... ok
+test_frames_match_legacy_cli_and_progress_follows_data_ack (tests.test_ota_updater.OtaUpdaterTests.test_frames_match_legacy_cli_and_progress_follows_data_ack) ... ok
+test_plan_recomputes_inactive_slot_and_version (tests.test_ota_updater.OtaUpdaterTests.test_plan_recomputes_inactive_slot_and_version) ... ok
+test_wrong_ack_sequence_fails (tests.test_ota_updater.OtaUpdaterTests.test_wrong_ack_sequence_fails) ... ok
+test_external_package_discovery_present_and_absent (tests.test_paths.PathHelperTests.test_external_package_discovery_present_and_absent) ... ok
+test_frozen_app_dir_is_next_to_executable (tests.test_paths.PathHelperTests.test_frozen_app_dir_is_next_to_executable) ... ok
+test_frozen_resource_uses_meipass (tests.test_paths.PathHelperTests.test_frozen_resource_uses_meipass) ... ok
+test_source_app_dir_is_project_directory (tests.test_paths.PathHelperTests.test_source_app_dir_is_project_directory) ... ok
+test_source_resource_is_next_to_entrypoint (tests.test_paths.PathHelperTests.test_source_resource_is_next_to_entrypoint) ... ok
+test_single_source_application_identity (tests.test_version.VersionTests.test_single_source_application_identity) ... ok
+
+======================================================================
+ERROR: tests.test_ble_worker (unittest.loader._FailedTest.tests.test_ble_worker)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_ble_worker
+Traceback (most recent call last):
+  File "C:\Users\29062\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29062\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "D:\32\STM32H7\h7_mac_qflash\output\H747Bootloader\reference\shangweiji\tests\test_ble_worker.py", line 6, in <module>
+    from roxy_ota.gui.ble_worker import analyze_gatt_services, normalize_property
+  File "D:\32\STM32H7\h7_mac_qflash\output\H747Bootloader\reference\shangweiji\roxy_ota\gui\ble_worker.py", line 13, in <module>
+    from PySide6.QtCore import QObject, Signal, Slot
+ModuleNotFoundError: No module named 'PySide6'
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.036s
+
+FAILED (errors=1)

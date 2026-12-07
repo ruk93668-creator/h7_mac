@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\shangweiji\\tests",
+    "-t",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\shangweiji",
+    "-v"
+  ],
+  "coverage": "Original Python unittest methods; MemorySerial/ScriptedTransport/temp ZIP; BLE pure analysis may require PySide6",
+  "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\shangweiji",
+  "elapsed_seconds": 0.422,
+  "ended_utc": "2026-12-07T09:39:48.502095+00:00",
+  "executable_sha256": "c42d93504af87179011bdf7cbd81a1fd1e834ce8df36e49e34f12148e32c368d",
+  "exit_code": 1,
+  "hardware": "NOT_RUN",
+  "name": "upper_python_unittest",
+  "started_utc": "2026-12-07T09:39:48.077357+00:00",
+  "status": "ERROR_OR_TEST_FAIL",
+  "stderr": {
+    "bytes": 4414,
+    "path": "executions/upper_python_unittest/stderr.bin",
+    "sha256": "6cea1b3dc4f97bcfba8bb9ef510be05081b2e09978dc2921dc875ff99712eea3"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "executions/upper_python_unittest/stdout.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

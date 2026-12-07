@@ -1,0 +1,155 @@
+{
+  "audit_script": {
+    "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\worktree\\Tests\\Bootloader\\reference_audit.py",
+    "sha256": "3e9e2acfc5bdf5e3ac95fd56585266129339860d4bee5c9b9cb5f6716618c9fc"
+  },
+  "documents": [
+    {
+      "document_xml_sha256": "78a62fbcfcebab4c65753f933e8eb2db5d99463d77c345b36409f364b6ee69c1",
+      "extracted_text": "documents/PY32F071_FreeRTOS_AB_OTA工作报告.txt",
+      "scope": "TEXT_ONLY_NOT_LAYOUT_OR_HARDWARE_PROOF",
+      "source": "Docs/PY32F071_FreeRTOS_AB_OTA工作报告.docx",
+      "source_sha256": "bb4c62bcf29752e3dd640cab35f26ddd9a81623430f58828d4a6151b5c7278c0",
+      "text_sha256": "bce0daff54ee13bb6d954f507be51a3500ac3e30e1cf68b77a2264a6d112cd7a"
+    }
+  ],
+  "executions": [
+    {
+      "argv": [
+        "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\roxy_ota_send.py",
+        "--self-test"
+      ],
+      "coverage": "Original assert-based synthetic protocol/package self-test; no pyserial imported",
+      "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference",
+      "elapsed_seconds": 0.203,
+      "ended_utc": "2026-12-07T09:39:48.063359+00:00",
+      "executable_sha256": "c42d93504af87179011bdf7cbd81a1fd1e834ce8df36e49e34f12148e32c368d",
+      "exit_code": 0,
+      "hardware": "NOT_RUN",
+      "name": "ota_cli_selftest",
+      "started_utc": "2026-12-07T09:39:47.856161+00:00",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "executions/ota_cli_selftest/stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 25,
+        "path": "executions/ota_cli_selftest/stdout.bin",
+        "sha256": "a33849bb0c7e383aa34f2834b4c7231e149e40824bf07c42222139f9082d545e"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\shangweiji\\tests",
+        "-t",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\shangweiji",
+        "-v"
+      ],
+      "coverage": "Original Python unittest methods; MemorySerial/ScriptedTransport/temp ZIP; BLE pure analysis may require PySide6",
+      "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\shangweiji",
+      "elapsed_seconds": 0.422,
+      "ended_utc": "2026-12-07T09:39:48.502095+00:00",
+      "executable_sha256": "c42d93504af87179011bdf7cbd81a1fd1e834ce8df36e49e34f12148e32c368d",
+      "exit_code": 1,
+      "hardware": "NOT_RUN",
+      "name": "upper_python_unittest",
+      "started_utc": "2026-12-07T09:39:48.077357+00:00",
+      "status": "ERROR_OR_TEST_FAIL",
+      "stderr": {
+        "bytes": 4414,
+        "path": "executions/upper_python_unittest/stderr.bin",
+        "sha256": "6cea1b3dc4f97bcfba8bb9ef510be05081b2e09978dc2921dc875ff99712eea3"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "executions/upper_python_unittest/stdout.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\Tools\\run_tests.ps1",
+        "-OutputDirectory",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\audit\\20261207T093941Z-dcf27cd5f2ad\\generated\\host_games"
+      ],
+      "coverage": "Original host App/Service/OLED tests; OTA/boot implementations explicitly excluded",
+      "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference",
+      "elapsed_seconds": 4.844,
+      "ended_utc": "2026-12-07T09:39:53.356230+00:00",
+      "executable_sha256": "0ff6f2c94bc7e2833a5f7e16de1622e5dba70396f31c7d5f56381870317e8c46",
+      "exit_code": 1,
+      "hardware": "NOT_RUN",
+      "name": "host_games",
+      "started_utc": "2026-12-07T09:39:48.522095+00:00",
+      "status": "ERROR_OR_TEST_FAIL",
+      "stderr": {
+        "bytes": 455,
+        "path": "executions/host_games/stderr.bin",
+        "sha256": "1291e79974a021e98fa733a6b77ddd08c328001211aee48ee9ba4be4a744aca4"
+      },
+      "stdout": {
+        "bytes": 704,
+        "path": "executions/host_games/stdout.bin",
+        "sha256": "21fcfdeceb2d7249d488a2234c47bc147a835380b84d51790f4091fbf24560f5"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference\\Tools\\check_upper_armcc.ps1",
+        "-OutputDirectory",
+        "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\audit\\20261207T093941Z-dcf27cd5f2ad\\generated\\upper_armcc"
+      ],
+      "coverage": "Original Cortex-M0+ App/Service compile-only; no boot link or H747 execution",
+      "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\H747Bootloader\\reference",
+      "elapsed_seconds": 2.391,
+      "ended_utc": "2026-12-07T09:39:55.768496+00:00",
+      "executable_sha256": "0ff6f2c94bc7e2833a5f7e16de1622e5dba70396f31c7d5f56381870317e8c46",
+      "exit_code": 0,
+      "hardware": "NOT_RUN",
+      "name": "upper_armcc",
+      "started_utc": "2026-12-07T09:39:53.383230+00:00",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "executions/upper_armcc/stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 132,
+        "path": "executions/upper_armcc/stdout.bin",
+        "sha256": "40ae9c22a389eb7f6b4d29aa8cab699157729139bb0f3abd2d2230aa83563a63"
+      }
+    }
+  ],
+  "hardware": "NOT_RUN",
+  "original_tracked_bytes_unchanged": true,
+  "python": {
+    "path": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "sha256": "c42d93504af87179011bdf7cbd81a1fd1e834ce8df36e49e34f12148e32c368d",
+    "version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "reference_revision": "f11cc4ff6943932421dc12fd5f44ce4de0668564",
+  "scope": "REFERENCE_FACTS_AND_ORIGINAL_OFFLINE_TESTS_NOT_H747_ACCEPTANCE",
+  "status": "AUDIT_COMPLETE",
+  "tracked_files": 534
+}
