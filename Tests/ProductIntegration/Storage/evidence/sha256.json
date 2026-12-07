@@ -1,0 +1,54 @@
+{
+  "algorithm": "SHA-256",
+  "raw_bytes": true,
+  "files": {
+    "CM7/ApplicationV3/Services/Storage/storage_service.c": {
+      "bytes": 33973,
+      "sha256": "210ec9282d24b9b708d61f3a7fc0cbab073627bf95b194b8b27d0622685d2a29"
+    },
+    "CM7/ApplicationV3/Services/Storage/storage_service.h": {
+      "bytes": 1625,
+      "sha256": "e813298df012ed5c863cf88a4883c7baa432ce6561b5e41e86fd012fa1a8b8b0"
+    },
+    "CM4/Application/UI/product_storage.c": {
+      "bytes": 6082,
+      "sha256": "ee2e04e20003cffaece3f9e6b4597c960cf6ec7c2550953615fbaf7f8c2ca2c2"
+    },
+    "CM4/Application/UI/product_storage.h": {
+      "bytes": 920,
+      "sha256": "b0cd72cad2dd2235e5af63e9162fc26a3638030b8feb1d46b6b78f039f8fba9e"
+    },
+    "Docs/ProductIntegration/SD_Integration.md": {
+      "bytes": 9245,
+      "sha256": "0bd27156d7a829bd3ebe4dbf079eb82cc0330076fdf0e7de8da8d9283ad2656d"
+    },
+    "Tests/ProductIntegration/Storage/evidence/final/commands.json": {
+      "bytes": 111801,
+      "sha256": "a08173fafe4daf4b0acd18a52929589a6e34503761b6782175f423302c4ea3e1"
+    },
+    "Tests/ProductIntegration/Storage/evidence/final/execution.log": {
+      "bytes": 2482,
+      "sha256": "e628677868de8b1d810c2d2da4e939af3b7dcb87f27a0b03c45022d50c1d9986"
+    },
+    "Tests/ProductIntegration/Storage/evidence/final/protocol_input.json": {
+      "bytes": 512,
+      "sha256": "271e7aac7970ddb8aad7f820aaff86a06d226c4d55a106bd9cc30da353256421"
+    },
+    "Tests/ProductIntegration/Storage/evidence/final/results.json": {
+      "bytes": 29947,
+      "sha256": "54859575c041b1f4dce3dce80901e54ab5614c5d028620db8123fe0cbc0889d7"
+    },
+    "Tests/ProductIntegration/Storage/evidence/tool_identity.json": {
+      "bytes": 1310,
+      "sha256": "b9a282a322635e297ee650fb1290ee96b4be55dd068472380be39c2bc29359f1"
+    },
+    "Tests/ProductIntegration/Storage/run_tests.py": {
+      "bytes": 8555,
+      "sha256": "3864f2879222d21ef58b2b67c030db80f154e99d67d87162b048e54616c31c98"
+    },
+    "Tests/ProductIntegration/Storage/storage_test.c": {
+      "bytes": 21791,
+      "sha256": "214b94729ffc713e6babc50521fe2144dff5064b257b5505f71296568f6dfe09"
+    }
+  }
+}
