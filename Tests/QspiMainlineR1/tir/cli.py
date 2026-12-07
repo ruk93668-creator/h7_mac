@@ -112,6 +112,11 @@ def main(argv=None) -> int:
     pc.add_argument('--dependencies', type=Path, action='append', default=[])
     pc.add_argument('--h2-evidence-root', type=Path)
     pc.add_argument('--mock-optimization', choices=['O0', 'O2'], default='O0')
+    supplement=sub.add_parser('p2-h1-supplement')
+    supplement.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[3])
+    for name in ('output','build-root','backup120-build'):
+        supplement.add_argument('--'+name,type=Path,required=True)
+    supplement.add_argument('--dependencies',type=Path,action='append',default=[])
     product = sub.add_parser('p3-product')
     product.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     product.add_argument('--output', type=Path, required=True)
@@ -230,6 +235,11 @@ def main(argv=None) -> int:
                               h2_evidence_root=args.h2_evidence_root, mock_optimization=args.mock_optimization)
         print(json.dumps({'run': str(root), **{k:v for k,v in result.items() if k != 'results'}}, ensure_ascii=False))
         return int(result['status'] != 'PASS')
+    if args.command=='p2-h1-supplement':
+        from .h1_supplement import run_supplement
+        root,result=run_supplement(args.repo,args.output,args.build_root,args.backup120_build,args.dependencies)
+        print(json.dumps({'run':str(root),'status':result['status'],'hardware':'NOT_RUN'},ensure_ascii=False))
+        return int(result['status']!='PASS')
     if args.command == 'p3-product':
         from .p3_product_run import run_product
         from .adapters.v3_product import PROFILES
