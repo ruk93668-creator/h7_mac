@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import copy
 from dataclasses import asdict
 import hashlib
 import importlib.util
@@ -136,18 +137,34 @@ def prepare_pc(repo,workspace,kind,*,h2_exports=None):
     original=next(n for n in ast.walk(tree) if isinstance(n,ast.ClassDef) and n.name==name)
     methods=[n.name for n in original.body if isinstance(n,ast.FunctionDef) and n.name.startswith("test_")]
     if len(methods)!=(10 if kind=="h1" else 5):raise IntegrityError("PC original case discovery mismatch")
+    from ..model import CaseSpec,validate_record
+    source_name="test_h1_backup.py" if kind=="h1" else "h2/test_verify_report.py"
+    case_specs=[]
+    for node in original.body:
+        if not isinstance(node,ast.FunctionDef) or not node.name.startswith('test_'):continue
+        item=CaseSpec(suite_id='PC-'+kind.upper(),case_id=node.name,display_name=node.name,
+            test_revision=engine.FIXTURE_REVISION,test_path=engine.FIXTURE_ROOT+source_name,source_line=node.lineno,
+            assertion_sources=[dict(source_path=engine.FIXTURE_ROOT+b['path'],sha256=b['sha256'],revision=engine.FIXTURE_REVISION) for b in bindings],
+            profile='synthetic',required_capabilities=['HOST_PYTHON'],expected_terminal_marker='UNITTEST_METHOD_COMPLETED')
+        validate_record('case_spec',item.to_dict());case_specs.append(item.to_dict())
     if kind=="h2":
         current=ast.parse(Path(__file__).read_text(encoding="utf-8"))
         migrated=next(n for n in ast.walk(current) if isinstance(n,ast.ClassDef) and n.name=="ReportTest")
         if ast.dump(original,include_attributes=False)!=ast.dump(migrated,include_attributes=False):raise IntegrityError("H2 original unittest class changed")
     exports=[]
+    seeds=workspace/'synthetic_seed'
     for path in h2_exports or []:
-        source=Path(path).resolve();exports.append(dict(path=str(source),sha256=raw_sha256(source),bytes=source.stat().st_size))
+        source=Path(path).resolve();seeds.mkdir(exist_ok=True)
+        target=seeds/source.name
+        with target.open('xb') as stream:stream.write(source.read_bytes())
+        if raw_sha256(target)!=raw_sha256(source):raise IntegrityError('H2 seed changed during immutable copy')
+        target.chmod(0o444)
+        exports.append(dict(path=str(target),original_path=str(source),sha256=raw_sha256(target),bytes=target.stat().st_size))
     needed={"synthetic_report_0.bin","synthetic_report_4.bin","synthetic_before.bin","synthetic_after.bin"}
     complete=kind=="h1" or {Path(r["path"]).name for r in exports}>=needed
     result=dict(kind=kind,original_root=str(root),original_source_bindings=bindings,source_revision=engine.FIXTURE_REVISION,
         original_class_ast_sha256=hashlib.sha256(ast.dump(original,include_attributes=False).encode()).hexdigest(),case_ids=methods,
-        case_specs=[dict(case_id=n.name,source_line=n.lineno,source_path=engine.FIXTURE_ROOT+("test_h1_backup.py" if kind=="h1" else "h2/test_verify_report.py")) for n in original.body if isinstance(n,ast.FunctionDef) and n.name.startswith("test_")],
+        case_specs=case_specs,
         runner_sources=engine._runner_bindings(),
         synthetic_exports=exports,input_kind="SOFTWARE_SYNTHETIC_ONLY",coverage="NOT_RUN",hardware="NOT_RUN",
         ready_for_pc_execution=complete,h1_conditional_cases="2 remain NOT_RUN unless reviewed actual AXF inputs explicitly bound; original skip decorators unchanged")
@@ -202,7 +219,7 @@ def run_pc(repo,output,kind,dependencies=(),*,h2_evidence_root=None,mock_optimiz
     from ..runner import Runner
     from ..evidence import verify,seal,write_new,freeze_build_spec,RecordStore
     from ..model import CaseResult,validate_record
-    from ..runtime_inputs import prepare_runtime,verify_runtime,worker_environment
+    from ..runtime_inputs import prepare_runtime,verify_runtime,worker_environment,comparison_files
     admission=audit(Path(repo))
     if admission["status"]!="PASS":raise IntegrityError("frozen product/history admission failed")
     exports=[];source_run=None
@@ -255,11 +272,16 @@ def run_pc(repo,output,kind,dependencies=(),*,h2_evidence_root=None,mock_optimiz
         for binding in prepared["original_source_bindings"]:
             if raw_sha256(root/binding["path"])!=binding["sha256"]:raise IntegrityError("original PC test/decoder source changed")
             refs.append(dict(artifact_ref=(root/binding["path"]).relative_to(runner.root).as_posix(),sha256=binding["sha256"],bytes=binding["bytes"],kind="ASSERTION_SOURCE",logical_path="tests/original/"+binding["path"]))
+        for item in prepared['synthetic_exports']:
+            path=Path(item['path'])
+            if raw_sha256(path)!=item['sha256']:raise IntegrityError('immutable PC synthetic seed changed during test')
+            refs.append(dict(artifact_ref=path.relative_to(runner.root).as_posix(),sha256=item['sha256'],bytes=item['bytes'],kind='SYNTHETIC_INPUT'))
         source_name="test_h1_backup.py" if kind=="h1" else "h2/test_verify_report.py"
         source_binding=dict(test_source="tests/original/"+source_name,assertion_sources=["tests/original/"+b["path"] for b in prepared["original_source_bindings"]],expected_terminal_marker="UNITTEST_METHOD_COMPLETED")
         index={r["case_id"]:r for r in observations["cases"]} if observations else {}
         if observations and (set(index)!=set(prepared["case_ids"]) or len(observations["cases"])!=len(index)):raise IntegrityError("PC original IDs missing or duplicated")
         store=RecordStore(runner.root);rows=[]
+        specifications={r['case_id']:r for r in prepared['case_specs']}
         for case in prepared["case_ids"]:
             value=index.get(case);status=value["status"] if value else "NOT_RUN" if process is None else "ERROR"
             if value and not runtime_valid:status="INVALID"
@@ -268,11 +290,40 @@ def run_pc(repo,output,kind,dependencies=(),*,h2_evidence_root=None,mock_optimiz
                     assertion_count=None,assertion_count_kind="NOT_RECORDED",first_failure=None if status=="PASS" else dict(reason=value.get("reason",value.get("error")) if value else "No new synthetic input/evidence"),
                     exit_observation=dict(process_exit_code=process["exit_code"] if process else None),terminal_marker_seen=status=="PASS",raw_artifact_refs=tuple(refs),process_ids=(process["process_id"],) if process else ())
             validate_record("result",core.to_dict())
+            specification=copy.deepcopy(specifications[case])
+            for binding in specification['assertion_sources']:
+                source=root/binding['source_path'].removeprefix(engine.FIXTURE_ROOT)
+                if raw_sha256(source)!=binding['sha256']:raise IntegrityError('PC assertion source changed before publication')
+                binding.update(artifact_ref=source.relative_to(runner.root).as_posix(),bytes=source.stat().st_size)
+            validate_record('case_spec',specification)
             record=dict(**core.to_dict(),record_type="CaseResult",record_id=structural_digest("tir.pc-case",dict(attempt_id=attempt["attempt_id"],case_id=case)),suite_id="PC-"+kind.upper(),profile="synthetic",optimization="NOT_APPLICABLE",
+                      case_spec=specification,
                       attempt_id=attempt["attempt_id"],input_set_id=input_id,source_binding=source_binding,terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,observations=value,runtime_id=runtime["runtime_id"],runtime_validation="VALID" if runtime_valid else "INVALID",hardware="NOT_RUN")
             path=store.put(record);record["raw_artifact_refs"]=[*record["raw_artifact_refs"],dict(artifact_ref=path,sha256=raw_sha256(runner.root/path),kind="CASE_RESULT")];record["evidence_root"]=str(runner.root);rows.append(record)
         final=dict(status="PASS" if all(r["status"]=="PASS" for r in rows) else "NOT_VERIFIED" if all(r["status"] in {"PASS","NOT_RUN"} for r in rows) else "NEEDS_FIX",scope="P2_PC_ONLY_NOT_FULL_P2",kind=kind,
                    cases=len(rows),passed=sum(r["status"]=="PASS" for r in rows),not_run=sum(r["status"]=="NOT_RUN" for r in rows),results=rows,runtime_id=runtime["runtime_id"],runtime_binding=runtime,hardware="NOT_RUN")
+        files=comparison_files(runtime)
+        def bind(path,logical,role):
+            path=Path(path).resolve()
+            if not path.is_relative_to(runner.root):
+                target=folder/'comparison_source'/f'{len(files):04d}.bin';target.parent.mkdir(exist_ok=True)
+                with target.open('xb') as stream:stream.write(path.read_bytes())
+                if raw_sha256(target)!=raw_sha256(path):raise IntegrityError('PC comparison source copy changed')
+                path=target
+            files.append(dict(path=path.relative_to(runner.root).as_posix(),logical_path=logical,role=role,sha256=raw_sha256(path),bytes=path.stat().st_size))
+        for item in prepared['original_source_bindings']:
+            bind(root/item['path'],'tests/original/'+item['path'],'TEST' if item['path']==source_name else 'ASSERTION')
+        source_root=Path(__file__).resolve().parents[2]
+        for item in code:
+            if raw_sha256(source_root/item['path'])!=item['sha256']:raise IntegrityError('PC runner source changed during execution')
+            bind(source_root/item['path'],'adapters/'+item['path'],'ADAPTER')
+        for item in prepared['synthetic_exports']:bind(item['path'],'tests/synthetic/'+Path(item['path']).name,'CONFIG')
+        config=folder/'comparison_configuration.json'
+        config.write_bytes(canonical_bytes(dict(kind=kind,optimization='NOT_APPLICABLE',class_ast_sha256=prepared['original_class_ast_sha256'],runtime_id=runtime['runtime_id']))+b'\n')
+        bind(config,'tests/configuration.json','CONFIG')
+        proof=folder/'comparison_inputs.json'
+        proof.write_bytes(canonical_bytes(dict(schema_version=1,files=files,cases=[{k:r[k] for k in ('suite_id','profile','case_id','optimization','source_binding')} for r in rows]))+b'\n')
+        final['comparison_binding']=dict(root=str(runner.root),manifest=dict(artifact_ref=proof.relative_to(runner.root).as_posix(),sha256=raw_sha256(proof)))
         write_new(runner.root/"results/pc.json",final)
     finally:runner.close()
     seal(runner.root)
