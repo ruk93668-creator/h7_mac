@@ -45,7 +45,7 @@ CM4：`CM4/Application/UI/product_system_view.c/.h` 的 `ProductSystemView_Build
 
 入口：`python -B Tests/ProductIntegration/System/run_tests.py --output <独立输出目录>`。
 
-最终Run：`output/S3SystemTests/20261207T151524Z-ed94b5151dcc`。MSVC `/Od`、`/O2` 各5/5组、69条动态断言，合计138；真实ARMCC5分别使用正式CM7和CM4的CPU、defines、IncludePath、preinclude构建3个生产翻译单元，两优化共6次编译，全部0 Error/0 Warning。没有声称已经完整链接整机或执行板卡。
+最终Run：`output/S3SystemTests/20261207T153213Z-a0d6d2dc112e`。MSVC `/Od`、`/O2` 各5/5组、69条动态断言，合计138；真实ARMCC5分别使用正式CM7和CM4的CPU、defines、IncludePath、preinclude构建3个生产翻译单元，两优化共6次编译，全部0 Error/0 Warning。没有声称已经完整链接整机或执行板卡。
 
 独立工作树基于 `80dba0c5`，其中共享头比批准的 `b6adcafcbaa77006f0e1b232aa3db312530bf4e5` 少一个追加的 `IPC_PRODUCT_SET_RECORDING` 枚举。测试明确保留当前头与批准头的原字节及SHA，在隔离编译输入叠加批准头，Host和ARMCC实际使用b6版本；原工作树共享头没有修改。既有44/32/284字节编译期断言真实生效，未用内存改写结果声称兼容。
 
@@ -54,3 +54,5 @@ Host只在AppEvents的RTOS边界使用测试替身；实际新采样器、转换
 测试覆盖：非Control拒绝且无调用、启动零时刻、1秒限频、Tick回绕、BOOT/句柄/静态容量缺失、错误水位、IPC读取失败、未知peer状态、身份与数量校验、输出不变、新旧会话、2秒失效与离线、CPU/heap/状态/优先级未知，以及旧合法TASKS/RUN/P4/CPU显示。首轮未知优先级文字格式FAIL和旧头字节差异原样保留，新运行修正后通过，未改旧测试。
 
 原始输入摘要、正式IncludePath、实际命令、退出码、双流及结果位于 `Tests/ProductIntegration/System/evidence/`。本机完整快照保留；审计子集不提交对象、EXE或本机工具运行库。实板调度、新鲜度、真实栈水位、跨核重连、CPU负载和整机回归仍为NOT_RUN，由主集成与用户最终验收。
+
+原有两个renderer文件继续采用GB18030与一致CRLF；换行保真前后两优化ELF的ALLOC节字节和大小一致，见`evidence/newline_equivalence.json`。该检查不宣称含调试元数据的ELF整文件相同。
