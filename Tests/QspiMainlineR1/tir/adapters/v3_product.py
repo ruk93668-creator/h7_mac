@@ -387,6 +387,22 @@ def prepare(repo: Path | str,workspace: Path | str,profile: str,optimization: st
     return result
 
 
+def _bound_case_specs(prepared,tools):
+    """发布前复核原始断言字节，只把实际捕获产物引用写入 CaseSpec。"""
+    from ..model import validate_record
+    result={}
+    for case in prepared["cases"]:
+        spec=copy.deepcopy(case["case_spec"]);sources=[]
+        for original in spec["assertion_sources"]:
+            path=Path(prepared["product_snapshot"]["root"])/original["path"]
+            if raw_sha256(path)!=original["sha256"]:raise IntegrityError("original V3 CaseSpec source changed")
+            bound=tools._bind(path,"assertion_source")
+            sources.append({"source_path":original["path"],"revision":original["revision"],
+                "artifact_ref":bound["artifact_ref"],"sha256":bound["sha256"],"bytes":bound["bytes"]})
+        spec["assertion_sources"]=sources;validate_record("case_spec",spec);result[case["native_id"]]=spec
+    return result
+
+
 def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=600000) -> dict:
     """未来由通过门禁的正式 Runner 调用；无自动重试、下载或故障注入。"""
     from ..toolchain import ArmToolchain
@@ -435,16 +451,16 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=600000) -> 
     if len(compiled)==len(units) and all(r["status"]=="SUCCEEDED" for r in compiled):
         linked=tools.link(compiled,folder/(prepared["image_name"]+".axf"),prepared.get("link_flags",[]),link_id,scatter,prepared["entry"])
     if linked and linked["status"]=="SUCCEEDED" and linked["validation_status"]=="VALID":
-        source_root=Path(__file__).resolve().parents[2];copy=folder/"runner_source"
+        source_root=Path(__file__).resolve().parents[2];runner_copy=folder/"runner_source"
         for binding in configuration["runner_sources"]:
             source=source_root/binding["path"]
             if raw_sha256(source)!=binding["sha256"]:raise IntegrityError("V3 runner input changed")
-            dest=copy/binding["path"];dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(source.read_bytes())
+            dest=runner_copy/binding["path"];dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(source.read_bytes())
         request=folder/"request.json";request.write_bytes(canonical_bytes({k:prepared[k] for k in ("profile","optimization","entry","cases","observations","helpers","product_root","image_name")})+b"\n")
         output=folder/"observations.json"
-        process=Budget().spawn([sys.executable,"-m","tir.adapters.v3_product","--axf",str(folder/(prepared["image_name"]+".axf")),"--request",str(request),"--output",str(output),"--optimization",prepared["optimization"]],copy,
+        process=Budget().spawn([sys.executable,"-m","tir.adapters.v3_product","--axf",str(folder/(prepared["image_name"]+".axf")),"--request",str(request),"--output",str(output),"--optimization",prepared["optimization"]],runner_copy,
             attempt_id=attempt["attempt_id"],role="EMULATE",timeout_ms=deadline_ms,
-            environment={**worker_environment(runtime),"PYTHONPATH":os.pathsep.join([str(copy),runtime["pythonpath"]]),"PYTHONIOENCODING":"utf-8"})
+            environment={**worker_environment(runtime),"PYTHONPATH":os.pathsep.join([str(runner_copy),runtime["pythonpath"]]),"PYTHONIOENCODING":"utf-8"})
         if output.exists():observations=strict_loads(output.read_bytes())
     verify_snapshot(prepared["product_snapshot"])
     verify_runtime(runtime)
@@ -491,16 +507,7 @@ def run_prepared(runner,prepared: dict,*,dependencies=(),deadline_ms=600000) -> 
     for path in assertion_paths:
         bound=tools._bind(Path(prepared["product_root"])/path,"assertion_source")
         raw_refs.append({"artifact_ref":bound["artifact_ref"],"sha256":bound["sha256"],"kind":"ASSERTION_SOURCE","bytes":bound["bytes"],"logical_path":"tests/original/"+path})
-    case_specs={}
-    for case in prepared["cases"]:
-        spec=copy.deepcopy(case["case_spec"]);sources=[]
-        for original in spec["assertion_sources"]:
-            path=Path(prepared["product_snapshot"]["root"])/original["path"]
-            if raw_sha256(path)!=original["sha256"]:raise IntegrityError("original V3 CaseSpec source changed")
-            bound=tools._bind(path,"assertion_source")
-            sources.append({"source_path":original["path"],"revision":original["revision"],
-                "artifact_ref":bound["artifact_ref"],"sha256":bound["sha256"],"bytes":bound["bytes"]})
-        spec["assertion_sources"]=sources;validate_record("case_spec",spec);case_specs[case["native_id"]]=spec
+    case_specs=_bound_case_specs(prepared,tools)
     records=[];store=RecordStore(runner.root)
     for observed in rows:
         status=observed["status"];count=observed.get("assertion_count")
