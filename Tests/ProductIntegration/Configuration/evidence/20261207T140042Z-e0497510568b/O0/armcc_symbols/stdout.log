@@ -1,0 +1,212 @@
+
+========================================================================
+
+** ELF Header Information
+
+    File Name: D:\32\STM32H7\h7_mac_qflash\output\S3ConfigTests\20261207T140042Z-e0497510568b\O0\config_test.arm.o
+
+    Machine class: ELFCLASS32 (32-bit)
+    Data encoding: ELFDATA2LSB (Little endian)
+    Header version: EV_CURRENT (Current version)
+    Operating System ABI: none
+    ABI Version: 0
+    File Type: ET_REL (Relocatable object) (1)
+    Machine: EM_ARM (ARM)
+
+    Entry offset (in SHF_ENTRYSECT section): 0x00000000
+    Flags: None (0x05000000)
+
+    ARM ELF revision: 5 (ABI version 2)
+
+    Built with
+    Component: ARM Compiler 5.06 update 7 (build 960) Tool: armcc [4d365d]
+
+    Header size: 52 bytes (0x34)
+    Program header entry size: 0 bytes (0x0)
+    Section header entry size: 40 bytes (0x28)
+
+    Program header entries: 0
+    Section header entries: 16
+
+    Program header offset: 0 (0x00000000)
+    Section header offset: 26888 (0x00006908)
+
+    Section header string table index: 13
+
+========================================================================
+
+** Section #1 '.text' (SHT_PROGBITS) [SHF_ALLOC + SHF_EXECINSTR]
+    Size   : 12808 bytes (alignment 4)
+    Address: 0x00000000
+
+
+** Section #10 '.rel.text' (SHT_REL)
+    Size   : 4824 bytes (alignment 4)
+    Symbol table #9 '.symtab'
+    603 relocations applied to section #1 '.text'
+
+
+** Section #2 '.arm_vfe_header' (SHT_PROGBITS)
+    Size   : 4 bytes (alignment 4)
+
+
+** Section #3 '.bss' (SHT_NOBITS) [SHF_ALLOC + SHF_WRITE]
+    Size   : 42360 bytes (alignment 4)
+    Address: 0x00000000
+
+
+** Section #4 '.comment' (SHT_PROGBITS)
+    Size   : 568 bytes
+
+
+** Section #5 '.constdata' (SHT_PROGBITS) [SHF_ALLOC]
+    Size   : 144 bytes (alignment 4)
+    Address: 0x00000000
+
+
+** Section #11 '.rel.constdata' (SHT_REL)
+    Size   : 264 bytes (alignment 4)
+    Symbol table #9 '.symtab'
+    33 relocations applied to section #5 '.constdata'
+
+
+** Section #6 '.conststring' (SHT_PROGBITS) [SHF_ALLOC + SHF_MERGE + SHF_STRINGS]
+    Size   : 3930 bytes (alignment 4)
+    Address: 0x00000000
+
+
+** Section #7 '.data' (SHT_PROGBITS) [SHF_ALLOC + SHF_WRITE]
+    Size   : 8 bytes (alignment 4)
+    Address: 0x00000000
+
+
+** Section #8 '.debug_frame' (SHT_PROGBITS)
+    Size   : 828 bytes
+
+
+** Section #12 '.rel.debug_frame' (SHT_REL)
+    Size   : 384 bytes (alignment 4)
+    Symbol table #9 '.symtab'
+    48 relocations applied to section #8 '.debug_frame'
+
+
+** Section #9 '.symtab' (SHT_SYMTAB)
+    Size   : 1424 bytes (alignment 4)
+    String table #14 '.strtab'
+    Last local symbol no. 57
+
+    Symbol table .symtab (88 symbols, 57 local)
+
+      #  Symbol Name                Value      Bind  Sec  Type  Vis  Size
+    ========================================================================
+
+      1  D:\32\STM32H7\h7_mac_qflash\output\S3ConfigTests\20261207T140042Z-e0497510568b\inputs\Tests\ProductIntegration\Configuration\config_test.c
+                                    0x00000000   Lc  Abs  File  De 
+      2  $t                         0x00000000   Lc    1   --   De 
+      3  $d                         0x0000070e   Lc    1   --   De 
+      4  $t                         0x000009b4   Lc    1   --   De 
+      5  $d                         0x00000d5c   Lc    1   --   De 
+      6  $t                         0x00000f4c   Lc    1   --   De 
+      7  $d                         0x000012d6   Lc    1   --   De 
+      8  $t                         0x000014e4   Lc    1   --   De 
+      9  $d                         0x00001858   Lc    1   --   De 
+     10  $t                         0x00001a80   Lc    1   --   De 
+     11  $d                         0x00001e30   Lc    1   --   De 
+     12  $t                         0x00002070   Lc    1   --   De 
+     13  $d                         0x0000246e   Lc    1   --   De 
+     14  $t                         0x000025b0   Lc    1   --   De 
+     15  $d                         0x0000298e   Lc    1   --   De 
+     16  $t                         0x00002aa4   Lc    1   --   De 
+     17  $d                         0x00002e5a   Lc    1   --   De 
+     18  $t                         0x0000303c   Lc    1   --   De 
+     19  $d                         0x0000316a   Lc    1   --   De 
+     20  .bss                       0x00000000   Lc    3  Sect  De   0xa578
+     21  .constdata                 0x00000000   Lc    5  Sect  De   0x90
+     22  .conststring               0x00000000   Lc    6  Sect  De   0xf5a
+     23  .data                      0x00000000   Lc    7  Sect  De   0x8
+     24  .text                      0x00000000   Lc    1  Sect  De 
+     25  BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi5$EXTD16$VFPS$VFMA$PE$PLD8$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$EBA8$REQ8$PRES8$EABIv2
+                                    0x00000000   Lc  Abs   --   De 
+     26  s_model                    0x00000000   Lc    3  Data  De   0x4024
+     27  s_manager                  0x00004024   Lc    3  Data  De   0x2270
+     28  s_reboot                   0x00006294   Lc    3  Data  De   0x2270
+     29  s_defaults                 0x00008504   Lc    3  Data  De   0x74
+     30  s_saved                    0x00008578   Lc    3  Data  De   0x1000
+     31  s_image                    0x00009578   Lc    3  Data  De   0x1000
+     32  s_assertions               0x00000000   Lc    7  Data  De   0x4
+     33  s_cut_points               0x00000004   Lc    7  Data  De   0x4
+     34  __ARM_grp_.debug_frame$5   0x00000000   Lc    8  Data  De 
+     35  Model_Tick                 0x00000001   Lc    1  Code  De   0xa
+     36  Model_Guard                0x0000000b   Lc    1  Code  De   0x26
+     37  Model_Budget               0x00000031   Lc    1  Code  De   0x24
+     38  Model_Read                 0x00000055   Lc    1  Code  De   0x114
+     39  Model_Erase                0x00000169   Lc    1  Code  De   0xae
+     40  Model_Program              0x00000217   Lc    1  Code  De   0x104
+     41  Model_InitManager          0x0000031b   Lc    1  Code  De   0x34
+     42  Model_Reset                0x0000034f   Lc    1  Code  De   0x4c
+     43  Model_Seed                 0x0000039b   Lc    1  Code  De   0xfe
+     44  Stage_Changed              0x00000499   Lc    1  Code  De   0x6a
+     45  Test_CrcCodec              0x00000503   Lc    1  Code  De   0x5ba
+     46  Test_Fields                0x00000abd   Lc    1  Code  De   0x1c6
+     47  Test_Selection             0x00000c83   Lc    1  Code  De   0x438
+     48  Test_DefaultAndNoBackend   0x000010bb   Lc    1  Code  De   0x1a6
+     49  Test_DebounceAndOwnership  0x00001261   Lc    1  Code  De   0x408
+     50  Test_SaveRebootAndNoChange 0x00001669   Lc    1  Code  De   0x548
+     51  Test_PreferencesAndRevision
+                                    0x00001bb1   Lc    1  Code  De   0x1f2
+     52  Test_UnsupportedAndCorrupt 0x00001da3   Lc    1  Code  De   0x3e4
+     53  Test_ReadFailures          0x00002187   Lc    1  Code  De   0x14e
+     54  Test_ProgramAndVerifyFailures
+                                    0x000022d5   Lc    1  Code  De   0x492
+     55  Test_BackupAndExternalChange
+                                    0x00002767   Lc    1  Code  De   0x1b8
+     56  Test_DeadlineWrap          0x0000291f   Lc    1  Code  De   0x2ce
+     57  Test_AllPowerCuts          0x00002bed   Lc    1  Code  De   0x50a
+     58  __ARM_use_no_argv          0x00000000   Gb  Abs   --   Hi 
+     59  main                       0x000030f7   Gb    1  Code  Hi   0x74
+     60  ConfigManager_DiscardStaged
+                                    0x00000000   Gb  Ref  Code  Hi 
+     61  ConfigManager_GetDiagnostics
+                                    0x00000000   Gb  Ref  Code  Hi 
+     62  ConfigManager_GetPersisted 0x00000000   Gb  Ref  Code  Hi 
+     63  ConfigManager_Init         0x00000000   Gb  Ref  Code  Hi 
+     64  ConfigManager_Load         0x00000000   Gb  Ref  Code  Hi 
+     65  ConfigManager_Poll         0x00000000   Gb  Ref  Code  Hi 
+     66  ConfigManager_Stage        0x00000000   Gb  Ref  Code  Hi 
+     67  ConfigManager_StageDefaults
+                                    0x00000000   Gb  Ref  Code  Hi 
+     68  Config_Crc32               0x00000000   Gb  Ref  Code  Hi 
+     69  Config_DecodeSlot          0x00000000   Gb  Ref  Code  Hi 
+     70  Config_EncodeSlot          0x00000000   Gb  Ref  Code  Hi 
+     71  Config_ModelDefaults       0x00000000   Gb  Ref  Code  Hi 
+     72  Config_ModelEqual          0x00000000   Gb  Ref  Code  Hi 
+     73  Config_ModelValidate       0x00000000   Gb  Ref  Code  Hi 
+     74  Config_SelectSlots         0x00000000   Gb  Ref  Code  Hi 
+     75  Config_SetPreference       0x00000000   Gb  Ref  Code  Hi 
+     76  __2printf                  0x00000000   Gb  Ref  Code  Hi 
+     77  __aeabi_memclr4            0x00000000   Gb  Ref  Code  Hi 
+     78  __aeabi_memcpy             0x00000000   Gb  Ref  Code  Hi 
+     79  __aeabi_memcpy4            0x00000000   Gb  Ref  Code  Hi 
+     80  __aeabi_memset             0x00000000   Gb  Ref  Code  Hi 
+     81  _printf_d                  0x00000000   Gb  Ref  Code  Hi 
+     82  _printf_int_dec            0x00000000   Gb  Ref  Code  Hi 
+     83  _printf_percent            0x00000000   Gb  Ref  Code  Hi 
+     84  _printf_s                  0x00000000   Gb  Ref  Code  Hi 
+     85  _printf_str                0x00000000   Gb  Ref  Code  Hi 
+     86  _printf_u                  0x00000000   Gb  Ref  Code  Hi 
+     87  memcmp                     0x00000000   Gb  Ref  Code  Hi 
+     88  Lib$$Request$$armlib       0x00000000   Wk  Ref  Code  Hi 
+
+
+** Section #13 '.shstrtab' (SHT_STRTAB)
+    Size   : 134 bytes
+
+
+** Section #14 '.strtab' (SHT_STRTAB)
+    Size   : 1414 bytes
+
+
+** Section #15 '.ARM.attributes' (SHT_ARM_ATTRIBUTES)
+    Size   : 99 bytes
+
+
