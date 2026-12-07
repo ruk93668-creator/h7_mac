@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "scope": "S3_PHASE3_BASELINE_ADMISSION_BUILDS_ONLY",
+  "source_revision": "e9f20cfa14f3e226904d0f1db5c5f9803ebd42aa",
+  "created_utc": "2026-12-07T13:15:40.351280+00:00",
+  "status": "PASS",
+  "hardware": "NOT_RUN",
+  "download": false,
+  "prior_stopped_QFM_reused": false,
+  "notes": [
+    "All product inputs materialized from exact Git commit; user worktree Keil edits not read.",
+    "Original formal project remains unchanged. Isolated observation overlay enables build batch and linker verbose; RAW only selects documented product mode.",
+    "Real Compile/Assembly/Link/helper records and immutable artifacts are in each sealed run.",
+    "Known linker static stack includes Unknown; no complete stack bound or runtime high-water claim.",
+    "M7 formal HEX generation remains disabled as frozen; AXF and MAP are retained. CM4 actual Keil HEX retained."
+  ],
+  "builds": [
+    {
+      "mode": "JPEG",
+      "target": "h7_mac_CM7",
+      "source_revision": "e9f20cfa14f3e226904d0f1db5c5f9803ebd42aa",
+      "status": "PASS",
+      "run_root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B41866402012a",
+      "manifest_sha256": "d3c36e36d671ac598ab63a8937150e87635422a5b3bde4f97ad236653241fea2",
+      "result_sha256": "7218ae5f16263045a311ad06d221e733bc5eb7261a63970cd6aeddc352ff40de",
+      "keil_record_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B41866402012a\\records\\keil\\5b38603314c947a48bb5e927b25dcb48.json",
+      "keil_record_sha256": "de1fe3bbb317c4b9dd3e7ae5d2475fe7732aae4b1b9304a736ae70ac3d4ae0c1",
+      "errors": 0,
+      "warnings": 0,
+      "capture_complete": true,
+      "validation_status": "VALID",
+      "changed_frozen_inputs": [],
+      "snapshot_id": "ebb6aee569bef79c8efc5e11bfa0e0dbabaa1eb043e3c0afd66c9418ee749985",
+      "expected_units": 137,
+      "realized_units": 137,
+      "tool_record_counts": {
+        "DEPENDENCY_MANIFEST": 137,
+        "COMPILE": 136,
+        "COMPILER_INTERNAL": 130,
+        "ASSEMBLE": 1,
+        "LINK": 1
+      },
+      "resources": {
+        "rom": 224596,
+        "ram": 235404,
+        "zi": 233764,
+        "static_stack": 1320,
+        "static_stack_evidence": "LINKER_CALLGRAPH_MAXIMUM; not dynamic task stack usage"
+      },
+      "formal_hex": "DISABLED_IN_FROZEN_TARGET; NOT_MODIFIED",
+      "log": {
+        "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B41866402012a\\keil\\cf5b7acc1e9e41a7a1341ab3ae2d0488\\rebuild.log",
+        "sha256": "1e429f7953e28b121cddcb61a27f1d77f328d5b87b1fad3b456f0ce64ff3056a",
+        "bytes": 5887
+      },
+      "artifacts": [
+        {
+          "role": "axf",
+          "artifact_ref": "inputs/blobs/bdf5f14e0b05fa842c53ed27ffb2334711895a1a36602792d8c45e897e3e977f",
+          "sha256": "bdf5f14e0b05fa842c53ed27ffb2334711895a1a36602792d8c45e897e3e977f",
+          "bytes": 4110752,
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B41866402012a\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\h7_mac_CM7.axf",
+          "entry": 134218393,
+          "load_segments": [
+            {
+              "load_address": 134217728,
+              "execution_address": 134217728,
+              "load_bytes": 224596,
+              "memory_bytes": 459424
+            }
+          ]
+        },
+        {
+          "role": "map",
+          "artifact_ref": "inputs/blobs/8c5df4fe7fb1d89af92e33fe5132f7973cc1b05216ef5211ae67da8ce7616b9d",
+          "sha256": "8c5df4fe7fb1d89af92e33fe5132f7973cc1b05216ef5211ae67da8ce7616b9d",
+          "bytes": 1886545,
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B41866402012a\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\h7_mac_CM7.map"
+        }
+      ]
+    },
+    {
+      "mode": "RAW",
+      "target": "h7_mac_CM7",
+      "source_revision": "e9f20cfa14f3e226904d0f1db5c5f9803ebd42aa",
+      "status": "PASS",
+      "run_root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B9cebc555d5a5",
+      "manifest_sha256": "146f94d85b8cd2e31e1ed457147a617644a38791b776e93139207b651bd28220",
+      "result_sha256": "520cd651819ff8500a4864b5c0dd366ec2bbc26a155d3f39f39e0e71e1bfc81e",
+      "keil_record_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B9cebc555d5a5\\records\\keil\\5262457b141847edb9dc0128a7e246f7.json",
+      "keil_record_sha256": "61f187255e94e16daafa643539e5b3a19e2224fe0f7efe04f19899a197801592",
+      "errors": 0,
+      "warnings": 0,
+      "capture_complete": true,
+      "validation_status": "VALID",
+      "changed_frozen_inputs": [],
+      "snapshot_id": "ebb6aee569bef79c8efc5e11bfa0e0dbabaa1eb043e3c0afd66c9418ee749985",
+      "expected_units": 137,
+      "realized_units": 137,
+      "tool_record_counts": {
+        "COMPILE": 136,
+        "DEPENDENCY_MANIFEST": 137,
+        "COMPILER_INTERNAL": 130,
+        "ASSEMBLE": 1,
+        "LINK": 1
+      },
+      "resources": {
+        "rom": 224596,
+        "ram": 235404,
+        "zi": 233764,
+        "static_stack": 1320,
+        "static_stack_evidence": "LINKER_CALLGRAPH_MAXIMUM; not dynamic task stack usage"
+      },
+      "formal_hex": "DISABLED_IN_FROZEN_TARGET; NOT_MODIFIED",
+      "log": {
+        "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B9cebc555d5a5\\keil\\28cb56fa101b4ce5ac65820e5432feb8\\rebuild.log",
+        "sha256": "e668fe06eb05a9a2bf34731da809d52799eb6b6baefa159fa6376c938d1bf802",
+        "bytes": 5887
+      },
+      "artifacts": [
+        {
+          "role": "axf",
+          "artifact_ref": "inputs/blobs/f3aaad4d27cd854a47edd5fd304f1fb0bfb448d38b5c3999ecffe084ca25cc29",
+          "sha256": "f3aaad4d27cd854a47edd5fd304f1fb0bfb448d38b5c3999ecffe084ca25cc29",
+          "bytes": 4110772,
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B9cebc555d5a5\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\h7_mac_CM7.axf",
+          "entry": 134218393,
+          "load_segments": [
+            {
+              "load_address": 134217728,
+              "execution_address": 134217728,
+              "load_bytes": 224596,
+              "memory_bytes": 459424
+            }
+          ]
+        },
+        {
+          "role": "map",
+          "artifact_ref": "inputs/blobs/8aaf2194e19372d41960ae71a799d98f6bdde14bc1a95e9dcbb628a2086c0a67",
+          "sha256": "8aaf2194e19372d41960ae71a799d98f6bdde14bc1a95e9dcbb628a2086c0a67",
+          "bytes": 1886545,
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\B9cebc555d5a5\\inputs\\product\\MDK-ARM\\h7_mac_CM7\\h7_mac_CM7.map"
+        }
+      ]
+    },
+    {
+      "mode": "CM4",
+      "target": "h7_mac_CM4",
+      "source_revision": "e9f20cfa14f3e226904d0f1db5c5f9803ebd42aa",
+      "status": "PASS",
+      "run_root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\Be8ce9a39f4fc",
+      "manifest_sha256": "09d5cff31cd720af9c7ab226a4864a0fcfdc00fc890749902c7da234cdbea82a",
+      "result_sha256": "2929e19750609f108450381e805ac845dcbdab308ddd0cb924e494f236e453e2",
+      "keil_record_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\Be8ce9a39f4fc\\records\\keil\\d2fbd89eb84e49f0a9d365c33a1b1934.json",
+      "keil_record_sha256": "6954f3c53fdff238bdd7c8121a0c4372ecf0ef7418abe28cf138edc3dca03f73",
+      "errors": 0,
+      "warnings": 0,
+      "capture_complete": true,
+      "validation_status": "VALID",
+      "changed_frozen_inputs": [],
+      "snapshot_id": "ebb6aee569bef79c8efc5e11bfa0e0dbabaa1eb043e3c0afd66c9418ee749985",
+      "expected_units": 50,
+      "realized_units": 50,
+      "tool_record_counts": {
+        "COMPILE": 49,
+        "COMPILER_INTERNAL": 54,
+        "DEPENDENCY_MANIFEST": 50,
+        "LINK": 1,
+        "FROMELF": 1,
+        "ASSEMBLE": 1
+      },
+      "resources": {
+        "rom": 62100,
+        "ram": 4752,
+        "zi": 3712,
+        "static_stack": 852,
+        "static_stack_evidence": "LINKER_CALLGRAPH_MAXIMUM; not dynamic task stack usage"
+      },
+      "formal_hex": "PRESENT",
+      "log": {
+        "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\Be8ce9a39f4fc\\keil\\0ec8b2dd2ff843748f4d110e036fbc21\\rebuild.log",
+        "sha256": "60ba920db1c7a6abc7c207612a5921bb1530850cc01e2812370a8f04d9c5343d",
+        "bytes": 1894
+      },
+      "artifacts": [
+        {
+          "role": "axf",
+          "artifact_ref": "inputs/blobs/72aa96ad2104ff8e18f7cb53ab8e977a65674d52e40325c0485775e86d02b0a6",
+          "sha256": "72aa96ad2104ff8e18f7cb53ab8e977a65674d52e40325c0485775e86d02b0a6",
+          "bytes": 1747856,
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\Be8ce9a39f4fc\\inputs\\product\\MDK-ARM\\h7_mac_CM4\\h7_mac_CM4.axf",
+          "entry": 135266969,
+          "load_segments": [
+            {
+              "load_address": 135266304,
+              "execution_address": 135266304,
+              "load_bytes": 62100,
+              "memory_bytes": 66804
+            }
+          ]
+        },
+        {
+          "role": "hex",
+          "artifact_ref": "inputs/blobs/bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+          "sha256": "bf555747c73c784cde252adc8f43624780e55b7de7857f93cdba17a71b8a5ca7",
+          "bytes": 174717,
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\Be8ce9a39f4fc\\inputs\\product\\MDK-ARM\\h7_mac_CM4\\h7_mac_CM4.hex"
+        },
+        {
+          "role": "map",
+          "artifact_ref": "inputs/blobs/5ec0b10b610a49a7b549d2a43bcd02ee0fee4cb07d2e06f473440c77b3490bbf",
+          "sha256": "5ec0b10b610a49a7b549d2a43bcd02ee0fee4cb07d2e06f473440c77b3490bbf",
+          "bytes": 482425,
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3B\\Be8ce9a39f4fc\\inputs\\product\\MDK-ARM\\h7_mac_CM4\\h7_mac_CM4.map"
+        }
+      ]
+    }
+  ]
+}
