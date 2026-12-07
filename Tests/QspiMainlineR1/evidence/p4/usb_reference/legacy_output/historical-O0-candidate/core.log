@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\29062\.codex\visualizations\2026\11\21\01a1fcf5-07d2-7c73-a084-675937fec051\TIR\RU2\ru-2e86596c687e4d5b\trees\candidate_tree\Tests\UsbUvcDescriptors\run_string_tests.py", line 62, in <module>
+    run(["D:/32/ARM/ARMCC/Bin/armlink.exe", *objects, "--entry", "UvcString_TestRun", "--scatter",
+  File "C:\Users\29062\.codex\visualizations\2026\11\21\01a1fcf5-07d2-7c73-a084-675937fec051\TIR\RU2\ru-2e86596c687e4d5b\trees\candidate_tree\Tests\UsbUvcDescriptors\run_string_tests.py", line 46, in run
+    raise RuntimeError(output)
+RuntimeError: Error: L6218E: Undefined symbol Platform_SyncDisableIrq (referred from string_control_test.o).
+Error: L6218E: Undefined symbol Platform_SyncGetPrimask (referred from string_control_test.o).
+Error: L6218E: Undefined symbol Platform_SyncMemoryBarrier (referred from string_control_test.o).
+Error: L6218E: Undefined symbol Platform_SyncRestoreIrq (referred from string_control_test.o).
+Finished: 0 information, 0 warning and 4 error messages.
+

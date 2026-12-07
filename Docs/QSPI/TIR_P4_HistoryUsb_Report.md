@@ -25,6 +25,10 @@
 
 TIR 根：`C:/Users/29062/.codex/visualizations/2026/11/21/01a1fcf5-07d2-7c73-a084-675937fec051/TIR`。完整封存包留在本机；Git 审计子集不能替代包含工具、依赖和镜像原字节的完整包。
 
+本轮从 `9ffcd65a905f53a84529d4293971b3384bdbda82` 冻结框架，通过正式 `export-review --metadata-only` 生成两个 Git 审计子集。History 位于 `Tests/QspiMainlineR1/evidence/p4/history_reference`，含 93 个原字节文件、5,376,112 B，`review_selection.json` SHA-256 为 `8b9f28467813db207190d9ca1e2dcc16fde7b03062d05d9602d2bdd680eb7c61`；USB 位于 `Tests/QspiMainlineR1/evidence/p4/usb_reference`，含 202 个原字节文件、9,524,503 B，selection SHA-256 为 `5ee4a4b186e62253955194eb09967d5498068635af08a5e120439b864a9b397f`。这两个文件数量与字节数均不含新增的 selection 文件本身。
+
+导出后逐项重新核对 included 原字节 SHA，且确认没有任何文件处在已声明的 product / driver 快照根或运行包原字节集合内。`trees/*.snapshot.json`、`driver.snapshot.json` 等声明仍保留用于重建来源。原始 stdout/stderr、旧入口日志和命令响应文件保留；本机工具、AXF 和生产快照不提交。每个 selection 明确标为 `TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL`，不能在远端把子集当成完整封存包。
+
 ## 1020 条对照结果
 
 完整机器可读行、原始观察、各行原归档路径与 SHA、native ID、重复名称的 ordinal、CaseSpec、实际 CaseResult 引用、AST 保留证明及原因均位于：
