@@ -260,7 +260,7 @@ def render_report(root: Path) -> str:
                       f'清单 SHA256：{result["manifest_sha256"]}', '', result['meaning'], '实板：NOT_RUN', ''])
 
 
-def export_review(root: Path, destination: Path) -> dict:
+def export_review(root: Path, destination: Path, *, metadata_only: bool = False) -> dict:
     """导出已核验的文本审计子集；明确排除本机工具和固件，不伪装完整封存包。"""
     integrity = verify(root)
     root, destination = Path(root).resolve(), Path(destination).absolute()
@@ -273,16 +273,24 @@ def export_review(root: Path, destination: Path) -> dict:
         path = entry['path']; source = resolve_inside(root, path)
         raw_stream = path.startswith('processes/') and source.name in ('stdout.bin', 'stderr.bin')
         textual = source.suffix.lower() in {'.json', '.jsonl', '.log', '.txt', '.md', '.py', '.c', '.s', '.sct', '.uvprojx'}
-        if textual or raw_stream:
+        # 大型产品快照按冻结 Git 与全量摘要重建，审计包保留实际记录和原始双流。
+        # 此模式仍明确是审计子集，不能替代本地完整封存包。
+        metadata = (path.startswith(('records/', 'results/', 'processes/')) or
+                    source.name in {'events.jsonl', 'journal.jsonl', 'plan.json', 'admission.json'} or
+                    (source.suffix.lower() == '.json' and 'snapshot/' not in path and
+                     '/product/' not in path and '/fixture/' not in path))
+        if (textual or raw_stream) and (not metadata_only or metadata):
             target = destination / path; target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
             if raw_sha256(target) != entry['sha256']:
                 raise IntegrityError('子集复制字节失配')
             included.append(entry)
         else:
-            excluded.append(dict(entry, reason='LOCAL_BINARY_OR_CONTENT_BLOB_NOT_COMMITTED'))
+            excluded.append(dict(entry, reason='LOCAL_SNAPSHOT_OR_BINARY_NOT_COMMITTED' if metadata_only else
+                                 'LOCAL_BINARY_OR_CONTENT_BLOB_NOT_COMMITTED'))
     selection = {'schema_version': 1, 'scope': 'TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL',
-                 'full_run_manifest_sha256': integrity['manifest_sha256'], 'included': included, 'excluded': excluded,
+                 'full_run_manifest_sha256': integrity['manifest_sha256'], 'metadata_only': metadata_only,
+                 'included': included, 'excluded': excluded,
                  'full_run_local_path': str(root), 'hardware': 'NOT_RUN'}
     write_new(destination / 'review_selection.json', selection)
     return {'scope': selection['scope'], 'files': len(included), 'excluded': len(excluded),

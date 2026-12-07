@@ -91,6 +91,13 @@ def main(argv=None) -> int:
     diag.add_argument('--profile', choices=['sfdp', 'quad30', 'quad120', 'h1backup', 'h1backup120', 'h1write', 'h2mock'], action='append')
     diag.add_argument('--optimization', choices=['O0', 'O2'], action='append')
     diag.add_argument('--dependencies', type=Path, action='append', default=[])
+    pc = sub.add_parser('p2-pc')
+    pc.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+    pc.add_argument('--output', type=Path, required=True)
+    pc.add_argument('--kind', choices=['h1', 'h2'], required=True)
+    pc.add_argument('--dependencies', type=Path, action='append', default=[])
+    pc.add_argument('--h2-evidence-root', type=Path)
+    pc.add_argument('--mock-optimization', choices=['O0', 'O2'], default='O0')
     audit_parser = sub.add_parser('audit')
     audit_parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     audit_parser.add_argument('--output', type=Path, required=True)
@@ -100,6 +107,7 @@ def main(argv=None) -> int:
     export = sub.add_parser('export-review')
     export.add_argument('run', type=Path)
     export.add_argument('--output', type=Path, required=True)
+    export.add_argument('--metadata-only', action='store_true')
     for command in ('verify', 'report'):
         p = sub.add_parser(command); p.add_argument('run', type=Path)
     args = parser.parse_args(argv)
@@ -128,7 +136,13 @@ def main(argv=None) -> int:
         return int(result['status'] != 'PASS')
     if args.command == 'export-review':
         from .evidence import export_review
-        print(json.dumps(export_review(args.run, args.output), ensure_ascii=False)); return 0
+        print(json.dumps(export_review(args.run, args.output, metadata_only=args.metadata_only), ensure_ascii=False)); return 0
+    if args.command == 'p2-pc':
+        from .adapters.qspi_diagnostics import run_pc
+        root, result = run_pc(args.repo, args.output, args.kind, args.dependencies,
+                              h2_evidence_root=args.h2_evidence_root, mock_optimization=args.mock_optimization)
+        print(json.dumps({'run': str(root), **{k:v for k,v in result.items() if k != 'results'}}, ensure_ascii=False))
+        return int(result['status'] != 'PASS')
     if args.command in {'p2-core', 'p2-hal', 'p2-diagnostics'}:
         from .p2_run import run_core
         kind = args.command.removeprefix('p2-')
