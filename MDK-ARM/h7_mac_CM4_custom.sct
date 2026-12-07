@@ -17,9 +17,14 @@ LR_IROM1 0x08100000 0x00100000
         *(.device_export)
     }
 
-    RW_SHARED 0x38000000 UNINIT 0x00001000
+    RW_SHARED 0x38000000 UNINIT 0x00000200
     {
         *(.shared)
+    }
+
+    RW_IPC_PRODUCT 0x38000200 UNINIT 0x00000A00
+    {
+        *(.ipc_product)
     }
 
     RW_IRAM1 0x10000000 0x00048000

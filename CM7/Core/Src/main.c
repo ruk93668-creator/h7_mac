@@ -30,6 +30,7 @@
 #include "bsp_dcmi.h"
 #include "bsp_sdram.h"
 #include "ipc_service.h"
+#include "ipc_product_server.h"
 #include "ipc_config.h"
 /* USER CODE END Includes */
 
@@ -154,6 +155,7 @@ BSP_Camera_EarlyInit();
 init_error = IPC_Service_EarlyInit();
 if (init_error != SYS_OK)
     Error_Handler();
+(void)IPC_ProductServer_EarlyInit();
 /* USER CODE END Boot_IPC */
 /*Take HSEM */
 HAL_HSEM_FastTake(HSEM_ID_0);

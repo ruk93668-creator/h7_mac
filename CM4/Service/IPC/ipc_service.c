@@ -1,4 +1,5 @@
 #include "ipc_service.h"
+#include "ipc_product_client.h"
 #include "ipc_platform.h"
 #include "ipc_core.h"
 #include "framework_init.h"
@@ -165,6 +166,7 @@ static void IpcService_Timer(void *context)
     //推进心跳和对端观察，不依赖OLED刷新是否成功
     (void)IPC_Runtime_Process(&s_runtime, now);
     IpcService_UpdateDebug();
+    IPC_ProductClient_Poll(now, s_runtime.status.peer_state == IPC_PEER_ONLINE);
 
     //处理结束即收回发布身份，其他调用者不能复用该权限
     s_timer_executing = false;

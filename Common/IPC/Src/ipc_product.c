@@ -63,6 +63,14 @@ static SysResult_t IpcProduct_ValidateArguments(const IpcProductCommand_t *comma
         if (command->target != IPC_PRODUCT_CONFIG)
             return SYS_ERR_NOT_SUPPORTED;
         break;
+    case IPC_PRODUCT_SET_RECORDING:
+        if (command->target != IPC_PRODUCT_STORAGE)
+            return SYS_ERR_NOT_SUPPORTED;
+        //显式开始必须提供非零文件号；停止不携带新文件身份。
+        if (command->arguments[0] > 1U || (command->arguments[0] == 0U) != (command->arguments[1] == 0U))
+            return SYS_ERR_INVALID_ARG;
+        expected = 2U;
+        break;
     default:
         return SYS_ERR_PROTOCOL;
     }
