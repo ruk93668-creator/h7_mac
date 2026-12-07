@@ -168,6 +168,9 @@ def main(argv=None) -> int:
         history_closure.add_argument('--'+name,type=Path,required=True)
     for name in ('legacy-history','legacy-usb'):
         history_closure.add_argument('--'+name,type=Path)
+    product_compare=sub.add_parser('p3-product-compare')
+    for name in ('main','candidate','output'):
+        product_compare.add_argument('--'+name,type=Path,required=True)
     builds = sub.add_parser('p3-builds')
     builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock','compare-sealed'])
     builds.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
@@ -290,6 +293,11 @@ def main(argv=None) -> int:
         result=build_closure(args.repo,args.history,args.usb,args.output,
             legacy_history=args.legacy_history,legacy_usb=args.legacy_usb)
         print(json.dumps(result,ensure_ascii=False))
+        return int(result.get('status')=='BLOCKED')
+    if args.command=='p3-product-compare':
+        from .p3_product_compare import compare_product
+        result=compare_product(args.main,args.candidate,args.output)
+        print(json.dumps({k:v for k,v in result.items() if k not in {'cells','comparisons'}},ensure_ascii=False))
         return int(result.get('status')=='BLOCKED')
     if args.command in {'p4-history-reference','p4-usb-reference'}:
         from .p4_history_reference import run_history_reference,run_usb_reference
