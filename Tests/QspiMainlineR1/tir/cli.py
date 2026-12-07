@@ -139,6 +139,15 @@ def main(argv=None) -> int:
     reference.add_argument('--group', choices=['bsp','v3'], required=True)
     reference.add_argument('--optimization', choices=['O0','O2'], required=True)
     reference.add_argument('--dependencies', type=Path, action='append', default=[])
+    for name in ('p4-history-reference','p4-usb-reference'):
+        legacy=sub.add_parser(name)
+        legacy.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[3])
+        legacy.add_argument('--output',type=Path,required=True)
+        legacy.add_argument('--dependencies',type=Path,action='append',default=[])
+        if name=='p4-usb-reference':
+            legacy.add_argument('--variant',choices=['main','candidate'],action='append')
+            legacy.add_argument('--optimization',choices=['O0','O2'],action='append')
+            legacy.add_argument('--profile',choices=['historical','current-layout'],action='append')
     bridge=sub.add_parser('p4-p2-bridge')
     for name in ('legacy-o0','legacy-o2','core','hal','diagnostics','output'):
         bridge.add_argument('--'+name,type=Path,required=True)
@@ -244,6 +253,16 @@ def main(argv=None) -> int:
         result=compare_p2(args.legacy_o0,args.legacy_o2,args.core,args.hal,args.diagnostics,args.output)
         print(json.dumps({k:result[k] for k in ('status','scope','selected_semantics_status','observed_rows','all_observed_equal')},ensure_ascii=False))
         return int(result['status']=='NEEDS_FIX')
+    if args.command in {'p4-history-reference','p4-usb-reference'}:
+        from .p4_history_reference import run_history_reference,run_usb_reference
+        if args.command=='p4-history-reference':
+            root,result=run_history_reference(args.repo,args.output,args.dependencies)
+        else:
+            root,result=run_usb_reference(args.repo,args.output,args.dependencies,
+                variants=args.variant or ['main','candidate'],optimizations=args.optimization or ['O0','O2'],
+                profiles=args.profile or ['historical','current-layout'])
+        print(json.dumps({'run':str(root),'status':result['status'],'hardware':'NOT_RUN'},ensure_ascii=False))
+        return int(result['status']=='BLOCKED')
     if args.command == 'p3-builds':
         from .p3_builds import run_matrix, run_coex_build, run_coex_mock, run_formal_build, compare_sealed
         if args.action == 'matrix':
@@ -271,7 +290,7 @@ def main(argv=None) -> int:
                                 args.optimization or ['O0','O2'], args.dependencies, kind=kind)
         summary = {k: v for k, v in result.items() if k != 'rows'}
         summary['rows'] = [{k: (len(v) if k == 'cases' and isinstance(v,list) else v)
-                            for k, v in row.items() if k not in {'results','comparison_binding'}} for row in result.get('rows', [])]
+                            for k, v in row.items() if k not in {'results','comparison_binding','runtime_binding','synthetic_exports'}} for row in result.get('rows', [])]
         print(json.dumps({'run': str(root), **summary}, ensure_ascii=False))
         return int(result['status'] != 'PASS')
     if args.command == 'verify':
