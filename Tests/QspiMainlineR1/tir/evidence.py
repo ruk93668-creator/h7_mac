@@ -262,6 +262,47 @@ def render_report(root: Path) -> str:
                       f'清单 SHA256：{result["manifest_sha256"]}', '', result['meaning'], '实板：NOT_RUN', ''])
 
 
+def _review_declared_inputs(root: Path, manifest: dict) -> dict:
+    """按外部清单和 Prepare 内嵌声明识别快照，物理目录名不参与猜测。"""
+    result={};tools={}
+    def visit(value,source):
+        if isinstance(value,list):
+            for child in value:visit(child,source)
+        elif isinstance(value,dict):
+            if (isinstance(value.get('runtime_id'),str) and isinstance(value.get('packages'),list)
+                    and isinstance(value.get('identity'),dict) and isinstance(value.get('files'),list)):
+                for item in value['files']:
+                    if (isinstance(item,dict) and item.get('kind') in {'PACKAGE','DISTRIBUTION_METADATA','PYTHON_EXECUTABLE','PYTHON_RUNTIME'}
+                            and isinstance(item.get('artifact_ref'),str) and isinstance(item.get('sha256'),str)):
+                        resolve_inside(root,item['artifact_ref'])
+                        tools[item['artifact_ref']]={'artifact_ref':item['artifact_ref'],'kind':item['kind'],
+                            'sha256':item['sha256'],'declaration':source}
+            if (isinstance(value.get('root'),str) and isinstance(value.get('input_set_id'),str)
+                    and isinstance(value.get('files'),list)
+                    and all(isinstance(item,dict) and {'path','sha256','bytes'}<=item.keys() for item in value['files'])):
+                path=Path(value['root']).resolve()
+                if path.is_relative_to(root) and path!=root:
+                    relative=path.relative_to(root).as_posix()
+                    result.setdefault(relative,{'root_relative':relative,'declarations':[]})['declarations'].append(
+                        {'source_path':source,'input_set_id':value['input_set_id']})
+            for child in value.values():visit(child,source)
+    # 控制树也可声明于 trees/ 或运行根；先解析浅层外部声明，避免把输入树内的旧 JSON 当作元数据。
+    candidates=sorted(manifest['files'],key=lambda row:(row['path'].count('/'),row['path'].encode('utf-8')))
+    def within_snapshot(relative):
+        return any(relative.startswith(directory+'/') for directory in result)
+    for entry in candidates:
+        relative=entry['path'];name=Path(relative).name
+        if name.endswith('.snapshot.json') and not within_snapshot(relative):
+            visit(strict_loads(resolve_inside(root,relative).read_bytes()),relative)
+    for entry in candidates:
+        relative=entry['path'];name=Path(relative).name
+        if (not within_snapshot(relative) and not name.endswith('.snapshot.json') and
+                (name.endswith('prepared.json') or name=='manifest.json')):
+            visit(strict_loads(resolve_inside(root,relative).read_bytes()),relative)
+    return {'snapshot_roots':[result[key] for key in sorted(result)],
+            'runtime_tool_files':[tools[key] for key in sorted(tools)]}
+
+
 def export_review(root: Path, destination: Path, *, metadata_only: bool = False) -> dict:
     """导出已核验的文本审计子集；明确排除本机工具和固件，不伪装完整封存包。"""
     integrity = verify(root)
@@ -270,15 +311,22 @@ def export_review(root: Path, destination: Path, *, metadata_only: bool = False)
         raise IntegrityError('审计子集不能写入已封存目录')
     destination.mkdir(parents=True, exist_ok=False)
     original = strict_loads((root / 'manifest.json').read_bytes())
+    declarations=_review_declared_inputs(root,original) if metadata_only else {'snapshot_roots':[],'runtime_tool_files':[]}
+    snapshots=declarations['snapshot_roots'];tool_files={row['artifact_ref']:row for row in declarations['runtime_tool_files']}
     included, excluded = [], []
     for entry in original['files']:
         path = entry['path']; source = resolve_inside(root, path)
+        if metadata_only and any(path.startswith(item['root_relative']+'/') for item in snapshots):
+            excluded.append(dict(entry,reason='DECLARED_SNAPSHOT_RAW_BYTES_NOT_COMMITTED'));continue
+        if metadata_only and path in tool_files:
+            excluded.append(dict(entry,reason='DECLARED_RUNTIME_TOOL_BYTES_NOT_COMMITTED'));continue
         raw_stream = path.startswith('processes/') and source.name in ('stdout.bin', 'stderr.bin')
-        textual = source.suffix.lower() in {'.json', '.jsonl', '.log', '.txt', '.md', '.py', '.c', '.s', '.sct', '.uvprojx'}
+        textual = source.suffix.lower() in {'.json', '.jsonl', '.log', '.txt', '.md', '.py', '.c', '.s', '.sct', '.uvprojx', '.rsp', '.via'}
         # 大型产品快照按冻结 Git 与全量摘要重建，审计包保留实际记录和原始双流。
         # 此模式仍明确是审计子集，不能替代本地完整封存包。
         metadata = (path.startswith(('records/', 'results/', 'processes/')) or
                     source.name in {'events.jsonl', 'journal.jsonl', 'plan.json', 'admission.json'} or
+                    source.suffix.lower() in {'.log','.rsp','.via'} or
                     (source.suffix.lower() == '.json' and 'snapshot/' not in path and
                      '/product/' not in path and '/fixture/' not in path))
         if (textual or raw_stream) and (not metadata_only or metadata):
@@ -292,6 +340,11 @@ def export_review(root: Path, destination: Path, *, metadata_only: bool = False)
                                  'LOCAL_BINARY_OR_CONTENT_BLOB_NOT_COMMITTED'))
     selection = {'schema_version': 1, 'scope': 'TEXT_REVIEW_SUBSET_NOT_STANDALONE_SEAL',
                  'full_run_manifest_sha256': integrity['manifest_sha256'], 'metadata_only': metadata_only,
+                 'excluded_declared_snapshot_roots':snapshots,
+                 'excluded_declared_runtime_tool_files':declarations['runtime_tool_files'],
+                 'selection_rules':['EXCLUDE_DECLARED_INPUT_SNAPSHOT_BYTES','EXCLUDE_DECLARED_RUNTIME_TOOL_BYTES',
+                                    'KEEP_PROCESS_STDOUT_STDERR_RAW_BYTES','KEEP_ACTUAL_LOG_AND_RESPONSE_FILES',
+                                    'KEEP_EXTERNAL_MANIFESTS_AND_EXECUTION_METADATA'],
                  'included': included, 'excluded': excluded,
                  'full_run_local_path': str(root), 'hardware': 'NOT_RUN'}
     write_new(destination / 'review_selection.json', selection)
