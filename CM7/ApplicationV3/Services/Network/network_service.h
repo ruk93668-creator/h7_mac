@@ -3,6 +3,7 @@
 #define APP_V3_NETWORK_SERVICE_H
 
 #include "app_context.h"
+#include "ipc_product.h"
 #include "eth_http.h"
 #include "eth_udp_video.h"
 #include "eth_udp_tx.h"
@@ -49,6 +50,10 @@ typedef struct
 } NetworkServiceStatus_t;
 
 extern volatile NetworkServiceStatus_t g_network_status;
+
+//普通任务复制NetworkTask发布的产品事实，不访问lwIP、MAC或调试镜像。
+//未发布、ISR或超过一秒采样期限时拒绝，失败不修改调用者输出。
+SysResult_t NetworkService_ReadProductStatus(IpcProductNetworkStatus_t *status);
 
 //只有 NetworkTask 可以初始化、轮询和清理协议栈。
 //初始化只发布软件服务，不把 PHY Link 或 DHCP 租约作为启动屏障。

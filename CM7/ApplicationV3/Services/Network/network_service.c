@@ -1,6 +1,7 @@
 //NetworkTask独占网络协议栈，沿用现有Mailbox和Service生命周期
 #include "network_service.h"
 #include "network_frames.h"
+#include "network_product.h"
 #include "../../Core/app_messages.h"
 #include "../../Tasks/service_tasks.h"
 #include "eth_execution.h"
@@ -82,6 +83,20 @@ static EthNetwork_t s_interface __attribute__((aligned(32)));
 static AppV3Queue_t s_endpoint;
 volatile NetworkServiceStatus_t g_network_status;
 static const uint8_t s_mac[6] = {0x02, 0x47, 0x47, 0x00, 0x00, 0x01};
+
+//只有实际执行PHY轮询后才认可当前实例的Link采样，MDIO失败不能沿用旧Link。
+static bool s_product_link_sampled;
+//当前故障独立于历史first_fault，自动恢复成功后允许保留历史而清除当前故障。
+static bool s_product_current_fault;
+//最近一次明确业务结果，与资源首次故障和调试统计分开。
+static SysResult_t s_product_result = SYS_ERR_INVALID_STATE;
+
+//仅由NetworkTask收集已拥有实例的实际协议、地址和发送统计。
+static void NetworkService_PublishProductStatus(void);
+
+//原生命周期和有界轮询不变，公共入口在推进后提交本次采样。
+static uint32_t NetworkService_AdvanceOwned(void);
+
 
 //排除 ISR、临界区和其他任务，所有 Raw API 使用同一拥有者。
 static int NetworkService_IsOwner(void *context)
@@ -310,6 +325,7 @@ static err_t NetworkService_BindMode(const NetworkServiceConfig_t *config)
 static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bool automatic)
 {
     EthNetworkAddressConfig_t address = {.mode = ETH_ADDRESS_STATIC};
+    EthUdpVideoStats_t product_counters = {0};
     err_t result;
     //先校验配置和旧实例状态，非法请求不能覆盖活动配置
     SysResult_t validated = NetworkService_ValidateConfig(config);
@@ -328,6 +344,7 @@ static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bo
         s_network.fault_driver = ETH_OK;
         s_network.stop_result = SYS_OK;
         s_network.recovery_available = true;
+        s_product_current_fault = false;
     }
     else
         s_network.hardware.state = APP_V3_HW_STARTING;
@@ -337,6 +354,9 @@ static SysResult_t NetworkService_Start(const NetworkServiceConfig_t *config, bo
     ip4_addr_set_zero(&address.gateway);
     address.timeout_ms = 30000U;
     //初始化中途失败也可能取得硬件资源，先登记清理责任
+    eth_udp_video_get_statistics(&product_counters);
+    (void)NetworkProduct_BeginInstance(product_counters.send_errors);
+    s_product_link_sampled = false;
     s_network.interface_owned = true;
     result = eth_network_init_address(&s_interface, s_mac, &address);
     if (result != ERR_OK)
@@ -466,6 +486,8 @@ static void NetworkService_RecordFault(SysResult_t result, EthResult_t driver)
 //先保存完整活动配置，再进入统一退休流程
 static void NetworkService_Fault(SysResult_t result, EthResult_t driver)
 {
+    s_product_current_fault = true;
+    s_product_result = result;
     NetworkService_RecordFault(result, driver);
     //连续 MDIO 故障才允许一次自动重建。启动失败、PHY 状态或 DMA 故障等待显式请求。
     s_network.recovery_pending = driver == ETH_MDIO && s_network.recovery_available &&
@@ -491,6 +513,8 @@ static void NetworkService_AdvanceStop(uint32_t now)
     s_network.stop_result = result == SYS_ERR_BUSY ? SYS_ERR_TIMEOUT : result;
     if (s_network.stop_result != SYS_OK)
     {
+        s_product_current_fault = true;
+        s_product_result = s_network.stop_result;
         NetworkService_RecordFault(s_network.stop_result, s_interface.last_driver_result);
         s_network.recovery_pending = false;
         s_network.recovery_config = (NetworkServiceConfig_t){0};
@@ -529,6 +553,8 @@ static void NetworkService_AdvanceRecovery(uint32_t now)
         {
             s_network.recovery_wait_ready = false;
             s_network.hardware.state = APP_V3_HW_ACTIVE;
+            s_product_current_fault = false;
+            s_product_result = SYS_OK;
             ++g_network_status.recovery_successes;
         }
         else if (now - s_network.recovery_tick >= NETWORK_RECOVERY_READY_MS)
@@ -568,12 +594,17 @@ static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
     if (result == SYS_OK)
         result = NetworkService_DecodeConfig(&packet, &config);
     if (result != SYS_OK)
+    {
+        s_product_result = result;
+        NetworkService_PublishProductStatus();
         return AppV3Mailbox_CompleteHardware(&s_network.mailbox, &command, result, &s_network.hardware);
+    }
     //命令和配置由本任务保存，后续邮箱请求不能修改本次事务
     s_network.request.command = command;
     s_network.pending_config = config;
     s_network.request.started_ms = Platform_TimeGetMs();
     s_network.request.pending = true;
+    s_product_result = SYS_ERR_BUSY;
     if (command.operation == NETWORK_SERVICE_STOP || command.operation == NETWORK_SERVICE_RESTART)
     {
         //显式STOP或RESTART取消自动恢复，使用本次请求自己的配置
@@ -583,6 +614,7 @@ static SysResult_t NetworkService_Readable(AppV3Queue_t queue, void *argument)
         s_network.recovery_available = false;
         NetworkService_BeginStop();
     }
+    NetworkService_PublishProductStatus();
     return SYS_OK;
 }
 
@@ -605,6 +637,8 @@ SysResult_t AppV3_NetworkInit(const AppV3Context_t *context)
     }
     s_network.context = context;
     s_network.hardware.state = APP_V3_HW_READY;
+    s_product_result = SYS_OK;
+    NetworkService_PublishProductStatus();
     return SYS_OK;
 }
 
@@ -612,7 +646,10 @@ SysResult_t AppV3_NetworkInit(const AppV3Context_t *context)
 void AppV3_NetworkDiscard(void)
 {
     if (NetworkService_IsOwner(NULL))
+    {
         AppV3Mailbox_Discard(&s_network.mailbox, &s_endpoint);
+        NetworkProduct_Invalidate();
+    }
 }
 
 //推进当前业务请求并发布匹配身份的真实终结结果
@@ -675,6 +712,7 @@ static void NetworkService_HandleRequest(void)
     //START 终结只表示已接纳，地址与端点就绪通过 QUERY 检查。
     s_network.request.pending = false;
     s_network.pending_config = (NetworkServiceConfig_t){0};
+    s_product_result = result;
     NetworkService_Observe();
     //终结队列背压由Mailbox保留；无法保留终结且未排空时升级协议故障
     if (AppV3Mailbox_CompleteHardware(&s_network.mailbox, &s_network.request.command,
@@ -763,7 +801,7 @@ static void NetworkService_VideoSync(void)
 }
 
 //在唯一网络上下文推进协议、资源退休、业务结果和有界视频发送
-uint32_t AppV3_NetworkAdvance(void)
+static uint32_t NetworkService_AdvanceOwned(void)
 {
     uint32_t now;
     if (!NetworkService_IsOwner(NULL))
@@ -774,7 +812,11 @@ uint32_t AppV3_NetworkAdvance(void)
     else if (s_network.started)
     {
         EthResult_t driver;
+        uint32_t sampled = s_interface.service_tick;
+
         eth_network_poll(&s_interface);
+        if (s_interface.service_tick != sampled)
+            s_product_link_sampled = true;
         driver = s_interface.last_driver_result;
         //瞬时MDIO失败保留旧链路事实，连续达到门槛才升级
         if (driver == ETH_MDIO)
@@ -858,4 +900,76 @@ SysResult_t NetworkService_RequestConfig(uint32_t command_id,
 void AppV3_NetworkRun(void *argument)
 {
     AppV3_ServiceRun(argument, &s_network.mailbox, AppV3_NetworkAdvance);
+}
+
+//只采样本任务拥有的实例，不从Control读取者或显示器查询协议栈。
+static void NetworkService_PublishProductStatus(void)
+{
+    NetworkProductFacts_t facts = {0};
+    EthTransportStats_t transport = {0};
+    EthUdpVideoStats_t video = {0};
+    uint32_t now;
+    bool address_valid;
+
+    if (!NetworkService_IsOwner(NULL))
+        return;
+
+    now = Platform_TimeGetMs();
+    facts.initialized = s_network.context != NULL;
+    facts.instance = s_network.started;
+    facts.current_fault = s_product_current_fault;
+    facts.recovering = s_network.recovery_pending || s_network.recovery_wait_ready ||
+        (s_network.request.pending && s_network.request.command.operation == NETWORK_SERVICE_RESTART);
+    facts.result = s_product_result;
+    facts.first_fault = s_network.hardware.first_fault;
+
+    //刚建立实例尚未执行PHY轮询，以及失败的MDIO读取，都不能生成当前Link事实。
+    facts.link_valid = s_network.started && s_interface.initialized && !s_network.draining &&
+        s_product_link_sampled && now - s_interface.service_tick <= NETWORK_PRODUCT_MAX_AGE_MS &&
+        (s_interface.last_driver_result == ETH_OK || s_interface.last_driver_result == ETH_LINK_DOWN);
+    facts.link_up = netif_is_link_up(&s_interface.interface) != 0;
+    if (s_network.started && s_product_link_sampled && s_interface.last_driver_result < ETH_OK)
+        facts.result = SYS_ERR_IO;
+
+    //静态地址与有效DHCP租约分别核对；lwIP字段是网络序，产品整数按IPv4字节打包。
+    address_valid = s_interface.address_config.mode == ETH_ADDRESS_STATIC ||
+        s_interface.address.lease_valid != 0U ||
+        (s_interface.address_config.mode == ETH_ADDRESS_DHCP_FALLBACK &&
+         s_interface.address.state == ETH_DHCP_FALLBACK);
+    facts.ipv4_valid = s_network.started && s_interface.initialized &&
+        netif_is_up(&s_interface.interface) && address_valid &&
+        !ip4_addr_isany(netif_ip4_addr(&s_interface.interface));
+    if (facts.ipv4_valid)
+        facts.ipv4 = lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(&s_interface.interface)));
+
+    //统计查询不分配PCB或PBUF；计数成功只说明lwIP接纳，不代表PC接收。
+    eth_udp_video_get_statistics(&video);
+    facts.frames_sent = video.frames_sent;
+    facts.bytes_sent = video.bytes_sent;
+    facts.send_errors = video.send_errors;
+    facts.udp_mode = s_network.active_config.service_mode == NETWORK_SERVICE_MODE_UDP_VIDEO;
+    facts.udp_running = s_network.video_bound && s_network.video_frames_active &&
+        video.running && !s_network.draining;
+    if (s_network.started && s_network.stack_observable)
+    {
+        if (facts.udp_mode)
+            facts.endpoint_ready = facts.udp_running;
+        else if (s_network.active_config.service_mode == NETWORK_SERVICE_MODE_HTTP)
+            facts.endpoint_ready = s_network.http_bound && eth_tcp_listening();
+        else if (s_network.transport_bound)
+        {
+            eth_transport_get_statistics(&transport);
+            facts.endpoint_ready = transport.ready && transport.listening && transport.udp_start == ERR_OK;
+        }
+    }
+    (void)NetworkProduct_Publish(&facts);
+}
+
+//原轮询及等待结果保持不变，额外发布只发生在拥有者完成本轮推进之后。
+uint32_t AppV3_NetworkAdvance(void)
+{
+    uint32_t delay = NetworkService_AdvanceOwned();
+
+    NetworkService_PublishProductStatus();
+    return delay;
 }
