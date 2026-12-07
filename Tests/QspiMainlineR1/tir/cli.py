@@ -101,7 +101,7 @@ def main(argv=None) -> int:
     product = sub.add_parser('p3-product')
     product.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     product.add_argument('--output', type=Path, required=True)
-    product.add_argument('--profile', choices=['product','raw','media_lease','dispatcher','storage_fs'], action='append')
+    product.add_argument('--profile', action='append', help='Profile 名称由冻结 V3 adapter 注册表校验')
     product.add_argument('--optimization', choices=['O0','O2'], action='append')
     product.add_argument('--dependencies', type=Path, action='append', default=[])
     product.add_argument('--product-revision', default='3f02925785c0dfda3fadbd155b01abcf46fd0e32')
@@ -181,8 +181,9 @@ def main(argv=None) -> int:
         return int(result['status'] != 'PASS')
     if args.command == 'p3-product':
         from .p3_product_run import run_product
+        from .adapters.v3_product import PROFILES
         root, result = run_product(args.repo, args.output,
-            args.profile or ['product','raw','media_lease','dispatcher','storage_fs'],
+            args.profile or list(PROFILES),
             args.optimization or ['O0','O2'], args.dependencies,
             product_revision=args.product_revision, variant=args.variant)
         rows = [{k:(len(v) if k == 'cases' and isinstance(v,list) else v)
