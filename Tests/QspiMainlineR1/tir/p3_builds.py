@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 import uuid
 import xml.etree.ElementTree as ET
 
@@ -326,13 +327,15 @@ def compare_sealed(matrix_root: Path, output: Path, *, dependencies=()) -> tuple
     try:
         runtime=prepare_runtime(runner.root,dependencies,packages=('elftools',))
         copy=runner.root/'inputs/runner_source';sources=_frozen_runner(copy)
-        builds=[]
-        def copy_input(source,relative):
+        builds=[];selected_sources=[]
+        def copy_input(source,relative,expected_sha256=None):
             source=Path(source);raw=source.read_bytes();target=runner.root/relative
             target.parent.mkdir(parents=True,exist_ok=True)
             with target.open('xb') as stream:stream.write(raw)
             digest=hashlib.sha256(raw).hexdigest()
+            if expected_sha256 is not None and digest!=expected_sha256:raise IntegrityError('外部文件不符合已验证清单的摘要')
             if raw_sha256(source)!=digest or raw_sha256(target)!=digest:raise IntegrityError('封存输入复制期间发生变化')
+            selected_sources.append((source,digest))
             return {'artifact_ref':relative,'logical_path':relative,'sha256':digest,'bytes':len(raw)}
         if matrix_root.is_file():
             declared=strict_loads(matrix_root.read_bytes())
@@ -349,47 +352,70 @@ def compare_sealed(matrix_root: Path, output: Path, *, dependencies=()) -> tuple
                 roots=[Path(indexed[key]['run_root'])/'manifest.json'] if key in indexed else list((matrix_root/'builds'/key).glob('*/manifest.json'))
                 if len(roots)!=1:raise IntegrityError('封存构建缺少唯一输入: '+key)
                 inner=roots[0].parent;verified=verify(inner)
-                result=strict_loads((inner/'results/keil.json').read_bytes());record=_record_for_build(inner)
-                if result['status']!='PASS' or result['revision']!=revision or result['mode']!=mode or record['issues']:
-                    raise IntegrityError('输入不是通过本轮冻结基线的正式构建: '+key)
                 assets={}
+                assets['source_manifest']=copy_input(inner/'manifest.json','inputs/images/'+key+'/source_manifest.json',verified['manifest_sha256'])
+                manifest=strict_loads((runner.root/assets['source_manifest']['artifact_ref']).read_bytes())
+                manifest_files={row['path']:row['sha256'] for row in manifest['files']}
+                record_paths=list((inner/'records/keil').glob('*.json'))
+                if len(record_paths)!=1:raise IntegrityError('源构建没有唯一 Keil 记录')
+                record_file=record_paths[0];record_sha=manifest_files[record_file.relative_to(inner).as_posix()]
+                assets['source_keil_record']=copy_input(record_file,'inputs/images/'+key+'/source_keil_record.json',record_sha)
+                record=strict_loads((runner.root/assets['source_keil_record']['artifact_ref']).read_bytes())
+                result_path=inner/'results/keil.json'
+                result_asset=copy_input(result_path,'inputs/images/'+key+'/source_result.json',manifest_files['results/keil.json'])
+                result=strict_loads((runner.root/result_asset['artifact_ref']).read_bytes());assets['source_result']=result_asset
+                expected_target='h7_mac_CM4' if mode=='CM4' else 'h7_mac_CM7'
+                if (result['status']!='PASS' or result['revision']!=revision or result['mode']!=mode
+                    or record['issues'] or record['status']!='SUCCEEDED' or record['validation_status']!='VALID'
+                    or record['coverage_status']!='COMPLETE' or record['error_count']!=0 or record['warning_count']!=0
+                    or not record['actual_command_capture_complete'] or record['target']!=expected_target or record['mode']!=mode):
+                    raise IntegrityError('输入不是通过本轮冻结基线的正式构建: '+key)
                 for extension in ('axf','map'):
                     matches=[row for row in record['output_artifacts'] if row.get('role')==extension]
                     if len(matches)!=1:raise IntegrityError('构建输出没有唯一 '+extension+': '+key)
                     bound=matches[0];source=inner/bound['artifact_ref']
                     if raw_sha256(source)!=bound['sha256']:raise IntegrityError('构建产物与 Keil 记录不一致')
-                    assets[extension]=copy_input(source,'inputs/images/'+key+'/image.'+extension)
+                    assets[extension]=copy_input(source,'inputs/images/'+key+'/image.'+extension,bound['sha256'])
                 original_hex=[row for row in record['output_artifacts'] if row.get('role')=='hex']
                 if len(original_hex)>1:raise IntegrityError('Keil HEX 产物重复: '+key)
                 if original_hex:
                     bound=original_hex[0];source=inner/bound['artifact_ref']
                     if raw_sha256(source)!=bound['sha256']:raise IntegrityError('Keil HEX 与实际输出记录不一致')
-                    assets['hex']=copy_input(source,'inputs/images/'+key+'/keil.hex')
+                    assets['hex']=copy_input(source,'inputs/images/'+key+'/keil.hex',bound['sha256'])
                 graph=record['resource_report'].get('callgraph_artifact')
                 if graph:
                     source=inner/graph['artifact_ref']
                     if raw_sha256(source)!=graph['sha256']:raise IntegrityError('调用图与 Keil 记录不一致')
-                    assets['callgraph']=copy_input(source,'inputs/images/'+key+'/callgraph.htm')
-                assets['source_manifest']=copy_input(inner/'manifest.json','inputs/images/'+key+'/source_manifest.json')
-                record_file=next((inner/'records/keil').glob('*.json'))
-                assets['source_keil_record']=copy_input(record_file,'inputs/images/'+key+'/source_keil_record.json')
+                    assets['callgraph']=copy_input(source,'inputs/images/'+key+'/callgraph.htm',graph['sha256'])
                 builds.append({'key':key,'mode':mode,'revision':revision,'source_build_root':str(inner),
                     'source_manifest_sha256':verified['manifest_sha256'],'source_keil_identity':record['record_id'],
                     'source_record_namespace':'EXTERNAL_SEALED_BUILD; raw Keil record copied and manifest verified',**assets})
+        for source,digest in selected_sources:
+            if raw_sha256(source)!=digest:raise IntegrityError('外部选定构建输入在复制后变化')
         fromelf=Path('D:/32/ARM/ARMCC/Bin/fromelf.exe').resolve(strict=True)
         configuration={**request,'runtime_id':runtime['runtime_id'],'runner_sources':sources,'builds':builds,
-            'fromelf_sha256':raw_sha256(fromelf),'fromelf_path':str(fromelf),'fromelf_format':'--i32combined'}
+            'fromelf_sha256':raw_sha256(fromelf),'fromelf_path':str(fromelf),'fromelf_format':'--i32combined','execution_deadline_ms':600000}
         input_id=structural_digest('tir.p3-image-comparison-inputs',configuration)
         spec_ref='inputs/comparison_build_spec.json'
         digest=freeze_build_spec(runner.root,spec_ref,{'units':[],'links':[],'configuration':configuration})
         attempt=runner.attempts.allocate('p3/sealed-image-comparison',input_id,digest,[],[],build_spec_ref=spec_ref,
             expected_units=[],expected_links={},expected_link_specs=[])
         from .toolchain import ArmToolchain
-        converter=ArmToolchain(runner.processes,runner.root,{'cell_id':'p3/sealed-image-comparison','input_set_id':input_id,'attempt_id':attempt['attempt_id']})
+        deadline=time.monotonic_ns()+configuration['execution_deadline_ms']*1_000_000
+        class Budget:
+            log=runner.log
+            attempts=runner.attempts
+            def spawn(self,*args,**kwargs):
+                remaining=(deadline-time.monotonic_ns())//1_000_000
+                if remaining<=0:raise TimeoutError('镜像转换及比较共用的执行期限耗尽')
+                kwargs['timeout_ms']=min(kwargs.get('timeout_ms',remaining),remaining)
+                return runner.processes.spawn(*args,**kwargs)
+        converter=ArmToolchain(Budget(),runner.root,{'cell_id':'p3/sealed-image-comparison','input_set_id':input_id,'attempt_id':attempt['attempt_id']})
         if converter.tools['fromelf']!=fromelf or raw_sha256(fromelf)!=configuration['fromelf_sha256']:
             raise IntegrityError('转换器不符合冻结工具声明')
         identity=converter._identity('fromelf')
-        RecordStore(runner.root).put({'schema_version':1,'record_id':structural_digest('tir.p3-converter',{'attempt':attempt['attempt_id'],'identity':identity}),
+        toolchain_id=structural_digest('tir.p3-converter',{'attempt':attempt['attempt_id'],'identity':identity})
+        RecordStore(runner.root).put({'schema_version':1,'record_id':toolchain_id,
             'kind':'TOOLCHAIN_SNAPSHOT','tools':{'fromelf':identity},'attempt_id':attempt['attempt_id'],'input_set_id':input_id})
         for item in builds:
             axf=runner.root/item['axf']['artifact_ref'];hexfile=axf.with_suffix('.derived.hex')
@@ -404,7 +430,7 @@ def compare_sealed(matrix_root: Path, output: Path, *, dependencies=()) -> tuple
                 'fromelf_record_id':converted['record_id'],'fromelf_process_id':converted['process_id']}
         request_path=runner.root/'inputs/comparison_request.json';write_new(request_path,configuration)
         observed=runner.root/'artifacts/comparison_observations.json'
-        process=runner.processes.spawn([sys.executable,str(copy/'fixtures/image_compare_worker.py'),'--root',str(runner.root),
+        process=Budget().spawn([sys.executable,str(copy/'fixtures/image_compare_worker.py'),'--root',str(runner.root),
             '--request',str(request_path),'--output',str(observed)],copy,attempt_id=attempt['attempt_id'],role='IMAGE_COMPARE',timeout_ms=600000,
             environment={**worker_environment(runtime),'PYTHONPATH':os.pathsep.join([str(copy),runtime['pythonpath']]),'PYTHONIOENCODING':'utf-8'})
         verify_runtime(runtime)
@@ -421,6 +447,9 @@ def compare_sealed(matrix_root: Path, output: Path, *, dependencies=()) -> tuple
             raise IntegrityError('比较执行器实际进程状态与结果不一致')
         closure=runner.attempts.finish(attempt['attempt_id']) if final['status']=='PASS' else runner.attempts.transition(attempt['attempt_id'],'FAILED','actual image/ABI comparison did not pass')
         refs=[{'artifact_ref':observed.relative_to(runner.root).as_posix(),'sha256':raw_sha256(observed),'bytes':observed.stat().st_size,'kind':'COMPARISON_OBSERVATIONS'}]
+        refs.extend([{'artifact_ref':request_path.relative_to(runner.root).as_posix(),'sha256':raw_sha256(request_path),'bytes':request_path.stat().st_size,'kind':'COMPARISON_REQUEST'},
+            {'artifact_ref':runtime['manifest']['artifact_ref'],'sha256':runtime['manifest']['sha256'],
+             'bytes':(runner.root/runtime['manifest']['artifact_ref']).stat().st_size,'kind':'RUNTIME_MANIFEST'}])
         refs.extend({'artifact_ref':process[key]['path'],'sha256':process[key]['sha256'],'bytes':process[key]['bytes'],'kind':'RAW_PROCESS_STREAM'} for key in ('stdout_artifact','stderr_artifact'))
         assertion_sources=['fixtures/image_compare_worker.py','tir/images.py','tir/p3_builds.py','tir/toolchain.py']
         for source in assertion_sources:
@@ -428,14 +457,16 @@ def compare_sealed(matrix_root: Path, output: Path, *, dependencies=()) -> tuple
             refs.append({'artifact_ref':file.relative_to(runner.root).as_posix(),'sha256':raw_sha256(file),'bytes':file.stat().st_size,'kind':'ASSERTION_SOURCE'})
         store=RecordStore(runner.root)
         for row in final['comparisons']:
+            conversions=[item['hex_generation'] for item in builds if item['mode']==row['mode']]
             core=CaseResult(cell_id='p3/sealed-image-comparison',case_id='QSPI-MAINLINE-IMAGE::'+row['mode'],lifecycle='COMPLETED',
                 status='PASS' if row['status']=='PASS' else 'FAIL',cause_stage='VERIFY',assertion_count=None,assertion_count_kind='NOT_RECORDED',
                 first_failure=None if row['status']=='PASS' else {'comparison':row},terminal_marker_seen=True,raw_artifact_refs=tuple(refs),
-                exit_observation={'process_exit_code':process['exit_code']},process_ids=(process['process_id'],))
+                exit_observation={'process_exit_code':process['exit_code']},process_ids=tuple([process['process_id'],*[item['fromelf_process_id'] for item in conversions]]))
             validate_record('result',core.to_dict())
             store.put({**core.to_dict(),'record_type':'CaseResult','record_id':structural_digest('tir.p3-image-case',{'attempt':attempt['attempt_id'],'mode':row['mode']}),
                 'attempt_id':attempt['attempt_id'],'input_set_id':input_id,'suite_id':'QSPI-MAINLINE-IMAGE','profile':'SEALED_BUILD_COMPARISON',
-                'optimization':'PROJECT','source_binding':{'test_source':'fixtures/image_compare_worker.py','assertion_sources':assertion_sources,
+                'optimization':'NOT_APPLICABLE','conversion_record_ids':[item['fromelf_record_id'] for item in conversions],
+                'toolchain_record_id':toolchain_id,'source_binding':{'test_source':'fixtures/image_compare_worker.py','assertion_sources':assertion_sources,
                     'expected_terminal_marker':'TIR_IMAGE_COMPARISON_COMPLETE_V1'},'hardware':'NOT_RUN'})
         final={**final,'runtime':runtime,'attempt_state':closure['state'],'source_builds':builds,'legacy_comparison_revalidated':False}
         write_new(runner.root/'results/sealed_image_comparison.json',final)

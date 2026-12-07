@@ -32,12 +32,16 @@ def compare(root: Path, request: dict) -> dict:
         resources=parse_map(mapfile)
         resources={key:resources[key] for key in ('rom','ram','zi','static_stack')}
         resources['static_stack_evidence']='NOT_PARSED; null is not zero'
+        resources['static_stack_bound_complete']=False
         if item.get('callgraph'):
             graph=artifact(item['callgraph']).read_text(encoding='utf-8',errors='replace')
             match=re.search(r'Maximum Stack Usage =\s*(\d+)',graph)
             if match:
                 resources['static_stack']=int(match[1])
                 resources['static_stack_evidence']='LINKER_CALLGRAPH_MAXIMUM; not dynamic task stack usage'
+                summary=re.search(r'Maximum Stack Usage[^<\r\n]*',graph)
+                resources['static_stack_summary']=summary[0] if summary else None
+                resources['static_stack_bound_complete']=bool(summary and 'Unknown' not in summary[0])
         abi=_abi_sizes(axf)
         if item['mode']=='CM4':
             for name in ('AppMessage_t','AppV3ServiceCommand_t'):
@@ -62,7 +66,9 @@ def compare(root: Path, request: dict) -> dict:
         valid=(elf['status']=='PASS' and ihex['status']=='PASS' and abi_ok and resources_ok
             and all(row['details']['axf_hex_comparison']['load_bytes_equal'] and row['details']['selected_vs_derived_hex']['status']=='PASS' for row in (a,b)))
         comparisons.append({'mode':mode,'status':'PASS' if valid else 'NEEDS_FIX','elf':elf,'hex':ihex,
-            'abi_verified':abi_ok,'resources_verified':resources_ok,'resources':resources,'hardware':'NOT_RUN','difference_approval':'NONE; any differing load bytes remain unapproved'})
+            'abi_verified':abi_ok,'resource_values_verified':resources_ok,'resources':resources,
+            'static_stack_upper_bound':'VERIFIED_FROM_CALLGRAPH' if all(row['details']['resources']['static_stack_bound_complete'] for row in (a,b)) else 'NOT_VERIFIED; numeric stack comparison covers known part only',
+            'hardware':'NOT_RUN','difference_approval':'NONE; any differing load bytes remain unapproved'})
     for item in request['builds']:
         for key in ('axf','hex','derived_hex','map','callgraph'):
             if item.get(key):artifact(item[key])
