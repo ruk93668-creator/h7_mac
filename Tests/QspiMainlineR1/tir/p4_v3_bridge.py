@@ -104,11 +104,13 @@ def compare_v3(legacy_root, candidate_root, output):
                 old_compile_processes=processes, assertion_sources=source_rows,
                 new_case_result=refs[0], new_attempt_id=case['attempt_id'], hardware='NOT_RUN'))
     states = dict(Counter(m['mapping_status'] for m in mappings))
-    result = dict(schema_version=1, phase='P4', status='BLOCKED' if states.get('BLOCKED') else
-        'NOT_VERIFIED' if states.get('NOT_VERIFIED') else 'PASS',
+    result = dict(schema_version=1, phase='P4', status='BLOCKED' if states.get('BLOCKED') else 'NOT_VERIFIED',
         scope='candidate old/new V3 per-case observations; main/candidate proof is separate',
         inputs=dict(legacy_root=str(legacy_root),candidate_root=str(candidate_root),seals=seals),
         rows=len(mappings), mapping_statuses=states, mappings=mappings, hardware='NOT_RUN',
-        complete_equivalence=all(m['mapping_status']=='PASS' for m in mappings))
+        selected_observation_equivalence=all(m['mapping_status']=='PASS' for m in mappings),
+        complete_equivalence=False,
+        independent_review_required=['full compile flags and dependency closure',
+            'observer and instruction/wall-time budgets', 'old/new adapter semantic differences'])
     write_new(output, result)
     return result
