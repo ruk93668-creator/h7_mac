@@ -3,6 +3,7 @@
 
 #include "app_context.h"
 #include "sys_result.h"
+#include "ipc_product.h"
 
 
 //UsbTask接受的硬件生命周期命令
@@ -16,6 +17,10 @@ typedef enum
 
 //登记任务可提交硬件命令，SYS_OK只表示成功入队
 SysResult_t UsbService_Request(uint32_t command_id, UsbServiceOperation_t operation, uint32_t argument);
+
+//普通任务复制UsbTask已发布的产品事实，不查询硬件、不执行生命周期命令。
+//尚无有效发布时返回INVALID_STATE且不改写输出；CONNECTED无采样依据时保持无效。
+SysResult_t UsbService_ReadProductStatus(IpcProductUsbStatus_t *status);
 
 //仅UsbTask调用。Request成功表示入队；Read成功后直到Release期间可读取只读View。
 SysResult_t UsbService_RequestFrame(void);
