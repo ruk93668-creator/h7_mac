@@ -32,6 +32,11 @@ NEGATIVES=[('64KiB window cannot fit stream',b'0x00010000UL'),('zero window reje
            ('non power-of-two window rejected',b'0x00030000UL'),('window beyond chip rejected',b'0x08000000UL')]
 MMAN=b'#define PROT_READ 1\n#define PROT_WRITE 2\n#define MAP_PRIVATE 1\n#define MAP_ANONYMOUS 2\n#define MAP_FIXED_NOREPLACE 4\nvoid *mmap(void *, unsigned, int, int, int, int);\n'
 SCATTER='LR_TEST 0x08000000 0x100000 { ER_TEST 0x08000000 { .ANY (+RO) } RW_TEST 0x20000000 0x80000 { .ANY (+RW +ZI) } }\n'
+ASSERTION_PATHS={
+ "fifo":["Tests/MjpegSdramFifo/fifo_test.c","Tests/CameraMjpegStage03B/jpeg_fixture.inc"],
+ "dcmi":["Tests/DcmiReplaceTarget/dcmi_test.c","Tests/DcmiReplaceTarget/run_tests.py"],
+ "sdram":["Tests/SdramRange/run_tests.py","Tests/SdramRange/layout_probe.c","Tests/QspiMainlineR1/fixtures/sdram_assertions.py"],
+}
 
 
 def _git(repo,*args):
@@ -158,6 +163,18 @@ def prepare(repo: Path | str,workspace: Path | str,variant: str,optimization: st
       sdram=dict(sources=[str(product.root/"Tests/SdramRange/layout_probe.c")],flags=sdram_flags,object_only=True,negative_compiles=negatives,expected_observation_count=26),
       dcmi=dict(sources=[str(product.root/"Tests/DcmiReplaceTarget/dcmi_test.c"),*[str(product.root/f"Drivers/STM32H7xx_HAL_Driver/Src/{name}.c") for name in ("stm32h7xx_hal_dcmi","stm32h7xx_hal_dma","stm32h7xx_hal_dma_ex","stm32h7xx_hal_gpio")]],
                 flags=dcmi_flags,entry="Dcmi_TestRun",scatter_path=str(product.root/"Tests/DcmiReplaceTarget/test.sct"),link_flags=["--keep=*(.framework_init)"],cases=mapping["dcmi"]["cases"],instruction_limit=50000000))
+    from ..case_specs import freeze_case
+    fixture=Path(__file__).resolve().parents[2]/"fixtures/sdram_assertions.py"
+    for component,paths in ASSERTION_PATHS.items():
+        declarations=[]
+        for path in paths:
+            actual=fixture if path=="Tests/QspiMainlineR1/fixtures/sdram_assertions.py" else product.root/path
+            sha=raw_sha256(actual)
+            declarations.append(dict(source_path=path,revision="content-sha256:"+sha if actual==fixture else BASE,sha256=sha))
+        primary=paths[0];source=(product.root/primary).read_bytes()
+        for case in mapping[component]["cases"]:
+            anchor=case["display_name"] if component=="sdram" else "Dcmi_TestRun" if component=="dcmi" else "PayloadCase" if case["case_id"]==16 else "Run"
+            case["case_spec"]=freeze_case(suite_id="HISTORY-"+component.upper(),case_id=str(case.get("original_test_id",case["case_id"])),display_name=case["display_name"],test_revision=BASE,test_path=primary,source=source,assertion_sources=declarations,profile="original",anchor=anchor,locator="python-check" if component=="sdram" else "c-entry",capabilities=("ARMCC5","ELF_LAYOUT_OBJECT") if component=="sdram" else ("ARMCC5","UNICORN_SYNTHETIC_MMIO"),terminal_marker="ORIGINAL_HISTORY_CASE_COMPLETED")
     generated_bindings=[dict(path=p.relative_to(generated).as_posix(),sha256=raw_sha256(p),bytes=p.stat().st_size) for p in sorted(generated.rglob("*")) if p.is_file()]
     identity=dict(variant=variant,optimization=optimization,product_snapshot=product.input_set_id,mapping=mapping,generated_sources=generated_bindings,
                   include_configuration=dict(revision=BASE,path="MDK-ARM/h7_mac.uvprojx",sha256=hashlib.sha256(include_project).hexdigest()),
@@ -274,18 +291,17 @@ def build_component(runner,prepared,component,*,dependencies=(),deadline_ms=3000
         for ref in record["count_evidence_refs"]:refs.append(dict(artifact_ref=ref.get("artifact_ref",ref.get("path")),sha256=ref["sha256"],bytes=ref["bytes"],kind="PROCESS_LOG"))
     if process:
         for ref in (process["stdout_artifact"],process["stderr_artifact"]):refs.append(dict(artifact_ref=ref["path"],sha256=ref["sha256"],bytes=ref["bytes"],kind="PROCESS_LOG"))
-    source_paths={"fifo":["Tests/MjpegSdramFifo/fifo_test.c"],"dcmi":["Tests/DcmiReplaceTarget/dcmi_test.c","Tests/DcmiReplaceTarget/run_tests.py"],"sdram":["Tests/SdramRange/layout_probe.c","Tests/SdramRange/run_tests.py"]}[component]
-    logical_sources=[]
+    source_paths=ASSERTION_PATHS[component];logical_sources=[];published_sources={}
     for path in source_paths:
-        bound=tools._bind(product/path,"assertion_source");alias="tests/original/"+path.removeprefix("Tests/");logical_sources.append(alias)
-        refs.append(dict(artifact_ref=bound["artifact_ref"],sha256=bound["sha256"],bytes=bound["bytes"],kind="ASSERTION_SOURCE",logical_path=alias))
-    if component=="sdram":
-        bound=tools._bind(fixture,"assertion_source");alias="tests/migrated/sdram_assertions.py";logical_sources.append(alias)
+        migrated=path=="Tests/QspiMainlineR1/fixtures/sdram_assertions.py"
+        bound=tools._bind(fixture if migrated else product/path,"assertion_source");published_sources[path]=bound
+        alias="tests/migrated/sdram_assertions.py" if migrated else "tests/original/"+path.removeprefix("Tests/");logical_sources.append(alias)
         refs.append(dict(artifact_ref=bound["artifact_ref"],sha256=bound["sha256"],bytes=bound["bytes"],kind="ASSERTION_SOURCE",logical_path=alias))
     source_binding=dict(test_source=logical_sources[0],assertion_sources=logical_sources,expected_terminal_marker="ORIGINAL_HISTORY_CASE_COMPLETED")
     cases=prepared["mapping"][component]["cases"];index={r["case_id"]:r for r in observations["cases"]} if observations else {}
     if observations and (len(index)!=len(cases) or len(observations["cases"])!=len(cases) or set(index)!={r["case_id"] for r in cases}):raise IntegrityError("original history IDs missing/duplicated")
     rows=[]
+    from ..case_specs import publish_case
     for case in cases:
         value=index.get(case["case_id"]);status=value["status"] if value else "NOT_RUN" if process is None else "ERROR"
         if value and not runtime_valid:status="INVALID"
@@ -293,11 +309,10 @@ def build_component(runner,prepared,component,*,dependencies=(),deadline_ms=3000
         native_id=str(case.get("original_test_id",case["case_id"]))
         core=CaseResult(cell_id=cell_id,case_id=native_id,lifecycle="NOT_RUN" if status=="NOT_RUN" else "INCOMPLETE" if status=="TIMEOUT" else "COMPLETED" if value else "UNKNOWN",status=status,cause_stage=stage or ("INSTRUCTION_BUDGET" if status=="TIMEOUT" else "ASSERTIONS"),assertion_count=value.get("assertion_count") if value else None,assertion_count_kind=value.get("assertion_count_kind","NOT_RECORDED") if value else "NOT_RECORDED",first_failure=None if status=="PASS" else dict(error=value.get("error") if value else None,failure=value.get("failure") if value else None,blocking_stage=stage,execution_termination=value.get("execution_termination") if value else None),exit_observation=dict(process_exit_code=process["exit_code"] if process else None),terminal_marker_seen=status=="PASS",raw_artifact_refs=tuple(refs),compile_record_ids=tuple(r["record_id"] for r in compiled),link_record_ids=(linked["record_id"],) if linked else (),process_ids=(process["process_id"],) if process else ())
         validate_record("result",core.to_dict())
-        record=dict(**core.to_dict(),record_type="CaseResult",record_id=structural_digest("tir.history-case",dict(attempt_id=attempt["attempt_id"],case_id=native_id)),suite_id="HISTORY-"+component.upper(),profile="original",optimization=prepared["optimization"],variant=prepared["variant"],attempt_id=attempt["attempt_id"],input_set_id=prepared["input_set_id"],native_case_id=case["case_id"],display_name=case["display_name"],source_revision=BASE,source_binding=source_binding,terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,observations=value,blocked_by=blocked_by,runtime_id=runtime["runtime_id"],runtime_validation="VALID" if runtime_valid else "INVALID",hardware="NOT_RUN")
+        record=dict(**core.to_dict(),record_type="CaseResult",record_id=structural_digest("tir.history-case",dict(attempt_id=attempt["attempt_id"],case_id=native_id)),suite_id="HISTORY-"+component.upper(),profile="original",optimization=prepared["optimization"],variant=prepared["variant"],attempt_id=attempt["attempt_id"],input_set_id=prepared["input_set_id"],native_case_id=case["case_id"],display_name=case["display_name"],source_revision=BASE,source_binding=source_binding,case_spec=publish_case(case["case_spec"],published_sources,runner.root),terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,observations=value,blocked_by=blocked_by,runtime_id=runtime["runtime_id"],runtime_validation="VALID" if runtime_valid else "INVALID",hardware="NOT_RUN")
         path=store.put(record);record["raw_artifact_refs"]=[*record["raw_artifact_refs"],dict(artifact_ref=path,sha256=raw_sha256(runner.root/path),kind="CASE_RESULT")];record["evidence_root"]=str(runner.root);rows.append(record)
     from .comparison import bind_inputs
-    assertions=[(product/path,"tests/original/"+path.removeprefix("Tests/")) for path in source_paths]
-    if component=="sdram":assertions.append((fixture,"tests/migrated/sdram_assertions.py"))
+    assertions=[(fixture if path=="Tests/QspiMainlineR1/fixtures/sdram_assertions.py" else product/path,logical_sources[i]) for i,path in enumerate(source_paths)]
     proof_config=dict(component=component,optimization=prepared["optimization"],unit_configurations=[config_identity(d["flags"]) for d in definitions],
                       original_cases=cases,include_configuration=prepared["configuration"]["include_configuration"],entry=spec.get("entry"),scatter_sha256=None if no_link else scatter_sha)
     proof=bind_inputs(tools,folder,rows,assertions=assertions,runner_sources=prepared["configuration"]["runner_sources"],source_root=Path(__file__).resolve().parents[2],configuration=proof_config,

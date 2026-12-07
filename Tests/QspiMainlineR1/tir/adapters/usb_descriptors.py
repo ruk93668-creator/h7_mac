@@ -35,6 +35,8 @@ CONFIG_SOURCE='#include "video_config.h"\n#include "usb_uvc_desc.h"\nint P0Test_
 DESCRIPTOR_SCATTER='LR_TEST 0x08000000 0x100000 {\n ER_TEST 0x08000000 { .ANY (+RO) }\n RW_TEST 0x20000000 0x40000 { .ANY (+RW +ZI) }\n}\n'
 DESCRIPTOR_INCLUDES=['CM7/Media/JPEG','CM7/Service/IPC','CM7/Service/Storage','CM7/Service/USB','CM7/Platform/IPC','CM7/Platform/RTOS','CM7/Platform/Storage','CM7/Platform/Sync','CM7/Platform/Time','CM7/Platform/USB','CM7/Application','Common/Framework/Inc','Common/IPC/Inc','Common/Inc','Common/Media/Inc','Common/Runtime/Inc','Drivers/CMSIS/Include','Drivers/CMSIS/Device/ST/STM32H7xx/Include','Middlewares/ST/STM32_USB_Device_Library/Core/Inc']
 CORE_INCLUDES=['CM7/Core/Inc','CM7/BSP/Camera','CM7/BSP/SDMMC','CM7/BSP/SDRAM','CM7/BSP/USB','CM7/Platform/IPC','CM7/Platform/RTOS','CM7/Platform/Storage','CM7/Platform/Sync','CM7/Platform/Time','CM7/Platform/USB','CM7/Media/JPEG','CM7/Service/IPC','CM7/Service/Storage','CM7/Service/USB','CM7/Framework','Common/Framework/Inc','Common/IPC/Inc','Common/Inc','Common/Media/Inc','Common/Runtime/Inc','Drivers/STM32H7xx_HAL_Driver/Inc','Drivers/CMSIS/Include','Drivers/CMSIS/Device/ST/STM32H7xx/Include','Middlewares/ST/STM32_USB_Device_Library/Core/Inc']
+CORE_ASSERTIONS=[CORE_SOURCE,"Tests/UsbCoreDecoupling/core_test.c","Tests/UsbCoreDecoupling/legacy_test.c","Tests/UsbCoreDecoupling/endpoint_lifecycle_test.c"]
+MIGRATED_ASSERTIONS="Tests/QspiMainlineR1/fixtures/usb_assertions.py"
 
 
 def _git(repo,*args):
@@ -153,6 +155,17 @@ def prepare(repo: Path | str,workspace: Path | str,variant: str,profile: str,opt
              link_order=list(range(len(core_sources))),link_flags=["--keep=*(.framework_init)","--no_scanlib"],cases=mapping["core_cases"]),
     }
     fixture=Path(__file__).resolve().parents[2]/"fixtures/usb_assertions.py"
+    from ..case_specs import freeze_case
+    for component,spec in components.items():
+        paths=[PARENT,MIGRATED_ASSERTIONS] if component=="descriptor" else CORE_ASSERTIONS
+        declarations=[]
+        for path in paths:
+            source=fixture if path==MIGRATED_ASSERTIONS else originals/"run_tests.py" if path==PARENT else product.root/path
+            sha=raw_sha256(source)
+            declarations.append(dict(source_path=path,revision="content-sha256:"+sha if path==MIGRATED_ASSERTIONS else TEST_REVISION,sha256=sha))
+        source=(originals/"run_tests.py").read_bytes() if component=="descriptor" else (product.root/CORE_SOURCE).read_bytes()
+        for case in spec["cases"]:
+            case["case_spec"]=freeze_case(suite_id="USB-"+component.upper(),case_id=str(case["case_id"]),display_name=case.get("display_name",str(case["case_id"])),test_revision=TEST_REVISION,test_path=PARENT if component=="descriptor" else CORE_SOURCE,source=source,assertion_sources=declarations,profile=profile,anchor=case["case_id"] if component=="descriptor" else "UvcString_TestRun",locator="python-method" if component=="descriptor" else "c-entry",capabilities=("ARMCC5","UNICORN_SYNTHETIC_MMIO","PYTHON_UNITTEST") if component=="descriptor" else ("ARMCC5","UNICORN_SYNTHETIC_MMIO"),terminal_marker="ORIGINAL_USB_CASE_COMPLETED")
     config_identity=dict(variant=variant,profile=profile,optimization=optimization,product_snapshot=product.input_set_id,
           test_mapping=mapping,generated_config_sha256=raw_sha256(config),runner_sources=_runner_bindings(),
           assertion_fixture_sha256=raw_sha256(fixture),core_sources=core_sources,descriptor_includes=descriptor_includes,
@@ -284,17 +297,19 @@ def build_component(runner,prepared: dict,component: str,*,dependencies=(),deadl
     if process:
         for ref in (process["stdout_artifact"],process["stderr_artifact"]):raw_refs.append(dict(artifact_ref=ref["path"],sha256=ref["sha256"],bytes=ref["bytes"],kind="PROCESS_LOG"))
     original_root=Path(prepared["original_source_root"])
-    source_paths=[(original_root/"run_tests.py","tests/original/UsbUvcDescriptors/run_tests.py"),(fixture,"tests/migrated/usb_assertions.py")] if component=="descriptor" else [(original_root/"string_control_test.c","tests/original/UsbUvcDescriptors/string_control_test.c")]
-    if component=="core":
-        source_paths += [(product_root/path,"tests/original/"+path.removeprefix("Tests/")) for path in ("Tests/UsbCoreDecoupling/core_test.c","Tests/UsbCoreDecoupling/legacy_test.c","Tests/UsbCoreDecoupling/endpoint_lifecycle_test.c")]
-    for path,logical in source_paths:
+    source_paths=[(original_root/"run_tests.py","tests/original/UsbUvcDescriptors/run_tests.py"),(fixture,"tests/migrated/usb_assertions.py")] if component=="descriptor" else [(product_root/path,"tests/original/"+path.removeprefix("Tests/")) for path in CORE_ASSERTIONS]
+    declared_paths=[PARENT,MIGRATED_ASSERTIONS] if component=="descriptor" else CORE_ASSERTIONS
+    published_sources={}
+    for source_path,(path,logical) in zip(declared_paths,source_paths):
         bound=tools._bind(path,"assertion_source")
+        published_sources[source_path]=bound
         raw_refs.append(dict(artifact_ref=bound["artifact_ref"],sha256=bound["sha256"],bytes=bound["bytes"],kind="ASSERTION_SOURCE",logical_path=logical))
     source_binding=dict(test_source=source_paths[0][1],assertion_sources=[p[1] for p in source_paths],expected_terminal_marker="ORIGINAL_USB_CASE_COMPLETED")
     observed={r["case_id"]:r for r in observations["cases"]} if observations else {}
     expected_ids=[r["case_id"] for r in spec["cases"]]
     if observations and (set(observed)!=set(expected_ids) or len(observations["cases"])!=len(expected_ids)):
         raise IntegrityError("USB native case IDs missing/duplicated")
+    from ..case_specs import publish_case
     for case in spec["cases"]:
         value=observed.get(case["case_id"])
         status=value["status"] if value else "NOT_RUN" if process is None else "ERROR"
@@ -314,7 +329,7 @@ def build_component(runner,prepared: dict,component: str,*,dependencies=(),deadl
         result=dict(**core.to_dict(),record_type="CaseResult",record_id=structural_digest("tir.usb-case",dict(attempt_id=attempt["attempt_id"],case_id=case["case_id"])),
              suite_id="USB-"+component.upper(),profile=prepared["profile"],optimization=prepared["optimization"],
              attempt_id=attempt["attempt_id"],input_set_id=prepared["input_set_id"],native_case_id=case["case_id"],source_revision=TEST_REVISION,
-             source_path=case["source_path"],original_case_mapping=case,original_observation=value,observations=value,source_binding=source_binding,blocked_by=blocked_by,runtime_id=runtime["runtime_id"],runtime_validation="VALID" if runtime_valid else "INVALID",
+             source_path=case["source_path"],original_case_mapping={k:v for k,v in case.items() if k!="case_spec"},original_observation=value,observations=value,source_binding=source_binding,case_spec=publish_case(case["case_spec"],published_sources,runner.root),blocked_by=blocked_by,runtime_id=runtime["runtime_id"],runtime_validation="VALID" if runtime_valid else "INVALID",
              terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,hardware="NOT_RUN")
         path=store.put(result)
         result["raw_artifact_refs"]=[*result["raw_artifact_refs"],dict(artifact_ref=path,sha256=raw_sha256(runner.root/path),kind="CASE_RESULT")]
