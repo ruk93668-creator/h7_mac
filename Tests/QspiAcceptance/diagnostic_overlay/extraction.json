@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "source_revision": "745e73cbcf93aeb4e68d0bd4180228e9a5a05006",
+  "scope": "EXACT_ORIGINAL_TEST_ONLY_FRAGMENTS; no production hooks",
+  "fragments": [
+    {
+      "file": "quad_id_command.inc",
+      "source_path": "CM7/BSP/QSPI/bsp_qspi.c",
+      "source_sha256": "d2ec681612af8edf1038fdeefd23369372cd18c1699bc6ffb0bc3c5d5f68fa76",
+      "source_byte_offset": 25472,
+      "bytes": 332,
+      "sha256": "089834d4d4bfd6fc7f1b3bc0804bb20e2cdc8930d2ffbb4bcc0ebafbc63491a4"
+    },
+    {
+      "file": "sfdp_function.inc",
+      "source_path": "CM7/BSP/QSPI/bsp_qspi.c",
+      "source_sha256": "d2ec681612af8edf1038fdeefd23369372cd18c1699bc6ffb0bc3c5d5f68fa76",
+      "source_byte_offset": 33569,
+      "bytes": 969,
+      "sha256": "1951f6fb8ed83417877f2567976313116bd43a1e00bfa8e3a6395b349c264305"
+    },
+    {
+      "file": "quad_id_function.inc",
+      "source_path": "CM7/BSP/QSPI/bsp_qspi.c",
+      "source_sha256": "d2ec681612af8edf1038fdeefd23369372cd18c1699bc6ffb0bc3c5d5f68fa76",
+      "source_byte_offset": 34539,
+      "bytes": 1311,
+      "sha256": "77f222714b77d2f710def9016b630c62f12aec7871fc10c5537c809c51bca84a"
+    }
+  ]
+}

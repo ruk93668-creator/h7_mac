@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QflashMainlineMerge\\worktree\\Tests\\QspiAcceptance",
+    "-p",
+    "test_verify_coexist.py",
+    "-v"
+  ],
+  "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QflashMainlineMerge\\worktree",
+  "evidence_type": "SOFTWARE_VALIDATOR_TEST_ONLY_NO_BOARD_OPERATIONS",
+  "executed_test_methods": 31,
+  "exit_code": 0,
+  "expected_test_methods": 31,
+  "inputs": {
+    "Tests/QspiAcceptance/evidence/P6_20261207/layout.json": "f8d3027e3dbdf715a044c6cac444c96bc6b17c563f52a77878e612be0777a650",
+    "Tests/QspiAcceptance/evidence/P6_20261207/report.hex": "7c59b6e7928aca3d09826bd516cf091c74a080a30e0284f565e76bf42edaba20",
+    "Tests/QspiAcceptance/test_verify_coexist.py": "1a1d57b4c7b94d1ca0b9f735c8c5ca4aea381a1ab1e2d4ac5bef76491cb9b997",
+    "Tests/QspiAcceptance/verify_coexist.py": "766b9cba238bd43f84ff9d969b7ac150a2b5844c3a77794853b9cb41350d01a4"
+  },
+  "inputs_unchanged": true,
+  "python_sha256": "4fb049eeddd221e5470cd33177299dd13f85eba25beef7aced7a0890ad85181f",
+  "started_utc": "2026-12-07T12:25:24.285044+00:00",
+  "status": "PASS",
+  "stderr_sha256": "5378fa8f35316c23ba05efb350f42e193c9adcca053362e8fc219e650c821f8f",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

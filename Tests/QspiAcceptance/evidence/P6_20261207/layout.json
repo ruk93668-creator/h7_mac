@@ -1,0 +1,1044 @@
+{
+  "address": 536951960,
+  "axf_sha256": "906f00fce24505bfd6b20ee753a8886b4aab241cc42588c69992e62449260f7f",
+  "byte_order": "little",
+  "elf_class": 32,
+  "fields": [
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 0,
+      "path": "version",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 4,
+      "path": "size",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 8,
+      "path": "phase",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 12,
+      "path": "complete",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 16,
+      "path": "consumed",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 20,
+      "path": "result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 24,
+      "path": "init_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 28,
+      "path": "id_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 32,
+      "path": "status_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 36,
+      "path": "fast_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 40,
+      "path": "quad_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 44,
+      "path": "diagnostics_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 48,
+      "path": "fault_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 52,
+      "path": "started_ms",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 56,
+      "path": "elapsed_ms",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 60,
+      "path": "id",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 64,
+      "path": "fast_completed",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 68,
+      "path": "quad_completed",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 72,
+      "path": "differences",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 76,
+      "path": "stack_words",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 80,
+      "path": "primask",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 84,
+      "path": "basepri",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 88,
+      "path": "tick_before",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 92,
+      "path": "tick_after",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 96,
+      "path": "status.sr1",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 100,
+      "path": "status.sr2",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 104,
+      "path": "status.sr3",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 108,
+      "path": "status.busy",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 112,
+      "path": "status.wel",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 116,
+      "path": "status.qe",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 120,
+      "path": "status.sus",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 124,
+      "path": "diagnostics.stage",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 128,
+      "path": "diagnostics.ready",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 132,
+      "path": "diagnostics.fault",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 136,
+      "path": "diagnostics.attempts",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 140,
+      "path": "diagnostics.msp_called",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 144,
+      "path": "diagnostics.prepare_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 148,
+      "path": "diagnostics.msp_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 152,
+      "path": "diagnostics.result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 156,
+      "path": "diagnostics.cleanup_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 160,
+      "path": "diagnostics.hal_status",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 164,
+      "path": "diagnostics.hal_error",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 168,
+      "path": "diagnostics.hal_state",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 172,
+      "path": "diagnostics.kernel_clock_hz",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 176,
+      "path": "diagnostics.serial_clock_hz",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 180,
+      "path": "diagnostics.prescaler",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 184,
+      "path": "diagnostics.init_timeout_ms",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 188,
+      "path": "diagnostics.elapsed_ms",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 192,
+      "path": "diagnostics.cleanup_elapsed_ms",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 196,
+      "path": "diagnostics.cr",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 200,
+      "path": "diagnostics.dcr",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 204,
+      "path": "diagnostics.sr",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 208,
+      "path": "diagnostics.jedec_id",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 212,
+      "path": "diagnostics.received_bytes",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 216,
+      "path": "diagnostics.read_mode",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 220,
+      "path": "diagnostics.read_address",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 224,
+      "path": "diagnostics.read_requested",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 228,
+      "path": "diagnostics.read_completed",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 232,
+      "path": "diagnostics.read_stage",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 236,
+      "path": "diagnostics.read_opcode",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 240,
+      "path": "diagnostics.read_elapsed_ms",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 244,
+      "path": "diagnostics.read_hal_status",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 248,
+      "path": "diagnostics.read_hal_error",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 252,
+      "path": "diagnostics.read_hal_state",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 256,
+      "path": "diagnostics.read_cr",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 260,
+      "path": "diagnostics.read_dcr",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 264,
+      "path": "diagnostics.read_sr",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 268,
+      "path": "diagnostics.status_valid_mask",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 272,
+      "path": "diagnostics.read_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 276,
+      "path": "diagnostics.read_cleanup_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 280,
+      "path": "diagnostics.read_cleanup_elapsed_ms",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 284,
+      "path": "diagnostics.status.sr1",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 288,
+      "path": "diagnostics.status.sr2",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 292,
+      "path": "diagnostics.status.sr3",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 296,
+      "path": "diagnostics.status.busy",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 300,
+      "path": "diagnostics.status.wel",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 304,
+      "path": "diagnostics.status.qe",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 308,
+      "path": "diagnostics.status.sus",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "BspQspiFaultOrigin_t",
+      "dwarf_die_offset": 128933,
+      "enumerators": {
+        "BSP_QSPI_FAULT_CLEANUP": 10,
+        "BSP_QSPI_FAULT_FLASH_PENDING": 8,
+        "BSP_QSPI_FAULT_HAL_INIT": 2,
+        "BSP_QSPI_FAULT_INIT_IDENTIFY": 3,
+        "BSP_QSPI_FAULT_MUTATION_COMMAND": 7,
+        "BSP_QSPI_FAULT_NONE": 0,
+        "BSP_QSPI_FAULT_PREPARE": 1,
+        "BSP_QSPI_FAULT_READ": 4,
+        "BSP_QSPI_FAULT_WREN": 6,
+        "BSP_QSPI_FAULT_WRITE_PREFLIGHT": 5,
+        "BSP_QSPI_FAULT_WRITE_VERIFY": 9
+      },
+      "kind": "ENUM",
+      "offset": 312,
+      "path": "fault.fault_origin",
+      "signed": false,
+      "size": 1
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 316,
+      "path": "fault.fault_stage",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 320,
+      "path": "fault.fault_latched",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 324,
+      "path": "fault.primary_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 328,
+      "path": "fault.cleanup_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 332,
+      "path": "fault.last_cleanup_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "BspQspiCleanupStage_t",
+      "dwarf_die_offset": 129278,
+      "enumerators": {
+        "BSP_QSPI_CLEANUP_ABORT": 2,
+        "BSP_QSPI_CLEANUP_CHECK": 1,
+        "BSP_QSPI_CLEANUP_COMPLETE": 7,
+        "BSP_QSPI_CLEANUP_DEINIT": 3,
+        "BSP_QSPI_CLEANUP_GATE": 6,
+        "BSP_QSPI_CLEANUP_MUX": 5,
+        "BSP_QSPI_CLEANUP_NONE": 0,
+        "BSP_QSPI_CLEANUP_PINS": 4
+      },
+      "kind": "ENUM",
+      "offset": 336,
+      "path": "fault.cleanup_stage",
+      "signed": false,
+      "size": 1
+    },
+    {
+      "declared_type": "BspQspiCleanupStage_t",
+      "dwarf_die_offset": 129278,
+      "enumerators": {
+        "BSP_QSPI_CLEANUP_ABORT": 2,
+        "BSP_QSPI_CLEANUP_CHECK": 1,
+        "BSP_QSPI_CLEANUP_COMPLETE": 7,
+        "BSP_QSPI_CLEANUP_DEINIT": 3,
+        "BSP_QSPI_CLEANUP_GATE": 6,
+        "BSP_QSPI_CLEANUP_MUX": 5,
+        "BSP_QSPI_CLEANUP_NONE": 0,
+        "BSP_QSPI_CLEANUP_PINS": 4
+      },
+      "kind": "ENUM",
+      "offset": 337,
+      "path": "fault.last_cleanup_stage",
+      "signed": false,
+      "size": 1
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 340,
+      "path": "fault.cleanup_attempted",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 344,
+      "path": "fault.cleanup_hal_status",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 348,
+      "path": "fault.last_cleanup_hal_status",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 352,
+      "path": "fault.fault_address",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 356,
+      "path": "fault.fault_opcode",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 360,
+      "path": "fault.hal_status",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 364,
+      "path": "fault.hal_error",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 368,
+      "path": "fault.hal_state",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 372,
+      "path": "fault.flash_completion_unknown",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 376,
+      "path": "fault.wren_possible",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 380,
+      "path": "fault.mutation_possible",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 384,
+      "path": "fault.recovery_attempts",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "SysResult_t",
+      "dwarf_die_offset": 35497,
+      "kind": "INTEGER",
+      "offset": 388,
+      "path": "fault.recovery_result",
+      "signed": true,
+      "size": 4
+    },
+    {
+      "declared_type": "BspQspiRecoveryStage_t",
+      "dwarf_die_offset": 129520,
+      "enumerators": {
+        "BSP_QSPI_RECOVERY_BLOCKED": 1,
+        "BSP_QSPI_RECOVERY_CLEANUP": 3,
+        "BSP_QSPI_RECOVERY_INIT": 4,
+        "BSP_QSPI_RECOVERY_NONE": 0,
+        "BSP_QSPI_RECOVERY_READY": 6,
+        "BSP_QSPI_RECOVERY_STATUS": 5,
+        "BSP_QSPI_RECOVERY_TICK": 2
+      },
+      "kind": "ENUM",
+      "offset": 392,
+      "path": "fault.recovery_stage",
+      "signed": false,
+      "size": 1
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 396,
+      "path": "fault.recovery_elapsed_ms",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 400,
+      "path": "fault.controller_idle_verified",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 404,
+      "path": "fault.flash_idle_verified",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 408,
+      "path": "fault.confirmed_write_address",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 412,
+      "path": "fault.confirmed_write_bytes",
+      "signed": false,
+      "size": 4
+    },
+    {
+      "declared_type": "uint32_t",
+      "dwarf_die_offset": 35552,
+      "kind": "INTEGER",
+      "offset": 416,
+      "path": "fault.confirmed_write_opcode",
+      "signed": false,
+      "size": 4
+    }
+  ],
+  "format": "QSPI_COEXIST_V1_DWARF_LAYOUT",
+  "report_version": 1,
+  "schema_version": 1,
+  "size": 420,
+  "source_path": "Tests/QspiFlashQ1/Integration/coexistence.c",
+  "source_revision": "745e73cbcf93aeb4e68d0bd4180228e9a5a05006",
+  "source_sha256": "e791c443821905eead529a9627fd759fd15f7cd93457cd14ebfc0c2da6bee1f1",
+  "structures": [
+    {
+      "declared_type": "DW_TAG_structure_type",
+      "offset": 0,
+      "path": "",
+      "size": 420
+    },
+    {
+      "declared_type": "BspQspiStatus_t",
+      "offset": 96,
+      "path": "status",
+      "size": 28
+    },
+    {
+      "declared_type": "BspQspiDiagnostics_t",
+      "offset": 124,
+      "path": "diagnostics",
+      "size": 188
+    },
+    {
+      "declared_type": "BspQspiStatus_t",
+      "offset": 284,
+      "path": "diagnostics.status",
+      "size": 28
+    },
+    {
+      "declared_type": "BspQspiFaultDiagnostics_t",
+      "offset": 312,
+      "path": "fault",
+      "size": 108
+    }
+  ],
+  "symbol": "g_qspi_coexist_report"
+}

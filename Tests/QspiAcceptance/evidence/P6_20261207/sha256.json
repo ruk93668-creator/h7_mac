@@ -1,0 +1,116 @@
+{
+  "algorithm": "SHA256_RAW_FILE_BYTES",
+  "files": [
+    {
+      "bytes": 7543,
+      "path": "Docs/QSPI/P6_FieldVerification.md",
+      "sha256": "574641799e42fe1b72842fcf4cc23be8e19e650e6099a2ce09007c6eaaa56770"
+    },
+    {
+      "bytes": 643,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/firmware_binding.json",
+      "sha256": "e20dd4c539e60db5afc17c0c9ac4ee8be987542a6e551f4411dad876c290f7d9"
+    },
+    {
+      "bytes": 24133,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/layout.json",
+      "sha256": "f8d3027e3dbdf715a044c6cac444c96bc6b17c563f52a77878e612be0777a650"
+    },
+    {
+      "bytes": 78,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/layout.sha256",
+      "sha256": "68cef956f0a094d4086a39c780161c1b050331e71f386a5a55c12b51ea300037"
+    },
+    {
+      "bytes": 1182,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/layout_generation.json",
+      "sha256": "0b014b7a4bee83a0b80c2e5a42cbfc44fc5d6825d3b1780c31f40dfe1b70cd6b"
+    },
+    {
+      "bytes": 1221,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/report.hex",
+      "sha256": "7c59b6e7928aca3d09826bd516cf091c74a080a30e0284f565e76bf42edaba20"
+    },
+    {
+      "bytes": 713,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/report_provenance.json",
+      "sha256": "fdc8b88a803afddb0d7da5d8431008328ad433d713932a389589492fa2b464c5"
+    },
+    {
+      "bytes": 97,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/validator_initial_invalid.json",
+      "sha256": "01353ac2d72812cf4c75e0104db06c7c781baee7ed1c183dd065172bac0c628b"
+    },
+    {
+      "bytes": 1169,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/validator_software_tests/before.json",
+      "sha256": "8737a778feb52d2b9a9132f3c79b30dd18564d891376be4cefe76306aeb7f3e4"
+    },
+    {
+      "bytes": 1446,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/validator_software_tests/result.json",
+      "sha256": "eefd183f659b1a5011cb5160758134a039ea4f00a4bc839eeebbf2b494976ff0"
+    },
+    {
+      "bytes": 3641,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/validator_software_tests/stderr.txt",
+      "sha256": "5378fa8f35316c23ba05efb350f42e193c9adcca053362e8fc219e650c821f8f"
+    },
+    {
+      "bytes": 0,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/validator_software_tests/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1169,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/validator_software_tests_v2/before.json",
+      "sha256": "37af67edc1f01459eb156f0fcc9f0df4f7802eb67203a64777c42870c92bb514"
+    },
+    {
+      "bytes": 1446,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/validator_software_tests_v2/result.json",
+      "sha256": "f2833650639c386ba3e2fae7732ec0d6a24799326d05e2c027b5d6155793102b"
+    },
+    {
+      "bytes": 3786,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/validator_software_tests_v2/stderr.txt",
+      "sha256": "490430d00074c343254d41c77fcdcf6bbdafaf1c81e709f3df60a15d1b4ce3d8"
+    },
+    {
+      "bytes": 0,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/validator_software_tests_v2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4152,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/verified.json",
+      "sha256": "20eed4fabbd0ec9d10424fec527e9629c092ab521b49a2089b2f23b1d97b0e52"
+    },
+    {
+      "bytes": 4152,
+      "path": "Tests/QspiAcceptance/evidence/P6_20261207/verified_recheck.json",
+      "sha256": "20eed4fabbd0ec9d10424fec527e9629c092ab521b49a2089b2f23b1d97b0e52"
+    },
+    {
+      "bytes": 6842,
+      "path": "Tests/QspiAcceptance/generate_layout.py",
+      "sha256": "15cd88dd67396423810bae17ff6d3a0efde547a7967ab83c05e958bffb7b0c88"
+    },
+    {
+      "bytes": 9655,
+      "path": "Tests/QspiAcceptance/test_verify_coexist.py",
+      "sha256": "7eaf4b8e736b95fea90d456e4da071fa4d2e5cf0ed97fd6b16e6b064212ea61e"
+    },
+    {
+      "bytes": 12945,
+      "path": "Tests/QspiAcceptance/verify_coexist.py",
+      "sha256": "5164d638c63a1b8c02d65b3ce15036235e613361001f7da09ae8992573865dbd"
+    }
+  ],
+  "generated_utc": "2026-12-07T12:32:11.032577+00:00",
+  "schema_version": 1,
+  "scope": "P6 board RAM report plus layout, offline validator and synthetic software-test logs; no tools or firmware payload",
+  "software_tests": "32/32 PASS; SOFTWARE_ONLY_NOT_BOARD_FAULT_INJECTION",
+  "source_report_sha256": "7c59b6e7928aca3d09826bd516cf091c74a080a30e0284f565e76bf42edaba20",
+  "status": "FIELD_READONLY_SMOKE_PASS"
+}

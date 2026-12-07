@@ -1,0 +1,36 @@
+test_01_original_420_byte_report (test_verify_coexist.CoexistVerifierTests.test_01_original_420_byte_report) ... ok
+test_02_zero_fault_idle_flags_are_not_failed_cleanup (test_verify_coexist.CoexistVerifierTests.test_02_zero_fault_idle_flags_are_not_failed_cleanup) ... ok
+test_03_actual_dwarf_short_enums (test_verify_coexist.CoexistVerifierTests.test_03_actual_dwarf_short_enums) ... ok
+test_04_tick_wrap_is_unsigned (test_verify_coexist.CoexistVerifierTests.test_04_tick_wrap_is_unsigned) ... ok
+test_05_checksum_corruption (test_verify_coexist.CoexistVerifierTests.test_05_checksum_corruption) ... ok
+test_06_missing_entire_data_record (test_verify_coexist.CoexistVerifierTests.test_06_missing_entire_data_record) ... ok
+test_07_single_byte_hole (test_verify_coexist.CoexistVerifierTests.test_07_single_byte_hole) ... ok
+test_08_same_byte_overlap (test_verify_coexist.CoexistVerifierTests.test_08_same_byte_overlap) ... ok
+test_09_conflicting_overlap (test_verify_coexist.CoexistVerifierTests.test_09_conflicting_overlap) ... ok
+test_10_missing_eof (test_verify_coexist.CoexistVerifierTests.test_10_missing_eof) ... ok
+test_11_record_after_eof (test_verify_coexist.CoexistVerifierTests.test_11_record_after_eof) ... ok
+test_12_extra_data_outside_range (test_verify_coexist.CoexistVerifierTests.test_12_extra_data_outside_range) ... ok
+test_13_unknown_record_type (test_verify_coexist.CoexistVerifierTests.test_13_unknown_record_type) ... ok
+test_14_non_ascii_and_record_length (test_verify_coexist.CoexistVerifierTests.test_14_non_ascii_and_record_length) ... ok
+test_15_wrong_report_size (test_verify_coexist.CoexistVerifierTests.test_15_wrong_report_size) ... ok
+test_16_wrong_version (test_verify_coexist.CoexistVerifierTests.test_16_wrong_version) ... ok
+test_17_failed_or_incomplete_phase (test_verify_coexist.CoexistVerifierTests.test_17_failed_or_incomplete_phase) ... ok
+test_18_each_top_result_preserved (test_verify_coexist.CoexistVerifierTests.test_18_each_top_result_preserved) ... ok
+test_19_fault_and_write_history (test_verify_coexist.CoexistVerifierTests.test_19_fault_and_write_history) ... ok
+test_20_unknown_fault_enum (test_verify_coexist.CoexistVerifierTests.test_20_unknown_fault_enum) ... ok
+test_21_hal_and_cleanup_errors (test_verify_coexist.CoexistVerifierTests.test_21_hal_and_cleanup_errors) ... ok
+test_22_ready_and_attempts (test_verify_coexist.CoexistVerifierTests.test_22_ready_and_attempts) ... ok
+test_23_clock_cannot_be_downgraded_to_pass (test_verify_coexist.CoexistVerifierTests.test_23_clock_cannot_be_downgraded_to_pass) ... ok
+test_24_clock_register_configuration (test_verify_coexist.CoexistVerifierTests.test_24_clock_register_configuration) ... ok
+test_25_partial_reads (test_verify_coexist.CoexistVerifierTests.test_25_partial_reads) ... ok
+test_26_difference_and_read_protocol (test_verify_coexist.CoexistVerifierTests.test_26_difference_and_read_protocol) ... ok
+test_27_status_flags_and_raw_bytes (test_verify_coexist.CoexistVerifierTests.test_27_status_flags_and_raw_bytes) ... ok
+test_28_context_and_stack (test_verify_coexist.CoexistVerifierTests.test_28_context_and_stack) ... ok
+test_29_time_observation_consistency (test_verify_coexist.CoexistVerifierTests.test_29_time_observation_consistency) ... ok
+test_30_layout_tampering_is_not_accepted (test_verify_coexist.CoexistVerifierTests.test_30_layout_tampering_is_not_accepted) ... ok
+test_31_source_hex_never_changed (test_verify_coexist.CoexistVerifierTests.test_31_source_hex_never_changed) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.019s
+
+OK

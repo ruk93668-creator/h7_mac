@@ -1,0 +1,273 @@
+{
+  "all_function_bodies_equal_after_decl_chain_desugaring": true,
+  "files": [
+    {
+      "bytes": 65705,
+      "path": "CM7/BSP/QSPI/bsp_qspi.c",
+      "sha256": "9e0146047510769d4f49b6f0196c4c590d9524d121329f15de133aff55b6b8f3"
+    },
+    {
+      "bytes": 14776,
+      "path": "CM7/BSP/QSPI/bsp_qspi.h",
+      "sha256": "1173bd234981e5d991b63d6bfab4395e6ab4a54e644d34433e38ab38518e14af"
+    },
+    {
+      "bytes": 304,
+      "path": "CM7/BSP/QSPI/bsp_qspi_hal_config.h",
+      "sha256": "ec27b9fc149066c3d766a60c2f155eb478dd4657e9c2b584a09ac6e14fab617b"
+    }
+  ],
+  "functions": [
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ContextValid",
+      "tokens": 95
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_Take",
+      "tokens": 37
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_Give",
+      "tokens": 22
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_RecordFault",
+      "tokens": 154
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_RecordCleanup",
+      "tokens": 54
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_SavePins",
+      "tokens": 45
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_PinValid",
+      "tokens": 98
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_HardwareValid",
+      "tokens": 85
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_PrepareHardware",
+      "tokens": 248
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "HAL_QSPI_MspInit",
+      "tokens": 40
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ConfigValid",
+      "tokens": 93
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_Result",
+      "tokens": 45
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_RestorePins",
+      "tokens": 80
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_PinsRestored",
+      "tokens": 197
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ControllerStopped",
+      "tokens": 43
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_Cleanup",
+      "tokens": 361
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_Snapshot",
+      "tokens": 52
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ReadId",
+      "tokens": 347
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_InitLocked",
+      "tokens": 569
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_Init",
+      "tokens": 70
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_RecoveryTickLive",
+      "tokens": 34
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_Recover",
+      "tokens": 260
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_DeInit",
+      "tokens": 124
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_GetId",
+      "tokens": 69
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_GetDiagnostics",
+      "tokens": 43
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_GetFaultDiagnostics",
+      "tokens": 51
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ReadRemaining",
+      "tokens": 33
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ReadHardwareValid",
+      "tokens": 27
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ReadTransfer",
+      "tokens": 341
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ReadBegin",
+      "tokens": 101
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ReadFinish",
+      "tokens": 167
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ReadStatusLocked",
+      "tokens": 199
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_ReadStatus",
+      "tokens": 113
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_Read",
+      "tokens": 417
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteOpen",
+      "tokens": 365
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteFinish",
+      "tokens": 333
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteRead",
+      "tokens": 61
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteStatus",
+      "tokens": 148
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteProtected",
+      "tokens": 33
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteIdle",
+      "tokens": 81
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteCheckData",
+      "tokens": 165
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteCommand",
+      "tokens": 231
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteEnable",
+      "tokens": 152
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_WriteWait",
+      "tokens": 120
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ProgramPage",
+      "tokens": 197
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_ProgramWithPolicy",
+      "tokens": 230
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_Program",
+      "tokens": 19
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "Qspi_EraseWithPolicy",
+      "tokens": 226
+    },
+    {
+      "canonical_body_tokens_equal": true,
+      "function": "BSP_QSPI_EraseSector",
+      "tokens": 19
+    }
+  ],
+  "production_macro_values_equal": true,
+  "public_api_declarations_equal": true,
+  "public_struct_field_types_order_equal": true,
+  "removed_test_fragments": 3,
+  "scope": "SOURCE_REVIEW_ONLY; rebuild and machine-code comparison pending",
+  "source_revision": "745e73cbcf93aeb4e68d0bd4180228e9a5a05006"
+}
