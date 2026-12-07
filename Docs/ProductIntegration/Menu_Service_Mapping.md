@@ -19,4 +19,6 @@ CM7 业务流程以 `CM7/ApplicationV3/Tasks/service_tasks.c` 的 Control 和 Su
 
 Camera Status 和 USB 在原信息页按确认键进入启停确认。返回键取消。确认前后由本核检查状态副本，已过期或已变化的状态不能产生旧请求。Camera Format 显示当前固件登记的模式。USB 通过旋钮切换连接及枚举视图和传输计数及故障视图。现有页面布局与异步刷新不变。
 
-Control 仅在原任务中执行命令入口。Camera、USB 及 Storage 生命周期仍由现有 Supervisor 调度，Storage 只读挂载与录像持有互斥的同一个实例。第一批页面证据只覆盖 Camera 和 USB 软件模块，实板与其余页面联动仍待验证。
+Control 仅在原任务中执行命令入口。Camera、USB、Storage 和 Ethernet 生命周期仍由现有 Supervisor 调度。Storage 只读挂载与录像持有互斥的同一个实例。Storage Info 用旋钮选择卷状态、录像状态、开始录像、停止录像或刷新。开始录像弹窗可调文件号，确认后才申请新建，成功需要匹配实际文件身份。
+
+Network 的 Status 页显示 PHY、实际 IPv4、UDP 提交速率和故障。首次显式开启采用板级静态 HTTP 模式，UDP 需要经现有配置请求提供有效的目标地址和端口。System Tasks 接收登记任务的真实栈水位，Runtime 另显示配置存储结果。OLED 偏好在本核稳定后才提交给 CM7 RAM 模型。产品 Flash 槽未获准，当前不具备重启恢复 OLED 偏好。

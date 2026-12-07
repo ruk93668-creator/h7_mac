@@ -2012,6 +2012,26 @@
                 </CommonProperty>
               </FileOption>
             </File>
+            <File>
+              <FileName>network_product.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Services/Network/network_product.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>network_product.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/ApplicationV3/Services/Network/network_product.h</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -7209,6 +7229,11 @@
               <FilePath>../CM7/ApplicationV3/Services/Network/network_service.c</FilePath>
             </File>
             <File>
+              <FileName>network_frames.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Services/Network/network_frames.c</FilePath>
+            </File>
+            <File>
               <FileName>network_product.c</FileName>
               <FileType>1</FileType>
               <FilePath>../CM7/ApplicationV3/Services/Network/network_product.c</FilePath>
@@ -7217,11 +7242,6 @@
               <FileName>network_product.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/ApplicationV3/Services/Network/network_product.h</FilePath>
-            </File>
-            <File>
-              <FileName>network_frames.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../CM7/ApplicationV3/Services/Network/network_frames.c</FilePath>
             </File>
           </Files>
         </Group>
