@@ -1,5 +1,6 @@
 """P3 独立历史/USB 编排；不调用旧 Runner，不把原有失败改判通过。"""
 from pathlib import Path
+import uuid
 
 from .audit import audit
 from .compare import compare_cases
@@ -18,7 +19,8 @@ def _run(repo,output,*,kind,components,profiles,optimizations,dependencies,varia
     admission=audit(repo)
     if admission["status"]!="PASS":raise IntegrityError("frozen product/history admission failed")
     plan=dict(scope="P3_"+kind.upper()+"_SOFTWARE_ONLY",components=list(components),profiles=list(profiles),optimizations=list(optimizations),variants=list(variants),product_revisions=adapter.VARIANTS,hardware="NOT_RUN")
-    runner=Runner.create(output,plan_digest=structural_digest("tir.p3-plan",plan));rows=[];comparisons=[];final=None
+    # 短且不可覆盖的命名空间给 ARMCC 留足 Windows 路径长度。
+    runner=Runner.create(output,plan_digest=structural_digest("tir.p3-plan",plan),run_id="p3"+kind[0]+"-"+uuid.uuid4().hex[:16]);rows=[];comparisons=[];final=None
     try:
         write_new(runner.root/"inputs/plan.json",plan);write_new(runner.root/"inputs/admission.json",admission)
         runtime=prepare_runtime(runner.root,dependencies)

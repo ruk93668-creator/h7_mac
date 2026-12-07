@@ -273,7 +273,8 @@ def build_component(runner,prepared: dict,component: str,*,dependencies=(),deadl
     verify_snapshot(InputSnapshot(Path(snap["root"]),snap["revision"],snap["input_set_id"],tuple(snap["files"])))
     if raw_sha256(Path(prepared["generated_config_path"]))!=prepared["configuration"]["generated_config_sha256"]:raise IntegrityError("generated config input changed")
     closure=runner.attempts.finish(attempt["attempt_id"])
-    rows=[];store=RecordStore(runner.root);raw_refs=[]
+    rows=[];store=RecordStore(runner.root);raw_refs=[dict(**runtime["manifest"],kind="RUNTIME_INPUT_MANIFEST")]
+    runtime_valid=not observations or all(observations.get(k,{}).get("status")=="PASS" and observations[k].get("runtime_id")==runtime["runtime_id"] for k in ("runtime_before","runtime_after"))
     if observations:
         path=folder/"observations.json"
         raw_refs.append(dict(artifact_ref=path.relative_to(runner.root).as_posix(),sha256=raw_sha256(path),bytes=path.stat().st_size,kind="OBSERVATIONS"))
@@ -297,6 +298,7 @@ def build_component(runner,prepared: dict,component: str,*,dependencies=(),deadl
     for case in spec["cases"]:
         value=observed.get(case["case_id"])
         status=value["status"] if value else "NOT_RUN" if process is None else "ERROR"
+        if value and not runtime_valid:status="INVALID"
         if value:
             expected_exit=0 if observations["status"]=="PASS" else 1
             if process["exit_code"]!=expected_exit or process["termination_reason"]!="EXITED" or not process["tree_reaped"]:status="INVALID"
@@ -312,7 +314,7 @@ def build_component(runner,prepared: dict,component: str,*,dependencies=(),deadl
         result=dict(**core.to_dict(),record_type="CaseResult",record_id=structural_digest("tir.usb-case",dict(attempt_id=attempt["attempt_id"],case_id=case["case_id"])),
              suite_id="USB-"+component.upper(),profile=prepared["profile"],optimization=prepared["optimization"],
              attempt_id=attempt["attempt_id"],input_set_id=prepared["input_set_id"],native_case_id=case["case_id"],source_revision=TEST_REVISION,
-             source_path=case["source_path"],original_case_mapping=case,original_observation=value,observations=value,source_binding=source_binding,blocked_by=blocked_by,
+             source_path=case["source_path"],original_case_mapping=case,original_observation=value,observations=value,source_binding=source_binding,blocked_by=blocked_by,runtime_id=runtime["runtime_id"],runtime_validation="VALID" if runtime_valid else "INVALID",
              terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,hardware="NOT_RUN")
         path=store.put(result)
         result["raw_artifact_refs"]=[*result["raw_artifact_refs"],dict(artifact_ref=path,sha256=raw_sha256(runner.root/path),kind="CASE_RESULT")]
@@ -324,7 +326,7 @@ def build_component(runner,prepared: dict,component: str,*,dependencies=(),deadl
     verify_runtime(runtime)
     return dict(component=component,variant=prepared["variant"],profile=prepared["profile"],optimization=prepared["optimization"],attempt_id=attempt["attempt_id"],
              cases=len(rows),passed=sum(r["status"]=="PASS" for r in rows),failures=sum(r["status"]=="FAIL" for r in rows),not_run=sum(r["status"]=="NOT_RUN" for r in rows),
-             build_attempt_state=closure["state"],results=rows,comparison_binding=proof,diagnostic_object_only=diagnostic_only,missing_inputs=missing,
+             build_attempt_state=closure["state"],results=rows,comparison_binding=proof,runtime_id=runtime["runtime_id"],runtime_binding=runtime,diagnostic_object_only=diagnostic_only,missing_inputs=missing,
              status="PASS" if all(r["status"]=="PASS" for r in rows) and closure["state"]=="SUCCEEDED" else "NEEDS_FIX",hardware="NOT_RUN")
 
 

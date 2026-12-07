@@ -228,7 +228,7 @@ def run_pc(repo,output,kind,dependencies=(),*,h2_evidence_root=None,mock_optimiz
         input_id=structural_digest("tir.pc-input",dict(sources=prepared["original_source_bindings"],class_ast=prepared["original_class_ast_sha256"],runner_sources=code,
                       exports=[dict(name=Path(r["path"]).name,sha256=r["sha256"],bytes=r["bytes"]) for r in prepared["synthetic_exports"]],runtime_id=runtime["runtime_id"]))
         cell_id=f"pc-{kind}/synthetic/host/NOT_APPLICABLE";ref=f"inputs/pc-{kind}-build-spec.json"
-        digest=freeze_build_spec(runner.root,ref,dict(expected_units=[],expected_links=[],no_link_reason="Host Python unittest only; no compiler or product image",input=prepared))
+        digest=freeze_build_spec(runner.root,ref,dict(expected_units=[],expected_links=[],no_link_reason="Host Python unittest only; no compiler or product image",input=prepared,runtime=runtime))
         attempt=runner.attempts.allocate(cell_id,input_id,digest,[],[],build_spec_ref=ref,expected_units=[],expected_links={},expected_link_specs=[])
         folder=runner.root/"attempts"/attempt["attempt_id"];result_path=folder/"pc_observations.json";process=None;observations=None
         if prepared["ready_for_pc_execution"]:
@@ -246,7 +246,8 @@ def run_pc(repo,output,kind,dependencies=(),*,h2_evidence_root=None,mock_optimiz
             runner.attempts.finish(attempt["attempt_id"])
         else:runner.attempts.transition(attempt["attempt_id"],"BLOCKED","new H2 synthetic exports not supplied")
         verify_runtime(runtime)
-        refs=[]
+        refs=[dict(**runtime["manifest"],kind="RUNTIME_INPUT_MANIFEST")]
+        runtime_valid=not observations or all(observations.get(k,{}).get("status")=="PASS" and observations[k].get("runtime_id")==runtime["runtime_id"] for k in ("runtime_before","runtime_after"))
         if observations:refs.append(dict(artifact_ref=result_path.relative_to(runner.root).as_posix(),sha256=raw_sha256(result_path),bytes=result_path.stat().st_size,kind="OBSERVATIONS"))
         if process:
             for r in (process["stdout_artifact"],process["stderr_artifact"]):refs.append(dict(artifact_ref=r["path"],sha256=r["sha256"],bytes=r["bytes"],kind="PROCESS_LOG"))
@@ -261,16 +262,17 @@ def run_pc(repo,output,kind,dependencies=(),*,h2_evidence_root=None,mock_optimiz
         store=RecordStore(runner.root);rows=[]
         for case in prepared["case_ids"]:
             value=index.get(case);status=value["status"] if value else "NOT_RUN" if process is None else "ERROR"
+            if value and not runtime_valid:status="INVALID"
             if value and (process["termination_reason"]!="EXITED" or process["exit_code"]!=(0 if observations["status"]=="PASS" else 1)):status="INVALID"
             core=CaseResult(cell_id=cell_id,case_id=case,lifecycle="NOT_RUN" if status=="NOT_RUN" else "COMPLETED" if value else "UNKNOWN",status=status,cause_stage="PC_UNITTEST",
                     assertion_count=None,assertion_count_kind="NOT_RECORDED",first_failure=None if status=="PASS" else dict(reason=value.get("reason",value.get("error")) if value else "No new synthetic input/evidence"),
                     exit_observation=dict(process_exit_code=process["exit_code"] if process else None),terminal_marker_seen=status=="PASS",raw_artifact_refs=tuple(refs),process_ids=(process["process_id"],) if process else ())
             validate_record("result",core.to_dict())
             record=dict(**core.to_dict(),record_type="CaseResult",record_id=structural_digest("tir.pc-case",dict(attempt_id=attempt["attempt_id"],case_id=case)),suite_id="PC-"+kind.upper(),profile="synthetic",optimization="NOT_APPLICABLE",
-                      attempt_id=attempt["attempt_id"],input_set_id=input_id,source_binding=source_binding,terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,observations=value,hardware="NOT_RUN")
+                      attempt_id=attempt["attempt_id"],input_set_id=input_id,source_binding=source_binding,terminal_marker=source_binding["expected_terminal_marker"] if status=="PASS" else None,observations=value,runtime_id=runtime["runtime_id"],runtime_validation="VALID" if runtime_valid else "INVALID",hardware="NOT_RUN")
             path=store.put(record);record["raw_artifact_refs"]=[*record["raw_artifact_refs"],dict(artifact_ref=path,sha256=raw_sha256(runner.root/path),kind="CASE_RESULT")];record["evidence_root"]=str(runner.root);rows.append(record)
         final=dict(status="PASS" if all(r["status"]=="PASS" for r in rows) else "NOT_VERIFIED" if all(r["status"] in {"PASS","NOT_RUN"} for r in rows) else "NEEDS_FIX",scope="P2_PC_ONLY_NOT_FULL_P2",kind=kind,
-                   cases=len(rows),passed=sum(r["status"]=="PASS" for r in rows),not_run=sum(r["status"]=="NOT_RUN" for r in rows),results=rows,hardware="NOT_RUN")
+                   cases=len(rows),passed=sum(r["status"]=="PASS" for r in rows),not_run=sum(r["status"]=="NOT_RUN" for r in rows),results=rows,runtime_id=runtime["runtime_id"],runtime_binding=runtime,hardware="NOT_RUN")
         write_new(runner.root/"results/pc.json",final)
     finally:runner.close()
     seal(runner.root)
