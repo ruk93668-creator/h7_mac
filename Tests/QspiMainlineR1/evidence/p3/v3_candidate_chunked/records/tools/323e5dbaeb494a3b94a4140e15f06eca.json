@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "record_id": "323e5dbaeb494a3b94a4140e15f06eca",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "v3/media_lease/candidate/O2",
+  "input_set_id": "736e54d5e35e6ae2a3eba6313901a65b45817b5048a3c1e02d3f02f06dabdd94",
+  "attempt_id": "156d5ddc1a2841e4b5fd1cb4cf25d91ec99191998419bd1f486ab462d7e3a0c4",
+  "process_id": "360757f4a78944448115c6ae930c31b6",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/01e3c290d819b5a88c7ce91d3976f019dc58214b148b7e3239a332017527f782/camera_mjpeg_fifo.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\CM7\\Media\\Camera\\camera_mjpeg_fifo.c",
+      "artifact_ref": "inputs/blobs/01e3c290d819b5a88c7ce91d3976f019dc58214b148b7e3239a332017527f782",
+      "role": "dependency",
+      "sha256": "01e3c290d819b5a88c7ce91d3976f019dc58214b148b7e3239a332017527f782",
+      "bytes": 30435
+    },
+    {
+      "logical_path": "product/0829ab649ffc33dd63fe4413e21b0b19aa9d4d46c1c4e7f241f6081ff86f2380/camera_mjpeg_fifo.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\CM7\\Media\\Camera\\camera_mjpeg_fifo.h",
+      "artifact_ref": "inputs/blobs/0829ab649ffc33dd63fe4413e21b0b19aa9d4d46c1c4e7f241f6081ff86f2380",
+      "role": "dependency",
+      "sha256": "0829ab649ffc33dd63fe4413e21b0b19aa9d4d46c1c4e7f241f6081ff86f2380",
+      "bytes": 2605
+    },
+    {
+      "logical_path": "product/4afaae14b8a2137cbe29dabc8f7220885bad11ad4349c6ad73ac70768e16cf05/camera_config.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\Common\\Media\\Inc\\camera_config.h",
+      "artifact_ref": "inputs/blobs/4afaae14b8a2137cbe29dabc8f7220885bad11ad4349c6ad73ac70768e16cf05",
+      "role": "dependency",
+      "sha256": "4afaae14b8a2137cbe29dabc8f7220885bad11ad4349c6ad73ac70768e16cf05",
+      "bytes": 3063
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa/stdbool.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdbool.h",
+      "artifact_ref": "inputs/blobs/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "role": "dependency",
+      "sha256": "a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "bytes": 668
+    },
+    {
+      "logical_path": "product/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee/stddef.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stddef.h",
+      "artifact_ref": "inputs/blobs/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "role": "dependency",
+      "sha256": "f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "bytes": 3642
+    },
+    {
+      "logical_path": "product/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b/sys_result.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\Common\\Inc\\sys_result.h",
+      "artifact_ref": "inputs/blobs/c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "role": "dependency",
+      "sha256": "c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b",
+      "bytes": 1139
+    },
+    {
+      "logical_path": "product/05eb154915112e179a2f6d61af77caa68c845685032e4fa1478aaa79117493ec/bsp_dcmi.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\CM7\\BSP\\Camera\\bsp_dcmi.h",
+      "artifact_ref": "inputs/blobs/05eb154915112e179a2f6d61af77caa68c845685032e4fa1478aaa79117493ec",
+      "role": "dependency",
+      "sha256": "05eb154915112e179a2f6d61af77caa68c845685032e4fa1478aaa79117493ec",
+      "bytes": 3533
+    },
+    {
+      "logical_path": "product/c2117e0de29b38165b551345df4e41027a7a1ea8cb489f3fe831d0ea7f68a7c5/bsp_sdram.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\CM7\\BSP\\SDRAM\\bsp_sdram.h",
+      "artifact_ref": "inputs/blobs/c2117e0de29b38165b551345df4e41027a7a1ea8cb489f3fe831d0ea7f68a7c5",
+      "role": "dependency",
+      "sha256": "c2117e0de29b38165b551345df4e41027a7a1ea8cb489f3fe831d0ea7f68a7c5",
+      "bytes": 879
+    },
+    {
+      "logical_path": "product/9e16b01e3c137f33d3464b946a94b6829a63ef70b93470f83f386dad6da5ffa7/stm32h7xx.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\Tests\\MjpegSdramFifo\\stubs\\stm32h7xx.h",
+      "artifact_ref": "inputs/blobs/9e16b01e3c137f33d3464b946a94b6829a63ef70b93470f83f386dad6da5ffa7",
+      "role": "dependency",
+      "sha256": "9e16b01e3c137f33d3464b946a94b6829a63ef70b93470f83f386dad6da5ffa7",
+      "bytes": 368
+    },
+    {
+      "logical_path": "product/8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782/string.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\string.h",
+      "artifact_ref": "inputs/blobs/8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782",
+      "role": "dependency",
+      "sha256": "8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782",
+      "bytes": 25116
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/7889bd04dd6498111c727098620443691497b2d9b0bb4a07552f22a4e2e736c4/unit_001.o.d",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\attempts\\156d5ddc1a2841e4b5fd1cb4cf25d91ec99191998419bd1f486ab462d7e3a0c4\\unit_001.o.d",
+    "artifact_ref": "inputs/blobs/7889bd04dd6498111c727098620443691497b2d9b0bb4a07552f22a4e2e736c4",
+    "role": "dependency_list",
+    "sha256": "7889bd04dd6498111c727098620443691497b2d9b0bb4a07552f22a4e2e736c4",
+    "bytes": 3520
+  }
+}

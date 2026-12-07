@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "record_id": "17384299657a4beab71b866f72dc4f1c",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "v3/history_startup/main/O2",
+  "input_set_id": "78e8563c9ef870b30117a5831da33bc64f91395aaaacb55ca7d336f3089417ff",
+  "attempt_id": "11ffb56a64ec511d19c7d700b4cc4dd1434a7d417474ec2db8c67f85e25e0c9f",
+  "process_id": "91df9235e9f2447ba179dcc70360016b",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/d058eaa269eab3ebe8e9236eeb66a2ff489e3859a6d852f40e6cdd71d35b4656/network_fixture.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\inputs\\usb_trace-O0\\historical_work\\Tests\\ApplicationV3\\network_fixture.c",
+      "artifact_ref": "inputs/blobs/d058eaa269eab3ebe8e9236eeb66a2ff489e3859a6d852f40e6cdd71d35b4656",
+      "role": "dependency",
+      "sha256": "d058eaa269eab3ebe8e9236eeb66a2ff489e3859a6d852f40e6cdd71d35b4656",
+      "bytes": 16557
+    },
+    {
+      "logical_path": "product/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8/bsp_usb_hal_config.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\inputs\\usb_trace-O0\\historical_work\\CM7\\BSP\\USB\\bsp_usb_hal_config.h",
+      "artifact_ref": "inputs/blobs/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "role": "dependency",
+      "sha256": "bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "bytes": 198
+    },
+    {
+      "logical_path": "product/c241e64806f9d12910b749619f6878687dc01a0143296ca230d5398a029c2dfe/eth_mac.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\inputs\\usb_trace-O0\\historical_work\\CM7\\Platform\\Network\\Driver\\eth_mac.h",
+      "artifact_ref": "inputs/blobs/c241e64806f9d12910b749619f6878687dc01a0143296ca230d5398a029c2dfe",
+      "role": "dependency",
+      "sha256": "c241e64806f9d12910b749619f6878687dc01a0143296ca230d5398a029c2dfe",
+      "bytes": 4598
+    },
+    {
+      "logical_path": "product/41218548e77444b3f99251955e563025fb05fddabfa528078755b636e9167502/eth_types.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\inputs\\usb_trace-O0\\historical_work\\CM7\\Platform\\Network\\Driver\\eth_types.h",
+      "artifact_ref": "inputs/blobs/41218548e77444b3f99251955e563025fb05fddabfa528078755b636e9167502",
+      "role": "dependency",
+      "sha256": "41218548e77444b3f99251955e563025fb05fddabfa528078755b636e9167502",
+      "bytes": 1346
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee/stddef.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stddef.h",
+      "artifact_ref": "inputs/blobs/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "role": "dependency",
+      "sha256": "f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "bytes": 3642
+    },
+    {
+      "logical_path": "product/d96b1cae6c854bb70dba5e585b98b691ab9b14367f68304c4e0cd3a0803346fc/platform_time.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\inputs\\usb_trace-O0\\historical_work\\CM7\\Platform\\Time\\platform_time.h",
+      "artifact_ref": "inputs/blobs/d96b1cae6c854bb70dba5e585b98b691ab9b14367f68304c4e0cd3a0803346fc",
+      "role": "dependency",
+      "sha256": "d96b1cae6c854bb70dba5e585b98b691ab9b14367f68304c4e0cd3a0803346fc",
+      "bytes": 222
+    },
+    {
+      "logical_path": "product/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa/stdbool.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdbool.h",
+      "artifact_ref": "inputs/blobs/a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "role": "dependency",
+      "sha256": "a498c22ecbe5bae44678de0263d42eb8194374ac5e02cf32db9cbe38d84eb4aa",
+      "bytes": 668
+    },
+    {
+      "logical_path": "product/8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782/string.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\string.h",
+      "artifact_ref": "inputs/blobs/8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782",
+      "role": "dependency",
+      "sha256": "8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782",
+      "bytes": 25116
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/1e950bf698432c6871230a7340189e3b9a4ec6a71d3e54f921ff1318da6db5c4/unit_045.o.d",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\attempts\\11ffb56a64ec511d19c7d700b4cc4dd1434a7d417474ec2db8c67f85e25e0c9f\\unit_045.o.d",
+    "artifact_ref": "inputs/blobs/1e950bf698432c6871230a7340189e3b9a4ec6a71d3e54f921ff1318da6db5c4",
+    "role": "dependency_list",
+    "sha256": "1e950bf698432c6871230a7340189e3b9a4ec6a71d3e54f921ff1318da6db5c4",
+    "bytes": 2861
+  }
+}

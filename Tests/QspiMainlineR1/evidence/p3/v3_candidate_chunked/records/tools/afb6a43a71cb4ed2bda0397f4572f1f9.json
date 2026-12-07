@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "record_id": "afb6a43a71cb4ed2bda0397f4572f1f9",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "v3/storage_fs/candidate/O0",
+  "input_set_id": "5a4d4d391cd906ec17e016b782427cfa20483d513ed411884c849eba224efa8a",
+  "attempt_id": "c41e33c64303bbd58b64c0686791b0c7e62fa75a15fcd371d1692549e1c1ea8a",
+  "process_id": "711e2b4aa94944f8bb79bb00300f5c33",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/3c30280ffe2d0fb19a5241d9ed9f20a2c3911c2861652ebf6ad57f74fb369250/ff.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\Middlewares\\Third_Party\\FatFs\\ff.c",
+      "artifact_ref": "inputs/blobs/3c30280ffe2d0fb19a5241d9ed9f20a2c3911c2861652ebf6ad57f74fb369250",
+      "role": "dependency",
+      "sha256": "3c30280ffe2d0fb19a5241d9ed9f20a2c3911c2861652ebf6ad57f74fb369250",
+      "bytes": 259947
+    },
+    {
+      "logical_path": "product/8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782/string.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\string.h",
+      "artifact_ref": "inputs/blobs/8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782",
+      "role": "dependency",
+      "sha256": "8a76da481dc88807b1f7c07d7ea6374f4ab0974677be21759cb52f7a4c309782",
+      "bytes": 25116
+    },
+    {
+      "logical_path": "product/42920ae4d6080bfc2a72d92a9969b5e94eeaff070e5e71d90da9ab6d7d8e158e/ff.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\Middlewares\\Third_Party\\FatFs\\ff.h",
+      "artifact_ref": "inputs/blobs/42920ae4d6080bfc2a72d92a9969b5e94eeaff070e5e71d90da9ab6d7d8e158e",
+      "role": "dependency",
+      "sha256": "42920ae4d6080bfc2a72d92a9969b5e94eeaff070e5e71d90da9ab6d7d8e158e",
+      "bytes": 17365
+    },
+    {
+      "logical_path": "product/e58bb294c466a92bafe3bb42e4aa4fc3767c91e14dbbc55a49879f2147f5834f/ffconf.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\CM7\\Platform\\Storage\\ffconf.h",
+      "artifact_ref": "inputs/blobs/e58bb294c466a92bafe3bb42e4aa4fc3767c91e14dbbc55a49879f2147f5834f",
+      "role": "dependency",
+      "sha256": "e58bb294c466a92bafe3bb42e4aa4fc3767c91e14dbbc55a49879f2147f5834f",
+      "bytes": 1637
+    },
+    {
+      "logical_path": "product/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4/stdint.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stdint.h",
+      "artifact_ref": "inputs/blobs/cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "role": "dependency",
+      "sha256": "cc035d5a8c751d2cb0ad718b70f024baa060b285c03ced9cdc54489dd170a8f4",
+      "bytes": 9197
+    },
+    {
+      "logical_path": "product/1c2b29f53e061c55d43b2e412c3a61320b2621bac7561a05e275514baa44785a/diskio.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\inputs\\product-O0\\product\\Middlewares\\Third_Party\\FatFs\\diskio.h",
+      "artifact_ref": "inputs/blobs/1c2b29f53e061c55d43b2e412c3a61320b2621bac7561a05e275514baa44785a",
+      "role": "dependency",
+      "sha256": "1c2b29f53e061c55d43b2e412c3a61320b2621bac7561a05e275514baa44785a",
+      "bytes": 2733
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/85df07a0f8f9cef2fd8a18c576e1b2d84e198ad36eecb2a8da413855c28e20fb/unit_004.o.d",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-53154b018e544ad8\\attempts\\c41e33c64303bbd58b64c0686791b0c7e62fa75a15fcd371d1692549e1c1ea8a\\unit_004.o.d",
+    "artifact_ref": "inputs/blobs/85df07a0f8f9cef2fd8a18c576e1b2d84e198ad36eecb2a8da413855c28e20fb",
+    "role": "dependency_list",
+    "sha256": "85df07a0f8f9cef2fd8a18c576e1b2d84e198ad36eecb2a8da413855c28e20fb",
+    "bytes": 1955
+  }
+}

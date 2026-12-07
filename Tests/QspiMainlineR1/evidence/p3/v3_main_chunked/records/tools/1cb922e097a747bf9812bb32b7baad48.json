@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_id": "1cb922e097a747bf9812bb32b7baad48",
+  "kind": "DEPENDENCY_MANIFEST",
+  "cell_id": "v3/product/main/O0",
+  "input_set_id": "1c06fa380d592241d9b5bd3fb4942395a811f422fa637577b9f2c234114c3cc2",
+  "attempt_id": "6582553931d9b7fcf17eeb1003786452c9739e416f13883abc2786f95a2877cd",
+  "process_id": "e3b8743970784c689b1d7fd9f7426488",
+  "complete": true,
+  "coverage": "ACTUAL_TOOL_DEPENDENCIES",
+  "dependency_files": [
+    {
+      "logical_path": "product/40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4/eth_execution.c",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\inputs\\product-O0\\product\\CM7\\Platform\\Network\\LwIP\\eth_execution.c",
+      "artifact_ref": "inputs/blobs/40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4",
+      "role": "dependency",
+      "sha256": "40de6bbf0d44d5eb7f155799268e7549813f9ba78206e6ca6b192f7494d843f4",
+      "bytes": 1060
+    },
+    {
+      "logical_path": "product/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8/bsp_usb_hal_config.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\inputs\\product-O0\\product\\CM7\\BSP\\USB\\bsp_usb_hal_config.h",
+      "artifact_ref": "inputs/blobs/bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "role": "dependency",
+      "sha256": "bfdc6eae3dd342550b296ee86622cbe8f17191350d8a338371a2d144af4cbdf8",
+      "bytes": 198
+    },
+    {
+      "logical_path": "product/cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c/eth_execution.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\inputs\\product-O0\\product\\CM7\\Platform\\Network\\LwIP\\eth_execution.h",
+      "artifact_ref": "inputs/blobs/cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c",
+      "role": "dependency",
+      "sha256": "cf88ae36c322ece7e85a8d75f3d745096d60611472a54185ae5811b68540323c",
+      "bytes": 792
+    },
+    {
+      "logical_path": "product/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee/stddef.h",
+      "physical_path": "D:\\32\\ARM\\ARMCC\\include\\stddef.h",
+      "artifact_ref": "inputs/blobs/f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "role": "dependency",
+      "sha256": "f146186d2ef43bec1ab6a148dcf938e21d83e089f05c84c2e9c7111e74da11ee",
+      "bytes": 3642
+    },
+    {
+      "logical_path": "product/fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a/cc.h",
+      "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\inputs\\product-O0\\product\\CM7\\Platform\\Network\\LwIP\\arch\\cc.h",
+      "artifact_ref": "inputs/blobs/fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a",
+      "role": "dependency",
+      "sha256": "fd2ad32d10dfc7f333a92dc82e1953c846ee419d1ae6b4a54076db6eeff8805a",
+      "bytes": 631
+    }
+  ],
+  "raw_dependency_list": {
+    "logical_path": "artifacts/5d75818166bb27a9224ddf01f0def67414d9f040a291d70c4c34c8d09a75693b/unit_011.o.d",
+    "physical_path": "C:\\Users\\29062\\.codex\\visualizations\\2026\\11\\21\\01a1fcf5-07d2-7c73-a084-675937fec051\\TIR\\V\\v3-25c4b42f6003438d\\attempts\\6582553931d9b7fcf17eeb1003786452c9739e416f13883abc2786f95a2877cd\\unit_011.o.d",
+    "artifact_ref": "inputs/blobs/5d75818166bb27a9224ddf01f0def67414d9f040a291d70c4c34c8d09a75693b",
+    "role": "dependency_list",
+    "sha256": "5d75818166bb27a9224ddf01f0def67414d9f040a291d70c4c34c8d09a75693b",
+    "bytes": 1731
+  }
+}
