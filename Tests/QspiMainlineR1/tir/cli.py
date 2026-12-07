@@ -118,6 +118,13 @@ def main(argv=None) -> int:
         else:
             migration.add_argument('--profile', choices=['historical','current-layout'], action='append')
             migration.add_argument('--component', choices=['descriptor','core'], action='append')
+    reference = sub.add_parser('p4-reference')
+    reference.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+    reference.add_argument('--reference-root', type=Path, required=True)
+    reference.add_argument('--output', type=Path, required=True)
+    reference.add_argument('--group', choices=['bsp','v3'], required=True)
+    reference.add_argument('--optimization', choices=['O0','O2'], required=True)
+    reference.add_argument('--dependencies', type=Path, action='append', default=[])
     audit_parser = sub.add_parser('audit')
     audit_parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     audit_parser.add_argument('--output', type=Path, required=True)
@@ -186,6 +193,12 @@ def main(argv=None) -> int:
         print(json.dumps({'run':str(root), 'status':result['status'], 'scope':result.get('scope'),
                           'summary_artifact':str(root/'results'), 'hardware':'NOT_RUN'}, ensure_ascii=False))
         return int(result['status'] != 'PASS')
+    if args.command == 'p4-reference':
+        from .p4_reference import run_reference
+        root, result = run_reference(args.repo,args.reference_root,args.output,args.group,
+                                     args.optimization,args.dependencies)
+        print(json.dumps({'run':str(root), **{k:v for k,v in result.items() if k != 'actual_compile_commands'}}, ensure_ascii=False))
+        return int(result['status'] == 'BLOCKED')
     if args.command in {'p2-core', 'p2-hal', 'p2-diagnostics'}:
         from .p2_run import run_core
         kind = args.command.removeprefix('p2-')

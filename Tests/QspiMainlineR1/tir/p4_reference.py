@@ -1,0 +1,107 @@
+"""独立旧框架控制运行；只观察，不作为新测试的执行依赖。"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import subprocess
+import sys
+import uuid
+
+from .audit import FROZEN, audit
+from .evidence import freeze_build_spec, seal, write_new
+from .hashes import IntegrityError, raw_sha256, strict_loads, structural_digest
+from .runner import Runner
+
+
+def _git(root: Path, *arguments: str) -> bytes:
+    return subprocess.check_output(['git', '-c', 'safe.directory=' + str(root), *arguments], cwd=root)
+
+
+def run_reference(repo: Path, reference: Path, output: Path, group: str,
+                  optimization: str, dependencies: list[Path], *, timeout_ms: int = 1800000):
+    """冻结旧入口及实际嵌套进程，保留旧失败；不声明 P4 等价通过。"""
+    repo, reference = repo.resolve(), reference.resolve()
+    admission = audit(repo)
+    if admission['status'] != 'PASS' or group not in {'bsp', 'v3'} or optimization not in {'O0', 'O2'}:
+        raise IntegrityError('旧对照准入或模式无效')
+    if _git(reference, 'rev-parse', 'HEAD').decode().strip() != FROZEN:
+        raise IntegrityError('旧对照树不是冻结 P0 版本')
+    if _git(reference, 'status', '--porcelain', '--untracked-files=no'):
+        raise IntegrityError('旧对照树存在 tracked 修改，拒绝覆盖或执行')
+    # 旧入口本来包含派生行为；原文件逐字节保存，绝不在新框架内改写或导入。
+    originals = []
+    for prefix in ('Tests/QspiFlashQ1/Integration', 'Tests/UsbUvcDescriptors', 'Tests/ApplicationV3'):
+        for raw in _git(reference, 'ls-files', '-z', prefix).split(b'\0'):
+            if raw:
+                path = raw.decode('utf-8')
+                if Path(path).suffix.lower() in {'.py', '.c', '.h'}:
+                    file = reference / path
+                    originals.append({'source_path': path, 'sha256': raw_sha256(file), 'bytes': file.stat().st_size})
+    input_value = {'revision': FROZEN, 'group': group, 'optimization_requested': optimization,
+                   'originals': originals, 'hardware': 'NOT_RUN'}
+    input_id = structural_digest('tir.legacy-reference-input', input_value)
+    runner = Runner.create(output, plan_digest=input_id,
+                           run_id='ref-' + group + '-' + optimization + '-' + uuid.uuid4().hex)
+    result = None
+    try:
+        write_new(runner.root / 'inputs/admission.json', admission)
+        write_new(runner.root / 'inputs/originals.json', input_value)
+        helper = Path(__file__).with_name('adapters') / 'keil_capture.py'
+        helper_copy = runner.root / 'inputs/observer.py'
+        helper_copy.write_bytes(helper.read_bytes())
+        write_new(runner.root / 'inputs/observer.json', {'sha256':raw_sha256(helper_copy),
+            'source_path':str(helper), 'role':'TRANSPARENT_HOST_DEBUG_PROCESS_OBSERVER',
+            'prior_validation':'P1 real compiler/assembler/linker and UV4 nested capture',
+            'control_conditions':'argv, stdout/stderr and process exit values are forwarded unchanged'})
+        spec_ref = 'inputs/reference-spec.json'
+        digest = freeze_build_spec(runner.root, spec_ref, {'expected_units':[], 'expected_links':[],
+            'no_link_reason':'Independent legacy reference; child build records are external raw observations, not a new typed product build',
+            'input':input_value})
+        attempt = runner.attempts.allocate('legacy-reference/' + group + '/' + optimization,
+            input_id, digest, [], [], build_spec_ref=spec_ref, expected_units=[], expected_links={}, expected_link_specs=[])
+        # 输出树仅由原入口创建；每次新 run/new attempt，从不覆盖历史输出。
+        folder = runner.root / 'attempts' / attempt['attempt_id']
+        trace = folder / 'capture'
+        control = runner.root / 'legacy_output'
+        command = [sys.executable, str(reference/'Tests/QspiFlashQ1/Integration/regression.py'),
+                   str(control), '--group', group, '--optimization', optimization]
+        invoke = [sys.executable, str(helper_copy), '--cwd', str(reference), '--output', str(trace),
+                  '--timeout', str(max(1, timeout_ms // 1000)), '--', *command]
+        write_new(runner.root/'inputs/invocation.json', {'command':command,
+            'observer_command':invoke, 'reference_root':str(reference), 'input_set_id':input_id})
+        process = runner.processes.spawn(invoke, reference, attempt_id=attempt['attempt_id'],
+            role='INDEPENDENT_LEGACY_REFERENCE', timeout_ms=timeout_ms + 20000,
+            environment={'PYTHONPATH':os.pathsep.join(str(p.resolve()) for p in dependencies),
+                         'PYTHONIOENCODING':'utf-8', 'PYTHONDONTWRITEBYTECODE':'1',
+                         'GIT_CONFIG_COUNT':'1', 'GIT_CONFIG_KEY_0':'safe.directory',
+                         'GIT_CONFIG_VALUE_0':str(reference)})
+        observed = strict_loads((trace/'process_trace.json').read_bytes()) if (trace/'process_trace.json').is_file() else None
+        tools = [row for row in (observed or {}).get('processes', [])
+                 if Path(row.get('executable_path','')).name.lower() in {'armcc.exe','armasm.exe','armlink.exe','fromelf.exe'}]
+        actual_optimization = []
+        for row in tools:
+            if Path(row['executable_path']).name.lower() == 'armcc.exe':
+                actual_optimization.append({'pid':row['pid'], 'argv':row.get('effective_argv'),
+                    'optimization':[a for a in row.get('effective_argv',[]) if a in {'-O0','-O1','-O2','-O3'}],
+                    'executable_sha256':row.get('executable_sha256'), 'exit_code':row.get('exit_code')})
+        unchanged = not _git(reference, 'status', '--porcelain', '--untracked-files=no')
+        unchanged &= all(raw_sha256(reference/r['source_path']) == r['sha256'] for r in originals)
+        capture_ok = bool(observed and observed.get('capture_complete') and unchanged and tools)
+        final_attempt = runner.attempts.finish(attempt['attempt_id'])
+        result = {'status':'NOT_VERIFIED' if capture_ok else 'BLOCKED',
+            'scope':'INDEPENDENT_OLD_CONTROL_NOT_P4_EQUIVALENCE', 'group':group,
+            'optimization_requested':optimization, 'old_hal_optimization':'O2_FIXED_NOT_OUTER_LABEL',
+            'process_exit_code':process.get('exit_code'), 'capture_complete':capture_ok,
+            'original_sources_unchanged':bool(unchanged), 'tool_processes':len(tools),
+            'actual_compile_commands':actual_optimization, 'build_attempt_state':final_attempt['state'],
+            'trace_artifact':str((trace/'process_trace.json').relative_to(runner.root)),
+            'legacy_output':str(control.relative_to(runner.root)), 'hardware':'NOT_RUN'}
+        write_new(runner.root/'results/reference.json', result)
+    finally:
+        runner.close()
+    try:
+        seal(runner.root)
+    except Exception as exc:
+        result['status'] = 'BLOCKED'
+        write_new(runner.root/'results/seal-blocked.json', {'status':'BLOCKED','reason':f'{type(exc).__name__}: {exc}'})
+    return runner.root, result
