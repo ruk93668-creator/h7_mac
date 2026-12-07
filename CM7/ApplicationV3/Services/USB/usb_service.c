@@ -5,6 +5,7 @@
 #include "usb_device.h"
 #include "usb_uvc.h"
 #include "platform_time.h"
+#include "platform_sync.h"
 
 
 //仅由UsbTask写入的设备资源与命令上下文
@@ -38,6 +39,27 @@ typedef struct
 static UsbServiceContext_t s_usb;
 //只保存对外可提交的队列入口，私有上下文仍由服务任务写入
 static AppV3Queue_t s_endpoint;
+
+//由UsbTask收集并提交的本核产品快照，读取者不得访问私有生命周期上下文。
+static IpcProductUsbStatus_t s_product_status;
+//只有完整快照提交后才允许普通任务读取。
+static bool s_product_valid;
+//保留最近一次真实生命周期结果或运行期故障，入队不等同于成功。
+static SysResult_t s_product_result = SYS_ERR_INVALID_STATE;
+
+//仅由UsbTask采样底层事实并在短临界区提交完整副本。
+static void UsbService_PublishProductStatus(void);
+
+//撤回未公开的服务时同时关闭产品快照的读取资格。
+static void UsbService_InvalidateProductStatus(void);
+
+//保存真实命令结果，原邮箱仍负责受理和终结回执。
+static SysResult_t UsbService_CompleteHardware(const AppV3ServiceCommand_t *command,
+    SysResult_t result);
+
+//由UsbTask推进生命周期，返回下一次有界等待时间。
+static uint32_t UsbService_AdvanceOwned(void);
+
 
 //USB进展复查周期，单位毫秒
 #define USB_HW_POLL_MS 10U
@@ -515,7 +537,7 @@ static SysResult_t UsbService_HardwareCommand(const AppV3ServiceCommand_t *comma
     AppV3HardwareState_t state = s_usb.hardware.state;
 
     if (result != SYS_OK || command->operation == USB_SERVICE_HARDWARE_QUERY)
-        return AppV3Mailbox_CompleteHardware(&s_usb.mailbox, command, result, &s_usb.hardware);
+        return UsbService_CompleteHardware(command, result);
     if (command->operation == USB_SERVICE_START)
     {
         if (state != APP_V3_HW_READY)
@@ -526,15 +548,17 @@ static SysResult_t UsbService_HardwareCommand(const AppV3ServiceCommand_t *comma
     else if (state == APP_V3_HW_ACTIVE || state == APP_V3_HW_FAULT)
         s_usb.hardware.state = APP_V3_HW_QUIESCING;
     else
-        return AppV3Mailbox_CompleteHardware(&s_usb.mailbox, command,
-            state == APP_V3_HW_READY ? SYS_OK : SYS_ERR_INVALID_STATE, &s_usb.hardware);
+        return UsbService_CompleteHardware(command,
+            state == APP_V3_HW_READY ? SYS_OK : SYS_ERR_INVALID_STATE);
 
     if (result != SYS_OK)
-        return AppV3Mailbox_CompleteHardware(&s_usb.mailbox, command, result, &s_usb.hardware);
+        return UsbService_CompleteHardware(command, result);
     s_usb.rollback_fault = SYS_OK;
     //显式恢复允许重新推进取消，但未证明的源帧持有标志仍保留
     s_usb.cancel_requested = false;
     s_usb.request = (AppV3HardwareRequest_t){*command, Platform_TimeGetMs(), true};
+    s_product_result = SYS_ERR_BUSY;
+    UsbService_PublishProductStatus();
     return SYS_OK;
 }
 
@@ -545,6 +569,7 @@ static void UsbService_FinishHardware(SysResult_t result, AppV3HardwareState_t s
         s_usb.hardware.first_fault = result;
     s_usb.hardware.state = state;
     s_usb.request.pending = false;
+    s_product_result = result;
     (void)AppV3Mailbox_CompleteHardware(&s_usb.mailbox, &s_usb.request.command, result, &s_usb.hardware);
 }
 
@@ -599,7 +624,7 @@ static SysResult_t UsbService_ObserveDevice(bool *suspended)
 }
 
 //仅UsbTask推进枚举、按配置执行视频帧提交及有界STOP。
-uint32_t AppV3_UsbAdvance(void)
+static uint32_t UsbService_AdvanceOwned(void)
 {
     uint32_t now;
     SysResult_t result;
@@ -615,6 +640,7 @@ uint32_t AppV3_UsbAdvance(void)
         {
             if (s_usb.hardware.first_fault == SYS_OK)
                 s_usb.hardware.first_fault = result == SYS_OK || result == SYS_ERR_BUSY ? SYS_ERR_IO : result;
+            s_product_result = result == SYS_OK || result == SYS_ERR_BUSY ? SYS_ERR_IO : result;
             s_usb.hardware.state = APP_V3_HW_FAULT;
         }
     }
@@ -626,7 +652,10 @@ uint32_t AppV3_UsbAdvance(void)
         if (s_usb.hardware.first_fault == SYS_OK)
             s_usb.hardware.first_fault = result;
         if (s_usb.hardware.state == APP_V3_HW_ACTIVE)
+        {
+            s_product_result = result;
             s_usb.hardware.state = APP_V3_HW_FAULT;
+        }
     }
     //停止或异常只关闭申请，待发Return和消费确认在FAULT中继续排空。
     UsbFrame_Advance(s_usb.hardware.state != APP_V3_HW_ACTIVE);
@@ -637,6 +666,7 @@ uint32_t AppV3_UsbAdvance(void)
         {
             if (s_usb.hardware.first_fault == SYS_OK)
                 s_usb.hardware.first_fault = result;
+            s_product_result = result == SYS_OK || result == SYS_ERR_BUSY ? SYS_ERR_IO : result;
             s_usb.hardware.state = APP_V3_HW_FAULT;
         }
     }
@@ -720,6 +750,8 @@ SysResult_t AppV3_UsbInit(const AppV3Context_t *context)
     {
         s_usb.config = context->video;
         s_usb.hardware.state = APP_V3_HW_READY;
+        s_product_result = SYS_OK;
+        UsbService_PublishProductStatus();
     }
     return result;
 }
@@ -732,6 +764,7 @@ void AppV3_UsbDiscard(void)
     AppV3Mailbox_Discard(&s_usb.mailbox, &s_endpoint);
     s_usb.config = NULL;
     s_usb.hardware.state = APP_V3_HW_UNINITIALIZED;
+    UsbService_InvalidateProductStatus();
 }
 
 //公开API持有Record期间提交值类型消息，发送方不接触私有Context
@@ -746,4 +779,136 @@ SysResult_t UsbService_Request(uint32_t command_id, UsbServiceOperation_t operat
 void AppV3_UsbRun(void *argument)
 {
     AppV3_ServiceRun(argument, &s_usb.mailbox, AppV3_UsbAdvance);
+}
+
+//撤回读取资格时保留旧字节，但任何读取者都不能把旧内容当作当前状态。
+static void UsbService_InvalidateProductStatus(void)
+{
+    uint32_t saved = Platform_SyncGetPrimask();
+
+    Platform_SyncDisableIrq();
+    s_product_valid = false;
+    Platform_SyncMemoryBarrier();
+    Platform_SyncRestoreIrq(saved);
+}
+
+//原生命周期回执继续使用真实结果；产品读取不调用邮箱也不触发硬件动作。
+static SysResult_t UsbService_CompleteHardware(const AppV3ServiceCommand_t *command,
+    SysResult_t result)
+{
+    s_product_result = result;
+    UsbService_PublishProductStatus();
+    return AppV3Mailbox_CompleteHardware(&s_usb.mailbox, command, result, &s_usb.hardware);
+}
+
+//只在所属任务采样Class和链路，不能从Control读取接口跨任务查询UVC。
+static void UsbService_PublishProductStatus(void)
+{
+    IpcProductUsbStatus_t status = {0};
+    UsbDeviceLinkState_t link;
+    UsbUvcStreamStatus_t stream;
+    UsbUvcReaderProof_t proof;
+    SysResult_t stream_result;
+    uint32_t saved;
+    bool configured;
+    bool matched_reader;
+
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_USB))
+        return;
+    if (s_usb.config == NULL || s_usb.hardware.state == APP_V3_HW_UNINITIALIZED)
+    {
+        UsbService_InvalidateProductStatus();
+        return;
+    }
+
+    //started和configured来自同一次链路采样；没有VBUS依据就不发布CONNECTED。
+    configured = USB_Device_ReadLinkState(&link);
+    status.service.valid_flags = IPC_PRODUCT_READY | IPC_PRODUCT_ENABLED |
+        IPC_PRODUCT_SESSION_READY | IPC_PRODUCT_RECOVERING | IPC_PRODUCT_FAULT;
+    if (s_usb.hardware.state != APP_V3_HW_FAULT)
+        status.service.flags |= IPC_PRODUCT_READY;
+    if (link.started)
+        status.service.flags |= IPC_PRODUCT_ENABLED;
+    if (configured)
+        status.service.flags |= IPC_PRODUCT_SESSION_READY;
+    if (s_usb.hardware.state == APP_V3_HW_FAULT)
+        status.service.flags |= IPC_PRODUCT_FAULT;
+    if (s_usb.request.pending && s_usb.request.command.operation == USB_SERVICE_RECOVER)
+        status.service.flags |= IPC_PRODUCT_RECOVERING;
+    status.service.result = s_product_result;
+    status.service.first_fault = s_usb.hardware.first_fault;
+    if (link.last_result != SYS_OK && link.last_result != SYS_ERR_BUSY)
+        status.service.result = link.last_result;
+
+    stream_result = USB_UVC_GetStreamStatus(&stream);
+    if (stream_result == SYS_OK)
+    {
+        //计数只在当前Class快照有效时发布，不以旧硬件缓存补造当前帧数。
+        status.frames_valid = 1U;
+        status.completed_frames = stream.completed_frames;
+        if (stream.state == USB_UVC_RECOVERY)
+            status.service.flags |= IPC_PRODUCT_RECOVERING;
+
+        //can_submit仅证明协商及空闲准入；完成计数也不能单独证明此刻正在传输。
+        matched_reader = s_uvc_reader_id != 0U && stream.frame_owned &&
+            USB_UVC_ReadReaderProof(&proof) == SYS_OK && proof.accepted_id == s_uvc_reader_id &&
+            proof.retired_id != s_uvc_reader_id;
+        if (stream.result != SYS_OK && stream.result != SYS_ERR_BUSY)
+            status.service.result = stream.result;
+        if (!stream.frame_owned || matched_reader)
+        {
+            status.service.valid_flags |= IPC_PRODUCT_STREAMING;
+            if (s_usb.hardware.state == APP_V3_HW_ACTIVE && configured && matched_reader &&
+                (stream.result == SYS_OK || stream.result == SYS_ERR_BUSY) &&
+                (stream.state == USB_UVC_IN_FLIGHT || stream.state == USB_UVC_WAIT_CONFIRM ||
+                 (stream.state == USB_UVC_WAIT_SLOT && stream.frame_offset != 0U)))
+                status.service.flags |= IPC_PRODUCT_STREAMING;
+        }
+    }
+    else if (stream_result != SYS_ERR_INVALID_STATE &&
+        (status.service.flags & IPC_PRODUCT_RECOVERING) == 0U)
+    {
+        //无法采样Class时不能据此断言它不处于内部恢复阶段。
+        status.service.valid_flags &= ~IPC_PRODUCT_RECOVERING;
+    }
+
+    //只有短复制屏蔽中断；Class采样和任何生命周期操作均在临界区之外。
+    saved = Platform_SyncGetPrimask();
+    Platform_SyncDisableIrq();
+    s_product_status = status;
+    Platform_SyncMemoryBarrier();
+    s_product_valid = true;
+    Platform_SyncRestoreIrq(saved);
+}
+
+//普通任务只复制所属任务提交的事实，不读取Device或Class私有资源。
+SysResult_t UsbService_ReadProductStatus(IpcProductUsbStatus_t *status)
+{
+    uint32_t saved;
+
+    if (status == NULL)
+        return SYS_ERR_INVALID_ARG;
+    if (Platform_SyncGetException() != 0U)
+        return SYS_ERR_INVALID_STATE;
+
+    saved = Platform_SyncGetPrimask();
+    Platform_SyncDisableIrq();
+    if (!s_product_valid)
+    {
+        Platform_SyncRestoreIrq(saved);
+        return SYS_ERR_INVALID_STATE;
+    }
+    *status = s_product_status;
+    Platform_SyncMemoryBarrier();
+    Platform_SyncRestoreIrq(saved);
+    return SYS_OK;
+}
+
+//由所属任务推进业务，再提交本次可验证的产品事实。
+uint32_t AppV3_UsbAdvance(void)
+{
+    uint32_t delay = UsbService_AdvanceOwned();
+
+    UsbService_PublishProductStatus();
+    return delay;
 }
