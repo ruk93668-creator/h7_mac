@@ -4,6 +4,8 @@
 #include "ov5640_device.h"
 #include "platform_time.h"
 #include "../../Core/app_messages.h"
+#include "camera_product_status.h"
+#include "platform_sync.h"
 
 
 //仅由CameraTask写入的采集服务上下文
@@ -41,6 +43,26 @@ typedef struct
 static CameraServiceContext_t s_camera;
 //只保存对外可提交的队列入口，私有上下文仍由服务任务写入
 static AppV3Queue_t s_endpoint;
+
+//只有Camera任务推进采样，读取者不访问Media、Sensor或服务私有上下文。
+static CameraProductSampler_t s_product_sampler;
+//短临界区整体发布的产品状态副本，避免其他任务读到拆分更新。
+static IpcProductCameraStatus_t s_product_status;
+//产品副本最后一次由Camera任务提交的本地时间，单位毫秒。
+static uint32_t s_product_tick;
+//副本已经发布，不能把零初始化对象当作已核验的状态。
+static bool s_product_published;
+//所属任务接受的只读视频配置，目标FPS只从真实初始化配置取得。
+static const VideoConfig_t *s_product_config;
+//最近一次真实操作结果，独立保留首错和当前状态。
+static SysResult_t s_product_result;
+//本轮取得了成功的Media完成帧统计，旧计数不能冒充新采样。
+static bool s_product_stats_valid;
+
+//从所属任务的真实生命周期和已完成帧构造只读快照。
+static void CameraService_PublishProduct(void);
+//保持原服务推进逻辑，公开入口随后统一发布所属任务状态。
+static uint32_t CameraService_Advance(void);
 
 //Camera硬件进度轮询间隔，单位毫秒
 #define CAMERA_HW_POLL_MS 10U
@@ -400,6 +422,7 @@ static SysResult_t CameraService_ObserveMedia(void)
         return result;
     s_camera.hardware.primary = stats.completed_frames;
     s_camera.hardware.detail = stats.dropped_frames;
+    s_product_stats_valid = true;
     return SYS_OK;
 }
 
@@ -537,6 +560,7 @@ static SysResult_t CameraService_HardwareCommand(const AppV3ServiceCommand_t *co
 //保存首错和最终硬件状态，再发布命令终结
 static void CameraService_FinishHardware(SysResult_t result, AppV3HardwareState_t state)
 {
+    s_product_result = result;
     if (result != SYS_OK && s_camera.hardware.first_fault == SYS_OK)
         s_camera.hardware.first_fault = result;
     s_camera.hardware.state = state;
@@ -546,7 +570,7 @@ static void CameraService_FinishHardware(SysResult_t result, AppV3HardwareState_
 }
 
 //一次轮次最多推进一个操作阶段，忙等待有明确期限
-uint32_t AppV3_CameraAdvance(void)
+static uint32_t CameraService_Advance(void)
 {
     SysResult_t result;
     uint32_t now;
@@ -561,6 +585,7 @@ uint32_t AppV3_CameraAdvance(void)
             if (s_camera.hardware.first_fault == SYS_OK)
                 s_camera.hardware.first_fault = result;
             s_camera.hardware.state = APP_V3_HW_FAULT;
+            s_product_result = result;
         }
     }
 
@@ -572,6 +597,7 @@ uint32_t AppV3_CameraAdvance(void)
             s_camera.hardware.first_fault = result;
         if (s_camera.hardware.state == APP_V3_HW_ACTIVE)
             s_camera.hardware.state = APP_V3_HW_FAULT;
+        s_product_result = result;
     }
     if (s_camera.hardware.state == APP_V3_HW_ACTIVE || !s_camera.request.pending)
         return CAMERA_HW_POLL_MS;
@@ -586,6 +612,7 @@ uint32_t AppV3_CameraAdvance(void)
             CameraService_FinishHardware(SYS_OK, APP_V3_HW_ACTIVE);
         if (result != SYS_OK && result != SYS_ERR_BUSY)
         {
+            s_product_result = result;
             s_camera.rollback_fault = result;
             s_camera.hardware.first_fault = result;
             s_camera.hardware.state = APP_V3_HW_QUIESCING;
@@ -652,6 +679,10 @@ SysResult_t AppV3_CameraInit(const AppV3Context_t *context)
     {
         s_camera.config = &context->video->camera;
         s_camera.hardware.state = APP_V3_HW_READY;
+        s_product_config = context->video;
+        s_product_sampler = (CameraProductSampler_t){0};
+        s_product_result = SYS_OK;
+        CameraService_PublishProduct();
     }
     return result;
 }
@@ -664,6 +695,110 @@ void AppV3_CameraDiscard(void)
     AppV3Mailbox_Discard(&s_camera.mailbox, &s_endpoint);
     s_camera.config = NULL;
     s_camera.hardware.state = APP_V3_HW_UNINITIALIZED;
+    s_product_config = NULL;
+    CameraService_PublishProduct();
+}
+
+//保持单写者规则，每轮推进后发布；被拒绝的调用者不能刷新状态时效。
+uint32_t AppV3_CameraAdvance(void)
+{
+    uint32_t wait;
+
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_CAMERA))
+        return APP_EVENTS_WAIT_FOREVER;
+    s_product_stats_valid = false;
+    wait = CameraService_Advance();
+    CameraService_PublishProduct();
+    return wait;
+}
+
+//当前状态由真实Sensor配置、采集首帧和本轮统计共同证明。
+static void CameraService_PublishProduct(void)
+{
+    IpcProductCameraStatus_t status = {0};
+    uint32_t saved;
+    uint32_t now = Platform_TimeGetMs();
+    bool active = s_camera.hardware.state == APP_V3_HW_ACTIVE &&
+        s_camera.sensor_started && s_camera.capture_attempted &&
+        (s_camera.hardware.flags & CAMERA_HW_FRAME_SEEN) != 0U && s_product_stats_valid;
+
+    status.service.valid_flags = IPC_PRODUCT_READY | IPC_PRODUCT_ENABLED |
+        IPC_PRODUCT_STREAMING | IPC_PRODUCT_RECOVERING | IPC_PRODUCT_FAULT;
+    if ((s_camera.hardware.state == APP_V3_HW_ACTIVE && !s_product_stats_valid) ||
+        (s_camera.capture_attempted && s_camera.hardware.state != APP_V3_HW_ACTIVE))
+        status.service.valid_flags &= ~IPC_PRODUCT_STREAMING;
+    if (s_camera.sensor_configured && s_camera.sensor != NULL &&
+        (s_camera.sensor->base.state == DEVICE_STATE_READY ||
+            s_camera.sensor->base.state == DEVICE_STATE_RUNNING))
+        status.service.flags |= IPC_PRODUCT_READY;
+    if (s_camera.sensor_started)
+        status.service.flags |= IPC_PRODUCT_ENABLED;
+    if (active)
+        status.service.flags |= IPC_PRODUCT_STREAMING;
+    if (s_camera.request.pending && s_camera.request.command.operation == CAMERA_SERVICE_RECOVER)
+        status.service.flags |= IPC_PRODUCT_RECOVERING;
+    if (s_camera.hardware.state == APP_V3_HW_FAULT)
+        status.service.flags |= IPC_PRODUCT_FAULT;
+    status.service.result = s_product_result;
+    status.service.first_fault = s_camera.hardware.first_fault;
+
+    //登记配置和真实硬件准备分开表达，未开始采集也不伪造READY或实际FPS。
+    if (s_product_config != NULL && CameraProduct_ValidateProfile(s_product_config->camera.width,
+        s_product_config->camera.height, (uint32_t)s_product_config->camera.format,
+        s_product_config->output_fps) == SYS_OK)
+    {
+        status.profile_valid = 1U;
+        status.width = s_product_config->camera.width;
+        status.height = s_product_config->camera.height;
+        status.format = (uint32_t)s_product_config->camera.format;
+        status.target_fps = s_product_config->output_fps;
+    }
+    CameraProduct_Sample(&s_product_sampler, active, s_camera.hardware.primary, now);
+    status.fps_valid = s_product_sampler.fps_valid ? 1U : 0U;
+    status.fps_milli = s_product_sampler.fps_milli;
+
+    //仅复制固定小对象；保持进入时的PRIMASK，不持锁执行任何硬件调用。
+    saved = Platform_SyncGetPrimask();
+    Platform_SyncDisableIrq();
+    s_product_status = status;
+    s_product_tick = now;
+    s_product_published = true;
+    Platform_SyncMemoryBarrier();
+    Platform_SyncRestoreIrq(saved);
+}
+
+//读取发布副本和同次采样时间；过期、ISR或非法参数不改写调用者对象。
+SysResult_t CameraService_ReadProductStatus(IpcProductCameraStatus_t *status)
+{
+    IpcProductCameraStatus_t value;
+    uint32_t sampled;
+    uint32_t saved;
+    bool published;
+
+    if (status == NULL)
+        return SYS_ERR_INVALID_ARG;
+    if (Platform_SyncGetException() != 0U)
+        return SYS_ERR_INVALID_STATE;
+    saved = Platform_SyncGetPrimask();
+    Platform_SyncDisableIrq();
+    Platform_SyncMemoryBarrier();
+    value = s_product_status;
+    sampled = s_product_tick;
+    published = s_product_published;
+    Platform_SyncRestoreIrq(saved);
+    if (!published)
+        return SYS_ERR_NOT_FOUND;
+    if (Platform_TimeGetMs() - sampled > CAMERA_PRODUCT_MAX_AGE_MS)
+        return SYS_ERR_TIMEOUT;
+    *status = value;
+    return SYS_OK;
+}
+
+//统一复用纯模式核验，不增加运行期传感器重配置路径。
+SysResult_t CameraService_ValidateProductProfile(uint32_t width, uint32_t height,
+    uint32_t format, uint32_t fps)
+{
+    return CameraProduct_ValidateProfile(width, height, format, fps);
 }
 
 //公开API持有Record期间提交值类型消息，发送方不接触私有Context

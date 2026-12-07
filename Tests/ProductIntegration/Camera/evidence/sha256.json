@@ -1,0 +1,62 @@
+{
+  "algorithm": "SHA-256",
+  "raw_bytes": true,
+  "files": {
+    "CM7/ApplicationV3/Services/Camera/camera_service.c": {
+      "bytes": 32618,
+      "sha256": "883d9c939309938f64e769100e640fffbac3871a0629393f32b690eeec34e8dc"
+    },
+    "CM7/ApplicationV3/Services/Camera/camera_service.h": {
+      "bytes": 1407,
+      "sha256": "a5483d04cf5caa98c0059ac9761979f3c5bb1605244c55e3c9f45b8510be7be5"
+    },
+    "CM7/ApplicationV3/Services/Camera/camera_product_status.c": {
+      "bytes": 2066,
+      "sha256": "e1b6169444b6f60d5aa798b78c1f66210da1852e329762219bcf6f58a7542af0"
+    },
+    "CM7/ApplicationV3/Services/Camera/camera_product_status.h": {
+      "bytes": 1322,
+      "sha256": "f755d8dde8eb30713796465c1590ed6eeab4c43ae2e8d6f10fc75e7478ead805"
+    },
+    "CM4/Application/UI/product_camera.c": {
+      "bytes": 5306,
+      "sha256": "a615e8a665a6c1269abbe3dd57c11b670fbd802db8ecebab21fe61b2d83465c6"
+    },
+    "CM4/Application/UI/product_camera.h": {
+      "bytes": 704,
+      "sha256": "71ac11e8750114d6ebdd6574c7d615c82ea03cf71a134aecf073b9fbaa7318ce"
+    },
+    "Docs/ProductIntegration/Camera_Integration.md": {
+      "bytes": 7786,
+      "sha256": "3f7857c683bec2712c20b7959975bfb15b3247da7ad302b0dd2dd5a10a960c52"
+    },
+    "Tests/ProductIntegration/Camera/camera_test.c": {
+      "bytes": 19484,
+      "sha256": "ca651e44d91e6715f206189c45bf3d4b1940c5a019a0141d0d650b28c29e64ec"
+    },
+    "Tests/ProductIntegration/Camera/evidence/attempt01_error/commands.json": {
+      "bytes": 6379,
+      "sha256": "4137ea22c93d1de3dadfd4f814b1402bcfa634147757d55e2ee426c1ddb0ff09"
+    },
+    "Tests/ProductIntegration/Camera/evidence/final/commands.json": {
+      "bytes": 113709,
+      "sha256": "be233bb26262c9f773aae205371560412d35986c23cda837b98d22db814bc7f0"
+    },
+    "Tests/ProductIntegration/Camera/evidence/final/execution.log": {
+      "bytes": 2550,
+      "sha256": "4e1796fe94bd8f916fbb7a28a82ba305b6d71a34122fd0cdf018385db3c9d7b3"
+    },
+    "Tests/ProductIntegration/Camera/evidence/final/results.json": {
+      "bytes": 30805,
+      "sha256": "293702e7c1ea3ebede433ceb029a47fd1fc8f806e7cc5941d8460c4245a104fb"
+    },
+    "Tests/ProductIntegration/Camera/evidence/tool_identity.json": {
+      "bytes": 1310,
+      "sha256": "b9a282a322635e297ee650fb1290ee96b4be55dd068472380be39c2bc29359f1"
+    },
+    "Tests/ProductIntegration/Camera/run_tests.py": {
+      "bytes": 7625,
+      "sha256": "4106a311a5c76e9947788654481d3dfb73d58d420129c108210ce73be61e64d2"
+    }
+  }
+}
