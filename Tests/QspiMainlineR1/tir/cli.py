@@ -151,6 +151,9 @@ def main(argv=None) -> int:
     bridge=sub.add_parser('p4-p2-bridge')
     for name in ('legacy-o0','legacy-o2','core','hal','diagnostics','output'):
         bridge.add_argument('--'+name,type=Path,required=True)
+    completion=sub.add_parser('p2-complete')
+    for name in ('inventory','registry','output'):
+        completion.add_argument('--'+name,type=Path,required=True)
     builds = sub.add_parser('p3-builds')
     builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock','compare-sealed'])
     builds.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
@@ -253,6 +256,11 @@ def main(argv=None) -> int:
         result=compare_p2(args.legacy_o0,args.legacy_o2,args.core,args.hal,args.diagnostics,args.output)
         print(json.dumps({k:result[k] for k in ('status','scope','selected_semantics_status','observed_rows','all_observed_equal')},ensure_ascii=False))
         return int(result['status']=='NEEDS_FIX')
+    if args.command=='p2-complete':
+        from .p2_completion import complete
+        result=complete(args.inventory,args.registry,args.output)
+        print(json.dumps({k:result[k] for k in ('status','mapping_count','statuses','recorded_assertion_counter_sum')},ensure_ascii=False))
+        return 0
     if args.command in {'p4-history-reference','p4-usb-reference'}:
         from .p4_history_reference import run_history_reference,run_usb_reference
         if args.command=='p4-history-reference':
