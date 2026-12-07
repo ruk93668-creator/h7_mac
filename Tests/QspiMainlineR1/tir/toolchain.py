@@ -320,11 +320,11 @@ class ArmToolchain:
             else: record.update(validation_status='INVALID',status='ERROR',reason='Missing image/MAP')
         return self._publish(record)
 
-    def fromelf(self, axf, hexfile):
+    def fromelf(self, axf, hexfile, *, combined=False):
         axf,hexfile=Path(axf).resolve(),Path(hexfile).resolve()
         if hexfile.exists():raise ToolchainError('Refusing pre-existing HEX output')
         source=self._bind(axf,'axf')
-        proc=self._run([self.tools['fromelf'],'--i32','--output',hexfile,axf],hexfile.parent,'FROMELF')
+        proc=self._run([self.tools['fromelf'],'--i32combined' if combined else '--i32','--output',hexfile,axf],hexfile.parent,'FROMELF')
         record=self._base('FROMELF',proc,None);record['source']=source
         if record['status']=='SUCCEEDED':
             if hexfile.is_file():record['output_artifacts']=[self._bind(hexfile,'hex')]

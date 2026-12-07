@@ -26,7 +26,9 @@ def compare(root: Path, request: dict) -> dict:
         ranges=[(0x08100000,0x08200000)] if item['mode']=='CM4' else [(0x08000000,0x08100000)]
         axf=artifact(item['axf']);hexfile=artifact(item['hex']);mapfile=artifact(item['map'])
         elf=parse_elf(axf,ranges);ihex=parse_hex(hexfile,ranges)
+        derived=parse_hex(artifact(item['derived_hex']),ranges)
         cross=compare_images(elf,ihex)
+        conversion=compare_images(ihex,derived)
         resources=parse_map(mapfile)
         resources={key:resources[key] for key in ('rom','ram','zi','static_stack')}
         resources['static_stack_evidence']='NOT_PARSED; null is not zero'
@@ -43,7 +45,8 @@ def compare(root: Path, request: dict) -> dict:
         rows[item['key']]={'elf':elf,'hex':ihex,'details':{'key':item['key'],'revision':item['revision'],'mode':item['mode'],
             'axf_sha256':raw_sha256(axf),'hex_sha256':raw_sha256(hexfile),'map_sha256':raw_sha256(mapfile),
             'load_digest':elf['load_digest'],'load_byte_count':len(elf['memory']),'entry':elf['entry'],'layout':elf['layout'],
-            'axf_hex_comparison':cross,'abi':abi,'resources':resources,'hardware':'NOT_RUN'}}
+            'axf_hex_comparison':cross,'selected_vs_derived_hex':conversion,'hex_origin':item['hex_generation']['selected_hex_origin'],
+            'abi':abi,'resources':resources,'hardware':'NOT_RUN'}}
     expected={variant+'-'+mode for variant in ('main','candidate') for mode in ('JPEG','RAW','CM4')}
     if set(rows)!=expected:raise IntegrityError('六组正式构建比较输入不完整或重复')
     comparisons=[]
@@ -56,11 +59,12 @@ def compare(root: Path, request: dict) -> dict:
                    if a['details']['resources'][name] is not None and b['details']['resources'][name] is not None else None}
                    for name in ('rom','ram','zi','static_stack')}
         resources_ok=all(row[side] is not None for row in resources.values() for side in ('main','candidate'))
-        valid=(elf['status']=='PASS' and ihex['status']=='PASS' and abi_ok and resources_ok and all(row['details']['axf_hex_comparison']['load_bytes_equal'] for row in (a,b)))
+        valid=(elf['status']=='PASS' and ihex['status']=='PASS' and abi_ok and resources_ok
+            and all(row['details']['axf_hex_comparison']['load_bytes_equal'] and row['details']['selected_vs_derived_hex']['status']=='PASS' for row in (a,b)))
         comparisons.append({'mode':mode,'status':'PASS' if valid else 'NEEDS_FIX','elf':elf,'hex':ihex,
             'abi_verified':abi_ok,'resources_verified':resources_ok,'resources':resources,'hardware':'NOT_RUN','difference_approval':'NONE; any differing load bytes remain unapproved'})
     for item in request['builds']:
-        for key in ('axf','hex','map','callgraph'):
+        for key in ('axf','hex','derived_hex','map','callgraph'):
             if item.get(key):artifact(item[key])
     return {'schema_version':1,'status':'PASS' if all(row['status']=='PASS' for row in comparisons) else 'NEEDS_FIX',
         'terminal_marker':'TIR_IMAGE_COMPARISON_COMPLETE_V1','runtime_before':before,'runtime_after':worker_attest(),

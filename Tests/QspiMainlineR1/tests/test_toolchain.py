@@ -82,6 +82,16 @@ class RealToolchainTests(unittest.TestCase):
         c,s=self.producers('O2');self.assertEqual(c['observed_optimization'],'-O2')
         self.assertIn('-O2',c['argv']);self.assertNotIn('-O0',c['argv'])
 
+    def test_real_combined_hex_conversion(self):
+        c,s=self.producers()
+        linked=self.tools.link([c,s],self.root/'combined.axf',[],'image',self.scatter,'Test_Entry')
+        self.assertEqual(linked['status'],'SUCCEEDED',linked)
+        converted=self.tools.fromelf(self.root/'combined.axf',self.root/'combined.hex',combined=True)
+        self.assertEqual(converted['status'],'SUCCEEDED',converted)
+        self.assertIn('--i32combined',converted['argv'])
+        self.assertTrue((self.root/'combined.hex').read_text().rstrip().endswith(':00000001FF'))
+        self.assertEqual(self.attempts.finish(self.attempt['attempt_id'])['state'],'SUCCEEDED')
+
     def test_runtime_library_provenance(self):
         self.c.write_text('double Test_Entry(double a,double b){return a/b;}\n')
         c,s=self.producers()

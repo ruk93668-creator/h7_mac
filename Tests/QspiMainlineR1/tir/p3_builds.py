@@ -359,6 +359,12 @@ def compare_sealed(matrix_root: Path, output: Path, *, dependencies=()) -> tuple
                     bound=matches[0];source=inner/bound['artifact_ref']
                     if raw_sha256(source)!=bound['sha256']:raise IntegrityError('构建产物与 Keil 记录不一致')
                     assets[extension]=copy_input(source,'inputs/images/'+key+'/image.'+extension)
+                original_hex=[row for row in record['output_artifacts'] if row.get('role')=='hex']
+                if len(original_hex)>1:raise IntegrityError('Keil HEX 产物重复: '+key)
+                if original_hex:
+                    bound=original_hex[0];source=inner/bound['artifact_ref']
+                    if raw_sha256(source)!=bound['sha256']:raise IntegrityError('Keil HEX 与实际输出记录不一致')
+                    assets['hex']=copy_input(source,'inputs/images/'+key+'/keil.hex')
                 graph=record['resource_report'].get('callgraph_artifact')
                 if graph:
                     source=inner/graph['artifact_ref']
@@ -372,7 +378,7 @@ def compare_sealed(matrix_root: Path, output: Path, *, dependencies=()) -> tuple
                     'source_record_namespace':'EXTERNAL_SEALED_BUILD; raw Keil record copied and manifest verified',**assets})
         fromelf=Path('D:/32/ARM/ARMCC/Bin/fromelf.exe').resolve(strict=True)
         configuration={**request,'runtime_id':runtime['runtime_id'],'runner_sources':sources,'builds':builds,
-            'fromelf_sha256':raw_sha256(fromelf),'fromelf_path':str(fromelf)}
+            'fromelf_sha256':raw_sha256(fromelf),'fromelf_path':str(fromelf),'fromelf_format':'--i32combined'}
         input_id=structural_digest('tir.p3-image-comparison-inputs',configuration)
         spec_ref='inputs/comparison_build_spec.json'
         digest=freeze_build_spec(runner.root,spec_ref,{'units':[],'links':[],'configuration':configuration})
@@ -386,12 +392,15 @@ def compare_sealed(matrix_root: Path, output: Path, *, dependencies=()) -> tuple
         RecordStore(runner.root).put({'schema_version':1,'record_id':structural_digest('tir.p3-converter',{'attempt':attempt['attempt_id'],'identity':identity}),
             'kind':'TOOLCHAIN_SNAPSHOT','tools':{'fromelf':identity},'attempt_id':attempt['attempt_id'],'input_set_id':input_id})
         for item in builds:
-            axf=runner.root/item['axf']['artifact_ref'];hexfile=axf.with_suffix('.hex')
-            converted=converter.fromelf(axf,hexfile)
+            axf=runner.root/item['axf']['artifact_ref'];hexfile=axf.with_suffix('.derived.hex')
+            converted=converter.fromelf(axf,hexfile,combined=True)
             if converted['status']!='SUCCEEDED' or converted['validation_status']!='VALID':raise IntegrityError('实际 fromelf 转换失败')
-            item['hex']={'artifact_ref':hexfile.relative_to(runner.root).as_posix(),'logical_path':'inputs/images/'+item['key']+'/image.hex',
+            item['derived_hex']={'artifact_ref':hexfile.relative_to(runner.root).as_posix(),'logical_path':'inputs/images/'+item['key']+'/image.derived.hex',
                 'sha256':raw_sha256(hexfile),'bytes':hexfile.stat().st_size}
+            original_hex='hex' in item
+            if not original_hex:item['hex']=item['derived_hex']
             item['hex_generation']={'method':'DERIVED_FROM_COPIED_SEALED_AXF; formal Keil CreateHexFile unchanged',
+                'selected_hex_origin':'ACTUAL_KEIL_HEX' if original_hex else 'EXPLICIT_FROMELF_DERIVATION; Keil HEX disabled',
                 'fromelf_record_id':converted['record_id'],'fromelf_process_id':converted['process_id']}
         request_path=runner.root/'inputs/comparison_request.json';write_new(request_path,configuration)
         observed=runner.root/'artifacts/comparison_observations.json'
