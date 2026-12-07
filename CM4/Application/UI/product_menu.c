@@ -1,6 +1,9 @@
 #include "product_menu.h"
 #include "ipc_product_client.h"
 #include "product_camera.h"
+#include "product_network.h"
+#include "product_storage.h"
+#include "product_system_view.h"
 #include "product_usb.h"
 #include <stdio.h>
 #include <string.h>
@@ -9,6 +12,21 @@
 #define PRODUCT_MENU_CONFIRM_MS 5000U
 //暂时呈现终结后恢复原信息页。
 #define PRODUCT_MENU_MESSAGE_MS 2200U
+//显示工具和页面焦点短时连续变化，只同步稳定后的最终值。
+#define PRODUCT_PREFERENCE_DELAY_MS 500U
+//偏好观察使用与OLED刷新一致的上限，不在主循环逐次扫描参数。
+#define PRODUCT_PREFERENCE_SAMPLE_MS 50U
+
+//Storage沿用原信息页，旋钮查看状态和选择明确的录像动作。
+typedef enum
+{
+    PRODUCT_STORAGE_VOLUME,
+    PRODUCT_STORAGE_RECORD,
+    PRODUCT_STORAGE_START,
+    PRODUCT_STORAGE_STOP,
+    PRODUCT_STORAGE_REFRESH,
+    PRODUCT_STORAGE_VIEW_COUNT
+} ProductStorageView_t;
 
 //同一个OLED主循环持有意图、请求及完整只读状态副本。
 static struct
@@ -16,14 +34,31 @@ static struct
     IpcProductSnapshot_t snapshot; //最近一次取得的本地产品视图。
     IpcProductCommand_t intent; //用户确认前只在本核保存的显式意图。
     OledUiPageId_t page; //发起操作的原页面。
+    uint32_t confirmation_opened; //确认权限只属于本模块打开的这一弹窗。
     bool confirming; //本弹窗拥有确认权限。
     bool waiting; //已经把操作交给IPC执行者。
     bool usb_details; //旋钮在USB页切换两组三行数据。
+    uint32_t network_row; //网络页可浏览速率和错误，最多移动到最后三个观测项。
+    ProductStorageView_t storage_view; //当前Storage视图与显式操作项。
+    OledUiSystemStatus_t system; //仅用于本核原System页面的值类型副本。
+    OledUiTaskCursor_t task_cursor; //原选择逻辑仍按任务身份恢复光标。
 } s_menu;
+
+//本核仅合并已确认的偏好，逐项使用同一个有界命令通道。
+static struct
+{
+    uint32_t values[IPC_PRODUCT_PREF_LAST_PAGE]; //最近观察的正式显示参数和页面位置。
+    uint32_t dirty; //尚未提交当前值的字段位。
+    uint32_t changed_ms; //最近实际变化的本核时间。
+    uint32_t checked_ms; //最近一次观察本地设置的时刻。
+    bool observed; //初始显示默认值，不作为一笔用户修改。
+} s_preferences;
 
 static const IpcProductServiceStatus_t *ProductMenu_Service(OledUiPageId_t page);
 static SysResult_t ProductMenu_EnabledIntent(OledUiPageId_t page, uint32_t enabled);
 static void ProductMenu_Result(OledUiPopup_t *popup, SysResult_t result, uint32_t now);
+static bool ProductMenu_Confirm(OledUiPageId_t page, uint32_t event, uint32_t now, OledUiPopup_t *popup);
+static SysResult_t ProductMenu_Select(OledUiPageId_t page, const char **prompt);
 
 //启停依据来自新鲜的所有者状态，不把未发布或已过期的位当作关闭。
 static const IpcProductServiceStatus_t *ProductMenu_Service(OledUiPageId_t page)
@@ -32,6 +67,10 @@ static const IpcProductServiceStatus_t *ProductMenu_Service(OledUiPageId_t page)
         return &s_menu.snapshot.camera.service;
     if (page == OLED_UI_PAGE_USB)
         return &s_menu.snapshot.usb.service;
+    if (page == OLED_UI_PAGE_STORAGE_INFO)
+        return &s_menu.snapshot.storage.service;
+    if (page == OLED_UI_PAGE_NETWORK_STATUS)
+        return &s_menu.snapshot.network.service;
     return NULL;
 }
 
@@ -42,6 +81,10 @@ static SysResult_t ProductMenu_EnabledIntent(OledUiPageId_t page, uint32_t enabl
         return ProductCamera_SetEnabledIntent(enabled, &s_menu.intent);
     if (page == OLED_UI_PAGE_USB)
         return ProductUsb_MakeEnabledIntent(enabled, &s_menu.intent);
+    if (page == OLED_UI_PAGE_STORAGE_INFO)
+        return ProductStorage_SetMountedIntent(enabled, &s_menu.intent);
+    if (page == OLED_UI_PAGE_NETWORK_STATUS)
+        return ProductNetwork_MakeEnabledIntent(enabled, &s_menu.intent);
     return SYS_ERR_NOT_SUPPORTED;
 }
 
@@ -59,46 +102,127 @@ static void ProductMenu_Result(OledUiPopup_t *popup, SysResult_t result, uint32_
     OledUi_PopupOpen(popup, "REQUEST ERROR", message, false, now, PRODUCT_MENU_MESSAGE_MS);
 }
 
-//确认后重新证明页面和目标状态，取消、过期或新事实都不会触发旧动作。
-bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledUiPopup_t *popup)
+//录像文件号由用户在确认窗口选择；创建方式仍由Storage的CREATE_NEW保证。
+static bool ProductMenu_Confirm(OledUiPageId_t page, uint32_t event, uint32_t now, OledUiPopup_t *popup)
 {
     const IpcProductServiceStatus_t *service = ProductMenu_Service(page);
     SysResult_t result;
-    uint32_t enabled;
 
-    OledUi_PopupTick(popup, now);
-    if (s_menu.confirming && !popup->active)
-        s_menu.confirming = false;
-    if (s_menu.confirming)
+    if (s_menu.intent.operation == IPC_PRODUCT_SET_RECORDING && s_menu.intent.arguments[0] != 0U &&
+        (event == OLED_UI_EVENT_NEXT || event == OLED_UI_EVENT_PREVIOUS))
     {
-        if (event != OLED_UI_EVENT_SELECT && event != OLED_UI_EVENT_BACK)
-            return true;
-        popup->active = false;
-        s_menu.confirming = false;
-        if (event == OLED_UI_EVENT_BACK)
-            return true;
+        uint32_t number = s_menu.intent.arguments[1];
+        char file[18];
 
-        result = IPC_ProductClient_Read(&s_menu.snapshot, now);
-        if (result == SYS_OK && page == s_menu.page && service != NULL &&
-            (service->valid_flags & IPC_PRODUCT_ENABLED) != 0U &&
-            ((service->flags & IPC_PRODUCT_ENABLED) != 0U) != (s_menu.intent.arguments[0] != 0U))
-            result = IPC_ProductClient_Request(&s_menu.intent, now);
-        else
-            result = SYS_ERR_INVALID_STATE;
-        if (result == SYS_OK)
-        {
-            s_menu.waiting = true;
-            OledUi_PopupOpen(popup, "REQUEST", "PROCESSING", false, now, PRODUCT_MENU_MESSAGE_MS);
-        }
-        else
-            ProductMenu_Result(popup, result, now);
+        if (event == OLED_UI_EVENT_NEXT && number < UINT32_MAX)
+            ++number;
+        if (event == OLED_UI_EVENT_PREVIOUS && number > 1U)
+            --number;
+        s_menu.intent.arguments[1] = number;
+        (void)snprintf(file, sizeof(file), "%08lX.AVI", (unsigned long)number);
+        OledUi_PopupOpen(popup, "START REC?", file, true, now, PRODUCT_MENU_CONFIRM_MS);
+        s_menu.confirmation_opened = popup->opened;
         return true;
     }
-    if (popup->active || service == NULL)
+    if (event != OLED_UI_EVENT_SELECT && event != OLED_UI_EVENT_BACK)
+        return true;
+    popup->active = false;
+    s_menu.confirming = false;
+    if (event == OLED_UI_EVENT_BACK)
+        return true;
+
+    result = IPC_ProductClient_Read(&s_menu.snapshot, now);
+    if (result == SYS_OK && page == s_menu.page && service != NULL &&
+        (s_menu.intent.operation != IPC_PRODUCT_SET_ENABLED ||
+         ((service->valid_flags & IPC_PRODUCT_ENABLED) != 0U &&
+          ((service->flags & IPC_PRODUCT_ENABLED) != 0U) != (s_menu.intent.arguments[0] != 0U))))
+        result = IPC_ProductClient_Request(&s_menu.intent, now);
+    else
+        result = SYS_ERR_INVALID_STATE;
+    if (result == SYS_OK)
+    {
+        s_menu.waiting = true;
+        OledUi_PopupOpen(popup, "REQUEST", "PROCESSING", false, now, PRODUCT_MENU_MESSAGE_MS);
+    }
+    else
+        ProductMenu_Result(popup, result, now);
+    return true;
+}
+
+//信息页的启停只使用新鲜事实，录制由明确开始和停止项选择。
+static SysResult_t ProductMenu_Select(OledUiPageId_t page, const char **prompt)
+{
+    const IpcProductServiceStatus_t *service = ProductMenu_Service(page);
+    uint32_t enabled;
+
+    if (page == OLED_UI_PAGE_STORAGE_INFO)
+    {
+        switch (s_menu.storage_view)
+        {
+        case PRODUCT_STORAGE_RECORD:
+        case PRODUCT_STORAGE_REFRESH:
+            s_menu.intent = (IpcProductCommand_t){.target = IPC_PRODUCT_STORAGE, .operation = IPC_PRODUCT_QUERY};
+            *prompt = "REFRESH STATUS?";
+            return SYS_OK;
+        case PRODUCT_STORAGE_START:
+            *prompt = "00000001.AVI";
+            return ProductStorage_SetRecordingIntent(1U, 1U, &s_menu.intent);
+        case PRODUCT_STORAGE_STOP:
+            *prompt = "STOP RECORDING?";
+            return ProductStorage_SetRecordingIntent(0U, 0U, &s_menu.intent);
+        default:
+            break;
+        }
+    }
+    if (service == NULL || (service->valid_flags & IPC_PRODUCT_ENABLED) == 0U)
+        return SYS_ERR_INVALID_STATE;
+    enabled = (service->flags & IPC_PRODUCT_ENABLED) == 0U ? 1U : 0U;
+    *prompt = enabled != 0U ? "ENABLE SERVICE?" : "DISABLE SERVICE?";
+    if (page == OLED_UI_PAGE_NETWORK_STATUS)
+        *prompt = enabled != 0U ? "START NETWORK?" : "STOP NETWORK?";
+    return ProductMenu_EnabledIntent(page, enabled);
+}
+
+//仅在原页面接受明确输入，确认取消和普通返回均不提交命令。
+bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledUiPopup_t *popup)
+{
+    const char *prompt = NULL;
+    SysResult_t result;
+
+    OledUi_PopupTick(popup, now);
+    if (s_menu.confirming && (!popup->active || !popup->confirm || popup->opened != s_menu.confirmation_opened))
+        s_menu.confirming = false;
+    if (s_menu.confirming)
+        return ProductMenu_Confirm(page, event, now, popup);
+    if (!popup->active && page == OLED_UI_PAGE_TASKS &&
+        (event == OLED_UI_EVENT_NEXT || event == OLED_UI_EVENT_PREVIOUS || event == OLED_UI_EVENT_SELECT))
+    {
+        if (event == OLED_UI_EVENT_SELECT)
+            s_menu.task_cursor.stack_detail = !s_menu.task_cursor.stack_detail;
+        else
+            (void)OledUi_SystemTaskSelect(&s_menu.system, &s_menu.task_cursor, event == OLED_UI_EVENT_NEXT ? 1 : -1);
+        return true;
+    }
+    if (popup->active || ProductMenu_Service(page) == NULL)
         return false;
     if (page == OLED_UI_PAGE_USB && (event == OLED_UI_EVENT_NEXT || event == OLED_UI_EVENT_PREVIOUS))
     {
         s_menu.usb_details = event == OLED_UI_EVENT_NEXT;
+        return true;
+    }
+    if (page == OLED_UI_PAGE_STORAGE_INFO && (event == OLED_UI_EVENT_NEXT || event == OLED_UI_EVENT_PREVIOUS))
+    {
+        uint32_t step = event == OLED_UI_EVENT_NEXT ? 1U : PRODUCT_STORAGE_VIEW_COUNT - 1U;
+
+        s_menu.storage_view = (ProductStorageView_t)((s_menu.storage_view + step) % PRODUCT_STORAGE_VIEW_COUNT);
+        return true;
+    }
+    if (page == OLED_UI_PAGE_NETWORK_STATUS && (event == OLED_UI_EVENT_NEXT || event == OLED_UI_EVENT_PREVIOUS))
+    {
+        if (event == OLED_UI_EVENT_NEXT && s_menu.network_row + 3U < PRODUCT_NETWORK_LINE_COUNT)
+            ++s_menu.network_row;
+        if (event == OLED_UI_EVENT_PREVIOUS && s_menu.network_row != 0U)
+            --s_menu.network_row;
         return true;
     }
     if (event != OLED_UI_EVENT_SELECT)
@@ -109,22 +233,20 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
         return true;
     }
     result = IPC_ProductClient_Read(&s_menu.snapshot, now);
-    if (result != SYS_OK || (service->valid_flags & IPC_PRODUCT_ENABLED) == 0U)
-    {
-        ProductMenu_Result(popup, SYS_ERR_INVALID_STATE, now);
-        return true;
-    }
-
-    enabled = (service->flags & IPC_PRODUCT_ENABLED) == 0U ? 1U : 0U;
-    result = ProductMenu_EnabledIntent(page, enabled);
+    if (result == SYS_OK)
+        result = ProductMenu_Select(page, &prompt);
+    if (result == SYS_OK)
+        result = IPC_ProductClient_BindIntent(&s_menu.intent, now);
     if (result != SYS_OK)
         ProductMenu_Result(popup, result, now);
     else
     {
         s_menu.page = page;
         s_menu.confirming = true;
-        OledUi_PopupOpen(popup, "CONFIRM", enabled != 0U ? "ENABLE SERVICE?" : "DISABLE SERVICE?",
-            true, now, PRODUCT_MENU_CONFIRM_MS);
+        OledUi_PopupOpen(popup,
+            s_menu.intent.operation == IPC_PRODUCT_SET_RECORDING && s_menu.intent.arguments[0] != 0U ?
+                "START REC?" : "CONFIRM", prompt, true, now, PRODUCT_MENU_CONFIRM_MS);
+        s_menu.confirmation_opened = popup->opened;
     }
     return true;
 }
@@ -147,10 +269,59 @@ void ProductMenu_Poll(OledUiPageId_t page, uint32_t now, OledUiPopup_t *popup)
         ProductMenu_Result(popup, response.result, now);
 }
 
+//仅提交一次当前值，待后续用户实际修改才再次标记该字段。
+void ProductMenu_StagePreferences(const int32_t values[IPC_PRODUCT_OLED_PREFERENCE_COUNT],
+    OledUiPageId_t page, uint32_t now)
+{
+    const OledUiPage_t *info;
+    IpcProductCommand_t command = {.target = IPC_PRODUCT_CONFIG, .operation = IPC_PRODUCT_SET_PREFERENCE,
+        .argument_words = 2U};
+    uint32_t current[IPC_PRODUCT_PREF_LAST_PAGE];
+    uint32_t index;
+
+    if (s_preferences.observed && now - s_preferences.checked_ms < PRODUCT_PREFERENCE_SAMPLE_MS)
+        return;
+    s_preferences.checked_ms = now;
+    for (index = 0U; index < IPC_PRODUCT_OLED_PREFERENCE_COUNT; ++index)
+        current[index] = (uint32_t)values[index];
+    current[IPC_PRODUCT_PREF_LAST_MENU - 1U] = s_preferences.values[IPC_PRODUCT_PREF_LAST_MENU - 1U];
+    if (OledUi_PageGet(page, &info) == SYS_OK && info->type == OLED_UI_PAGE_TYPE_MENU)
+        current[IPC_PRODUCT_PREF_LAST_MENU - 1U] = (uint32_t)page;
+    current[IPC_PRODUCT_PREF_LAST_PAGE - 1U] = (uint32_t)(page == OLED_UI_PAGE_NETWORK_STATUS ? OLED_UI_PAGE_NETWORK : page);
+
+    for (index = 0U; index < IPC_PRODUCT_PREF_LAST_PAGE; ++index)
+    {
+        if (s_preferences.observed && current[index] != s_preferences.values[index])
+        {
+            s_preferences.dirty |= 1UL << index;
+            s_preferences.changed_ms = now;
+        }
+        s_preferences.values[index] = current[index];
+    }
+    s_preferences.observed = true;
+    if (s_preferences.dirty == 0U || s_menu.waiting || s_menu.confirming ||
+        now - s_preferences.changed_ms < PRODUCT_PREFERENCE_DELAY_MS)
+        return;
+
+    for (index = 0U; index < IPC_PRODUCT_PREF_LAST_PAGE; ++index)
+    {
+        uint32_t bit = 1UL << index;
+
+        if ((s_preferences.dirty & bit) == 0U)
+            continue;
+        command.arguments[0] = index + 1U;
+        command.arguments[1] = s_preferences.values[index];
+        if (IPC_ProductClient_Request(&command, now) == SYS_OK)
+            s_preferences.dirty &= ~bit;
+        return;
+    }
+}
+
 //既有OLED控件每次显示三行，USB状态可用旋钮切到统计和诊断一组。
 bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *status)
 {
     ProductUsbView_t usb;
+    ProductNetworkView_t network;
     bool fresh;
     bool built;
     uint32_t row;
@@ -167,10 +338,71 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
     }
     if (page == OLED_UI_PAGE_CAMERA_FORMAT)
         return ProductCamera_BuildProfile(&s_menu.snapshot.camera, fresh, status);
+    if (page == OLED_UI_PAGE_STORAGE_INFO)
+    {
+        static const char *const storage_action[PRODUCT_STORAGE_VIEW_COUNT] = {
+            NULL, NULL, "START RECORDING", "STOP RECORDING", "REFRESH STATUS"
+        };
+
+        if (s_menu.storage_view == PRODUCT_STORAGE_VOLUME)
+            built = ProductStorage_BuildStatus(&s_menu.snapshot.storage, fresh, status);
+        else
+            built = ProductStorage_BuildRecording(&s_menu.snapshot.storage, fresh, status);
+        if (built && storage_action[s_menu.storage_view] != NULL)
+        {
+            memset(status->lines[2], 0, sizeof(status->lines[2]));
+            (void)snprintf(status->lines[2], sizeof(status->lines[2]), "%s", storage_action[s_menu.storage_view]);
+        }
+        return built;
+    }
+    if (page == OLED_UI_PAGE_NETWORK_STATUS)
+    {
+        if (ProductNetwork_Render(&s_menu.snapshot.network, fresh, s_menu.waiting && s_menu.page == page, &network) != SYS_OK)
+            return false;
+        status->first_row = 1U;
+        for (row = 0U; row < 3U; ++row)
+            memcpy(status->lines[row], network.lines[s_menu.network_row + row], sizeof(status->lines[row]));
+        return true;
+    }
     if (ProductUsb_Render(&s_menu.snapshot.usb, fresh, s_menu.waiting && s_menu.page == page, &usb) != SYS_OK)
         return false;
     status->first_row = 1U;
     for (row = 0U; row < 3U; ++row)
         memcpy(status->lines[row], usb.lines[row + (s_menu.usb_details ? 3U : 0U)], sizeof(status->lines[row]));
     return true;
+}
+
+//没有新鲜的产品数据时，让原渲染器显示未发布或陈旧状态。
+bool ProductMenu_BuildSystem(OledUiPageId_t page, const IpcApplicationView_t *ipc,
+    uint32_t now, OledUiStatus_t *status)
+{
+    uint32_t generation;
+    uint32_t received;
+    const OledUiSystemStatus_t *system = NULL;
+    bool rendered;
+
+    if (page != OLED_UI_PAGE_TASKS && page != OLED_UI_PAGE_MEMORY &&
+        page != OLED_UI_PAGE_CPU && page != OLED_UI_PAGE_RUNTIME)
+        return false;
+    if (IPC_ProductClient_Read(&s_menu.snapshot, now) == SYS_OK &&
+        IPC_ProductClient_ReadStamp(&generation, &received, now) == SYS_OK &&
+        ProductSystemView_Build(&s_menu.snapshot, generation, received, &s_menu.system) == SYS_OK)
+    {
+        system = &s_menu.system;
+        if (page == OLED_UI_PAGE_TASKS)
+            (void)OledUi_SystemTaskSelect(system, &s_menu.task_cursor, 0);
+    }
+    rendered = OledUi_SystemBuild(page, ipc, system, &s_menu.task_cursor, now, status);
+    if (rendered && page == OLED_UI_PAGE_RUNTIME && system != NULL)
+    {
+        uint32_t used = strlen(status->lines[2]);
+        const IpcProductConfigStatus_t *config = &s_menu.snapshot.config;
+
+        if (config->last_result != SYS_OK)
+            (void)snprintf(&status->lines[2][used], sizeof(status->lines[2]) - used,
+                " CFG %ld", (long)config->last_result);
+        else if (config->pending_save != 0U)
+            (void)snprintf(&status->lines[2][used], sizeof(status->lines[2]) - used, " CFG WAIT");
+    }
+    return rendered;
 }

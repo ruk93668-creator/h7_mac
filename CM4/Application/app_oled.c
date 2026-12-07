@@ -86,6 +86,7 @@ static SysResult_t App_OledConsumeInput(void)
             break;
         }
     }
+    ProductMenu_StagePreferences(s_oled_tools.values, (OledUiPageId_t)s_page_state.current, now);
     g_oled_ui_dropped_inputs = s_oled_input_queue.dropped;
     return result;
 }
@@ -377,8 +378,7 @@ static void App_OledRefresh(void *context)
             result = OledUi_MenuRenderVisual(oled, &s_page_state, &visual,
                 (ProductMenu_BuildStatus(page->id, now, &status) ||
                  OledUi_StatusBuild(page->id, &view, &counters, &status) ||
-                 //公共IPC尚未发布任务诊断，NULL在窗口显示为未发布。
-                 OledUi_SystemBuild(page->id, &view, NULL, NULL, now, &status)) ? &status : NULL, &style);
+                 ProductMenu_BuildSystem(page->id, &view, now, &status)) ? &status : NULL, &style);
         }
         OledUi_PopupTick(&s_oled_popup, now);
         if (result == SYS_OK)

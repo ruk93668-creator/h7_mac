@@ -25,6 +25,8 @@ typedef struct
 
 //调度前按静态资源创建并登记唯一任务
 SysResult_t AppV3_CreateThread(const AppV3ThreadSpec_t *thread);
+//Control读取成功登记的真实静态栈尺寸，单位为字节。
+bool AppV3_ReadStaticStackBytes(RuntimeEventTarget_t target, uint32_t *bytes);
 //服务线程的共用启动与业务循环入口
 void AppV3_ServiceRun(void *argument, AppV3ServiceMailbox_t *mailbox, uint32_t (*advance)(void));
 //以固定优先级和静态栈创建ControlTask

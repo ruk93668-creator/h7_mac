@@ -153,6 +153,20 @@ void IPC_ProductClient_Poll(uint32_t now_ms, bool peer_online)
     }
 }
 
+//只绑定已连通会话的确认意图，尚未分配业务请求号。
+SysResult_t IPC_ProductClient_BindIntent(IpcProductCommand_t *intent, uint32_t now_ms)
+{
+    if (intent == NULL)
+        return SYS_ERR_INVALID_ARG;
+    if (IpcProductClient_Port() == NULL || !s_client.ready ||
+        now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
+        return SYS_ERR_INVALID_STATE;
+    intent->server_generation = s_client.generation;
+    intent->client_session = s_client.session;
+    intent->request_id = 0U;
+    return SYS_OK;
+}
+
 //菜单仅准备本地意图，序号分配和共享区发布由IPC层统一处理。
 SysResult_t IPC_ProductClient_Request(const IpcProductCommand_t *intent, uint32_t now_ms)
 {
@@ -163,6 +177,9 @@ SysResult_t IPC_ProductClient_Request(const IpcProductCommand_t *intent, uint32_
         return SYS_ERR_INVALID_ARG;
     if (IpcProductClient_Port() == NULL || !s_client.ready ||
         now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
+        return SYS_ERR_INVALID_STATE;
+    if ((intent->server_generation != 0U || intent->client_session != 0U) &&
+        (intent->server_generation != s_client.generation || intent->client_session != s_client.session))
         return SYS_ERR_INVALID_STATE;
     if (s_client.pending || s_client.publish)
         return SYS_ERR_BUSY;
@@ -197,6 +214,19 @@ SysResult_t IPC_ProductClient_Read(IpcProductSnapshot_t *snapshot, uint32_t now_
         now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
         return SYS_ERR_INVALID_STATE;
     *snapshot = s_client.snapshot;
+    return SYS_OK;
+}
+
+//不给陈旧快照产生新的本地时间戳。
+SysResult_t IPC_ProductClient_ReadStamp(uint32_t *generation, uint32_t *received_ms, uint32_t now_ms)
+{
+    if (generation == NULL || received_ms == NULL)
+        return SYS_ERR_INVALID_ARG;
+    if (IpcProductClient_Port() == NULL || !s_client.ready ||
+        now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
+        return SYS_ERR_INVALID_STATE;
+    *generation = s_client.generation;
+    *received_ms = s_client.received_ms;
     return SYS_OK;
 }
 

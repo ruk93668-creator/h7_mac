@@ -13,6 +13,11 @@
 //系统状态最多发布八个已有静态任务的统计。
 #define IPC_PRODUCT_TASK_CAPACITY 8U
 
+//显示工具设置依原有顺序占偏好号1到9，最后两个字段记录页面位置。
+#define IPC_PRODUCT_OLED_PREFERENCE_COUNT 9U
+#define IPC_PRODUCT_PREF_LAST_MENU 10U
+#define IPC_PRODUCT_PREF_LAST_PAGE 11U
+
 //请求涉及的业务目标，零保留给无效对象。
 typedef enum
 {

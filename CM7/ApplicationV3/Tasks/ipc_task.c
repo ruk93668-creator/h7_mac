@@ -61,6 +61,15 @@ SysResult_t IpcTask_Create(void)
     return IPC_Service_SetRuntimeOwner(IpcTask_IsOwner, NULL);
 }
 
+//返回IPC任务真正持有的静态栈，不进入调度器。
+bool IpcTask_ReadStaticStackBytes(uint32_t *bytes)
+{
+    if (bytes == NULL || s_ipc_task == NULL)
+        return false;
+    *bytes = sizeof(s_ipc_stack);
+    return true;
+}
+
 //接收BOOT屏障并以阻塞方式等待心跳周期
 static void IpcTask_Run(void *argument)
 {

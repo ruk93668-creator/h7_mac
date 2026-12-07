@@ -3,6 +3,7 @@
 
 #include "sys_result.h"
 #include <stdint.h>
+#include <stdbool.h>
 
 //IPC任务的本地运行诊断，不写入跨核共享协议
 typedef struct
@@ -19,5 +20,7 @@ extern volatile IpcTaskDebug_t g_ipc_task_debug;
 
 //创建唯一静态IPC任务并登记BOOT接收端
 SysResult_t IpcTask_Create(void);
+//仅在IPC静态任务建立后报告栈字节数。
+bool IpcTask_ReadStaticStackBytes(uint32_t *bytes);
 
 #endif

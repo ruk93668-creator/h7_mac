@@ -110,6 +110,9 @@ uint32_t ProductPair_Run(uint32_t step, uint32_t now)
     return 0U;
 }
 #else
+//模拟在旧会话打开后尚未确认的操作。
+static IpcProductCommand_t s_unconfirmed;
+
 uint32_t ProductPair_Run(uint32_t step, uint32_t now)
 {
     IpcProductSnapshot_t snapshot;
@@ -160,6 +163,8 @@ uint32_t ProductPair_Run(uint32_t step, uint32_t now)
         break;
     case 6U:
         intent.arguments[0] = 0U;
+        s_unconfirmed = intent;
+        CHECK(IPC_ProductClient_BindIntent(&s_unconfirmed, now) == SYS_OK);
         CHECK(IPC_ProductClient_Request(&intent, now) == SYS_OK);
         IPC_ProductClient_Poll(now, true);
         break;
@@ -175,6 +180,7 @@ uint32_t ProductPair_Run(uint32_t step, uint32_t now)
         IPC_ProductClient_Poll(now, true);
         CHECK(IPC_ProductClient_Read(&snapshot, now) == SYS_OK);
         CHECK(snapshot.usb.completed_frames == 1U);
+        CHECK(IPC_ProductClient_Request(&s_unconfirmed, now) == SYS_ERR_INVALID_STATE);
         break;
     default:
         return __LINE__;

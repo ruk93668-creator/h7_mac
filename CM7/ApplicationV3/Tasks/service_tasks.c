@@ -1,6 +1,7 @@
 #include "../Services/Network/network_service.h"
 #include "../Core/app_services.h"
 #include "app_tasks.h"
+#include "ipc_task.h"
 #include "app_events.h"
 #include "platform_sync.h"
 #include "service_tasks.h"
@@ -27,6 +28,8 @@ static StackType_t s_control_stack[768U] __attribute__((aligned(8)));
 static StaticTask_t s_task_controls[RUNTIME_TARGET_COUNT];
 //记录已尝试创建的任务身份位，防止重复创建
 static uint32_t s_task_attempted;
+//调度启动后只读；仅记录成功登记的任务及其真实栈字数。
+static uint32_t s_registered_stack_words[RUNTIME_TARGET_COUNT];
 
 //在服务所属任务内等待BOOT、准备实例并提交结果
 void AppV3_ServiceRun(void *argument, AppV3ServiceMailbox_t *mailbox, uint32_t (*advance)(void))
@@ -191,6 +194,8 @@ static struct
 static uint32_t s_supervisor_id = 0x79000000U;
 
 static void Supervisor_Plan(void);
+//产品单组件操作和原全量接口共用同一协调流程。
+static SysResult_t Supervisor_Set(uint32_t components, uint32_t file_number);
 
 //依赖只从编译期服务表展开，不引入另一套业务生命周期
 static uint32_t Supervisor_Expand(uint32_t components)
@@ -600,8 +605,8 @@ static SysResult_t Supervisor_NetworkConfigValid(const NetworkServiceConfig_t *c
     return SYS_OK;
 }
 
-//Set保留既有组件语义；网络必须先有显式、有效的期望配置
-SysResult_t AppV3Supervisor_Set(uint32_t components, uint32_t file_number)
+//网络必须先有显式、有效的期望配置，Storage的两个实例相互排斥。
+static SysResult_t Supervisor_Set(uint32_t components, uint32_t file_number)
 {
     AppV3SupervisorNetworkStatus_t *network = &s_supervisor.status.network_config;
     uint32_t index, supported = 0U, desired = Supervisor_Expand(components);
@@ -669,6 +674,16 @@ SysResult_t AppV3Supervisor_Set(uint32_t components, uint32_t file_number)
     return SYS_OK;
 }
 
+//原接口只接收既有组件位，独立Storage挂载由产品入口管理。
+SysResult_t AppV3Supervisor_Set(uint32_t components, uint32_t file_number)
+{
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
+        return SYS_ERR_INVALID_STATE;
+    if ((components & APP_V3_PIPE_SD_MOUNT) != 0U)
+        return SYS_ERR_NOT_SUPPORTED;
+    return Supervisor_Set(components | (s_supervisor.requested & APP_V3_PIPE_SD_MOUNT), file_number);
+}
+
 //在同一个Supervisor内调整单组件，禁止关闭仍被显式消费者请求的采集。
 SysResult_t AppV3Supervisor_SetProductComponent(uint32_t component, bool enabled, uint32_t file_number)
 {
@@ -694,17 +709,22 @@ SysResult_t AppV3Supervisor_SetProductComponent(uint32_t component, bool enabled
         return SYS_ERR_BUSY;
 
     recording_number = component == APP_V3_PIPE_RECORD && enabled ? file_number : s_supervisor.file_number;
-    return AppV3Supervisor_Set(requested, recording_number);
+    return Supervisor_Set(requested, recording_number);
 }
 
 //只申请正式业务服务支持的单次查询或恢复。
 static SysResult_t Supervisor_Single(uint32_t component, SupervisorOperation_t operation)
 {
+    const uint32_t storage = APP_V3_PIPE_SD_MOUNT | APP_V3_PIPE_RECORD;
     uint32_t index;
     SysResult_t result;
 
     if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
         return SYS_ERR_INVALID_STATE;
+    //卷的ACTIVE不能证明另一Storage模式已启动，不允许跨别名查询或恢复。
+    if ((component == APP_V3_PIPE_SD_MOUNT || component == APP_V3_PIPE_RECORD) &&
+        ((s_supervisor.status.active | s_supervisor.status.uncertain) & (storage & ~component)) != 0U)
+        return SYS_ERR_BUSY;
     if (operation == SUPERVISOR_RECOVER &&
         ((s_supervisor.status.uncertain & component) == 0U ||
          ((s_supervisor.status.active | s_supervisor.status.uncertain) & Supervisor_Dependents(component)) != 0U))
@@ -777,7 +797,7 @@ SysResult_t AppV3Supervisor_StartNetwork(void)
         return SYS_ERR_INVALID_STATE;
     if (network->instance_owned && (!network->ready || !network->active_valid))
         return SYS_ERR_INVALID_STATE;
-    result = AppV3Supervisor_Set(s_supervisor.requested | APP_V3_PIPE_NETWORK, s_supervisor.file_number);
+    result = Supervisor_Set(s_supervisor.requested | APP_V3_PIPE_NETWORK, s_supervisor.file_number);
     if (result == SYS_OK)
         network->requested_operation = NETWORK_SERVICE_START;
     return result;
@@ -964,6 +984,7 @@ static void AppV3_ControlRun(void *argument)
 SysResult_t AppV3_CreateThread(const AppV3ThreadSpec_t *thread)
 {
     TaskHandle_t handle;
+    SysResult_t result;
     uint32_t owner_bit;
 
     if (thread == NULL || (uint32_t)thread->owner >= RUNTIME_TARGET_COUNT)
@@ -984,7 +1005,24 @@ SysResult_t AppV3_CreateThread(const AppV3ThreadSpec_t *thread)
         return SYS_ERR_NO_RESOURCE;
 
     //只在任务实际创建成功后登记通知接收端
-    return App_EventsAttach(thread->owner, handle);
+    result = App_EventsAttach(thread->owner, handle);
+    if (result == SYS_OK)
+        s_registered_stack_words[thread->owner] = thread->stack_words;
+    return result;
+}
+
+//IPC任务使用自己的静态创建入口，其他任务以通知登记结果为准。
+bool AppV3_ReadStaticStackBytes(RuntimeEventTarget_t target, uint32_t *bytes)
+{
+    if (bytes == NULL || (uint32_t)target >= RUNTIME_TARGET_COUNT ||
+        !App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
+        return false;
+    if (target == RUNTIME_TARGET_IPC)
+        return IpcTask_ReadStaticStackBytes(bytes);
+    if (s_registered_stack_words[target] == 0U)
+        return false;
+    *bytes = s_registered_stack_words[target] * sizeof(StackType_t);
+    return true;
 }
 
 //按原栈和优先级创建Control专用任务

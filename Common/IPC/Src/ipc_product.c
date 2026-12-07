@@ -57,6 +57,8 @@ static SysResult_t IpcProduct_ValidateArguments(const IpcProductCommand_t *comma
     case IPC_PRODUCT_SET_PREFERENCE:
         if (command->target != IPC_PRODUCT_CONFIG)
             return SYS_ERR_NOT_SUPPORTED;
+        if (command->arguments[0] == 0U || command->arguments[0] > IPC_PRODUCT_PREF_LAST_PAGE)
+            return SYS_ERR_INVALID_ARG;
         expected = 2U;
         break;
     case IPC_PRODUCT_RESTORE_DEFAULTS:

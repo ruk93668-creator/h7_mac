@@ -1289,6 +1289,36 @@
               <FilePath>../CM4/Application/UI/product_menu.c</FilePath>
             </File>
             <File>
+              <FileName>product_network.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM4/Application/UI/product_network.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_network.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM4/Application/UI/product_network.h</FilePath>
+            </File>
+            <File>
+              <FileName>product_system_view.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM4/Application/UI/product_system_view.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_system_view.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM4/Application/UI/product_system_view.h</FilePath>
+            </File>
+            <File>
+              <FileName>product_storage.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM4/Application/UI/product_storage.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_storage.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM4/Application/UI/product_storage.h</FilePath>
+            </File>
+            <File>
               <FileName>product_menu.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM4/Application/UI/product_menu.h</FilePath>
@@ -1436,6 +1466,16 @@
               <FileName>app_main.c</FileName>
               <FileType>1</FileType>
               <FilePath>../CM7/ApplicationV3/Core/app_main.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_configuration.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Core/product_configuration.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_configuration.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/ApplicationV3/Core/product_configuration.h</FilePath>
             </File>
             <File>
               <FileName>app_main.h</FileName>
@@ -2067,6 +2107,16 @@
               <FilePath>../CM7/ApplicationV3/Tasks/product_control.c</FilePath>
             </File>
             <File>
+              <FileName>product_system.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Tasks/product_system.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_system.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/ApplicationV3/Tasks/product_system.h</FilePath>
+            </File>
+            <File>
               <FileName>product_control.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/ApplicationV3/Tasks/product_control.h</FilePath>
@@ -2268,6 +2318,100 @@
               <FileName>ipc_service.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/Service/IPC/ipc_service.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Service / Configuration</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>2</AlwaysBuild>
+              <GenerateAssemblyFile>2</GenerateAssemblyFile>
+              <AssembleAssemblyFile>2</AssembleAssemblyFile>
+              <PublicsOnly>2</PublicsOnly>
+              <StopOnExitCode>11</StopOnExitCode>
+              <CustomArgument />
+              <IncludeLibraryModules />
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+            <GroupArmAds>
+              <Cads>
+                <interw>2</interw>
+                <Optim>0</Optim>
+                <oTime>2</oTime>
+                <SplitLS>2</SplitLS>
+                <OneElfS>2</OneElfS>
+                <Strict>2</Strict>
+                <EnumInt>2</EnumInt>
+                <PlainCh>2</PlainCh>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <wLevel>4</wLevel>
+                <uThumb>2</uThumb>
+                <uSurpInc>2</uSurpInc>
+                <uC99>2</uC99>
+                <uGnu>2</uGnu>
+                <useXO>2</useXO>
+                <v6Lang>0</v6Lang>
+                <v6LangP>0</v6LangP>
+                <vShortEn>2</vShortEn>
+                <vShortWch>2</vShortWch>
+                <v6Lto>2</v6Lto>
+                <v6WtE>2</v6WtE>
+                <v6Rtti>2</v6Rtti>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Cads>
+              <Aads>
+                <interw>2</interw>
+                <Ropi>2</Ropi>
+                <Rwpi>2</Rwpi>
+                <thumb>2</thumb>
+                <SplitLS>2</SplitLS>
+                <SwStkChk>2</SwStkChk>
+                <NoWarn>2</NoWarn>
+                <uSurpInc>2</uSurpInc>
+                <useXO>2</useXO>
+                <ClangAsOpt>0</ClangAsOpt>
+                <VariousControls>
+                  <MiscControls />
+                  <Define />
+                  <Undefine />
+                  <IncludePath />
+                </VariousControls>
+              </Aads>
+            </GroupArmAds>
+          </GroupOption>
+          <Files>
+            <File>
+              <FileName>config_model.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/Configuration/config_model.c</FilePath>
+            </File>
+            <File>
+              <FileName>config_model.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/Configuration/config_model.h</FilePath>
+            </File>
+            <File>
+              <FileName>config_manager.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/Configuration/config_manager.c</FilePath>
+            </File>
+            <File>
+              <FileName>config_manager.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/Configuration/config_manager.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -6701,6 +6845,36 @@
               <FilePath>../CM4/Application/UI/product_menu.c</FilePath>
             </File>
             <File>
+              <FileName>product_network.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM4/Application/UI/product_network.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_network.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM4/Application/UI/product_network.h</FilePath>
+            </File>
+            <File>
+              <FileName>product_system_view.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM4/Application/UI/product_system_view.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_system_view.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM4/Application/UI/product_system_view.h</FilePath>
+            </File>
+            <File>
+              <FileName>product_storage.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM4/Application/UI/product_storage.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_storage.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM4/Application/UI/product_storage.h</FilePath>
+            </File>
+            <File>
               <FileName>product_menu.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM4/Application/UI/product_menu.h</FilePath>
@@ -6848,6 +7022,16 @@
               <FileName>app_main.c</FileName>
               <FileType>1</FileType>
               <FilePath>../CM7/ApplicationV3/Core/app_main.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_configuration.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Core/product_configuration.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_configuration.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/ApplicationV3/Core/product_configuration.h</FilePath>
             </File>
             <File>
               <FileName>app_main.h</FileName>
@@ -7025,6 +7209,16 @@
               <FilePath>../CM7/ApplicationV3/Services/Network/network_service.c</FilePath>
             </File>
             <File>
+              <FileName>network_product.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Services/Network/network_product.c</FilePath>
+            </File>
+            <File>
+              <FileName>network_product.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/ApplicationV3/Services/Network/network_product.h</FilePath>
+            </File>
+            <File>
               <FileName>network_frames.c</FileName>
               <FileType>1</FileType>
               <FilePath>../CM7/ApplicationV3/Services/Network/network_frames.c</FilePath>
@@ -7053,6 +7247,16 @@
               <FileName>product_control.c</FileName>
               <FileType>1</FileType>
               <FilePath>../CM7/ApplicationV3/Tasks/product_control.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_system.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/ApplicationV3/Tasks/product_system.c</FilePath>
+            </File>
+            <File>
+              <FileName>product_system.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/ApplicationV3/Tasks/product_system.h</FilePath>
             </File>
             <File>
               <FileName>product_control.h</FileName>
@@ -7118,6 +7322,31 @@
               <FileName>ipc_service.h</FileName>
               <FileType>5</FileType>
               <FilePath>../CM7/Service/IPC/ipc_service.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>CM7 / Service / Configuration</GroupName>
+          <Files>
+            <File>
+              <FileName>config_model.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/Configuration/config_model.c</FilePath>
+            </File>
+            <File>
+              <FileName>config_model.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/Configuration/config_model.h</FilePath>
+            </File>
+            <File>
+              <FileName>config_manager.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/Configuration/config_manager.c</FilePath>
+            </File>
+            <File>
+              <FileName>config_manager.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/Configuration/config_manager.h</FilePath>
             </File>
           </Files>
         </Group>
