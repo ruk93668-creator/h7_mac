@@ -51,13 +51,17 @@ flowchart LR
 | `audit` | 核对冻结生产/工程输入和历史证据原字节 |
 | `selftest`、`vertical` | 基础设施故障注入与真实 O0/O2 工具纵向链 |
 | `p2-core`、`p2-hal`、`p2-diagnostics` | Q1.1～Q1.4-R2、真实 HAL、SFDP/Quad/H1/H2 软件测试 |
+| `p2-h1-supplement` | 显式冻结真实历史AXF输入，独立补充原条件测试，不追认旧skip |
 | `p2-pc` | 原 H1/H2 PC 工具方法；不把合成输入称为现场数据 |
 | `p2-complete` | 冻结 P0 的 1,511 上下文逐项绑定到规范 CaseResult |
 | `p3-product` | 19 个 V3 profile 的独立 main/candidate O0/O2 |
 | `p3-history`、`p3-usb` | 历史原生回归及 USB 历史/当前布局双轨 |
+| `p3-product-compare` | 完整19×O0/O2双侧严格记录与实际输入比较 |
+| `p3-coex-firmware` | 只准备并绑定共存HEX/配对CM4与下载范围，绝不下载 |
 | `p3-builds` | 正式六构建、独立共存构建、共存 Mock 和封存镜像比较 |
 | `p4-reference` | 只作为独立旧 BSP/V3/COEX 控制，执行原入口并透明记录 |
 | `p4-history-reference`、`p4-usb-reference` | 原历史/USB 控制，实际捕获嵌套编译与临时头文件 |
+| `p4-coex-pc-bridge` | 32个共存Mock与15个PC逻辑方法的独立旧新桥 |
 | `p4-p2-bridge`、`p4-v3-bridge`、`p4-history-closure` | 保留缺口的逐项语义、原源码与实际优化对照 |
 | `audit-config`、`audit-records` | 配置域及严格 schema/图审计 |
 | `verify`、`report`、`export-review` | 全封包复核、报告与非独立审计子集导出 |

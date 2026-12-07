@@ -34,3 +34,9 @@
 ## 尚未通过的边界
 
 P4还需逐项审查真实旧控制与新体系的参数/输入语义，不能仅凭本报告或总数宣称全等价。Q2/Q3/Q4设计资产没有伪造成已执行测试。本轮无生产代码、正式Keil、旧测试断言或H1/H2原始证据变更，无Flash操作。
+
+## 真实历史AXF补充
+
+随后只读检索原工作树发现可信H1历史构建，核验原manifest、AXF、项目、日志和源SHA后，独立补测原H1类10/10 PASS，无skip。实际新增逻辑覆盖只计此前两个AXF条件ID，其余八项是补充回归；原primary与P4桥的NOT_RUN原记录保持不变。新证据见 `TIR_P4_H1_AxfSupplement.md` 和独立审计子集，不能把这次离线ELF验证说成实板操作。
+
+严格新导出已完成：`Tests/QspiMainlineR1/evidence/p2/accepted_v2/` 共六包，2,922个选中文件；逐文件SHA、完整路径集、声明快照/工具排除复核通过。`TIR_P2_ReviewExport.json`保存各selection与全包摘要。子集不含依赖/固件载荷，不是独立全封包。

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T2AD\\20261207T035049Z-0f2f4eff4d1f-7a579d3868db4554be7014ba497f2df2\\inputs\\sfdp-O0\\legacy_original",
+  "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+  "input_set_id": "5184ecb4be387e9f96c7bbeda6fdaa9849466cc9856107be4d07c33de8ff6893",
+  "files": [
+    {
+      "path": "Tests/QspiFlashQ1/behavior_test.c",
+      "bytes": 12132,
+      "sha256": "3291774b6559b1ee627e62b496df301766d34d0152b97f74176677ac259df974",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "cac646a6fae73e5d40b85a2c87fdfaf33a819871",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/h1_test.c",
+      "bytes": 6965,
+      "sha256": "76c3e99fc6d28861e0fa2e00ece97a121c0e1682f1a96ae76412b118bc5feb8a",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "743f4a40e4fdd1b07f25db772cc9ee097e39ad8b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/hardware/q12_scan.h",
+      "bytes": 4065,
+      "sha256": "1a06e6f2c3fc247c4e41db29d407e3d0e264347a3bf4679aeeecc5ade5b8a56e",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "0873f826c87fae62a5326579d25bf971fd09cc7f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/hardware/qspi_h1.h",
+      "bytes": 1060,
+      "sha256": "93655389dc1b832d691c6588412b3a20c0077c08dd72ec1113f1b66c896f661b",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "04824484c0659217603eed3ba346db01c46d8334",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/hardware/qspi_h1.inc",
+      "bytes": 11212,
+      "sha256": "2d9884ed18457e74162f9094a3db02230f73278b810e7ceea5112de325047a8d",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "576b547f5816d5601b572a231d24461b8a315dd1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/hardware/qspi_quad_id.h",
+      "bytes": 412,
+      "sha256": "0ad26a14cfc953051cc4cde6fc741bf55bb553be589531cb3b5b1ea65d3e37ec",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "6cb9a05b9de533dc140eb6912b1105127cc5004e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/hardware/qspi_quad_id_probe.h",
+      "bytes": 1358,
+      "sha256": "a9a68c12cae6aa3113764cada7cd960e49e2de9c6c566db70c906c928737c347",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "db2ed3a544ce49f7a32d98566a94839bf166674c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/hardware/qspi_sfdp_diagnostic.h",
+      "bytes": 272,
+      "sha256": "5a6eeb405afec5cc95cf0acf1914b48550fdcb7a4e0278aef5d98cf7f2ef8f4c",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "5fb01935e43509e574acfce6012fbead8c211031",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/hardware/qspi_sfdp_probe.h",
+      "bytes": 3129,
+      "sha256": "3886b2499d55bdea9bbc7e727659c8b4c37b16a1ece5a8354fdd00e333eb9556",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "fcdceb16926945d027575252185f68c982c50a48",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/quad_id_test.c",
+      "bytes": 5512,
+      "sha256": "6cc99b3cebb85666d8c9eb64ca4d1b892979353cc659c03686cc14aa3e96a240",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "bb1de35c7ae71559d1cdddcbfd668334d08cd29c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/read_test.c",
+      "bytes": 11774,
+      "sha256": "669dbb7a58ba94db0f4fd10dc059172e625c155f24f8ae3560282bcce68b87e7",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "ca9cb3a24b323b89b0e22d69a68477f88c027938",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/recovery_test.c",
+      "bytes": 20446,
+      "sha256": "c44720f21ebf77661293747c8609de44594b534e3cba3068349795bc96883721",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "1fda2ee5da8a0270ca9338776f118f0f99c0745c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/run_sfdp_tests.py",
+      "bytes": 822,
+      "sha256": "eef395d87781c7a2a608af13bfd84a4d8b4b52031983fbdfe3f576a61322866e",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "192c2ed2bbc95c63ee5600d692a738e691d1ecb0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/run_tests.py",
+      "bytes": 4627,
+      "sha256": "3c611c2b0febefb1cb189bac6d906b38ff1e56cbfaac0f9c50eed514be86c01a",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "6b7a52c380337d80638172b8e042f6a0d07c9ade",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/sfdp_test.c",
+      "bytes": 4272,
+      "sha256": "ca2621743538380cbdf0cee6a6410deb4a52fee815a4dcdf654d926fe58cead2",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "444acf8b5c8ddb6e27e4b1f33c345d5523dd08ac",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/write_test.c",
+      "bytes": 15808,
+      "sha256": "0868510a7e94e39448781c59e19305f2e0799d4b11ee2e604e0e722f6230db11",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "17d62209b3b4227130e004654ee6970fe7aae470",
+      "git_mode": "100644"
+    }
+  ],
+  "manifest_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T2AD\\20261207T035049Z-0f2f4eff4d1f-7a579d3868db4554be7014ba497f2df2\\inputs\\sfdp-O0\\legacy_original.snapshot.json",
+  "git_read_context": {
+    "prefix_argv": [
+      "git",
+      "-c",
+      "safe.directory=D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree"
+    ],
+    "cwd_raw": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree",
+    "policy": "Explicit selected resolved repository only; no global Git configuration changes"
+  }
+}

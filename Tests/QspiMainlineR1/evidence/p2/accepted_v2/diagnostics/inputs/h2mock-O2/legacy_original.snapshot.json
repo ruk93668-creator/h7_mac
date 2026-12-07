@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T2AD\\20261207T035049Z-0f2f4eff4d1f-7a579d3868db4554be7014ba497f2df2\\inputs\\h2mock-O2\\legacy_original",
+  "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+  "input_set_id": "282995da0a3350235c7464bb6fd7c5964e18cb50781d493b501b982718e82fe1",
+  "files": [
+    {
+      "path": "Tests/QspiFlashQ1/behavior_test.c",
+      "bytes": 12132,
+      "sha256": "3291774b6559b1ee627e62b496df301766d34d0152b97f74176677ac259df974",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "cac646a6fae73e5d40b85a2c87fdfaf33a819871",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/h2/h2.c",
+      "bytes": 16526,
+      "sha256": "eb700f76e3c1b4475d1e713dad69042a720907417b813670a6c473ffa5de83a6",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "0f7396d27793f38368e342cd10210683f231e62c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/h2/h2.h",
+      "bytes": 2198,
+      "sha256": "8964d2d947e49e1776e0dcea56f2289415f89891ca17d3fe9e7aeee5cad3b470",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "3069bd2d92830478d34f82ddf75470e46b7940d8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/h2/h2_mock.c",
+      "bytes": 7518,
+      "sha256": "d58862b20922ce45fb8843f9a24efe92a1bd3a99ca18743f53dff82d5f1c8d12",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "e1e5ba14e15e0a529111b176a55125a83258ada2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/h2/run_mock.py",
+      "bytes": 1548,
+      "sha256": "d4e70769c0d444be819449aa9338e87bbf386ab4e4ae025e36651cbdb7fa3c1a",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "15831dcf1dd7ad9f2fff8f1dfcddeaa8787888e0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/read_test.c",
+      "bytes": 11774,
+      "sha256": "669dbb7a58ba94db0f4fd10dc059172e625c155f24f8ae3560282bcce68b87e7",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "ca9cb3a24b323b89b0e22d69a68477f88c027938",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/recovery_test.c",
+      "bytes": 20446,
+      "sha256": "c44720f21ebf77661293747c8609de44594b534e3cba3068349795bc96883721",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "1fda2ee5da8a0270ca9338776f118f0f99c0745c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/run_tests.py",
+      "bytes": 4627,
+      "sha256": "3c611c2b0febefb1cb189bac6d906b38ff1e56cbfaac0f9c50eed514be86c01a",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "6b7a52c380337d80638172b8e042f6a0d07c9ade",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/write_test.c",
+      "bytes": 15808,
+      "sha256": "0868510a7e94e39448781c59e19305f2e0799d4b11ee2e604e0e722f6230db11",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "17d62209b3b4227130e004654ee6970fe7aae470",
+      "git_mode": "100644"
+    }
+  ],
+  "manifest_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T2AD\\20261207T035049Z-0f2f4eff4d1f-7a579d3868db4554be7014ba497f2df2\\inputs\\h2mock-O2\\legacy_original.snapshot.json",
+  "git_read_context": {
+    "prefix_argv": [
+      "git",
+      "-c",
+      "safe.directory=D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree"
+    ],
+    "cwd_raw": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree",
+    "policy": "Explicit selected resolved repository only; no global Git configuration changes"
+  }
+}

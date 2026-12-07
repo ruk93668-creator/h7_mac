@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T2AC\\20261207T035052Z-2d4049b6a3a4-6edda0a546d84728ad4f006fcd74120e\\inputs\\r2-O2\\legacy_original",
+  "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+  "input_set_id": "f7bb773f392a40aeeec8a5259d5ae881a60da9b0e9e2e23cfb65cd6e03bab796",
+  "files": [
+    {
+      "path": "Tests/QspiFlashQ1/behavior_test.c",
+      "bytes": 12132,
+      "sha256": "3291774b6559b1ee627e62b496df301766d34d0152b97f74176677ac259df974",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "cac646a6fae73e5d40b85a2c87fdfaf33a819871",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/read_test.c",
+      "bytes": 11774,
+      "sha256": "669dbb7a58ba94db0f4fd10dc059172e625c155f24f8ae3560282bcce68b87e7",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "ca9cb3a24b323b89b0e22d69a68477f88c027938",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/recovery_test.c",
+      "bytes": 20446,
+      "sha256": "c44720f21ebf77661293747c8609de44594b534e3cba3068349795bc96883721",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "1fda2ee5da8a0270ca9338776f118f0f99c0745c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/run_q14_r1_tests.py",
+      "bytes": 1910,
+      "sha256": "4fa3f5aa2aeceaaa6717ae587c45e504a617a719df533c9b3250c530903777a3",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "63986eca9c044d6ce585a6d5a11c3ca599b47c3d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/run_tests.py",
+      "bytes": 4627,
+      "sha256": "3c611c2b0febefb1cb189bac6d906b38ff1e56cbfaac0f9c50eed514be86c01a",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "6b7a52c380337d80638172b8e042f6a0d07c9ade",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/write_test.c",
+      "bytes": 15808,
+      "sha256": "0868510a7e94e39448781c59e19305f2e0799d4b11ee2e604e0e722f6230db11",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "17d62209b3b4227130e004654ee6970fe7aae470",
+      "git_mode": "100644"
+    }
+  ],
+  "manifest_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T2AC\\20261207T035052Z-2d4049b6a3a4-6edda0a546d84728ad4f006fcd74120e\\inputs\\r2-O2\\legacy_original.snapshot.json",
+  "git_read_context": {
+    "prefix_argv": [
+      "git",
+      "-c",
+      "safe.directory=D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree"
+    ],
+    "cwd_raw": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree",
+    "policy": "Explicit selected resolved repository only; no global Git configuration changes"
+  }
+}

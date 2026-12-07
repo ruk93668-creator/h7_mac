@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T2AH\\20261207T035047Z-11e30c42923d-9204fc517d7b4cb993a3731633948e7a\\inputs\\q14-O2\\legacy_original",
+  "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+  "input_set_id": "3f6552aa04440163be765f93210250667c2045fe2683bb94aedbf0fc18a7c249",
+  "files": [
+    {
+      "path": "Tests/QspiFlashQ1/h2/bsp_qspi_h2.c",
+      "bytes": 319,
+      "sha256": "e773d0bcf0dbbacc775bc1448918639976f2050db48ea24fbe035c0557512a00",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "1b19ee2885382649e1e8e2e965df49e8102b38ad",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/h2/h2.c",
+      "bytes": 16526,
+      "sha256": "eb700f76e3c1b4475d1e713dad69042a720907417b813670a6c473ffa5de83a6",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "0f7396d27793f38368e342cd10210683f231e62c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/h2/h2.h",
+      "bytes": 2198,
+      "sha256": "8964d2d947e49e1776e0dcea56f2289415f89891ca17d3fe9e7aeee5cad3b470",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "3069bd2d92830478d34f82ddf75470e46b7940d8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/h2/h2_hal_test.c",
+      "bytes": 2429,
+      "sha256": "9915f797a9fccf959729a81085e1ba174e13da869d9f74c236e5fa8d4ac1831a",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "5995a29553e2f8478fdaee367b515d3b11f214e0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/hal_link_test.c",
+      "bytes": 2100,
+      "sha256": "60b6d9c81db011bd9e9fc4707ab20b86047e4d21932defb1075506a6574fe11c",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "f0c0fc1484cac66bc50a9a9047b019230bc8d3d2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/q13_hal_gate.c",
+      "bytes": 770,
+      "sha256": "55db2203f4004bb5689fe8157e5fb7695c39e27b9202181d0c355dd7404b07f5",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "f9357847ac2bf1051cd568c30ca987c32325975b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/q14_hal_recovery.c",
+      "bytes": 1254,
+      "sha256": "6b69df7de45930041722d0fac7e806261db6b2caf80e424861763280e764781f",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "ac79353a38eced421f8d1806bdbe085659cef501",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/run_hal_link.py",
+      "bytes": 3474,
+      "sha256": "d6b48d64aac4ad91e6c33d7e78eb144bc18f493bc988bcf343e4a3c111c3f4f5",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "d4ba0b3bf744447cc4fc355aab422d910816f531",
+      "git_mode": "100644"
+    },
+    {
+      "path": "Tests/QspiFlashQ1/run_q14_hal.py",
+      "bytes": 1791,
+      "sha256": "77576d1c93fa8f90118c391225b2f651ea880a1980048e1e13b4e04e068decaf",
+      "revision": "3a5c942dfd1420788102b11cc5271b188f319bf2",
+      "git_blob": "be9a2289a2277ff0a4e47f6e3275cb88e8ba3a09",
+      "git_mode": "100644"
+    }
+  ],
+  "manifest_path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\T2AH\\20261207T035047Z-11e30c42923d-9204fc517d7b4cb993a3731633948e7a\\inputs\\q14-O2\\legacy_original.snapshot.json",
+  "git_read_context": {
+    "prefix_argv": [
+      "git",
+      "-c",
+      "safe.directory=D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree"
+    ],
+    "cwd_raw": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QspiMainlineR1\\worktree",
+    "policy": "Explicit selected resolved repository only; no global Git configuration changes"
+  }
+}
