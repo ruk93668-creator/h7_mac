@@ -100,7 +100,20 @@ def discover(repo: Path | str) -> dict:
         old_runners_executed=False)
 
 
-def prepare(repo: Path | str,workspace: Path | str,variant: str,profile: str,optimization: str) -> dict:
+def freeze_product(repo,workspace,variant):
+    """原 USB C 夹具与只读产品每 variant 共享，不复制优化级别无关输入。"""
+    if variant not in VARIANTS:raise IntegrityError("unknown USB variant")
+    repo=Path(repo).resolve()
+    fixture_paths=_git(repo,"ls-tree","-r","--name-only",TEST_REVISION,"Tests/UsbCoreDecoupling","Tests/UsbDeviceStage1").decode().splitlines()+[CORE_SOURCE]
+    overlays=[]
+    for path in fixture_paths:
+        data=_git(repo,"show",TEST_REVISION+":"+path)
+        overlays.append(dict(target_path=path,source_revision=TEST_REVISION,source_path=path,before_sha256=None,
+                             after_sha256=hashlib.sha256(data).hexdigest(),reason="Identical frozen USB assertion fixture, never production overlay"))
+    return materialize(repo,VARIANTS[variant],Path(workspace),paths=ROOTS,overlays=overlays)
+
+
+def prepare(repo: Path | str,workspace: Path | str,variant: str,profile: str,optimization: str,*,product_snapshot=None) -> dict:
     if variant not in VARIANTS or profile not in {"historical","current-layout"} or optimization not in {"O0","O2"}:
         raise IntegrityError("explicit known variant/profile/O0-O2 required")
     repo,workspace=Path(repo).resolve(),Path(workspace).resolve();workspace.mkdir(parents=True,exist_ok=False)
@@ -111,13 +124,9 @@ def prepare(repo: Path | str,workspace: Path | str,variant: str,profile: str,opt
     if variant=="candidate":
         diff=_git(repo,"diff","--name-only",HISTORICAL_CANDIDATE,VARIANTS[variant],"--",*ROOTS)
         if diff.strip():raise IntegrityError("candidate production differs from frozen F-01 product; independent review required")
-    fixture_paths=_git(repo,"ls-tree","-r","--name-only",TEST_REVISION,"Tests/UsbCoreDecoupling","Tests/UsbDeviceStage1").decode().splitlines()+[CORE_SOURCE]
-    overlays=[]
-    for path in fixture_paths:
-        data=_git(repo,"show",TEST_REVISION+":"+path)
-        overlays.append(dict(target_path=path,source_revision=TEST_REVISION,source_path=path,before_sha256=None,
-                             after_sha256=hashlib.sha256(data).hexdigest(),reason="Identical frozen USB assertion fixture, never production overlay"))
-    product=materialize(repo,VARIANTS[variant],workspace/"product",paths=ROOTS,overlays=overlays)
+    product=product_snapshot or freeze_product(repo,workspace/"product",variant)
+    if product.revision!=VARIANTS[variant]:raise IntegrityError("shared USB snapshot revision mismatch")
+    verify_snapshot(product)
     config=workspace/"config.c"
     with config.open("xb") as stream:stream.write(CONFIG_SOURCE.encode("utf-8"))
     if raw_sha256(product.root/CORE_SOURCE)!=mapping["core_source_sha256"]:raise IntegrityError("Core C fixture changed")
@@ -163,6 +172,10 @@ def build_component(runner,prepared: dict,component: str,*,dependencies=(),deadl
     from ..evidence import RecordStore,freeze_build_spec
     from ..model import CaseResult,ExpectedUnit,validate_record
     from ..planner import bind_build_plan,validate_build_plan
+    from ..runtime_inputs import verify_runtime,worker_environment
+    runtime=prepared.get("runtime_ref")
+    if runtime is None:raise IntegrityError("USB runtime inputs are not bound")
+    verify_runtime(runtime)
     if component not in prepared["components"]:raise IntegrityError("unknown USB component")
     if _runner_bindings()!=prepared["configuration"]["runner_sources"]:raise IntegrityError("Runner source changed after Prepare")
     fixture=Path(prepared["original_fixture"])
@@ -252,7 +265,7 @@ def build_component(runner,prepared: dict,component: str,*,dependencies=(),deadl
             process=runner.processes.spawn([sys.executable,"-m","tir.adapters.usb_descriptors","--component",component,"--image",str(folder/"usb.axf"),
                  "--product",prepared["product_snapshot"]["root"],"--fixture",str(fixture_copy),"--output",str(output),"--optimization",prepared["optimization"]],copied,
                  attempt_id=attempt["attempt_id"],role="ASSERTIONS",timeout_ms=remaining,
-                 environment={"PYTHONPATH":os.pathsep.join([str(copied),*[str(Path(p).resolve()) for p in dependencies]]),"PYTHONIOENCODING":"utf-8","PYTHONDONTWRITEBYTECODE":"1"})
+                 environment={**worker_environment(runtime),"PYTHONPATH":os.pathsep.join([str(copied),runtime["pythonpath"]]),"PYTHONIOENCODING":"utf-8"})
             if output.is_file():observations=json.loads(output.read_bytes())
         else:blocked_stage="CELL_DEADLINE"
     if diagnostic_only and not blocked_by:blocked_stage="DECLARED_MISSING_INPUT"
@@ -307,7 +320,8 @@ def build_component(runner,prepared: dict,component: str,*,dependencies=(),deadl
     from .comparison import bind_inputs
     proof=bind_inputs(tools,folder,rows,assertions=source_paths,runner_sources=prepared["configuration"]["runner_sources"],source_root=Path(__file__).resolve().parents[2],
                       configuration=dict(component=component,profile=prepared["profile"],optimization=prepared["optimization"],flags=logical_flags,entry=spec["entry"],scatter_sha256=hashlib.sha256(spec["scatter_text"].encode()).hexdigest() if "scatter_text" in spec else raw_sha256(Path(spec["scatter_path"])),original_cases=spec["cases"],link_order=spec["link_order"],link_flags=spec["link_flags"],missing_inputs=missing),
-                      extra_assertions=[(Path(prepared["generated_config_path"]),"tests/generated/config.c")],linked=linked)
+                      extra_assertions=[(Path(prepared["generated_config_path"]),"tests/generated/config.c")],linked=linked,runtime_ref=runtime)
+    verify_runtime(runtime)
     return dict(component=component,variant=prepared["variant"],profile=prepared["profile"],optimization=prepared["optimization"],attempt_id=attempt["attempt_id"],
              cases=len(rows),passed=sum(r["status"]=="PASS" for r in rows),failures=sum(r["status"]=="FAIL" for r in rows),not_run=sum(r["status"]=="NOT_RUN" for r in rows),
              build_attempt_state=closure["state"],results=rows,comparison_binding=proof,diagnostic_object_only=diagnostic_only,missing_inputs=missing,
@@ -391,6 +405,8 @@ def core_worker(image: Path) -> dict:
 
 
 def worker(argv=None):
+    from ..runtime_inputs import worker_attest
+    runtime_before=worker_attest()
     parser=argparse.ArgumentParser()
     parser.add_argument("--component",choices=("descriptor","core"),required=True)
     parser.add_argument("--image",type=Path,required=True);parser.add_argument("--product",type=Path,required=True)
@@ -399,7 +415,7 @@ def worker(argv=None):
     args=parser.parse_args(argv)
     if args.component=="descriptor":result=descriptor_worker(args.image,args.product,args.fixture)
     else:result=core_worker(args.image)
-    result.update(optimization=args.optimization,component=args.component)
+    result.update(optimization=args.optimization,component=args.component,runtime_before=runtime_before,runtime_after=worker_attest())
     with args.output.open("xb") as stream:stream.write(canonical_bytes(result)+b"\n")
     return int(result["status"]!="PASS")
 

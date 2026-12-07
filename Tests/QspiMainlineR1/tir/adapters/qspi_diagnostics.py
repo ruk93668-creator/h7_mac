@@ -51,9 +51,9 @@ def discover(repo,profile):
     return result
 
 
-def prepare(repo,workspace,profile,optimization,*,product_snapshot=None):
+def prepare(repo,workspace,profile,optimization,*,product_snapshot=None,runtime=None):
     spec=PROFILES[profile]
-    result=engine.prepare(repo,workspace,profile,optimization,profile_spec=spec,fixture_names=fixture_names(repo,profile),product_snapshot=product_snapshot)
+    result=engine.prepare(repo,workspace,profile,optimization,profile_spec=spec,fixture_names=fixture_names(repo,profile),product_snapshot=product_snapshot,runtime=runtime)
     result["worker_module"]="tir.adapters.qspi_diagnostics"
     config=result["configuration"]
     config["input_profile"]="unmodified-production-bsp" if profile=="h2mock" else "historical-diagnostic-wrapper"
@@ -170,6 +170,8 @@ class PCResult(unittest.TextTestResult):
 
 
 def pc_worker(prepared,output):
+    from ..runtime_inputs import worker_attest
+    runtime_before=worker_attest()
     root=Path(prepared["original_root"])
     for binding in prepared["original_source_bindings"]:
         if raw_sha256(root/binding["path"])!=binding["sha256"]:raise IntegrityError("PC frozen source changed")
@@ -189,7 +191,7 @@ def pc_worker(prepared,output):
         suite=h2_pc_suite(layout,scratch)
     text=io.StringIO();result=unittest.TextTestRunner(stream=text,verbosity=2,resultclass=PCResult).run(suite)
     rows=[dict(case_id=name,**result.outcomes.get(name,dict(status="NOT_RUN",reason="no recorded method execution")),assertion_count=None,assertion_count_kind="NOT_RECORDED") for name in prepared["case_ids"]]
-    record=dict(cases=rows,raw_output=text.getvalue(),status="PASS" if result.wasSuccessful() and not result.skipped else "NEEDS_FIX",hardware="NOT_RUN",input_kind="SOFTWARE_SYNTHETIC_ONLY")
+    record=dict(cases=rows,raw_output=text.getvalue(),status="PASS" if result.wasSuccessful() and not result.skipped else "NEEDS_FIX",hardware="NOT_RUN",input_kind="SOFTWARE_SYNTHETIC_ONLY",runtime_before=runtime_before,runtime_after=worker_attest())
     with Path(output).open("xb") as stream:stream.write(canonical_bytes(record)+b"\n")
     return record
 
@@ -200,6 +202,7 @@ def run_pc(repo,output,kind,dependencies=(),*,h2_evidence_root=None,mock_optimiz
     from ..runner import Runner
     from ..evidence import verify,seal,write_new,freeze_build_spec,RecordStore
     from ..model import CaseResult,validate_record
+    from ..runtime_inputs import prepare_runtime,verify_runtime,worker_environment
     admission=audit(Path(repo))
     if admission["status"]!="PASS":raise IntegrityError("frozen product/history admission failed")
     exports=[];source_run=None
@@ -218,10 +221,12 @@ def run_pc(repo,output,kind,dependencies=(),*,h2_evidence_root=None,mock_optimiz
     runner=Runner.create(output,plan_digest=structural_digest("tir.pc-plan",plan));final=None
     try:
         write_new(runner.root/"inputs/plan.json",plan);write_new(runner.root/"inputs/admission.json",admission)
+        # 两个条件 AXF 测试仍禁用；PC 软件用例只依赖标准库。
+        runtime=prepare_runtime(runner.root,dependencies,packages=())
         prepared=prepare_pc(repo,runner.root/"inputs/pc",kind,h2_exports=exports)
         code=prepared["runner_sources"]
         input_id=structural_digest("tir.pc-input",dict(sources=prepared["original_source_bindings"],class_ast=prepared["original_class_ast_sha256"],runner_sources=code,
-                      exports=[dict(name=Path(r["path"]).name,sha256=r["sha256"],bytes=r["bytes"]) for r in prepared["synthetic_exports"]]))
+                      exports=[dict(name=Path(r["path"]).name,sha256=r["sha256"],bytes=r["bytes"]) for r in prepared["synthetic_exports"]],runtime_id=runtime["runtime_id"]))
         cell_id=f"pc-{kind}/synthetic/host/NOT_APPLICABLE";ref=f"inputs/pc-{kind}-build-spec.json"
         digest=freeze_build_spec(runner.root,ref,dict(expected_units=[],expected_links=[],no_link_reason="Host Python unittest only; no compiler or product image",input=prepared))
         attempt=runner.attempts.allocate(cell_id,input_id,digest,[],[],build_spec_ref=ref,expected_units=[],expected_links={},expected_link_specs=[])
@@ -236,10 +241,11 @@ def run_pc(repo,output,kind,dependencies=(),*,h2_evidence_root=None,mock_optimiz
                 with target.open("xb") as stream:stream.write(data)
             process=runner.processes.spawn([sys.executable,"-m","tir.adapters.qspi_diagnostics","--pc","--request",str(runner.root/"inputs/pc/pc_prepared.json"),"--output",str(result_path)],copied,
                         attempt_id=attempt["attempt_id"],role="PC_TEST",timeout_ms=timeout_ms,
-                        environment={"PYTHONPATH":os.pathsep.join([str(copied),*[str(Path(d).resolve()) for d in dependencies]]),"PYTHONIOENCODING":"utf-8","PYTHONDONTWRITEBYTECODE":"1"})
+                        environment={**worker_environment(runtime),"PYTHONPATH":os.pathsep.join([str(copied),runtime["pythonpath"]]),"PYTHONIOENCODING":"utf-8"})
             if result_path.is_file():observations=json.loads(result_path.read_bytes())
             runner.attempts.finish(attempt["attempt_id"])
         else:runner.attempts.transition(attempt["attempt_id"],"BLOCKED","new H2 synthetic exports not supplied")
+        verify_runtime(runtime)
         refs=[]
         if observations:refs.append(dict(artifact_ref=result_path.relative_to(runner.root).as_posix(),sha256=raw_sha256(result_path),bytes=result_path.stat().st_size,kind="OBSERVATIONS"))
         if process:
@@ -329,8 +335,11 @@ def worker(argv=None):
     args=parser.parse_args(argv);request=json.loads(args.request.read_bytes())
     if args.pc:result=pc_worker(request,args.output)
     else:
+        from ..runtime_inputs import worker_attest
+        runtime_before=worker_attest()
         if request["optimization"]!=args.optimization or args.axf is None:raise IntegrityError("diagnostic optimization/image mismatch")
         result=engine.emulate(args.axf,request,profile_spec=PROFILES[request["profile"]],export_dir=args.output.parent)
+        result.update(runtime_before=runtime_before,runtime_after=worker_attest())
         with args.output.open("xb") as stream:stream.write(canonical_bytes(result)+b"\n")
     return int(result["status"]!="PASS")
 

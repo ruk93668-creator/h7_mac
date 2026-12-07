@@ -4,7 +4,7 @@ from pathlib import Path
 from ..hashes import IntegrityError,canonical_bytes,raw_sha256
 
 
-def bind_inputs(tools,folder,rows,*,assertions,runner_sources,source_root,configuration,extra_assertions=(),linked=None):
+def bind_inputs(tools,folder,rows,*,assertions,runner_sources,source_root,configuration,extra_assertions=(),linked=None,runtime_ref=None):
     """所有非产品输入必须原字节一致；实际配置差异由比较器明确阻断。"""
     folder=Path(folder);root=tools.root;files=[];used_paths=set();used_logical=set()
     def bind(path,logical,role):
@@ -27,6 +27,11 @@ def bind_inputs(tools,folder,rows,*,assertions,runner_sources,source_root,config
     for library in linked.get("resolved_libraries",[]) if linked else []:
         path=Path(library.get("physical_path",library.get("path","")))
         if path.is_file():bind(path,"tools/libraries/"+library["sha256"]+"/"+path.name,"TOOL")
+    if runtime_ref is None:raise IntegrityError("comparison requires bound worker runtime inputs")
+    from ..runtime_inputs import comparison_files
+    for row in comparison_files(runtime_ref):
+        if row["path"] in used_paths or row["logical_path"] in used_logical:raise IntegrityError("duplicate runtime comparison input")
+        used_paths.add(row["path"]);used_logical.add(row["logical_path"]);files.append(row)
     config=folder/"comparison_configuration.json"
     with config.open("xb") as stream:stream.write(canonical_bytes(configuration)+b"\n")
     bind(config,"tests/configuration.json","CONFIG")

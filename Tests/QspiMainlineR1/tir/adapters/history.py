@@ -98,18 +98,27 @@ def _include_flags(root,paths):
     return flags
 
 
-def prepare(repo: Path | str,workspace: Path | str,variant: str,optimization: str) -> dict:
-    """冻结产品与原测试字节，产生显式构建单元；不执行任何编译。"""
-    if variant not in VARIANTS or optimization not in {"O0","O2"}:raise IntegrityError("known variant and explicit optimization required")
-    repo,workspace=Path(repo).resolve(),Path(workspace).resolve();workspace.mkdir(parents=True,exist_ok=False)
-    mapping=discover(repo)
+def freeze_product(repo,workspace,variant):
+    """每个 Run/variant 只物化一份只读产品和原始测试输入。"""
+    if variant not in VARIANTS:raise IntegrityError("unknown history variant")
+    repo=Path(repo).resolve()
     test_prefixes=["Tests/MjpegSdramFifo","Tests/SdramRange","Tests/DcmiReplaceTarget","Tests/CameraStreamState/stubs","Tests/CameraMjpegStage03B/jpeg_fixture.inc"]
     files=_git(repo,"ls-tree","-r","--name-only",BASE,*test_prefixes).decode().splitlines()
     overlays=[]
     for path in files:
         data=_git(repo,"show",BASE+":"+path)
         overlays.append(dict(target_path=path,source_revision=BASE,source_path=path,before_sha256=None,after_sha256=hashlib.sha256(data).hexdigest(),reason="Frozen original history assertion fixture only"))
-    product=materialize(repo,VARIANTS[variant],workspace/"product",paths=ROOTS,overlays=overlays)
+    return materialize(repo,VARIANTS[variant],Path(workspace),paths=ROOTS,overlays=overlays)
+
+
+def prepare(repo: Path | str,workspace: Path | str,variant: str,optimization: str,*,product_snapshot=None) -> dict:
+    """冻结产品与原测试字节，产生显式构建单元；不执行任何编译。"""
+    if variant not in VARIANTS or optimization not in {"O0","O2"}:raise IntegrityError("known variant and explicit optimization required")
+    repo,workspace=Path(repo).resolve(),Path(workspace).resolve();workspace.mkdir(parents=True,exist_ok=False)
+    mapping=discover(repo)
+    product=product_snapshot or freeze_product(repo,workspace/"product",variant)
+    if product.revision!=VARIANTS[variant]:raise IntegrityError("shared history snapshot revision mismatch")
+    verify_snapshot(product)
     if raw_sha256(product.root/mapping["fifo"]["source"])!=mapping["fifo"]["sha256"]:raise IntegrityError("FIFO assertions changed")
     project=product.root/"MDK-ARM/h7_mac.uvprojx"
     include_project=_git(repo,"show",BASE+":MDK-ARM/h7_mac.uvprojx")
@@ -126,9 +135,9 @@ def prepare(repo: Path | str,workspace: Path | str,variant: str,optimization: st
     generated=workspace/"generated";generated.mkdir();(generated/"sys").mkdir()
     with (generated/"include_configuration.uvprojx").open("xb") as stream:stream.write(include_project)
     with (generated/"sys/mman.h").open("xb") as stream:stream.write(MMAN)
-    fifo_source='#define main UnusedHostMain\n#include "'+os.path.relpath(product.root/"Tests/MjpegSdramFifo/fifo_test.c",generated).replace("\\","/")+'"\n#undef main\nvoid *mmap(void *address, unsigned size, int protection, int flags, int fd, int offset)\n{ (void)address; (void)size; (void)protection; (void)flags; (void)fd; (void)offset; return 0; }\nunsigned HistoryRun(unsigned id) { if (id < 15U) Run(id+1U); else PayloadCase(); return 0U; }\n'
+    fifo_source='#define main UnusedHostMain\n#include "fifo_test.c"\n#undef main\nvoid *mmap(void *address, unsigned size, int protection, int flags, int fd, int offset)\n{ (void)address; (void)size; (void)protection; (void)flags; (void)fd; (void)offset; return 0; }\nunsigned HistoryRun(unsigned id) { if (id < 15U) Run(id+1U); else PayloadCase(); return 0U; }\n'
     with (generated/"fifo_wrapper.c").open("xb") as stream:stream.write(fifo_source.encode("utf-8"))
-    fifo_flags=["--cpu","Cortex-M7","--c99","--split_sections","-D__disable_irq=Test_FifoDisableIrq","-I",str(generated),"-I",str(product.root/"Tests/MjpegSdramFifo/stubs"),*shared]
+    fifo_flags=["--cpu","Cortex-M7","--c99","--split_sections","-D__disable_irq=Test_FifoDisableIrq","-I",str(generated),"-I",str(product.root/"Tests/MjpegSdramFifo"),"-I",str(product.root/"Tests/MjpegSdramFifo/stubs"),*shared]
     _,sdram_tree=_ast(repo,BASE,"Tests/SdramRange/run_tests.py")
     sdram_loop=next(n for n in sdram_tree.body if isinstance(n,ast.For) and isinstance(n.target,ast.Name) and n.target.id=="d")
     sdram_paths=ast.literal_eval(sdram_loop.iter)
@@ -166,6 +175,10 @@ def build_component(runner,prepared,component,*,dependencies=(),deadline_ms=3000
     from ..evidence import RecordStore,freeze_build_spec
     from ..model import CaseResult,ExpectedUnit,validate_record
     from ..planner import bind_build_plan,validate_build_plan
+    from ..runtime_inputs import verify_runtime,worker_environment
+    runtime=prepared.get("runtime_ref")
+    if runtime is None:raise IntegrityError("history runtime inputs are not bound")
+    verify_runtime(runtime)
     if component not in prepared["components"]:raise IntegrityError("unknown history component")
     if _runner_bindings()!=prepared["configuration"]["runner_sources"]:raise IntegrityError("history Runner changed after Prepare")
     spec=prepared["components"][component];product=Path(prepared["product_snapshot"]["root"])
@@ -247,7 +260,7 @@ def build_component(runner,prepared,component,*,dependencies=(),deadline_ms=3000
         with request.open("xb") as stream:stream.write(canonical_bytes(dict(optimization=prepared["optimization"],negative_results=negative_results,assertion_fixture=str(fixture_copy)))+b"\n")
         remaining=(end-time.monotonic_ns())//1_000_000
         if remaining>0:
-            process=runner.processes.spawn([sys.executable,"-m","tir.adapters.history","--component",component,"--image",str(folder/"unit_000.o" if no_link else image),"--request",str(request),"--output",str(output),"--optimization",prepared["optimization"]],copied,attempt_id=attempt["attempt_id"],role="ASSERTIONS",timeout_ms=remaining,environment={"PYTHONPATH":os.pathsep.join([str(copied),*[str(Path(d).resolve()) for d in dependencies]]),"PYTHONIOENCODING":"utf-8","PYTHONDONTWRITEBYTECODE":"1"})
+            process=runner.processes.spawn([sys.executable,"-m","tir.adapters.history","--component",component,"--image",str(folder/"unit_000.o" if no_link else image),"--request",str(request),"--output",str(output),"--optimization",prepared["optimization"]],copied,attempt_id=attempt["attempt_id"],role="ASSERTIONS",timeout_ms=remaining,environment={**worker_environment(runtime),"PYTHONPATH":os.pathsep.join([str(copied),runtime["pythonpath"]]),"PYTHONIOENCODING":"utf-8"})
             if output.is_file():observations=json.loads(output.read_bytes())
         else:stage="CELL_DEADLINE"
     snap=prepared["product_snapshot"];verify_snapshot(InputSnapshot(Path(snap["root"]),snap["revision"],snap["input_set_id"],tuple(snap["files"])))
@@ -285,7 +298,8 @@ def build_component(runner,prepared,component,*,dependencies=(),deadline_ms=3000
     proof_config=dict(component=component,optimization=prepared["optimization"],unit_configurations=[config_identity(d["flags"]) for d in definitions],
                       original_cases=cases,include_configuration=prepared["configuration"]["include_configuration"],entry=spec.get("entry"),scatter_sha256=None if no_link else scatter_sha)
     proof=bind_inputs(tools,folder,rows,assertions=assertions,runner_sources=prepared["configuration"]["runner_sources"],source_root=Path(__file__).resolve().parents[2],configuration=proof_config,
-                      extra_assertions=[(generated/item["path"],"tests/generated/"+item["path"]) for item in prepared["configuration"]["generated_sources"]],linked=linked)
+                      extra_assertions=[(generated/item["path"],"tests/generated/"+item["path"]) for item in prepared["configuration"]["generated_sources"]],linked=linked,runtime_ref=runtime)
+    verify_runtime(runtime)
     return dict(component=component,variant=prepared["variant"],profile="original",optimization=prepared["optimization"],attempt_id=attempt["attempt_id"],cases=len(rows),passed=sum(r["status"]=="PASS" for r in rows),failures=sum(r["status"]=="FAIL" for r in rows),not_run=sum(r["status"]=="NOT_RUN" for r in rows),results=rows,comparison_binding=proof,build_attempt_state=closure["state"],expected_negative_compiles=negative_results,no_link_reason=reason,status="PASS" if all(r["status"]=="PASS" for r in rows) else "NEEDS_FIX",hardware="NOT_RUN")
 
 
@@ -384,6 +398,8 @@ def dcmi_worker(image):
 
 
 def worker(argv=None):
+    from ..runtime_inputs import worker_attest
+    runtime_before=worker_attest()
     parser=argparse.ArgumentParser()
     parser.add_argument('--component',choices=('fifo','dcmi','sdram'),required=True);parser.add_argument('--image',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--request',type=Path,required=True)
@@ -393,7 +409,7 @@ def worker(argv=None):
     if args.component=='fifo':result=fifo_worker(args.image)
     elif args.component=='dcmi':result=dcmi_worker(args.image)
     else:result=sdram_worker(args.image,request['negative_results'],Path(request['assertion_fixture']))
-    result.update(optimization=args.optimization,component=args.component)
+    result.update(optimization=args.optimization,component=args.component,runtime_before=runtime_before,runtime_after=worker_attest())
     with args.output.open('xb') as stream:stream.write(canonical_bytes(result)+b'\n')
     return int(result['status']!='PASS')
 

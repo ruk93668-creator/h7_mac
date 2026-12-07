@@ -6,6 +6,7 @@ from .compare import compare_cases
 from .evidence import seal,write_new
 from .hashes import IntegrityError,structural_digest
 from .runner import Runner
+from .runtime_inputs import prepare_runtime,verify_runtime
 
 
 def _run(repo,output,*,kind,components,profiles,optimizations,dependencies,variants):
@@ -20,20 +21,28 @@ def _run(repo,output,*,kind,components,profiles,optimizations,dependencies,varia
     runner=Runner.create(output,plan_digest=structural_digest("tir.p3-plan",plan));rows=[];comparisons=[];final=None
     try:
         write_new(runner.root/"inputs/plan.json",plan);write_new(runner.root/"inputs/admission.json",admission)
+        runtime=prepare_runtime(runner.root,dependencies)
+        products={variant:adapter.freeze_product(repo,runner.root/"inputs"/("shared-"+variant),variant) for variant in variants}
         # 同一只读产品快照由同组组件共享；不得让输出写回快照。
         for profile in profiles:
             for optimization in optimizations:
                 for variant in variants:
                     workspace=runner.root/"inputs"/(profile+"-"+optimization+"-"+variant)
                     try:
-                        prepared=adapter.prepare(repo,workspace,variant,optimization) if kind=="history" else adapter.prepare(repo,workspace,variant,profile,optimization)
+                        prepared=adapter.prepare(repo,workspace,variant,optimization,product_snapshot=products[variant]) if kind=="history" else adapter.prepare(repo,workspace,variant,profile,optimization,product_snapshot=products[variant])
+                        prepared["runtime_ref"]=runtime;prepared["configuration"]["runtime_id"]=runtime["runtime_id"]
+                        prepared["input_set_id"]=structural_digest("tir.p3-runtime-input",prepared["configuration"])
+                        write_new(workspace/"runtime_prepared.json",prepared)
                     except Exception as exc:
                         for component in components:
                             row=dict(component=component,profile=profile,variant=variant,optimization=optimization,status="BLOCKED",reason=f"{type(exc).__name__}: {exc}",cause_stage="PREPARE",hardware="NOT_RUN")
                             rows.append(row);write_new(runner.root/f"results/{profile}-{optimization}-{variant}-{component}.json",row)
                         continue
                     for component in components:
-                        try:row=adapter.build_component(runner,prepared,component,dependencies=dependencies)
+                        try:
+                            verify_runtime(runtime)
+                            row=adapter.build_component(runner,prepared,component,dependencies=dependencies)
+                            verify_runtime(runtime)
                         except Exception as exc:row=dict(component=component,profile=profile,variant=variant,optimization=optimization,status="BLOCKED",reason=f"{type(exc).__name__}: {exc}",cause_stage="ADAPTER",hardware="NOT_RUN")
                         rows.append(row);write_new(runner.root/f"results/{profile}-{optimization}-{variant}-{component}.json",row)
         for profile in profiles:
