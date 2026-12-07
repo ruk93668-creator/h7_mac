@@ -23,7 +23,8 @@ def run_reference(repo: Path, reference: Path, output: Path, group: str,
     """冻结旧入口及实际嵌套进程，保留旧失败；不声明 P4 等价通过。"""
     repo, reference = repo.resolve(), reference.resolve()
     admission = audit(repo)
-    if admission['status'] != 'PASS' or group not in {'bsp', 'v3'} or optimization not in {'O0', 'O2'}:
+    allowed_mode=(optimization=='BOTH') if group=='coex' else optimization in {'O0','O2'}
+    if admission['status'] != 'PASS' or group not in {'bsp', 'v3','coex'} or not allowed_mode:
         raise IntegrityError('旧对照准入或模式无效')
     if _git(reference, 'rev-parse', 'HEAD').decode().strip() != FROZEN:
         raise IntegrityError('旧对照树不是冻结 P0 版本')
@@ -31,7 +32,9 @@ def run_reference(repo: Path, reference: Path, output: Path, group: str,
         raise IntegrityError('旧对照树存在 tracked 修改，拒绝覆盖或执行')
     # 旧入口本来包含派生行为；原文件逐字节保存，绝不在新框架内改写或导入。
     originals = []
-    for prefix in ('Tests/QspiFlashQ1/Integration', 'Tests/UsbUvcDescriptors', 'Tests/ApplicationV3'):
+    prefixes=['Tests/QspiFlashQ1/Integration','Tests/UsbUvcDescriptors','Tests/ApplicationV3']
+    if group=='coex':prefixes.append('Tests/CameraLifecycleC1')
+    for prefix in prefixes:
         for raw in _git(reference, 'ls-files', '-z', prefix).split(b'\0'):
             if raw:
                 path = raw.decode('utf-8')
@@ -72,8 +75,12 @@ def run_reference(repo: Path, reference: Path, output: Path, group: str,
         imports = folder/'import_audit'
         imports.mkdir()
         control = runner.root / 'legacy_output'
-        command = [sys.executable, str(reference/'Tests/QspiFlashQ1/Integration/regression.py'),
-                   str(control), '--group', group, '--optimization', optimization]
+        if group=='coex':
+            # 原入口自己执行 O0/O2；不传入假的单等级标签，也不改写任何旧源码。
+            command=[sys.executable,str(reference/'Tests/QspiFlashQ1/Integration/run_mock.py'),str(control)]
+        else:
+            command = [sys.executable, str(reference/'Tests/QspiFlashQ1/Integration/regression.py'),
+                       str(control), '--group', group, '--optimization', optimization]
         invoke = [sys.executable, str(helper_copy), '--cwd', str(reference), '--output', str(trace),
                   '--timeout', str(max(1, timeout_ms // 1000)), '--', *command]
         write_new(runner.root/'inputs/invocation.json', {'command':command,
@@ -110,7 +117,7 @@ def run_reference(repo: Path, reference: Path, output: Path, group: str,
         final_attempt = runner.attempts.finish(attempt['attempt_id'])
         result = {'status':'NOT_VERIFIED' if capture_ok else 'BLOCKED',
             'scope':'INDEPENDENT_OLD_CONTROL_NOT_P4_EQUIVALENCE', 'group':group,
-            'optimization_requested':optimization, 'old_hal_optimization':'O2_FIXED_NOT_OUTER_LABEL',
+            'optimization_requested':optimization, 'old_hal_optimization':'NOT_APPLICABLE_MOCK_API_STUBS' if group=='coex' else 'O2_FIXED_NOT_OUTER_LABEL',
             'process_exit_code':process.get('exit_code'), 'capture_complete':capture_ok,
             'original_sources_unchanged':bool(unchanged), 'tool_processes':len(tools),
             'runtime_id':runtime['runtime_id'],'import_audit_complete':imports_ok,'missing_import_records':missing,
