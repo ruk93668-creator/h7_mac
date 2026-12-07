@@ -4,6 +4,7 @@
 #include "sd_block.h"
 #include "platform_time.h"
 #include "mjpeg_avi.h"
+#include "platform_sync.h"
 
 
 //仅由Storage任务推进的卷和录像生命周期
@@ -27,6 +28,54 @@ typedef struct
 static StorageServiceContext_t s_storage;
 //只保存对外可提交的队列入口，私有上下文仍由服务任务写入
 static AppV3Queue_t s_endpoint;
+
+//物理状态及容量的时效上限，单位毫秒；不以屏幕读取刷新该时间。
+#define STORAGE_PRODUCT_MAX_AGE_MS 1000U
+
+//其他任务只读取本副本，所有观察源仍由Storage任务持有。
+typedef struct
+{
+    IpcProductStorageStatus_t status; //完整产品值副本。
+    uint32_t published_ms; //所属任务最后一次发布的本地时间。
+    uint32_t detect_ms; //最近成功读取卡检测的本地时间。
+    uint32_t block_ms; //最近成功读取块设备状态的本地时间。
+    uint32_t capacity_ms; //最近完整空间查询的本地时间。
+    bool published; //已经发布，零初始化对象不是实际状态。
+} StorageProductPublication_t;
+
+//短临界区内整体发布，其他任务不读取s_storage或s_record。
+static StorageProductPublication_t s_product_publication;
+//最近一轮实际卡检测有效，失败后不能沿用历史在位值。
+static bool s_product_detect_valid;
+//最近一次成功卡检测的实际在位值。
+static bool s_product_present;
+//最近一轮块状态查询有效，失败或失去原租约时撤回。
+static bool s_product_block_valid;
+//实际块设备已经初始化且无故障，不由邮箱初始化推断。
+static bool s_product_block_ready;
+//已完成真实文件系统诊断，初始时不推断卷已准备或挂载。
+static bool s_product_fs_valid;
+//最近完整文件系统诊断中的真实卷状态。
+static uint32_t s_product_fs_state;
+//最近完整空间查询可用，任何潜在文件写操作都会使其失效。
+static bool s_product_capacity_valid;
+//最近完整空间查询的可用KiB，不根据分区配置推算。
+static uint32_t s_product_available_kib;
+//真实卡检测的本地时间，不因块状态或容量查询更新而刷新。
+static uint32_t s_product_detect_ms;
+//真实块状态的本地时间，不因显示读取更新而刷新。
+static uint32_t s_product_block_ms;
+//完整空间查询的本地时间，不因活动轮询更新而刷新。
+static uint32_t s_product_capacity_ms;
+//最近实际操作结果，独立于原首错保存。
+static SysResult_t s_product_result;
+
+//在原诊断调用处附带保存观察，不增加一次FatFS或块设备操作。
+static SysResult_t StorageService_ReadFacts(StorageFsDiagnostics_t *facts);
+//从所属生命周期和真实观察构造产品值副本。
+static void StorageService_PublishProduct(void);
+//只保存真实卡检测结果和时刻，不改变原操作返回值。
+static void StorageService_SaveDetect(SysResult_t result, bool present);
 
 //录像帧从申请到归还确认的推进状态
 typedef enum
@@ -93,16 +142,23 @@ static SysResult_t StorageService_Observe(bool query_capacity)
     bool present;
     SysResult_t result = BSP_SDMMC_ReadDetect(&detect, &present);
 
+    StorageService_SaveDetect(result, result == SYS_OK && present);
     if (result != SYS_OK)
         return result;
     s_storage.hardware.flags = present ? STORAGE_HW_CARD_PRESENT : 0U;
     if (!SD_Block_IsOwner(SD_BLOCK_CLIENT_FATFS))
+    {
+        s_product_block_valid = false;
         return s_storage.hardware.state == APP_V3_HW_ACTIVE ? SYS_ERR_INVALID_STATE : SYS_OK;
+    }
 
     s_storage.hardware.flags |= STORAGE_HW_FATFS_OWNER;
     result = SD_Block_GetStatus(&block);
+    s_product_block_valid = result == SYS_OK;
     if (result != SYS_OK)
         return result;
+    s_product_block_ms = Platform_TimeGetMs();
+    s_product_block_ready = block.present && block.initialized && !block.fault;
     if (block.busy)
         return SYS_ERR_BUSY;
     if (!block.present || !block.initialized || block.fault)
@@ -113,12 +169,16 @@ static SysResult_t StorageService_Observe(bool query_capacity)
     {
         uint64_t total_bytes, free_bytes;
         result = StorageFS_GetSpace(&total_bytes, &free_bytes);
+        s_product_capacity_valid = false;
         if (result != SYS_OK)
             return result;
         if (total_bytes / 512U > UINT32_MAX || free_bytes / 512U > UINT32_MAX)
             return SYS_ERR_NO_RESOURCE;
         s_storage.hardware.primary = (uint32_t)(total_bytes / 512U);
         s_storage.hardware.detail = (uint32_t)(free_bytes / 512U);
+        s_product_available_kib = (uint32_t)(free_bytes / 1024U);
+        s_product_capacity_ms = Platform_TimeGetMs();
+        s_product_capacity_valid = true;
     }
     return SYS_OK;
 }
@@ -134,6 +194,7 @@ static SysResult_t StorageService_Mount(bool writable)
     if (!s_storage.mount_committed)
     {
         result = BSP_SDMMC_ReadDetect(&detect, &present);
+        StorageService_SaveDetect(result, result == SYS_OK && present);
         if (result != SYS_OK || !present)
             return result != SYS_OK ? result : SYS_ERR_NOT_FOUND;
         result = StorageFS_Mount(writable, s_storage.config->partition);
@@ -142,7 +203,7 @@ static SysResult_t StorageService_Mount(bool writable)
         s_storage.mount_committed = true;
     }
     //挂载完成必须有独占租约及实际只读卷事实，不能只看返回值
-    result = StorageFS_GetDiagnostics(&facts);
+    result = StorageService_ReadFacts(&facts);
     if (result != SYS_OK)
         return result;
     if (facts.state != STORAGE_DIAG_MOUNTED || (facts.writable != 0U) != writable ||
@@ -155,7 +216,7 @@ static SysResult_t StorageService_Mount(bool writable)
 static SysResult_t StorageService_CloseVolume(bool recover)
 {
     StorageFsDiagnostics_t facts;
-    SysResult_t result = StorageFS_GetDiagnostics(&facts);
+    SysResult_t result = StorageService_ReadFacts(&facts);
 
     if (result != SYS_OK)
         return result;
@@ -166,7 +227,7 @@ static SysResult_t StorageService_CloseVolume(bool recover)
         result = StorageFS_Unmount();
         //拔卡可能先令原Unmount进入FS_FAULT，RECOVER下一轮继续走原恢复入口
         if (result != SYS_OK && result != SYS_ERR_BUSY && recover &&
-            StorageFS_GetDiagnostics(&facts) == SYS_OK && facts.state == STORAGE_DIAG_FAULT)
+            StorageService_ReadFacts(&facts) == SYS_OK && facts.state == STORAGE_DIAG_FAULT)
         {
             if (s_storage.hardware.first_fault == SYS_OK)
                 s_storage.hardware.first_fault = result;
@@ -180,7 +241,7 @@ static SysResult_t StorageService_CloseVolume(bool recover)
 
     if (result != SYS_OK)
         return result;
-    result = StorageFS_GetDiagnostics(&facts);
+    result = StorageService_ReadFacts(&facts);
     if (result != SYS_OK)
         return result;
     if (facts.state != STORAGE_DIAG_READY || facts.open_files != 0U ||
@@ -190,12 +251,16 @@ static SysResult_t StorageService_CloseVolume(bool recover)
     s_storage.hardware.primary = 0U;
     s_storage.hardware.detail = 0U;
     s_storage.hardware.flags = STORAGE_HW_IO_QUIET;
+    s_product_block_valid = false;
+    s_product_capacity_valid = false;
     return SYS_OK;
 }
 
 //冻结录像首错；仍通过原FIFO推进在途归还。
 static void StorageRecord_Fault(SysResult_t result)
 {
+    s_product_result = result;
+    s_product_capacity_valid = false;
     if (s_record.first_fault == SYS_OK)
         s_record.first_fault = result;
     if (s_storage.hardware.first_fault == SYS_OK)
@@ -234,6 +299,7 @@ static SysResult_t StorageRecord_Append(const AppMessage_t *message)
         return SYS_ERR_PROTOCOL;
     if (s_record.file == 0U)
     {
+        s_product_capacity_valid = false;
         StorageRecord_Path(path, s_record.file_number);
         result = StorageFS_Open(path, STORAGE_FS_OPEN_WRITE | STORAGE_FS_OPEN_CREATE_NEW, &s_record.file);
         if (result != SYS_OK)
@@ -252,6 +318,7 @@ static SysResult_t StorageRecord_Append(const AppMessage_t *message)
     }
 
     //原StorageFS同步复制每段到自有输入区；函数返回后，无DMA能读取原JPEG span。
+    s_product_capacity_valid = false;
     result = MjpegAvi_AppendFrame(&s_record.avi, frame, message->timestamp_ms, s_storage.config->segment_bytes);
     if (result == SYS_ERR_NO_RESOURCE && !s_record.avi.failed && s_record.avi.frames != 0U)
     {
@@ -375,7 +442,7 @@ static SysResult_t StorageRecord_Close(bool recover)
         return SYS_ERR_BUSY;
     if (s_record.file != 0U)
     {
-        result = StorageFS_GetDiagnostics(&facts);
+        result = StorageService_ReadFacts(&facts);
         if (result != SYS_OK)
             return result;
         if (recover && facts.state == STORAGE_DIAG_FAULT)
@@ -390,6 +457,7 @@ static SysResult_t StorageRecord_Close(bool recover)
         {
             if (s_record.first_fault == SYS_OK && !s_record.avi.finished)
             {
+                s_product_capacity_valid = false;
                 result = MjpegAvi_Finish(&s_record.avi);
                 if (result != SYS_OK)
                     StorageRecord_Fault(result);
@@ -412,6 +480,7 @@ static SysResult_t StorageRecord_Query(const AppV3ServiceCommand_t *command)
     AppV3HardwareReport_t report;
     SysResult_t result = StorageService_Observe(s_storage.hardware.state == APP_V3_HW_ACTIVE);
 
+    s_product_result = result;
     report = s_storage.hardware;
     report.primary = s_record.avi.frames;
     if (s_record.admission)
@@ -507,6 +576,7 @@ static uint32_t StorageService_Advance(void)
         result = StorageService_Observe(false);
         if (result != SYS_OK && result != SYS_ERR_BUSY)
         {
+            s_product_result = result;
             s_storage.hardware.first_fault = result;
             s_storage.hardware.state = APP_V3_HW_FAULT;
         }
@@ -554,6 +624,7 @@ static uint32_t StorageService_Advance(void)
         s_storage.hardware.state = operation == STORAGE_SERVICE_START || operation == STORAGE_SERVICE_RECORD_START ?
             APP_V3_HW_ACTIVE : APP_V3_HW_READY;
     s_storage.request.pending = false;
+    s_product_result = result;
     (void)AppV3Mailbox_CompleteHardware(&s_storage.mailbox, &s_storage.request.command, result, &s_storage.hardware);
     return STORAGE_HW_POLL_MS;
 }
@@ -561,8 +632,12 @@ static uint32_t StorageService_Advance(void)
 //由Storage任务推进异步硬件命令及录像退出
 uint32_t AppV3_StorageAdvance(void)
 {
-    uint32_t wait = StorageService_Advance();
+    uint32_t wait;
 
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_STORAGE))
+        return APP_EVENTS_WAIT_FOREVER;
+    wait = StorageService_Advance();
+    StorageService_PublishProduct();
     return wait;
 }
 
@@ -615,6 +690,8 @@ SysResult_t AppV3_StorageInit(const AppV3Context_t *context)
         s_storage.config = context->storage;
         s_storage.camera = context->video == NULL ? NULL : &context->video->camera;
         s_storage.hardware.state = APP_V3_HW_READY;
+        s_product_result = SYS_OK;
+        StorageService_PublishProduct();
     }
     return result;
 }
@@ -628,6 +705,156 @@ void AppV3_StorageDiscard(void)
     s_storage.config = NULL;
     s_storage.camera = NULL;
     s_storage.hardware.state = APP_V3_HW_UNINITIALIZED;
+    s_product_fs_valid = false;
+    s_product_detect_valid = false;
+    s_product_block_valid = false;
+    s_product_capacity_valid = false;
+    StorageService_PublishProduct();
+}
+
+//原查询仍只执行一次，旁路观察不会改变诊断或租约。
+static SysResult_t StorageService_ReadFacts(StorageFsDiagnostics_t *facts)
+{
+    SysResult_t result = StorageFS_GetDiagnostics(facts);
+
+    s_product_fs_valid = result == SYS_OK;
+    if (result == SYS_OK)
+        s_product_fs_state = facts->state;
+    if (result != SYS_OK || facts->state != STORAGE_DIAG_MOUNTED)
+        s_product_capacity_valid = false;
+    return result;
+}
+
+//保存真实检测时间；检测失败或拔卡后不沿用旧容量。
+static void StorageService_SaveDetect(SysResult_t result, bool present)
+{
+    s_product_detect_valid = result == SYS_OK;
+    if (result == SYS_OK)
+    {
+        s_product_present = present;
+        s_product_detect_ms = Platform_TimeGetMs();
+    }
+    if (result != SYS_OK || !present)
+    {
+        s_product_block_valid = false;
+        s_product_capacity_valid = false;
+    }
+}
+
+//在所属任务内构造独立值副本，不为显示而调用FatFS或卡检测。
+static void StorageService_PublishProduct(void)
+{
+    StorageProductPublication_t value = {0};
+    IpcProductStorageStatus_t *status = &value.status;
+    uint32_t saved;
+    uint32_t now = Platform_TimeGetMs();
+
+    //所属任务持续运行时将过期容量永久撤回，毫秒计数绕整圈也不能复活旧查询。
+    if (s_product_capacity_valid && now - s_product_capacity_ms > STORAGE_PRODUCT_MAX_AGE_MS)
+        s_product_capacity_valid = false;
+
+    status->service.valid_flags = IPC_PRODUCT_ENABLED | IPC_PRODUCT_STREAMING |
+        IPC_PRODUCT_RECOVERING | IPC_PRODUCT_FAULT;
+    if (s_product_detect_valid)
+    {
+        status->service.valid_flags |= IPC_PRODUCT_CONNECTED;
+        if (s_product_present)
+            status->service.flags |= IPC_PRODUCT_CONNECTED;
+    }
+    if (s_product_block_valid)
+    {
+        status->service.valid_flags |= IPC_PRODUCT_READY;
+        if (s_product_block_ready)
+            status->service.flags |= IPC_PRODUCT_READY;
+    }
+    if (s_storage.mount_committed)
+        status->service.flags |= IPC_PRODUCT_ENABLED;
+    if (s_product_fs_valid && s_product_fs_state == STORAGE_DIAG_READY && !s_storage.mount_committed)
+        status->service.valid_flags |= IPC_PRODUCT_SESSION_READY;
+    else if (s_product_fs_valid && s_product_fs_state == STORAGE_DIAG_MOUNTED &&
+        s_storage.mount_committed && (s_storage.hardware.flags & STORAGE_HW_FATFS_OWNER) != 0U &&
+        s_storage.hardware.state == APP_V3_HW_ACTIVE)
+    {
+        status->service.valid_flags |= IPC_PRODUCT_SESSION_READY;
+        status->service.flags |= IPC_PRODUCT_SESSION_READY;
+    }
+    if (s_storage.hardware.state == APP_V3_HW_FAULT || s_record.first_fault != SYS_OK)
+        status->service.valid_flags &= ~IPC_PRODUCT_STREAMING;
+    else if (s_record.admission && s_record.file != 0U && s_record.avi.frames != 0U)
+        status->service.flags |= IPC_PRODUCT_STREAMING;
+    if (s_storage.request.pending && s_storage.request.command.operation == STORAGE_SERVICE_RECOVER)
+        status->service.flags |= IPC_PRODUCT_RECOVERING;
+    if (s_storage.hardware.state == APP_V3_HW_FAULT)
+        status->service.flags |= IPC_PRODUCT_FAULT;
+    status->service.result = s_product_result;
+    status->service.first_fault = s_storage.hardware.first_fault != SYS_OK ?
+        s_storage.hardware.first_fault : s_record.first_fault;
+    if (s_product_capacity_valid && s_storage.mount_committed &&
+        s_storage.hardware.state == APP_V3_HW_ACTIVE)
+    {
+        status->capacity_valid = 1U;
+        status->available_kib = s_product_available_kib;
+    }
+    if (s_record.file != 0U && s_record.file_number != 0U && s_record.first_fault == SYS_OK)
+    {
+        status->file_valid = 1U;
+        status->file_number = s_record.file_number;
+        status->written_frames = s_record.avi.frames;
+    }
+
+    //原任务可以在空闲时永久等待；各观察时间独立保存，读取不会延长物理证据寿命。
+    value.published_ms = now;
+    value.detect_ms = s_product_detect_ms;
+    value.block_ms = s_product_block_ms;
+    value.capacity_ms = s_product_capacity_ms;
+    value.published = true;
+    saved = Platform_SyncGetPrimask();
+    Platform_SyncDisableIrq();
+    s_product_publication = value;
+    Platform_SyncMemoryBarrier();
+    Platform_SyncRestoreIrq(saved);
+}
+
+//普通线程复制副本，过期字段失效但不把未知卡状态伪装为拔卡。
+SysResult_t StorageService_ReadProductStatus(IpcProductStorageStatus_t *status)
+{
+    StorageProductPublication_t value;
+    uint32_t saved;
+    uint32_t now;
+
+    if (status == NULL)
+        return SYS_ERR_INVALID_ARG;
+    if (Platform_SyncGetException() != 0U)
+        return SYS_ERR_INVALID_STATE;
+    saved = Platform_SyncGetPrimask();
+    Platform_SyncDisableIrq();
+    Platform_SyncMemoryBarrier();
+    value = s_product_publication;
+    Platform_SyncRestoreIrq(saved);
+    if (!value.published)
+        return SYS_ERR_NOT_FOUND;
+    now = Platform_TimeGetMs();
+    if (now - value.detect_ms > STORAGE_PRODUCT_MAX_AGE_MS)
+        value.status.service.valid_flags &= ~IPC_PRODUCT_CONNECTED;
+    if (now - value.block_ms > STORAGE_PRODUCT_MAX_AGE_MS)
+        value.status.service.valid_flags &= ~(IPC_PRODUCT_READY | IPC_PRODUCT_SESSION_READY);
+    if (now - value.capacity_ms > STORAGE_PRODUCT_MAX_AGE_MS)
+        value.status.capacity_valid = 0U;
+    if (now - value.published_ms > STORAGE_PRODUCT_MAX_AGE_MS)
+    {
+        value.status.service.valid_flags &= ~IPC_PRODUCT_STREAMING;
+        value.status.file_valid = 0U;
+    }
+    value.status.service.flags &= value.status.service.valid_flags;
+    if (value.status.capacity_valid == 0U)
+        value.status.available_kib = 0U;
+    if (value.status.file_valid == 0U)
+    {
+        value.status.file_number = 0U;
+        value.status.written_frames = 0U;
+    }
+    *status = value.status;
+    return SYS_OK;
 }
 
 //公开API持有Record期间提交值类型消息，发送方不接触私有Context

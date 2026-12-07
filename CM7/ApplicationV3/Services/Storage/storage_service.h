@@ -3,6 +3,7 @@
 
 #include "app_context.h"
 #include "sys_result.h"
+#include "ipc_product.h"
 
 //Storage硬件及录像业务命令编号
 typedef enum
@@ -25,6 +26,9 @@ typedef enum
 
 //由其他登记任务提交命令；SYS_OK只表示成功入队
 SysResult_t StorageService_Request(uint32_t command_id, StorageServiceOperation_t operation, uint32_t argument);
+
+//复制Storage任务发布的产品副本，过期的卡、卷和容量事实撤回有效位，不执行I/O。
+SysResult_t StorageService_ReadProductStatus(IpcProductStorageStatus_t *status);
 
 //静态Registry使用的启动入口，只有所属任务可以准备或撤回资源
 //由所属任务逐轮推进真实操作，返回建议等待毫秒数
