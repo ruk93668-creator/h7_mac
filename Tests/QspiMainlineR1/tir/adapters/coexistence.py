@@ -82,10 +82,13 @@ def discover(repo: Path | str) -> dict:
             'legacy_entry_executed': False, 'hardware': 'NOT_RUN'}
 
 
-def prepare(repo: Path | str, workspace: Path | str, optimization: str) -> dict:
+def prepare(repo: Path | str, workspace: Path | str, optimization: str, *, runtime=None) -> dict:
     """准备只读原始夹具和明确参数，不编译、不运行测试。"""
     if optimization not in ('O0', 'O2'):
         raise IntegrityError('共存优化等级必须显式声明')
+    from ..runtime_inputs import verify_runtime
+    if not runtime:raise IntegrityError('共存执行包必须在 Prepare 之前冻结')
+    verify_runtime(runtime)
     discovered = discover(repo)
     workspace = Path(workspace).resolve()
     workspace.mkdir(parents=True, exist_ok=False)
@@ -116,14 +119,14 @@ def prepare(repo: Path | str, workspace: Path | str, optimization: str) -> dict:
                   '-I', str(root / 'CM7/ApplicationV3/Core'), '-I', str(root / 'CM7/ApplicationV3/Runtime'), '--split_sections'])
     logical_flags = ['product/' + Path(value).relative_to(root).as_posix()
                      if Path(value).is_absolute() and Path(value).is_relative_to(root) else value for value in flags]
-    configuration = {'optimization': optimization, 'logical_flags': logical_flags,
+    configuration = {'optimization': optimization, 'logical_flags': logical_flags, 'runtime_id': runtime['runtime_id'],
                      'snapshot': snapshot.input_set_id, 'fixture_bindings': discovered['fixture_bindings'],
                      'entry': discovered['entry'], 'instruction_limit': 3_000_000,
                      'scatter_sha256': hashlib.sha256(SCATTER.encode()).hexdigest(), 'runner_sources': _runner_bindings()}
     result = {**discovered, 'optimization': optimization, 'configuration': configuration,
               'input_set_id': structural_digest('tir.coexistence-inputs', configuration), 'flags': flags,
               'source_path': str(root / ROOT / 'coexistence_mock.c'), 'product_snapshot': snapshot.to_dict(),
-              'product_root': str(root), 'scatter_text': SCATTER}
+              'product_root': str(root), 'scatter_text': SCATTER, 'runtime': runtime}
     write_new(workspace / 'prepared.json', result)
     verify_snapshot(snapshot)
     return result
@@ -132,6 +135,8 @@ def prepare(repo: Path | str, workspace: Path | str, optimization: str) -> dict:
 def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000) -> dict:
     """由正式 Runner 调用的一次共存 Mock 链路；本函数不会下载固件。"""
     from ..toolchain import ArmToolchain
+    from ..runtime_inputs import verify_runtime, worker_environment, comparison_files
+    runtime=prepared['runtime'];verify_runtime(runtime)
     if _runner_bindings() != prepared['configuration']['runner_sources']:
         raise IntegrityError('共存 Runner 已在 Prepare 后变化')
     cell = 'coexistence/mock/candidate/' + prepared['optimization']
@@ -184,10 +189,13 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
         process = Budget().spawn([sys.executable, str(copy / 'fixtures/coexistence_worker.py'), '--axf', str(folder / 'coexistence.axf'),
             '--request', str(request), '--output', str(output), '--optimization', prepared['optimization']], copy,
             attempt_id=attempt['attempt_id'], role='EMULATE', timeout_ms=deadline_ms,
-            environment={'PYTHONPATH': os.pathsep.join([str(copy), *[str(Path(p).resolve()) for p in dependencies]]), 'PYTHONIOENCODING': 'utf-8'})
+            environment={**worker_environment(runtime),'PYTHONPATH': os.pathsep.join([str(copy),runtime['pythonpath']]), 'PYTHONIOENCODING': 'utf-8'})
         if output.is_file():
             observed = strict_loads(output.read_bytes())
     verify_snapshot(prepared['product_snapshot'])
+    verify_runtime(runtime)
+    if observed and any(observed.get(key,{}).get('status')!='PASS' or observed[key].get('runtime_id')!=runtime['runtime_id'] for key in ('runtime_before','runtime_after')):
+        raise IntegrityError('共存实际仿真模块或 DLL 没有通过声明字节核验')
     if _runner_bindings() != prepared['configuration']['runner_sources']:
         raise IntegrityError('共存 Runner 在运行期间变化')
     closure = runner.attempts.finish(attempt['attempt_id'])
@@ -238,8 +246,8 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
             'observations': {key: value for key, value in row.items() if key != 'elapsed_ns'}, 'hardware': 'NOT_RUN'}
         store.put(record)
         records.append(record)
-    proof_files = []
-    seen = set()
+    proof_files = comparison_files(runtime)
+    seen = {row['path'] for row in proof_files}
     def proof(path, logical, role):
         bound = tools._bind(path, 'comparison_input')
         reference = bound['artifact_ref']
@@ -265,7 +273,7 @@ def run_prepared(runner, prepared: dict, *, dependencies=(), deadline_ms=300000)
     config = folder / 'comparison_configuration.json'
     write_new(config, {'optimization': prepared['optimization'], 'flags': prepared['configuration']['logical_flags'],
                       'scatter_sha256': prepared['configuration']['scatter_sha256'], 'entry': prepared['entry'],
-                      'product_revision': REVISION, 'fixture_bindings': prepared['fixture_bindings']})
+                      'product_revision': REVISION, 'fixture_bindings': prepared['fixture_bindings'], 'runtime_id': runtime['runtime_id']})
     proof(config, 'tests/configuration.json', 'CONFIG')
     manifest = folder / 'comparison_inputs.json'
     write_new(manifest, {'schema_version': 1, 'files': proof_files,

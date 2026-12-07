@@ -183,6 +183,8 @@ class KeilActualTests(unittest.TestCase):
         (tree/'sample.c').write_text('extern int AsmValue(void);\nint Test_Entry(void){return AsmValue();}\n')
         if self._testMethodName=='test_actual_keil_inline_assembly_rebuild':
             (tree/'sample.c').write_text('extern int AsmValue(void);\n__asm int EmbeddedValue(void)\n{\n MOVS r0,#3\n BX lr\n}\nint Test_Entry(void){return EmbeddedValue()+AsmValue();}\n')
+        if self._testMethodName=='test_actual_keil_runtime_library_rebuild':
+            (tree/'sample.c').write_text('extern int AsmValue(void);\nint Test_Entry(double a,double b){return AsmValue()+(int)(a/b);}\n')
         (tree/'sample.s').write_text(' AREA |.text|, CODE, READONLY\n THUMB\n EXPORT AsmValue\nAsmValue PROC\n MOVS r0,#7\n BX lr\n ENDP\n END\n')
         (mdk/'test.sct').write_text('LR 0x08000000 0x100000 { ER 0x08000000 { .ANY (+RO) } RW 0x20000000 0x10000 { .ANY (+RW +ZI) } }\n')
         ET.ElementTree(document).write(mdk/'h7_mac.uvprojx',encoding='utf-8',xml_declaration=True)
@@ -214,6 +216,13 @@ class KeilActualTests(unittest.TestCase):
             self.assertEqual(len(result['observed_compile_record_ids']),1)
             self.assertEqual(len(result['assembly_record_refs']),1)
             self.assertEqual(len(result['link_record_ids']),1)
+            if self._testMethodName=='test_actual_keil_runtime_library_rebuild':
+                records=[json.loads(p.read_text(encoding='utf-8')) for p in (root/'records/tools').glob('*.json')]
+                linked=next(r for r in records if r['kind']=='LINK')
+                self.assertTrue(linked['resolved_libraries'])
+                self.assertTrue(any(r['selected_members'] for r in linked['resolved_libraries']))
+                for library in linked['resolved_libraries']:
+                    self.assertEqual(raw_hash(root/library['artifact_ref']),library['sha256'])
             if self._testMethodName=='test_actual_keil_inline_assembly_rebuild':
                 records=[json.loads(p.read_text(encoding='utf-8')) for p in (root/'records/tools').glob('*.json')]
                 helpers=[r for r in records if r['kind']=='COMPILER_INTERNAL']
@@ -232,6 +241,9 @@ class KeilActualTests(unittest.TestCase):
         self.assertEqual(verify(root),sealed)
 
     def test_actual_keil_inline_assembly_rebuild(self):
+        self.test_actual_keil_rebuild()
+
+    def test_actual_keil_runtime_library_rebuild(self):
         self.test_actual_keil_rebuild()
 
 

@@ -9,6 +9,8 @@ import time
 
 
 def emulate(axf: Path, request: dict) -> dict:
+    from tir.runtime_inputs import worker_attest
+    runtime_before=worker_attest()
     from elftools.elf.elffile import ELFFile
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS
     from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_R0, UC_ARM_REG_PC
@@ -54,6 +56,7 @@ def emulate(axf: Path, request: dict) -> dict:
                      'elapsed_ns': time.monotonic_ns() - started})
     return {'schema_version': 1, 'optimization': request['optimization'], 'cases': rows,
             'assertions': sum(row['assertions'] for row in rows), 'hardware': 'NOT_RUN',
+            'runtime_before':runtime_before,'runtime_after':worker_attest(),
             'status': 'PASS' if all(row['status'] == 'PASS' for row in rows) else 'NEEDS_FIX'}
 
 

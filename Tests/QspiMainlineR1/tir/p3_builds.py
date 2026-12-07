@@ -124,19 +124,22 @@ def run_coex_build(repo: Path, output: Path) -> tuple[Path, dict]:
 
 def run_coex_mock(repo: Path, output: Path, optimizations=('O0', 'O2'), dependencies=()) -> tuple[Path, dict]:
     from .adapters import coexistence
+    from .runtime_inputs import prepare_runtime,verify_runtime
     request = {'scope': 'INDEPENDENT_IDLE_COEX_MOCK', 'revision': CANDIDATE, 'optimizations': list(optimizations)}
     runner = _compact_runner(output, 'tir.coex-mock', request)
     rows = []
     try:
         write_new(runner.root / 'inputs/plan.json', request)
+        runtime=prepare_runtime(runner.root,dependencies)
         for opt in optimizations:
-            prepared = coexistence.prepare(repo, runner.root / 'inputs' / ('coex-' + opt), opt)
+            prepared = coexistence.prepare(repo, runner.root / 'inputs' / ('coex-' + opt), opt,runtime=runtime)
             result = coexistence.run_prepared(runner, prepared, dependencies=dependencies)
             rows.append(result)
             write_new(runner.root / 'results' / ('coex-' + opt + '.json'), result)
         final = {'status': 'PASS' if len(rows) == len(optimizations) and all(r['status'] == 'PASS' for r in rows) else 'NEEDS_FIX',
                  'scope': 'COEX_MOCK_ONLY_NOT_FULL_P3', 'rows': rows, 'hardware': 'NOT_RUN'}
         write_new(runner.root / 'results/coex_mock.json', final)
+        verify_runtime(runtime)
     finally:
         runner.close()
     seal(runner.root)
