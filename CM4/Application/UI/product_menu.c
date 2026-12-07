@@ -44,6 +44,13 @@ static struct
     OledUiTaskCursor_t task_cursor; //原选择逻辑仍按任务身份恢复光标。
 } s_menu;
 
+//两个页面不会同时绘制；使用主循环独占的静态缓冲，避免在MSP上叠放渲染行。
+static union
+{
+    ProductUsbView_t usb; //USB概览和传输诊断行。
+    ProductNetworkView_t network; //网络、速率和恢复诊断行。
+} s_render_text;
+
 //本核仅合并已确认的偏好，逐项使用同一个有界命令通道。
 static struct
 {
@@ -320,8 +327,6 @@ void ProductMenu_StagePreferences(const int32_t values[IPC_PRODUCT_OLED_PREFEREN
 //既有OLED控件每次显示三行，USB状态可用旋钮切到统计和诊断一组。
 bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *status)
 {
-    ProductUsbView_t usb;
-    ProductNetworkView_t network;
     bool fresh;
     bool built;
     uint32_t row;
@@ -357,18 +362,21 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
     }
     if (page == OLED_UI_PAGE_NETWORK_STATUS)
     {
-        if (ProductNetwork_Render(&s_menu.snapshot.network, fresh, s_menu.waiting && s_menu.page == page, &network) != SYS_OK)
+        if (ProductNetwork_Render(&s_menu.snapshot.network, fresh,
+            s_menu.waiting && s_menu.page == page, &s_render_text.network) != SYS_OK)
             return false;
         status->first_row = 1U;
         for (row = 0U; row < 3U; ++row)
-            memcpy(status->lines[row], network.lines[s_menu.network_row + row], sizeof(status->lines[row]));
+            memcpy(status->lines[row], s_render_text.network.lines[s_menu.network_row + row], sizeof(status->lines[row]));
         return true;
     }
-    if (ProductUsb_Render(&s_menu.snapshot.usb, fresh, s_menu.waiting && s_menu.page == page, &usb) != SYS_OK)
+    if (ProductUsb_Render(&s_menu.snapshot.usb, fresh,
+        s_menu.waiting && s_menu.page == page, &s_render_text.usb) != SYS_OK)
         return false;
     status->first_row = 1U;
     for (row = 0U; row < 3U; ++row)
-        memcpy(status->lines[row], usb.lines[row + (s_menu.usb_details ? 3U : 0U)], sizeof(status->lines[row]));
+        memcpy(status->lines[row], s_render_text.usb.lines[row + (s_menu.usb_details ? 3U : 0U)],
+            sizeof(status->lines[row]));
     return true;
 }
 
