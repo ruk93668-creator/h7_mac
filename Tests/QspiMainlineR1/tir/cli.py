@@ -180,6 +180,17 @@ def main(argv=None) -> int:
     aliases=sub.add_parser('p3-alias-closure')
     for name in ('main','candidate','output'):
         aliases.add_argument('--'+name,type=Path,required=True)
+    package=sub.add_parser('package-review')
+    package.add_argument('source',type=Path)
+    package.add_argument('--output',type=Path,required=True)
+    package.add_argument('--source-selection-sha256',required=True)
+    package.add_argument('--chunk-bytes',type=int,default=33554432)
+    for name in ('verify-review-package','restore-review'):
+        packaged=sub.add_parser(name)
+        packaged.add_argument('package',type=Path)
+        packaged.add_argument('--expected-manifest-sha256',required=True)
+        if name=='restore-review':
+            packaged.add_argument('--output',type=Path,required=True)
     builds = sub.add_parser('p3-builds')
     builds.add_argument('action', choices=['matrix','formal-build','coex-build','coex-mock','compare-sealed'])
     builds.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
@@ -325,6 +336,16 @@ def main(argv=None) -> int:
         print(json.dumps({'run':str(root),'status':result['status'],'original_manifest_format_status':result['original_manifest_format_status'],
             'original_comparison_status':result['original_comparison_status'],'integrity':integrity},ensure_ascii=False))
         return int(result['status']=='BLOCKED')
+    if args.command in {'package-review','verify-review-package','restore-review'}:
+        from .review_package import package_review,verify_package,restore_review
+        if args.command=='package-review':
+            result=package_review(args.source,args.output,source_selection_sha256=args.source_selection_sha256,chunk_bytes=args.chunk_bytes)
+        elif args.command=='verify-review-package':
+            result=verify_package(args.package,expected_manifest_sha256=args.expected_manifest_sha256)
+        else:
+            result=restore_review(args.package,args.output,expected_manifest_sha256=args.expected_manifest_sha256)
+        print(json.dumps(result,ensure_ascii=False))
+        return int(result['status']!='PASS')
     if args.command in {'p4-history-reference','p4-usb-reference'}:
         from .p4_history_reference import run_history_reference,run_usb_reference
         if args.command=='p4-history-reference':
