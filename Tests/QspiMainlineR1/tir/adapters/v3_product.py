@@ -103,7 +103,13 @@ def _historical_tree(repo: Path, original: Path, workspace: Path) -> tuple[Path,
     return working,generated_inputs,snapshot
 PREFIXES = ["CM7", "Common", "Board", "Drivers", "Middlewares", "ThirdParty", "MDK-ARM",
     "Tests/ApplicationV3", "Tests/Ethernet", "Tests/CameraLifecycleC1", "Tests/CameraMjpegStage03B",
-    "Tests/CameraStreamState", "Tests/MjpegSdramFifo", "Tests/UsbDeviceStage1"]
+    "Tests/CameraStreamState", "Tests/MjpegSdramFifo", "Tests/UsbDeviceStage1",
+    "Tests/UvcStreaming", "Tests/UvcEp1Lifecycle", "Tests/UsbCoreDecoupling"]
+RECURSIVE_FIXTURE_SOURCES={
+    "uvc_reader":("Tests/UvcStreaming/stream_test.c","Tests/UvcEp1Lifecycle/ep1_test.c",
+        "Tests/UsbCoreDecoupling/core_test.c","Tests/UsbCoreDecoupling/legacy_test.c","Tests/UsbCoreDecoupling/endpoint_lifecycle_test.c"),
+    "usb_trace":("Tests/UsbCoreDecoupling/core_test.c","Tests/UsbCoreDecoupling/legacy_test.c","Tests/UsbCoreDecoupling/endpoint_lifecycle_test.c"),
+}
 
 
 def _support():
@@ -242,6 +248,7 @@ def discover(repo: Path | str,profile: str,optimization: str) -> dict:
     from ..model import CaseSpec,validate_record
     bindings=[dict(binding) for binding in _fixture_bindings(repo)]
     assertion_paths=["Tests/ApplicationV3/"+fixture,script]
+    assertion_paths += list(RECURSIVE_FIXTURE_SOURCES.get(profile,()))
     if profile in {"media_lease","dispatcher"}:assertion_paths.append("Tests/ApplicationV3/MediaLease/media_lease_test.c")
     if profile in HISTORY_PROFILES or profile=="usb_trace":
         assertion_paths += ["Tests/ApplicationV3/BoardProfiles/"+name for name in ("test_only.patch","board_smoke.h","record_board.h","prepare.py")]
