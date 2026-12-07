@@ -73,6 +73,24 @@ def main(argv=None) -> int:
     keil.add_argument('--target', choices=['h7_mac_CM7', 'h7_mac_CM4'], required=True)
     keil.add_argument('--mode', choices=['JPEG', 'RAW', 'CM4', 'COEX'], required=True)
     keil.add_argument('--output', type=Path, required=True)
+    p2 = sub.add_parser('p2-core')
+    p2.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+    p2.add_argument('--output', type=Path, required=True)
+    p2.add_argument('--profile', choices=['q11', 'q12', 'q13', 'q14', 'r2'], action='append')
+    p2.add_argument('--optimization', choices=['O0', 'O2'], action='append')
+    p2.add_argument('--dependencies', type=Path, action='append', default=[])
+    hal = sub.add_parser('p2-hal')
+    hal.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+    hal.add_argument('--output', type=Path, required=True)
+    hal.add_argument('--profile', choices=['q11', 'q13', 'q14', 'h2'], action='append')
+    hal.add_argument('--optimization', choices=['O0', 'O2'], action='append')
+    hal.add_argument('--dependencies', type=Path, action='append', default=[])
+    diag = sub.add_parser('p2-diagnostics')
+    diag.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
+    diag.add_argument('--output', type=Path, required=True)
+    diag.add_argument('--profile', choices=['sfdp', 'quad30', 'quad120', 'h1backup', 'h1backup120', 'h1write', 'h2mock'], action='append')
+    diag.add_argument('--optimization', choices=['O0', 'O2'], action='append')
+    diag.add_argument('--dependencies', type=Path, action='append', default=[])
     audit_parser = sub.add_parser('audit')
     audit_parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[3])
     audit_parser.add_argument('--output', type=Path, required=True)
@@ -111,6 +129,18 @@ def main(argv=None) -> int:
     if args.command == 'export-review':
         from .evidence import export_review
         print(json.dumps(export_review(args.run, args.output), ensure_ascii=False)); return 0
+    if args.command in {'p2-core', 'p2-hal', 'p2-diagnostics'}:
+        from .p2_run import run_core
+        kind = args.command.removeprefix('p2-')
+        defaults = {'core': ['q11','q12','q13','q14','r2'], 'hal': ['q11','q13','q14','h2'],
+                    'diagnostics': ['sfdp','quad30','quad120','h1backup','h1backup120','h1write','h2mock']}
+        root, result = run_core(args.repo, args.output, args.profile or defaults[kind],
+                                args.optimization or ['O0','O2'], args.dependencies, kind=kind)
+        summary = {k: v for k, v in result.items() if k != 'rows'}
+        summary['rows'] = [{k: (len(v) if k == 'cases' and isinstance(v,list) else v)
+                            for k, v in row.items() if k not in {'results','comparison_binding'}} for row in result.get('rows', [])]
+        print(json.dumps({'run': str(root), **summary}, ensure_ascii=False))
+        return int(result['status'] != 'PASS')
     if args.command == 'verify':
         print(json.dumps(verify(args.run), ensure_ascii=False, indent=2)); return 0
     if args.command == 'report':
