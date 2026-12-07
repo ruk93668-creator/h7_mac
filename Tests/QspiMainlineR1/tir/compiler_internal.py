@@ -21,6 +21,10 @@ def validate_compiler_internal(records, index, frozen_attempts):
     def same(record,other):
         return all(record.get(key)==other.get(key) for key in ("attempt_id","cell_id","input_set_id"))
     for helper in helpers:
+        from .model import validate_record
+        try:validate_record("compiler_internal_record",helper)
+        except ValueError as error:
+            fail(helper,"内部工具结构无效: "+str(error));continue
         parent=index.get(helper.get("parent_compile_record_id"))
         process=index.get(helper.get("process_id"))
         parent_process=index.get(helper.get("parent_compile_process_id"))
@@ -57,6 +61,8 @@ def validate_compiler_internal(records, index, frozen_attempts):
                 or not helper.get("output_artifacts")):
             fail(helper,"内部工具成功状态缺少有效进程或输出")
         expected_streams=[process.get("stdout_artifact",{}),process.get("stderr_artifact",{})]
+        if any(not isinstance(stream,dict) for stream in expected_streams):
+            fail(helper,"内部工具真实标准流结构缺失");expected_streams=[{},{}]
         if Counter(_artifact(a) for a in helper.get("diagnostics_artifacts",[]))!=Counter(_artifact(a) for a in expected_streams):
             fail(helper,"内部工具诊断未逐项绑定真实标准流")
         effective=helper.get("effective_argv",[])
@@ -94,7 +100,8 @@ def validate_compiler_internal(records, index, frozen_attempts):
                 fail(helper,"内部输出没有对应的实际命令参数")
     for parent_id,owned in by_parent.items():
         parent=index[parent_id];declared=parent.get("compiler_internal_record_ids",[])
-        if len(set(declared))!=len(declared) or set(declared)!={r["record_id"] for r in owned}:
+        if (not isinstance(declared,list) or any(not isinstance(identity,str) for identity in declared)
+                or len(set(declared))!=len(declared) or set(declared)!={r["record_id"] for r in owned}):
             fail(parent,"父编译内部记录清单不完整或重复");continue
         ordered=[index[identity] for identity in declared]
         if parent.get("compiler_internal_process_ids")!=[r.get("process_id") for r in ordered]:

@@ -66,5 +66,9 @@ class CompilerInternalEvidenceTests(unittest.TestCase):
         self.helpers()[0]["effective_argv"].append("--invented-extra-option")
         self.assertTrue(self.errors())
 
+    def test_ci_10_malformed_helper_returns_diagnostics(self):
+        self.helpers()[0]["effective_argv"]=None
+        self.assertTrue(self.errors())
+
 
 if __name__=="__main__":unittest.main()
