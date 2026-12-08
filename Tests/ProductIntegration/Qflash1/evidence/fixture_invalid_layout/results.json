@@ -1,0 +1,262 @@
+{
+  "hardware": "NOT_RUN",
+  "rows": [
+    {
+      "adapter_bytes": 256,
+      "armcc": "PASS",
+      "armcc_units": [
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 4744,
+            "sha256": "e1f14cd10c9665221058b08d47f9f937d30b5c821dc08052c66c305c1f291f4a"
+          },
+          "source": "CM7/Platform/Storage/qflash_nor.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 8212,
+            "sha256": "a816ab74786f630f8d9feda5970228612ea98b99a57a02796fd698d80e24e79a"
+          },
+          "source": "CM7/Platform/Storage/qflash_backup.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 5224,
+            "sha256": "24e5e24f0f4ad8ac21d65757f822b6f1cd062d31bee4a2e625dc3d6670f098a5"
+          },
+          "source": "CM7/Service/Configuration/config_qflash.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 7568,
+            "sha256": "32e4f28393708e159b33cd23016b353b9e2303489e076571be789706018a44e6"
+          },
+          "source": "CM7/Service/Configuration/config_manager.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 6216,
+            "sha256": "17695f34bb4b966e8ec8ecd608c2fe67d995092e048ba4fc3783bec8be5ba606"
+          },
+          "source": "CM7/Service/Configuration/config_model.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 24028,
+            "sha256": "917126cb0592cf901ae39d8fcf61a35b10cc3b0fe6d782644457adc63bab4c44"
+          },
+          "source": "Tests/ProductIntegration/Qflash1/qf1_test.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 6208,
+            "sha256": "db1f168cf6166d54dd37e2eef8e01650cb17b6e6809f79399d82925119998786"
+          },
+          "source": "Tests/ProductIntegration/Qflash1/qf1_nor_model.c",
+          "warnings": 0
+        }
+      ],
+      "assertions": 100,
+      "cases": [
+        {
+          "assertions": 27,
+          "id": 1,
+          "name": "public_read_only",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 8,
+          "id": 2,
+          "name": "real_manager_both_targets",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 13,
+          "id": 3,
+          "name": "exact_current_full_preimage",
+          "status": "PASS"
+        },
+        {
+          "assertions": 8,
+          "id": 4,
+          "name": "whole_blank_pair_and_full_pool",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 8,
+          "id": 5,
+          "name": "reboot_done_and_pending",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 27,
+          "id": 6,
+          "name": "parameters_and_protected_ranges",
+          "status": "PASS"
+        },
+        {
+          "assertions": 8,
+          "id": 7,
+          "name": "shared_budget_and_tick_wrap",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 1,
+          "id": 8,
+          "name": "all_actual_io_phase_faults",
+          "status": "FAIL"
+        }
+      ],
+      "host": "FAIL",
+      "host_compile_exit": 0,
+      "host_warnings": 0,
+      "journal_bytes": 4712,
+      "optimization": "O0",
+      "phase_cuts": 0,
+      "stalled_tick": "PASS"
+    },
+    {
+      "adapter_bytes": 256,
+      "armcc": "PASS",
+      "armcc_units": [
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 4568,
+            "sha256": "3b5f04c1e9f94306bd757df9aad21576c3a158afced6e6313ccba78b209d7853"
+          },
+          "source": "CM7/Platform/Storage/qflash_nor.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 7792,
+            "sha256": "41f28f740570e5d33401d7b903ef13ffc222b172ce290e1f4f46dc393bd56f06"
+          },
+          "source": "CM7/Platform/Storage/qflash_backup.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 4824,
+            "sha256": "2a7da9e40c5198158790769c23a522488caf0c0551dbd53536c7c80b2504f35f"
+          },
+          "source": "CM7/Service/Configuration/config_qflash.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 6968,
+            "sha256": "75d69ca331568704832ff26c2cccfe612d00e229303bd0d0c69e3e5d2038b37c"
+          },
+          "source": "CM7/Service/Configuration/config_manager.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 5968,
+            "sha256": "6e908c63befcad5a8fa7d6aa84d366ba5230df8b5b47f45997cebdfb3547763f"
+          },
+          "source": "CM7/Service/Configuration/config_model.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 20828,
+            "sha256": "b7462ef62ff3c93b06b1e53077c7dca08ee3c25dff5e90c4fcc1c6ea98bff0d9"
+          },
+          "source": "Tests/ProductIntegration/Qflash1/qf1_test.c",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "object": {
+            "bytes": 5564,
+            "sha256": "7ef1e469c48ba836ecbbaf5d22f6264f332de4c36c02a641d6e4f365f4f55b41"
+          },
+          "source": "Tests/ProductIntegration/Qflash1/qf1_nor_model.c",
+          "warnings": 0
+        }
+      ],
+      "assertions": 100,
+      "cases": [
+        {
+          "assertions": 27,
+          "id": 1,
+          "name": "public_read_only",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 8,
+          "id": 2,
+          "name": "real_manager_both_targets",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 13,
+          "id": 3,
+          "name": "exact_current_full_preimage",
+          "status": "PASS"
+        },
+        {
+          "assertions": 8,
+          "id": 4,
+          "name": "whole_blank_pair_and_full_pool",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 8,
+          "id": 5,
+          "name": "reboot_done_and_pending",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 27,
+          "id": 6,
+          "name": "parameters_and_protected_ranges",
+          "status": "PASS"
+        },
+        {
+          "assertions": 8,
+          "id": 7,
+          "name": "shared_budget_and_tick_wrap",
+          "status": "FAIL"
+        },
+        {
+          "assertions": 1,
+          "id": 8,
+          "name": "all_actual_io_phase_faults",
+          "status": "FAIL"
+        }
+      ],
+      "host": "FAIL",
+      "host_compile_exit": 0,
+      "host_warnings": 0,
+      "journal_bytes": 4712,
+      "optimization": "O2",
+      "phase_cuts": 0,
+      "stalled_tick": "PASS"
+    }
+  ],
+  "scope": "REAL_CONFIG_MANAGER_ADAPTER_APPEND_JOURNAL_WITH_STRICT_OFFLINE_NOR_AND_READONLY_BSP_STUB",
+  "source_unchanged": true,
+  "status": "NEEDS_FIX"
+}

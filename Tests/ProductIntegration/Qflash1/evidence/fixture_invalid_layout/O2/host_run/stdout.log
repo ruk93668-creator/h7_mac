@@ -1,0 +1,20 @@
+FAIL:132:Config_SetPreference(&current, CONFIG_PREF_LAYOUT, value) == SYS_OK
+FAIL:182:Stage(2U)
+CASE:1:public_read_only:FAIL:27
+FAIL:132:Config_SetPreference(&current, CONFIG_PREF_LAYOUT, value) == SYS_OK
+FAIL:202:Stage(2U)
+CASE:2:real_manager_both_targets:FAIL:8
+CASE:3:exact_current_full_preimage:PASS:13
+FAIL:132:Config_SetPreference(&current, CONFIG_PREF_LAYOUT, value) == SYS_OK
+FAIL:260:Stage(2U)
+CASE:4:whole_blank_pair_and_full_pool:FAIL:8
+FAIL:132:Config_SetPreference(&current, CONFIG_PREF_LAYOUT, value) == SYS_OK
+FAIL:295:Stage(2U)
+CASE:5:reboot_done_and_pending:FAIL:8
+CASE:6:parameters_and_protected_ranges:PASS:27
+FAIL:132:Config_SetPreference(&current, CONFIG_PREF_LAYOUT, value) == SYS_OK
+FAIL:367:Stage(2U)
+CASE:7:shared_budget_and_tick_wrap:FAIL:8
+FAIL:387:s_success_events != 0U
+CASE:8:all_actual_io_phase_faults:FAIL:1
+COMPLETE:cases=8,failed=6,assertions=100,phase_cuts=0,adapter_bytes=256,journal_bytes=4712

@@ -1,0 +1,437 @@
+{
+  "excluded": "Object/executable bytes and copied production/fixture inputs remain in original local run; no hardware evidence is synthesized.",
+  "kind": "QF1_RAW_TEXT_REVIEW_SUBSET",
+  "scope": "NOT_A_COMPLETE_REPLAY_BUNDLE",
+  "selected_files": [
+    {
+      "bytes": 112,
+      "path": "environment_result.json",
+      "sha256": "603a6ebc8e03e16372fbffb2ee07ff30eb6bfbbf578b0996cc0fa05b393f185f"
+    },
+    {
+      "bytes": 4174,
+      "path": "inputs.json",
+      "sha256": "1c65c9cc793c81b6428a65065f6c98eec79e68e7042f1cddb92283a6d5fd80cf"
+    },
+    {
+      "bytes": 337,
+      "path": "O0/bsp_stalled/command.json",
+      "sha256": "ea8cbc1f8fa6899fbfff7f8fd8b0e6a4bfcee37254c266130a676c9f141aa99f"
+    },
+    {
+      "bytes": 281,
+      "path": "O0/bsp_stalled/result.json",
+      "sha256": "d821d46232ec3cb5f9045426fb478c97eb98abecf2ce261d766fbeaeaa6d6948"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/bsp_stalled/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32,
+      "path": "O0/bsp_stalled/stdout.log",
+      "sha256": "2bfc5a21eda8ea05a5e7db0994107ab63475cc77ada61832a3504929dfd0ba19"
+    },
+    {
+      "bytes": 1603,
+      "path": "O0/config_manager_armcc/command.json",
+      "sha256": "2744021d9a0a3165e45ae4f836cc2147ee0d255f2693389b835d5416f6c50f29"
+    },
+    {
+      "bytes": 280,
+      "path": "O0/config_manager_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/config_manager_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/config_manager_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1599,
+      "path": "O0/config_model_armcc/command.json",
+      "sha256": "6d0b2ef27c4231f45367c26162d5d5c05cdf4f19a81e9f407d54cf8b01adcc4a"
+    },
+    {
+      "bytes": 280,
+      "path": "O0/config_model_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/config_model_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/config_model_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1601,
+      "path": "O0/config_qflash_armcc/command.json",
+      "sha256": "8814e4bc5b011cd6fbd45958d65d0005147a4e1b52b1bcc9e09bb2f4ae31ebd9"
+    },
+    {
+      "bytes": 280,
+      "path": "O0/config_qflash_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/config_qflash_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/config_qflash_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2807,
+      "path": "O0/host_compile/command.json",
+      "sha256": "1a8849c8d74edd9476ac9db728546070c70f3e37d3505fede94a672f5b7bac4b"
+    },
+    {
+      "bytes": 282,
+      "path": "O0/host_compile/result.json",
+      "sha256": "609d719347be9d7904179505684cb72be081692f06a6f542b7a1c21588e55d51"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/host_compile/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 134,
+      "path": "O0/host_compile/stdout.log",
+      "sha256": "2979304896b50930d56d6925faaa16f873333440573047a30e9527d561572cc4"
+    },
+    {
+      "bytes": 316,
+      "path": "O0/host_run/command.json",
+      "sha256": "bb5c3c8d46988ecbbe6ae735ee6ae0045743bc1d459cb7088f5864af5243d101"
+    },
+    {
+      "bytes": 285,
+      "path": "O0/host_run/result.json",
+      "sha256": "f9039073276741d7a91563fcf977de756f6e10bd059c837f2c064da2e036f14a"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/host_run/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 149457,
+      "path": "O0/host_run/stdout.log",
+      "sha256": "bdd9b26275c603ddc77394e07eb54ef62cb83f433b01c88bff2ccb8d9012e570"
+    },
+    {
+      "bytes": 1608,
+      "path": "O0/qf1_nor_model_armcc/command.json",
+      "sha256": "f85a298dcda00d1341211e25fd605f910ade184efcfbea915016c9399e0e9e21"
+    },
+    {
+      "bytes": 280,
+      "path": "O0/qf1_nor_model_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/qf1_nor_model_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/qf1_nor_model_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1598,
+      "path": "O0/qf1_test_armcc/command.json",
+      "sha256": "dfd0b5190687f3b807d89cac51bbab723c9295558ef20153edeb7f558535cd57"
+    },
+    {
+      "bytes": 280,
+      "path": "O0/qf1_test_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/qf1_test_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/qf1_test_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1596,
+      "path": "O0/qflash_backup_armcc/command.json",
+      "sha256": "14db6bd839dffc4d2d87a410af4d2cbaa433c4161e9c8da0851e95c725ece302"
+    },
+    {
+      "bytes": 280,
+      "path": "O0/qflash_backup_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/qflash_backup_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/qflash_backup_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1590,
+      "path": "O0/qflash_nor_armcc/command.json",
+      "sha256": "29a8b1ae23e0274b438a6d9a7302d0eef4eee5e0ed03117e2d508850e9fe2a7c"
+    },
+    {
+      "bytes": 280,
+      "path": "O0/qflash_nor_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/qflash_nor_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O0/qflash_nor_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 337,
+      "path": "O2/bsp_stalled/command.json",
+      "sha256": "a4f3e383d2a1962b9f3d1aff49482f33d7b3d2cdae6c3a99ab2d33d40e43815b"
+    },
+    {
+      "bytes": 281,
+      "path": "O2/bsp_stalled/result.json",
+      "sha256": "d821d46232ec3cb5f9045426fb478c97eb98abecf2ce261d766fbeaeaa6d6948"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/bsp_stalled/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32,
+      "path": "O2/bsp_stalled/stdout.log",
+      "sha256": "2bfc5a21eda8ea05a5e7db0994107ab63475cc77ada61832a3504929dfd0ba19"
+    },
+    {
+      "bytes": 1603,
+      "path": "O2/config_manager_armcc/command.json",
+      "sha256": "a0eefc4f0361ee71a724b6fa8c586c047316225e7badeaa249db083f3517dc71"
+    },
+    {
+      "bytes": 280,
+      "path": "O2/config_manager_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/config_manager_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/config_manager_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1599,
+      "path": "O2/config_model_armcc/command.json",
+      "sha256": "a104834834729903b213c62370d241502629273b453e09cc8940fecf64de5a69"
+    },
+    {
+      "bytes": 280,
+      "path": "O2/config_model_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/config_model_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/config_model_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1601,
+      "path": "O2/config_qflash_armcc/command.json",
+      "sha256": "098458c87f56f45d043d4b638dcb24c3f33ff161a8839d942d83d4afdb6d3cde"
+    },
+    {
+      "bytes": 280,
+      "path": "O2/config_qflash_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/config_qflash_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/config_qflash_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2807,
+      "path": "O2/host_compile/command.json",
+      "sha256": "40e8f5e56dd054d781148a59bd71387eb95d1575b8df7371fbbcf30c36b059e0"
+    },
+    {
+      "bytes": 282,
+      "path": "O2/host_compile/result.json",
+      "sha256": "609d719347be9d7904179505684cb72be081692f06a6f542b7a1c21588e55d51"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/host_compile/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 134,
+      "path": "O2/host_compile/stdout.log",
+      "sha256": "2979304896b50930d56d6925faaa16f873333440573047a30e9527d561572cc4"
+    },
+    {
+      "bytes": 316,
+      "path": "O2/host_run/command.json",
+      "sha256": "fede5071fed50aaed24ab2e9bb855f5f07569f76a235546883d1bdca59aa2ee1"
+    },
+    {
+      "bytes": 285,
+      "path": "O2/host_run/result.json",
+      "sha256": "f9039073276741d7a91563fcf977de756f6e10bd059c837f2c064da2e036f14a"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/host_run/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 149457,
+      "path": "O2/host_run/stdout.log",
+      "sha256": "bdd9b26275c603ddc77394e07eb54ef62cb83f433b01c88bff2ccb8d9012e570"
+    },
+    {
+      "bytes": 1608,
+      "path": "O2/qf1_nor_model_armcc/command.json",
+      "sha256": "48efeb47c76542d273c5065edbde86ef6e9d8c20b14e9c92279486880f077772"
+    },
+    {
+      "bytes": 280,
+      "path": "O2/qf1_nor_model_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/qf1_nor_model_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/qf1_nor_model_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1598,
+      "path": "O2/qf1_test_armcc/command.json",
+      "sha256": "a199d5c3afe6efe928b99ee0b545bbf7f52a04eebfecf70b4754c3f757c1661c"
+    },
+    {
+      "bytes": 280,
+      "path": "O2/qf1_test_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/qf1_test_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/qf1_test_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1596,
+      "path": "O2/qflash_backup_armcc/command.json",
+      "sha256": "22f6ee2fbbc1ad58af323a292130271376e0f12e0bf5a993b601a9e5ec2e96e6"
+    },
+    {
+      "bytes": 280,
+      "path": "O2/qflash_backup_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/qflash_backup_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/qflash_backup_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1590,
+      "path": "O2/qflash_nor_armcc/command.json",
+      "sha256": "df329425fa38ee2a030b1bf653915c3cd95c765b894c968ba82a94ce6406a16e"
+    },
+    {
+      "bytes": 280,
+      "path": "O2/qflash_nor_armcc/result.json",
+      "sha256": "aae0e7455f97029ea718b74552a8b895a598653ad3c157ce5a63bf230567a38c"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/qflash_nor_armcc/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "O2/qflash_nor_armcc/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 170,
+      "path": "origin.json",
+      "sha256": "4e80a717ac36f06c4f861f202d3589805a1975c0caa633025032a1751c2f1970"
+    },
+    {
+      "bytes": 7455,
+      "path": "results.json",
+      "sha256": "dcec79de9f455c3c217a03c8af157c7010c6c917a671fe8488b0351bfa8137ec"
+    },
+    {
+      "bytes": 636,
+      "path": "tools.json",
+      "sha256": "79f7b43d9f0baee6bef591f43da15ac08937b51aa8a6b52bc41d4eea52787fcb"
+    }
+  ],
+  "source_manifest": {
+    "bytes": 19249,
+    "sha256": "345aa145320742ed3eaa1bce0ac3b34fefbd5ce02563b46b60e2f93f4aaf00d2"
+  },
+  "source_root": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\QspiAcceptance\\QF1Tests\\20261208T061435Z-7ebbd1839366"
+}

@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "D:\\32\\ARM\\ARMCC\\bin\\armcc.exe",
+    "--cpu",
+    "Cortex-M7.fp.sp",
+    "--c99",
+    "-O2",
+    "-I",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\S3QF1Tests\\20261208T060601Z-c1444ce498de\\inputs\\host_include",
+    "-I",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\S3QF1Tests\\20261208T060601Z-c1444ce498de\\inputs\\CM7\\Platform\\Storage",
+    "-I",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\S3QF1Tests\\20261208T060601Z-c1444ce498de\\inputs\\CM7\\Service\\Configuration",
+    "-I",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\S3QF1Tests\\20261208T060601Z-c1444ce498de\\inputs\\CM7\\BSP\\QSPI",
+    "-I",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\S3QF1Tests\\20261208T060601Z-c1444ce498de\\inputs\\CM7\\Platform\\Time",
+    "-I",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\S3QF1Tests\\20261208T060601Z-c1444ce498de\\inputs\\Tests\\ProductIntegration\\Qflash1",
+    "-c",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\S3QF1Tests\\20261208T060601Z-c1444ce498de\\inputs\\Tests\\ProductIntegration\\Qflash1\\qf1_nor_model.c",
+    "-o",
+    "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\S3QF1Tests\\20261208T060601Z-c1444ce498de\\O2\\qf1_nor_model.arm.o"
+  ],
+  "cwd": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\S3W\\main\\output\\S3QF1Tests\\20261208T060601Z-c1444ce498de\\O2",
+  "timeout_seconds": 240
+}
