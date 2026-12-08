@@ -1,0 +1,58 @@
+{
+  "base": "3c314bed3940343b92400a89a75431044f9022e6",
+  "hardware": "NOT_RUN",
+  "reproduced_source_equal": true,
+  "images": [
+    {
+      "core": "CM7",
+      "load_ranges": [
+        [
+          "0x8000000",
+          "0x803cefc"
+        ]
+      ],
+      "files": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QF2-readonly\\MDK-ARM\\h7_mac_CM7\\h7_mac_CM7.axf",
+          "bytes": 4337116,
+          "sha256": "cfcfdad3a2051cc8bc71d5c8f65d613c3352472e0526b41e259c53a60312daf2"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QF2-readonly\\MDK-ARM\\h7_mac_CM7\\h7_mac_CM7.map",
+          "bytes": 1513324,
+          "sha256": "99c4743d8c9028c4735c2cde1de09a397a3078d51f0c93bc2fe4f35f7f6c9f1f"
+        }
+      ]
+    },
+    {
+      "core": "CM4",
+      "load_ranges": [
+        [
+          "0x8100000",
+          "0x81119d4"
+        ]
+      ],
+      "files": [
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QF2-readonly\\MDK-ARM\\h7_mac_CM4\\h7_mac_CM4.axf",
+          "bytes": 1821120,
+          "sha256": "4cc15dbebf7f7b9823f2ed9acebff49bcb8399cfbe83b3a98c7865d4ebdddfef"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QF2-readonly\\MDK-ARM\\h7_mac_CM4\\h7_mac_CM4.hex",
+          "bytes": 202994,
+          "sha256": "b56b525e7affb10eafa93cae60637dac9f074de3cff0ea9a9549bc3e3e878f83"
+        },
+        {
+          "path": "D:\\32\\STM32H7\\h7_mac_qflash\\output\\QF2-readonly\\MDK-ARM\\h7_mac_CM4\\h7_mac_CM4.map",
+          "bytes": 387834,
+          "sha256": "370822929866e9af2736d6d60574ac39c54e660058ed8abc3a758ea048e0eef0"
+        }
+      ]
+    }
+  ],
+  "buffer_start": "0x2000E3A0",
+  "buffer_end_inclusive": "0x2000F39F",
+  "errors": 0,
+  "warnings": 0
+}
