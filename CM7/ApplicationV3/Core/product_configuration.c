@@ -2,10 +2,10 @@
 #include "app_messages.h"
 #include "video_config.h"
 #include "platform_sync.h"
-#include "../../Service/Configuration/config_manager.h"
+#include "../../Service/Configuration/config_qflash.h"
 #include <stdbool.h>
 
-//启动采用单一毫秒预算，当前隔离版本无获准物理后端。
+//双槽读取共享一个毫秒预算，硬件初始化沿用BSP期限。
 #define PRODUCT_CONFIG_LOAD_MS 1000U
 
 //防止显示偏好在两核间引用不同字段。
@@ -15,6 +15,8 @@ typedef char ProductConfigPreferenceCheck[(IPC_PRODUCT_OLED_PREFERENCE_COUNT == 
 
 //底层管理器仅驻留内部静态RAM，启动后由Control独占。
 static ConfigManager_t s_config;
+//本轮物理适配仅允许读取已保留的配置槽。
+static ConfigQflash_t s_storage;
 //只在双核启动门闩放行前的短窗口开放加载入口。
 static bool s_boot_loading;
 
@@ -35,12 +37,13 @@ static SysResult_t ProductConfig_Check(void *context, ConfigAccess_t access)
     return access == CONFIG_ACCESS_STAGE ? SYS_OK : SYS_ERR_NOT_SUPPORTED;
 }
 
-//加载诊断记录后端不可用；缺少授权时只使用确切的编译默认值。
+//先完成只读后端加载，失败采用已校验的编译默认值。
 SysResult_t AppV3ProductConfig_EarlyLoad(void)
 {
     const VideoConfig_t *video = VideoConfig_GetDefault();
     const AppStorageConfig_t *storage = VideoConfig_GetStorage();
     const ConfigGuard_t guard = {NULL, ProductConfig_Check};
+    ConfigBackend_t backend;
     ConfigValues_t defaults;
     SysResult_t result;
 
@@ -52,10 +55,16 @@ SysResult_t AppV3ProductConfig_EarlyLoad(void)
     defaults.record_fps = storage->record_fps;
     defaults.segment_bytes = storage->segment_bytes;
     defaults.segment_ms = storage->segment_ms;
-    result = ConfigManager_Init(&s_config, &defaults, NULL, &guard);
+    result = ConfigQflash_Init(&s_storage, QflashNor_GetBsp(), NULL, NULL, &backend);
+    if (result != SYS_OK)
+        return result;
+    result = ConfigManager_Init(&s_config, &defaults, &backend, &guard);
     if (result != SYS_OK)
         return result;
     s_boot_loading = true;
+    //CM4尚未放行，先串行建立QSPI控制器所有权。
+    if (ProductConfig_Check(NULL, CONFIG_ACCESS_LOAD) == SYS_OK)
+        (void)QflashNor_OpenBsp();
     result = ConfigManager_Load(&s_config, PRODUCT_CONFIG_LOAD_MS);
     s_boot_loading = false;
     return result;

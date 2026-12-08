@@ -7349,6 +7349,16 @@
           <GroupName>CM7 / Service / Configuration</GroupName>
           <Files>
             <File>
+              <FileName>config_qflash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Service/Configuration/config_qflash.c</FilePath>
+            </File>
+            <File>
+              <FileName>config_qflash.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Service/Configuration/config_qflash.h</FilePath>
+            </File>
+            <File>
               <FileName>config_model.c</FileName>
               <FileType>1</FileType>
               <FilePath>../CM7/Service/Configuration/config_model.c</FilePath>
@@ -7578,6 +7588,26 @@
         <Group>
           <GroupName>CM7 / Platform / Storage</GroupName>
           <Files>
+            <File>
+              <FileName>qflash_nor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Storage/qflash_nor.c</FilePath>
+            </File>
+            <File>
+              <FileName>qflash_nor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Platform/Storage/qflash_nor.h</FilePath>
+            </File>
+            <File>
+              <FileName>qflash_backup.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../CM7/Platform/Storage/qflash_backup.c</FilePath>
+            </File>
+            <File>
+              <FileName>qflash_backup.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../CM7/Platform/Storage/qflash_backup.h</FilePath>
+            </File>
             <File>
               <FileName>sd_block.c</FileName>
               <FileType>1</FileType>
