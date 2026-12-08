@@ -2,6 +2,7 @@
 #define CM7_PLATFORM_QFLASH_NOR_H
 
 #include "sys_result.h"
+#include "qflash_config_layout.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -11,9 +12,7 @@
 #define QFLASH_NOR_PAGE_BYTES 256U
 //单次同步访问的毫秒上限。
 #define QFLASH_NOR_MAX_MS 60000U
-//配置A/B各占一扇区，地址为芯片内部偏移。
-#define QFLASH_CONFIG_A 0x00FFC000U
-#define QFLASH_CONFIG_B 0x00FFD000U
+
 
 //完成长度和底层首错独立记录，清理结果不覆盖首错。
 typedef struct
@@ -53,5 +52,8 @@ SysResult_t QflashNor_Erase(const QflashNor_t *nor, uint32_t address, const void
 SysResult_t QflashNor_OpenBsp(void);
 //返回当前产品固定的只读W25Q128端口。
 const QflashNor_t *QflashNor_GetBsp(void);
+
+//配置业务固定端口，未准入构建仅返回读取能力。
+const QflashNor_t *QflashNor_GetConfigBsp(void);
 
 #endif

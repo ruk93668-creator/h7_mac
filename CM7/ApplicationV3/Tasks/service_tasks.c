@@ -773,6 +773,19 @@ SysResult_t AppV3Supervisor_Query(uint32_t component)
     return Supervisor_Single(component, SUPERVISOR_QUERY);
 }
 
+//Control同一轮内检查全部服务与在途操作，保存期间不推进新的启停。
+SysResult_t AppV3Supervisor_CheckConfigIdle(void)
+{
+    if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL) || !AppV3_BusinessReady())
+        return SYS_ERR_INVALID_STATE;
+    if (s_supervisor.pending != NULL || s_supervisor.status.planning || s_supervisor.status.timed_out ||
+        s_supervisor.status.active != 0U || s_supervisor.status.uncertain != 0U ||
+        s_supervisor.requested != 0U || s_supervisor.network_phase != SUPERVISOR_NETWORK_IDLE ||
+        s_supervisor.status.network_config.instance_owned)
+        return SYS_ERR_BUSY;
+    return SYS_OK;
+}
+
 SysResult_t AppV3Supervisor_Read(AppV3SupervisorStatus_t *status)
 {
     if (status == NULL)

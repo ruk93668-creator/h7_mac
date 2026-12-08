@@ -24,7 +24,8 @@ typedef enum
 {
     OLED_UI_TOOLS_PARENT = 0,
     OLED_UI_TOOLS_HANDLED,
-    OLED_UI_TOOLS_CONTEXT_CHANGED
+    OLED_UI_TOOLS_CONTEXT_CHANGED,
+    OLED_UI_TOOLS_SAVE
 } OledUiToolsResult_t;
 
 //零初始化。窗口或子视图改变时，调用者清除已排队的旧上下文事件。

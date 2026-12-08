@@ -1,0 +1,130 @@
+{
+  "files": [
+    {
+      "bytes": 7799,
+      "path": "CM7/Platform/Storage/qflash_nor.c",
+      "sha256": "c26c46a8dce2ac97fa9ed4662b08b0e3b40f918635253dc5ca2e9c62643e7372"
+    },
+    {
+      "bytes": 2602,
+      "path": "CM7/Platform/Storage/qflash_nor.h",
+      "sha256": "affc323173743cb4480774985c27c23942009f40fe16ce9989c1d0cd6f31646a"
+    },
+    {
+      "bytes": 23108,
+      "path": "CM7/Platform/Storage/qflash_backup.c",
+      "sha256": "3f27cfa39fceea74c2c7c12e1d82868fbd7a578a9834d404766f44f8d1f404d7"
+    },
+    {
+      "bytes": 3248,
+      "path": "CM7/Platform/Storage/qflash_backup.h",
+      "sha256": "50f58c16112be581ae5ae755563ead8abeb31821694c36e65657d6c91a299f7f"
+    },
+    {
+      "bytes": 9797,
+      "path": "CM7/Service/Configuration/config_qflash.c",
+      "sha256": "a649c0f7f8a7091c7334db75432ebd38a40a5c0fab7467f41647f91ed29f30c1"
+    },
+    {
+      "bytes": 1522,
+      "path": "CM7/Service/Configuration/config_qflash.h",
+      "sha256": "946b0ca96e89845657a9d92f68b4f719a0ea430cf27fea49adceb9c4342d16f4"
+    },
+    {
+      "bytes": 19485,
+      "path": "CM7/Service/Configuration/config_manager.c",
+      "sha256": "167866a901d64c8b90ddf99aecaa626127352481e3def21eb65243c906c61d51"
+    },
+    {
+      "bytes": 6634,
+      "path": "CM7/Service/Configuration/config_manager.h",
+      "sha256": "9850b03fd748823aa097dc2e8e65d556bd4f8b7e403c53daaf464a08afefdcd1"
+    },
+    {
+      "bytes": 15188,
+      "path": "CM7/Service/Configuration/config_model.c",
+      "sha256": "a7bc3952d14c130906e17ec2f506982b4ad20c85c244c5675626a2ab9f525257"
+    },
+    {
+      "bytes": 4773,
+      "path": "CM7/Service/Configuration/config_model.h",
+      "sha256": "b6387f524e2c65ee08a11e72092ffb04da5d5cf00426bac32e6dd70180e44f52"
+    },
+    {
+      "bytes": 657,
+      "path": "Common/Inc/qflash_config_layout.h",
+      "sha256": "81fc09ee59cf6c09aafd0c773c8ec2d4f2194e66bb8ce0d16aecfc7a36aa881d"
+    },
+    {
+      "bytes": 601,
+      "path": "CM7/BSP/QSPI/bsp_qspi_config_store.h",
+      "sha256": "aecf845d6ed0204dae76781d147eaed52dc45c1421d13749c7f7f8f354809fcb"
+    },
+    {
+      "bytes": 14776,
+      "path": "CM7/BSP/QSPI/bsp_qspi.h",
+      "sha256": "1173bd234981e5d991b63d6bfab4395e6ab4a54e644d34433e38ab38518e14af"
+    },
+    {
+      "bytes": 222,
+      "path": "CM7/Platform/Time/platform_time.h",
+      "sha256": "d96b1cae6c854bb70dba5e585b98b691ab9b14367f68304c4e0cd3a0803346fc"
+    },
+    {
+      "bytes": 25703,
+      "path": "Tests/ProductIntegration/Qflash1/qf1_test.c",
+      "sha256": "5140fd372b12fd969f5311e84f4c2c4b18c23f640b7e067158a621dcd9c9e603"
+    },
+    {
+      "bytes": 8978,
+      "path": "Tests/ProductIntegration/Qflash1/qf1_nor_model.c",
+      "sha256": "ad0b2d4f9feab3f565e39f5acc56ce564d9e6b3f6ff20d1d6f1108806aa6ad9f"
+    },
+    {
+      "bytes": 1969,
+      "path": "Tests/ProductIntegration/Qflash1/qf1_nor_model.h",
+      "sha256": "b5a5f21219db93f78408c939d6b64f488875f2b3dea2a3380cc29da958bce024"
+    },
+    {
+      "bytes": 11147,
+      "path": "Tests/ProductIntegration/Qflash1/run_tests.py",
+      "sha256": "0c76579b8ebe5bb3a4dd871d33d938f5e033c8e8b025bb96192963118f70b3fc"
+    },
+    {
+      "bytes": 1139,
+      "path": "Common/Inc/sys_result.h",
+      "sha256": "c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b"
+    }
+  ],
+  "hardware": "NOT_RUN",
+  "public_headers": [
+    {
+      "adaptation": "Only legacy comment encoding changed; all non-comment C tokens ASCII/identical",
+      "adapted": {
+        "bytes": 1319,
+        "sha256": "94b7958595affebe2e58d8bf5c4f49ae9f83db5a8417c4bfa633bb612fa98e4e"
+      },
+      "non_comment_tokens_sha256": "61d6fdf887e109f239cc6175d56cb815ac1486c9e1151ab7742111efb92a0fd5",
+      "original": {
+        "bytes": 1139,
+        "sha256": "c918262915a7389bd3d4014dacbb8bf9ef5d28b456b3c65b956c0970a5bad30b"
+      },
+      "source_encoding": "gb18030",
+      "source_path": "Common/Inc/sys_result.h"
+    },
+    {
+      "adaptation": "Only legacy comment encoding changed; all non-comment C tokens ASCII/identical",
+      "adapted": {
+        "bytes": 238,
+        "sha256": "e584d86fd5a1e3afc04ac7249b51db462782ebf24d79c54d2a6b33bd77b778ab"
+      },
+      "non_comment_tokens_sha256": "00c20ddd411925893f8c9394b7169acbe179aad6438801472e3a2309d455be8d",
+      "original": {
+        "bytes": 222,
+        "sha256": "d96b1cae6c854bb70dba5e585b98b691ab9b14367f68304c4e0cd3a0803346fc"
+      },
+      "source_encoding": "gb18030",
+      "source_path": "CM7/Platform/Time/platform_time.h"
+    }
+  ]
+}

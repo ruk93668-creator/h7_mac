@@ -2,6 +2,7 @@
 #define CM7_V3_PRODUCT_CONFIGURATION_H
 
 #include "ipc_product.h"
+#include "../Services/Network/network_service.h"
 #include "video_config.h"
 #include <stdbool.h>
 
@@ -22,5 +23,10 @@ SysResult_t AppV3ProductConfig_StageProfile(const IpcProductCommand_t *command, 
 
 //向Control返回配置诊断；已暂存与已保存分别显示。
 void AppV3ProductConfig_ReadStatus(IpcProductConfigStatus_t *status);
+
+//显式提交已确认的产品期望。
+SysResult_t AppV3ProductConfig_Save(const IpcProductCommand_t *command);
+//取得下次显式启用网络时的配置。
+SysResult_t AppV3ProductConfig_GetNetwork(NetworkServiceConfig_t *network);
 
 #endif

@@ -65,6 +65,36 @@ SysResult_t BSP_QSPI_GetDiagnostics(BspQspiDiagnostics_t *diagnostics)
     return SYS_OK;
 }
 
+//只在离线模型绑定专用BSP调用，公共接口仍按原测试拒绝写入。
+static SysResult_t Test_ConfigBspWrite(bool erase, uint32_t address, const void *data,
+    uint32_t size, uint32_t budget, BspQspiWriteDiagnostics_t *diag)
+{
+    QflashNor_t model;
+    QflashNorIo_t io = {0};
+    SysResult_t result;
+
+    TestNor_Bind(&s_nor, &model);
+    result = erase ? model.erase(model.context, address, data, size, budget, &io) :
+        model.program(model.context, address, data, size, budget, &io);
+    memset(diag, 0, sizeof(*diag));
+    diag->completed = io.completed;
+    diag->cleanup_result = io.cleanup_result;
+    diag->flash_completion_unknown = io.completion_unknown ? 1U : 0U;
+    return result;
+}
+
+SysResult_t BSP_QSPI_ConfigProgram(uint32_t address, const void *data, uint32_t size,
+    uint32_t budget, BspQspiWriteDiagnostics_t *diag)
+{
+    return Test_ConfigBspWrite(false, address, data, size, budget, diag);
+}
+
+SysResult_t BSP_QSPI_ConfigErase(uint32_t address, const void *data, uint32_t size,
+    uint32_t budget, BspQspiWriteDiagnostics_t *diag)
+{
+    return Test_ConfigBspWrite(true, address, data, size, budget, diag);
+}
+
 static SysResult_t Guard(void *context, ConfigAccess_t operation)
 {
     (void)context;
@@ -502,6 +532,47 @@ static void Run(uint32_t id, const char *name, bool (*function)(void))
     printf("CASE:%lu:%s:%s:%lu\n", (unsigned long)id, name, passed ? "PASS" : "FAIL", (unsigned long)(s_assertions - before));
 }
 
+//直接使用产品NOR端口，首次空槽提交、立即重读启动、再保存且保留旧槽。
+static bool Test_ExplicitProductCommit(void)
+{
+    const QflashBackupPool_t pool = {QFLASH_CONFIG_BACKUP_BASE,
+        QFLASH_CONFIG_BACKUP_BYTES, QFLASH_CONFIG_BACKUP_VOLUME};
+    const ConfigGuard_t guard = {NULL, Guard};
+    ConfigValues_t value;
+    ConfigDiagnostics_t facts;
+    uint32_t writes;
+
+    Reset();
+    CHECK(ConfigQflash_Init(&s_storage, QflashNor_GetConfigBsp(), &pool, &s_journal, &s_backend) == SYS_OK);
+    CHECK(ConfigManager_Init(&s_manager, &s_defaults, &s_backend, &guard) == SYS_OK);
+    CHECK(ConfigManager_Load(&s_manager, BUDGET) == SYS_OK);
+    CHECK(ConfigManager_Commit(&s_manager, BUDGET) == SYS_OK);
+    CHECK(ConfigManager_GetPersisted(&s_manager, &value) == SYS_OK);
+    CHECK(Config_ModelEqual(&value, &s_defaults));
+    writes = s_nor.program_calls;
+    CHECK(ConfigManager_Commit(&s_manager, BUDGET) == SYS_OK);
+    CHECK(s_nor.program_calls == writes);
+
+    CHECK(ConfigManager_GetDiagnostics(&s_manager, &facts) == SYS_OK);
+    value.oled[1] = 2U;
+    CHECK(ConfigManager_Stage(&s_manager, &value, facts.revision, s_nor.now) == SYS_OK);
+    s_quiet = false;
+    CHECK(ConfigManager_Commit(&s_manager, BUDGET) == SYS_ERR_BUSY);
+    CHECK(s_nor.program_calls == writes);
+    s_quiet = true;
+    CHECK(ConfigManager_Commit(&s_manager, BUDGET) == SYS_OK);
+    CHECK(s_journal.next_record == 2U);
+    CHECK(s_nor.forbidden_mutations == 0U && s_nor.wrong_preimages == 0U);
+    memset(&s_storage, 0, sizeof(s_storage));
+    memset(&s_journal, 0, sizeof(s_journal));
+    memset(&s_manager, 0, sizeof(s_manager));
+    CHECK(ConfigQflash_Init(&s_storage, QflashNor_GetConfigBsp(), &pool, &s_journal, &s_backend) == SYS_OK);
+    CHECK(ConfigManager_Init(&s_manager, &s_defaults, &s_backend, &guard) == SYS_OK);
+    CHECK(ConfigManager_Load(&s_manager, BUDGET) == SYS_OK);
+    CHECK(ConfigManager_GetPersisted(&s_manager, &value) == SYS_OK && value.oled[1] == 2U);
+    return true;
+}
+
 int main(int argc, char **argv)
 {
     if (argc == 2 && strcmp(argv[1], "--bsp-stalled") == 0)
@@ -521,6 +592,7 @@ int main(int argc, char **argv)
     Run(7U, "shared_budget_and_tick_wrap", Test_BudgetAndWrap);
     Run(8U, "all_actual_io_phase_faults", Test_AllPhaseCuts);
     Run(9U, "reboot_journal_validation", Test_RebootJournalValidation);
+    Run(10U, "explicit_product_commit_and_reboot", Test_ExplicitProductCommit);
     printf("COMPLETE:cases=%lu,failed=%lu,assertions=%lu,phase_cuts=%lu,adapter_bytes=%lu,journal_bytes=%lu\n",
         (unsigned long)s_cases, (unsigned long)s_failed, (unsigned long)s_assertions,
         (unsigned long)s_cuts, (unsigned long)sizeof(ConfigQflash_t), (unsigned long)sizeof(QflashBackup_t));

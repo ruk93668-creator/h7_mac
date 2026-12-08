@@ -113,7 +113,8 @@ static bool ProductMenu_Confirm(OledUiPageId_t page, uint32_t event, uint32_t no
         return true;
 
     result = IPC_ProductClient_Read(&s_menu.snapshot, now);
-    if (result == SYS_OK && page == s_menu.page && service != NULL &&
+    if (result == SYS_OK && page == s_menu.page &&
+        (service != NULL || s_menu.intent.operation == IPC_PRODUCT_SAVE_CONFIG) &&
         (s_menu.intent.operation != IPC_PRODUCT_SET_ENABLED ||
          ((service->valid_flags & IPC_PRODUCT_ENABLED) != 0U &&
           ((service->flags & IPC_PRODUCT_ENABLED) != 0U) != (s_menu.intent.arguments[0] != 0U))))
@@ -289,8 +290,66 @@ void ProductMenu_Poll(OledUiPageId_t page, uint32_t now, OledUiPopup_t *popup)
     }
     if (response.status_revision == 0U)
         OledUi_PopupOpen(popup, "REQUEST ERROR", "STATE UNKNOWN", false, now, PRODUCT_MENU_MESSAGE_MS);
+    else if (response.operation == IPC_PRODUCT_SAVE_CONFIG && response.result == SYS_OK)
+        OledUi_PopupOpen(popup, "QFLASH", "CONFIG SAVED", false, now, PRODUCT_MENU_MESSAGE_MS);
+    else if (response.operation == IPC_PRODUCT_SAVE_CONFIG && response.result == SYS_ERR_NOT_SUPPORTED)
+        OledUi_PopupOpen(popup, "QFLASH", "SAVE BLOCKED", false, now, PRODUCT_MENU_MESSAGE_MS);
     else
         ProductMenu_Result(popup, response.result, now);
+}
+
+//采样一份完整OLED意图，同一确认请求不依赖前一条偏好命令成功。
+void ProductMenu_ConfirmSave(const int32_t *values, uint32_t now, OledUiPopup_t *popup)
+{
+    static const uint8_t nibble_index[] = {0U, 1U, 2U, 3U, 4U, 7U, 8U};
+    IpcProductCommand_t command = {.target = IPC_PRODUCT_CONFIG, .operation = IPC_PRODUCT_SAVE_CONFIG,
+        .argument_words = 5U};
+    uint32_t i;
+    SysResult_t result;
+
+    if (s_menu.waiting)
+    {
+        ProductMenu_Result(popup, SYS_ERR_BUSY, now);
+        return;
+    }
+    for (i = 0U; i < sizeof(nibble_index); ++i)
+        command.arguments[0] |= (uint32_t)values[nibble_index[i]] << (4U * i);
+    command.arguments[1] = (uint32_t)values[5];
+    command.arguments[2] = (uint32_t)values[6];
+    command.arguments[3] = s_preferences.values[IPC_PRODUCT_PREF_LAST_MENU - 1U];
+    command.arguments[4] = OLED_UI_PAGE_TOOLS;
+    result = IPC_ProductClient_BindIntent(&command, now);
+    if (result != SYS_OK)
+    {
+        ProductMenu_Result(popup, result, now);
+        return;
+    }
+    s_menu.intent = command;
+    s_menu.page = OLED_UI_PAGE_TOOLS;
+    s_menu.confirming = true;
+    OledUi_PopupOpen(popup, "QFLASH", "SAVE CONFIG?", true, now, PRODUCT_MENU_CONFIRM_MS);
+    s_menu.confirmation_opened = popup->opened;
+}
+
+//启动快照只应用一次；后续状态发布不会覆盖旋钮修改。
+void ProductMenu_RestoreDisplay(int32_t *values, uint32_t now)
+{
+    static bool initialized;
+    uint32_t i;
+
+    if (initialized || IPC_ProductClient_Read(&s_menu.snapshot, now) != SYS_OK ||
+        s_menu.snapshot.config.schema_version == 0U)
+        return;
+    initialized = true;
+    if (s_menu.snapshot.config.boot_oled_valid != 0U)
+    {
+        for (i = 0U; i < IPC_PRODUCT_OLED_PREFERENCE_COUNT; ++i)
+        {
+            values[i] = (int32_t)s_menu.snapshot.config.boot_oled[i];
+            s_preferences.values[i] = s_menu.snapshot.config.boot_oled[i];
+        }
+        s_preferences.dirty &= ~((1UL << IPC_PRODUCT_OLED_PREFERENCE_COUNT) - 1U);
+    }
 }
 
 //仅提交一次当前值，待后续用户实际修改才再次标记该字段。

@@ -107,9 +107,12 @@ void IPC_ProductClient_Poll(uint32_t now_ms, bool peer_online)
 
     deadline = s_client.request.command.target == IPC_PRODUCT_NETWORK ?
         PRODUCT_NETWORK_DEADLINE_MS : PRODUCT_COMMAND_DEADLINE_MS;
+    if (s_client.request.command.operation == IPC_PRODUCT_SAVE_CONFIG)
+        deadline = 65000U; //配置包含整池校验，覆盖CM7的60秒事务预算。
     if (s_client.pending && now_ms - s_client.started_ms >= deadline)
         IpcProductClient_Disconnect(SYS_ERR_TIMEOUT);
-    if (s_client.ready && now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
+    if (s_client.ready && !(s_client.pending && s_client.request.command.operation == IPC_PRODUCT_SAVE_CONFIG) &&
+        now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
         IpcProductClient_Disconnect(SYS_ERR_TIMEOUT);
 
     result = IPC_ProductTransport_ReadServer(port, incoming);

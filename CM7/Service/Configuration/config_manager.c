@@ -397,7 +397,7 @@ finish:
 }
 
 //既有Control轮询到期且真实静止时才执行一次有界提交。
-SysResult_t ConfigManager_Poll(ConfigManager_t *ctx, uint32_t now_ms, uint32_t budget_ms)
+static SysResult_t ConfigManager_Flush(ConfigManager_t *ctx, uint32_t now_ms, uint32_t budget_ms, bool explicit_save)
 {
     SysResult_t result = ConfigManager_Access(ctx, CONFIG_ACCESS_STAGE);
 
@@ -405,11 +405,11 @@ SysResult_t ConfigManager_Poll(ConfigManager_t *ctx, uint32_t now_ms, uint32_t b
         return result;
     if (!ctx->loaded)
         return SYS_ERR_INVALID_STATE;
-    if (!ctx->diagnostics.dirty)
+    if (!ctx->diagnostics.dirty && (!explicit_save || ctx->persisted_valid))
         return SYS_OK;
     if (ctx->diagnostics.write_blocked || ctx->diagnostics.completion_unknown)
         return ctx->diagnostics.last_result = SYS_ERR_NOT_SUPPORTED;
-    if ((uint32_t)(now_ms - ctx->dirty_at) < CONFIG_DEBOUNCE_MS)
+    if (!explicit_save && (uint32_t)(now_ms - ctx->dirty_at) < CONFIG_DEBOUNCE_MS)
         return SYS_ERR_BUSY;
     if (budget_ms == 0U || budget_ms > CONFIG_MAX_BUDGET_MS)
         return SYS_ERR_INVALID_ARG;
@@ -427,6 +427,18 @@ SysResult_t ConfigManager_Poll(ConfigManager_t *ctx, uint32_t now_ms, uint32_t b
     ctx->diagnostics.last_result = result;
     ctx->busy = false;
     return result;
+}
+
+//普通轮询仍保留暂存防抖时间。
+SysResult_t ConfigManager_Poll(ConfigManager_t *ctx, uint32_t now_ms, uint32_t budget_ms)
+{
+    return ConfigManager_Flush(ctx, now_ms, budget_ms, false);
+}
+
+//显式确认可立即提交，首次保存默认值也必须得到有效副本。
+SysResult_t ConfigManager_Commit(ConfigManager_t *ctx, uint32_t budget_ms)
+{
+    return ConfigManager_Flush(ctx, 0U, budget_ms, true);
 }
 
 //取得当前用户期望，实际服务应用结果由Supervisor独立持有。

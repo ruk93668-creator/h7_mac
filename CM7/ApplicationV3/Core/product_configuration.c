@@ -1,7 +1,10 @@
 #include "product_configuration.h"
 #include "app_messages.h"
+#include "../Tasks/supervisor.h"
+#include <string.h>
 #include "video_config.h"
 #include "platform_sync.h"
+#include "platform_time.h"
 #include "../../Service/Configuration/config_qflash.h"
 #include <stdbool.h>
 
@@ -15,14 +18,24 @@ typedef char ProductConfigPreferenceCheck[(IPC_PRODUCT_OLED_PREFERENCE_COUNT == 
 
 //底层管理器仅驻留内部静态RAM，启动后由Control独占。
 static ConfigManager_t s_config;
-//本轮物理适配仅允许读取已保留的配置槽。
+//物理后端独占配置双槽，擦除前追加完整原件。
 static ConfigQflash_t s_storage;
 //只在双核启动门闩放行前的短窗口开放加载入口。
 static bool s_boot_loading;
+//启动时冻结OLED参数，保存新版本不会改写已发布的启动快照。
+static uint32_t s_boot_oled[CONFIG_OLED_OPTIONS];
+static bool s_boot_oled_valid;
+#if QFLASH_CONFIG_FIELD_ADMITTED
+//追加日志独占内部RAM，128份记录用尽后拒绝新事务。
+static QflashBackup_t s_journal;
+static const QflashBackupPool_t s_pool = {
+    QFLASH_CONFIG_BACKUP_BASE, QFLASH_CONFIG_BACKUP_BYTES, QFLASH_CONFIG_BACKUP_VOLUME
+};
+#endif
 
 static SysResult_t ProductConfig_Check(void *context, ConfigAccess_t access);
 
-//持久化准入通过前禁止提交到物理Flash；RAM暂存仅由Control执行。
+//加载仅限双核放行前；暂存和静止提交仅限Control。
 static SysResult_t ProductConfig_Check(void *context, ConfigAccess_t access)
 {
     (void)context;
@@ -34,7 +47,13 @@ static SysResult_t ProductConfig_Check(void *context, ConfigAccess_t access)
     }
     if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
         return SYS_ERR_INVALID_STATE;
-    return access == CONFIG_ACCESS_STAGE ? SYS_OK : SYS_ERR_NOT_SUPPORTED;
+    if (access == CONFIG_ACCESS_STAGE)
+        return SYS_OK;
+#if QFLASH_CONFIG_FIELD_ADMITTED
+    if (access == CONFIG_ACCESS_COMMIT)
+        return AppV3Supervisor_CheckConfigIdle();
+#endif
+    return SYS_ERR_NOT_SUPPORTED;
 }
 
 //先完成只读后端加载，失败采用已校验的编译默认值。
@@ -55,7 +74,17 @@ SysResult_t AppV3ProductConfig_EarlyLoad(void)
     defaults.record_fps = storage->record_fps;
     defaults.segment_bytes = storage->segment_bytes;
     defaults.segment_ms = storage->segment_ms;
-    result = ConfigQflash_Init(&s_storage, QflashNor_GetBsp(), NULL, NULL, &backend);
+    //与产品首次显式启动网络时的直连UDP配置一致。
+    defaults.address_mode = ETH_ADDRESS_STATIC;
+    defaults.network_mode = NETWORK_SERVICE_MODE_UDP_VIDEO;
+    defaults.peer_ipv4 = 0xC0A8320AU;
+    defaults.peer_port = 5600U;
+    defaults.network_profile = NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1;
+#if QFLASH_CONFIG_FIELD_ADMITTED
+    result = ConfigQflash_Init(&s_storage, QflashNor_GetConfigBsp(), &s_pool, &s_journal, &backend);
+#else
+    result = ConfigQflash_Init(&s_storage, QflashNor_GetConfigBsp(), NULL, NULL, &backend);
+#endif
     if (result != SYS_OK)
         return result;
     result = ConfigManager_Init(&s_config, &defaults, &backend, &guard);
@@ -67,6 +96,11 @@ SysResult_t AppV3ProductConfig_EarlyLoad(void)
         (void)QflashNor_OpenBsp();
     result = ConfigManager_Load(&s_config, PRODUCT_CONFIG_LOAD_MS);
     s_boot_loading = false;
+    if (result == SYS_OK && ConfigManager_GetPersisted(&s_config, &defaults) == SYS_OK)
+    {
+        memcpy(s_boot_oled, defaults.oled, sizeof(s_boot_oled));
+        s_boot_oled_valid = true;
+    }
     return result;
 }
 
@@ -190,6 +224,49 @@ SysResult_t AppV3ProductConfig_StageProfile(const IpcProductCommand_t *command, 
     return ConfigManager_Stage(&s_config, &values, diagnostics.revision, now_ms);
 }
 
+//按同一次OLED确认消息构造完整偏好，避免保存尚未送达的旧值。
+SysResult_t AppV3ProductConfig_Save(const IpcProductCommand_t *command)
+{
+    static const uint8_t nibble_index[] = {0U, 1U, 2U, 3U, 4U, 7U, 8U};
+    ConfigDiagnostics_t diagnostics;
+    ConfigValues_t values;
+    uint32_t i;
+    SysResult_t result = ProductConfig_Check(NULL, CONFIG_ACCESS_COMMIT);
+
+    if (result != SYS_OK)
+        return result;
+    result = ConfigManager_GetCurrent(&s_config, &values);
+    if (result != SYS_OK)
+        return result;
+    for (i = 0U; i < sizeof(nibble_index); ++i)
+        values.oled[nibble_index[i]] = (command->arguments[0] >> (4U * i)) & 15U;
+    values.oled[5] = command->arguments[1];
+    values.oled[6] = command->arguments[2];
+    values.last_menu = command->arguments[3];
+    values.last_page = command->arguments[4];
+    result = ConfigManager_GetDiagnostics(&s_config, &diagnostics);
+    if (result == SYS_OK)
+        result = ConfigManager_Stage(&s_config, &values, diagnostics.revision, Platform_TimeGetMs());
+    return result == SYS_OK ? ConfigManager_Commit(&s_config, CONFIG_MAX_BUDGET_MS) : result;
+}
+
+//下次显式启动网络时使用配置值，启动阶段不创建网络实例。
+SysResult_t AppV3ProductConfig_GetNetwork(NetworkServiceConfig_t *network)
+{
+    ConfigValues_t values;
+    SysResult_t result = ConfigManager_GetCurrent(&s_config, &values);
+
+    if (result == SYS_OK)
+    {
+        network->address_mode = (uint8_t)values.address_mode;
+        network->service_mode = (uint8_t)values.network_mode;
+        network->peer_ipv4 = values.peer_ipv4;
+        network->peer_port = (uint16_t)values.peer_port;
+        network->profile = (uint8_t)values.network_profile;
+    }
+    return result;
+}
+
 //独立输出最后存储错误和RAM待保存状态。
 void AppV3ProductConfig_ReadStatus(IpcProductConfigStatus_t *status)
 {
@@ -200,6 +277,8 @@ void AppV3ProductConfig_ReadStatus(IpcProductConfigStatus_t *status)
     if (result != SYS_OK)
         return;
     status->last_result = diagnostics.last_result;
+    status->boot_oled_valid = s_boot_oled_valid ? 1U : 0U;
+    memcpy(status->boot_oled, s_boot_oled, sizeof(s_boot_oled));
     status->schema_version = CONFIG_SCHEMA_VERSION;
     status->saved_sequence = diagnostics.sequence;
     status->pending_save = diagnostics.dirty ? 1U : 0U;

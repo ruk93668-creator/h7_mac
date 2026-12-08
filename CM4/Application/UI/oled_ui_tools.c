@@ -15,7 +15,7 @@ enum
 {
     TOOL_LAYOUT, TOOL_CURSOR, TOOL_MOTION, TOOL_FONT, TOOL_WINDOW, TOOL_DURATION,
     TOOL_SPEED, TOOL_LIGHT, TOOL_FPS, TOOL_TEXT, TOOL_GALLERY, TOOL_EMPTY,
-    TOOL_SMALL, TOOL_EMPTY_WINDOW, TOOL_SHAPES, TOOL_ABOUT, TOOL_BACK, TOOL_COUNT
+    TOOL_SMALL, TOOL_EMPTY_WINDOW, TOOL_SHAPES, TOOL_ABOUT, TOOL_SAVE, TOOL_BACK, TOOL_COUNT
 };
 enum { TOOL_VIEW_MENU, TOOL_VIEW_GALLERY, TOOL_VIEW_EMPTY, TOOL_VIEW_SMALL,
        TOOL_VIEW_SHAPES, TOOL_VIEW_ABOUT };
@@ -32,6 +32,7 @@ static const OledUiToolsItem_t s_tools[] =
     {"Bitmap / GIF", "Gallery", 0, 0, 0, 2}, {"Empty page", "Empty", 0, 0, 0, 4},
     {"Small area list", "Area", 0, 0, 0, 0}, {"Empty window", "Window", 0, 0, 0, 1},
     {"Shape gallery", "Shapes", 0, 0, 0, 2}, {"About device", "About", 0, 0, 0, 3},
+    {"Save config", "Save", 0, 0, 0, 3},
     {"Back", "Back", 0, 0, 0, 2}
 };
 
@@ -147,6 +148,9 @@ OledUiToolsResult_t OledUi_ToolsEvent(OledUiTools_t *ui, uint32_t event, uint32_
 
     if (ui == NULL || ui->selected >= TOOL_COUNT)
         return OLED_UI_TOOLS_HANDLED;
+    if (ui->modal == TOOL_MODAL_NONE && ui->view == TOOL_VIEW_MENU &&
+        ui->selected == TOOL_SAVE && event == OLED_UI_EVENT_SELECT)
+        return OLED_UI_TOOLS_SAVE;
     modal = ui->modal;
     view = ui->view;
     opened = ui->opened;

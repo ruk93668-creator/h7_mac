@@ -1,5 +1,5 @@
 #include "qflash_nor.h"
-#include "bsp_qspi.h"
+#include "bsp_qspi_config_store.h"
 #include "platform_time.h"
 #include <stddef.h>
 
@@ -167,4 +167,52 @@ SysResult_t QflashNor_OpenBsp(void)
 const QflashNor_t *QflashNor_GetBsp(void)
 {
     return &s_bsp;
+}
+
+#if QFLASH_CONFIG_FIELD_ADMITTED
+//转交本次写诊断，部分成功和清理失败单独保留。
+static SysResult_t QflashNor_StoreResult(SysResult_t result, const BspQspiWriteDiagnostics_t *diag,
+    QflashNorIo_t *io)
+{
+    io->completed = diag->completed;
+    io->primary_result = result;
+    io->cleanup_result = diag->cleanup_result;
+    io->completion_unknown = diag->flash_completion_unknown != 0U;
+    return result;
+}
+
+static SysResult_t QflashNor_ConfigProgram(void *context, uint32_t address, const void *data,
+    uint32_t size, uint32_t budget, QflashNorIo_t *io)
+{
+    BspQspiWriteDiagnostics_t diag = {0};
+    SysResult_t result = s_bsp_result;
+
+    (void)context;
+    if (result == SYS_OK)
+        result = BSP_QSPI_ConfigProgram(address, data, size, budget, &diag);
+    return QflashNor_StoreResult(result, &diag, io);
+}
+
+static SysResult_t QflashNor_ConfigErase(void *context, uint32_t address, const void *original,
+    uint32_t size, uint32_t budget, QflashNorIo_t *io)
+{
+    BspQspiWriteDiagnostics_t diag = {0};
+    SysResult_t result = s_bsp_result;
+
+    (void)context;
+    if (result == SYS_OK)
+        result = BSP_QSPI_ConfigErase(address, original, size, budget, &diag);
+    return QflashNor_StoreResult(result, &diag, io);
+}
+#endif
+
+const QflashNor_t *QflashNor_GetConfigBsp(void)
+{
+#if QFLASH_CONFIG_FIELD_ADMITTED
+    static const QflashNor_t port = {NULL, QflashNor_BspTick, QflashNor_BspRead,
+        QflashNor_ConfigProgram, QflashNor_ConfigErase};
+    return &port;
+#else
+    return &s_bsp;
+#endif
 }

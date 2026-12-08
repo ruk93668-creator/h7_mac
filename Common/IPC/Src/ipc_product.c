@@ -61,6 +61,14 @@ static SysResult_t IpcProduct_ValidateArguments(const IpcProductCommand_t *comma
             return SYS_ERR_INVALID_ARG;
         expected = 2U;
         break;
+    case IPC_PRODUCT_SAVE_CONFIG:
+        if (command->target != IPC_PRODUCT_CONFIG)
+            return SYS_ERR_NOT_SUPPORTED;
+        //第一个字按低至高半字节携带布局、光标、曲线、字体、窗口、明暗、FPS。
+        if ((command->arguments[0] & 0xF0000000U) != 0U)
+            return SYS_ERR_INVALID_ARG;
+        expected = 5U;
+        break;
     case IPC_PRODUCT_RESTORE_DEFAULTS:
         if (command->target != IPC_PRODUCT_CONFIG)
             return SYS_ERR_NOT_SUPPORTED;

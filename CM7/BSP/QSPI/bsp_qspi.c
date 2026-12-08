@@ -1,4 +1,5 @@
 #include "bsp_qspi.h"
+#include "bsp_qspi_config_store.h"
 #include "stm32h7xx_hal.h"
 #include <stdbool.h>
 #include <stddef.h>
@@ -1708,3 +1709,30 @@ SysResult_t BSP_QSPI_EraseSector(uint32_t address, const void *backup, uint32_t 
     return Qspi_EraseWithPolicy(&s_write_policy, address, backup, backup_size,
         timeout_ms, diagnostics);
 }
+
+#if QFLASH_CONFIG_FIELD_ADMITTED
+//每笔操作必须完整落在一个具名窗口内，禁止跨槽。
+static const QspiWritePolicy_t s_slot_a = {QFLASH_CONFIG_A, BSP_QSPI_SECTOR_BYTES};
+static const QspiWritePolicy_t s_slot_b = {QFLASH_CONFIG_B, BSP_QSPI_SECTOR_BYTES};
+static const QspiWritePolicy_t s_backup = {QFLASH_CONFIG_BACKUP_BASE, QFLASH_CONFIG_BACKUP_BYTES};
+
+SysResult_t BSP_QSPI_ConfigProgram(uint32_t address, const void *data, uint32_t size,
+    uint32_t budget, BspQspiWriteDiagnostics_t *diag)
+{
+    const QspiWritePolicy_t *policy = &s_backup;
+
+    if (address >= QFLASH_CONFIG_B)
+        policy = &s_slot_b;
+    else if (address >= QFLASH_CONFIG_A)
+        policy = &s_slot_a;
+    return Qspi_ProgramWithPolicy(policy, address, data, size, budget, diag);
+}
+
+SysResult_t BSP_QSPI_ConfigErase(uint32_t address, const void *original, uint32_t size,
+    uint32_t budget, BspQspiWriteDiagnostics_t *diag)
+{
+    const QspiWritePolicy_t *policy = address == QFLASH_CONFIG_B ? &s_slot_b : &s_slot_a;
+
+    return Qspi_EraseWithPolicy(policy, address, original, size, budget, diag);
+}
+#endif

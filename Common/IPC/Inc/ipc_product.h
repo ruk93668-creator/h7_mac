@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 //产品控制区使用独立版本，原IPC V3状态布局及版本不变。
-#define IPC_PRODUCT_VERSION 2U
+#define IPC_PRODUCT_VERSION 3U
 
 //每条命令按固定32位字传递参数，未使用字必须清零。
 #define IPC_PRODUCT_ARGUMENT_WORDS 5U
@@ -39,7 +39,8 @@ typedef enum
     IPC_PRODUCT_SET_PREFERENCE,
     IPC_PRODUCT_RESTORE_DEFAULTS,
     IPC_PRODUCT_SET_RECORDING,
-    IPC_PRODUCT_BROWSE_FILE //只读查询根目录中的第几个文件。
+    IPC_PRODUCT_BROWSE_FILE, //只读查询根目录中的第几个文件。
+    IPC_PRODUCT_SAVE_CONFIG //显式保存当前配置与本次确认的OLED参数。
 } IpcProductOperation_t;
 
 //仅以真实终结确认命令完成，无对应结果时显示处理中。
@@ -169,6 +170,8 @@ typedef struct
     uint32_t saved_sequence; //最后确认有效的存储代次。
     uint32_t pending_save; //存在待合并保存的改动。
     uint32_t using_defaults; //当前运行配置使用默认值。
+    uint32_t boot_oled_valid; //本次启动从有效配置槽取得显示设置。
+    uint32_t boot_oled[IPC_PRODUCT_OLED_PREFERENCE_COUNT]; //启动冻结值，仅由CM4初始化时取用。
 } IpcProductConfigStatus_t;
 
 //CM7发布的完整产品状态；CM4使用本地接收时间判断新鲜度。
@@ -187,7 +190,7 @@ typedef struct
 //ARMCC5编译期核对传输布局，两核不能对同一共享字节采用不同结构宽度。
 typedef char IpcProductCommandSizeCheck[(sizeof(IpcProductCommand_t) == 44U) ? 1 : -1];
 typedef char IpcProductResponseSizeCheck[(sizeof(IpcProductResponse_t) == 32U) ? 1 : -1];
-typedef char IpcProductSnapshotSizeCheck[(sizeof(IpcProductSnapshot_t) == 312U) ? 1 : -1];
+typedef char IpcProductSnapshotSizeCheck[(sizeof(IpcProductSnapshot_t) == 352U) ? 1 : -1];
 
 //校验报文身份、动作、参数长度和独立字段，业务能力由所属服务复核。
 SysResult_t IPC_Product_ValidateCommand(const IpcProductCommand_t *command);

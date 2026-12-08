@@ -28,7 +28,7 @@ typedef struct
     bool busy; //回调期间拒绝重入。
 } ConfigQflash_t;
 
-//初次绑定零初始化对象。当前产品传NULL池，只建立读取回调。
+//初次绑定零初始化对象；NULL池只读，指定池启用持久原件保护。
 SysResult_t ConfigQflash_Init(ConfigQflash_t *storage, const QflashNor_t *nor,
     const QflashBackupPool_t *pool, QflashBackup_t *journal, ConfigBackend_t *backend);
 

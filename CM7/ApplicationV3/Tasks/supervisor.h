@@ -96,4 +96,7 @@ SysResult_t AppV3Supervisor_ReadNetwork(AppV3SupervisorNetworkStatus_t *status);
 //由Control按依赖顺序推进业务计划和等待结果
 void AppV3Supervisor_Poll(void);
 
+//仅Control可证明当前没有在途事务或活动组件。
+SysResult_t AppV3Supervisor_CheckConfigIdle(void);
+
 #endif

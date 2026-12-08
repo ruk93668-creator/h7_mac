@@ -113,6 +113,8 @@ SysResult_t ConfigManager_StageDefaults(ConfigManager_t *ctx,
 SysResult_t ConfigManager_DiscardStaged(ConfigManager_t *ctx, uint32_t expected_revision);
 //由既有Control低频调用，未满三秒或业务未静止时保持待保存。
 SysResult_t ConfigManager_Poll(ConfigManager_t *ctx, uint32_t now_ms, uint32_t budget_ms);
+//显式保存当前完整期望，复用原备份、验读和静止门禁。
+SysResult_t ConfigManager_Commit(ConfigManager_t *ctx, uint32_t budget_ms);
 //取得RAM期望副本，不向调用者暴露可写内部指针。
 SysResult_t ConfigManager_GetCurrent(const ConfigManager_t *ctx, ConfigValues_t *values);
 //仅在完整提交已证明时返回持久副本。

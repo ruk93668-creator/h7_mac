@@ -41,6 +41,7 @@ static SysResult_t App_OledConsumeInput(void)
     uint32_t now = Platform_TimeGetMs();
     SysResult_t result = SYS_OK;
 
+    ProductMenu_RestoreDisplay(s_oled_tools.values, now);
     ProductMenu_Poll((OledUiPageId_t)s_page_state.current, now, &s_oled_popup);
     while ((event = OledUi_InputTake(&s_oled_input_queue)) != 0U)
     {
@@ -58,6 +59,12 @@ static SysResult_t App_OledConsumeInput(void)
         if (previous == OLED_UI_PAGE_TOOLS)
         {
             OledUiToolsResult_t action = OledUi_ToolsEvent(&s_oled_tools, event, now);
+            if (action == OLED_UI_TOOLS_SAVE)
+            {
+                ProductMenu_ConfirmSave(s_oled_tools.values, now, &s_oled_popup);
+                OledUi_InputDiscard(&s_oled_input_queue);
+                break;
+            }
             if (action == OLED_UI_TOOLS_CONTEXT_CHANGED)
             {
                 OledUi_InputDiscard(&s_oled_input_queue);
@@ -350,7 +357,14 @@ static void App_OledRefresh(void *context)
     //只在IDLE备份和绘图，后续刷新成功后这份Framebuffer一直保持不变
     memcpy(s_frame_backup, oled->framebuffer, sizeof(s_frame_backup));
     if (s_page_state.current == OLED_UI_PAGE_TOOLS)
-        result = OledUi_ToolsRender(oled, &s_oled_tools, Platform_TimeGetMs(), s_oled_fps_tenths);
+    {
+        uint32_t now = Platform_TimeGetMs();
+
+        result = OledUi_ToolsRender(oled, &s_oled_tools, now, s_oled_fps_tenths);
+        OledUi_PopupTick(&s_oled_popup, now);
+        if (result == SYS_OK && s_oled_popup.active)
+            result = OledUi_MenuPopup(oled, &s_oled_popup, now, NULL);
+    }
     else if (s_page_state.current != OLED_UI_PAGE_MONITOR)
     {
         const OledUiPage_t *page;

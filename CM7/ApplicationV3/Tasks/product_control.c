@@ -131,6 +131,8 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
         return SYS_OK;
     if (!AppV3_BusinessReady())
         return SYS_ERR_INVALID_STATE;
+    if (command->operation == IPC_PRODUCT_SAVE_CONFIG && command->target == IPC_PRODUCT_CONFIG)
+        return AppV3ProductConfig_Save(command);
     if (command->target == IPC_PRODUCT_CONFIG)
         return AppV3ProductConfig_StagePreference(command, Platform_TimeGetMs());
     if (command->operation == IPC_PRODUCT_SET_PROFILE)
@@ -154,12 +156,9 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
 
         network.version = NETWORK_SERVICE_CONFIG_VERSION;
         network.size = NETWORK_SERVICE_CONFIG_BYTES;
-        network.address_mode = ETH_ADDRESS_STATIC;
-        network.service_mode = NETWORK_SERVICE_MODE_UDP_VIDEO;
-        network.peer_ipv4 = 0xC0A8320AU;
-        network.peer_port = 5600U;
-        network.profile = NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1;
-        result = AppV3Supervisor_ConfigureNetwork(network);
+        result = AppV3ProductConfig_GetNetwork(&network);
+        if (result == SYS_OK)
+            result = AppV3Supervisor_ConfigureNetwork(network);
         if (result != SYS_OK)
             return result;
     }

@@ -59,7 +59,7 @@ def main():
              'CM7/Service/Configuration/config_qflash.c', 'CM7/Service/Configuration/config_qflash.h',
              'CM7/Service/Configuration/config_manager.c', 'CM7/Service/Configuration/config_manager.h',
              'CM7/Service/Configuration/config_model.c', 'CM7/Service/Configuration/config_model.h',
-             'CM7/BSP/QSPI/bsp_qspi.h', 'CM7/Platform/Time/platform_time.h',
+             'Common/Inc/qflash_config_layout.h', 'CM7/BSP/QSPI/bsp_qspi_config_store.h', 'CM7/BSP/QSPI/bsp_qspi.h', 'CM7/Platform/Time/platform_time.h',
              'Tests/ProductIntegration/Qflash1/qf1_test.c', 'Tests/ProductIntegration/Qflash1/qf1_nor_model.c',
              'Tests/ProductIntegration/Qflash1/qf1_nor_model.h', 'Tests/ProductIntegration/Qflash1/run_tests.py']
     bindings = []
@@ -116,7 +116,7 @@ def main():
     save(run / 'tools.json', dict(msvc=dict(path=cl, **digest(cl)) if cl else None,
          armcc=dict(path=str(args.armcc), **digest(args.armcc)) if args.armcc.is_file() else None,
          python=dict(path=sys.executable, **digest(sys.executable))))
-    roots = [includes, inputs / 'CM7/Platform/Storage', inputs / 'CM7/Service/Configuration',
+    roots = [includes, inputs / 'Common/Inc', inputs / 'CM7/Platform/Storage', inputs / 'CM7/Service/Configuration',
              inputs / 'CM7/BSP/QSPI', inputs / 'CM7/Platform/Time', inputs / 'Tests/ProductIntegration/Qflash1']
     sources = [inputs / name for name in names if name.endswith('.c')]
     rows = []
@@ -138,7 +138,7 @@ def main():
                 raw = (folder / 'host_run/stdout.log').read_text(encoding='ascii')
                 cases = re.findall(r'^CASE:(\d+):([^:]+):(PASS|FAIL):(\d+)\r?$', raw, re.M)
                 terminal = re.search(r'^COMPLETE:cases=(\d+),failed=(\d+),assertions=(\d+),phase_cuts=(\d+),adapter_bytes=(\d+),journal_bytes=(\d+)\r?$', raw, re.M)
-                valid = ran['exit_code'] == 0 and len(cases) == 9 and terminal is not None
+                valid = ran['exit_code'] == 0 and len(cases) == 10 and terminal is not None
                 if terminal:
                     valid = valid and int(terminal[1]) == len(cases) and int(terminal[2]) == 0
                     valid = valid and all(state == 'PASS' for _, _, state, _ in cases)
