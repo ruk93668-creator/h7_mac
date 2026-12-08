@@ -145,13 +145,16 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
     if (command->operation == IPC_PRODUCT_SET_ENABLED && s_control.component == APP_V3_PIPE_NETWORK &&
         s_control.enabled && !s_control.supervisor.network_config.desired_valid)
     {
-        //首次显式启动采用板级静态HTTP，UDP须先提交实际PC地址和端口。
+        //首次显式启动向板卡直连电脑 192.168.50.10:5600 发送 UDP JPEG。
         NetworkServiceConfig_t network = {0};
 
         network.version = NETWORK_SERVICE_CONFIG_VERSION;
         network.size = NETWORK_SERVICE_CONFIG_BYTES;
         network.address_mode = ETH_ADDRESS_STATIC;
-        network.service_mode = NETWORK_SERVICE_MODE_HTTP;
+        network.service_mode = NETWORK_SERVICE_MODE_UDP_VIDEO;
+        network.peer_ipv4 = 0xC0A8320AU;
+        network.peer_port = 5600U;
+        network.profile = NETWORK_SERVICE_UDP_VIDEO_PROFILE_V1;
         result = AppV3Supervisor_ConfigureNetwork(network);
         if (result != SYS_OK)
             return result;
