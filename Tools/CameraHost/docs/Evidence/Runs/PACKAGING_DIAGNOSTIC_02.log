@@ -1,0 +1,73 @@
+553 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.7
+553 INFO: Python: 3.11.4
+576 INFO: Platform: Windows-10-10.0.26100-SP0
+576 INFO: Python environment: C:\Users\29062\AppData\Local\Programs\Python\Python311
+599 INFO: Removing temporary files and cleaning cache in C:\Users\29062\AppData\Local\pyinstaller
+617 INFO: Module search paths (PYTHONPATH):
+['D:\\32\\STM32H7\\h7_mac_wk\\output\\CameraHost_20261208\\worktree\\Tools\\CameraHost',
+ 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python311.zip',
+ 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs',
+ 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib',
+ 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311',
+ 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages',
+ 'D:\\32\\STM32H7\\h7_mac_wk\\output\\CameraHost_20261208\\worktree\\Tools\\CameraHost',
+ 'D:\\32\\STM32H7\\h7_mac_wk\\output\\CameraHost_20261208\\worktree\\Tests\\Ethernet\\UdpVideo']
+1928 INFO: Appending 'datas' from .spec
+1934 INFO: checking Analysis
+1934 INFO: Building Analysis because Analysis-00.toc is non existent
+1934 INFO: Looking for Python shared library...
+1934 INFO: Using Python shared library: C:\Users\29062\AppData\Local\Programs\Python\Python311\python311.dll
+1934 INFO: Running Analysis Analysis-00.toc
+1934 INFO: Target bytecode optimization level: 0
+1934 INFO: Initializing module dependency graph...
+1939 INFO: Initializing module graph hook caches...
+1989 INFO: Analyzing modules for base_library.zip ...
+4406 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+4500 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+6393 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+6475 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+7868 INFO: Caching module dependency graph...
+7913 INFO: Analyzing D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\main.py
+7930 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+8071 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+8596 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+8721 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+11089 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+14537 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+17436 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+41208 INFO: Processing standard module hook 'hook-PySide6.QtMultimedia.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+42656 INFO: Processing module hooks (post-graph stage)...
+42670 INFO: Processing standard module hook 'hook-PySide6.QtMultimediaWidgets.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+43179 INFO: Performing binary vs. data reclassification (156 entries)
+43446 INFO: Looking for ctypes DLLs
+43456 INFO: Analyzing run-time hooks ...
+43457 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+43460 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+43465 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+43473 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+43479 INFO: Creating base_library.zip...
+43498 INFO: Looking for dynamic libraries
+44066 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\shiboken6']
+44066 INFO: Extra DLL search directories (PATH): []
+47475 INFO: Warnings written to D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\build\pyinstaller\CameraHost\warn-CameraHost.txt
+47492 INFO: Graph cross-reference written to D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\build\pyinstaller\CameraHost\xref-CameraHost.html
+47517 INFO: checking PYZ
+47517 INFO: Building PYZ because PYZ-00.toc is non existent
+47517 INFO: Building PYZ (ZlibArchive) D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\build\pyinstaller\CameraHost\PYZ-00.pyz
+47658 INFO: Building PYZ (ZlibArchive) D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\build\pyinstaller\CameraHost\PYZ-00.pyz completed successfully.
+47667 INFO: checking PKG
+47667 INFO: Building PKG because PKG-00.toc is non existent
+47667 INFO: Building PKG (CArchive) CameraHost.pkg
+58822 INFO: Building PKG (CArchive) CameraHost.pkg completed successfully.
+58826 INFO: Bootloader C:\Users\29062\AppData\Local\Programs\Python\Python311\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+58826 INFO: checking EXE
+58827 INFO: Building EXE because EXE-00.toc is non existent
+58827 INFO: Building EXE from EXE-00.toc
+58828 INFO: Copying bootloader EXE to D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\Release\CameraHost.exe
+58838 INFO: Copying icon to EXE
+58849 INFO: Copying 0 resources to EXE
+58849 INFO: Embedding manifest in EXE
+58857 INFO: Appending PKG archive to EXE
+58955 INFO: Fixing EXE headers
+59166 INFO: Building EXE from EXE-00.toc completed successfully.
+59170 INFO: Build complete! The results are available in: D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\Release

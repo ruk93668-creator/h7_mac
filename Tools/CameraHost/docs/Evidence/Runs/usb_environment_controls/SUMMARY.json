@@ -1,0 +1,26 @@
+[
+  {
+    "control": "system_path_only",
+    "exit": 0,
+    "usb": {
+      "status": "PASS",
+      "frames": 44,
+      "resolution": [
+        320,
+        240
+      ]
+    }
+  },
+  {
+    "control": "fresh_appdata_only",
+    "exit": 1,
+    "usb": {
+      "status": "PASS",
+      "frames": 44,
+      "resolution": [
+        320,
+        240
+      ]
+    }
+  }
+]

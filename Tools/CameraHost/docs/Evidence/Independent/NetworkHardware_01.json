@@ -1,0 +1,36 @@
+{
+  "status": "NOT_VERIFIED",
+  "test": "real_board_receive_only",
+  "configuration": {
+    "bind": "192.168.50.10",
+    "peer_ip": "192.168.50.2",
+    "port": 5600
+  },
+  "elapsed_seconds": 10.0,
+  "stats": {
+    "datagrams_received": 0,
+    "invalid_datagrams": 0,
+    "foreign_datagrams": 0,
+    "duplicate_fragments": 0,
+    "retired_fragments": 0,
+    "conflicting_frames": 0,
+    "crc_errors": 0,
+    "timed_out_frames": 0,
+    "evicted_frames": 0,
+    "completed_frames": 0,
+    "completed_bytes": 0,
+    "fps": 0.0,
+    "width": 0,
+    "height": 0,
+    "decoded_frames": 0,
+    "decode_errors": 0,
+    "pending_frames": 0,
+    "status": "已连接，等待视频",
+    "running": true
+  },
+  "gui_deliveries": 0,
+  "errors": [],
+  "stop": true,
+  "board_operation": "NONE",
+  "network_changes": "NONE"
+}

@@ -1,0 +1,180 @@
+{
+  "kind": "real_windows_qt_multimedia",
+  "devices": [
+    {
+      "id": "5c5c3f5c757362237669645f30346632267069645f62376238266d695f3030233626313362323463386226312630303030237b65353332333737372d663937362d346635622d396235352d6239343639396334366534347d5c676c6f62616c",
+      "name": "Integrated Camera",
+      "formats": [
+        {
+          "id": "0",
+          "width": 1280,
+          "height": 720,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "1280 × 720 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "1",
+          "width": 960,
+          "height": 540,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "960 × 540 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "2",
+          "width": 848,
+          "height": 480,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "848 × 480 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "3",
+          "width": 640,
+          "height": 480,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 480 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "4",
+          "width": 640,
+          "height": 360,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 360 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "5",
+          "width": 352,
+          "height": 288,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "352 × 288 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "6",
+          "width": 320,
+          "height": 240,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 240 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "7",
+          "width": 320,
+          "height": 180,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 180 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "8",
+          "width": 1280,
+          "height": 720,
+          "min_fps": 10.0,
+          "max_fps": 10.0,
+          "label": "1280 × 720 · 10 FPS · Format_YUYV"
+        },
+        {
+          "id": "9",
+          "width": 960,
+          "height": 540,
+          "min_fps": 15.0,
+          "max_fps": 15.0,
+          "label": "960 × 540 · 15 FPS · Format_YUYV"
+        },
+        {
+          "id": "10",
+          "width": 848,
+          "height": 480,
+          "min_fps": 20.0,
+          "max_fps": 20.0,
+          "label": "848 × 480 · 20 FPS · Format_YUYV"
+        },
+        {
+          "id": "11",
+          "width": 640,
+          "height": 480,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 480 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "12",
+          "width": 640,
+          "height": 360,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 360 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "13",
+          "width": 352,
+          "height": 288,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "352 × 288 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "14",
+          "width": 320,
+          "height": 240,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 240 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "15",
+          "width": 320,
+          "height": 180,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 180 · 30 FPS · Format_YUYV"
+        }
+      ]
+    }
+  ],
+  "physical_hot_unplug": "NOT_RUN",
+  "two_camera_switch": "NOT_RUN",
+  "cycles": [
+    {
+      "started": true,
+      "stopped": true,
+      "frames": 106,
+      "fps": 30.541012216193916,
+      "resolution": [
+        1280,
+        720
+      ],
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "started": true,
+      "stopped": true,
+      "frames": 112,
+      "fps": 30.88480801300345,
+      "resolution": [
+        1280,
+        720
+      ],
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "started": true,
+      "stopped": true,
+      "frames": 111,
+      "fps": 30.743432084639576,
+      "resolution": [
+        1280,
+        720
+      ],
+      "errors": [],
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

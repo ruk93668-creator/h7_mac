@@ -1,0 +1,26 @@
+CameraHost 1.0 — Third-party notices
+
+CameraHost source and build scripts are supplied in the h7_mac repository.
+No modifications have been made to Python, Qt, PySide6 or Shiboken.
+
+Python 3.11: Python Software Foundation License.
+https://docs.python.org/3/license.html
+
+Qt / PySide6 / Shiboken 6.11.2: LGPLv3 / GPLv3 / commercial alternatives,
+as applicable to the bundled modules. The selected Qt modules are dynamically
+linked and extracted by the onefile loader, not statically linked.
+https://www.qt.io/licensing/open-source-lgpl-obligations
+https://download.qt.io/archive/qt/6.11/
+https://download.qt.io/official_releases/QtForPython/pyside6/
+The exact installed distribution licence texts are embedded under
+licenses/generated/. Source and a reproducible rebuilding route are included
+with the CameraHost source tree; users may rebuild with compatible replacement
+libraries. Reverse engineering for debugging modifications of LGPL components
+is not restricted by CameraHost.
+
+PyInstaller 6.22.3: GPLv2-or-later with bootloader distribution exception.
+https://pyinstaller.org/en/stable/license.html
+
+Qt bundled third-party components retain their original copyright and licences.
+See corresponding Qt / PySide6 source distributions and embedded licence files.
+Windows Media Foundation and default browsers are supplied by Windows / users.

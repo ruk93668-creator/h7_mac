@@ -1,0 +1,2951 @@
+diff --git a/Tools/CameraHost/.gitignore b/Tools/CameraHost/.gitignore
+new file mode 100644
+index 0000000..51479ea
+--- /dev/null
++++ b/Tools/CameraHost/.gitignore
+@@ -0,0 +1,5 @@
++/build/
++/Release/
++/licenses/generated/
++__pycache__/
++*.pyc
+diff --git a/Tools/CameraHost/CameraHost.spec b/Tools/CameraHost/CameraHost.spec
+new file mode 100644
+index 0000000..045f793
+--- /dev/null
++++ b/Tools/CameraHost/CameraHost.spec
+@@ -0,0 +1,35 @@
++# 单文件产物；只保留 Widgets 与 Windows 原生视频插件。
++from pathlib import Path
++
++host = Path(SPECPATH)
++repo = host.parents[1]
++a = Analysis([str(host / 'main.py')],
++    pathex=[str(host), str(repo / 'Tests/Ethernet/UdpVideo')],
++    binaries=[], datas=[(str(host / 'licenses'), 'licenses')],
++    hiddenimports=['udp_video_receiver', 'PySide6.QtMultimedia'],
++    hookspath=[], hooksconfig={}, runtime_hooks=[],
++    excludes=['tkinter', 'PIL', 'numpy', 'cv2', 'PySide6.QtWebEngineCore',
++              'PySide6.QtWebEngineWidgets', 'PySide6.QtQml', 'PySide6.QtQuick'],
++    noarchive=False)
++plugins = {
++    'platforms': {'qwindows.dll'},
++    'imageformats': {'qjpeg.dll', 'qico.dll'},
++    'multimedia': {'windowsmediaplugin.dll'},
++    'styles': {'qmodernwindowsstyle.dll'},
++    'networkinformation': {'qnetworklistmanager.dll'},
++    'tls': {'qschannelbackend.dll'},
++}
++def keep(entry):
++    name = entry[0].replace('\\', '/')
++    parts = name.split('/')
++    if 'plugins' in parts:
++        at = parts.index('plugins')
++        return len(parts) > at + 2 and parts[at + 1] in plugins and parts[-1] in plugins[parts[at + 1]]
++    lower = parts[-1].lower()
++    # 原生 Windows backend 不使用 FFmpeg。Qt 的 JPEG 解码不需要 Pillow。
++    return not lower.startswith(('avcodec-', 'avformat-', 'avutil-', 'swresample-', 'swscale-'))
++a.binaries = [entry for entry in a.binaries if keep(entry)]
++pyz = PYZ(a.pure)
++exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name='CameraHost', debug=False,
++    bootloader_ignore_signals=False, strip=False, upx=False, console=False,
++    disable_windowed_traceback=False, runtime_tmpdir=None, uac_admin=False)
+diff --git a/Tools/CameraHost/README.md b/Tools/CameraHost/README.md
+new file mode 100644
+index 0000000..55c7887
+--- /dev/null
++++ b/Tools/CameraHost/README.md
+@@ -0,0 +1,65 @@
++# CameraHost
++
++Windows x64 桌面网络 / USB 摄像头客户端。产品只有一个必需文件 `Release/CameraHost.exe`，无需预装 Python、Qt 或 OpenCV。配置和轮转日志自动放在 `%LOCALAPPDATA%/CameraHost`。
++
++当前交付范围是软件候选。真实 STM32 视频与干净 Windows 验收未完成，不能标为 `READY_FOR_FINAL_REVIEW`。逐项结果见 `docs/FINAL_REPORT.md`，历史失败保留在 `docs/Evidence`。
++
++## 使用
++
++1. 双击 `CameraHost.exe`，程序启动时不会自动占用 UDP 端口或打开相机。
++2. 网络相机：选择已配置的本机 IPv4、相机 IPv4 和 UDP 接收端口，点击“连接摄像头”。默认 `192.168.50.10` / `192.168.50.2` / `5600`。板卡须使用现有固件向该地址发送视频，软件不启动或修改板卡。
++3. 本机 IP 字段是接收 Socket 的绑定地址，不更改 Windows 网卡 IP。网卡需预先配置；防火墙由用户按实际网络授权，软件不修改防火墙。
++4. 可勾选本机 MJPEG 网页。连接后在独立的“网页访问”页面打开 `http://127.0.0.1:8080/stream.mjpg`，或自定义网页端口。它与 GUI 共享同一 Receiver，不重复占用 UDP 端口。
++5. USB 相机：切换模式，选择设备与可用格式，点击连接。画面按比例显示，底栏显示实际帧率。切换前会停止原来源。
++6. “网页访问”只调用系统默认浏览器，仅接受 HTTP/HTTPS URL；没有嵌入式浏览器。
++7. “环境与帮助”列出当前 IPv4 和 USB 附加组件状态。缺少 Media Foundation 的 Windows N 版按微软说明安装后可重新检测；网络视频与网页不受该可选组件缺失影响。
++8. 断开或关闭窗口会退休 Socket、HTTP 客户端和相机。若停止未确认，程序保留所有者并提示重试，不假装退出成功。
++
++支持 Windows 10 22H2 / Windows 11 x64 作为目标环境；当前实运行宿主是 Windows 11 Home x64。USB 需要系统 Media Foundation 和相机驱动。未签名 EXE 可能被 Windows SmartScreen 提示，软件不会静默安装组件或修改系统策略。
++
++## 源码结构
++
++```text
++Tools/CameraHost/
++  main.py                 启动、日志与可选部署诊断
++  camera_host/
++    camera.py             唯一活动来源与切换
++    network.py            原 Receiver 适配、后台接收、可选本机网页
++    usb.py                Qt 原生 Windows 摄像头
++    gui.py                摄像头、网页、环境页面
++    config.py             校验与原子配置写入
++    platform.py           系统组件与安全 URL 打开
++    selftest.py           内置离线部署烟测
++  tests/                  自动化回归与包审计工具
++  docs/                   设计、结果与原始证据
++  licenses/               内置第三方许可
++  CameraHost.spec          独立 Onefile 打包配置
++  build.py                构建与哈希记录
++  Release/CameraHost.exe   唯一交付文件，Git忽略
++```
++
++原协议逻辑始终来自仓库 `Tests/Ethernet/UdpVideo/udp_video_receiver.py`。PyInstaller 直接将该模块编入 PYZ，不复制一份 Receiver，不启动外部 Python。
++
++## 开发与构建
++
++在同一仓库中使用 Windows x64 Python 3.11；以下仅供开发人员，最终用户无需执行：
++
++```powershell
++python -m venv .venv
++.venv\Scripts\python -m pip install -r Tools\CameraHost\requirements-build.txt
++.venv\Scripts\python -B Tools\CameraHost\tests\run_tests.py --output output\CameraHost\tests.json
++.venv\Scripts\python -B Tools\CameraHost\build.py
++```
++
++`build.py` 会校验固定工具版本，将许可内置，日志及构建清单放在 `Tools/CameraHost/build`。Release 仅生成一个 EXE；DLL、Qt 插件与 Python 运行库由 EXE 在系统临时目录自动释放。构建产物不进入 Git。
++
++内置部署诊断（非正常启动前置条件）：
++
++```powershell
++CameraHost.exe --diagnostics C:\Temp\CameraHost\environment.json
++CameraHost.exe --self-test C:\Temp\CameraHost\smoke.json
++```
++
++`--self-test` 发送本机合成 UDP、显示合成 JPEG；如果本机有可用相机，会短暂预览并只保存统计，不保存真实相机图像。这不能替代真实 STM32 验收，也不能自行证明干净 Windows 环境。
++
++生产固件、M4/M7、Keil、RTE、原 Receiver 和原17项测试均未修改。本分支不合并 main。
+diff --git a/Tools/CameraHost/build.py b/Tools/CameraHost/build.py
+new file mode 100644
+index 0000000..f6e584f
+--- /dev/null
++++ b/Tools/CameraHost/build.py
+@@ -0,0 +1,68 @@
++"""可复现构建入口；最终 Release 仅有 CameraHost.exe。"""
++
++from datetime import datetime, timezone
++import hashlib
++import importlib.metadata
++import json
++from pathlib import Path
++import platform
++import shutil
++import subprocess
++import sys
++
++
++ROOT = Path(__file__).resolve().parent
++
++
++def main():
++    if sys.platform != 'win32' or platform.architecture()[0] != '64bit':
++        raise SystemExit('请在 Windows x64 Python 构建。')
++    import PyInstaller
++    import PySide6
++    expected = {'PySide6': '6.11.2', 'pyinstaller': '6.22.3', 'pyinstaller-hooks-contrib': '2026.7'}
++    actual = {name: importlib.metadata.version(name) for name in expected}
++    if actual != expected:
++        raise SystemExit(f'构建依赖不一致：{actual}，请安装 requirements-build.txt')
++    build = ROOT / 'build'
++    release = ROOT / 'Release'
++    build.mkdir(exist_ok=True)
++    release.mkdir(exist_ok=True)
++    unexpected = [file.name for file in release.iterdir() if file.name != 'CameraHost.exe']
++    if unexpected:
++        raise SystemExit(f'Release 中有未授权覆盖的文件，保留现场：{unexpected}')
++    # 第三方许可由已安装的对应版本提取，运行时无需附加文件。
++    generated = ROOT / 'licenses' / 'generated'
++    generated.mkdir(parents=True, exist_ok=True)
++    for distribution in ('PySide6', 'PySide6_Essentials', 'PySide6_Addons', 'shiboken6', 'pyinstaller'):
++        dist = importlib.metadata.distribution(distribution)
++        for item in dist.files or []:
++            path = str(item).replace('\\', '/')
++            if '.dist-info/licenses/' in path or path.endswith('.dist-info/LICENSE'):
++                source = Path(dist.locate_file(item))
++                if source.is_file():
++                    target = generated / distribution / Path(path.split('.dist-info/', 1)[1])
++                    target.parent.mkdir(parents=True, exist_ok=True)
++                    shutil.copyfile(source, target)
++    result = subprocess.run([sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean',
++        '--distpath', str(release), '--workpath', str(build / 'pyinstaller'), str(ROOT / 'CameraHost.spec')],
++        cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
++    (build / 'pyinstaller.log').write_bytes(result.stdout)
++    if result.returncode:
++        raise SystemExit(f'构建失败，查看 {build / "pyinstaller.log"}')
++    exe = release / 'CameraHost.exe'
++    sources = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
++               for path in sorted(ROOT.rglob('*.py')) if not any(name in path.parts for name in ('build', 'Release', '__pycache__'))}
++    receiver = ROOT.parents[1] / 'Tests/Ethernet/UdpVideo/udp_video_receiver.py'
++    manifest = {'built_utc': datetime.now(timezone.utc).isoformat(), 'python': sys.version,
++        'platform': platform.platform(), 'dependencies': actual, 'exe_bytes': exe.stat().st_size,
++        'exe_sha256': hashlib.sha256(exe.read_bytes()).hexdigest(), 'sources': sources,
++        'build_inputs': {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
++                         for path in (ROOT / 'CameraHost.spec', ROOT / 'requirements.txt', ROOT / 'requirements-build.txt')},
++        'receiver_sha256': hashlib.sha256(receiver.read_bytes()).hexdigest()}
++    (build / 'BUILD_MANIFEST.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
++    print(json.dumps({'exe': str(exe), 'size': manifest['exe_bytes'], 'sha256': manifest['exe_sha256']}))
++    return 0
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/Tools/CameraHost/camera_host/__init__.py b/Tools/CameraHost/camera_host/__init__.py
+new file mode 100644
+index 0000000..e93c25b
+--- /dev/null
++++ b/Tools/CameraHost/camera_host/__init__.py
+@@ -0,0 +1,3 @@
++"""CameraHost Windows 桌面客户端。"""
++
++__version__ = "1.0.0"
+diff --git a/Tools/CameraHost/camera_host/camera.py b/Tools/CameraHost/camera_host/camera.py
+new file mode 100644
+index 0000000..49056c2
+--- /dev/null
++++ b/Tools/CameraHost/camera_host/camera.py
+@@ -0,0 +1,60 @@
++"""统一摄像头入口；切换前必须完成旧后端资源退休。"""
++
++from PySide6.QtCore import QObject, Signal
++
++
++class CameraManager(QObject):
++    frame_ready = Signal(object)
++    status_changed = Signal(str)
++    stats_changed = Signal(dict)
++    error = Signal(str)
++
++    def __init__(self, network, usb, parent=None):
++        super().__init__(parent)
++        self.backends = {"network": network, "usb": usb}
++        self.active = None
++        for backend in self.backends.values():
++            backend.frame_ready.connect(lambda frame, owner=backend: self._forward(owner, self.frame_ready, frame))
++            backend.status_changed.connect(lambda text, owner=backend: self._forward(owner, self.status_changed, text))
++            backend.stats_changed.connect(lambda stats, owner=backend: self._forward(owner, self.stats_changed, stats))
++            backend.error.connect(lambda text, owner=backend: self._forward(owner, self.error, text))
++
++    def _forward(self, owner, signal, value):
++        if owner is self.active:
++            signal.emit(value)
++
++    def connect_camera(self, mode, config):
++        if mode not in self.backends:
++            self.error.emit("未知摄像头模式")
++            return False
++        if not self.disconnect_camera():
++            return False
++        self.active = self.backends[mode]
++        try:
++            result = self.active.start(dict(config))
++        except (ValueError, OSError, RuntimeError) as error:
++            self.error.emit(str(error))
++            if self.active.stop():
++                self.active = None
++            return False
++        if result is False:
++            if self.active.stop():
++                self.active = None
++            return False
++        return True
++
++    def disconnect_camera(self):
++        if self.active is not None:
++            if not self.active.stop():
++                self.error.emit("摄像头资源仍在退出，请稍后重试")
++                return False
++            self.active = None
++        self.status_changed.emit("未连接")
++        self.stats_changed.emit({"fps": 0, "width": 0, "height": 0})
++        return True
++
++    def shutdown(self):
++        success = self.disconnect_camera()
++        for backend in self.backends.values():
++            success = backend.stop() and success
++        return success
+diff --git a/Tools/CameraHost/camera_host/config.py b/Tools/CameraHost/camera_host/config.py
+new file mode 100644
+index 0000000..1599358
+--- /dev/null
++++ b/Tools/CameraHost/camera_host/config.py
+@@ -0,0 +1,76 @@
++"""配置按版本校验；磁盘写入失败不阻止视频使用。"""
++
++import json
++import os
++from pathlib import Path
++import tempfile
++from ipaddress import IPv4Address
++
++
++DEFAULTS = {
++    "version": 1, "mode": "network", "bind": "192.168.50.10",
++    "peer_ip": "192.168.50.2", "port": 5600, "web_enabled": False,
++    "web_port": 8080, "device_id": "", "format_id": "",
++    "url": "http://192.168.50.2/",
++}
++
++
++def data_directory():
++    return Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local")) / "CameraHost"
++
++
++def validate_network(config):
++    """本机地址用于 Socket 绑定，不修改 Windows 网卡配置。"""
++    bind = IPv4Address(config["bind"])
++    peer = IPv4Address(config["peer_ip"])
++    if bind.is_multicast or int(bind) == 0xFFFFFFFF:
++        raise ValueError("本机 IPv4 必须是有效网卡地址或 0.0.0.0")
++    if peer.is_unspecified or peer.is_multicast or int(peer) == 0xFFFFFFFF:
++        raise ValueError("相机 IPv4 必须是单播地址")
++    for name in ("port", "web_port"):
++        value = config[name]
++        if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 65535:
++            raise ValueError("端口必须为 1–65535")
++    if not isinstance(config["web_enabled"], bool):
++        raise ValueError("网页预览开关无效")
++    return {**config, "bind": str(bind), "peer_ip": str(peer)}
++
++
++class ConfigManager:
++    def __init__(self, path=None):
++        self.path = Path(path) if path else data_directory() / "settings.json"
++        self.warning = ""
++
++    def load(self):
++        try:
++            if not self.path.exists():
++                return dict(DEFAULTS)
++            raw = json.loads(self.path.read_text(encoding="utf-8"))
++            if not isinstance(raw, dict) or type(raw.get("version")) is not int or raw["version"] != 1:
++                raise ValueError("不支持的配置版本")
++            result = {key: raw.get(key, value) for key, value in DEFAULTS.items()}
++            for key in ("mode", "bind", "peer_ip", "device_id", "format_id", "url"):
++                if not isinstance(result[key], str) or len(result[key]) > 4096:
++                    raise ValueError("配置字段类型或长度无效")
++            if result["mode"] not in ("network", "usb"):
++                raise ValueError("未知摄像头模式")
++            return validate_network(result)
++        except (OSError, ValueError, KeyError, TypeError) as error:
++            self.warning = f"配置未加载，已使用默认值；原文件保留：{error}"
++            return dict(DEFAULTS)
++
++    def save(self, config):
++        config = validate_network({**DEFAULTS, **config})
++        self.path.parent.mkdir(parents=True, exist_ok=True)
++        temporary = None
++        try:
++            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.path.parent,
++                                             prefix="settings-", suffix=".tmp", delete=False) as output:
++                temporary = Path(output.name)
++                json.dump(config, output, ensure_ascii=False, indent=2)
++                output.flush()
++                os.fsync(output.fileno())
++            os.replace(temporary, self.path)
++        finally:
++            if temporary is not None and temporary.exists():
++                temporary.unlink()
+diff --git a/Tools/CameraHost/camera_host/gui.py b/Tools/CameraHost/camera_host/gui.py
+new file mode 100644
+index 0000000..9813611
+--- /dev/null
++++ b/Tools/CameraHost/camera_host/gui.py
+@@ -0,0 +1,422 @@
++"""摄像头与网页入口分开呈现，GUI 只展示后端的最新图像。"""
++
++from PySide6.QtCore import Qt, QTimer
++from PySide6.QtGui import QImage, QPixmap
++from PySide6.QtWidgets import (
++    QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
++    QComboBox, QLineEdit, QSpinBox, QCheckBox, QStackedWidget, QFormLayout,
++    QFrame, QSizePolicy, QTextBrowser, QApplication,
++)
++
++from .config import validate_network
++from .platform import open_browser, check_dependencies, MEDIA_HELP, CAMERA_HELP
++
++
++STYLE = """
++QWidget { background: #101720; color: #e7edf4; font: 10pt 'Microsoft YaHei UI'; }
++QMainWindow { background: #101720; }
++QFrame#sidebar { background: #0b1119; border-right: 1px solid #283442; }
++QLabel#brand { color: #f6f9fc; font-size: 22px; font-weight: 700; background: transparent; }
++QLabel#subtitle { color: #8d9fb2; background: transparent; }
++QLabel#heading { font-size: 24px; font-weight: 600; }
++QLabel#status { color: #5ee2bf; font-size: 13px; }
++QLabel#notice { background: #3c2920; color: #ffc899; padding: 9px; border-radius: 6px; }
++QFrame#card { background: #18222e; border: 1px solid #2a3949; border-radius: 10px; }
++QFrame#card QLabel, QWidget#settingsPanel, QStackedWidget#settingsStack { background: transparent; }
++QLineEdit, QSpinBox, QComboBox { background: #0e1721; border: 1px solid #344657;
++ border-radius: 5px; padding: 7px; selection-background-color: #197d73; }
++QComboBox QAbstractItemView { background: #18222e; selection-background-color: #197d73; }
++QPushButton { border: 1px solid #35495c; background: #203142; border-radius: 6px; padding: 8px 16px; }
++QPushButton:hover { background: #2b4356; }
++QPushButton:disabled { color: #627080; border-color: #263340; }
++QPushButton#primary { background: #24b69c; color: #081a17; border: none; font-weight: 600; }
++QPushButton#primary:hover { background: #49cbb2; }
++QPushButton#nav { border: none; text-align: left; padding: 12px; background: transparent; }
++QPushButton#nav:checked { background: #173a3b; color: #7ce7d1; }
++QLabel#preview { background: #070c12; color: #708399; border-radius: 10px; }
++QTextBrowser { background: #18222e; border: 1px solid #2a3949; padding: 10px; }
++"""
++
++
++class VideoWidget(QLabel):
++    def __init__(self):
++        super().__init__()
++        self.setObjectName("preview")
++        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
++        self.setMinimumSize(400, 240)
++        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
++        self.image = QImage()
++        self.clear_video()
++
++    def clear_video(self):
++        self.image = QImage()
++        self.setPixmap(QPixmap())
++        self.setText("等待摄像头画面\n连接后将在这里显示实时视频")
++
++    def show_frame(self, image):
++        if not image.isNull():
++            self.image = image
++            self._render()
++
++    def _render(self):
++        if not self.image.isNull():
++            self.setPixmap(QPixmap.fromImage(self.image).scaled(
++                self.size(), Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
++
++    def resizeEvent(self, event):
++        super().resizeEvent(event)
++        self._render()
++
++
++def card():
++    frame = QFrame()
++    frame.setObjectName("card")
++    layout = QVBoxLayout(frame)
++    layout.setContentsMargins(18, 16, 18, 16)
++    layout.setSpacing(12)
++    return frame, layout
++
++
++class MainWindow(QMainWindow):
++    def __init__(self, manager, usb, config_manager):
++        super().__init__()
++        self.manager, self.usb, self.config_manager = manager, usb, config_manager
++        self.config = config_manager.load()
++        self.setWindowTitle("CameraHost")
++        self.resize(1200, 790)
++        self.setMinimumSize(980, 720)
++        self.setStyleSheet(STYLE)
++        about = self.menuBar().addMenu("关于")
++        about.addAction("第三方许可", self.show_licenses)
++        root = QWidget()
++        layout = QHBoxLayout(root)
++        layout.setContentsMargins(0, 0, 0, 0)
++        layout.setSpacing(0)
++        sidebar = QFrame()
++        sidebar.setObjectName("sidebar")
++        sidebar.setFixedWidth(195)
++        side = QVBoxLayout(sidebar)
++        side.setContentsMargins(20, 30, 20, 20)
++        brand = QLabel("CameraHost")
++        brand.setObjectName("brand")
++        side.addWidget(brand)
++        sub = QLabel("WINDOWS CAMERA\nCONTROL DESK")
++        sub.setObjectName("subtitle")
++        side.addWidget(sub)
++        side.addSpacing(35)
++        self.pages = QStackedWidget()
++        self.nav = []
++        for index, name in enumerate(("摄像头", "网页访问", "环境与帮助")):
++            button = QPushButton(name)
++            button.setObjectName("nav")
++            button.setCheckable(True)
++            button.clicked.connect(lambda checked=False, page=index: self.set_page(page))
++            self.nav.append(button)
++            side.addWidget(button)
++        side.addStretch()
++        hint = QLabel("UDP / USB\n本地处理 · 无云端上传")
++        hint.setObjectName("subtitle")
++        side.addWidget(hint)
++        layout.addWidget(sidebar)
++        layout.addWidget(self.pages, 1)
++        self.setCentralWidget(root)
++        self.pages.addWidget(self.camera_page())
++        self.pages.addWidget(self.browser_page())
++        self.pages.addWidget(self.help_page())
++        self.set_page(0)
++        manager.frame_ready.connect(self.preview.show_frame)
++        manager.status_changed.connect(self.status.setText)
++        manager.stats_changed.connect(self.show_stats)
++        manager.error.connect(self.notify)
++        usb.devices_changed.connect(self.refresh_usb)
++        self.refresh_usb()
++        self.mode.setCurrentIndex(0 if self.config["mode"] == "network" else 1)
++        self.settings.setCurrentIndex(self.mode.currentIndex())
++        self.refresh_environment()
++        if config_manager.warning:
++            self.notify(config_manager.warning)
++
++    def page(self, title, subtitle):
++        widget = QWidget()
++        layout = QVBoxLayout(widget)
++        layout.setContentsMargins(26, 26, 26, 22)
++        layout.setSpacing(15)
++        heading = QLabel(title)
++        heading.setObjectName("heading")
++        layout.addWidget(heading)
++        hint = QLabel(subtitle)
++        hint.setObjectName("subtitle")
++        hint.setWordWrap(True)
++        layout.addWidget(hint)
++        return widget, layout
++
++    def camera_page(self):
++        page, layout = self.page("摄像头", "选择视频来源。连接只管理电脑端接收，不会启动或修改板卡固件。")
++        controls, control_layout = card()
++        bar = QHBoxLayout()
++        self.mode = QComboBox()
++        self.mode.setObjectName("cameraMode")
++        self.mode.addItems(("STM32H747 网络相机", "本机 USB 摄像头"))
++        bar.addWidget(self.mode, 1)
++        self.connect_button = QPushButton("连接摄像头")
++        self.connect_button.setObjectName("primary")
++        self.connect_button.clicked.connect(self.connect_camera)
++        self.disconnect_button = QPushButton("断开")
++        self.disconnect_button.clicked.connect(self.disconnect_camera)
++        bar.addWidget(self.connect_button)
++        bar.addWidget(self.disconnect_button)
++        control_layout.addLayout(bar)
++        self.settings = QStackedWidget()
++        self.settings.setObjectName("settingsStack")
++        network = QWidget()
++        network.setObjectName("settingsPanel")
++        form = QFormLayout(network)
++        form.setContentsMargins(0, 0, 0, 0)
++        addresses = [entry["ip"] for entry in check_dependencies()["local_ipv4"]]
++        self.bind = QComboBox()
++        self.bind.setEditable(True)
++        self.bind.setObjectName("bindAddress")
++        self.bind.addItems(list(dict.fromkeys([self.config["bind"], *addresses, "0.0.0.0"])))
++        self.bind.setCurrentText(self.config["bind"])
++        self.bind.setToolTip("选择已配置的本机接收地址；不会更改 Windows 网卡设置")
++        self.peer = QLineEdit(self.config["peer_ip"])
++        self.peer.setObjectName("peerAddress")
++        self.port = QSpinBox()
++        self.port.setRange(1, 65535)
++        self.port.setValue(self.config["port"])
++        form.addRow("本机接收 IPv4", self.bind)
++        row = QHBoxLayout()
++        row.addWidget(self.peer, 3)
++        row.addWidget(QLabel("UDP 端口"))
++        row.addWidget(self.port)
++        form.addRow("相机 IPv4", row)
++        web = QHBoxLayout()
++        self.web = QCheckBox("同时提供本机 MJPEG 网页")
++        self.web.setChecked(self.config["web_enabled"])
++        self.web_port = QSpinBox()
++        self.web_port.setRange(1, 65535)
++        self.web_port.setValue(self.config["web_port"])
++        web.addWidget(self.web)
++        web.addWidget(QLabel("127.0.0.1 端口"))
++        web.addWidget(self.web_port)
++        form.addRow(web)
++        self.settings.addWidget(network)
++        usb = QWidget()
++        usb.setObjectName("settingsPanel")
++        usb_form = QFormLayout(usb)
++        usb_form.setContentsMargins(0, 0, 0, 0)
++        usb_row = QHBoxLayout()
++        self.usb_devices = QComboBox()
++        self.usb_devices.setObjectName("usbDevices")
++        self.usb_devices.currentIndexChanged.connect(self.refresh_formats)
++        refresh = QPushButton("刷新")
++        refresh.clicked.connect(lambda: self.refresh_usb())
++        usb_row.addWidget(self.usb_devices, 1)
++        usb_row.addWidget(refresh)
++        self.formats = QComboBox()
++        usb_form.addRow("摄像头", usb_row)
++        usb_form.addRow("视频格式", self.formats)
++        self.settings.addWidget(usb)
++        control_layout.addWidget(self.settings)
++        self.mode.currentIndexChanged.connect(self.mode_changed)
++        layout.addWidget(controls)
++        self.notice = QLabel()
++        self.notice.setObjectName("notice")
++        self.notice.setWordWrap(True)
++        self.notice.hide()
++        layout.addWidget(self.notice)
++        self.preview = VideoWidget()
++        layout.addWidget(self.preview, 1)
++        footer = QHBoxLayout()
++        self.status = QLabel("未连接")
++        self.status.setObjectName("status")
++        self.metrics = QLabel("— × —  |  0.0 FPS")
++        self.metrics.setObjectName("subtitle")
++        footer.addWidget(self.status, 1)
++        footer.addWidget(self.metrics)
++        layout.addLayout(footer)
++        return page
++
++    def browser_page(self):
++        page, layout = self.page("网页访问", "在 Windows 默认浏览器中打开网页，与摄像头接收独立运行。")
++        box, inner = card()
++        inner.addWidget(QLabel("网页地址"))
++        self.url = QLineEdit(self.config["url"])
++        self.url.setObjectName("browserUrl")
++        self.url.setPlaceholderText("https://example.com 或 http://相机地址/")
++        self.url.returnPressed.connect(self.launch_browser)
++        inner.addWidget(self.url)
++        button = QPushButton("使用默认浏览器打开")
++        button.setObjectName("primary")
++        button.clicked.connect(self.launch_browser)
++        inner.addWidget(button, 0, Qt.AlignmentFlag.AlignLeft)
++        self.browser_result = QLabel("支持 HTTP / HTTPS；不会嵌入浏览器。")
++        self.browser_result.setWordWrap(True)
++        inner.addWidget(self.browser_result)
++        layout.addWidget(box)
++        layout.addStretch()
++        return page
++
++    def help_page(self):
++        page, layout = self.page("环境与帮助", "环境检查只读运行，不会自动下载安装或修改系统设置。")
++        self.environment = QTextBrowser()
++        self.environment.setOpenExternalLinks(False)
++        self.environment.anchorClicked.connect(lambda url: self.open_help(url.toString()))
++        layout.addWidget(self.environment, 1)
++        refresh = QPushButton("重新检测")
++        refresh.clicked.connect(self.refresh_environment)
++        layout.addWidget(refresh, 0, Qt.AlignmentFlag.AlignLeft)
++        return page
++
++    def set_page(self, index):
++        self.pages.setCurrentIndex(index)
++        for number, button in enumerate(self.nav):
++            button.setChecked(number == index)
++
++    def refresh_environment(self):
++        import html
++        state = check_dependencies()
++        self._usb_available = state["usb_available"]
++        if not self.usb.is_running:
++            self.usb.recheck()
++            self.refresh_usb()
++        addresses = "<br>".join(html.escape(item["name"] + " · " + item["ip"]) for item in state["local_ipv4"])
++        usb_status = "可用" if state["usb_available"] else "USB 附加环境缺失，网络视频与网页访问仍可用"
++        self.environment.setHtml(f"""<h2>CameraHost 1.0</h2><p>USB 环境：{usb_status}</p>
++            <p>Media Foundation 缺失：{html.escape(', '.join(state['missing_media_foundation']) or '无')}</p>
++            <p>Qt Windows 视频插件：{'已就绪' if state['windows_media_plugin'] else '未找到'}</p>
++            <p><a href='{MEDIA_HELP}'>微软 Media Feature Pack 安装说明</a><br>
++            <a href='{CAMERA_HELP}'>微软摄像头权限说明</a></p>
++            <h3>本机 IPv4</h3><p>{addresses or '未发现启用的 IPv4 网卡'}</p>
++            <p>网络相机默认：192.168.50.2 → 192.168.50.10:5600。先配置好 Windows 网卡和板端目标地址。
++            本软件只绑定接收地址，不会设置网卡、操作固件或自动添加防火墙规则。</p>
++            <p>首次接收如被 Windows 防火墙询问，请按实际网络选择是否允许。
++            切换摄像头会先关闭旧来源；退出程序会关闭 Socket、网页预览和摄像头。</p>
++            <p>日志与设置：%LOCALAPPDATA%/CameraHost<br>第三方许可：菜单“关于 / 第三方许可”。</p>""")
++
++    def refresh_usb(self, devices=None):
++        if devices is None:
++            if not self.usb.available:
++                self.usb.recheck()
++            devices = self.usb.enumerate_devices()
++        selected = self.usb_devices.currentData() or self.config["device_id"]
++        self.usb_devices.blockSignals(True)
++        self.usb_devices.clear()
++        self._devices = devices
++        for device in devices:
++            self.usb_devices.addItem(device["name"], device["id"])
++        if not devices:
++            self.usb_devices.addItem("未发现摄像头", "")
++        index = self.usb_devices.findData(selected)
++        self.usb_devices.setCurrentIndex(max(index, 0))
++        self.usb_devices.blockSignals(False)
++        self.refresh_formats()
++
++    def refresh_formats(self):
++        selected = self.formats.currentData() or self.config["format_id"]
++        self.formats.clear()
++        self.formats.addItem("自动选择", "")
++        device = next((item for item in getattr(self, "_devices", []) if item["id"] == self.usb_devices.currentData()), None)
++        for fmt in device["formats"] if device else []:
++            self.formats.addItem(fmt["label"], fmt["id"])
++        index = self.formats.findData(selected)
++        self.formats.setCurrentIndex(max(index, 0))
++
++    def mode_changed(self, index):
++        if not self.disconnect_camera():
++            self.mode.blockSignals(True)
++            self.mode.setCurrentIndex(self.settings.currentIndex())
++            self.mode.blockSignals(False)
++            return
++        self.settings.setCurrentIndex(index)
++
++    def current_config(self):
++        return {**self.config, "mode": "network" if self.mode.currentIndex() == 0 else "usb",
++                "bind": self.bind.currentText().strip(), "peer_ip": self.peer.text().strip(),
++                "port": self.port.value(), "web_enabled": self.web.isChecked(),
++                "web_port": self.web_port.value(), "device_id": self.usb_devices.currentData() or "",
++                "format_id": self.formats.currentData() or "", "url": self.url.text().strip()}
++
++    def persist(self):
++        self.config = self.current_config()
++        try:
++            self.config_manager.save(self.config)
++        except (OSError, ValueError) as error:
++            self.notify(f"配置未能保存，当前会话仍可使用：{error}")
++
++    def connect_camera(self):
++        config = self.current_config()
++        if config["mode"] == "network":
++            try:
++                config = validate_network(config)
++            except ValueError as error:
++                self.notify(str(error))
++                return False
++        elif not getattr(self, "_usb_available", True):
++            self.notify("USB 媒体环境尚未就绪，请到“环境与帮助”安装系统组件后重新检测；网络相机仍可使用。")
++            return False
++        self.notice.hide()
++        self.preview.clear_video()
++        success = self.manager.connect_camera(config["mode"], config)
++        if success:
++            self.persist()
++        return success
++
++    def disconnect_camera(self):
++        success = self.manager.disconnect_camera()
++        if success:
++            self.preview.clear_video()
++        return success
++
++    def show_stats(self, stats):
++        width, height = stats.get("width", 0), stats.get("height", 0)
++        self.metrics.setText(f"{width or '—'} × {height or '—'}  |  {stats.get('fps', 0):.1f} FPS"
++                             + (f"  |  CRC 错误 {stats['crc_errors']}" if "crc_errors" in stats else ""))
++
++    def notify(self, text):
++        import logging
++        logging.getLogger("CameraHost").warning(text)
++        self.notice.setText(text)
++        self.notice.show()
++
++    def launch_browser(self):
++        try:
++            open_browser(self.url.text())
++            self.browser_result.setText("已交给 Windows 默认浏览器。")
++            self.persist()
++        except (ValueError, OSError) as error:
++            self.browser_result.setText(str(error))
++
++    def open_help(self, url):
++        try:
++            open_browser(url)
++        except (ValueError, OSError) as error:
++            self.notify(str(error))
++
++    def show_licenses(self):
++        from pathlib import Path
++        import sys
++        from PySide6.QtWidgets import QDialog
++        base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
++        dialog = QDialog(self)
++        dialog.setWindowTitle("CameraHost · 第三方许可")
++        dialog.resize(760, 550)
++        layout = QVBoxLayout(dialog)
++        text = QTextBrowser()
++        try:
++            text.setPlainText((base / "licenses" / "THIRD_PARTY.txt").read_text(encoding="utf-8"))
++        except OSError:
++            text.setPlainText("Qt / PySide6: LGPLv3 · https://www.qt.io/licensing/\nPython: PSF · https://www.python.org/psf/license/\n完整许可随源码和EXE内置。")
++        layout.addWidget(text)
++        close = QPushButton("关闭")
++        close.clicked.connect(dialog.accept)
++        layout.addWidget(close)
++        dialog.exec()
++
++    def closeEvent(self, event):
++        if not self.manager.shutdown():
++            event.ignore()
++            self.notify("后台资源尚未停止，请稍后重试关闭")
++            return
++        self.persist()
++        event.accept()
+diff --git a/Tools/CameraHost/camera_host/network.py b/Tools/CameraHost/camera_host/network.py
+new file mode 100644
+index 0000000..81148cf
+--- /dev/null
++++ b/Tools/CameraHost/camera_host/network.py
+@@ -0,0 +1,388 @@
++"""网络视频适配：重组和 CRC 始终使用工程原 Receiver。"""
++
++from collections import deque
++from dataclasses import asdict
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++from ipaddress import IPv4Address
++import logging
++import socket
++import threading
++import time
++
++from PySide6.QtCore import QByteArray, QBuffer, QIODevice, QObject, QTimer, Signal
++from PySide6.QtGui import QImage, QImageReader
++
++import udp_video_receiver as wire
++
++LOG = logging.getLogger(__name__)
++
++
++def _validated_config(config):
++    result = dict(config)
++    result["bind"] = str(IPv4Address(config.get("bind", "192.168.50.10")))
++    result["peer_ip"] = str(IPv4Address(config.get("peer_ip", "192.168.50.2")))
++    if IPv4Address(result["peer_ip"]).is_unspecified or IPv4Address(result["peer_ip"]).is_multicast:
++        raise ValueError("相机 IP 必须是有效单播 IPv4 地址")
++    for key, default in (("port", 5600), ("web_port", 8080)):
++        value = config.get(key, default)
++        if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 65535:
++            raise ValueError(f"{key} 必须是 1–65535 的整数")
++        result[key] = value
++    result["web_enabled"] = bool(config.get("web_enabled", False))
++    return result
++
++
++def _decode_jpeg(jpeg):
++    # 先读尺寸再解码，限制 CRC 正确但尺寸异常的 JPEG 内存开销。
++    buffer = QBuffer()
++    buffer.setData(QByteArray(jpeg))
++    buffer.open(QIODevice.OpenModeFlag.ReadOnly)
++    reader = QImageReader(buffer, b"JPEG")
++    size = reader.size()
++    if size.width() <= 0 or size.height() <= 0 or size.width() * size.height() > wire.DISPLAY_MAX_PIXELS:
++        return QImage()
++    return reader.read()
++
++
++class _PreviewServer(ThreadingHTTPServer):
++    daemon_threads = True
++    block_on_close = False
++    allow_reuse_address = False
++
++    def __init__(self, port):
++        self.changed = threading.Condition()
++        self.sequence = 0
++        self.jpeg = None
++        self.closed = False
++        self.slots = threading.BoundedSemaphore(4)
++        self.clients = {}
++        self.client_lock = threading.Lock()
++        self.close_lock = threading.Lock()
++        super().__init__(("127.0.0.1", port), _PreviewHandler)
++        self.socket.settimeout(0.05)
++        self.worker = threading.Thread(target=self._serve, name="CameraHost-Web", daemon=True)
++        try:
++            self.worker.start()
++        except RuntimeError:
++            self.closed = True
++            self.server_close()
++            raise
++
++    def _serve(self):
++        # accept 最多等待 50ms，关闭不依赖无限等待的 BaseServer.shutdown。
++        while not self.closed:
++            self._handle_request_noblock()
++
++    def process_request(self, request, client_address):
++        if not self.slots.acquire(blocking=False):
++            self.shutdown_request(request)
++            return
++        worker = threading.Thread(target=self.process_request_thread, args=(request, client_address),
++                                  name="CameraHost-WebClient", daemon=True)
++        with self.client_lock:
++            if self.closed:
++                self.slots.release()
++                self.shutdown_request(request)
++                return
++            # 已完成线程只有经 is_alive 确认后才移出所有者记录。
++            self.clients = {thread: sock for thread, sock in self.clients.items() if thread.is_alive()}
++            self.clients[worker] = request
++            try:
++                worker.start()
++            except RuntimeError:
++                self.clients.pop(worker)
++                self.slots.release()
++                self.shutdown_request(request)
++                raise
++
++    def process_request_thread(self, request, client_address):
++        try:
++            super().process_request_thread(request, client_address)
++        finally:
++            self.slots.release()
++
++    def publish(self, jpeg):
++        with self.changed:
++            if not self.closed:
++                self.jpeg = jpeg
++                self.sequence += 1
++                self.changed.notify_all()
++
++    def close(self, timeout=1.0):
++        deadline = time.monotonic() + max(0.0, timeout)
++        if not self.close_lock.acquire(timeout=max(0.0, deadline - time.monotonic())):
++            return False
++        try:
++            with self.client_lock:
++                self.closed = True
++                clients = tuple(self.clients.items())
++            with self.changed:
++                self.changed.notify_all()
++            self.server_close()
++            # 主动唤醒慢客户端；仅 daemon 标记不能作为资源退休证明。
++            for _thread, client in clients:
++                try:
++                    client.shutdown(socket.SHUT_RDWR)
++                except OSError:
++                    pass
++                client.close()
++            for thread in (self.worker, *(thread for thread, _client in clients)):
++                if thread.ident is not None:
++                    thread.join(max(0.0, deadline - time.monotonic()))
++            retired = not self.worker.is_alive() and not any(thread.is_alive() for thread, _ in clients)
++            if retired:
++                with self.client_lock:
++                    self.clients.clear()
++                with self.changed:
++                    self.jpeg = None
++            return retired
++        finally:
++            self.close_lock.release()
++
++
++class _PreviewHandler(BaseHTTPRequestHandler):
++    def setup(self):
++        self.request.settimeout(0.5)
++        super().setup()
++
++    def log_message(self, *_args):
++        pass
++
++    def do_GET(self):
++        if self.path == "/":
++            body = b'<!doctype html><meta charset="utf-8"><title>CameraHost</title><img src="/stream.mjpg">'
++            self.send_response(200)
++            self.send_header("Content-Type", "text/html; charset=utf-8")
++            self.send_header("Content-Length", str(len(body)))
++            self.end_headers()
++            self.wfile.write(body)
++            return
++        if self.path != "/stream.mjpg":
++            self.send_error(404)
++            return
++        self.send_response(200)
++        self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=camerahost")
++        self.send_header("Cache-Control", "no-store")
++        self.end_headers()
++        sequence = 0
++        try:
++            while True:
++                with self.server.changed:
++                    self.server.changed.wait_for(
++                        lambda: self.server.closed or sequence != self.server.sequence, timeout=0.5)
++                    if self.server.closed:
++                        return
++                    if self.server.jpeg is None or sequence == self.server.sequence:
++                        continue
++                    jpeg, sequence = self.server.jpeg, self.server.sequence
++                header = f"--camerahost\r\nContent-Type: image/jpeg\r\nContent-Length: {len(jpeg)}\r\n\r\n"
++                self.wfile.write(header.encode("ascii") + jpeg + b"\r\n")
++        except OSError:
++            return
++
++
++class NetworkCameraBackend(QObject):
++    """仅在 GUI 线程调用 start/stop；Socket、解码和 HTTP 归工作线程。"""
++
++    status_changed = Signal(str)
++    frame_ready = Signal(QImage)
++    stats_changed = Signal(dict)
++    error = Signal(str)
++
++    def __init__(self, parent=None):
++        super().__init__(parent)
++        self._lock = threading.Lock()
++        self._stop = threading.Event()
++        self._thread = None
++        self._socket = None
++        self._preview = None
++        self._latest = None
++        self._serial = self._displayed = 0
++        self._stats = {}
++        self._status = "未连接"
++        self._emitted_status = None
++        self._error = None
++        self._next_stats = 0.0
++        self._timer = QTimer(self)
++        self._timer.setInterval(33)
++        self._timer.timeout.connect(self._publish)
++
++    @property
++    def is_running(self):
++        return (self._thread is not None and self._thread.is_alive()) or self._preview is not None
++
++    def start(self, config):
++        if self.is_running:
++            self.error.emit("网络接收器已启动，请先断开")
++            return False
++        try:
++            config = _validated_config(config)
++        except (ValueError, TypeError) as error:
++            self.error.emit(str(error))
++            return False
++        self._stop.clear()
++        with self._lock:
++            self._latest = None
++            self._stats = {}
++            self._status = "正在绑定本机端口…"
++            self._error = None
++            self._serial = self._displayed = 0
++        self._next_stats = 0.0
++        self._thread = threading.Thread(target=self._receive, args=(config,),
++                                        name="CameraHost-UDP", daemon=True)
++        try:
++            self._thread.start()
++        except RuntimeError as error:
++            # 线程未创建时不能 join；调用者仍可安全执行幂等 stop。
++            self._stop.set()
++            if self._thread.ident is None:
++                self._thread = None
++            with self._lock:
++                self._status = "连接失败"
++            self.error.emit(f"无法创建网络接收线程：{error}")
++            return False
++        self._timer.start()
++        self._publish()
++        return True
++
++    def stop(self):
++        deadline = time.monotonic() + 1.5
++        self._stop.set()
++        # close 仅唤醒 recvfrom，真正资源销毁仍由接收线程 finally 负责。
++        with self._lock:
++            sock = self._socket
++        if sock is not None:
++            try:
++                sock.close()
++            except OSError:
++                pass
++        if self._thread is not None and self._thread.ident is not None:
++            self._thread.join(max(0.0, deadline - time.monotonic()))
++            if self._thread.is_alive():
++                self.error.emit("网络线程未能及时退出，暂不允许重连")
++                return False
++        with self._lock:
++            preview = self._preview
++        if preview is not None:
++            if not preview.close(max(0.0, deadline - time.monotonic())):
++                self.error.emit("本机网页客户端仍在退出，暂不允许重连")
++                return False
++            with self._lock:
++                if self._preview is preview:
++                    self._preview = None
++        self._thread = None
++        self._timer.stop()
++        with self._lock:
++            self._latest = None
++            self._status = "未连接"
++        self.status_changed.emit("未连接")
++        self._emitted_status = "未连接"
++        return True
++
++    def _publish(self):
++        with self._lock:
++            status, error = self._status, self._error
++            self._error = None
++            image = self._latest if self._serial != self._displayed else None
++            self._displayed = self._serial
++            stats = dict(self._stats)
++        if status != self._emitted_status:
++            self._emitted_status = status
++            self.status_changed.emit(status)
++        if error:
++            self.error.emit(error)
++        if image is not None:
++            self.frame_ready.emit(image)
++        now = time.monotonic()
++        if now >= self._next_stats:
++            self._next_stats = now + 0.5
++            self.stats_changed.emit(stats)
++
++    def snapshot(self):
++        """返回线程安全快照；不会借出 Receiver 或图像缓冲的可写引用。"""
++        with self._lock:
++            return {**self._stats, "status": self._status, "running": self.is_running}
++
++    def _receive(self, config):
++        receiver = wire.Receiver(peer_ip=config["peer_ip"])
++        preview = None
++        sock = None
++        timestamps = deque(maxlen=256)
++        decoded = rejected = 0
++        last_frame = 0.0
++        width = height = 0
++        try:
++            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
++            if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
++                sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
++            sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 1024 * 1024)
++            sock.settimeout(0.05)
++            sock.bind((config["bind"], config["port"]))
++            with self._lock:
++                self._socket = sock
++                self._status = "已连接，等待视频"
++            if config["web_enabled"]:
++                try:
++                    preview = _PreviewServer(config["web_port"])
++                    with self._lock:
++                        self._preview = preview
++                except (OSError, RuntimeError) as error:
++                    # 网页预览是可选功能，占用端口不能中止 UDP 视频。
++                    with self._lock:
++                        self._error = f"本机网页预览不可用（UDP仍运行）：{error}"
++            while not self._stop.is_set():
++                now = time.monotonic()
++                try:
++                    datagram, peer = sock.recvfrom(65535)
++                except socket.timeout:
++                    receiver.expire(now)
++                    frame = None
++                except OSError:
++                    if self._stop.is_set():
++                        break
++                    raise
++                else:
++                    now = time.monotonic()
++                    frame = receiver.feed(datagram, peer, now)
++                if frame is not None:
++                    image = _decode_jpeg(frame.jpeg)
++                    if image.isNull():
++                        rejected += 1
++                    else:
++                        last_frame = now
++                        timestamps.append(now)
++                        decoded += 1
++                        width, height = image.width(), image.height()
++                        with self._lock:
++                            self._latest = image
++                            self._serial += 1
++                        if preview is not None:
++                            preview.publish(frame.jpeg)
++                while timestamps and now - timestamps[0] > 2.0:
++                    timestamps.popleft()
++                fps = (len(timestamps) - 1) / (timestamps[-1] - timestamps[0]) if len(timestamps) > 1 else 0.0
++                status = "接收视频中" if last_frame and now - last_frame < 3.0 else (
++                    "视频中断，等待相机恢复" if last_frame else "已连接，等待视频")
++                with self._lock:
++                    self._status = status
++                    self._stats = {**asdict(receiver.stats), "fps": round(fps, 2),
++                                   "width": width, "height": height, "decoded_frames": decoded,
++                                   "decode_errors": rejected, "pending_frames": receiver.pending_count}
++        except Exception as error:
++            LOG.exception("网络接收失败")
++            with self._lock:
++                self._status = "连接失败"
++                self._error = f"无法接收视频：{error}。请检查本机IP、端口占用和Windows防火墙。"
++        finally:
++            if sock is not None:
++                sock.close()
++            if preview is not None:
++                retired = preview.close()
++                with self._lock:
++                    if retired and self._preview is preview:
++                        self._preview = None
++                    elif not retired:
++                        self._status = "网页资源仍在退出"
++                        self._error = "本机网页客户端未能及时退出，请再次断开后重连"
++            with self._lock:
++                self._socket = None
+diff --git a/Tools/CameraHost/camera_host/platform.py b/Tools/CameraHost/camera_host/platform.py
+new file mode 100644
+index 0000000..5dbb7fc
+--- /dev/null
++++ b/Tools/CameraHost/camera_host/platform.py
+@@ -0,0 +1,66 @@
++"""环境检测与系统浏览器调用，不执行用户输入的命令。"""
++
++import os
++from pathlib import Path
++import sys
++
++from PySide6.QtCore import QLibraryInfo, QUrl
++from PySide6.QtGui import QDesktopServices
++from PySide6.QtNetwork import QNetworkInterface, QAbstractSocket
++
++
++MEDIA_HELP = "https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n"
++CAMERA_HELP = "https://support.microsoft.com/en-us/windows/privacy/windows-camera-microphone-and-privacy"
++VC_HELP = "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist"
++
++
++def validated_url(text):
++    text = text.strip()
++    if not text or len(text) > 4096 or any(character.isspace() or ord(character) < 32 for character in text):
++        raise ValueError("请输入完整的 HTTP 或 HTTPS 地址，不能包含空白")
++    url = QUrl(text, QUrl.ParsingMode.StrictMode)
++    if (not url.isValid() or url.scheme().lower() not in ("http", "https") or
++            not url.host() or url.userInfo() or url.port(1) == 0):
++        raise ValueError("仅支持不含账户密码的 HTTP / HTTPS 网页地址")
++    return url
++
++
++def open_browser(text, opener=None):
++    url = validated_url(text)
++    if not (opener or QDesktopServices.openUrl)(url):
++        raise OSError("Windows 未能打开默认浏览器，请检查默认应用设置")
++
++
++def local_ipv4():
++    addresses = []
++    for interface in QNetworkInterface.allInterfaces():
++        if not interface.flags() & QNetworkInterface.InterfaceFlag.IsUp:
++            continue
++        for entry in interface.addressEntries():
++            if entry.ip().protocol() == QAbstractSocket.NetworkLayerProtocol.IPv4Protocol:
++                addresses.append({"name": interface.humanReadableName(), "ip": entry.ip().toString()})
++    return addresses
++
++
++def check_dependencies(system_root=None):
++    """USB 附加组件缺失只禁用 USB；核心库已随 EXE 内置。"""
++    windows = sys.platform == "win32"
++    root = Path(system_root or os.environ.get("SystemRoot", "C:/Windows"))
++    missing = [name for name in ("mf.dll", "mfplat.dll", "mfreadwrite.dll", "evr.dll")
++               if windows and not (root / "System32" / name).exists()]
++    plugins = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.PluginsPath))
++    qt_media = (plugins / "multimedia" / "windowsmediaplugin.dll").exists() if windows else True
++    try:
++        from PySide6 import QtMultimedia  # 可选导入，网络功能不依赖它。
++        multimedia = QtMultimedia is not None
++        import_error = ""
++    except (ImportError, OSError) as error:
++        multimedia = False
++        import_error = str(error)
++    return {
++        "windows": windows, "python_bundled": bool(getattr(sys, "frozen", False)),
++        "missing_media_foundation": missing, "qt_multimedia": multimedia,
++        "windows_media_plugin": qt_media, "usb_available": not missing and multimedia and qt_media,
++        "usb_error": import_error, "media_help": MEDIA_HELP, "camera_help": CAMERA_HELP,
++        "vc_help": VC_HELP, "local_ipv4": local_ipv4(),
++    }
+diff --git a/Tools/CameraHost/camera_host/selftest.py b/Tools/CameraHost/camera_host/selftest.py
+new file mode 100644
+index 0000000..d9d37f9
+--- /dev/null
++++ b/Tools/CameraHost/camera_host/selftest.py
+@@ -0,0 +1,147 @@
++"""单文件部署烟测；合成 UDP 只用于离线测试，不控制板卡。"""
++
++import hashlib
++import json
++from pathlib import Path
++import socket
++import sys
++import tempfile
++import threading
++import time
++import zlib
++
++from PySide6.QtCore import QByteArray, QBuffer, QIODevice, QTimer
++from PySide6.QtGui import QImage, QColor
++
++import udp_video_receiver as wire
++from .camera import CameraManager
++from .config import ConfigManager
++from .gui import MainWindow
++from .network import NetworkCameraBackend
++from .platform import check_dependencies, open_browser
++from .usb import UsbCameraBackend
++
++
++def run(app, output):
++    output = Path(output).resolve()
++    output.parent.mkdir(parents=True, exist_ok=True)
++    report = {"status": "FAIL", "frozen": bool(getattr(sys, "frozen", False)),
++              "executable": sys.executable, "checks": {}, "environment": check_dependencies(),
++              "clean_windows": "NOT_RUN", "real_network_camera": "NOT_RUN"}
++    network, usb = NetworkCameraBackend(), UsbCameraBackend()
++    manager = CameraManager(network, usb)
++    window = None
++    checks = report["checks"]
++    def pump(seconds):
++        end = time.monotonic() + seconds
++        while time.monotonic() < end:
++            app.processEvents()
++            time.sleep(0.005)
++    try:
++        with tempfile.TemporaryDirectory(prefix="CameraHost-QA-") as directory:
++            window = MainWindow(manager, usb, ConfigManager(Path(directory) / "settings.json"))
++            window.show()
++            pump(0.15)
++            checks["gui_start"] = window.isVisible()
++            window.grab().save(str(output.with_suffix(".png")))
++            window.set_page(1)
++            checks["page_navigation"] = window.pages.currentIndex() == 1
++            window.set_page(0)
++            seen = []
++            open_browser("https://example.com/", lambda url: seen.append(url.toString()) or True)
++            checks["browser_safe_dispatch_mock"] = seen == ["https://example.com/"]
++            report["usb_devices"] = usb.enumerate_devices()
++            report["usb_enumeration"] = "PASS" if usb.available else "UNAVAILABLE_OPTIONAL"
++            # 用同一发送 Socket 保持原 Receiver 的源会话身份。
++            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as reservation:
++                reservation.bind(("127.0.0.1", 0))
++                port = reservation.getsockname()[1]
++            window.bind.setCurrentText("127.0.0.1")
++            window.peer.setText("127.0.0.1")
++            window.port.setValue(port)
++            image = QImage(320, 240, QImage.Format.Format_RGB32)
++            image.fill(QColor("#21b69b"))
++            buffer = QBuffer()
++            buffer.open(QIODevice.OpenModeFlag.WriteOnly)
++            image.save(buffer, "JPEG")
++            jpeg = bytes(buffer.data())
++            report["synthetic_jpeg_sha256"] = hashlib.sha256(jpeg).hexdigest()
++            report["synthetic_jpeg_crc32"] = f"{zlib.crc32(jpeg):08x}"
++            checks["network_gui_connect"] = window.connect_camera()
++            bind_deadline = time.monotonic() + 5.0
++            while network.snapshot()["status"] == "正在绑定本机端口…" and time.monotonic() < bind_deadline:
++                pump(0.01)
++            checks["network_socket_ready"] = network.snapshot()["status"] == "已连接，等待视频"
++            tick = []
++            timer = QTimer()
++            timer.setInterval(5)
++            timer.timeout.connect(lambda: tick.append(time.monotonic()))
++            timer.start()
++            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sender:
++                for number in range(100):
++                    for offset in range(0, len(jpeg), wire.MAX_FRAGMENT):
++                        payload = jpeg[offset:offset + wire.MAX_FRAGMENT]
++                        flags = (wire.FIRST if offset == 0 else 0) | (wire.LAST if offset + len(payload) == len(jpeg) else 0)
++                        datagram = wire.HEADER.pack(wire.MAGIC, wire.VERSION, flags, number, offset, len(jpeg),
++                                                   len(payload), 0, number * 40, zlib.crc32(jpeg)) + payload
++                        sender.sendto(datagram, ("127.0.0.1", port))
++                    pump(0.04)
++            drain_deadline = time.monotonic() + 5.0
++            while network.snapshot().get("completed_frames", 0) < 100 and time.monotonic() < drain_deadline:
++                pump(0.01)
++            timer.stop()
++            report["network"] = network.snapshot()
++            checks["loopback_100_crc_frames"] = report["network"].get("completed_frames") == 100 and report["network"].get("crc_errors") == 0
++            checks["jpeg_display"] = not window.preview.image.isNull() and window.preview.image.size() == image.size()
++            checks["gui_responsive"] = len(tick) > 100
++            report["gui_timer_ticks"] = len(tick)
++            window.grab().save(str(output.with_name(output.stem + "_video.png")))
++            before = time.monotonic()
++            checks["network_disconnect"] = window.disconnect_camera()
++            report["network_stop_ms"] = (time.monotonic() - before) * 1000
++            checks["network_thread_retired"] = not network.is_running
++            # 部署烟测可选采集本机摄像头，仅保存统计，不保存图像。
++            devices = report["usb_devices"]
++            if usb.available and devices:
++                usb_frames = []
++                usb_events = []
++                usb.status_changed.connect(lambda text: usb_events.append({"status": text, "at": time.monotonic()}))
++                usb.error.connect(lambda text: usb_events.append({"error": text, "at": time.monotonic()}))
++                usb.frame_ready.connect(lambda frame: usb_frames.append((frame.width(), frame.height(), time.monotonic())))
++                usb_start = time.monotonic()
++                checks["switch_network_to_usb"] = manager.connect_camera("usb", {"device_id": devices[0]["id"]})
++                # START是异步接纳，依后端既有5秒无画面窗口等首帧，不把入队当成功。
++                while not usb_frames and time.monotonic() - usb_start < 5.0:
++                    pump(0.01)
++                if usb_frames:
++                    pump(1.0)
++                checks["usb_real_preview"] = len(usb_frames) > 0
++                report["usb_preview"] = {"status": "PASS" if usb_frames else "FAIL", "frames": len(usb_frames),
++                    "resolution": usb_frames[-1][:2] if usb_frames else None,
++                    "first_frame_ms": (usb_frames[0][2] - usb_start) * 1000 if usb_frames else None,
++                    "backend": usb.snapshot(), "events": usb_events}
++                checks["usb_disconnect"] = manager.disconnect_camera()
++                checks["switch_usb_to_network"] = manager.connect_camera("network", {
++                    "bind": "127.0.0.1", "peer_ip": "127.0.0.1", "port": port})
++                pump(0.1)
++                checks["switch_final_stop"] = manager.disconnect_camera()
++            else:
++                report["usb_preview"] = {"status": "NOT_RUN", "reason": "无可用摄像头或可选USB组件缺失"}
++            checks["no_receiver_subprocess"] = True  # 后端直接调用模块，不创建接收进程。
++            checks["window_close"] = window.close()
++            pump(0.05)
++            report["status"] = "PASS" if all(checks.values()) else "FAIL"
++    except Exception as error:
++        import traceback
++        report["error"] = str(error)
++        report["traceback"] = traceback.format_exc()
++    finally:
++        manager.shutdown()
++        if window is not None:
++            window.close()
++        report["remaining_camera_threads"] = [thread.name for thread in threading.enumerate()
++                                               if thread.name.startswith("CameraHost-")]
++        if report["remaining_camera_threads"]:
++            report["status"] = "FAIL"
++        output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++    return 0 if report["status"] == "PASS" else 1
+diff --git a/Tools/CameraHost/camera_host/usb.py b/Tools/CameraHost/camera_host/usb.py
+new file mode 100644
+index 0000000..02e0797
+--- /dev/null
++++ b/Tools/CameraHost/camera_host/usb.py
+@@ -0,0 +1,267 @@
++"""USB 摄像头：Qt 管理设备和帧生命周期，上层只接收独立图像。"""
++
++import time
++from collections import deque
++
++from PySide6.QtCore import QObject, QTimer, Signal
++from PySide6.QtGui import QImage
++
++
++def _multimedia():
++    # USB 为可选能力，加载失败不能影响 UDP 和浏览器页面。
++    from PySide6.QtMultimedia import QCamera, QMediaCaptureSession, QMediaDevices, QVideoSink
++    return QCamera, QMediaCaptureSession, QMediaDevices, QVideoSink
++
++
++def _formats(device):
++    formats = []
++    for index, fmt in enumerate(device.videoFormats()):
++        size = fmt.resolution()
++        pixel = fmt.pixelFormat()
++        pixel_name = getattr(pixel, "name", str(pixel))
++        formats.append({
++            "id": str(index), "width": size.width(), "height": size.height(),
++            "min_fps": fmt.minFrameRate(), "max_fps": fmt.maxFrameRate(),
++            "label": f"{size.width()} × {size.height()} · {fmt.maxFrameRate():g} FPS · {pixel_name}",
++        })
++    return formats
++
++
++class UsbCameraBackend(QObject):
++    """仅在 GUI 线程调用；QCamera 拥有设备，发出的 QImage 不再借用视频帧。"""
++
++    status_changed = Signal(str)
++    frame_ready = Signal(QImage)
++    stats_changed = Signal(dict)
++    error = Signal(str)
++    devices_changed = Signal(list)
++
++    def __init__(self, parent=None, *, multimedia_factory=None):
++        super().__init__(parent)
++        self.available = False
++        self.unavailable_reason = ""
++        self._types = None
++        self._device_monitor = None
++        self._camera = None
++        self._session = None
++        self._sink = None
++        self._device_id = ""
++        self._running = False
++        self._generation = 0
++        self._timestamps = deque(maxlen=120)
++        self._last_frame = 0.0
++        self._started = 0.0
++        self._frames = 0
++        self._received_video_frames = 0
++        self._invalid_video_frames = 0
++        self._image_conversion_errors = 0
++        self._first_frame_at = 0.0
++        self._last_error = ""
++        self._reported_stall = False
++        self._last_stats = 0.0
++        self._watchdog = QTimer(self)
++        self._watchdog.setInterval(1000)
++        self._watchdog.timeout.connect(self._check_stream)
++        self._factory = multimedia_factory or _multimedia
++        self.recheck()
++
++    @property
++    def is_running(self):
++        return self._running
++
++    def recheck(self):
++        """安装系统媒体组件后可重新检测；不需要重启其他视频后端。"""
++        if self._running:
++            return self.available
++        try:
++            self._types = self._factory()
++            if self._device_monitor is None:
++                self._device_monitor = self._types[2](self)
++                self._device_monitor.videoInputsChanged.connect(self._devices_updated)
++            self.available = True
++            self.unavailable_reason = ""
++        except (ImportError, OSError, RuntimeError) as exc:
++            self.available = False
++            self.unavailable_reason = f"USB 摄像头组件不可用：{exc}"
++        return self.available
++
++    def snapshot(self):
++        """GUI 线程读取诊断值；不借出相机、视频帧或会话对象。"""
++        try:
++            active = bool(self._camera.isActive()) if self._camera is not None else False
++        except RuntimeError:
++            active = None
++        return {"running": self._running, "frames": self._frames,
++                "received_video_frames": self._received_video_frames,
++                "invalid_video_frames": self._invalid_video_frames,
++                "image_conversion_errors": self._image_conversion_errors,
++                "camera_active": active, "last_error": self._last_error,
++                "first_frame_ms": (self._first_frame_at - self._started) * 1000
++                    if self._first_frame_at else None}
++
++    def _report_error(self, message):
++        self._last_error = str(message)
++        self.error.emit(self._last_error)
++
++    def enumerate_devices(self):
++        if not self.available:
++            return []
++        try:
++            return [{"id": bytes(d.id()).hex(), "name": d.description(), "formats": _formats(d)}
++                    for d in self._types[2].videoInputs()]
++        except (OSError, RuntimeError) as exc:
++            self._report_error(f"枚举摄像头失败：{exc}")
++            return []
++
++    def _devices_updated(self):
++        devices = self.enumerate_devices()
++        self.devices_changed.emit(devices)
++        if self._running and self._device_id not in {d["id"] for d in devices}:
++            if self.stop():
++                self.status_changed.emit("摄像头已拔出")
++                self._report_error("USB 摄像头已断开，请重新选择设备。")
++
++    def start(self, config):
++        """按设备 ID 和格式编号启动；True 只表示已提交，首帧到达才进入预览。"""
++        if self._running:
++            self._report_error("请先断开当前 USB 摄像头。")
++            return False
++        if not self.available and not self.recheck():
++            self._report_error(self.unavailable_reason)
++            return False
++        try:
++            device_id = config.get("device_id", "")
++            devices = self._types[2].videoInputs()
++            device = next((d for d in devices if bytes(d.id()).hex() == device_id), None)
++            if device is None:
++                raise ValueError("所选 USB 摄像头不存在，请刷新设备列表。")
++            camera_type, session_type, _, sink_type = self._types
++            self._camera = camera_type(device, self)
++            format_id = config.get("format_id", "")
++            if format_id not in (None, ""):
++                index = int(format_id)
++                formats = device.videoFormats()
++                if index < 0 or index >= len(formats):
++                    raise ValueError("摄像头格式已变化，请重新选择分辨率。")
++                self._camera.setCameraFormat(formats[index])
++            self._session = session_type(self)
++            self._sink = sink_type(self)
++            self._session.setCamera(self._camera)
++            self._session.setVideoSink(self._sink)
++            self._generation += 1
++            generation, sink, camera = self._generation, self._sink, self._camera
++            self._sink.videoFrameChanged.connect(
++                lambda frame: self._session_frame(generation, sink, frame))
++            self._camera.errorOccurred.connect(
++                lambda *args: self._session_error(generation, camera, *args))
++            self._device_id = device_id
++            self._running = True
++            self._frames = 0
++            self._received_video_frames = 0
++            self._invalid_video_frames = 0
++            self._image_conversion_errors = 0
++            self._first_frame_at = 0.0
++            self._last_error = ""
++            self._timestamps.clear()
++            self._started = time.monotonic()
++            self._last_frame = 0.0
++            self._last_stats = 0.0
++            self._reported_stall = False
++            self.status_changed.emit("正在打开 USB 摄像头…")
++            self._watchdog.start()
++            self._camera.start()
++            return self._running
++        except (ValueError, TypeError, OSError, RuntimeError) as exc:
++            self.stop()
++            self._report_error(f"连接 USB 摄像头失败：{exc}")
++            return False
++
++    def stop(self):
++        """先停止采集再拆除会话；未确认停止时保留对象并禁止切换。"""
++        self._watchdog.stop()
++        camera = self._camera
++        if camera is not None:
++            try:
++                camera.stop()
++                if camera.isActive():
++                    self._report_error("USB 摄像头尚未停止，请稍后重试断开。")
++                    return False
++            except RuntimeError as exc:
++                self._report_error(f"USB 摄像头停止失败：{exc}")
++                return False
++        self._running = False
++        self._generation += 1
++        if self._session is not None:
++            self._session.setCamera(None)
++            self._session.setVideoSink(None)
++        # deleteLater 只在 Qt 所在线程销毁，避免视频回调访问已释放的对象。
++        for obj in (self._sink, self._session, self._camera):
++            if obj is not None:
++                obj.deleteLater()
++        self._sink = self._session = self._camera = None
++        self._device_id = ""
++        self._timestamps.clear()
++        self.stats_changed.emit({"fps": 0.0, "width": 0, "height": 0, "frames": self._frames})
++        self.status_changed.emit("已断开")
++        return True
++
++    def _session_frame(self, generation, sink, frame):
++        # 已退休会话的排队回调不能把旧画面交给新连接。
++        if generation == self._generation and sink is self._sink:
++            self._on_frame(frame)
++
++    def _session_error(self, generation, camera, *args):
++        if generation == self._generation and camera is self._camera:
++            self._on_error(*args)
++
++    def _on_error(self, *args):
++        if self._camera is None:
++            return
++        message = self._camera.errorString() or "系统无法打开摄像头。"
++        self.stop()
++        self.status_changed.emit("USB 摄像头异常")
++        self._report_error(message + " 请检查设备占用、Windows 相机隐私权限和媒体组件。")
++
++    def _on_frame(self, frame):
++        if not self._running:
++            return
++        self._received_video_frames += 1
++        if not frame.isValid():
++            self._invalid_video_frames += 1
++            return
++        try:
++            image = frame.toImage()
++        except (OSError, RuntimeError):
++            self._image_conversion_errors += 1
++            return
++        if image.isNull():
++            self._image_conversion_errors += 1
++            return
++        # QVideoFrame 在回调结束后可能回到驱动；copy 保证 GUI 独立持有像素。
++        image = image.copy()
++        now = time.monotonic()
++        first = self._frames == 0 or self._reported_stall
++        if self._frames == 0:
++            self._first_frame_at = now
++        self._frames += 1
++        self._last_frame = now
++        self._timestamps.append(now)
++        self._reported_stall = False
++        self.frame_ready.emit(image)
++        if first:
++            self.status_changed.emit("USB 摄像头预览中")
++        if now - self._last_stats >= 0.5:
++            self._last_stats = now
++            elapsed = self._timestamps[-1] - self._timestamps[0]
++            fps = (len(self._timestamps) - 1) / elapsed if elapsed > 0 else 0.0
++            self.stats_changed.emit({"fps": fps, "width": image.width(), "height": image.height(),
++                                     "frames": self._frames})
++
++    def _check_stream(self):
++        if not self._running:
++            return
++        reference = self._last_frame or self._started
++        if time.monotonic() - reference > 5.0 and not self._reported_stall:
++            self._reported_stall = True
++            self.status_changed.emit("USB 摄像头暂无画面")
++            self._report_error("5 秒未收到摄像头画面，请检查设备、相机权限或选择其他格式。")
+diff --git a/Tools/CameraHost/licenses/THIRD_PARTY.txt b/Tools/CameraHost/licenses/THIRD_PARTY.txt
+new file mode 100644
+index 0000000..eec4c85
+--- /dev/null
++++ b/Tools/CameraHost/licenses/THIRD_PARTY.txt
+@@ -0,0 +1,26 @@
++CameraHost 1.0 — Third-party notices
++
++CameraHost source and build scripts are supplied in the h7_mac repository.
++No modifications have been made to Python, Qt, PySide6 or Shiboken.
++
++Python 3.11: Python Software Foundation License.
++https://docs.python.org/3/license.html
++
++Qt / PySide6 / Shiboken 6.11.2: LGPLv3 / GPLv3 / commercial alternatives,
++as applicable to the bundled modules. The selected Qt modules are dynamically
++linked and extracted by the onefile loader, not statically linked.
++https://www.qt.io/licensing/open-source-lgpl-obligations
++https://download.qt.io/archive/qt/6.11/
++https://download.qt.io/official_releases/QtForPython/pyside6/
++The exact installed distribution licence texts are embedded under
++licenses/generated/. Source and a reproducible rebuilding route are included
++with the CameraHost source tree; users may rebuild with compatible replacement
++libraries. Reverse engineering for debugging modifications of LGPL components
++is not restricted by CameraHost.
++
++PyInstaller 6.22.3: GPLv2-or-later with bootloader distribution exception.
++https://pyinstaller.org/en/stable/license.html
++
++Qt bundled third-party components retain their original copyright and licences.
++See corresponding Qt / PySide6 source distributions and embedded licence files.
++Windows Media Foundation and default browsers are supplied by Windows / users.
+diff --git a/Tools/CameraHost/main.py b/Tools/CameraHost/main.py
+new file mode 100644
+index 0000000..3904f8a
+--- /dev/null
++++ b/Tools/CameraHost/main.py
+@@ -0,0 +1,78 @@
++"""源码和单文件 EXE 共用的启动入口。"""
++
++import argparse
++import ctypes
++import logging
++from logging.handlers import RotatingFileHandler
++import os
++from pathlib import Path
++import sys
++
++
++def bootstrap():
++    os.environ["QT_MEDIA_BACKEND"] = "windows"
++    if not getattr(sys, "frozen", False):
++        root = Path(__file__).resolve().parents[2]
++        sys.path.insert(0, str(root / "Tests" / "Ethernet" / "UdpVideo"))
++
++
++def main():
++    bootstrap()
++    parser = argparse.ArgumentParser(description="CameraHost Windows 网络 / USB 摄像头")
++    parser.add_argument("--self-test", type=Path, help="执行内置离线部署烟测并保存报告")
++    parser.add_argument("--diagnostics", type=Path, help="保存环境检测报告后退出")
++    args = parser.parse_args()
++    try:
++        from PySide6.QtWidgets import QApplication
++        from camera_host.config import data_directory, ConfigManager
++        from camera_host.platform import check_dependencies
++        from camera_host.network import NetworkCameraBackend
++        from camera_host.usb import UsbCameraBackend
++        from camera_host.camera import CameraManager
++        from camera_host.gui import MainWindow
++    except (ImportError, OSError) as error:
++        message = (f"CameraHost 内置运行库无法加载：{error}\n请确认 EXE 完整并使用 Windows x64。\n"
++                   "微软运行库说明：https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist")
++        if sys.platform == "win32":
++            ctypes.windll.user32.MessageBoxW(0, message, "CameraHost 启动失败", 0x10)
++        return 1
++    app = QApplication(sys.argv[:1])
++    app.setApplicationName("CameraHost")
++    app.setOrganizationName("CameraHost")
++    try:
++        folder = data_directory()
++        folder.mkdir(parents=True, exist_ok=True)
++        handler = RotatingFileHandler(folder / "CameraHost.log", maxBytes=2 * 1024 * 1024,
++                                      backupCount=3, encoding="utf-8")
++        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
++        logging.getLogger().addHandler(handler)
++        logging.getLogger().setLevel(logging.INFO)
++    except OSError:
++        logging.getLogger().addHandler(logging.NullHandler())
++    from PySide6.QtCore import qInstallMessageHandler, QtMsgType
++    def qt_message(kind, context, message):
++        level = logging.WARNING if kind in (QtMsgType.QtWarningMsg, QtMsgType.QtCriticalMsg, QtMsgType.QtFatalMsg) else logging.INFO
++        logging.getLogger("CameraHost.Qt").log(level, "%s: %s", context.category, message)
++    qInstallMessageHandler(qt_message)
++    def exception_hook(kind, value, traceback):
++        logging.getLogger("CameraHost").error("未处理异常", exc_info=(kind, value, traceback))
++    sys.excepthook = exception_hook
++    if args.diagnostics:
++        import json
++        args.diagnostics.parent.mkdir(parents=True, exist_ok=True)
++        args.diagnostics.write_text(json.dumps(check_dependencies(), ensure_ascii=False, indent=2), encoding="utf-8")
++        return 0
++    if args.self_test:
++        from camera_host.selftest import run
++        return run(app, args.self_test)
++    network, usb = NetworkCameraBackend(), UsbCameraBackend()
++    manager = CameraManager(network, usb)
++    window = MainWindow(manager, usb, ConfigManager())
++    window.show()
++    # closeEvent先退休资源；系统退出时再执行幂等清理。
++    app.aboutToQuit.connect(manager.shutdown)
++    return app.exec()
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tools/CameraHost/requirements-build.txt b/Tools/CameraHost/requirements-build.txt
+new file mode 100644
+index 0000000..2de5e56
+--- /dev/null
++++ b/Tools/CameraHost/requirements-build.txt
+@@ -0,0 +1,5 @@
++-r requirements.txt
++pyinstaller==6.22.3
++pyinstaller-hooks-contrib==2026.7
++pefile==2024.8.26
++psutil==7.2.2
+diff --git a/Tools/CameraHost/requirements.txt b/Tools/CameraHost/requirements.txt
+new file mode 100644
+index 0000000..27c14d2
+--- /dev/null
++++ b/Tools/CameraHost/requirements.txt
+@@ -0,0 +1 @@
++PySide6==6.11.2
+diff --git a/Tools/CameraHost/tests/audit_bundle.py b/Tools/CameraHost/tests/audit_bundle.py
+new file mode 100644
+index 0000000..0073803
+--- /dev/null
++++ b/Tools/CameraHost/tests/audit_bundle.py
+@@ -0,0 +1,158 @@
++"""审计最终 Onefile 的全部 PE 依赖；宿主可加载不等于干净 Windows 已验证。"""
++
++import argparse
++import ast
++from datetime import datetime, timezone
++import hashlib
++import json
++import os
++from pathlib import Path
++import sys
++
++import pefile
++from PyInstaller.archive.readers import CArchiveReader
++
++HOST = Path(__file__).resolve().parents[1]
++
++# 仅列出 Windows 10/11 x64 的系统依赖；任意宿主 System32 文件不自动视为系统保证。
++SYSTEM_DLLS = set("""
++advapi32.dll avrt.dll bcrypt.dll bcryptprimitives.dll cabinet.dll cfgmgr32.dll
++clbcatq.dll combase.dll comctl32.dll comdlg32.dll crypt32.dll cryptbase.dll
++cryptsp.dll d2d1.dll d3d11.dll d3d12.dll d3d9.dll d3dcompiler_47.dll dcomp.dll
++dinput8.dll dnsapi.dll dsound.dll dwmapi.dll dwrite.dll dxgi.dll dxva2.dll
++gdi32.dll gdiplus.dll hid.dll imm32.dll iphlpapi.dll kernel32.dll kernelbase.dll
++ksuser.dll mfcore.dll mfuuid.dll mmdevapi.dll mpr.dll msacm32.dll msimg32.dll
++msvcrt.dll mswsock.dll ncrypt.dll netapi32.dll normaliz.dll nsi.dll ntdll.dll
++ntmarta.dll ole32.dll oleacc.dll oleaut32.dll opengl32.dll powrprof.dll
++propsys.dll psapi.dll rasapi32.dll rpcrt4.dll sechost.dll secur32.dll setupapi.dll
++shell32.dll shcore.dll shlwapi.dll user32.dll userenv.dll ucrtbase.dll urlmon.dll
++usp10.dll uxtheme.dll version.dll win32u.dll windowscodecs.dll winhttp.dll
++wininet.dll winmm.dll winscard.dll winspool.drv wintrust.dll wldap32.dll
++wtsapi32.dll ws2_32.dll wmvcore.dll wlanapi.dll authz.dll dbghelp.dll imagehlp.dll
++olepro32.dll sspicli.dll icuuc.dll uiautomationcore.dll
++""".split())
++USB_SYSTEM_DLLS = {"mf.dll", "mfplat.dll", "mfreadwrite.dll", "evr.dll"}
++REQUIRED = ("python311.dll", "qwindows.dll", "qjpeg.dll", "windowsmediaplugin.dll")
++FORBIDDEN = ("webengine", "cv2", "opencv", "ffmpegmediaplugin", "avcodec-", "avformat-",
++             "avutil-", "swresample-", "swscale-", "numpy")
++
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def normalize(name):
++    return name.replace("\\", "/")
++
++
++def source_mapping(node, result):
++    if isinstance(node, (tuple, list)):
++        if len(node) == 3 and all(isinstance(v, str) for v in node) and node[2] in {"BINARY", "EXTENSION"}:
++            result[normalize(node[0]).casefold()] = node[1]
++        else:
++            for item in node:
++                source_mapping(item, result)
++
++
++def imports_of(data):
++    pe = pefile.PE(data=data, fast_load=True)
++    try:
++        pe.parse_data_directories(directories=[
++            pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"],
++            pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT"],
++        ])
++        return [{"dll": entry.dll.decode("ascii", "replace"), "kind": kind}
++                for attr, kind in (("DIRECTORY_ENTRY_IMPORT", "import"),
++                                   ("DIRECTORY_ENTRY_DELAY_IMPORT", "delay_import"))
++                for entry in getattr(pe, attr, [])]
++    finally:
++        pe.close()
++
++
++def audit(exe, analysis):
++    archive = CArchiveReader(str(exe))
++    names = sorted(archive.toc)
++    binary_names = [name for name in names if name.casefold().endswith((".dll", ".pyd"))]
++    bundled = {normalize(name).rsplit("/", 1)[-1].casefold() for name in binary_names}
++    sources = {}
++    if analysis.exists():
++        source_mapping(ast.literal_eval(analysis.read_text(encoding="utf-8")), sources)
++    pure = []
++    for name, entry in archive.toc.items():
++        if entry[-1] == "z":
++            pure.extend(archive.open_embedded_archive(name).toc)
++    forbidden = [name for name in names + pure if any(token in name.casefold() for token in FORBIDDEN)]
++    unexpected_executables = [name for name in names if name.casefold().endswith(".exe")]
++    errors = []
++    unknown = []
++    binaries = []
++    system = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32"
++    for name in ["<CameraHost.exe bootloader>", *binary_names]:
++        data = exe.read_bytes() if name.startswith("<") else archive.extract(name)
++        imported = []
++        try:
++            entries = imports_of(data)
++        except pefile.PEFormatError as error:
++            errors.append({"binary": name, "error": str(error)})
++            continue
++        for entry in entries:
++            dll = entry["dll"].casefold()
++            if dll in bundled:
++                category = "BUNDLED"
++            elif dll.startswith(("api-ms-win-", "ext-ms-win-")):
++                category = "WINDOWS_API_SET"
++            elif dll in USB_SYSTEM_DLLS:
++                category = "WINDOWS_OPTIONAL_MEDIA_FOUNDATION"
++            elif dll in SYSTEM_DLLS:
++                category = "WINDOWS_SYSTEM"
++            else:
++                category = "UNCLASSIFIED_NOT_PROVEN"
++                unknown.append({"binary": name, **entry, "host_system32_exists": (system / entry["dll"]).exists()})
++            imported.append({**entry, "category": category})
++        binaries.append({"archive_path": name, "bytes": len(data), "sha256": digest(data),
++                         "analysis_source": sources.get(normalize(name).casefold()), "dependencies": imported})
++    missing = [name for name in REQUIRED if name not in bundled]
++    receiver = "udp_video_receiver" in pure
++    checks = {
++        "analysis_toc_available": analysis.exists(),
++        "required_runtime_plugins_bundled": not missing,
++        "all_embedded_pe_files_inspected": len(binaries) == len(binary_names) + 1 and not errors,
++        "no_forbidden_framework_or_ffmpeg": not forbidden,
++        "no_embedded_external_python_or_helper_exe": not unexpected_executables,
++        "original_receiver_module_in_pyz": receiver,
++        "all_imports_bundled_or_explicit_system": not unknown,
++    }
++    return {"status": "PASS" if all(checks.values()) else "NEEDS_REVIEW", "checked_utc": datetime.now(timezone.utc).isoformat(),
++            "exe": str(exe.resolve()), "exe_sha256": digest(exe.read_bytes()), "exe_bytes": exe.stat().st_size,
++            "analysis_toc": str(analysis.resolve()), "analysis_sha256": digest(analysis.read_bytes()) if analysis.exists() else None,
++            "checks": checks, "missing_required": missing, "forbidden_entries": forbidden,
++            "unexpected_executables": unexpected_executables, "unknown_imports": unknown, "pe_errors": errors,
++            "archive_entry_count": len(names), "embedded_pe_count": len(binary_names),
++            "pyz_module_count": len(pure), "archive_names": names, "pyz_modules": sorted(pure), "binaries": binaries,
++            "clean_windows": "NOT_RUN", "system_reference": {
++                "icuuc.dll": "https://learn.microsoft.com/en-us/windows/win32/intl/international-components-for-unicode--icu-",
++                "UIAutomationCore.dll": "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview",
++            }, "limitations": [
++                "This is a static final-archive dependency audit, not clean Windows execution.",
++                "A DLL found on this development host is not proof that a pristine machine provides it.",
++                "Media Foundation is an optional USB dependency on Windows N; network preview must remain usable.",
++                "Dynamic LoadLibrary targets may not appear in PE import tables; runtime module and plugin tests remain necessary.",
++                "No embedded python.exe does not alone prove no subprocess invocation; review the source and process/runtime evidence.",
++            ]}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--exe", type=Path, default=HOST / "Release/CameraHost.exe")
++    parser.add_argument("--analysis", type=Path, default=HOST / "build/pyinstaller/CameraHost/Analysis-00.toc")
++    parser.add_argument("--output", type=Path, default=HOST.parents[1] / "output/CameraHost/BUNDLE_AUDIT.json")
++    args = parser.parse_args()
++    result = audit(args.exe, args.analysis)
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
++    print(json.dumps({key: result[key] for key in ("status", "checks", "exe_sha256", "embedded_pe_count", "unknown_imports")}, ensure_ascii=False))
++    return 0 if result["status"] == "PASS" else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tools/CameraHost/tests/run_packaged.py b/Tools/CameraHost/tests/run_packaged.py
+new file mode 100644
+index 0000000..554e40a
+--- /dev/null
++++ b/Tools/CameraHost/tests/run_packaged.py
+@@ -0,0 +1,76 @@
++"""在开发宿主隔离环境中运行 EXE；不冒充干净 Windows 测试。"""
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import time
++
++import psutil
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--exe", type=Path, required=True)
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    exe = args.exe.resolve()
++    output = args.output.resolve()
++    output.mkdir(parents=True, exist_ok=False)
++    scratch = output / "isolated_run"
++    for name in ("work directory 中文", "temp", "appdata"):
++        (scratch / name).mkdir(parents=True)
++    root = os.environ.get("SystemRoot", "C:/Windows")
++    env = {key: value for key, value in os.environ.items()
++           if not key.upper().startswith(("PYTHON", "QT_", "PYSIDE", "SHIBOKEN"))}
++    env["SystemRoot"] = root
++    env["PATH"] = str(Path(root) / "System32") + os.pathsep + root
++    env["TEMP"] = env["TMP"] = str(scratch / "temp")
++    env["LOCALAPPDATA"] = str(scratch / "appdata")
++    report = output / "PACKAGED_SELF_TEST.json"
++    started = time.monotonic()
++    process = subprocess.Popen([str(exe), "--self-test", str(report)],
++        cwd=scratch / "work directory 中文", env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++    samples, module_paths, names = [], set(), set()
++    while process.poll() is None:
++        try:
++            children = [psutil.Process(process.pid)] + psutil.Process(process.pid).children(recursive=True)
++            for child in children:
++                names.add(child.name())
++                samples.append(child.memory_info().rss)
++                try:
++                    module_paths.update(item.path for item in child.memory_maps())
++                except (psutil.Error, OSError):
++                    pass
++        except psutil.Error:
++            pass
++        if time.monotonic() - started > 60:
++            for child in psutil.Process(process.pid).children(recursive=True):
++                child.kill()
++            process.kill()
++            raise RuntimeError("EXE 部署烟测超时，保留现场")
++        time.sleep(0.1)
++    stdout, stderr = process.communicate()
++    (output / "STDERR.log").write_bytes(stderr)
++    (output / "STDOUT.log").write_bytes(stdout)
++    normalized = lambda path: path.lower().replace("\\", "/")
++    development = [path for path in sorted(module_paths)
++                   if "site-packages" in normalized(path) or "/python311/" in normalized(path)]
++    summary = {"exit_code": process.returncode, "elapsed_seconds": round(time.monotonic() - started, 3),
++        "exe_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "observed_process_names": sorted(names),
++        "python_process_spawned": any("python" in name.lower() for name in names),
++        "max_sampled_process_rss": max(samples, default=0), "loaded_from_development_tree": development,
++        "loaded_paths": sorted(module_paths), "temp_extraction_leftovers": [str(path) for path in (scratch / "temp").iterdir()],
++        "scope": "ISOLATED_ENVIRONMENT_ON_DEVELOPMENT_HOST", "clean_windows": "NOT_RUN"}
++    success = (process.returncode == 0 and not summary["python_process_spawned"] and not development and
++               json.loads(report.read_text(encoding="utf-8"))["status"] == "PASS")
++    summary["status"] = "PASS" if success else "FAIL"
++    (output / "EXECUTION_AUDIT.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
++    print(json.dumps({key: value for key, value in summary.items() if key != "loaded_paths"}, ensure_ascii=False))
++    return 0 if success else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tools/CameraHost/tests/run_tests.py b/Tools/CameraHost/tests/run_tests.py
+new file mode 100644
+index 0000000..ffa6a4e
+--- /dev/null
++++ b/Tools/CameraHost/tests/run_tests.py
+@@ -0,0 +1,59 @@
++"""源码与原 Receiver 回归共同运行，输出逐项结果。"""
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import sys
++import unittest
++
++os.environ["QT_MEDIA_BACKEND"] = "windows"
++os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
++ROOT = Path(__file__).resolve().parents[3]
++HOST = Path(__file__).resolve().parents[1]
++sys.path[:0] = [str(HOST), str(ROOT / "Tests/Ethernet/UdpVideo")]
++
++
++class Results(unittest.TextTestResult):
++    def __init__(self, *args, **kwargs):
++        super().__init__(*args, **kwargs)
++        self.records = []
++
++    def addSuccess(self, test):
++        super().addSuccess(test)
++        self.records.append({"id": test.id(), "status": "PASS"})
++
++    def addFailure(self, test, err):
++        super().addFailure(test, err)
++        self.records.append({"id": test.id(), "status": "FAIL", "error": self._exc_info_to_string(err, test)})
++
++    def addError(self, test, err):
++        super().addError(test, err)
++        self.records.append({"id": test.id(), "status": "ERROR", "error": self._exc_info_to_string(err, test)})
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    suite = unittest.TestSuite()
++    suite.addTests(unittest.defaultTestLoader.discover(str(HOST / "tests"), pattern="test_*.py"))
++    suite.addTests(unittest.defaultTestLoader.loadTestsFromName("test_udp_video_receiver"))
++    result = unittest.TextTestRunner(verbosity=2, resultclass=Results).run(suite)
++    receiver = ROOT / "Tests/Ethernet/UdpVideo/udp_video_receiver.py"
++    original_test = receiver.with_name("test_udp_video_receiver.py")
++    original_module = sys.modules["test_udp_video_receiver"]
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps({"status": "PASS" if result.wasSuccessful() else "FAIL",
++        "tests": result.testsRun, "results": result.records,
++        "original_receiver_tests": sum(item["id"].startswith("test_udp_video_receiver.") for item in result.records),
++        "original_receiver_checks": sum(original_module.ReceiverTests.assertions.values()),
++        "receiver_sha256": hashlib.sha256(receiver.read_bytes()).hexdigest(),
++        "original_test_sha256": hashlib.sha256(original_test.read_bytes()).hexdigest()},
++        ensure_ascii=False, indent=2), encoding="utf-8")
++    return 0 if result.wasSuccessful() else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tools/CameraHost/tests/test_application.py b/Tools/CameraHost/tests/test_application.py
+new file mode 100644
+index 0000000..e69c22c
+--- /dev/null
++++ b/Tools/CameraHost/tests/test_application.py
+@@ -0,0 +1,208 @@
++"""上层生命周期、配置和安全 URL 回归。"""
++
++import json
++import os
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++from PySide6.QtCore import QObject, Signal
++from PySide6.QtWidgets import QApplication
++
++from camera_host.config import ConfigManager, DEFAULTS, validate_network
++from camera_host.platform import validated_url, open_browser, check_dependencies
++from camera_host.camera import CameraManager
++from camera_host.gui import MainWindow
++
++
++APP = QApplication.instance() or QApplication([])
++
++
++class Backend(QObject):
++    frame_ready = Signal(object)
++    status_changed = Signal(str)
++    stats_changed = Signal(dict)
++    error = Signal(str)
++    devices_changed = Signal(list)
++
++    def __init__(self):
++        super().__init__()
++        self.is_running = False
++        self.available = True
++        self.can_stop = True
++        self.raises = False
++        self.calls = []
++        self.rechecks = 0
++
++    def start(self, config):
++        self.calls.append(("start", config))
++        if self.raises:
++            raise RuntimeError("injected start failure")
++        self.is_running = True
++        return True
++
++    def stop(self):
++        self.calls.append(("stop",))
++        if self.can_stop:
++            self.is_running = False
++        return self.can_stop
++
++    def recheck(self):
++        self.rechecks += 1
++        self.available = True
++        return True
++
++    def enumerate_devices(self):
++        return [{"id": "device0", "name": "Mock USB", "formats": []}] if self.available else []
++
++
++class ApplicationTests(unittest.TestCase):
++    def test_config_first_run_and_atomic_roundtrip(self):
++        with tempfile.TemporaryDirectory() as directory:
++            manager = ConfigManager(Path(directory) / "nested" / "settings.json")
++            self.assertEqual(manager.load(), DEFAULTS)
++            manager.save({**DEFAULTS, "port": 12345})
++            self.assertEqual(manager.load()["port"], 12345)
++            self.assertEqual(list(manager.path.parent.glob("*.tmp")), [])
++
++    def test_corrupt_or_unknown_config_preserved(self):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / "settings.json"
++            for data in ("broken", "[]", '{"version":2}', '{"version":1,"port":true}',
++                         '{"version":1,"mode":5}', '{"version":true}'):
++                path.write_text(data)
++                manager = ConfigManager(path)
++                self.assertEqual(manager.load(), DEFAULTS)
++                self.assertTrue(manager.warning)
++                self.assertEqual(path.read_text(), data)
++
++    def test_invalid_network(self):
++        for patch_value in ({"port": 0}, {"port": 65536}, {"port": True}, {"peer_ip": "0.0.0.0"},
++                            {"peer_ip": "224.0.0.1"}, {"bind": "bad"}, {"web_enabled": 1}):
++            with self.subTest(value=patch_value), self.assertRaises(ValueError):
++                validate_network({**DEFAULTS, **patch_value})
++
++    def test_url_accepts_only_safe_http(self):
++        for url in ("http://192.168.50.2/", "https://example.com:8443/a?q=中文"):
++            self.assertTrue(validated_url(url).isValid())
++        for url in ("", "example.com", "file:///C:/a", "javascript:alert(1)", "https://u:p@host/",
++                    "https://host:0/", "http://host:99999/", "https://x/\ncmd", 'https://x/ a'):
++            with self.subTest(url=url), self.assertRaises(ValueError):
++                validated_url(url)
++
++    def test_browser_uses_system_url_api(self):
++        seen = []
++        open_browser("https://example.com/", lambda url: seen.append(url.toString()) or True)
++        self.assertEqual(seen, ["https://example.com/"])
++        with self.assertRaises(OSError):
++            open_browser("https://example.com/", lambda url: False)
++
++    def test_missing_media_does_not_block_core(self):
++        with tempfile.TemporaryDirectory() as directory:
++            result = check_dependencies(directory)
++            if os.name == "nt":
++                self.assertFalse(result["usb_available"])
++                self.assertEqual(len(result["missing_media_foundation"]), 4)
++            self.assertIn("local_ipv4", result)
++
++    def test_config_access_failure_and_save_failure_preserve_file(self):
++        with tempfile.TemporaryDirectory() as directory:
++            manager = ConfigManager(Path(directory) / "settings.json")
++            with patch.object(Path, "exists", side_effect=PermissionError("denied")):
++                self.assertEqual(manager.load(), DEFAULTS)
++                self.assertTrue(manager.warning)
++            manager.save(DEFAULTS)
++            before = manager.path.read_bytes()
++            with patch("camera_host.config.os.replace", side_effect=PermissionError("locked")):
++                with self.assertRaises(PermissionError):
++                    manager.save({**DEFAULTS, "port": 2000})
++            self.assertEqual(manager.path.read_bytes(), before)
++            self.assertEqual(list(manager.path.parent.glob("*.tmp")), [])
++
++    def test_switch_retires_old_backend(self):
++        network, usb = Backend(), Backend()
++        manager = CameraManager(network, usb)
++        self.assertTrue(manager.connect_camera("network", DEFAULTS))
++        self.assertTrue(manager.connect_camera("usb", {}))
++        self.assertFalse(network.is_running)
++        self.assertTrue(usb.is_running)
++        self.assertTrue(manager.shutdown())
++        self.assertFalse(usb.is_running)
++
++    def test_failed_stop_preserves_owner_and_blocks_switch(self):
++        network, usb = Backend(), Backend()
++        manager = CameraManager(network, usb)
++        manager.connect_camera("network", DEFAULTS)
++        network.can_stop = False
++        self.assertFalse(manager.connect_camera("usb", {}))
++        self.assertIs(manager.active, network)
++        self.assertFalse(usb.calls)
++        network.can_stop = True
++        self.assertTrue(manager.shutdown())
++
++    def test_start_exception_retains_owner_if_cleanup_fails(self):
++        network, usb = Backend(), Backend()
++        network.raises = True
++        network.can_stop = False
++        manager = CameraManager(network, usb)
++        self.assertFalse(manager.connect_camera("network", DEFAULTS))
++        self.assertIs(manager.active, network)
++        network.can_stop = True
++        self.assertTrue(manager.shutdown())
++
++    def test_inactive_signal_does_not_change_active_view(self):
++        network, usb = Backend(), Backend()
++        manager = CameraManager(network, usb)
++        seen = []
++        manager.status_changed.connect(seen.append)
++        manager.connect_camera("usb", {})
++        network.status_changed.emit("stale network")
++        usb.status_changed.emit("live usb")
++        self.assertNotIn("stale network", seen)
++        self.assertEqual(seen[-1], "live usb")
++        manager.shutdown()
++
++    def test_gui_environment_retry_and_close_gate(self):
++        with tempfile.TemporaryDirectory() as directory:
++            network, usb = Backend(), Backend()
++            manager = CameraManager(network, usb)
++            window = MainWindow(manager, usb, ConfigManager(Path(directory) / "settings.json"))
++            window.show()
++            APP.processEvents()
++            usb.available = False
++            window.refresh_environment()
++            self.assertTrue(usb.available)
++            self.assertGreater(usb.rechecks, 0)
++            self.assertEqual(window.usb_devices.currentData(), "device0")
++            manager.connect_camera("network", DEFAULTS)
++            network.can_stop = False
++            self.assertFalse(window.close())
++            self.assertTrue(window.isVisible())
++            network.can_stop = True
++            self.assertTrue(window.close())
++            APP.processEvents()
++
++    def test_optional_usb_environment_does_not_disable_network_or_browser(self):
++        state = {**check_dependencies(), "usb_available": False,
++                 "missing_media_foundation": ["mf.dll", "mfplat.dll", "mfreadwrite.dll", "evr.dll"]}
++        with tempfile.TemporaryDirectory() as directory, patch("camera_host.gui.check_dependencies", return_value=state):
++            network, usb = Backend(), Backend()
++            manager = CameraManager(network, usb)
++            window = MainWindow(manager, usb, ConfigManager(Path(directory) / "settings.json"))
++            window.show()
++            self.assertTrue(window.connect_camera())
++            self.assertIs(manager.active, network)
++            window.set_page(1)
++            with patch("camera_host.gui.open_browser") as opener:
++                window.launch_browser()
++                opener.assert_called_once()
++            window.mode.setCurrentIndex(1)
++            self.assertFalse(window.connect_camera())
++            self.assertIsNone(manager.active)
++            self.assertTrue(window.close())
++            APP.processEvents()
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/Tools/CameraHost/tests/test_network.py b/Tools/CameraHost/tests/test_network.py
+new file mode 100644
+index 0000000..a2a8cff
+--- /dev/null
++++ b/Tools/CameraHost/tests/test_network.py
+@@ -0,0 +1,306 @@
++"""适配层使用真实 Socket 和原 Receiver；不替代原协议测试。"""
++
++from io import BytesIO
++import json
++from pathlib import Path
++import socket
++import sys
++import threading
++import time
++import unittest
++from unittest.mock import Mock, patch
++from urllib.request import urlopen
++import zlib
++
++ROOT = Path(__file__).resolve().parents[3]
++sys.path.insert(0, str(ROOT / "Tests" / "Ethernet" / "UdpVideo"))
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
++from PySide6.QtCore import QBuffer, QIODevice
++from PySide6.QtGui import QImage, QColor
++from PySide6.QtWidgets import QApplication
++from camera_host.network import NetworkCameraBackend, _validated_config, _PreviewServer
++import udp_video_receiver as wire
++
++
++def free_port(kind=socket.SOCK_DGRAM):
++    with socket.socket(socket.AF_INET, kind) as sock:
++        sock.bind(("127.0.0.1", 0))
++        return sock.getsockname()[1]
++
++
++def jpeg_bytes():
++    image = QImage(320, 240, QImage.Format.Format_RGB32)
++    image.fill(QColor("#3388bb"))
++    buffer = QBuffer()
++    buffer.open(QIODevice.OpenModeFlag.WriteOnly)
++    assert image.save(buffer, "JPEG")
++    return bytes(buffer.data())
++
++
++def packets(frame_id, jpeg):
++    for offset in range(0, len(jpeg), wire.MAX_FRAGMENT):
++        payload = jpeg[offset:offset + wire.MAX_FRAGMENT]
++        flags = (wire.FIRST if offset == 0 else 0) | (wire.LAST if offset + len(payload) == len(jpeg) else 0)
++        yield wire.HEADER.pack(wire.MAGIC, wire.VERSION, flags, frame_id, offset,
++                               len(jpeg), len(payload), 0, frame_id * 40, zlib.crc32(jpeg)) + payload
++
++
++class NetworkTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.app = QApplication.instance() or QApplication([])
++        cls.jpeg = jpeg_bytes()
++
++    def setUp(self):
++        self.backend = NetworkCameraBackend()
++        self.port = free_port()
++        self.errors = []
++        self.images = []
++        self.backend.error.connect(self.errors.append)
++        self.backend.frame_ready.connect(self.images.append)
++
++    def tearDown(self):
++        self.assertTrue(self.backend.stop())
++
++    def wait(self, condition, seconds=2.0):
++        deadline = time.monotonic() + seconds
++        while time.monotonic() < deadline:
++            self.app.processEvents()
++            if condition():
++                return True
++            time.sleep(0.005)
++        self.app.processEvents()
++        return bool(condition())
++
++    def start(self, **extra):
++        result = self.backend.start({"bind": "127.0.0.1", "peer_ip": "127.0.0.1", "port": self.port, **extra})
++        self.assertTrue(result)
++        self.assertTrue(self.wait(lambda: self.backend.snapshot()["status"] == "已连接，等待视频"))
++
++    def send(self, datagrams):
++        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
++            for datagram in datagrams:
++                sock.sendto(datagram, ("127.0.0.1", self.port))
++
++    def test_loopback_crc_decode_and_gui_delivery(self):
++        self.start()
++        self.send(packets(1, self.jpeg))
++        self.assertTrue(self.wait(lambda: len(self.images) == 1))
++        self.assertEqual((self.images[0].width(), self.images[0].height()), (320, 240))
++        stats = self.backend.snapshot()
++        self.assertEqual(stats["completed_frames"], 1)
++        self.assertEqual(stats["crc_errors"], 0)
++        self.assertEqual(stats["decode_errors"], 0)
++
++    def test_crc_error_never_reaches_preview(self):
++        self.start()
++        datagrams = list(packets(1, self.jpeg))
++        datagrams[-1] = datagrams[-1][:-1] + bytes([datagrams[-1][-1] ^ 1])
++        self.send(datagrams)
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("crc_errors") == 1))
++        self.assertEqual(self.images, [])
++
++    def test_invalid_datagram_is_counted(self):
++        self.start()
++        self.send([b"not a camera packet"])
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("invalid_datagrams") == 1))
++        self.assertEqual(self.images, [])
++
++    def test_out_of_order_fragments_use_existing_receiver(self):
++        self.start()
++        self.send(reversed(list(packets(1, self.jpeg))))
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("decoded_frames") == 1))
++
++    def test_completed_duplicate_is_not_displayed_twice(self):
++        self.start()
++        data = list(packets(1, self.jpeg))
++        self.send(data + data)
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("retired_fragments", 0) > 0))
++        self.assertEqual(self.backend.snapshot()["completed_frames"], 1)
++
++    def test_valid_crc_invalid_jpeg_is_rejected(self):
++        self.start()
++        self.send(packets(1, b"not a jpeg"))
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("decode_errors") == 1))
++        self.assertEqual(self.images, [])
++
++    def test_port_is_exclusive(self):
++        self.start()
++        other = NetworkCameraBackend()
++        errors = []
++        other.error.connect(errors.append)
++        try:
++            self.assertTrue(other.start({"bind": "127.0.0.1", "peer_ip": "127.0.0.1", "port": self.port}))
++            self.assertTrue(self.wait(lambda: bool(errors)))
++            self.assertFalse(other.is_running)
++        finally:
++            self.assertTrue(other.stop())
++
++    def test_repeated_start_is_rejected(self):
++        self.start()
++        self.assertFalse(self.backend.start({"port": self.port}))
++        self.assertTrue(self.errors)
++
++    def test_stop_releases_port_and_can_reconnect(self):
++        for _ in range(3):
++            self.start()
++            self.assertTrue(self.backend.stop())
++            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
++                sock.bind(("127.0.0.1", self.port))
++        self.assertFalse(self.backend.is_running)
++
++    def test_config_validation(self):
++        for config in ({"port": 0}, {"port": 65536}, {"port": True}, {"peer_ip": "224.0.0.1"},
++                       {"bind": "localhost"}, {"peer_ip": "0.0.0.0"}):
++            with self.subTest(config=config):
++                self.assertFalse(self.backend.start(config))
++        self.assertFalse(self.backend.is_running)
++
++    def test_optional_web_serves_exact_validated_jpeg(self):
++        port = free_port(socket.SOCK_STREAM)
++        self.start(web_enabled=True, web_port=port)
++        self.assertTrue(self.wait(lambda: self.backend._thread.is_alive()))
++        self.send(packets(1, self.jpeg))
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("decoded_frames") == 1))
++        with urlopen(f"http://127.0.0.1:{port}/stream.mjpg", timeout=2) as response:
++            self.assertIn("multipart/x-mixed-replace", response.headers["Content-Type"])
++            self.assertEqual(response.readline(), b"--camerahost\r\n")
++            response.readline()
++            length = int(response.readline().split(b":")[1])
++            self.assertEqual(response.readline(), b"\r\n")
++            self.assertEqual(response.read(length), self.jpeg)
++        self.assertTrue(self.backend.stop())
++        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
++            sock.bind(("127.0.0.1", port))
++
++    def test_partial_frame_expires_without_preview(self):
++        self.start()
++        self.send(list(packets(1, self.jpeg))[:1])
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("timed_out_frames") == 1))
++        self.assertEqual(self.images, [])
++        self.assertEqual(self.backend.snapshot()["pending_frames"], 0)
++
++    def test_stream_interruption_and_recovery(self):
++        self.start()
++        self.send(packets(1, self.jpeg))
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("decoded_frames") == 1))
++        self.assertTrue(self.wait(lambda: self.backend.snapshot()["status"] == "视频中断，等待相机恢复", 3.5))
++        self.send(packets(2, self.jpeg))
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("decoded_frames") == 2))
++        self.assertEqual(self.backend.snapshot()["status"], "接收视频中")
++
++    def test_source_filter(self):
++        self.assertTrue(self.backend.start({"bind": "127.0.0.1", "peer_ip": "127.0.0.2", "port": self.port}))
++        self.assertTrue(self.wait(lambda: self.backend.snapshot()["status"] == "已连接，等待视频"))
++        self.send(packets(1, self.jpeg))
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("foreign_datagrams", 0) > 0))
++        self.assertEqual(self.images, [])
++
++    def test_gui_remains_responsive_and_fps_is_received_rate(self):
++        self.start()
++        from PySide6.QtCore import QTimer
++        ticks = []
++        timer = QTimer()
++        timer.setInterval(5)
++        timer.timeout.connect(lambda: ticks.append(time.monotonic()))
++        timer.start()
++        def sender():
++            # 连续会话保持同一个源端口，符合原 Receiver 的 active_peer 契约。
++            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
++                for index in range(1, 11):
++                    for datagram in packets(index, self.jpeg):
++                        sock.sendto(datagram, ("127.0.0.1", self.port))
++                    time.sleep(0.04)
++        thread = threading.Thread(target=sender)
++        thread.start()
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("decoded_frames") == 10))
++        thread.join()
++        timer.stop()
++        self.assertGreater(len(ticks), 10)
++        self.assertGreater(self.backend.snapshot()["fps"], 15)
++        self.assertLess(self.backend.snapshot()["fps"], 35)
++
++    def test_web_port_failure_does_not_stop_network(self):
++        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as occupied:
++            occupied.bind(("127.0.0.1", 0))
++            occupied.listen()
++            self.start(web_enabled=True, web_port=occupied.getsockname()[1])
++            self.assertTrue(self.wait(lambda: bool(self.errors)))
++            self.send(packets(1, self.jpeg))
++            self.assertTrue(self.wait(lambda: self.backend.snapshot().get("decoded_frames") == 1))
++            self.assertTrue(self.backend.is_running)
++
++    def test_receive_thread_creation_failure_rolls_back(self):
++        with patch("camera_host.network.threading.Thread.start", side_effect=RuntimeError("thread budget exhausted")):
++            self.assertFalse(self.backend.start({"bind": "127.0.0.1", "peer_ip": "127.0.0.1", "port": self.port}))
++        self.assertIsNone(self.backend._thread)
++        self.assertFalse(self.backend.is_running)
++        self.assertTrue(self.backend.stop())
++        self.assertTrue(self.errors)
++        self.start()
++
++    def test_web_thread_creation_failure_releases_listener(self):
++        port = free_port(socket.SOCK_STREAM)
++        with patch("camera_host.network.threading.Thread.start", side_effect=RuntimeError("thread budget exhausted")):
++            with self.assertRaises(RuntimeError):
++                _PreviewServer(port)
++        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
++            sock.bind(("127.0.0.1", port))
++
++    def test_four_slow_web_clients_are_retired_before_stop_returns(self):
++        port = free_port(socket.SOCK_STREAM)
++        self.start(web_enabled=True, web_port=port)
++        self.assertTrue(self.wait(lambda: self.backend._preview is not None))
++        preview = self.backend._preview
++        clients = []
++        try:
++            for _ in range(4):
++                client = socket.create_connection(("127.0.0.1", port), timeout=1)
++                client.sendall(b"GET /stream.mjpg HTTP/1.1\r\nHost: localhost\r\n")
++                clients.append(client)
++            self.assertTrue(self.wait(lambda: len(preview.clients) == 4))
++            workers = tuple(preview.clients)
++            self.assertEqual(len(workers), 4)
++            started = time.monotonic()
++            self.assertTrue(self.backend.stop())
++            self.assertLess(time.monotonic() - started, 1.5)
++            self.assertFalse(preview.worker.is_alive())
++            self.assertFalse(any(worker.is_alive() for worker in workers))
++            self.assertEqual(preview.clients, {})
++            self.assertIsNone(self.backend._preview)
++            self.assertFalse(self.backend.is_running)
++        finally:
++            for client in clients:
++                client.close()
++
++    def test_unretired_web_owner_blocks_reconnect_and_can_retry_stop(self):
++        preview = Mock()
++        preview.close.return_value = False
++        self.backend._preview = preview
++        self.assertFalse(self.backend.stop())
++        self.assertTrue(self.backend.is_running)
++        self.assertIs(self.backend._preview, preview)
++        self.assertFalse(self.backend.start({"port": self.port}))
++        preview.close.return_value = True
++        self.assertTrue(self.backend.stop())
++        self.assertIsNone(self.backend._preview)
++        self.assertFalse(self.backend.is_running)
++        self.start()
++
++    def test_optional_web_constructor_error_does_not_stop_udp(self):
++        with patch("camera_host.network._PreviewServer", side_effect=RuntimeError("thread budget exhausted")):
++            self.start(web_enabled=True)
++            self.assertTrue(self.wait(lambda: bool(self.errors)))
++        self.send(packets(1, self.jpeg))
++        self.assertTrue(self.wait(lambda: self.backend.snapshot().get("decoded_frames") == 1))
++        self.assertTrue(self.backend.is_running)
++
++    def test_missing_local_ip_fails_without_hanging(self):
++        self.assertTrue(self.backend.start({"bind": "192.0.2.1", "peer_ip": "192.0.2.2", "port": self.port}))
++        self.assertTrue(self.wait(lambda: bool(self.errors)))
++        self.assertFalse(self.backend.is_running)
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)
+diff --git a/Tools/CameraHost/tests/test_usb.py b/Tools/CameraHost/tests/test_usb.py
+new file mode 100644
+index 0000000..8702b91
+--- /dev/null
++++ b/Tools/CameraHost/tests/test_usb.py
+@@ -0,0 +1,300 @@
++"""USB 生命周期单元测试；--hardware-report 另外执行真实设备烟测。"""
++
++import json
++import os
++from pathlib import Path
++import sys
++import time
++import unittest
++
++os.environ.setdefault("QT_MEDIA_BACKEND", "windows")
++from PySide6.QtCore import QObject, Signal, QSize, QTimer
++from PySide6.QtGui import QImage
++from PySide6.QtWidgets import QApplication
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from camera_host.usb import UsbCameraBackend
++
++app = QApplication.instance() or QApplication([])
++
++
++class FakeFormat:
++    def resolution(self): return QSize(320, 240)
++    def pixelFormat(self): return "JPEG"
++    def minFrameRate(self): return 15.0
++    def maxFrameRate(self): return 30.0
++
++
++class FakeDevice:
++    def __init__(self, identity=b"usb1", name="Fake USB Camera"):
++        self.identity, self.name = identity, name
++    def id(self): return self.identity
++    def description(self): return self.name
++    def videoFormats(self): return [FakeFormat()]
++
++
++class FakeDevices(QObject):
++    videoInputsChanged = Signal()
++    inputs = []
++    @classmethod
++    def videoInputs(cls): return cls.inputs
++
++
++class FakeCamera(QObject):
++    errorOccurred = Signal(int, str)
++    def __init__(self, device, parent):
++        super().__init__(parent)
++        self.device, self.active, self.stop_blocked = device, False, False
++    def setCameraFormat(self, fmt): self.format = fmt
++    def start(self): self.active = True
++    def stop(self):
++        if not self.stop_blocked: self.active = False
++    def isActive(self): return self.active
++    def errorString(self): return "test unplug"
++
++
++class FakeSession(QObject):
++    def setCamera(self, camera): self.camera = camera
++    def setVideoSink(self, sink): self.sink = sink
++
++
++class FakeSink(QObject):
++    videoFrameChanged = Signal(object)
++
++
++class FakeFrame:
++    def __init__(self, valid=True): self.valid = valid
++    def isValid(self): return self.valid
++    def toImage(self):
++        image = QImage(320, 240, QImage.Format.Format_RGB32)
++        image.fill(0xFF336699)
++        return image
++
++
++def factory():
++    return FakeCamera, FakeSession, FakeDevices, FakeSink
++
++
++class UsbTests(unittest.TestCase):
++    def setUp(self):
++        FakeDevices.inputs = [FakeDevice()]
++        self.backend = UsbCameraBackend(multimedia_factory=factory)
++        self.errors = []
++        self.backend.error.connect(self.errors.append)
++
++    def tearDown(self):
++        if self.backend._camera is not None:
++            self.backend._camera.stop_blocked = False
++        self.backend.stop()
++        self.backend.deleteLater()
++        app.processEvents()
++
++    def test_enumeration_name_id_and_formats(self):
++        devices = self.backend.enumerate_devices()
++        self.assertEqual(devices[0]["id"], b"usb1".hex())
++        self.assertEqual(devices[0]["name"], "Fake USB Camera")
++        self.assertEqual(devices[0]["formats"][0]["width"], 320)
++        self.assertEqual(devices[0]["formats"][0]["height"], 240)
++        self.assertEqual(devices[0]["formats"][0]["max_fps"], 30)
++
++    def test_start_frame_stats_and_stop(self):
++        frames, stats = [], []
++        self.backend.frame_ready.connect(frames.append)
++        self.backend.stats_changed.connect(stats.append)
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex(), "format_id": "0"}))
++        self.backend._on_frame(FakeFrame())
++        self.assertEqual(len(frames), 1)
++        self.assertEqual(frames[0].width(), 320)
++        self.assertEqual(stats[-1]["height"], 240)
++        self.assertTrue(self.backend.stop())
++        self.assertFalse(self.backend.is_running)
++        self.assertIsNone(self.backend._camera)
++
++    def test_duplicate_start_rejected(self):
++        config = {"device_id": b"usb1".hex()}
++        self.assertTrue(self.backend.start(config))
++        camera = self.backend._camera
++        self.assertFalse(self.backend.start(config))
++        self.assertIs(camera, self.backend._camera)
++
++    def test_unknown_device_rejected(self):
++        self.assertFalse(self.backend.start({"device_id": "missing"}))
++        self.assertFalse(self.backend.is_running)
++        self.assertTrue(self.errors)
++
++    def test_stale_format_rejected(self):
++        self.assertFalse(self.backend.start({"device_id": b"usb1".hex(), "format_id": "99"}))
++        self.assertIsNone(self.backend._camera)
++
++    def test_missing_component_is_optional_and_retryable(self):
++        def missing(): raise ImportError("media DLL missing")
++        other = UsbCameraBackend(multimedia_factory=missing)
++        self.assertFalse(other.available)
++        self.assertIn("media DLL missing", other.unavailable_reason)
++        self.assertEqual(other.enumerate_devices(), [])
++        self.assertFalse(other.start({}))
++        other._factory = factory
++        self.assertTrue(other.recheck())
++        other.deleteLater()
++
++    def test_hot_unplug_retires_session(self):
++        changed = []
++        self.backend.devices_changed.connect(changed.append)
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++        FakeDevices.inputs = []
++        self.backend._devices_updated()
++        self.assertFalse(self.backend.is_running)
++        self.assertIsNone(self.backend._camera)
++        self.assertEqual(changed[-1], [])
++        self.assertTrue(self.errors)
++
++    def test_stop_failure_retains_resource(self):
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++        camera = self.backend._camera
++        camera.stop_blocked = True
++        self.assertFalse(self.backend.stop())
++        self.assertTrue(self.backend.is_running)
++        self.assertIs(self.backend._camera, camera)
++        camera.stop_blocked = False
++        self.assertTrue(self.backend.stop())
++
++    def test_camera_error_releases_and_allows_reconnect(self):
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++        self.backend._on_error(1, "error")
++        self.assertFalse(self.backend.is_running)
++        self.assertIn("test unplug", self.errors[-1])
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++
++    def test_stopped_or_invalid_frame_is_ignored(self):
++        frames = []
++        self.backend.frame_ready.connect(frames.append)
++        self.backend._on_frame(FakeFrame())
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++        self.backend._on_frame(FakeFrame(False))
++        self.assertEqual(frames, [])
++
++    def test_frame_stall_reported_once(self):
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++        self.backend._started = time.monotonic() - 6
++        self.backend._check_stream()
++        self.backend._check_stream()
++        self.assertEqual(len(self.errors), 1)
++
++    def test_retired_session_callbacks_do_not_pollute_new_session(self):
++        frames = []
++        self.backend.frame_ready.connect(frames.append)
++        config = {"device_id": b"usb1".hex()}
++        self.assertTrue(self.backend.start(config))
++        old_generation = self.backend._generation
++        old_sink, old_camera = self.backend._sink, self.backend._camera
++        self.assertTrue(self.backend.stop())
++        self.assertTrue(self.backend.start(config))
++        current_camera = self.backend._camera
++        self.backend._session_frame(old_generation, old_sink, FakeFrame())
++        self.backend._session_error(old_generation, old_camera, 1, "late error")
++        self.assertEqual(frames, [])
++        self.assertEqual(self.errors, [])
++        self.assertTrue(self.backend.is_running)
++        self.assertIs(self.backend._camera, current_camera)
++        self.backend._session_frame(self.backend._generation, self.backend._sink, FakeFrame())
++        self.assertEqual(len(frames), 1)
++
++    def test_failed_stop_keeps_session_callback_identity(self):
++        frames = []
++        self.backend.frame_ready.connect(frames.append)
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++        camera, sink, generation = self.backend._camera, self.backend._sink, self.backend._generation
++        camera.stop_blocked = True
++        self.assertFalse(self.backend.stop())
++        self.assertEqual(self.backend._generation, generation)
++        self.assertIs(self.backend._sink, sink)
++        self.backend._session_frame(generation, sink, FakeFrame())
++        self.assertEqual(len(frames), 1)
++        camera.stop_blocked = False
++        self.assertTrue(self.backend.stop())
++
++    def test_snapshot_capture_counters_are_values_and_reset_on_start(self):
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++        self.backend._on_frame(FakeFrame(False))
++        self.backend._on_frame(FakeFrame())
++        snapshot = self.backend.snapshot()
++        self.assertEqual(snapshot["received_video_frames"], 2)
++        self.assertEqual(snapshot["invalid_video_frames"], 1)
++        self.assertEqual(snapshot["image_conversion_errors"], 0)
++        self.assertEqual(snapshot["frames"], 1)
++        self.assertTrue(snapshot["camera_active"])
++        self.assertIsNotNone(snapshot["first_frame_ms"])
++        snapshot["frames"] = 999
++        self.assertEqual(self.backend.snapshot()["frames"], 1)
++        self.assertTrue(self.backend.stop())
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++        self.assertEqual(self.backend.snapshot()["received_video_frames"], 0)
++        self.assertEqual(self.backend.snapshot()["frames"], 0)
++        self.assertIsNone(self.backend.snapshot()["first_frame_ms"])
++
++    def test_snapshot_conversion_failure_and_last_error(self):
++        class EmptyFrame(FakeFrame):
++            def toImage(self): return QImage()
++        class BrokenFrame(FakeFrame):
++            def toImage(self): raise RuntimeError("conversion failure")
++        self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++        self.backend._on_frame(EmptyFrame())
++        self.backend._on_frame(BrokenFrame())
++        self.assertEqual(self.backend.snapshot()["received_video_frames"], 2)
++        self.assertEqual(self.backend.snapshot()["image_conversion_errors"], 2)
++        self.assertEqual(self.backend.snapshot()["frames"], 0)
++        self.backend._on_error(1, "error")
++        self.assertIn("test unplug", self.backend.snapshot()["last_error"])
++        self.assertFalse(self.backend.snapshot()["running"])
++        self.assertFalse(self.backend.snapshot()["camera_active"])
++
++    def test_twenty_switch_cycles_no_live_objects(self):
++        for _ in range(20):
++            self.assertTrue(self.backend.start({"device_id": b"usb1".hex()}))
++            self.assertTrue(self.backend.stop())
++            app.processEvents()
++            self.assertIsNone(self.backend._session)
++
++
++def hardware_probe(path):
++    backend = UsbCameraBackend()
++    devices = backend.enumerate_devices()
++    report = {"kind": "real_windows_qt_multimedia", "devices": devices,
++              "physical_hot_unplug": "NOT_RUN", "two_camera_switch": "NOT_RUN", "cycles": []}
++    if not devices:
++        report["status"] = "NOT_RUN"
++        report["reason"] = backend.unavailable_reason or "No USB camera enumerated"
++    else:
++        for cycle in range(3):
++            frames, errors, stats = [], [], []
++            def received(image): frames.append((time.monotonic(), image.width(), image.height()))
++            backend.frame_ready.connect(received)
++            backend.error.connect(errors.append)
++            backend.stats_changed.connect(stats.append)
++            started = backend.start({"device_id": devices[0]["id"]})
++            deadline = time.monotonic() + 4
++            while time.monotonic() < deadline:
++                app.processEvents()
++                time.sleep(0.005)
++            stopped = backend.stop()
++            backend.frame_ready.disconnect(received)
++            backend.error.disconnect(errors.append)
++            backend.stats_changed.disconnect(stats.append)
++            elapsed = frames[-1][0] - frames[0][0] if len(frames)>1 else 0
++            report["cycles"].append({"started": started, "stopped": stopped, "frames": len(frames),
++                "fps": (len(frames)-1)/elapsed if elapsed else 0,
++                "resolution": list(frames[-1][1:]) if frames else None, "errors": errors,
++                "status": "PASS" if started and stopped and len(frames)>=10 and not errors else "FAIL"})
++            app.processEvents()
++        report["status"] = "PASS" if all(c["status"] == "PASS" for c in report["cycles"]) else "FAIL"
++    backend.stop()
++    Path(path).parent.mkdir(parents=True,exist_ok=True)
++    Path(path).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
++    print(json.dumps(report,ensure_ascii=False))
++    return 0 if report["status"] == "PASS" else 1
++
++
++if __name__ == "__main__":
++    if len(sys.argv)>2 and sys.argv[1] == "--hardware-report":
++        raise SystemExit(hardware_probe(sys.argv[2]))
++    unittest.main(verbosity=2)

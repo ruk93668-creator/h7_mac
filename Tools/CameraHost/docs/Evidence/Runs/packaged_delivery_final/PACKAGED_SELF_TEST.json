@@ -1,0 +1,290 @@
+{
+  "status": "PASS",
+  "frozen": true,
+  "executable": "D:\\32\\STM32H7\\h7_mac_wk\\output\\CameraHost_20261208\\worktree\\Tools\\CameraHost\\Release\\CameraHost.exe",
+  "checks": {
+    "gui_start": true,
+    "page_navigation": true,
+    "browser_safe_dispatch_mock": true,
+    "network_gui_connect": true,
+    "network_socket_ready": true,
+    "loopback_100_crc_frames": true,
+    "jpeg_display": true,
+    "gui_responsive": true,
+    "network_disconnect": true,
+    "network_thread_retired": true,
+    "switch_network_to_usb": true,
+    "usb_real_preview": true,
+    "usb_disconnect": true,
+    "switch_usb_to_network": true,
+    "switch_final_stop": true,
+    "no_receiver_subprocess": true,
+    "window_close": true
+  },
+  "environment": {
+    "windows": true,
+    "python_bundled": true,
+    "missing_media_foundation": [],
+    "qt_multimedia": true,
+    "windows_media_plugin": true,
+    "usb_available": true,
+    "usb_error": "",
+    "media_help": "https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n",
+    "camera_help": "https://support.microsoft.com/en-us/windows/privacy/windows-camera-microphone-and-privacy",
+    "vc_help": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+    "local_ipv4": [
+      {
+        "name": "FlClash",
+        "ip": "198.18.0.1"
+      },
+      {
+        "name": "WLAN",
+        "ip": "10.122.224.117"
+      },
+      {
+        "name": "VMware Network Adapter VMnet1",
+        "ip": "192.168.12.1"
+      },
+      {
+        "name": "VMware Network Adapter VMnet8",
+        "ip": "192.168.136.1"
+      },
+      {
+        "name": "以太网 3",
+        "ip": "192.168.50.10"
+      },
+      {
+        "name": "Loopback Pseudo-Interface 1",
+        "ip": "127.0.0.1"
+      }
+    ]
+  },
+  "clean_windows": "NOT_RUN",
+  "real_network_camera": "NOT_RUN",
+  "usb_devices": [
+    {
+      "id": "5c5c3f5c757362237669645f31323039267069645f30303031266d695f3030233926316161303235336326302630303030237b65353332333737372d663937362d346635622d396235352d6239343639396334366534347d5c676c6f62616c",
+      "name": "Roxy Camera",
+      "formats": [
+        {
+          "id": "0",
+          "width": 320,
+          "height": 240,
+          "min_fps": 25.0,
+          "max_fps": 25.0,
+          "label": "320 × 240 · 25 FPS · Format_NV12"
+        },
+        {
+          "id": "1",
+          "width": 320,
+          "height": 240,
+          "min_fps": 25.0,
+          "max_fps": 25.0,
+          "label": "320 × 240 · 25 FPS · Format_Jpeg"
+        }
+      ]
+    },
+    {
+      "id": "5c5c3f5c757362237669645f30346632267069645f62376238266d695f3030233626313362323463386226312630303030237b65353332333737372d663937362d346635622d396235352d6239343639396334366534347d5c676c6f62616c",
+      "name": "Integrated Camera",
+      "formats": [
+        {
+          "id": "0",
+          "width": 1280,
+          "height": 720,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "1280 × 720 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "1",
+          "width": 960,
+          "height": 540,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "960 × 540 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "2",
+          "width": 848,
+          "height": 480,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "848 × 480 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "3",
+          "width": 640,
+          "height": 480,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 480 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "4",
+          "width": 640,
+          "height": 360,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 360 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "5",
+          "width": 352,
+          "height": 288,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "352 × 288 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "6",
+          "width": 320,
+          "height": 240,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 240 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "7",
+          "width": 320,
+          "height": 180,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 180 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "8",
+          "width": 1280,
+          "height": 720,
+          "min_fps": 10.0,
+          "max_fps": 10.0,
+          "label": "1280 × 720 · 10 FPS · Format_YUYV"
+        },
+        {
+          "id": "9",
+          "width": 960,
+          "height": 540,
+          "min_fps": 15.0,
+          "max_fps": 15.0,
+          "label": "960 × 540 · 15 FPS · Format_YUYV"
+        },
+        {
+          "id": "10",
+          "width": 848,
+          "height": 480,
+          "min_fps": 20.0,
+          "max_fps": 20.0,
+          "label": "848 × 480 · 20 FPS · Format_YUYV"
+        },
+        {
+          "id": "11",
+          "width": 640,
+          "height": 480,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 480 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "12",
+          "width": 640,
+          "height": 360,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 360 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "13",
+          "width": 352,
+          "height": 288,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "352 × 288 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "14",
+          "width": 320,
+          "height": 240,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 240 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "15",
+          "width": 320,
+          "height": 180,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 180 · 30 FPS · Format_YUYV"
+        }
+      ]
+    }
+  ],
+  "usb_enumeration": "PASS",
+  "synthetic_jpeg_sha256": "ce97ff950fa22076441e0e56f90bc2290b500e6ef10a40778acd88dde5563b4e",
+  "synthetic_jpeg_crc32": "a0fe7324",
+  "network": {
+    "datagrams_received": 200,
+    "invalid_datagrams": 0,
+    "foreign_datagrams": 0,
+    "duplicate_fragments": 0,
+    "retired_fragments": 0,
+    "conflicting_frames": 0,
+    "crc_errors": 0,
+    "timed_out_frames": 0,
+    "evicted_frames": 0,
+    "completed_frames": 100,
+    "completed_bytes": 182800,
+    "fps": 21.33,
+    "width": 320,
+    "height": 240,
+    "decoded_frames": 100,
+    "decode_errors": 0,
+    "pending_frames": 0,
+    "status": "接收视频中",
+    "running": true
+  },
+  "gui_timer_ticks": 807,
+  "network_stop_ms": 0.0,
+  "usb_preview": {
+    "status": "PASS",
+    "frames": 31,
+    "resolution": [
+      320,
+      240
+    ],
+    "first_frame_ms": 625.0,
+    "backend": {
+      "running": true,
+      "frames": 31,
+      "received_video_frames": 31,
+      "invalid_video_frames": 0,
+      "image_conversion_errors": 0,
+      "camera_active": true,
+      "last_error": "",
+      "first_frame_ms": 625.0
+    },
+    "events": [
+      {
+        "status": "正在打开 USB 摄像头…",
+        "at": 492754.015
+      },
+      {
+        "status": "USB 摄像头预览中",
+        "at": 492754.64
+      },
+      {
+        "status": "已断开",
+        "at": 492755.687
+      },
+      {
+        "status": "已断开",
+        "at": 492755.796
+      },
+      {
+        "status": "已断开",
+        "at": 492755.89
+      }
+    ]
+  },
+  "remaining_camera_threads": []
+}

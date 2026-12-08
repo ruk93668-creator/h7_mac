@@ -1,0 +1,28 @@
+{
+  "started_from_latest_main": "3b7e49534ece69d8b359f70a479cf1cbf8cbff0f",
+  "main_at_delivery": "3c314bed3940343b92400a89a75431044f9022e6",
+  "externally_changed_paths": [
+    "CM4/Application/UI/oled_ui.c",
+    "CM4/Application/UI/oled_ui.h",
+    "CM4/Application/UI/oled_ui_menu.c",
+    "CM4/Application/UI/oled_ui_page.c",
+    "CM4/Application/UI/oled_ui_page.h",
+    "CM4/Application/UI/oled_ui_tools.c",
+    "CM4/Application/UI/product_camera.c",
+    "CM4/Application/UI/product_camera.h",
+    "CM4/Application/UI/product_menu.c",
+    "CM4/Application/UI/product_storage.c",
+    "CM4/Application/app_oled.c",
+    "CM7/ApplicationV3/Services/Storage/storage_service.c",
+    "CM7/ApplicationV3/Services/Storage/storage_service.h",
+    "CM7/ApplicationV3/Tasks/product_control.c",
+    "CM7/ApplicationV3/Tasks/service_tasks.c",
+    "CM7/ApplicationV3/Tasks/supervisor.h",
+    "CM7/Platform/Storage/storage_fs.c",
+    "CM7/Platform/Storage/storage_fs.h",
+    "Common/IPC/Inc/ipc_product.h",
+    "Common/IPC/Src/ipc_product.c"
+  ],
+  "camera_host_or_receiver_overlap": false,
+  "main_written_by_task": false
+}

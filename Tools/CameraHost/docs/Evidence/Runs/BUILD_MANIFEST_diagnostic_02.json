@@ -1,0 +1,31 @@
+{
+  "built_utc": "2026-12-08T12:09:50.012742+00:00",
+  "python": "3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "dependencies": {
+    "PySide6": "6.11.2",
+    "pyinstaller": "6.22.3",
+    "pyinstaller-hooks-contrib": "2026.7"
+  },
+  "exe_bytes": 45705186,
+  "exe_sha256": "fe47243cfb93b9035cfa7509476839594a95602465303a6522c1fe92db6d5f2f",
+  "sources": {
+    "build.py": "f4cbb681c702c8a39439c599cea0c3f4bfc25f43d489ce83fd6d51406ea10a38",
+    "camera_host\\__init__.py": "4aaf58704d466c999271fd9df7d584994c1e50f1870d4c9efb873173096af0c6",
+    "camera_host\\camera.py": "901dee2cfbcc963bc156ff541952d14ecf12d736eb79799bd022d3fdb2e84bf7",
+    "camera_host\\config.py": "34a7e75237cc3af127e9f1eca972fc3f0ad33d6070f610aecfc82587a9929039",
+    "camera_host\\gui.py": "71e2b4761e253a48960656c599a8f4cbe8eed579e6d086e03b1904f5b753a59c",
+    "camera_host\\network.py": "6f598c9fbbf5f11b11aa0d2dca7167097ad37e9af9b0b7c9cc8db773ddfd97c4",
+    "camera_host\\platform.py": "f94e0f7381d6fa578bbd1e4f3f60908fe246f0f1173f24becff1e52816244907",
+    "camera_host\\selftest.py": "b26e9c380217c5c388166984bbe53d7aaa871a548a5bd929b9fa6afe1debacad",
+    "camera_host\\usb.py": "f74f0c4b0fe67be0568094857639c747788cc9db4121cfd4a448808992530bf2",
+    "main.py": "be84de3df76b0f1702bd1c8fb021ab59be0d75eb888148c27b00d60d77e83b28",
+    "tests\\audit_bundle.py": "da5b873343d998cf35d31557f6505a0c3b592a2c134062ecc683ce0ae938240c",
+    "tests\\run_packaged.py": "637f1e1cc4fcdac46fde1f2cab3d68c64d809875b5d7c28001963c6f74468e45",
+    "tests\\run_tests.py": "e1652e1164e372fd78fe8f45f4b1557c4e6a2de85018b36a0c7dfb17f4c61df2",
+    "tests\\test_application.py": "16a237ab9885416bdea275d422efb2ebe849608254179f6185f26bf0a4798828",
+    "tests\\test_network.py": "8a31437245c4b3e690f8c4119012efd6b4a11358fd0acb1210d33a89cb6b350c",
+    "tests\\test_usb.py": "a5ac640521972c5db6c8a9bbb83ad45c416116d3face82f771d3b7fae9893bb7"
+  },
+  "receiver_sha256": "bb37eece4dbbee1c6893309c8faaffabd1a20cd1c6e30328a73c1658d7b6ac49"
+}

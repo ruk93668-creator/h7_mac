@@ -1,0 +1,244 @@
+{
+  "status": "PASS",
+  "tests": 59,
+  "results": [
+    {
+      "id": "test_application.ApplicationTests.test_browser_uses_system_url_api",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_config_first_run_and_atomic_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_corrupt_or_unknown_config_preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_failed_stop_preserves_owner_and_blocks_switch",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_gui_environment_retry_and_close_gate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_inactive_signal_does_not_change_active_view",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_invalid_network",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_missing_media_does_not_block_core",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_start_exception_retains_owner_if_cleanup_fails",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_switch_retires_old_backend",
+      "status": "PASS"
+    },
+    {
+      "id": "test_application.ApplicationTests.test_url_accepts_only_safe_http",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_completed_duplicate_is_not_displayed_twice",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_config_validation",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_crc_error_never_reaches_preview",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_gui_remains_responsive_and_fps_is_received_rate",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_invalid_datagram_is_counted",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_loopback_crc_decode_and_gui_delivery",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_missing_local_ip_fails_without_hanging",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_optional_web_serves_exact_validated_jpeg",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_out_of_order_fragments_use_existing_receiver",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_partial_frame_expires_without_preview",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_port_is_exclusive",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_repeated_start_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_source_filter",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_stop_releases_port_and_can_reconnect",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_stream_interruption_and_recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_valid_crc_invalid_jpeg_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_network.NetworkTests.test_web_port_failure_does_not_stop_network",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_camera_error_releases_and_allows_reconnect",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_duplicate_start_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_enumeration_name_id_and_formats",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_failed_stop_keeps_session_callback_identity",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_frame_stall_reported_once",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_hot_unplug_retires_session",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_missing_component_is_optional_and_retryable",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_retired_session_callbacks_do_not_pollute_new_session",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_stale_format_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_start_frame_stats_and_stop",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_stop_failure_retains_resource",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_stopped_or_invalid_frame_is_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_twenty_switch_cycles_no_live_objects",
+      "status": "PASS"
+    },
+    {
+      "id": "test_usb.UsbTests.test_unknown_device_rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_cli_saves_exact_bytes_when_fake_socket_yields_one_frame",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_conflicting_duplicate_discards_entire_frame",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_crc_mismatch_never_yields_jpeg",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_exact_header_byte_order_and_crc_vector",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_frame_id_wrap_with_interleaved_fragments",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_identical_fragment_and_completed_replay",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_invalid_envelope_offsets_lengths_and_flags",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_metadata_including_frame_length_conflict",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_missing_fragment_times_out_even_with_duplicates",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_one_source_only_and_relock_after_idle",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_replays_stay_rejected_while_one_source_remains_active",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_reverse_maximum_frame_reassembles_all_46_fragments",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_single_fragment",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_single_fragment_at_boundary",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_third_frame_evicts_oldest_unfinished_slot",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_two_fragments_one_byte_tail",
+      "status": "PASS"
+    },
+    {
+      "id": "test_udp_video_receiver.ReceiverTests.test_two_incomplete_frames_can_finish_in_either_order",
+      "status": "PASS"
+    }
+  ],
+  "receiver_sha256": "bb37eece4dbbee1c6893309c8faaffabd1a20cd1c6e30328a73c1658d7b6ac49",
+  "original_test_sha256": "282e762235f058ca9692b0466fbb806d1319dbd125a6b93029f3f0d86ba6ecc4"
+}

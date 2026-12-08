@@ -1,0 +1,37 @@
+test_completed_duplicate_is_not_displayed_twice (test_network.NetworkTests.test_completed_duplicate_is_not_displayed_twice) ... ok
+test_config_validation (test_network.NetworkTests.test_config_validation) ... ok
+test_crc_error_never_reaches_preview (test_network.NetworkTests.test_crc_error_never_reaches_preview) ... ok
+test_four_slow_web_clients_are_retired_before_stop_returns (test_network.NetworkTests.test_four_slow_web_clients_are_retired_before_stop_returns) ... ok
+test_gui_remains_responsive_and_fps_is_received_rate (test_network.NetworkTests.test_gui_remains_responsive_and_fps_is_received_rate) ... ok
+test_invalid_datagram_is_counted (test_network.NetworkTests.test_invalid_datagram_is_counted) ... ok
+test_loopback_crc_decode_and_gui_delivery (test_network.NetworkTests.test_loopback_crc_decode_and_gui_delivery) ... ok
+test_missing_local_ip_fails_without_hanging (test_network.NetworkTests.test_missing_local_ip_fails_without_hanging) ... 网络接收失败
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\camera_host\network.py", line 320, in _receive
+    sock.bind((config["bind"], config["port"]))
+OSError: [WinError 10049] 在其上下文中，该请求的地址无效。
+ok
+test_optional_web_constructor_error_does_not_stop_udp (test_network.NetworkTests.test_optional_web_constructor_error_does_not_stop_udp) ... ok
+test_optional_web_serves_exact_validated_jpeg (test_network.NetworkTests.test_optional_web_serves_exact_validated_jpeg) ... ok
+test_out_of_order_fragments_use_existing_receiver (test_network.NetworkTests.test_out_of_order_fragments_use_existing_receiver) ... ok
+test_partial_frame_expires_without_preview (test_network.NetworkTests.test_partial_frame_expires_without_preview) ... ok
+test_port_is_exclusive (test_network.NetworkTests.test_port_is_exclusive) ... 网络接收失败
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\camera_host\network.py", line 320, in _receive
+    sock.bind((config["bind"], config["port"]))
+OSError: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+ok
+test_receive_thread_creation_failure_rolls_back (test_network.NetworkTests.test_receive_thread_creation_failure_rolls_back) ... ok
+test_repeated_start_is_rejected (test_network.NetworkTests.test_repeated_start_is_rejected) ... ok
+test_source_filter (test_network.NetworkTests.test_source_filter) ... ok
+test_stop_releases_port_and_can_reconnect (test_network.NetworkTests.test_stop_releases_port_and_can_reconnect) ... ok
+test_stream_interruption_and_recovery (test_network.NetworkTests.test_stream_interruption_and_recovery) ... ok
+test_unretired_web_owner_blocks_reconnect_and_can_retry_stop (test_network.NetworkTests.test_unretired_web_owner_blocks_reconnect_and_can_retry_stop) ... ok
+test_valid_crc_invalid_jpeg_is_rejected (test_network.NetworkTests.test_valid_crc_invalid_jpeg_is_rejected) ... ok
+test_web_port_failure_does_not_stop_network (test_network.NetworkTests.test_web_port_failure_does_not_stop_network) ... ok
+test_web_thread_creation_failure_releases_listener (test_network.NetworkTests.test_web_thread_creation_failure_releases_listener) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 5.390s
+
+OK

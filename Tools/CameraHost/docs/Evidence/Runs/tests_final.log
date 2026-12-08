@@ -1,0 +1,77 @@
+test_browser_uses_system_url_api (test_application.ApplicationTests.test_browser_uses_system_url_api) ... ok
+test_config_access_failure_and_save_failure_preserve_file (test_application.ApplicationTests.test_config_access_failure_and_save_failure_preserve_file) ... ok
+test_config_first_run_and_atomic_roundtrip (test_application.ApplicationTests.test_config_first_run_and_atomic_roundtrip) ... ok
+test_corrupt_or_unknown_config_preserved (test_application.ApplicationTests.test_corrupt_or_unknown_config_preserved) ... ok
+test_failed_stop_preserves_owner_and_blocks_switch (test_application.ApplicationTests.test_failed_stop_preserves_owner_and_blocks_switch) ... ok
+test_gui_environment_retry_and_close_gate (test_application.ApplicationTests.test_gui_environment_retry_and_close_gate) ... 摄像头资源仍在退出，请稍后重试
+后台资源尚未停止，请稍后重试关闭
+ok
+test_inactive_signal_does_not_change_active_view (test_application.ApplicationTests.test_inactive_signal_does_not_change_active_view) ... ok
+test_invalid_network (test_application.ApplicationTests.test_invalid_network) ... ok
+test_missing_media_does_not_block_core (test_application.ApplicationTests.test_missing_media_does_not_block_core) ... ok
+test_start_exception_retains_owner_if_cleanup_fails (test_application.ApplicationTests.test_start_exception_retains_owner_if_cleanup_fails) ... ok
+test_switch_retires_old_backend (test_application.ApplicationTests.test_switch_retires_old_backend) ... ok
+test_url_accepts_only_safe_http (test_application.ApplicationTests.test_url_accepts_only_safe_http) ... ok
+test_completed_duplicate_is_not_displayed_twice (test_network.NetworkTests.test_completed_duplicate_is_not_displayed_twice) ... ok
+test_config_validation (test_network.NetworkTests.test_config_validation) ... ok
+test_crc_error_never_reaches_preview (test_network.NetworkTests.test_crc_error_never_reaches_preview) ... ok
+test_gui_remains_responsive_and_fps_is_received_rate (test_network.NetworkTests.test_gui_remains_responsive_and_fps_is_received_rate) ... ok
+test_invalid_datagram_is_counted (test_network.NetworkTests.test_invalid_datagram_is_counted) ... ok
+test_loopback_crc_decode_and_gui_delivery (test_network.NetworkTests.test_loopback_crc_decode_and_gui_delivery) ... ok
+test_missing_local_ip_fails_without_hanging (test_network.NetworkTests.test_missing_local_ip_fails_without_hanging) ... 网络接收失败
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\camera_host\network.py", line 272, in _receive
+    sock.bind((config["bind"], config["port"]))
+OSError: [WinError 10049] 在其上下文中，该请求的地址无效。
+ok
+test_optional_web_serves_exact_validated_jpeg (test_network.NetworkTests.test_optional_web_serves_exact_validated_jpeg) ... ok
+test_out_of_order_fragments_use_existing_receiver (test_network.NetworkTests.test_out_of_order_fragments_use_existing_receiver) ... ok
+test_partial_frame_expires_without_preview (test_network.NetworkTests.test_partial_frame_expires_without_preview) ... ok
+test_port_is_exclusive (test_network.NetworkTests.test_port_is_exclusive) ... 网络接收失败
+Traceback (most recent call last):
+  File "D:\32\STM32H7\h7_mac_wk\output\CameraHost_20261208\worktree\Tools\CameraHost\camera_host\network.py", line 272, in _receive
+    sock.bind((config["bind"], config["port"]))
+OSError: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+ok
+test_repeated_start_is_rejected (test_network.NetworkTests.test_repeated_start_is_rejected) ... ok
+test_source_filter (test_network.NetworkTests.test_source_filter) ... ok
+test_stop_releases_port_and_can_reconnect (test_network.NetworkTests.test_stop_releases_port_and_can_reconnect) ... ok
+test_stream_interruption_and_recovery (test_network.NetworkTests.test_stream_interruption_and_recovery) ... ok
+test_valid_crc_invalid_jpeg_is_rejected (test_network.NetworkTests.test_valid_crc_invalid_jpeg_is_rejected) ... ok
+test_web_port_failure_does_not_stop_network (test_network.NetworkTests.test_web_port_failure_does_not_stop_network) ... ok
+test_camera_error_releases_and_allows_reconnect (test_usb.UsbTests.test_camera_error_releases_and_allows_reconnect) ... ok
+test_duplicate_start_rejected (test_usb.UsbTests.test_duplicate_start_rejected) ... ok
+test_enumeration_name_id_and_formats (test_usb.UsbTests.test_enumeration_name_id_and_formats) ... ok
+test_failed_stop_keeps_session_callback_identity (test_usb.UsbTests.test_failed_stop_keeps_session_callback_identity) ... ok
+test_frame_stall_reported_once (test_usb.UsbTests.test_frame_stall_reported_once) ... ok
+test_hot_unplug_retires_session (test_usb.UsbTests.test_hot_unplug_retires_session) ... ok
+test_missing_component_is_optional_and_retryable (test_usb.UsbTests.test_missing_component_is_optional_and_retryable) ... ok
+test_retired_session_callbacks_do_not_pollute_new_session (test_usb.UsbTests.test_retired_session_callbacks_do_not_pollute_new_session) ... ok
+test_stale_format_rejected (test_usb.UsbTests.test_stale_format_rejected) ... ok
+test_start_frame_stats_and_stop (test_usb.UsbTests.test_start_frame_stats_and_stop) ... ok
+test_stop_failure_retains_resource (test_usb.UsbTests.test_stop_failure_retains_resource) ... ok
+test_stopped_or_invalid_frame_is_ignored (test_usb.UsbTests.test_stopped_or_invalid_frame_is_ignored) ... ok
+test_twenty_switch_cycles_no_live_objects (test_usb.UsbTests.test_twenty_switch_cycles_no_live_objects) ... ok
+test_unknown_device_rejected (test_usb.UsbTests.test_unknown_device_rejected) ... ok
+test_cli_saves_exact_bytes_when_fake_socket_yields_one_frame (test_udp_video_receiver.ReceiverTests.test_cli_saves_exact_bytes_when_fake_socket_yields_one_frame) ... ok
+test_conflicting_duplicate_discards_entire_frame (test_udp_video_receiver.ReceiverTests.test_conflicting_duplicate_discards_entire_frame) ... ok
+test_crc_mismatch_never_yields_jpeg (test_udp_video_receiver.ReceiverTests.test_crc_mismatch_never_yields_jpeg) ... ok
+test_exact_header_byte_order_and_crc_vector (test_udp_video_receiver.ReceiverTests.test_exact_header_byte_order_and_crc_vector) ... ok
+test_frame_id_wrap_with_interleaved_fragments (test_udp_video_receiver.ReceiverTests.test_frame_id_wrap_with_interleaved_fragments) ... ok
+test_identical_fragment_and_completed_replay (test_udp_video_receiver.ReceiverTests.test_identical_fragment_and_completed_replay) ... ok
+test_invalid_envelope_offsets_lengths_and_flags (test_udp_video_receiver.ReceiverTests.test_invalid_envelope_offsets_lengths_and_flags) ... ok
+test_metadata_including_frame_length_conflict (test_udp_video_receiver.ReceiverTests.test_metadata_including_frame_length_conflict) ... ok
+test_missing_fragment_times_out_even_with_duplicates (test_udp_video_receiver.ReceiverTests.test_missing_fragment_times_out_even_with_duplicates) ... ok
+test_one_source_only_and_relock_after_idle (test_udp_video_receiver.ReceiverTests.test_one_source_only_and_relock_after_idle) ... ok
+test_replays_stay_rejected_while_one_source_remains_active (test_udp_video_receiver.ReceiverTests.test_replays_stay_rejected_while_one_source_remains_active) ... ok
+test_reverse_maximum_frame_reassembles_all_46_fragments (test_udp_video_receiver.ReceiverTests.test_reverse_maximum_frame_reassembles_all_46_fragments) ... ok
+test_single_fragment (test_udp_video_receiver.ReceiverTests.test_single_fragment) ... ok
+test_single_fragment_at_boundary (test_udp_video_receiver.ReceiverTests.test_single_fragment_at_boundary) ... ok
+test_third_frame_evicts_oldest_unfinished_slot (test_udp_video_receiver.ReceiverTests.test_third_frame_evicts_oldest_unfinished_slot) ... ok
+test_two_fragments_one_byte_tail (test_udp_video_receiver.ReceiverTests.test_two_fragments_one_byte_tail) ... ok
+test_two_incomplete_frames_can_finish_in_either_order (test_udp_video_receiver.ReceiverTests.test_two_incomplete_frames_can_finish_in_either_order) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 5.354s
+
+OK
