@@ -241,24 +241,24 @@ static const char *OledUi_ToolsValue(uint8_t item, int32_t value, char *number)
 }
 
 //绘制活动弹窗及本地编辑草稿
-static SysResult_t OledUi_ToolsModal(OledDevice_t *oled, const OledUiTools_t *ui, uint32_t now)
+static SysResult_t OledUi_ToolsModal(OledDevice_t *oled, const OledUiTools_t *ui,
+    const OledUiMenuStyle_t *style, uint32_t now)
 {
     char number[12];
     uint32_t age = now - ui->opened;
-    uint32_t duration = 3U * OledUi_ToolsDuration(ui) / 5U;
-    uint16_t progress = OledUi_AnimProgress((uint8_t)ui->values[TOOL_MOTION], age, duration);
-    uint16_t height = (uint16_t)(8U + 22U * (progress < 1000U ? progress : 1000U) / 1000U);
+    uint16_t height;
     int16_t top;
 
     if (ui->modal == TOOL_MODAL_NONE || (ui->modal >= TOOL_MODAL_TEXT && age >= 3500U))
         return SYS_OK;
-    top = (int16_t)(32U - height) / 2;
+    height = OledUi_AnimWindowHeight(style, age, 0U, 30U);
+    top = (int16_t)(OLED_HEIGHT - height) / 2;
     TOOL_TRY(OledUi_FillRect(oled, 5, top, 118, height, false));
     if (ui->values[TOOL_WINDOW])
         TOOL_TRY(OledUi_DrawRoundRect(oled, 5, top, 118, height, 4, true));
     else
         TOOL_TRY(OledUi_DrawRect(oled, 5, top, 118, height, true));
-    if (age < duration || ui->modal == TOOL_MODAL_EMPTY) return SYS_OK;
+    if (height != 30U || ui->modal == TOOL_MODAL_EMPTY) return SYS_OK;
     TOOL_TRY(OledUi_FontText(oled, 10, 3, 9, 120, s_tools[ui->selected].title, 32, 8));
     if (ui->modal == TOOL_MODAL_TEXT)
         TOOL_TRY(OledUi_FontText(oled, 10, 11, 9, 120, "Read only preview", 17, 8));
@@ -289,7 +289,7 @@ static SysResult_t OledUi_ToolsList(OledDevice_t *oled, const OledUiTools_t *ui,
     OledUi_ToolsReadStyle(ui, &style);
     if (cursor < 8) cursor = 8;
     if (cursor > 32 - height) cursor = 32 - height;
-    TOOL_TRY(OledUi_FontText(oled, 2, 0, 0, 126, "UI TOOLS", 8, 8));
+    TOOL_TRY(OledUi_FontText(oled, 3, 0, 0, 126, "UI TOOLS", 8, 8));
     for (i = 0U; i < rows; i++)
     {
         n = first + i;
@@ -298,28 +298,28 @@ static SysResult_t OledUi_ToolsList(OledDevice_t *oled, const OledUiTools_t *ui,
         for (offset = 0U; label[offset] != '\0'; offset++)
             ;
         offset *= OledUi_FontWidth(height);
-        if (offset > 110U && n == ui->selected)
+        if (offset > 105U && n == ui->selected)
         {
-            uint32_t excess = offset - 110U;
+            uint32_t excess = offset - 105U;
             uint32_t age = now - ui->entered;
             offset = age > 500U ? ((age - 500U) / style.scroll_ms) % (excess + 20U) : 0U;
             if (offset > excess) offset = excess;
         }
         else
             offset = 0U;
-        TOOL_TRY(OledUi_FontText(oled, (int16_t)(10 - (int32_t)offset), y, 10, 120, label, 32, height));
+        TOOL_TRY(OledUi_FontText(oled, (int16_t)(15 - (int32_t)offset), y, 15, 120, label, 32, height));
         if (n == TOOL_LIGHT || n == TOOL_FPS)
         {
             TOOL_TRY(OledUi_DrawRect(oled, 2, y + 2, 6, 5, true));
             if (ui->values[n])
                 TOOL_TRY(OledUi_FillRect(oled, 3, y + 3, 4, 3, true));
         }
-        else if (n == ui->selected && style.cursor_style != 5U)
-            TOOL_TRY(OledUi_FontText(oled, 1, y, 0, 8, ">", 1, 8));
+        else if (n == ui->selected && (style.cursor_style == 2U || style.cursor_style == 4U))
+            TOOL_TRY(OledUi_FontText(oled, 3, (int16_t)(y + (height - 8U) / 2U), 3, 9, ">", 1, 8));
     }
     TOOL_TRY(OledUi_DrawLine(oled, 126, 8, 126, 31, true));
     TOOL_TRY(OledUi_FillRect(oled, 125, (int16_t)(8U + ui->selected * 20U / (TOOL_COUNT - 1U)), 3, 4, true));
-    return OledUi_DrawCursor(oled, 0, cursor, 124, height, (uint8_t)ui->values[TOOL_CURSOR]);
+    return OledUi_DrawCursor(oled, 2, cursor, 122, height, (uint8_t)ui->values[TOOL_CURSOR]);
 }
 
 //绘制当前三项图标及选中状态
@@ -335,7 +335,7 @@ static SysResult_t OledUi_ToolsTiles(OledDevice_t *oled, const OledUiTools_t *ui
     columns = 36U / OledUi_FontWidth(style.font_height);
     if (cursor < 2) cursor = 2;
     if (cursor > 86) cursor = 86;
-    TOOL_TRY(OledUi_FontText(oled, 3, 0, 0, 126, s_tools[ui->selected].title, 32, 8));
+    TOOL_TRY(OledUi_FontText(oled, 3, 0, 0, 126, "UI TOOLS", 8, 8));
     for (i = 0U; i < 3U && i + first < TOOL_COUNT; i++)
     {
         const OledUiToolsItem_t *item = &s_tools[first + i];
@@ -396,25 +396,13 @@ static SysResult_t OledUi_ToolsShapes(OledDevice_t *oled)
     return OledUi_ToolsEllipse(oled, 109, 24, 12, 10, true);
 }
 
-//用固定像素顺序推进页面过渡
-static SysResult_t OledUi_ToolsDissolve(OledDevice_t *oled, uint32_t level)
-{
-    static const uint8_t s_order[] = {0U, 2U, 3U, 1U};
-    uint16_t x, y;
-    for (y = 0U; y < OLED_HEIGHT; y++)
-        for (x = 0U; x < OLED_WIDTH; x++)
-            if (s_order[(y & 1U) * 2U + (x & 1U)] >= level &&
-                (oled->framebuffer[y / 8U * OLED_WIDTH + x] & (1U << (y % 8U))) != 0U)
-                TOOL_TRY(oled->ops->draw_pixel(oled, x, y, false));
-    return SYS_OK;
-}
-
 //绘制当前工具视图、弹窗和完成帧率
 SysResult_t OledUi_ToolsRender(OledDevice_t *oled, const OledUiTools_t *ui,
     uint32_t now, uint32_t fps_tenths)
 {
     OledUiMenuStyle_t style;
-    uint32_t age, transition_ms;
+    uint32_t age;
+    uint8_t transition_width;
     if (ui == NULL || ui->selected >= TOOL_COUNT)
         return SYS_ERR_INVALID_ARG;
     TOOL_TRY(OledUi_CheckWritable(oled));
@@ -447,11 +435,11 @@ SysResult_t OledUi_ToolsRender(OledDevice_t *oled, const OledUiTools_t *ui,
     else
         TOOL_TRY(OledUi_ToolsList(oled, ui, now));
 
-    TOOL_TRY(OledUi_ToolsModal(oled, ui, now));
-    age = now - ui->page_at;
-    transition_ms = style.duration_ms * 2U / 3U;
-    if (age < transition_ms)
-        TOOL_TRY(OledUi_ToolsDissolve(oled, OledUi_AnimProgress(style.curve, age, transition_ms) / 250U));
+    //菜单和详情共用标题描线，演示页保留独立画布。
+    transition_width = OledUi_AnimTransitionWidth(&style, now - ui->page_at);
+    if (ui->view == TOOL_VIEW_MENU && transition_width != 0U)
+        TOOL_TRY(OledUi_DrawLine(oled, 0, 7, transition_width - 1, 7, true));
+    TOOL_TRY(OledUi_ToolsModal(oled, ui, &style, now));
     return OledUi_ToolsApplyDisplay(oled, ui, fps_tenths, 0);
 }
 

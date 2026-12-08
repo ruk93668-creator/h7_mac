@@ -359,11 +359,13 @@ static void App_OledRefresh(void *context)
     if (s_page_state.current == OLED_UI_PAGE_TOOLS)
     {
         uint32_t now = Platform_TimeGetMs();
+        OledUiMenuStyle_t style;
 
+        OledUi_ToolsReadStyle(&s_oled_tools, &style);
         result = OledUi_ToolsRender(oled, &s_oled_tools, now, s_oled_fps_tenths);
         OledUi_PopupTick(&s_oled_popup, now);
         if (result == SYS_OK && s_oled_popup.active)
-            result = OledUi_MenuPopup(oled, &s_oled_popup, now, NULL);
+            result = OledUi_MenuPopup(oled, &s_oled_popup, now, &style);
     }
     else if (s_page_state.current != OLED_UI_PAGE_MONITOR)
     {
@@ -379,7 +381,7 @@ static void App_OledRefresh(void *context)
         result = OledUi_PageGetCurrent(&s_page_state, &page);
         if (result == SYS_OK)
         {
-            OledUi_AnimSample(&s_oled_anim, &s_page_state, now, page->type == OLED_UI_PAGE_TYPE_MENU ? &style : NULL, &visual);
+            OledUi_AnimSample(&s_oled_anim, &s_page_state, now, &style, &visual);
             counters.completed = g_oled_monitor_debug.completed_frames;
             counters.io_errors = g_oled_monitor_debug.io_errors;
             counters.render_errors = g_oled_monitor_debug.render_errors;

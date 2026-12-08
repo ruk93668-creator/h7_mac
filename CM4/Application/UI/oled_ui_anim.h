@@ -22,6 +22,11 @@ typedef struct
 //获取线性、缓动或弹簧曲线的千分比进度
 uint16_t OledUi_AnimProgress(uint8_t curve, uint32_t elapsed, uint32_t duration);
 
+//统一页面描线和窗口展开。
+uint8_t OledUi_AnimTransitionWidth(const OledUiMenuStyle_t *style, uint32_t age);
+uint16_t OledUi_AnimWindowHeight(const OledUiMenuStyle_t *style, uint32_t age,
+    uint16_t lifetime, uint16_t height);
+
 //计算当前可见窗口的首项，保留原页面导航状态
 uint8_t OledUi_MenuFirst(const OledUiCursor_t *cursor, const OledUiMenuStyle_t *style);
 
@@ -34,7 +39,6 @@ typedef struct
     uint8_t from_pos; //高亮起始纵坐标
     uint8_t target_pos; //高亮目标纵坐标
     int8_t scroll; //列表滚动方向
-    bool entering; //正在过渡
     bool moving; //高亮正在移动
 } OledUiAnim_t;
 
