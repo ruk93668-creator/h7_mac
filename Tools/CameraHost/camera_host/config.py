@@ -6,12 +6,15 @@ from pathlib import Path
 import tempfile
 from ipaddress import IPv4Address
 
+from .orientation import validate_rotation
+
 
 DEFAULTS = {
     "version": 1, "mode": "network", "bind": "192.168.50.10",
     "peer_ip": "192.168.50.2", "port": 5600, "web_enabled": False,
     "web_port": 8080, "device_id": "", "format_id": "",
     "url": "http://192.168.50.2/",
+    "rotation_degrees": 0,
 }
 
 
@@ -33,6 +36,7 @@ def validate_network(config):
             raise ValueError("端口必须为 1–65535")
     if not isinstance(config["web_enabled"], bool):
         raise ValueError("网页预览开关无效")
+    validate_rotation(config.get("rotation_degrees", 0))
     return {**config, "bind": str(bind), "peer_ip": str(peer)}
 
 

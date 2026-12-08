@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from PySide6.QtCore import QBuffer, QIODevice
 from PySide6.QtGui import QImage, QColor
 from PySide6.QtWidgets import QApplication
-from camera_host.network import NetworkCameraBackend, _validated_config, _PreviewServer
+from camera_host.network import NetworkCameraBackend, _validated_config, _PreviewServer, _encode_jpeg
 import udp_video_receiver as wire
 
 
@@ -36,6 +36,32 @@ def jpeg_bytes():
     buffer.open(QIODevice.OpenModeFlag.WriteOnly)
     assert image.save(buffer, "JPEG")
     return bytes(buffer.data())
+
+
+def quadrant_jpeg():
+    image = QImage(320, 240, QImage.Format.Format_RGB32)
+    colors = [QColor("red"), QColor("green"), QColor("blue"), QColor("yellow")]
+    for y in range(image.height()):
+        for x in range(image.width()):
+            image.setPixelColor(x, y, colors[(2 if y >= 120 else 0) + (1 if x >= 160 else 0)])
+    buffer = QBuffer()
+    buffer.open(QIODevice.OpenModeFlag.WriteOnly)
+    assert image.save(buffer, "JPEG", 100)
+    return bytes(buffer.data())
+
+
+def read_web_frame(response):
+    if response.readline() != b"--camerahost\r\n":
+        raise AssertionError("missing multipart JPEG boundary")
+    if response.readline().lower() != b"content-type: image/jpeg\r\n":
+        raise AssertionError("missing JPEG content type")
+    length = int(response.readline().split(b":")[1])
+    if response.readline() != b"\r\n":
+        raise AssertionError("missing JPEG header separator")
+    jpeg = response.read(length)
+    if len(jpeg) != length or response.read(2) != b"\r\n":
+        raise AssertionError("incomplete JPEG body")
+    return jpeg
 
 
 def packets(frame_id, jpeg):
@@ -300,6 +326,106 @@ class NetworkTests(unittest.TestCase):
         self.assertTrue(self.backend.start({"bind": "192.0.2.1", "peer_ip": "192.0.2.2", "port": self.port}))
         self.assertTrue(self.wait(lambda: bool(self.errors)))
         self.assertFalse(self.backend.is_running)
+
+    def test_rotation_validation_and_start_config(self):
+        for angle in (-90, 45, 360, True, "90", None):
+            with self.subTest(angle=angle):
+                with self.assertRaises(ValueError):
+                    self.backend.set_rotation(angle)
+                self.assertFalse(self.backend.start({"rotation_degrees": angle}))
+        self.start(rotation_degrees=270)
+        self.assertEqual(self.backend.snapshot()["rotation_degrees"], 270)
+        self.assertIsNone(self.backend.snapshot()["web_rotation_degrees"])
+
+    def test_web_rotation_four_angles_uses_same_frame_and_returns_original_bytes(self):
+        port = free_port(socket.SOCK_STREAM)
+        jpeg = quadrant_jpeg()
+        self.start(web_enabled=True, web_port=port)
+        self.send(packets(1, jpeg))
+        self.assertTrue(self.wait(lambda: self.backend.snapshot()["web_rotation_degrees"] == 0))
+        receiver_thread, udp_socket, preview = self.backend._thread, self.backend._socket, self.backend._preview
+        source_image = self.backend._latest
+        with urlopen(f"http://127.0.0.1:{port}/stream.mjpg", timeout=2) as response:
+            self.assertEqual(read_web_frame(response), jpeg)
+            # 每次继续读同一HTTP连接；没有新UDP帧也必须重新发布当前图像。
+            expected = {
+                90: [(0, 0, 255), (255, 0, 0), (255, 255, 0), (0, 128, 0)],
+                180: [(255, 255, 0), (0, 0, 255), (0, 128, 0), (255, 0, 0)],
+                270: [(0, 128, 0), (255, 255, 0), (255, 0, 0), (0, 0, 255)],
+            }
+            for angle in (90, 180, 270, 0):
+                self.backend.set_rotation(angle)
+                self.assertTrue(self.wait(lambda: self.backend.snapshot()["web_rotation_degrees"] == angle))
+                data = read_web_frame(response)
+                if angle == 0:
+                    self.assertEqual(data, jpeg)
+                    continue
+                image = QImage.fromData(data)
+                self.assertFalse(image.isNull())
+                self.assertEqual((image.width(), image.height()), (240, 320) if angle in (90, 270) else (320, 240))
+                points = [(image.width() // 4, image.height() // 4),
+                          (image.width() * 3 // 4, image.height() // 4),
+                          (image.width() // 4, image.height() * 3 // 4),
+                          (image.width() * 3 // 4, image.height() * 3 // 4)]
+                for point, color in zip(points, expected[angle]):
+                    actual = image.pixelColor(*point)
+                    self.assertLess(max(abs(component - wanted) for component, wanted in
+                                        zip((actual.red(), actual.green(), actual.blue()), color)), 15)
+        stats = self.backend.snapshot()
+        self.assertEqual(stats["completed_frames"], 1)
+        self.assertEqual(stats["decoded_frames"], 1)
+        self.assertEqual(stats["crc_errors"], 0)
+        self.assertEqual(stats["web_rotation_errors"], 0)
+        self.assertEqual((stats["width"], stats["height"]), (320, 240))
+        self.assertIs(self.backend._thread, receiver_thread)
+        self.assertIs(self.backend._socket, udp_socket)
+        self.assertIs(self.backend._preview, preview)
+        self.assertIs(self.backend._latest, source_image)
+        self.assertEqual(len(self.images), 1)
+
+    def test_rotation_during_encoding_cannot_publish_old_angle(self):
+        port = free_port(socket.SOCK_STREAM)
+        self.start(web_enabled=True, web_port=port)
+        self.send(packets(1, self.jpeg))
+        self.assertTrue(self.wait(lambda: self.backend.snapshot()["web_rotation_degrees"] == 0))
+        preview = self.backend._preview
+        started, release = threading.Event(), threading.Event()
+        def encode(image):
+            if image.width() == 240:
+                started.set()
+                if not release.wait(1):
+                    raise RuntimeError("test encode was not released")
+            return _encode_jpeg(image)
+        with patch("camera_host.network._encode_jpeg", side_effect=encode):
+            try:
+                self.backend.set_rotation(90)
+                self.assertTrue(self.wait(started.is_set))
+                self.backend.set_rotation(180)
+                release.set()
+                self.assertTrue(self.wait(lambda: self.backend.snapshot()["web_rotation_degrees"] == 180))
+                self.assertEqual(preview.sequence, 2)  # 原0度和最终180度，过期90度未发布。
+            finally:
+                release.set()
+        self.assertEqual(self.backend.snapshot()["completed_frames"], 1)
+
+    def test_web_encoding_failure_preserves_udp_and_last_valid_frame(self):
+        port = free_port(socket.SOCK_STREAM)
+        self.start(web_enabled=True, web_port=port)
+        self.send(packets(1, self.jpeg))
+        self.assertTrue(self.wait(lambda: self.backend.snapshot()["web_rotation_degrees"] == 0))
+        preview = self.backend._preview
+        with patch("camera_host.network._encode_jpeg", side_effect=ValueError("injected JPEG encode failure")):
+            self.backend.set_rotation(90)
+            self.assertTrue(self.wait(lambda: self.backend.snapshot()["web_rotation_errors"] == 1))
+            self.assertTrue(self.backend.is_running)
+            self.assertEqual(preview.jpeg, self.jpeg)
+            self.assertEqual(preview.sequence, 1)
+            self.assertEqual(self.backend.snapshot()["web_rotation_degrees"], 0)
+            self.assertEqual(self.backend.snapshot()["completed_frames"], 1)
+            self.assertEqual(self.backend.snapshot()["crc_errors"], 0)
+        self.backend.set_rotation(180)
+        self.assertTrue(self.wait(lambda: self.backend.snapshot()["web_rotation_degrees"] == 180))
+        self.assertEqual(preview.sequence, 2)
 
 
 if __name__ == "__main__":

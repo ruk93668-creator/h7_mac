@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
 
 from .config import validate_network
 from .platform import open_browser, check_dependencies, MEDIA_HELP, CAMERA_HELP
+from .orientation import rotated_image, validate_rotation
 
 
 STYLE = """
@@ -46,6 +47,7 @@ class VideoWidget(QLabel):
         self.setMinimumSize(400, 240)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.image = QImage()
+        self.rotation_degrees = 0
         self.clear_video()
 
     def clear_video(self):
@@ -58,9 +60,14 @@ class VideoWidget(QLabel):
             self.image = image
             self._render()
 
+    def set_rotation(self, degrees):
+        self.rotation_degrees = validate_rotation(degrees)
+        self._render()
+
     def _render(self):
         if not self.image.isNull():
-            self.setPixmap(QPixmap.fromImage(self.image).scaled(
+            displayed = rotated_image(self.image, self.rotation_degrees)
+            self.setPixmap(QPixmap.fromImage(displayed).scaled(
                 self.size(), Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
 
     def resizeEvent(self, event):
@@ -128,6 +135,7 @@ class MainWindow(QMainWindow):
         manager.status_changed.connect(self.status.setText)
         manager.stats_changed.connect(self.show_stats)
         manager.error.connect(self.notify)
+        manager.set_rotation(self.config["rotation_degrees"])
         usb.devices_changed.connect(self.refresh_usb)
         self.refresh_usb()
         self.mode.setCurrentIndex(0 if self.config["mode"] == "network" else 1)
@@ -163,8 +171,13 @@ class MainWindow(QMainWindow):
         self.connect_button.clicked.connect(self.connect_camera)
         self.disconnect_button = QPushButton("断开")
         self.disconnect_button.clicked.connect(self.disconnect_camera)
+        self.rotate_button = QPushButton(f"旋转90° · {self.config['rotation_degrees']}°")
+        self.rotate_button.setObjectName("rotateCamera")
+        self.rotate_button.setToolTip("每次顺时针90°，软件预览和本机MJPEG网页同步")
+        self.rotate_button.clicked.connect(self.rotate_camera)
         bar.addWidget(self.connect_button)
         bar.addWidget(self.disconnect_button)
+        bar.addWidget(self.rotate_button)
         control_layout.addLayout(bar)
         self.settings = QStackedWidget()
         self.settings.setObjectName("settingsStack")
@@ -226,6 +239,7 @@ class MainWindow(QMainWindow):
         self.notice.hide()
         layout.addWidget(self.notice)
         self.preview = VideoWidget()
+        self.preview.set_rotation(self.config["rotation_degrees"])
         layout.addWidget(self.preview, 1)
         footer = QHBoxLayout()
         self.status = QLabel("未连接")
@@ -335,7 +349,15 @@ class MainWindow(QMainWindow):
                 "bind": self.bind.currentText().strip(), "peer_ip": self.peer.text().strip(),
                 "port": self.port.value(), "web_enabled": self.web.isChecked(),
                 "web_port": self.web_port.value(), "device_id": self.usb_devices.currentData() or "",
-                "format_id": self.formats.currentData() or "", "url": self.url.text().strip()}
+                "format_id": self.formats.currentData() or "", "url": self.url.text().strip(),
+                "rotation_degrees": self.preview.rotation_degrees}
+
+    def rotate_camera(self):
+        angle = (self.preview.rotation_degrees + 90) % 360
+        self.manager.set_rotation(angle)
+        self.preview.set_rotation(angle)
+        self.rotate_button.setText(f"旋转90° · {angle}°")
+        self.persist()
 
     def persist(self):
         self.config = self.current_config()

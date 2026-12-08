@@ -2,7 +2,7 @@
 
 Windows x64 桌面网络 / USB 摄像头客户端。产品只有一个必需文件 `Release/CameraHost.exe`，无需预装 Python、Qt 或 OpenCV。配置和轮转日志自动放在 `%LOCALAPPDATA%/CameraHost`。
 
-当前交付范围是软件候选。Roxy Camera 的最新 EXE、实际 GUI 复核和哈希见 `docs/Roxy_20261208/ROXY_VERIFICATION.md` 与 `docs/CURRENT_RELEASE.json`。`docs/FINAL_REPORT.md` 为原 c5fb20c 交付记录，原始证据不改写。真实 STM32 UDP 视频与干净 Windows 验收仍未完成，不能标为 `READY_FOR_FINAL_REVIEW`。
+当前交付范围是软件候选。最新版含软件/本机网页同步旋转按钮，见 `docs/Rotation_20261208/ROTATION_REPORT.md` 与 `docs/CURRENT_RELEASE.json`。Roxy实机复核见 `docs/Roxy_20261208/ROXY_VERIFICATION.md`；`docs/FINAL_REPORT.md` 为原 c5fb20c 交付记录，原始证据不改写。真实 STM32 UDP 视频与干净 Windows 验收仍未完成，不能标为 `READY_FOR_FINAL_REVIEW`。
 
 ## 使用
 
@@ -11,9 +11,10 @@ Windows x64 桌面网络 / USB 摄像头客户端。产品只有一个必需文�
 3. 本机 IP 字段是接收 Socket 的绑定地址，不更改 Windows 网卡 IP。网卡需预先配置；防火墙由用户按实际网络授权，软件不修改防火墙。
 4. 可勾选本机 MJPEG 网页。连接后在独立的“网页访问”页面打开 `http://127.0.0.1:8080/stream.mjpg`，或自定义网页端口。它与 GUI 共享同一 Receiver，不重复占用 UDP 端口。
 5. USB 相机：切换模式，选择设备与可用格式，点击连接。画面按比例显示，底栏显示实际帧率。切换前会停止原来源。
-6. “网页访问”只调用系统默认浏览器，仅接受 HTTP/HTTPS URL；没有嵌入式浏览器。
-7. “环境与帮助”列出当前 IPv4 和 USB 附加组件状态。缺少 Media Foundation 的 Windows N 版按微软说明安装后可重新检测；网络视频与网页不受该可选组件缺失影响。
-8. 断开或关闭窗口会退休 Socket、HTTP 客户端和相机。若停止未确认，程序保留所有者并提示重试，不假装退出成功。
+6. 点击预览区上方“旋转90°”：每次顺时针90°，两次180°，四次恢复0°。软件预览立即更新，已开启的本机网络MJPEG镜像下一帧跟随；角度自动保存，重连和切换来源后沿用。
+7. “网页访问”只调用系统默认浏览器，仅接受 HTTP/HTTPS URL；没有嵌入式浏览器。
+8. “环境与帮助”列出当前 IPv4 和 USB 附加组件状态。缺少 Media Foundation 的 Windows N 版按微软说明安装后可重新检测；网络视频与网页不受该可选组件缺失影响。
+9. 断开或关闭窗口会退休 Socket、HTTP 客户端和相机。若停止未确认，程序保留所有者并提示重试，不假装退出成功。
 
 支持 Windows 10 22H2 / Windows 11 x64 作为目标环境；当前实运行宿主是 Windows 11 Home x64。USB 需要系统 Media Foundation 和相机驱动。未签名 EXE 可能被 Windows SmartScreen 提示，软件不会静默安装组件或修改系统策略。
 

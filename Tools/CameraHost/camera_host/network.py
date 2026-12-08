@@ -14,6 +14,8 @@ from PySide6.QtGui import QImage, QImageReader
 
 import udp_video_receiver as wire
 
+from .orientation import rotated_image, validate_rotation
+
 LOG = logging.getLogger(__name__)
 
 
@@ -29,6 +31,7 @@ def _validated_config(config):
             raise ValueError(f"{key} 必须是 1–65535 的整数")
         result[key] = value
     result["web_enabled"] = bool(config.get("web_enabled", False))
+    result["rotation_degrees"] = validate_rotation(config.get("rotation_degrees", 0))
     return result
 
 
@@ -42,6 +45,13 @@ def _decode_jpeg(jpeg):
     if size.width() <= 0 or size.height() <= 0 or size.width() * size.height() > wire.DISPLAY_MAX_PIXELS:
         return QImage()
     return reader.read()
+
+
+def _encode_jpeg(image):
+    buffer = QBuffer()
+    if image.isNull() or not buffer.open(QIODevice.OpenModeFlag.WriteOnly) or not image.save(buffer, "JPEG", 90):
+        raise ValueError("无法编码旋转后的网页图像")
+    return bytes(buffer.data())
 
 
 class _PreviewServer(ThreadingHTTPServer):
@@ -196,6 +206,9 @@ class NetworkCameraBackend(QObject):
         self._thread = None
         self._socket = None
         self._preview = None
+        self._rotation_degrees = 0
+        self._web_rotation_degrees = None
+        self._web_rotation_errors = 0
         self._latest = None
         self._serial = self._displayed = 0
         self._stats = {}
@@ -211,6 +224,12 @@ class NetworkCameraBackend(QObject):
     def is_running(self):
         return (self._thread is not None and self._thread.is_alive()) or self._preview is not None
 
+    def set_rotation(self, degrees):
+        """GUI仅提交显示角度；网页旋转与编码由接收线程执行，不重启会话。"""
+        degrees = validate_rotation(degrees)
+        with self._lock:
+            self._rotation_degrees = degrees
+
     def start(self, config):
         if self.is_running:
             self.error.emit("网络接收器已启动，请先断开")
@@ -224,6 +243,9 @@ class NetworkCameraBackend(QObject):
         with self._lock:
             self._latest = None
             self._stats = {}
+            self._rotation_degrees = config["rotation_degrees"]
+            self._web_rotation_degrees = None
+            self._web_rotation_errors = 0
             self._status = "正在绑定本机端口…"
             self._error = None
             self._serial = self._displayed = 0
@@ -274,6 +296,7 @@ class NetworkCameraBackend(QObject):
         self._timer.stop()
         with self._lock:
             self._latest = None
+            self._web_rotation_degrees = None
             self._status = "未连接"
         self.status_changed.emit("未连接")
         self._emitted_status = "未连接"
@@ -301,7 +324,10 @@ class NetworkCameraBackend(QObject):
     def snapshot(self):
         """返回线程安全快照；不会借出 Receiver 或图像缓冲的可写引用。"""
         with self._lock:
-            return {**self._stats, "status": self._status, "running": self.is_running}
+            return {**self._stats, "status": self._status, "running": self.is_running,
+                    "rotation_degrees": self._rotation_degrees,
+                    "web_rotation_degrees": self._web_rotation_degrees,
+                    "web_rotation_errors": self._web_rotation_errors}
 
     def _receive(self, config):
         receiver = wire.Receiver(peer_ip=config["peer_ip"])
@@ -311,6 +337,8 @@ class NetworkCameraBackend(QObject):
         decoded = rejected = 0
         last_frame = 0.0
         width = height = 0
+        latest_jpeg = latest_image = None
+        attempted_web_frame = None
         try:
             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
@@ -353,11 +381,30 @@ class NetworkCameraBackend(QObject):
                         timestamps.append(now)
                         decoded += 1
                         width, height = image.width(), image.height()
+                        # 只缓存最近一帧原始副本，回到0度可恢复原JPEG字节。
+                        latest_jpeg, latest_image = frame.jpeg, image
                         with self._lock:
                             self._latest = image
                             self._serial += 1
-                        if preview is not None:
-                            preview.publish(frame.jpeg)
+                if preview is not None and latest_jpeg is not None:
+                    with self._lock:
+                        angle = self._rotation_degrees
+                    web_frame = (decoded, angle)
+                    if web_frame != attempted_web_frame:
+                        attempted_web_frame = web_frame
+                        try:
+                            # 输入CRC仍核验原JPEG；仅网页显示副本需要旋转后编码。
+                            jpeg = latest_jpeg if angle == 0 else _encode_jpeg(rotated_image(latest_image, angle))
+                            with self._lock:
+                                # 连点期间角度可能已变，旧编码结果不能覆盖新方向。
+                                if angle == self._rotation_degrees and not self._stop.is_set():
+                                    preview.publish(jpeg)
+                                    self._web_rotation_degrees = angle
+                        except (OSError, RuntimeError, ValueError) as error:
+                            LOG.exception("网页旋转失败")
+                            with self._lock:
+                                self._web_rotation_errors += 1
+                                self._error = f"网页旋转失败（接收仍运行）：{error}"
                 while timestamps and now - timestamps[0] > 2.0:
                     timestamps.popleft()
                 fps = (len(timestamps) - 1) / (timestamps[-1] - timestamps[0]) if len(timestamps) > 1 else 0.0
@@ -367,7 +414,10 @@ class NetworkCameraBackend(QObject):
                     self._status = status
                     self._stats = {**asdict(receiver.stats), "fps": round(fps, 2),
                                    "width": width, "height": height, "decoded_frames": decoded,
-                                   "decode_errors": rejected, "pending_frames": receiver.pending_count}
+                                   "decode_errors": rejected, "pending_frames": receiver.pending_count,
+                                   "rotation_degrees": self._rotation_degrees,
+                                   "web_rotation_degrees": self._web_rotation_degrees,
+                                   "web_rotation_errors": self._web_rotation_errors}
         except Exception as error:
             LOG.exception("网络接收失败")
             with self._lock:

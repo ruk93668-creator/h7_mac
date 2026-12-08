@@ -1,17 +1,24 @@
 {
   "date": "2026-12-08",
-  "source_parent": "c5fb20c5ea346067d24d0edf3f73e83508cb2c4c",
+  "source_parent": "9b24f707f34b44c14a56210df8524d7dc30d7d30",
   "exe": "D:\\32\\STM32H7\\h7_mac_wk\\Release\\CameraHost.exe",
-  "sha256": "b7be562d4a84d60f09449ef57f13d577ad541499ce36fc038d49a6b27c496751",
-  "bytes": 45709203,
-  "tests": 69,
+  "sha256": "ce47c49da397e04f16c1d42c513102be65178e172d04c33de6a235c1d381c491",
+  "bytes": 45714260,
+  "tests": 78,
   "original_receiver_tests": 17,
   "original_receiver_checks": 204,
-  "roxy_actual_gui": "PASS_AUTO_AND_JPEG",
-  "original_user_failure_root_cause": "NOT_PROVEN",
+  "feature": "clockwise 90 degree button; desktop + enabled local network MJPEG mirror",
+  "angles": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "rotation_persistent": true,
+  "gui_and_web_exe_test": "PASS",
+  "input_crc_unchanged": true,
+  "user_settings_preserved": true,
   "firmware_changed": false,
   "clean_windows": "NOT_RUN",
-  "real_udp_camera": "NOT_RUN_USER_DEFERRED",
-  "old_exe_preserved_at": "D:\\32\\STM32H7\\h7_mac_wk\\output\\CameraHost_20261208\\worktree\\output\\CameraHost\\Roxy_20261208\\CameraHost_original_c5fb20c.exe",
-  "remaining_old_process_terminated": "USER_AUTHORIZED"
+  "old_exe": "D:\\32\\STM32H7\\h7_mac_wk\\output\\CameraHost_20261208\\worktree\\output\\CameraHost\\Rotation_20261208\\CameraHost_before_rotation_9b24f70.exe"
 }

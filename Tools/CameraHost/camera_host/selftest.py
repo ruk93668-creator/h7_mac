@@ -1,6 +1,8 @@
 """单文件部署烟测；合成 UDP 只用于离线测试，不控制板卡。"""
 
 import hashlib
+import http.client
+from contextlib import closing
 import json
 from pathlib import Path
 import socket
@@ -56,9 +58,14 @@ def run(app, output, usb_device=None, usb_format=""):
             with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as reservation:
                 reservation.bind(("127.0.0.1", 0))
                 port = reservation.getsockname()[1]
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as reservation:
+                reservation.bind(("127.0.0.1", 0))
+                web_port = reservation.getsockname()[1]
             window.bind.setCurrentText("127.0.0.1")
             window.peer.setText("127.0.0.1")
             window.port.setValue(port)
+            window.web.setChecked(True)
+            window.web_port.setValue(web_port)
             image = QImage(320, 240, QImage.Format.Format_RGB32)
             image.fill(QColor("#21b69b"))
             buffer = QBuffer()
@@ -95,6 +102,48 @@ def run(app, output, usb_device=None, usb_format=""):
             checks["jpeg_display"] = not window.preview.image.isNull() and window.preview.image.size() == image.size()
             checks["gui_responsive"] = len(tick) > 100
             report["gui_timer_ticks"] = len(tick)
+            # 同一网页连接内检查4次旋转；不再发送新UDP帧也应更新缓存画面。
+            with closing(http.client.HTTPConnection("127.0.0.1", web_port, timeout=3)) as browser:
+                browser.request("GET", "/stream.mjpg")
+                response = browser.getresponse()
+                checks["web_stream_200"] = response.status == 200
+                def read_part():
+                    if response.readline().strip() != b"--camerahost":
+                        raise ValueError("网页MJPEG边界错误")
+                    headers = {}
+                    while True:
+                        line = response.readline()
+                        if line == b"\r\n":
+                            break
+                        if not line:
+                            raise ValueError("网页MJPEG响应提前结束")
+                        key, value = line.decode("ascii").split(":", 1)
+                        headers[key.lower()] = value.strip()
+                    length = int(headers["content-length"])
+                    payload = response.read(length)
+                    if len(payload) != length or response.read(2) != b"\r\n":
+                        raise ValueError("网页JPEG长度错误")
+                    return payload
+                checks["web_zero_degree_original_bytes"] = read_part() == jpeg
+                rotations = []
+                for angle in (90, 180, 270, 0):
+                    window.rotate_button.click()
+                    deadline = time.monotonic() + 3.0
+                    while network.snapshot().get("web_rotation_degrees") != angle and time.monotonic() < deadline:
+                        pump(0.01)
+                    payload = read_part()
+                    decoded = QImage.fromData(payload)
+                    expected = (240, 320) if angle in (90, 270) else (320, 240)
+                    valid = (not decoded.isNull() and (decoded.width(), decoded.height()) == expected and
+                             window.preview.rotation_degrees == angle and
+                             network.snapshot().get("completed_frames") == 100)
+                    if angle == 0:
+                        valid = valid and payload == jpeg
+                    rotations.append({"angle": angle, "jpeg_bytes": len(payload),
+                                      "size": [decoded.width(), decoded.height()], "status": "PASS" if valid else "FAIL"})
+                report["rotation"] = rotations
+                checks["gui_and_web_rotation"] = all(item["status"] == "PASS" for item in rotations)
+                checks["rotation_no_input_crc_error"] = network.snapshot().get("crc_errors") == 0
             window.grab().save(str(output.with_name(output.stem + "_video.png")))
             before = time.monotonic()
             checks["network_disconnect"] = window.disconnect_camera()

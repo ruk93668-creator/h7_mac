@@ -1,0 +1,4369 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-08T13:29:41.007103+00:00",
+  "exe": "D:\\32\\STM32H7\\h7_mac_wk\\output\\CameraHost_20261208\\worktree\\Tools\\CameraHost\\Release\\CameraHost.exe",
+  "exe_sha256": "ce47c49da397e04f16c1d42c513102be65178e172d04c33de6a235c1d381c491",
+  "exe_bytes": 45714260,
+  "analysis_toc": "D:\\32\\STM32H7\\h7_mac_wk\\output\\CameraHost_20261208\\worktree\\Tools\\CameraHost\\build\\pyinstaller\\CameraHost\\Analysis-00.toc",
+  "analysis_sha256": "6363fcacbd661bc5716f9c1d2494398ce45d912afee6e37b9fbf99b6278cce43",
+  "checks": {
+    "analysis_toc_available": true,
+    "required_runtime_plugins_bundled": true,
+    "all_embedded_pe_files_inspected": true,
+    "no_forbidden_framework_or_ffmpeg": true,
+    "no_embedded_external_python_or_helper_exe": true,
+    "original_receiver_module_in_pyz": true,
+    "all_imports_bundled_or_explicit_system": true
+  },
+  "missing_required": [],
+  "forbidden_entries": [],
+  "unexpected_executables": [],
+  "unknown_imports": [],
+  "pe_errors": [],
+  "archive_entry_count": 241,
+  "embedded_pe_count": 100,
+  "pyz_module_count": 134,
+  "archive_names": [
+    "PYZ.pyz",
+    "PySide6\\MSVCP140.dll",
+    "PySide6\\MSVCP140_1.dll",
+    "PySide6\\MSVCP140_2.dll",
+    "PySide6\\Qt6Core.dll",
+    "PySide6\\Qt6Gui.dll",
+    "PySide6\\Qt6Multimedia.dll",
+    "PySide6\\Qt6MultimediaWidgets.dll",
+    "PySide6\\Qt6Network.dll",
+    "PySide6\\Qt6OpenGL.dll",
+    "PySide6\\Qt6Pdf.dll",
+    "PySide6\\Qt6Qml.dll",
+    "PySide6\\Qt6QmlMeta.dll",
+    "PySide6\\Qt6QmlModels.dll",
+    "PySide6\\Qt6QmlWorkerScript.dll",
+    "PySide6\\Qt6Quick.dll",
+    "PySide6\\Qt6Svg.dll",
+    "PySide6\\Qt6VirtualKeyboard.dll",
+    "PySide6\\Qt6Widgets.dll",
+    "PySide6\\QtCore.pyd",
+    "PySide6\\QtGui.pyd",
+    "PySide6\\QtMultimedia.pyd",
+    "PySide6\\QtMultimediaWidgets.pyd",
+    "PySide6\\QtNetwork.pyd",
+    "PySide6\\QtWidgets.pyd",
+    "PySide6\\VCRUNTIME140.dll",
+    "PySide6\\VCRUNTIME140_1.dll",
+    "PySide6\\opengl32sw.dll",
+    "PySide6\\plugins\\imageformats\\qico.dll",
+    "PySide6\\plugins\\imageformats\\qjpeg.dll",
+    "PySide6\\plugins\\multimedia\\windowsmediaplugin.dll",
+    "PySide6\\plugins\\networkinformation\\qnetworklistmanager.dll",
+    "PySide6\\plugins\\platforms\\qwindows.dll",
+    "PySide6\\plugins\\styles\\qmodernwindowsstyle.dll",
+    "PySide6\\plugins\\tls\\qschannelbackend.dll",
+    "PySide6\\pyside6.abi3.dll",
+    "PySide6\\translations\\qt_ar.qm",
+    "PySide6\\translations\\qt_bg.qm",
+    "PySide6\\translations\\qt_ca.qm",
+    "PySide6\\translations\\qt_cs.qm",
+    "PySide6\\translations\\qt_da.qm",
+    "PySide6\\translations\\qt_de.qm",
+    "PySide6\\translations\\qt_en.qm",
+    "PySide6\\translations\\qt_es.qm",
+    "PySide6\\translations\\qt_fa.qm",
+    "PySide6\\translations\\qt_fi.qm",
+    "PySide6\\translations\\qt_fr.qm",
+    "PySide6\\translations\\qt_gd.qm",
+    "PySide6\\translations\\qt_gl.qm",
+    "PySide6\\translations\\qt_he.qm",
+    "PySide6\\translations\\qt_help_ar.qm",
+    "PySide6\\translations\\qt_help_bg.qm",
+    "PySide6\\translations\\qt_help_ca.qm",
+    "PySide6\\translations\\qt_help_cs.qm",
+    "PySide6\\translations\\qt_help_da.qm",
+    "PySide6\\translations\\qt_help_de.qm",
+    "PySide6\\translations\\qt_help_en.qm",
+    "PySide6\\translations\\qt_help_es.qm",
+    "PySide6\\translations\\qt_help_fr.qm",
+    "PySide6\\translations\\qt_help_gl.qm",
+    "PySide6\\translations\\qt_help_hr.qm",
+    "PySide6\\translations\\qt_help_hu.qm",
+    "PySide6\\translations\\qt_help_it.qm",
+    "PySide6\\translations\\qt_help_ja.qm",
+    "PySide6\\translations\\qt_help_ka.qm",
+    "PySide6\\translations\\qt_help_ko.qm",
+    "PySide6\\translations\\qt_help_nl.qm",
+    "PySide6\\translations\\qt_help_nn.qm",
+    "PySide6\\translations\\qt_help_pl.qm",
+    "PySide6\\translations\\qt_help_pt_BR.qm",
+    "PySide6\\translations\\qt_help_ru.qm",
+    "PySide6\\translations\\qt_help_sk.qm",
+    "PySide6\\translations\\qt_help_sl.qm",
+    "PySide6\\translations\\qt_help_sv.qm",
+    "PySide6\\translations\\qt_help_tr.qm",
+    "PySide6\\translations\\qt_help_uk.qm",
+    "PySide6\\translations\\qt_help_zh_CN.qm",
+    "PySide6\\translations\\qt_help_zh_TW.qm",
+    "PySide6\\translations\\qt_hr.qm",
+    "PySide6\\translations\\qt_hu.qm",
+    "PySide6\\translations\\qt_it.qm",
+    "PySide6\\translations\\qt_ja.qm",
+    "PySide6\\translations\\qt_ka.qm",
+    "PySide6\\translations\\qt_ko.qm",
+    "PySide6\\translations\\qt_lg.qm",
+    "PySide6\\translations\\qt_lt.qm",
+    "PySide6\\translations\\qt_lv.qm",
+    "PySide6\\translations\\qt_nl.qm",
+    "PySide6\\translations\\qt_nn.qm",
+    "PySide6\\translations\\qt_pl.qm",
+    "PySide6\\translations\\qt_pt_BR.qm",
+    "PySide6\\translations\\qt_pt_PT.qm",
+    "PySide6\\translations\\qt_ru.qm",
+    "PySide6\\translations\\qt_sk.qm",
+    "PySide6\\translations\\qt_sl.qm",
+    "PySide6\\translations\\qt_sv.qm",
+    "PySide6\\translations\\qt_tr.qm",
+    "PySide6\\translations\\qt_uk.qm",
+    "PySide6\\translations\\qt_zh_CN.qm",
+    "PySide6\\translations\\qt_zh_TW.qm",
+    "PySide6\\translations\\qtbase_ar.qm",
+    "PySide6\\translations\\qtbase_bg.qm",
+    "PySide6\\translations\\qtbase_ca.qm",
+    "PySide6\\translations\\qtbase_cs.qm",
+    "PySide6\\translations\\qtbase_da.qm",
+    "PySide6\\translations\\qtbase_de.qm",
+    "PySide6\\translations\\qtbase_en.qm",
+    "PySide6\\translations\\qtbase_es.qm",
+    "PySide6\\translations\\qtbase_fa.qm",
+    "PySide6\\translations\\qtbase_fi.qm",
+    "PySide6\\translations\\qtbase_fr.qm",
+    "PySide6\\translations\\qtbase_gd.qm",
+    "PySide6\\translations\\qtbase_he.qm",
+    "PySide6\\translations\\qtbase_hr.qm",
+    "PySide6\\translations\\qtbase_hu.qm",
+    "PySide6\\translations\\qtbase_it.qm",
+    "PySide6\\translations\\qtbase_ja.qm",
+    "PySide6\\translations\\qtbase_ka.qm",
+    "PySide6\\translations\\qtbase_ko.qm",
+    "PySide6\\translations\\qtbase_lg.qm",
+    "PySide6\\translations\\qtbase_lv.qm",
+    "PySide6\\translations\\qtbase_nl.qm",
+    "PySide6\\translations\\qtbase_nn.qm",
+    "PySide6\\translations\\qtbase_pl.qm",
+    "PySide6\\translations\\qtbase_pt_BR.qm",
+    "PySide6\\translations\\qtbase_ru.qm",
+    "PySide6\\translations\\qtbase_sk.qm",
+    "PySide6\\translations\\qtbase_sv.qm",
+    "PySide6\\translations\\qtbase_tr.qm",
+    "PySide6\\translations\\qtbase_uk.qm",
+    "PySide6\\translations\\qtbase_zh_CN.qm",
+    "PySide6\\translations\\qtbase_zh_TW.qm",
+    "PySide6\\translations\\qtmultimedia_ar.qm",
+    "PySide6\\translations\\qtmultimedia_bg.qm",
+    "PySide6\\translations\\qtmultimedia_ca.qm",
+    "PySide6\\translations\\qtmultimedia_cs.qm",
+    "PySide6\\translations\\qtmultimedia_da.qm",
+    "PySide6\\translations\\qtmultimedia_de.qm",
+    "PySide6\\translations\\qtmultimedia_en.qm",
+    "PySide6\\translations\\qtmultimedia_es.qm",
+    "PySide6\\translations\\qtmultimedia_fa.qm",
+    "PySide6\\translations\\qtmultimedia_fi.qm",
+    "PySide6\\translations\\qtmultimedia_fr.qm",
+    "PySide6\\translations\\qtmultimedia_hr.qm",
+    "PySide6\\translations\\qtmultimedia_hu.qm",
+    "PySide6\\translations\\qtmultimedia_it.qm",
+    "PySide6\\translations\\qtmultimedia_ja.qm",
+    "PySide6\\translations\\qtmultimedia_ka.qm",
+    "PySide6\\translations\\qtmultimedia_ko.qm",
+    "PySide6\\translations\\qtmultimedia_nl.qm",
+    "PySide6\\translations\\qtmultimedia_nn.qm",
+    "PySide6\\translations\\qtmultimedia_pl.qm",
+    "PySide6\\translations\\qtmultimedia_pt_BR.qm",
+    "PySide6\\translations\\qtmultimedia_ru.qm",
+    "PySide6\\translations\\qtmultimedia_sk.qm",
+    "PySide6\\translations\\qtmultimedia_sv.qm",
+    "PySide6\\translations\\qtmultimedia_tr.qm",
+    "PySide6\\translations\\qtmultimedia_uk.qm",
+    "PySide6\\translations\\qtmultimedia_zh_CN.qm",
+    "PySide6\\translations\\qtmultimedia_zh_TW.qm",
+    "VCRUNTIME140.dll",
+    "VCRUNTIME140_1.dll",
+    "_bz2.pyd",
+    "_ctypes.pyd",
+    "_decimal.pyd",
+    "_hashlib.pyd",
+    "_lzma.pyd",
+    "_queue.pyd",
+    "_socket.pyd",
+    "_ssl.pyd",
+    "api-ms-win-core-console-l1-1-0.dll",
+    "api-ms-win-core-datetime-l1-1-0.dll",
+    "api-ms-win-core-debug-l1-1-0.dll",
+    "api-ms-win-core-errorhandling-l1-1-0.dll",
+    "api-ms-win-core-fibers-l1-1-0.dll",
+    "api-ms-win-core-fibers-l1-1-1.dll",
+    "api-ms-win-core-file-l1-1-0.dll",
+    "api-ms-win-core-file-l1-2-0.dll",
+    "api-ms-win-core-file-l2-1-0.dll",
+    "api-ms-win-core-handle-l1-1-0.dll",
+    "api-ms-win-core-heap-l1-1-0.dll",
+    "api-ms-win-core-interlocked-l1-1-0.dll",
+    "api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+    "api-ms-win-core-libraryloader-l1-1-0.dll",
+    "api-ms-win-core-localization-l1-2-0.dll",
+    "api-ms-win-core-memory-l1-1-0.dll",
+    "api-ms-win-core-namedpipe-l1-1-0.dll",
+    "api-ms-win-core-processenvironment-l1-1-0.dll",
+    "api-ms-win-core-processthreads-l1-1-0.dll",
+    "api-ms-win-core-processthreads-l1-1-1.dll",
+    "api-ms-win-core-profile-l1-1-0.dll",
+    "api-ms-win-core-rtlsupport-l1-1-0.dll",
+    "api-ms-win-core-string-l1-1-0.dll",
+    "api-ms-win-core-synch-l1-1-0.dll",
+    "api-ms-win-core-synch-l1-2-0.dll",
+    "api-ms-win-core-sysinfo-l1-1-0.dll",
+    "api-ms-win-core-sysinfo-l1-2-0.dll",
+    "api-ms-win-core-timezone-l1-1-0.dll",
+    "api-ms-win-core-util-l1-1-0.dll",
+    "api-ms-win-crt-conio-l1-1-0.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-process-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-utility-l1-1-0.dll",
+    "base_library.zip",
+    "libcrypto-1_1.dll",
+    "libffi-8.dll",
+    "libssl-1_1.dll",
+    "licenses\\THIRD_PARTY.txt",
+    "licenses\\generated\\PySide6\\licenses\\LicenseRef-Qt-Commercial.txt",
+    "licenses\\generated\\PySide6_Addons\\licenses\\LicenseRef-Qt-Commercial.txt",
+    "licenses\\generated\\PySide6_Essentials\\licenses\\LicenseRef-Qt-Commercial.txt",
+    "licenses\\generated\\pyinstaller\\licenses\\COPYING.txt",
+    "licenses\\generated\\shiboken6\\licenses\\LicenseRef-Qt-Commercial.txt",
+    "main",
+    "pyi_rth_inspect",
+    "pyi_rth_pyside6",
+    "pyiboot01_bootstrap",
+    "pyimod01_archive",
+    "pyimod02_importers",
+    "pyimod03_ctypes",
+    "pyimod04_pywin32",
+    "python3.dll",
+    "python311.dll",
+    "select.pyd",
+    "shiboken6\\MSVCP140.dll",
+    "shiboken6\\Shiboken.pyd",
+    "shiboken6\\VCRUNTIME140.dll",
+    "shiboken6\\VCRUNTIME140_1.dll",
+    "shiboken6\\shiboken6.abi3.dll",
+    "struct",
+    "ucrtbase.dll",
+    "unicodedata.pyd"
+  ],
+  "pyz_modules": [
+    "PySide6",
+    "PySide6.support",
+    "PySide6.support.deprecated",
+    "__future__",
+    "_compat_pickle",
+    "_compression",
+    "_py_abc",
+    "_pydecimal",
+    "_pyi_rth_utils",
+    "_pyi_rth_utils.qt",
+    "_strptime",
+    "_threading_local",
+    "argparse",
+    "ast",
+    "base64",
+    "bisect",
+    "bz2",
+    "calendar",
+    "camera_host",
+    "camera_host.camera",
+    "camera_host.config",
+    "camera_host.gui",
+    "camera_host.network",
+    "camera_host.orientation",
+    "camera_host.platform",
+    "camera_host.selftest",
+    "camera_host.usb",
+    "contextlib",
+    "contextvars",
+    "copy",
+    "csv",
+    "ctypes",
+    "ctypes._endian",
+    "dataclasses",
+    "datetime",
+    "decimal",
+    "dis",
+    "email",
+    "email._encoded_words",
+    "email._header_value_parser",
+    "email._parseaddr",
+    "email._policybase",
+    "email.base64mime",
+    "email.charset",
+    "email.contentmanager",
+    "email.encoders",
+    "email.errors",
+    "email.feedparser",
+    "email.generator",
+    "email.header",
+    "email.headerregistry",
+    "email.iterators",
+    "email.message",
+    "email.parser",
+    "email.policy",
+    "email.quoprimime",
+    "email.utils",
+    "fnmatch",
+    "fractions",
+    "getopt",
+    "gettext",
+    "gzip",
+    "hashlib",
+    "hmac",
+    "html",
+    "html.entities",
+    "http",
+    "http.client",
+    "http.server",
+    "importlib",
+    "importlib._abc",
+    "importlib._bootstrap",
+    "importlib._bootstrap_external",
+    "importlib.abc",
+    "importlib.machinery",
+    "importlib.metadata",
+    "importlib.metadata._adapters",
+    "importlib.metadata._collections",
+    "importlib.metadata._functools",
+    "importlib.metadata._itertools",
+    "importlib.metadata._meta",
+    "importlib.metadata._text",
+    "importlib.readers",
+    "importlib.resources",
+    "importlib.resources._adapters",
+    "importlib.resources._common",
+    "importlib.resources._itertools",
+    "importlib.resources._legacy",
+    "importlib.resources.abc",
+    "importlib.resources.readers",
+    "importlib.util",
+    "inspect",
+    "ipaddress",
+    "json",
+    "json.decoder",
+    "json.encoder",
+    "json.scanner",
+    "logging",
+    "logging.handlers",
+    "lzma",
+    "mimetypes",
+    "numbers",
+    "opcode",
+    "pathlib",
+    "pickle",
+    "pprint",
+    "py_compile",
+    "queue",
+    "quopri",
+    "random",
+    "selectors",
+    "shiboken6",
+    "shutil",
+    "signal",
+    "smtplib",
+    "socket",
+    "socketserver",
+    "ssl",
+    "statistics",
+    "string",
+    "stringprep",
+    "subprocess",
+    "tarfile",
+    "tempfile",
+    "textwrap",
+    "threading",
+    "token",
+    "tokenize",
+    "tracemalloc",
+    "typing",
+    "udp_video_receiver",
+    "urllib",
+    "urllib.parse",
+    "zipfile"
+  ],
+  "binaries": [
+    {
+      "archive_path": "<CameraHost.exe bootloader>",
+      "bytes": 45714260,
+      "sha256": "ce47c49da397e04f16c1d42c513102be65178e172d04c33de6a235c1d381c491",
+      "analysis_source": null,
+      "dependencies": [
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "COMCTL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ADVAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "GDI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\MSVCP140.dll",
+      "bytes": 549176,
+      "sha256": "4c667b706893593812cd111b369ba6a77f54d1f1b1ae87cf3bf37692663cfba2",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\MSVCP140.dll",
+      "dependencies": [
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\MSVCP140_1.dll",
+      "bytes": 27448,
+      "sha256": "d419d24b0a76366f5c9d908b0e45fe70e9e9154bb8ad5f3de42070f2337f857b",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\MSVCP140_1.dll",
+      "dependencies": [
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\MSVCP140_2.dll",
+      "bytes": 271672,
+      "sha256": "89917964abb6ca16a260cab258e180c3abc239b5af00eed659d0edf0efdd339c",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\MSVCP140_2.dll",
+      "dependencies": [
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6Core.dll",
+      "bytes": 10363704,
+      "sha256": "d6a3c37c5263c5d418fc0e80b722bc9fca7c0859e6f635f9624a2fde00bdc653",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6Core.dll",
+      "dependencies": [
+        {
+          "dll": "api-ms-win-core-synch-l1-2-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MPR.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USERENV.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ADVAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "AUTHZ.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "NETAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ntdll.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ole32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "SHELL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "VERSION.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "WINMM.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "WS2_32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "icuuc.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-winrt-l1-1-0.dll",
+          "kind": "import",
+          "category": "WINDOWS_API_SET"
+        },
+        {
+          "dll": "api-ms-win-core-winrt-error-l1-1-1.dll",
+          "kind": "import",
+          "category": "WINDOWS_API_SET"
+        },
+        {
+          "dll": "OLEAUT32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6Gui.dll",
+      "bytes": 9546552,
+      "sha256": "ae29b005f51b6850bf57fa06fced0dc8c7039fd6fafc3bfbcfe76e38adc7abf1",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6Gui.dll",
+      "dependencies": [
+        {
+          "dll": "d3d11.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "dxgi.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "d3d12.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "GDI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ole32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "SHELL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "UxTheme.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "DWrite.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140_2.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6Multimedia.dll",
+      "bytes": 1285432,
+      "sha256": "8974c64e7056179f81c9ce6d918b1956fe39e2dcf027b22e15ec0ab35ae883ec",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6Multimedia.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Network.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "AVRT.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "PROPSYS.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ole32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6MultimediaWidgets.dll",
+      "bytes": 62776,
+      "sha256": "b7ee9d76383bb3081c95d3d8fabdd5a451ecbccee00f05e1e50568a965d3253d",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6MultimediaWidgets.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Multimedia.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Widgets.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6Network.dll",
+      "bytes": 1751352,
+      "sha256": "dd3512d1c5ed062d30c98426cd0a850f13e0cf31437afb5b0b474132b9c52922",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6Network.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "ADVAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "DNSAPI.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "IPHLPAPI.DLL",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Secur32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "WINHTTP.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "WS2_32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6OpenGL.dll",
+      "bytes": 1988408,
+      "sha256": "d51088f16db8c96dba7ef3c1474e611adb3ebdb211fea35b8e755d2a7407f7ad",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6OpenGL.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6Pdf.dll",
+      "bytes": 4620600,
+      "sha256": "6fc87c84a723b05a0a3d7dce87083d25d23b1558e8806ff1cc7952bb9c5c9779",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6Pdf.dll",
+      "dependencies": [
+        {
+          "dll": "ADVAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "GDI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Network.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "WINMM.dll",
+          "kind": "delay_import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6Qml.dll",
+      "bytes": 5337912,
+      "sha256": "514fc8d9ff0754d2bcb446bbe0f6cc421213d92c8c1870e4cf787e4e176d51f6",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6Qml.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Network.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6QmlMeta.dll",
+      "bytes": 159032,
+      "sha256": "c6e8b02ad52e01e0e865a085b629b08629fbe5c68146425d4cefdcaaef7a8462",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6QmlMeta.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6QmlModels.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6QmlWorkerScript.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Qml.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6QmlModels.dll",
+      "bytes": 990008,
+      "sha256": "066e72ad668ff02dcf530805d071313f9e89d9f1fb49a522aa4ed52712741bf2",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6QmlModels.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Qml.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6QmlWorkerScript.dll",
+      "bytes": 79672,
+      "sha256": "c037ab72fb9c1c1ebbe47f70b8a35d440537765ef6207424aae0c16fea26eda1",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6QmlWorkerScript.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Qml.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6Quick.dll",
+      "bytes": 6569272,
+      "sha256": "900a493625af1f7d9fe6071b9aaee15e560cc7afc122702656723539ed81975f",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6Quick.dll",
+      "dependencies": [
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6QmlMeta.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6QmlModels.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Qml.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Network.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6OpenGL.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140_2.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6Svg.dll",
+      "bytes": 609080,
+      "sha256": "1eac8f7415b311a88cb3cb4e25c3098d0e059c24c831fbbb13f43a80f0df06b7",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6Svg.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6VirtualKeyboard.dll",
+      "bytes": 427832,
+      "sha256": "a14fac89759569965dbeb45b2a13e592c0bce0cc559adaa32145fcb92de016f9",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6VirtualKeyboard.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Quick.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Qml.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\Qt6Widgets.dll",
+      "bytes": 6497080,
+      "sha256": "ff0df9e2e6827e035f0731a4cedfc6333f4602bca00775e56346f27032406b74",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\Qt6Widgets.dll",
+      "dependencies": [
+        {
+          "dll": "dwmapi.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "UxTheme.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "GDI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\QtCore.pyd",
+      "bytes": 3345720,
+      "sha256": "74f96322c5e9cea73aefd2ed5870e5275336b31f552fcd32f12fc81d23f1bc6f",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\QtCore.pyd",
+      "dependencies": [
+        {
+          "dll": "pyside6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "shiboken6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "python3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\QtGui.pyd",
+      "bytes": 3901240,
+      "sha256": "7bef20046045199c037b7cbfedaa1c5464730fa948b2c9ec8afbf718e63774d4",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\QtGui.pyd",
+      "dependencies": [
+        {
+          "dll": "pyside6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\QtMultimedia.pyd",
+      "bytes": 572728,
+      "sha256": "646fc4ace4829c18eedf95deac00258d827d4a704b694027bd1f22162cd17fae",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\QtMultimedia.pyd",
+      "dependencies": [
+        {
+          "dll": "pyside6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Multimedia.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "shiboken6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "python3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\QtMultimediaWidgets.pyd",
+      "bytes": 142136,
+      "sha256": "f981edac53ff963a858d4c6a2926769788f88524ae07431b92d900d74e22b216",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\QtMultimediaWidgets.pyd",
+      "dependencies": [
+        {
+          "dll": "pyside6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6MultimediaWidgets.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "shiboken6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "python3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Widgets.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\QtNetwork.pyd",
+      "bytes": 1009464,
+      "sha256": "c5038bb71fc9d57330fa2d8eeec65aab69fcf02687cc8f54dbfb5995cfec6a71",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\QtNetwork.pyd",
+      "dependencies": [
+        {
+          "dll": "pyside6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Network.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "shiboken6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "python3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\QtWidgets.pyd",
+      "bytes": 4857656,
+      "sha256": "f12f4ca641998e5706d5f7b0023147d573f0f2d2361e26dadf31bdbf05fbfd1d",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\QtWidgets.pyd",
+      "dependencies": [
+        {
+          "dll": "pyside6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Widgets.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\VCRUNTIME140.dll",
+      "bytes": 116024,
+      "sha256": "f893ae75a1a24eea174d982f94bc80ce2448201eaa919a73c0653a5657685de4",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\VCRUNTIME140.dll",
+      "dependencies": [
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\VCRUNTIME140_1.dll",
+      "bytes": 41272,
+      "sha256": "48aa2783793ea18ab3c2c71d420d4fff9814e662a1ff810053c6e5250061a716",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\VCRUNTIME140_1.dll",
+      "dependencies": [
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\opengl32sw.dll",
+      "bytes": 20639544,
+      "sha256": "34b444c016289b560662ff896deceb7f4b2c0723aed3d319ae167c9186ce42b3",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\opengl32sw.dll",
+      "dependencies": [
+        {
+          "dll": "imagehlp.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "SHELL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ADVAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "GDI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\plugins\\imageformats\\qico.dll",
+      "bytes": 46904,
+      "sha256": "1684fd56f1758167f7b3ac011264ae5859b3cf6113e381626ec3dc1d3122fe52",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qico.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\plugins\\imageformats\\qjpeg.dll",
+      "bytes": 591672,
+      "sha256": "6517345ac19f5c489daeadc029d0018bbdc09d8e1031c60d714557972f22c6d4",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\plugins\\imageformats\\qjpeg.dll",
+      "dependencies": [
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\plugins\\multimedia\\windowsmediaplugin.dll",
+      "bytes": 308536,
+      "sha256": "e42d7d72351d333195646e29269857d9a2ab0454a0eef28c213d0b9b540ce095",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\plugins\\multimedia\\windowsmediaplugin.dll",
+      "dependencies": [
+        {
+          "dll": "d3d9.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "dxva2.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "EVR.dll",
+          "kind": "import",
+          "category": "WINDOWS_OPTIONAL_MEDIA_FOUNDATION"
+        },
+        {
+          "dll": "MF.dll",
+          "kind": "import",
+          "category": "WINDOWS_OPTIONAL_MEDIA_FOUNDATION"
+        },
+        {
+          "dll": "MFPlat.DLL",
+          "kind": "import",
+          "category": "WINDOWS_OPTIONAL_MEDIA_FOUNDATION"
+        },
+        {
+          "dll": "MFReadWrite.dll",
+          "kind": "import",
+          "category": "WINDOWS_OPTIONAL_MEDIA_FOUNDATION"
+        },
+        {
+          "dll": "ole32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "PROPSYS.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "WINMM.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6Multimedia.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "SHELL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\plugins\\networkinformation\\qnetworklistmanager.dll",
+      "bytes": 79160,
+      "sha256": "e571a4b4e582738cd1bc4889cb2896635c2543baff408442701b6706a1b4a86e",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\plugins\\networkinformation\\qnetworklistmanager.dll",
+      "dependencies": [
+        {
+          "dll": "OLEAUT32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6Network.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "ole32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "api-ms-win-core-winrt-l1-1-0.dll",
+          "kind": "import",
+          "category": "WINDOWS_API_SET"
+        },
+        {
+          "dll": "api-ms-win-core-winrt-error-l1-1-1.dll",
+          "kind": "import",
+          "category": "WINDOWS_API_SET"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\plugins\\platforms\\qwindows.dll",
+      "bytes": 991032,
+      "sha256": "bf6dbc3009f386fa22f0ced560bea6bbf3e0e0b4442d2fb855db67cffce49dbf",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\plugins\\platforms\\qwindows.dll",
+      "dependencies": [
+        {
+          "dll": "ADVAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "dwmapi.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "GDI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "IMM32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ole32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "OLEAUT32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "SETUPAPI.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "SHELL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "SHLWAPI.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "WINMM.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "WTSAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "api-ms-win-shcore-scaling-l1-1-1.dll",
+          "kind": "import",
+          "category": "WINDOWS_API_SET"
+        },
+        {
+          "dll": "COMDLG32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "d3d9.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "api-ms-win-core-winrt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "WINDOWS_API_SET"
+        },
+        {
+          "dll": "api-ms-win-core-winrt-l1-1-0.dll",
+          "kind": "import",
+          "category": "WINDOWS_API_SET"
+        },
+        {
+          "dll": "UIAutomationCore.DLL",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-winrt-error-l1-1-1.dll",
+          "kind": "import",
+          "category": "WINDOWS_API_SET"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\plugins\\styles\\qmodernwindowsstyle.dll",
+      "bytes": 240440,
+      "sha256": "a7a6424c23bf371bd28a404a196b210971726f6f2a87b63aac185a5e6e40da71",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\plugins\\styles\\qmodernwindowsstyle.dll",
+      "dependencies": [
+        {
+          "dll": "dwmapi.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "GDI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "UxTheme.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6Widgets.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Gui.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\plugins\\tls\\qschannelbackend.dll",
+      "bytes": 247608,
+      "sha256": "14abc5b245c0f2e03f7bc0b474a8db2ecb441c7300a8a8b16fb865eaf2674619",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\plugins\\tls\\qschannelbackend.dll",
+      "dependencies": [
+        {
+          "dll": "CRYPT32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Secur32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "bcrypt.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ncrypt.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "Qt6Network.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "PySide6\\pyside6.abi3.dll",
+      "bytes": 255288,
+      "sha256": "d0b5c701fb3a8ea839e72b602058f3960935156ebeca084893c54c99e54dd707",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PySide6\\pyside6.abi3.dll",
+      "dependencies": [
+        {
+          "dll": "shiboken6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "python3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "Qt6Core.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "VCRUNTIME140.dll",
+      "bytes": 109392,
+      "sha256": "a8f950b4357ec12cfccddc9094cca56a3d5244b95e09ea6e9a746489f2d58736",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\VCRUNTIME140.dll",
+      "dependencies": [
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "VCRUNTIME140_1.dll",
+      "bytes": 49520,
+      "sha256": "e4b533a94e02c574780e4b333fcf0889f65ed00d39e32c0fbbda2116f185873f",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\VCRUNTIME140_1.dll",
+      "dependencies": [
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "_bz2.pyd",
+      "bytes": 84760,
+      "sha256": "a4dd883257a7ace84f96bcc6cd59e22d843d0db080606defae32923fc712c75a",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\_bz2.pyd",
+      "dependencies": [
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "_ctypes.pyd",
+      "bytes": 123664,
+      "sha256": "ee543453ac1a2b9b52e80dc66207d3767012ca24ce2b44206804767f37443902",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\_ctypes.pyd",
+      "dependencies": [
+        {
+          "dll": "libffi-8.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "ole32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "OLEAUT32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "_decimal.pyd",
+      "bytes": 253200,
+      "sha256": "93eb9d1859edca1c29594491863bf3d72af70b9a4240e0d9dd171f668f4f8614",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\_decimal.pyd",
+      "dependencies": [
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "_hashlib.pyd",
+      "bytes": 65304,
+      "sha256": "e557873d5ad59fd6bd29d0f801ad0651dbb8d9ac21545defe508089e92a15e29",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\_hashlib.pyd",
+      "dependencies": [
+        {
+          "dll": "libcrypto-1_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "_lzma.pyd",
+      "bytes": 158992,
+      "sha256": "1796038480754a680f33a4e37c8b5673cc86c49281a287dc0c5cae984d0cb4bb",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\_lzma.pyd",
+      "dependencies": [
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "_queue.pyd",
+      "bytes": 32528,
+      "sha256": "35609869edc57d806925ec52cca9bc5a035e30d5f40549647d4da6d7983f8659",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\_queue.pyd",
+      "dependencies": [
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "_socket.pyd",
+      "bytes": 79640,
+      "sha256": "74181072392a3727049ea3681fe9e59516373809ced53e08f6da7c496b76e117",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\_socket.pyd",
+      "dependencies": [
+        {
+          "dll": "WS2_32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "IPHLPAPI.DLL",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "_ssl.pyd",
+      "bytes": 161040,
+      "sha256": "5160500474ec95d4f3af7e467cc70cb37bec1d12545f0299aab6d69cea106c69",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\_ssl.pyd",
+      "dependencies": [
+        {
+          "dll": "WS2_32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "CRYPT32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "libcrypto-1_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "libssl-1_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "api-ms-win-core-console-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "015bd08815c7b934a8952c3a7578e9ce59f21136e8a880d42bbd414bec2c6058",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-console-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-datetime-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "5534812cdbdae94ba45cb216e5eb9af686b853948df54365103555abbbaf9d9a",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-datetime-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-debug-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "837d2b1b2cd03e03fc6ccb050698b6b5763af17c201304872342a5eae9e0a2d2",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-debug-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-errorhandling-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "de43b165f568c276c00e95acd454e3092f352a18e95874595f4f4658c06d2ec7",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-errorhandling-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-fibers-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "3cebc45bf479ad74cfabf2c6bfd4994d7ad639ed1221025981d19cedf9ce0416",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-fibers-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-fibers-l1-1-1.dll",
+      "bytes": 22872,
+      "sha256": "5ef70308bcca628ce6b0e2856b15b1c7ae340c3f9bbbc4c1071d8c191a34a5c3",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-fibers-l1-1-1.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-file-l1-1-0.dll",
+      "bytes": 27008,
+      "sha256": "250ac829f2617bcac1c6e5b8c4f630462e20765863ba573526a3e11bbfb94a9a",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-file-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-file-l1-2-0.dll",
+      "bytes": 22888,
+      "sha256": "ae14079a114733f60ce87b92cba42acd8083c2cd67594e53bc37dc0b97a4b465",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-file-l1-2-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-file-l2-1-0.dll",
+      "bytes": 22912,
+      "sha256": "914bf26a298713119477ea0a8e7bd43171b91344ebe24fb47ad77c49686e3d87",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-file-l2-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-handle-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "ab5489955e371b15f77906c08ec3c7affe2c7a46a08c514ca628768b4478974b",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-handle-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-heap-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "c70f9644d8377fa39c5b71f2e9734c1400d7598904fdeb772e8502099982dcb7",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-heap-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-interlocked-l1-1-0.dll",
+      "bytes": 22888,
+      "sha256": "f8129710188e407bb0e6f46d30aeba277d67b947ece5fe09e883fde2323f3ae6",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-interlocked-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "bytes": 22888,
+      "sha256": "5200b16cb2ddc61cfc07373a9a84aa85a3ab50806ca96c879c883275832944c1",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-libraryloader-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "48786fb88b001dcd1f63acea903d3ca9cc0b3060d5a325e3f2f3cbc3bfd53166",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-libraryloader-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-localization-l1-2-0.dll",
+      "bytes": 22872,
+      "sha256": "9ec3898f7eba91faa28b51616c211a2689e3a13aeef8de6e13cb674e49d689eb",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-localization-l1-2-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-memory-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "3a6cbc524c99e1cd80d5368f5601402a37ad602528b1ab628093573ef638eb3b",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-memory-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-namedpipe-l1-1-0.dll",
+      "bytes": 22888,
+      "sha256": "97145ef89c44949fcf0f04ac834a8bc7d687ef49ee73ae9fc32f3c11136b7201",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-namedpipe-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-processenvironment-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "8bc7c10b1851aea644e9c9f381cdb935e091fee6b0be3d3aedc6fffaac96adb7",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-processenvironment-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-processthreads-l1-1-0.dll",
+      "bytes": 22912,
+      "sha256": "d8030b777617c71f0f94564607699dbf7561487d779db9756aed378c5675213f",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-processthreads-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-processthreads-l1-1-1.dll",
+      "bytes": 22872,
+      "sha256": "f5e676713340f73a03a3d41a6ec9883b431da7d16c7f07bd0a920fb80e6c0753",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-processthreads-l1-1-1.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-profile-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "f023d47e44d3eea6b0743580f57e8c6ba81e79d5ebfa7da26250076c647b980e",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-profile-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "bytes": 22888,
+      "sha256": "9746d8930704153578a628c010638a5f818ffe5a927e25591b108e256dc6afca",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-string-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "7c53ae24c982d16ffd1bf7f918d115b11b7f30e57bc7feaa18cb9781e4abb926",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-string-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-synch-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "56d9d62ca5dba79a6581b8d574a7d8b2a64a5ecb71e47dcf06ed0285708b1859",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-synch-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-synch-l1-2-0.dll",
+      "bytes": 22888,
+      "sha256": "f6482bbec5612c39ecb4822787a333f2b7570f7a5f922a4059be41ba957bb372",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-synch-l1-2-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-sysinfo-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "272d02765fdd3582618236c2d309abba069642f9bc1062ede069d0c144e17007",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-sysinfo-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-sysinfo-l1-2-0.dll",
+      "bytes": 22912,
+      "sha256": "8a0900788859d0eb51c2f48f50cc6ed376a120b518100fa20e11d7702ccde260",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-sysinfo-l1-2-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-timezone-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "ff35de6c03812b332e140f17dade25c5dd4775156da9eeb1eaae3fddd27236ec",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-timezone-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-core-util-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "191ef3e98641a57296f19d572d8eb62489470ff1ef6030d136af170c2f835173",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-core-util-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-conio-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "54ee5ec719a051496ff60aa00dbeaa94b9a7d2cdac27fe9b7317f1a666b6a2aa",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\jxrlib\\jxrlib\\bin\\api-ms-win-crt-conio-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-convert-l1-1-0.dll",
+      "bytes": 26992,
+      "sha256": "8b94662429171019fcd63c70bbf2095a075170599704a5e7dcdbe3da13f3a429",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-convert-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-environment-l1-1-0.dll",
+      "bytes": 22912,
+      "sha256": "39e5929593709e8af3bc9e0a75ec1155778d6f4a247f4cdfc58928ad6db88434",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-environment-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "5a8ecebac32edf4e1f3c5c6c1c8ea1a1add6cda4f9c9cb26f752fb295bea6865",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-filesystem-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-heap-l1-1-0.dll",
+      "bytes": 22872,
+      "sha256": "c71080cbcb43bf1f8f3e391deb12a582eb0abefc80946f340675a2c616e4feb4",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-heap-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-locale-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "6c68648e524187e03c4ad9aaa4a99113c6ee9f29fb39cc0ed93f951975138e63",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-locale-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-math-l1-1-0.dll",
+      "bytes": 31064,
+      "sha256": "d4fbcccbe29371cbce431e43b2eb4f7ba9a6f04a3d740a071f02457a505e9dc8",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-math-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-process-l1-1-0.dll",
+      "bytes": 22896,
+      "sha256": "47c1935942e3ac0812e4dcf18c0e265e565f0194a3349111c299712f5565f7ac",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\jxrlib\\jxrlib\\bin\\api-ms-win-crt-process-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "bytes": 26968,
+      "sha256": "72adc1b3677e0814d9c4ebf0964000e84bb2acf67336c8963061665e44f78029",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-runtime-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "bytes": 26968,
+      "sha256": "900afc3989673c9bb1a687ed38c192f46db9e6ba6d11a668898a539e7fc23798",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-stdio-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-string-l1-1-0.dll",
+      "bytes": 26968,
+      "sha256": "fcf12466cc12fd3b73611fc0763a5a1f9d44e90349513c34a0c83b0f36421793",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-string-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-time-l1-1-0.dll",
+      "bytes": 22912,
+      "sha256": "886e57c4a6adb299b38f02945369f590a67da4e79a798359fc60aaa067212d7c",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-time-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "api-ms-win-crt-utility-l1-1-0.dll",
+      "bytes": 22912,
+      "sha256": "5f8f26b216ade615b67a41f6fbbb910972fc6153315a65bb8f09912be50215b1",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\api-ms-win-crt-utility-l1-1-0.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "libcrypto-1_1.dll",
+      "bytes": 3445016,
+      "sha256": "f20eb4efd8647b5273fdaafceb8ccb2b8ba5329665878e01986cbfc1e6832c44",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\libcrypto-1_1.dll",
+      "dependencies": [
+        {
+          "dll": "WS2_32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ADVAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "USER32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "bcrypt.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "libffi-8.dll",
+      "bytes": 39696,
+      "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\libffi-8.dll",
+      "dependencies": [
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "libssl-1_1.dll",
+      "bytes": 704792,
+      "sha256": "c8f7237e7040a73c2bea567acc9cec373aadd48654aaac6122416e160f08ca13",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\libssl-1_1.dll",
+      "dependencies": [
+        {
+          "dll": "libcrypto-1_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "python3.dll",
+      "bytes": 67352,
+      "sha256": "520169aa6cf49d7ee724d1178de1be0e809e4bdcf671e06f3d422a0dd5fd294a",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python3.dll",
+      "dependencies": []
+    },
+    {
+      "archive_path": "python311.dll",
+      "bytes": 5762840,
+      "sha256": "a811c7516f531f1515d10743ae78004dd627eba0dc2d3bc0d2e033b2722043ce",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\python311.dll",
+      "dependencies": [
+        {
+          "dll": "VERSION.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "WS2_32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "api-ms-win-core-path-l1-1-0.dll",
+          "kind": "import",
+          "category": "WINDOWS_API_SET"
+        },
+        {
+          "dll": "bcrypt.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "ADVAPI32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-process-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-conio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "select.pyd",
+      "bytes": 30480,
+      "sha256": "c4aa9a106381835cfb5f9badfb9d77df74338bc66e69183757a5a3774ccdaccf",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\select.pyd",
+      "dependencies": [
+        {
+          "dll": "WS2_32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "shiboken6\\MSVCP140.dll",
+      "bytes": 549176,
+      "sha256": "fd4a8c046fa3fea9ca6132f50cf8a56cf1e783b2d3093ba5c85fa063bc6b3845",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\shiboken6\\MSVCP140.dll",
+      "dependencies": [
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "shiboken6\\Shiboken.pyd",
+      "bytes": 33592,
+      "sha256": "2f6f3a694f675b1dafdae26903191613c02866ab48e02591ae34ca1a3b1284f1",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\shiboken6\\Shiboken.pyd",
+      "dependencies": [
+        {
+          "dll": "shiboken6.abi3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "python3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "shiboken6\\VCRUNTIME140.dll",
+      "bytes": 116024,
+      "sha256": "de617641d82eac15595d2e39394163ac33e49bb032cf2c2ea0044ed39d3675e9",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\shiboken6\\VCRUNTIME140.dll",
+      "dependencies": [
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "shiboken6\\VCRUNTIME140_1.dll",
+      "bytes": 41272,
+      "sha256": "fa577d54bd10a91e52472da784a619da6cf241af45f0a0c48b27e91fa0fe6104",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\shiboken6\\VCRUNTIME140_1.dll",
+      "dependencies": [
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    },
+    {
+      "archive_path": "shiboken6\\shiboken6.abi3.dll",
+      "bytes": 394040,
+      "sha256": "de3c6b2ed5f75c9ac0de4a6844b653b3b9d09263ce68c2b5fc25a96c5c3e8469",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\shiboken6\\shiboken6.abi3.dll",
+      "dependencies": [
+        {
+          "dll": "python3.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        },
+        {
+          "dll": "MSVCP140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "ucrtbase.dll",
+      "bytes": 1362264,
+      "sha256": "3239227d27667ba20d10a880751924e5719de0078f9fce232d149d383f7681f6",
+      "analysis_source": "C:\\Users\\29062\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\libheif\\libheif\\bin\\ucrtbase.dll",
+      "dependencies": [
+        {
+          "dll": "api-ms-win-core-errorhandling-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-heap-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-processthreads-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-libraryloader-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-sysinfo-l1-2-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-synch-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-debug-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-processenvironment-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-file-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-memory-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-fibers-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-file-l1-2-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-localization-l1-2-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-fibers-l1-1-1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-datetime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-sysinfo-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-processthreads-l1-1-1.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-console-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-handle-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-namedpipe-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-timezone-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-file-l2-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-synch-l1-2-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-profile-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-util-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-core-interlocked-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        }
+      ]
+    },
+    {
+      "archive_path": "unicodedata.pyd",
+      "bytes": 1141016,
+      "sha256": "8fbed20e9225ff82132e97b4fefbb5ddbc10c062d9e3f920a6616ab27bb5b0fb",
+      "analysis_source": "C:\\Users\\29062\\AppData\\Local\\Programs\\Python\\Python311\\DLLs\\unicodedata.pyd",
+      "dependencies": [
+        {
+          "dll": "python311.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "kind": "import",
+          "category": "BUNDLED"
+        },
+        {
+          "dll": "KERNEL32.dll",
+          "kind": "import",
+          "category": "WINDOWS_SYSTEM"
+        }
+      ]
+    }
+  ],
+  "clean_windows": "NOT_RUN",
+  "system_reference": {
+    "icuuc.dll": "https://learn.microsoft.com/en-us/windows/win32/intl/international-components-for-unicode--icu-",
+    "UIAutomationCore.dll": "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview"
+  },
+  "limitations": [
+    "This is a static final-archive dependency audit, not clean Windows execution.",
+    "A DLL found on this development host is not proof that a pristine machine provides it.",
+    "Media Foundation is an optional USB dependency on Windows N; network preview must remain usable.",
+    "Dynamic LoadLibrary targets may not appear in PE import tables; runtime module and plugin tests remain necessary.",
+    "No embedded python.exe does not alone prove no subprocess invocation; review the source and process/runtime evidence."
+  ]
+}

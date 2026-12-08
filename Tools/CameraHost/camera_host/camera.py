@@ -2,6 +2,8 @@
 
 from PySide6.QtCore import QObject, Signal
 
+from .orientation import validate_rotation
+
 
 class CameraManager(QObject):
     frame_ready = Signal(object)
@@ -13,6 +15,7 @@ class CameraManager(QObject):
         super().__init__(parent)
         self.backends = {"network": network, "usb": usb}
         self.active = None
+        self.rotation_degrees = 0
         for backend in self.backends.values():
             backend.frame_ready.connect(lambda frame, owner=backend: self._forward(owner, self.frame_ready, frame))
             backend.status_changed.connect(lambda text, owner=backend: self._forward(owner, self.status_changed, text))
@@ -22,6 +25,14 @@ class CameraManager(QObject):
     def _forward(self, owner, signal, value):
         if owner is self.active:
             signal.emit(value)
+
+    def set_rotation(self, degrees):
+        """更新显示方向；网页后台异步应用，不重启摄像头会话。"""
+        angle = validate_rotation(degrees)
+        setter = getattr(self.backends["network"], "set_rotation", None)
+        if setter is not None:
+            setter(angle)
+        self.rotation_degrees = angle
 
     def connect_camera(self, mode, config):
         if mode not in self.backends:
