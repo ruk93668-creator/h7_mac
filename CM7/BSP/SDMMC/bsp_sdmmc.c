@@ -454,6 +454,7 @@ SysResult_t BSP_SDMMC_EnableTransferMode(void)
     if (result == SYS_OK)
     {
 
+#if !defined(BSP_SDMMC_NORMAL_SPEED_ONLY)
         //只对宣告高速能力的卡尝试切换，失败不能冒充默认模式继续使用
         if (s_sd.SdCard.CardSpeed == CARD_HIGH_SPEED || s_sd.SdCard.CardSpeed == CARD_ULTRA_HIGH_SPEED)
         {
@@ -462,6 +463,7 @@ SysResult_t BSP_SDMMC_EnableTransferMode(void)
             if (result == SYS_OK)
                 s_io.high_speed = 1U;
         }
+#endif
         if (result == SYS_OK)
         {
 
