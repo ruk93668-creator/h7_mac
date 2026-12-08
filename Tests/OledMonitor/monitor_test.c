@@ -19,6 +19,52 @@ uint32_t g_monitor_frame_address;
 
 //保存测试输入、总线事务和受保护的独立Framebuffer
 static IpcApplicationView_t s_view;
+static IpcProductSnapshot_t s_product;
+static IpcProductResponse_t s_product_response;
+static volatile IpcProductCommand_t s_product_command;
+static bool s_product_available, s_product_pending;
+static uint32_t s_product_requests;
+
+SysResult_t IPC_ProductClient_Read(IpcProductSnapshot_t *snapshot, uint32_t now)
+{
+    (void)now;
+    if (!s_product_available)
+        return SYS_ERR_INVALID_STATE;
+    *snapshot = s_product;
+    return SYS_OK;
+}
+
+SysResult_t IPC_ProductClient_ReadStamp(uint32_t *generation, uint32_t *received, uint32_t now)
+{
+    *generation = 1U;
+    *received = now;
+    return s_product_available ? SYS_OK : SYS_ERR_INVALID_STATE;
+}
+
+SysResult_t IPC_ProductClient_BindIntent(IpcProductCommand_t *intent, uint32_t now)
+{
+    (void)intent;
+    (void)now;
+    return s_product_available ? SYS_OK : SYS_ERR_INVALID_STATE;
+}
+
+SysResult_t IPC_ProductClient_Request(const IpcProductCommand_t *intent, uint32_t now)
+{
+    (void)now;
+    if (!s_product_available)
+        return SYS_ERR_INVALID_STATE;
+    s_product_command = *intent;
+    s_product_requests++;
+    s_product_pending = true;
+    return SYS_OK;
+}
+
+SysResult_t IPC_ProductClient_ReadResponse(IpcProductResponse_t *response, bool *pending)
+{
+    *response = s_product_response;
+    *pending = s_product_pending;
+    return SYS_OK;
+}
 static SysResult_t s_view_result, s_submit_result, s_completion;
 static uint32_t s_now, s_active, s_ready, s_tx_count, s_view_calls;
 static uint32_t s_sync_a4, s_sync_a5;
@@ -218,30 +264,24 @@ static uint32_t UiCase(uint32_t id)
     else if(id==40U){IpcApplicationCache_t cache={0};IPC_Application_Observe(&cache,&s_view.application,0xfffffff0U);CHECK(IPC_Application_GetView(&cache,0x1e3U,IPC_PEER_ONLINE,SYS_OK,&s_view)==SYS_OK);CHECK(s_view.fresh_mask==IPC_APP_ALL);CHECK(IPC_Application_GetView(&cache,0x1e4U,IPC_PEER_ONLINE,SYS_OK,&s_view)==SYS_OK);CHECK(s_view.fresh_mask==0);}
     else if(id==41U){s_view.application.dropped_frames=UINT32_MAX;s_view.application.camera_fps_milli=UINT32_MAX;s_view.application.usb_fps_milli=UINT32_MAX;}
     else if(id==42U){OledUi_AppendResult(lines[0],(-2147483647-1));CHECK(strcmp(lines[0],"-2147483648")==0);return 0;}
-    OledUi_BuildLines(&s_view,lines);
-    if(id==18U || id==28U){CHECK(strcmp(lines[0],"CAM 320x240 MJPG")==0);CHECK(strcmp(lines[1],"CAP 10.0 USB 9.5")==0);CHECK(strcmp(lines[2],"DROP 12")==0);CHECK(strcmp(lines[3],"M7 OK CTRL RUN")==0);}
-    if(id==19U)CHECK(strcmp(lines[1],"CAP 10.0 USB WAIT")==0);
-    if(id==20U)CHECK(strcmp(lines[1],"CAP STOP USB STOP")==0);
-    if(id==21U)CHECK(strcmp(lines[1],"CAP HALT USB HALT")==0);
+    OledUi_BuildLines(&s_view,NULL,lines);
+    if(id==18U || id==28U){CHECK(strcmp(lines[0],"CAM RUN   NET N/A")==0);CHECK(strcmp(lines[1],"USB RUN   SD  N/A")==0);CHECK(strcmp(lines[2],"M7 ONLINE")==0);CHECK(strcmp(lines[3],"CAM FORMAT MJPG")==0);}
+    if(id==19U)CHECK(strcmp(lines[1],"USB RUN   SD  N/A")==0);
+    if(id==20U || id==21U){CHECK(strcmp(lines[0],"CAM IDLE   NET N/A")==0);CHECK(strcmp(lines[1],"USB IDLE   SD  N/A")==0);}
     if(id==22U)CHECK(strcmp(lines[0],"IPC INITIALIZING")==0);
     if(id==23U || id==24U)CHECK(strcmp(lines[0],"M7 OFFLINE")==0);
     if(id==25U)CHECK(strcmp(lines[0],"IPC PROTOCOL ERROR")==0);
     if(id==26U)CHECK(strcmp(lines[0],"IPC INVALID STATE")==0);
     if(id==27U)CHECK(strcmp(lines[0],"IPC READ ERROR")==0);
     if(id==29U)CHECK(strcmp(lines[0],"DATA INVALID")==0);
-    if(id==30U)CHECK(strcmp(lines[0],"CAM INVALID")==0);
-    if(id==31U)CHECK(strcmp(lines[1],"CAP 10.0 USB --")==0);
-    if(id==32U)CHECK(strcmp(lines[3],"M7 OK CTRL INVALID")==0);
-    if(id==33U || id==36U || id==40U)CHECK(strcmp(lines[0],"CAM STALE")==0);
-    if(id==33U)CHECK(strcmp(lines[1],"CAP STALE USB 9.5")==0);
-    if(id==36U || id==40U)CHECK(strcmp(lines[1],"CAP STALE USB STALE")==0);
+    if(id==30U || id==33U || id==36U || id==40U)CHECK(strcmp(lines[0],"CAM N/A   NET N/A")==0);
+    if(id==31U || id==34U || id==36U || id==40U)CHECK(strcmp(lines[1],"USB N/A   SD  N/A")==0);
+    if(id==32U || id==35U)CHECK(strcmp(lines[2],"M7 ONLINE")==0);
     if(id==23U || id==24U || id==25U){CHECK(lines[2][0]==0);CHECK(lines[3][0]==0);}
-    if(id==34U)CHECK(strcmp(lines[1],"CAP 10.0 USB STALE")==0);
-    if(id==35U)CHECK(strcmp(lines[3],"M7 OK CTRL STALE")==0);
-    if(id==37U)CHECK(strcmp(lines[3],"FAULT CAM -9")==0);
-    if(id==38U)CHECK(strcmp(lines[3],"FAULT USB -8")==0);
-    if(id==39U)CHECK(strcmp(lines[3],"FAULT CTRL -9")==0);
-    if(id==41U){CHECK(strcmp(lines[1],"CAP >99 USB >99")==0);CHECK(strcmp(lines[2],"DROP 4294967295")==0);}
+    if(id==37U)CHECK(strcmp(lines[0],"CAM FAULT   NET N/A")==0);
+    if(id==38U)CHECK(strcmp(lines[1],"USB FAULT   SD  N/A")==0);
+    if(id==39U)CHECK(strcmp(lines[3],"CTRL FAULT -9")==0);
+    if(id==41U){CHECK(strcmp(lines[0],"CAM RUN   NET N/A")==0);CHECK(strcmp(lines[2],"M7 ONLINE")==0);}
     for(i=0;i<4;i++)CHECK(lines[i][21]==0);
     if(id!=6U && id!=7U && id!=8U && id!=5U)CHECK(OledUi_Render(oled,&s_view)==SYS_OK);
     CHECK(s_guard.before==0x11223344U && s_guard.after==0x55667788U);return 0;
@@ -315,6 +355,8 @@ uint32_t OledMonitor_TestRun(uint32_t id)
         return UiSystemIconCase();
     if (id == 91U)
         return UiSubmenuIconCase();
+    if (id == 92U)
+        return UiLayoutCase();
     if (id == 76U)
         return Ui2InputCase();
     if (id >= 69U)

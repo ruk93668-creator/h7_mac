@@ -77,36 +77,43 @@ SysResult_t ProductUsb_Render(const IpcProductUsbStatus_t *status, bool fresh,
     if (status == NULL || view == NULL)
         return SYS_ERR_INVALID_ARG;
 
-    ProductUsb_Append(rendered.lines[0], fresh ? "USB START: " : "USB STALE: ");
-    ProductUsb_Append(rendered.lines[0], ProductUsb_Flag(status, fresh,
-        IPC_PRODUCT_ENABLED, "ON", "OFF"));
-    if (pending)
-        ProductUsb_Append(rendered.lines[0], " PENDING");
-    ProductUsb_Append(rendered.lines[1], "LINK:");
+    //概览先显示故障、恢复或等待请求，再显示启用位。
+    if (fresh && (status->service.valid_flags & status->service.flags & IPC_PRODUCT_FAULT) != 0U)
+        ProductUsb_Append(rendered.lines[0], "USB FAULT");
+    else if (fresh && (status->service.valid_flags & status->service.flags & IPC_PRODUCT_RECOVERING) != 0U)
+        ProductUsb_Append(rendered.lines[0], "USB RECOVERING");
+    else if (pending)
+        ProductUsb_Append(rendered.lines[0], "PROCESSING");
+    else
+    {
+        ProductUsb_Append(rendered.lines[0], "USB ");
+        ProductUsb_Append(rendered.lines[0], ProductUsb_Flag(status, fresh, IPC_PRODUCT_ENABLED, "ON", "OFF"));
+    }
+    ProductUsb_Append(rendered.lines[1], "LINK ");
     ProductUsb_Append(rendered.lines[1], ProductUsb_Flag(status, fresh,
-        IPC_PRODUCT_CONNECTED, "YES", "NO"));
-    ProductUsb_Append(rendered.lines[1], " ENUM:");
+        IPC_PRODUCT_CONNECTED, "UP", "DOWN"));
+    ProductUsb_Append(rendered.lines[1], " ENUM ");
     ProductUsb_Append(rendered.lines[1], ProductUsb_Flag(status, fresh,
         IPC_PRODUCT_SESSION_READY, "YES", "NO"));
-    ProductUsb_Append(rendered.lines[2], "UVC:");
+    ProductUsb_Append(rendered.lines[2], "UVC ");
     ProductUsb_Append(rendered.lines[2], ProductUsb_Flag(status, fresh,
         IPC_PRODUCT_STREAMING, "ACTIVE", "IDLE"));
-    ProductUsb_Append(rendered.lines[2], " FAULT:");
+    ProductUsb_Append(rendered.lines[2], " ERR ");
     ProductUsb_Append(rendered.lines[2], ProductUsb_Flag(status, fresh,
         IPC_PRODUCT_FAULT, "YES", "NO"));
-    ProductUsb_Append(rendered.lines[3], "FRAMES:");
+    ProductUsb_Append(rendered.lines[3], "FRAMES ");
     if (fresh && status->frames_valid != 0U)
         ProductUsb_AppendNumber(rendered.lines[3], status->completed_frames);
     else
         ProductUsb_Append(rendered.lines[3], "N/A");
-    ProductUsb_Append(rendered.lines[4], "RECOVERY:");
+    ProductUsb_Append(rendered.lines[4], "RECOVER ");
     ProductUsb_Append(rendered.lines[4], ProductUsb_Flag(status, fresh,
         IPC_PRODUCT_RECOVERING, "YES", "NO"));
     if (fresh)
     {
-        ProductUsb_Append(rendered.lines[5], "R:");
+        ProductUsb_Append(rendered.lines[5], "RC ");
         ProductUsb_AppendResult(rendered.lines[5], status->service.result);
-        ProductUsb_Append(rendered.lines[5], " F:");
+        ProductUsb_Append(rendered.lines[5], " F ");
         ProductUsb_AppendResult(rendered.lines[5], status->service.first_fault);
     }
     else

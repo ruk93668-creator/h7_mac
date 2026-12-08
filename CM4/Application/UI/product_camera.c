@@ -26,7 +26,7 @@ bool ProductCamera_BuildStatus(const IpcProductCameraStatus_t *camera, bool fres
         ProductCamera_Append(status->lines[0], "CAPTURE N/A");
     else
         ProductCamera_Append(status->lines[0],
-            (camera->service.flags & IPC_PRODUCT_STREAMING) != 0U ? "CAPTURE RUN" : "CAPTURE STOPPED");
+            (camera->service.flags & IPC_PRODUCT_STREAMING) != 0U ? "CAPTURE RUN" : "CAPTURE IDLE");
     if (camera->fps_valid == 1U)
     {
         ProductCamera_Append(status->lines[1], "ACTUAL ");
@@ -36,8 +36,20 @@ bool ProductCamera_BuildStatus(const IpcProductCameraStatus_t *camera, bool fres
         ProductCamera_Append(status->lines[1], " FPS");
     }
     else
-        ProductCamera_Append(status->lines[1], "ACTUAL FPS N/A");
-    if ((camera->service.valid_flags & IPC_PRODUCT_READY) == 0U)
+        ProductCamera_Append(status->lines[1], "FPS N/A");
+    //故障码优先，正常时第三行显示传感器状态。
+    if ((camera->service.valid_flags & camera->service.flags & IPC_PRODUCT_FAULT) != 0U)
+    {
+        uint32_t magnitude = (uint32_t)camera->service.first_fault;
+        ProductCamera_Append(status->lines[2], "ERR ");
+        if (camera->service.first_fault < 0)
+        {
+            ProductCamera_Append(status->lines[2], "-");
+            magnitude = 0U - magnitude;
+        }
+        ProductCamera_Number(status->lines[2], magnitude);
+    }
+    else if ((camera->service.valid_flags & IPC_PRODUCT_READY) == 0U)
         ProductCamera_Append(status->lines[2], "SENSOR N/A");
     else
         ProductCamera_Append(status->lines[2], (camera->service.flags & IPC_PRODUCT_READY) != 0U ?
@@ -91,7 +103,7 @@ static bool ProductCamera_Prepare(const IpcProductCameraStatus_t *camera, bool f
     status->first_row = 1U;
     if (camera == NULL || !fresh)
     {
-        ProductCamera_Append(status->lines[0], camera == NULL ? "CAMERA NO DATA" : "CAMERA STALE");
+        ProductCamera_Append(status->lines[0], camera == NULL ? "CAMERA N/A" : "CAMERA STALE");
         return false;
     }
     return true;

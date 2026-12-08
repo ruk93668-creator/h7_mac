@@ -241,10 +241,10 @@ uint32_t UsbProduct_TestRun(uint32_t id)
         status.frames_valid = 1U; status.completed_frames = UINT32_MAX;
         CHECK(ProductUsb_Render(&status, id != 21U, true, &view) == SYS_OK);
         for (i = 0U; i < PRODUCT_USB_LINE_COUNT; i++) CHECK(memchr(view.lines[i], 0, PRODUCT_USB_LINE_BYTES) != NULL);
-        CHECK(strstr(view.lines[0], "PENDING") != NULL);
+        CHECK(strstr(view.lines[0], "PROCESSING") != NULL);
         if (id == 21U) CHECK(strstr(view.lines[3], "N/A") != NULL && strstr(view.lines[5], "N/A") != NULL);
-        else CHECK(strstr(view.lines[1], "LINK:N/A") != NULL && strstr(view.lines[3], "4294967295") != NULL);
-        if (id == 22U) CHECK(strcmp(view.lines[5], "R:-2147483648 F:-2147483648") == 0);
+        else CHECK(strstr(view.lines[1], "LINK N/A") != NULL && strstr(view.lines[3], "4294967295") != NULL);
+        if (id == 22U) CHECK(strcmp(view.lines[5], "RC -2147483648 F -2147483648") == 0);
     }
     else if (id == 23U || id == 24U)
     {

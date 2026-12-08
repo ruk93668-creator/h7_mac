@@ -86,7 +86,9 @@ static uint32_t Ui2Case(uint32_t id)
         CHECK(OledUi_PageOpen(&state, OLED_UI_PAGE_NETWORK) == SYS_OK);
         saved = state;
         CHECK(OledUi_PageMoveNext(&state) == SYS_OK);
-        CHECK(OledUi_PageMovePrevious(&state) == SYS_OK && memcmp(&state,&saved,sizeof(state)) == 0);
+        CHECK(OledUi_PageMovePrevious(&state) == SYS_OK && state.current == saved.current &&
+            state.cursor[state.current].selected == saved.cursor[state.current].selected);
+        CHECK(OledUi_PageMoveNext(&state) == SYS_OK);
         CHECK(OledUi_PageDispatch(&state, OLED_UI_EVENT_SELECT) == SYS_OK && state.current == OLED_UI_PAGE_SYSTEM);
     }
     else if (id == 71U)
@@ -108,7 +110,7 @@ static uint32_t Ui2Case(uint32_t id)
         CHECK(oled->framebuffer[128 + 120] == 0U && oled->framebuffer[384 + 120] == 0xffU);
         CHECK(oled->framebuffer[384 + 2] == 0x18U && oled->framebuffer[384 + 125] == 0x18U);
         CHECK(oled->framebuffer[128 + 15] == 0x46U);
-        CHECK(oled->framebuffer[384 + 15] == 0x80U);
+        CHECK(oled->framebuffer[384 + 15] == 0xb9U);
         memcpy(frame, oled->framebuffer, sizeof(frame));
         oled->refresh_state = OLED_REFRESH_WAIT_CMD;
         CHECK(OledUi_MenuRender(oled, &state) == SYS_ERR_BUSY);

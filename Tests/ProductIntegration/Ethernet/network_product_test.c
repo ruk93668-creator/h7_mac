@@ -252,12 +252,12 @@ uint32_t NetworkProduct_TestRun(uint32_t id)
         status.bytes_per_second = UINT32_MAX; status.error_count = UINT32_MAX;
         status.service.result = INT32_MIN; status.service.first_fault = INT32_MIN;
         CHECK(ProductNetwork_Render(&status, id != 40U, true, &view) == SYS_OK);
-        CHECK(strstr(view.lines[0], "PENDING") != NULL);
+        CHECK(strstr(view.lines[0], "PROCESSING") != NULL);
         for (i = 0U; i < PRODUCT_NETWORK_LINE_COUNT; i++) CHECK(memchr(view.lines[i], 0, PRODUCT_NETWORK_LINE_BYTES) != NULL);
-        if (id == 40U) CHECK(strcmp(view.lines[2], "IP:N/A") == 0 && strstr(view.lines[3], "N/A") != NULL);
-        else CHECK(strcmp(view.lines[2], "IP:192.168.50.2") == 0 && strcmp(view.lines[4], "UDP B/s:4294967295") == 0);
-        if (id == 39U) CHECK(strcmp(view.lines[3], "UDP FPS:20.333") == 0);
-        if (id == 41U) CHECK(strcmp(view.lines[6], "R:-2147483648 F:-2147483648") == 0); return 0U;
+        if (id == 40U) CHECK(strcmp(view.lines[2], "IP N/A") == 0 && strstr(view.lines[3], "N/A") != NULL);
+        else CHECK(strcmp(view.lines[2], "IP 192.168.50.2") == 0 && strcmp(view.lines[4], "B/s 4294967295") == 0);
+        if (id == 39U) CHECK(strcmp(view.lines[3], "UDP FPS 20.333") == 0);
+        if (id == 41U) CHECK(strcmp(view.lines[6], "RC -2147483648 F -2147483648") == 0); return 0U;
     }
     if (id == 42U)
     {

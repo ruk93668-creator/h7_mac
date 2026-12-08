@@ -46,6 +46,9 @@ static SysResult_t App_OledConsumeInput(void)
     {
         if (ProductMenu_Handle((OledUiPageId_t)s_page_state.current, event, now, &s_oled_popup))
         {
+            //同一详情页可连续滚动，确认和操作仍隔离队列余项。
+            if (!s_oled_popup.active && (event == OLED_UI_EVENT_NEXT || event == OLED_UI_EVENT_PREVIOUS))
+                continue;
             OledUi_InputDiscard(&s_oled_input_queue);
             break;
         }
@@ -71,7 +74,7 @@ static SysResult_t App_OledConsumeInput(void)
             OledUi_PageGetCurrent(&s_page_state, &page) == SYS_OK &&
             page->type == OLED_UI_PAGE_TYPE_INFO)
         {
-            OledUi_PopupOpen(&s_oled_popup, "PAGE INFO", "READ ONLY", true, now, 3000U);
+            OledUi_PopupOpen(&s_oled_popup, "INFO", "READ ONLY", true, now, 3000U);
             OledUi_InputDiscard(&s_oled_input_queue);
             break;
         }
@@ -393,16 +396,16 @@ static void App_OledRefresh(void *context)
 
         result = OledUi_RenderInterfaces(oled, &view, fresh ? &product : NULL);
     }
-    //首页四行留给业务状态，工具页仍可查看屏幕刷新帧率。
+    //统计叠加放在首页第三行右侧，留出状态文字显示空间。
     if (result == SYS_OK && s_page_state.current != OLED_UI_PAGE_TOOLS)
         result = OledUi_ToolsApplyDisplay(oled, &s_oled_tools, s_oled_fps_tenths,
-            s_page_state.current == OLED_UI_PAGE_MONITOR ? -1 : 0);
+            s_page_state.current == OLED_UI_PAGE_MONITOR ? 16 : 0);
     if (result != SYS_OK)
     {
         memcpy(oled->framebuffer, s_frame_backup, sizeof(s_frame_backup));
         g_oled_monitor_debug.render_errors++;
         if (s_page_state.current != OLED_UI_PAGE_MONITOR && !s_oled_popup.active)
-            OledUi_PopupOpen(&s_oled_popup, "RENDER ERROR", "RETRYING", false,
+            OledUi_PopupOpen(&s_oled_popup, "ERROR", "DISPLAY RETRY", false,
                 Platform_TimeGetMs(), 1800U);
         App_OledRecordError(result);
         return;

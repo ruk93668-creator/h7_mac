@@ -330,11 +330,11 @@ bool OledUi_SystemBuild(OledUiPageId_t page, const IpcApplicationView_t *ipc,
 
     if (page == OLED_UI_PAGE_RUNTIME)
     {
-        OledUi_SystemValue(status->lines[0], "CM4 UP ", true, now / 1000U);
+        OledUi_SystemValue(status->lines[0], "M4 UP ", true, now / 1000U);
         OledUi_StatusAppend(status->lines[0], "s");
         OledUi_StatusAppend(status->lines[1], "CM7 ");
         OledUi_StatusAppend(status->lines[1], OledUi_StatusPeer(ipc->peer_state));
-        OledUi_SystemValue(status->lines[2], "CM7 UP ",
+        OledUi_SystemValue(status->lines[2], "M7 UP ",
             valid && (system->flags & OLED_UI_SYSTEM_UPTIME) != 0U,
             valid ? system->uptime_ms / 1000U : 0U);
         return true;
@@ -359,16 +359,17 @@ bool OledUi_SystemBuild(OledUiPageId_t page, const IpcApplicationView_t *ipc,
         OledUi_SystemValue(status->lines[0], "CPU ", valid, system->cpu_permille / 10U);
         if (valid)
             OledUi_StatusAppend(status->lines[0], "%");
-        OledUi_StatusAppend(status->lines[1], "TASK CPU IN TASKS");
+        OledUi_StatusAppend(status->lines[1], "PER TASK: TASKS");
     }
     else
     {
         heap = (system->flags & OLED_UI_SYSTEM_HEAP) != 0U && system->heap_min <= system->heap_free &&
             system->heap_free <= system->heap_total;
         OledUi_SystemValue(status->lines[0], "HEAP ", heap, system->heap_free);
-        OledUi_SystemValue(status->lines[0], "/", heap, system->heap_total);
+        if (heap)
+            OledUi_SystemValue(status->lines[0], "/", true, system->heap_total);
         OledUi_SystemValue(status->lines[1], "MIN ", heap, system->heap_min);
-        OledUi_SystemValue(status->lines[1], " FAIL ", (system->flags & OLED_UI_SYSTEM_ALLOC_FAILURES) != 0U,
+        OledUi_SystemValue(status->lines[1], " F ", (system->flags & OLED_UI_SYSTEM_ALLOC_FAILURES) != 0U,
             system->alloc_failures);
         for (i = 0U; i < system->count; i++)
             if (OledUi_SystemStackValid(&system->tasks[i]))

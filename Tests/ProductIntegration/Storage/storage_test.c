@@ -95,6 +95,16 @@ SysResult_t StorageFS_GetDiagnostics(StorageFsDiagnostics_t *facts)
 { ++s_diag_calls; if (s_diag_result != SYS_OK) return s_diag_result; *facts = s_fs; return SYS_OK; }
 SysResult_t StorageFS_GetSpace(uint64_t *total, uint64_t *available)
 { ++s_space_calls; *total = s_total; *available = s_free; return SYS_OK; }
+//本夹具的录像回归不枚举目录，浏览交互由OLED夹具测试。
+SysResult_t StorageFS_ReadEntry(uint32_t index, char name[16], uint32_t *bytes, uint32_t *more)
+{
+    (void)index;
+    (void)name;
+    (void)bytes;
+    (void)more;
+    return SYS_ERR_NOT_SUPPORTED;
+}
+
 SysResult_t StorageFS_Unmount(void)
 { ++s_unmount_calls; if (s_open) return SYS_ERR_BUSY; s_fs.state = 1U; s_claimed = false; s_writable = false; return SYS_OK; }
 SysResult_t StorageFS_Recover(void)
@@ -172,13 +182,13 @@ uint32_t StorageProduct_Test(uint32_t scenario)
             case 24U:
                 CHECK(ProductStorage_BuildStatus(&status, true, &display));
                 CHECK(strcmp(display.lines[0], "CARD PRESENT") == 0);
-                CHECK(strcmp(display.lines[1], "VOLUME MOUNTED") == 0);
+                CHECK(strcmp(display.lines[1], "VOL MOUNTED") == 0);
                 CHECK(strcmp(display.lines[2], "FREE 12345 KiB") == 0); break;
             case 25U:
                 status.service.valid_flags = 0U; status.capacity_valid = 0U;
                 CHECK(ProductStorage_BuildStatus(&status, true, &display));
                 CHECK(strcmp(display.lines[0], "CARD N/A") == 0);
-                CHECK(strcmp(display.lines[1], "VOLUME N/A") == 0);
+                CHECK(strcmp(display.lines[1], "VOL N/A") == 0);
                 CHECK(strcmp(display.lines[2], "FREE N/A") == 0); break;
             case 26U:
                 CHECK(ProductStorage_BuildRecording(&status, true, &display));
@@ -200,8 +210,10 @@ uint32_t StorageProduct_Test(uint32_t scenario)
                 CHECK(command.arguments[2] == 0U && command.request_id == 0U);
                 CHECK(ProductStorage_SetRecordingIntent(0U, 0U, &command) == SYS_OK && command.arguments[0] == 0U);
                 command.request_id = 9U;
-                CHECK(ProductStorage_SetRecordingIntent(1U, 0U, &command) == SYS_ERR_INVALID_ARG && command.request_id == 9U);
                 CHECK(ProductStorage_SetRecordingIntent(0U, 1U, &command) == SYS_ERR_INVALID_ARG && command.request_id == 9U);
+                CHECK(ProductStorage_SetRecordingIntent(1U, 0U, &command) == SYS_OK &&
+                    command.operation == IPC_PRODUCT_SET_RECORDING && command.arguments[1] == 0U);
+                command.request_id = 9U;
                 CHECK(ProductStorage_SetRecordingIntent(2U, 1U, &command) == SYS_ERR_INVALID_ARG && command.request_id == 9U); break;
             default:
                 CHECK(ProductStorage_BuildStatus(NULL, true, &display));
@@ -261,8 +273,12 @@ uint32_t StorageProduct_Test(uint32_t scenario)
         Issue(STORAGE_SERVICE_RECORD_START, scenario == 18U ? 0U : 42U);
         if (scenario == 18U)
         {
-            CHECK(s_terminal == (video.camera.format == CAMERA_PIXEL_FORMAT_JPEG ? SYS_ERR_INVALID_ARG : SYS_ERR_NOT_SUPPORTED));
-            CHECK(s_mount_calls == 0U && s_open_calls == 0U); return 0U;
+            //当前主线允许JPEG自动选择文件编号，仍需等首帧再打开文件。
+            if (video.camera.format == CAMERA_PIXEL_FORMAT_JPEG)
+                CHECK(s_terminal == SYS_OK && s_mount_calls == 1U);
+            else
+                CHECK(s_terminal == SYS_ERR_NOT_SUPPORTED && s_mount_calls == 0U);
+            CHECK(s_open_calls == 0U); return 0U;
         }
         CHECK(s_terminal == SYS_OK && s_mount_calls == 1U && s_writable);
         CHECK(StorageService_ReadProductStatus(&status) == SYS_OK && !status.file_valid);

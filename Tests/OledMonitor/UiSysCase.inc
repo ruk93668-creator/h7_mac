@@ -27,7 +27,7 @@ static uint32_t UiSysCase(uint32_t id)
     {
         CHECK(OledUi_PageInit(&state) == SYS_OK);
         CHECK(OledUi_PageDispatch(&state, OLED_UI_EVENT_OPEN_MENU) == SYS_OK);
-        for (i = 0U; i < 5U; i++)
+        for (i = 0U; i < 4U; i++)
             CHECK(OledUi_PageMoveNext(&state) == SYS_OK);
         CHECK(OledUi_PageDispatch(&state, OLED_UI_EVENT_SELECT) == SYS_OK);
         CHECK(state.current == OLED_UI_PAGE_SYSTEM_MONITOR);
@@ -37,9 +37,9 @@ static uint32_t UiSysCase(uint32_t id)
         CHECK(strcmp(status.lines[0], "NOT PUBLISHED") == 0);
         CHECK(OledUi_PageBack(&state) == SYS_OK && state.current == OLED_UI_PAGE_SYSTEM_MONITOR);
         CHECK(OledUi_SystemBuild(OLED_UI_PAGE_RUNTIME, &ipc, NULL, NULL, 3200U, &status));
-        CHECK(strcmp(status.lines[0], "CM4 UP 3s") == 0);
+        CHECK(strcmp(status.lines[0], "M4 UP 3s") == 0);
         CHECK(strcmp(status.lines[1], "CM7 ONLINE") == 0);
-        CHECK(strcmp(status.lines[2], "CM7 UP N/A") == 0);
+        CHECK(strcmp(status.lines[2], "M7 UP N/A") == 0);
     }
     else if (id == 84U)
     {
@@ -80,11 +80,11 @@ static uint32_t UiSysCase(uint32_t id)
         system.heap_min = 2500U;
         CHECK(OledUi_SystemBuild(OLED_UI_PAGE_MEMORY, &ipc, &system, NULL, now, &status));
         CHECK(strcmp(status.lines[0], "HEAP 4500/6000") == 0);
-        CHECK(strcmp(status.lines[1], "MIN 2500 FAIL N/A") == 0);
+        CHECK(strcmp(status.lines[1], "MIN 2500 F N/A") == 0);
         CHECK(strcmp(status.lines[2], "SUM PEAK 4032 N1") == 0);
         system.heap_min = 4501U;
         CHECK(OledUi_SystemBuild(OLED_UI_PAGE_MEMORY, &ipc, &system, NULL, now, &status));
-        CHECK(strcmp(status.lines[0], "HEAP N/A/N/A") == 0);
+        CHECK(strcmp(status.lines[0], "HEAP N/A") == 0);
         CHECK(OledUi_SystemBuild(OLED_UI_PAGE_CPU, &ipc, &system, NULL, now, &status));
         CHECK(strcmp(status.lines[0], "CPU N/A") == 0);
         system.flags |= OLED_UI_SYSTEM_CPU;

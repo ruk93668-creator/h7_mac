@@ -221,7 +221,7 @@ uint32_t CameraProduct_Test(uint32_t scenario)
                 status.service.valid_flags = 0U; status.fps_valid = 0U;
                 CHECK(ProductCamera_BuildStatus(&status, true, &display));
                 CHECK(strcmp(display.lines[0], "CAPTURE N/A") == 0);
-                CHECK(strcmp(display.lines[1], "ACTUAL FPS N/A") == 0); break;
+                CHECK(strcmp(display.lines[1], "FPS N/A") == 0); break;
             case 30U:
                 status.service.flags |= IPC_PRODUCT_FAULT;
                 CHECK(ProductCamera_BuildStatus(&status, true, &display));
@@ -238,7 +238,7 @@ uint32_t CameraProduct_Test(uint32_t scenario)
                 CHECK(ProductCamera_SetEnabledIntent(1U, NULL) == SYS_ERR_INVALID_ARG); break;
             default:
                 CHECK(ProductCamera_BuildStatus(NULL, true, &display));
-                CHECK(strcmp(display.lines[0], "CAMERA NO DATA") == 0);
+                CHECK(strcmp(display.lines[0], "CAMERA N/A") == 0);
                 CHECK(!ProductCamera_BuildStatus(&status, true, NULL));
                 CHECK(!ProductCamera_BuildProfile(&status, true, NULL));
                 status.profile_valid = 0U;

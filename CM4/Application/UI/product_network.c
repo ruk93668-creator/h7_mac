@@ -78,17 +78,25 @@ SysResult_t ProductNetwork_Render(const IpcProductNetworkStatus_t *status,
     if (status == NULL || view == NULL)
         return SYS_ERR_INVALID_ARG;
 
-    ProductNetwork_Append(rendered.lines[0], fresh ? "NET:" : "STALE NET:");
-    ProductNetwork_Append(rendered.lines[0], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_ENABLED, "ON", "OFF"));
-    ProductNetwork_Append(rendered.lines[0], " INIT:");
-    ProductNetwork_Append(rendered.lines[0], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_READY, "OK", "NO"));
-    if (pending)
-        ProductNetwork_Append(rendered.lines[0], " PENDING");
-    ProductNetwork_Append(rendered.lines[1], "LINK:");
+    //首屏先呈现重要状态，旋钮浏览速率和故障详情。
+    if (fresh && (status->service.flags & status->service.valid_flags & IPC_PRODUCT_FAULT) != 0U)
+        ProductNetwork_Append(rendered.lines[0], "NET FAULT");
+    else if (fresh && (status->service.flags & status->service.valid_flags & IPC_PRODUCT_RECOVERING) != 0U)
+        ProductNetwork_Append(rendered.lines[0], "NET RECOVERING");
+    else if (pending)
+        ProductNetwork_Append(rendered.lines[0], "PROCESSING");
+    else
+    {
+        ProductNetwork_Append(rendered.lines[0], "NET ");
+        ProductNetwork_Append(rendered.lines[0], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_ENABLED, "ON", "OFF"));
+        ProductNetwork_Append(rendered.lines[0], " INIT ");
+        ProductNetwork_Append(rendered.lines[0], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_READY, "OK", "WAIT"));
+    }
+    ProductNetwork_Append(rendered.lines[1], "LINK ");
     ProductNetwork_Append(rendered.lines[1], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_CONNECTED, "UP", "DOWN"));
-    ProductNetwork_Append(rendered.lines[1], " EP:");
+    ProductNetwork_Append(rendered.lines[1], " EP ");
     ProductNetwork_Append(rendered.lines[1], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_SESSION_READY, "READY", "WAIT"));
-    ProductNetwork_Append(rendered.lines[2], "IP:");
+    ProductNetwork_Append(rendered.lines[2], "IP ");
     if (fresh && status->ipv4_valid != 0U)
     {
         for (i = 0U; i < 4U; i++)
@@ -101,8 +109,8 @@ SysResult_t ProductNetwork_Render(const IpcProductNetworkStatus_t *status,
     else
         ProductNetwork_Append(rendered.lines[2], "N/A");
 
-    ProductNetwork_Append(rendered.lines[3], "UDP FPS:");
-    ProductNetwork_Append(rendered.lines[4], "UDP B/s:");
+    ProductNetwork_Append(rendered.lines[3], "UDP FPS ");
+    ProductNetwork_Append(rendered.lines[4], "B/s ");
     if (fresh && status->rate_valid != 0U)
     {
         ProductNetwork_Number(rendered.lines[3], status->fps_milli / 1000U);
@@ -119,20 +127,20 @@ SysResult_t ProductNetwork_Render(const IpcProductNetworkStatus_t *status,
         ProductNetwork_Append(rendered.lines[3], "N/A");
         ProductNetwork_Append(rendered.lines[4], "N/A");
     }
-    ProductNetwork_Append(rendered.lines[5], "UE:");
+    ProductNetwork_Append(rendered.lines[5], "ERR ");
     if (fresh)
         ProductNetwork_Number(rendered.lines[5], status->error_count);
     else
         ProductNetwork_Append(rendered.lines[5], "N/A");
-    ProductNetwork_Append(rendered.lines[5], " C:");
+    ProductNetwork_Append(rendered.lines[5], " F");
     ProductNetwork_Append(rendered.lines[5], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_FAULT, "!", "-"));
-    ProductNetwork_Append(rendered.lines[5], " R:");
+    ProductNetwork_Append(rendered.lines[5], " R");
     ProductNetwork_Append(rendered.lines[5], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_RECOVERING, "Y", "N"));
     if (fresh)
     {
-        ProductNetwork_Append(rendered.lines[6], "R:");
+        ProductNetwork_Append(rendered.lines[6], "RC ");
         ProductNetwork_Result(rendered.lines[6], status->service.result);
-        ProductNetwork_Append(rendered.lines[6], " F:");
+        ProductNetwork_Append(rendered.lines[6], " F ");
         ProductNetwork_Result(rendered.lines[6], status->service.first_fault);
     }
     else

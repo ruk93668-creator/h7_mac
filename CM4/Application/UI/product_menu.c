@@ -55,7 +55,7 @@ static struct
 
 static const IpcProductServiceStatus_t *ProductMenu_Service(OledUiPageId_t page);
 static SysResult_t ProductMenu_EnabledIntent(OledUiPageId_t page, uint32_t enabled);
-static void ProductMenu_Result(OledUiPopup_t *popup, SysResult_t result, uint32_t now);
+static void ProductMenu_Result(OledUiPageId_t page, OledUiPopup_t *popup, SysResult_t result, uint32_t now);
 static bool ProductMenu_Confirm(OledUiPageId_t page, uint32_t event, uint32_t now, OledUiPopup_t *popup);
 static SysResult_t ProductMenu_Select(OledUiPageId_t page, const char **prompt);
 
@@ -85,18 +85,31 @@ static SysResult_t ProductMenu_EnabledIntent(OledUiPageId_t page, uint32_t enabl
     return SYS_ERR_NOT_SUPPORTED;
 }
 
+//弹窗覆盖页面标题时，仍明确显示操作所属的接口。
+static const char *ProductMenu_Object(OledUiPageId_t page)
+{
+    switch (page)
+    {
+        case OLED_UI_PAGE_CAMERA_STATUS: return "CAMERA";
+        case OLED_UI_PAGE_USB: return "USB";
+        case OLED_UI_PAGE_NETWORK_STATUS: return "NET";
+        default: return "SD";
+    }
+}
+
 //保持原返回码。未能确定远端终结时单独提示状态未知。
-static void ProductMenu_Result(OledUiPopup_t *popup, SysResult_t result, uint32_t now)
+static void ProductMenu_Result(OledUiPageId_t page, OledUiPopup_t *popup, SysResult_t result, uint32_t now)
 {
     char message[20U];
 
     if (result == SYS_OK)
     {
-        OledUi_PopupOpen(popup, "COMPLETE", "STATE UPDATED", false, now, PRODUCT_MENU_MESSAGE_MS);
+        (void)snprintf(message, sizeof(message), "%s OK", ProductMenu_Object(page));
+        OledUi_PopupOpen(popup, "SUCCESS", message, false, now, PRODUCT_MENU_MESSAGE_MS);
         return;
     }
-    (void)snprintf(message, sizeof(message), "RESULT %ld", (long)result);
-    OledUi_PopupOpen(popup, "REQUEST ERROR", message, false, now, PRODUCT_MENU_MESSAGE_MS);
+    (void)snprintf(message, sizeof(message), "%s RC %ld", ProductMenu_Object(page), (long)result);
+    OledUi_PopupOpen(popup, result == SYS_ERR_TIMEOUT ? "TIMEOUT" : "ERROR", message, false, now, PRODUCT_MENU_MESSAGE_MS);
 }
 
 //录像文件号由用户在确认窗口选择；创建方式仍由Storage的CREATE_NEW保证。
@@ -123,10 +136,10 @@ static bool ProductMenu_Confirm(OledUiPageId_t page, uint32_t event, uint32_t no
     if (result == SYS_OK)
     {
         s_menu.waiting = true;
-        OledUi_PopupOpen(popup, "REQUEST", "PROCESSING", false, now, PRODUCT_MENU_MESSAGE_MS);
+        OledUi_PopupOpen(popup, "PROCESSING", ProductMenu_Object(page), false, now, PRODUCT_MENU_MESSAGE_MS);
     }
     else
-        ProductMenu_Result(popup, result, now);
+        ProductMenu_Result(page, popup, result, now);
     return true;
 }
 
@@ -157,6 +170,10 @@ static SysResult_t ProductMenu_Select(OledUiPageId_t page, const char **prompt)
     *prompt = enabled != 0U ? "ENABLE SERVICE?" : "DISABLE SERVICE?";
     if (page == OLED_UI_PAGE_NETWORK_STATUS)
         *prompt = enabled != 0U ? "START NETWORK?" : "STOP NETWORK?";
+    else if (page == OLED_UI_PAGE_CAMERA_STATUS)
+        *prompt = enabled != 0U ? "START CAMERA?" : "STOP CAMERA?";
+    else if (page == OLED_UI_PAGE_USB)
+        *prompt = enabled != 0U ? "START USB?" : "STOP USB?";
     return ProductMenu_EnabledIntent(page, enabled);
 }
 
@@ -233,7 +250,7 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
         return false;
     if (s_menu.waiting)
     {
-        ProductMenu_Result(popup, SYS_ERR_BUSY, now);
+        ProductMenu_Result(page, popup, SYS_ERR_BUSY, now);
         return true;
     }
     result = IPC_ProductClient_Read(&s_menu.snapshot, now);
@@ -242,16 +259,16 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
     if (result == SYS_OK)
         result = IPC_ProductClient_BindIntent(&s_menu.intent, now);
     if (result != SYS_OK)
-        ProductMenu_Result(popup, result, now);
+        ProductMenu_Result(page, popup, result, now);
     else if (s_menu.intent.operation == IPC_PRODUCT_SET_RECORDING && s_menu.intent.arguments[0] != 0U)
     {
         s_menu.page = page;
         result = IPC_ProductClient_Request(&s_menu.intent, now);
         s_menu.waiting = result == SYS_OK;
         if (s_menu.waiting)
-            OledUi_PopupOpen(popup, "RECORD", "STARTING", false, now, PRODUCT_MENU_MESSAGE_MS);
+            OledUi_PopupOpen(popup, "PROCESSING", "START RECORD", false, now, PRODUCT_MENU_MESSAGE_MS);
         else
-            ProductMenu_Result(popup, result, now);
+            ProductMenu_Result(page, popup, result, now);
     }
     else
     {
@@ -288,9 +305,9 @@ void ProductMenu_Poll(OledUiPageId_t page, uint32_t now, OledUiPopup_t *popup)
         return;
     }
     if (response.status_revision == 0U)
-        OledUi_PopupOpen(popup, "REQUEST ERROR", "STATE UNKNOWN", false, now, PRODUCT_MENU_MESSAGE_MS);
+        OledUi_PopupOpen(popup, response.result == SYS_ERR_TIMEOUT ? "TIMEOUT" : "ERROR", "STATE UNKNOWN", false, now, PRODUCT_MENU_MESSAGE_MS);
     else
-        ProductMenu_Result(popup, response.result, now);
+        ProductMenu_Result(page, popup, response.result, now);
 }
 
 //仅提交一次当前值，待后续用户实际修改才再次标记该字段。
@@ -312,7 +329,7 @@ void ProductMenu_StagePreferences(const int32_t values[IPC_PRODUCT_OLED_PREFEREN
     if (OledUi_PageGet(page, &info) == SYS_OK && info->type == OLED_UI_PAGE_TYPE_MENU)
         current[IPC_PRODUCT_PREF_LAST_MENU - 1U] = (uint32_t)page;
     //新增子页继承父菜单的持久身份，保持已有配置格式。
-    if (page == OLED_UI_PAGE_STORAGE_RECORD)
+    if (page == OLED_UI_PAGE_STORAGE_RECORD || page == OLED_UI_PAGE_STORAGE_VOLUME)
         current[IPC_PRODUCT_PREF_LAST_PAGE - 1U] = OLED_UI_PAGE_STORAGE;
     else
         current[IPC_PRODUCT_PREF_LAST_PAGE - 1U] = (uint32_t)(page == OLED_UI_PAGE_NETWORK_STATUS ? OLED_UI_PAGE_NETWORK : page);
@@ -352,18 +369,21 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
     bool built;
     uint32_t row;
 
-    if (status == NULL || (ProductMenu_Service(page) == NULL && page != OLED_UI_PAGE_CAMERA_FORMAT))
+    if (status == NULL || (ProductMenu_Service(page) == NULL && page != OLED_UI_PAGE_CAMERA_FORMAT &&
+        page != OLED_UI_PAGE_STORAGE_VOLUME))
         return false;
     fresh = IPC_ProductClient_Read(&s_menu.snapshot, now) == SYS_OK;
     if (page == OLED_UI_PAGE_CAMERA_STATUS)
     {
         built = ProductCamera_BuildStatus(&s_menu.snapshot.camera, fresh, status);
         if (built && s_menu.waiting && s_menu.page == page)
-            memcpy(status->lines[2], "REQ: PROCESSING", sizeof("REQ: PROCESSING"));
+            memcpy(status->lines[0], "PROCESSING", sizeof("PROCESSING"));
         return built;
     }
     if (page == OLED_UI_PAGE_CAMERA_FORMAT)
         return ProductCamera_BuildProfile(&s_menu.snapshot.camera, fresh, status);
+    if (page == OLED_UI_PAGE_STORAGE_VOLUME)
+        return ProductStorage_BuildStatus(&s_menu.snapshot.storage, fresh, status);
     if (page == OLED_UI_PAGE_STORAGE_INFO)
     {
         const IpcProductStorageStatus_t *storage = &s_menu.snapshot.storage;
@@ -371,11 +391,11 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
         memset(status, 0, sizeof(*status));
         status->first_row = 1U;
         if (!fresh)
-            strcpy(status->lines[0], "STORAGE STALE");
+            strcpy(status->lines[0], "SD N/A");
         else if ((storage->service.flags & IPC_PRODUCT_STREAMING) != 0U)
             strcpy(status->lines[0], "RECORDING ACTIVE");
         else if (s_menu.waiting || !s_menu.files_open)
-            strcpy(status->lines[0], "READING...");
+            strcpy(status->lines[0], "READING FILES");
         else if (s_menu.file_result != SYS_OK)
         {
             (void)snprintf(status->lines[0], sizeof(status->lines[0]), "READ ERROR %ld", (long)s_menu.file_result);
@@ -389,8 +409,8 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
             if (s_menu.file_detail)
                 (void)snprintf(status->lines[1], sizeof(status->lines[1]), "%lu BYTES", (unsigned long)storage->browse_size);
             else
-                strcpy(status->lines[1], "PRESS FOR SIZE");
-            strcpy(status->lines[2], storage->browse_more ? "TURN FOR NEXT" : "LAST FILE");
+                strcpy(status->lines[1], "PRESS: FILE SIZE");
+            strcpy(status->lines[2], storage->browse_more ? "TURN: BROWSE" : "LAST FILE");
         }
         return true;
     }
@@ -398,12 +418,12 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
     {
         built = ProductStorage_BuildRecording(&s_menu.snapshot.storage, fresh, status);
         if (built && fresh && (s_menu.snapshot.storage.service.flags & IPC_PRODUCT_FAULT) != 0U)
-            strcpy(status->lines[0], "PRESS TO CLEAR");
+            strcpy(status->lines[0], "FAULT / PRESS CLEAR");
         else if (built && fresh && ((s_menu.snapshot.storage.service.valid_flags & IPC_PRODUCT_STREAMING) != 0U ||
             ((s_menu.snapshot.storage.service.valid_flags & IPC_PRODUCT_ENABLED) != 0U &&
              (s_menu.snapshot.storage.service.flags & IPC_PRODUCT_ENABLED) == 0U)))
             strcpy(status->lines[0], (s_menu.snapshot.storage.service.flags & IPC_PRODUCT_STREAMING) ?
-                "STOP RECORDING" : "START RECORDING");
+                "REC / PRESS STOP" : "IDLE / PRESS START");
         return built;
     }
     if (page == OLED_UI_PAGE_NETWORK_STATUS)
@@ -411,7 +431,10 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
         if (ProductNetwork_Render(&s_menu.snapshot.network, fresh,
             s_menu.waiting && s_menu.page == page, &s_render_text.network) != SYS_OK)
             return false;
+        memset(status, 0, sizeof(*status));
         status->first_row = 1U;
+        status->detail_index = (uint8_t)s_menu.network_row;
+        status->detail_count = PRODUCT_NETWORK_LINE_COUNT - 2U;
         for (row = 0U; row < 3U; ++row)
             memcpy(status->lines[row], s_render_text.network.lines[s_menu.network_row + row], sizeof(status->lines[row]));
         return true;
@@ -419,7 +442,10 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
     if (ProductUsb_Render(&s_menu.snapshot.usb, fresh,
         s_menu.waiting && s_menu.page == page, &s_render_text.usb) != SYS_OK)
         return false;
+    memset(status, 0, sizeof(*status));
     status->first_row = 1U;
+    status->detail_index = s_menu.usb_details ? 1U : 0U;
+    status->detail_count = 2U;
     for (row = 0U; row < 3U; ++row)
         memcpy(status->lines[row], s_render_text.usb.lines[row + (s_menu.usb_details ? 3U : 0U)],
             sizeof(status->lines[row]));

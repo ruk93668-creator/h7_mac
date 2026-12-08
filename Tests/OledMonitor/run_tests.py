@@ -58,6 +58,7 @@ if UI2:NAMES += ["合并前：弹窗与局部页面切换时隔离旧输入"]
 if UI2:NAMES += ["工具配置跨级菜单、菜单动画与IPC首页明暗及帧率"]
 if UI2:NAMES += ["一级菜单七个图标与已确认的预览像素逐项匹配"]
 if UI2:NAMES += ["二级菜单八枚图标及返回箭头像素匹配"]
+if UI2:NAMES += ["页面入口、详情边界、真实总览和操作反馈"]
 if case_filter is not None and not 0 <= case_filter < len(NAMES):
  raise SystemExit(f'unknown case: {case_filter}')
 commands=[]
@@ -87,8 +88,12 @@ for opt in ['O0','O2']:
   path=OUT/('ui_'+part+'_'+opt+'.o')
   run(flags+['-c',ROOT/('CM4/Application/UI/oled_ui_'+part+'.c'),'-o',path])
   extra.append(path)
+ for part in ('menu','camera','usb','network','storage','system_view'):
+  path=OUT/('product_'+part+'_'+opt+'.o')
+  run(flags+['-c',ROOT/('CM4/Application/UI/product_'+part+'.c'),'-o',path])
+  extra.append(path)
  run([cc.with_name('armlink.exe'),obj,draw,*extra,'--entry','OledMonitor_TestRun','--scatter',HERE/'test.sct',
-      '--keep=*(.framework_init)','--keep=*(.device_export)','--no_scanlib','-o',axf])
+      '--keep=*(.framework_init)','--keep=*(.device_export)','-o',axf])
  with axf.open('rb') as f:
   elf=ELFFile(f);entry=elf.header['e_entry']
   sections=[(s['sh_addr'],s.data()) for s in elf.iter_sections() if s['sh_flags']&2 and s['sh_type']=='SHT_PROGBITS' and s['sh_size']]

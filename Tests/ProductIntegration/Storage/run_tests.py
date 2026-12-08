@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--deps', type=Path, required=True)
+    parser.add_argument('--current-contract', action='store_true')
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -25,9 +26,10 @@ def main():
     from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_R0, UC_ARM_REG_PC
     from elftools.elf.elffile import ELFFile
 
-    # The protocol owner added recording after this branch's frozen base. Export exact Git bytes only.
+    # Historical replays use their pinned header. Current UI builds use the checked-out contract.
+    revision = 'HEAD' if args.current_contract else CONTRACT_COMMIT
     argv = ['git', '-c', 'safe.directory=' + ROOT.as_posix(), 'show',
-            CONTRACT_COMMIT + ':Common/IPC/Inc/ipc_product.h']
+            revision + ':Common/IPC/Inc/ipc_product.h']
     raw = subprocess.run(argv, cwd=ROOT, capture_output=True, timeout=30)
     if raw.returncode:
         raise RuntimeError(raw.stderr.decode('utf-8', 'replace'))
@@ -35,7 +37,7 @@ def main():
     overlay.mkdir()
     (overlay / 'ipc_product.h').write_bytes(raw.stdout)
     (out / 'protocol_input.json').write_text(json.dumps({
-        'revision': CONTRACT_COMMIT, 'source_path': 'Common/IPC/Inc/ipc_product.h',
+        'revision': revision, 'source_path': 'Common/IPC/Inc/ipc_product.h',
         'argv': argv, 'exit_code': raw.returncode,
         'bytes': len(raw.stdout), 'sha256': hashlib.sha256(raw.stdout).hexdigest(),
         'adaptation': 'NONE; exact immutable Git bytes in test-only IncludePath overlay'}, indent=2), encoding='utf-8')
@@ -135,7 +137,7 @@ def main():
     summary = dict(total=len(rows), passed=sum(x['passed'] for x in rows),
                    failed=sum(not x['passed'] for x in rows), assertions=sum(x['assertions'] for x in rows),
                    hardware_status='NOT_RUN', rows=rows, source_sha256=after, source_before_after_equal=True,
-                   protocol_revision=CONTRACT_COMMIT,
+                   protocol_revision=revision,
                    inapplicable=[dict(profile='Raw', cases=[13, 14, 15, 16, 17, 20],
                                       reason='MJPEG recording requires JPEG profile; never counted as PASS')])
     (out / 'results.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8')

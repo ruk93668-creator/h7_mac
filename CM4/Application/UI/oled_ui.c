@@ -181,22 +181,46 @@ SysResult_t OledUi_RenderInterfaces(OledDevice_t *oled, const IpcApplicationView
     return SYS_OK;
 }
 
-//把完整IPC副本排成四行文本
-static bool OledUi_InterfaceActive(char *line, const IpcProductServiceStatus_t *service)
+//有效位中的状态按故障、恢复、传输和关闭的优先级呈现。
+static const char *OledUi_InterfaceState(const IpcProductServiceStatus_t *service)
 {
     uint32_t flags = service->flags & service->valid_flags;
 
     if ((flags & IPC_PRODUCT_FAULT) != 0U)
-        OledUi_Append(line, "ERROR");
-    else if ((flags & IPC_PRODUCT_STREAMING) != 0U)
-        return true;
-    else if ((service->valid_flags & IPC_PRODUCT_ENABLED) != 0U && (flags & IPC_PRODUCT_ENABLED) == 0U)
-        OledUi_Append(line, "OFF");
-    else if ((service->valid_flags & IPC_PRODUCT_STREAMING) != 0U)
-        OledUi_Append(line, "IDLE");
-    else
-        OledUi_Append(line, "N/A");
-    return false;
+        return "FAULT";
+    if ((flags & IPC_PRODUCT_RECOVERING) != 0U)
+        return "RECV";
+    if ((flags & IPC_PRODUCT_STREAMING) != 0U)
+        return "RUN";
+    if ((service->valid_flags & IPC_PRODUCT_ENABLED) != 0U && (flags & IPC_PRODUCT_ENABLED) == 0U)
+        return "OFF";
+    if ((flags & IPC_PRODUCT_SESSION_READY) != 0U)
+        return "READY";
+    if ((service->valid_flags & IPC_PRODUCT_CONNECTED) != 0U)
+        return (flags & IPC_PRODUCT_CONNECTED) != 0U ? "LINK" : "NO LINK";
+    return (service->valid_flags & IPC_PRODUCT_STREAMING) != 0U ? "IDLE" : "N/A";
+}
+
+//每个状态栏占10字符，左侧补齐分栏所需的空格。
+static void OledUi_MonitorField(char *line, const char *label, const char *state)
+{
+    char field[12];
+    char *p = field;
+    uint32_t n = 0U;
+    while (*label != '\0' && n < 10U)
+    {
+        *p++ = *label++;
+        n++;
+    }
+    while (*state != '\0' && n < 10U)
+    {
+        *p++ = *state++;
+        n++;
+    }
+    while (n++ < 10U)
+        *p++ = ' ';
+    *p = '\0';
+    OledUi_Append(line, field);
 }
 
 //连接未建立时优先显示握手状态。
@@ -245,73 +269,77 @@ static void OledUi_BuildLines(const IpcApplicationView_t *view, const IpcProduct
         return;
     }
 
-    //Camera配置只在该来源有效且新鲜时显示
-    if (product != NULL && product->camera.profile_valid != 0U)
+    if (product != NULL)
     {
-        OledUi_Append(lines[0], "CAM ");
-        OledUi_AppendUnsigned(lines[0], product->camera.width);
-        OledUi_Append(lines[0], "x");
-        OledUi_AppendUnsigned(lines[0], product->camera.height);
-        OledUi_Append(lines[0], " ");
-        OledUi_Append(lines[0], ProductCamera_Format(product->camera.format));
-    }
-    else if ((view->valid_mask & IPC_APP_CAMERA) == 0U)
-        OledUi_Append(lines[0], "CAM INVALID");
-    else if ((view->fresh_mask & IPC_APP_CAMERA) == 0U)
-        OledUi_Append(lines[0], "CAM STALE");
-    else
-    {
-        OledUi_Append(lines[0], "CAM ");
-        OledUi_AppendUnsigned(lines[0], a->width);
-        OledUi_Append(lines[0], "x");
-        OledUi_AppendUnsigned(lines[0], a->height);
-        OledUi_Append(lines[0], " ");
-        OledUi_Append(lines[0], OledUi_Format(a->format));
-    }
+        const IpcProductServiceStatus_t *camera = &product->camera.service;
+        const IpcProductServiceStatus_t *network = &product->network.service;
+        const IpcProductServiceStatus_t *usb = &product->usb.service;
+        const IpcProductServiceStatus_t *storage = &product->storage.service;
+        uint32_t faults = (camera->flags & camera->valid_flags) | (network->flags & network->valid_flags) |
+            (usb->flags & usb->valid_flags) | (storage->flags & storage->valid_flags);
 
-    OledUi_Append(lines[1], "USB ");
-    OledUi_Append(lines[2], "SD  ");
-    OledUi_Append(lines[3], "NET ");
-    if (product == NULL)
-    {
-        OledUi_Append(lines[1], "N/A");
-        OledUi_Append(lines[2], "N/A");
-        OledUi_Append(lines[3], "N/A");
+        OledUi_MonitorField(lines[0], "CAM ", OledUi_InterfaceState(camera));
+        OledUi_Append(lines[0], " NET ");
+        OledUi_Append(lines[0], OledUi_InterfaceState(network));
+        OledUi_MonitorField(lines[1], "USB ", OledUi_InterfaceState(usb));
+        OledUi_Append(lines[1], " SD  ");
+        OledUi_Append(lines[1], (storage->flags & storage->valid_flags & IPC_PRODUCT_STREAMING) != 0U &&
+            (storage->flags & storage->valid_flags & (IPC_PRODUCT_FAULT | IPC_PRODUCT_RECOVERING)) == 0U ?
+            "REC" : OledUi_InterfaceState(storage));
+
+        //第三行留出右侧FPS浮层；系统故障优先于可选的视频采样。
+        if ((view->valid_mask & view->fresh_mask & IPC_APP_CONTROL) != 0U && a->control_result != SYS_OK)
+        {
+            OledUi_Append(lines[2], "CTRL FAULT");
+            OledUi_Append(lines[3], "ERR ");
+            OledUi_AppendResult(lines[3], a->control_result);
+            return;
+        }
+        OledUi_Append(lines[2], (faults & IPC_PRODUCT_FAULT) != 0U ? "FAULT: SEE MENU" :
+            (faults & IPC_PRODUCT_RECOVERING) != 0U ? "RECOVERING" : "M7 ONLINE");
+        if ((faults & IPC_PRODUCT_FAULT) != 0U)
+            OledUi_Append(lines[3], "PRESS: OPEN MENU");
+        else if (product->camera.fps_valid != 0U || product->network.rate_valid != 0U)
+        {
+            OledUi_Append(lines[3], "FPS C ");
+            if (product->camera.fps_valid != 0U)
+                OledUi_AppendFps(lines[3], product->camera.fps_milli);
+            else
+                OledUi_Append(lines[3], "N/A");
+            OledUi_Append(lines[3], " N ");
+            if (product->network.rate_valid != 0U)
+                OledUi_AppendFps(lines[3], product->network.fps_milli);
+            else
+                OledUi_Append(lines[3], "N/A");
+        }
         return;
     }
 
-    if (OledUi_InterfaceActive(lines[1], &product->usb.service))
+    OledUi_Append(lines[0], "CAM ");
+    if ((view->valid_mask & view->fresh_mask & IPC_APP_CAMERA) == 0U)
+        OledUi_Append(lines[0], "N/A");
+    else
+        OledUi_Append(lines[0], a->camera_result != SYS_OK ? "FAULT" : a->camera_state == 1U ? "RUN" : "IDLE");
+    OledUi_Append(lines[0], "   NET N/A");
+    OledUi_Append(lines[1], "USB ");
+    if ((view->valid_mask & view->fresh_mask & IPC_APP_USB) == 0U)
+        OledUi_Append(lines[1], "N/A");
+    else
+        OledUi_Append(lines[1], a->usb_result != SYS_OK ? "FAULT" : a->usb_state == 1U ? "RUN" : "IDLE");
+    OledUi_Append(lines[1], "   SD  N/A");
+    OledUi_Append(lines[2], "M7 ONLINE");
+    if ((view->valid_mask & view->fresh_mask & IPC_APP_CONTROL) != 0U && a->control_result != SYS_OK)
     {
-        OledUi_Append(lines[1], "RUN ");
-        if ((view->fresh_mask & view->valid_mask & IPC_APP_USB) != 0U && a->usb_state == 1U)
-        {
-            OledUi_AppendFps(lines[1], a->usb_fps_milli);
-            OledUi_Append(lines[1], " FPS");
-        }
-        else if (product->usb.frames_valid != 0U)
-        {
-            OledUi_AppendUnsigned(lines[1], product->usb.completed_frames);
-            OledUi_Append(lines[1], " FR");
-        }
+        OledUi_Append(lines[3], "CTRL FAULT ");
+        OledUi_AppendResult(lines[3], a->control_result);
     }
-    if (OledUi_InterfaceActive(lines[2], &product->storage.service))
+    else if ((view->valid_mask & view->fresh_mask & IPC_APP_CAMERA) != 0U)
     {
-        OledUi_Append(lines[2], "REC ");
-        if (product->storage.file_valid != 0U)
-        {
-            OledUi_AppendUnsigned(lines[2], product->storage.written_frames);
-            OledUi_Append(lines[2], " FR");
-        }
+        OledUi_Append(lines[3], "CAM FORMAT ");
+        OledUi_Append(lines[3], OledUi_Format(a->format));
     }
-    if (OledUi_InterfaceActive(lines[3], &product->network.service))
-    {
-        OledUi_Append(lines[3], "RUN ");
-        if (product->network.rate_valid != 0U)
-        {
-            OledUi_AppendFps(lines[3], product->network.fps_milli);
-            OledUi_Append(lines[3], " FPS");
-        }
-    }
+    else
+        OledUi_Append(lines[3], "PRODUCT STATUS N/A");
 }
 
 //向一行追加文字并截断

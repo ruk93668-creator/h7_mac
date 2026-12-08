@@ -33,8 +33,10 @@ static const uint8_t *OledUi_MenuItemIcon(const OledUiMenuItem_t *item)
         case OLED_UI_PAGE_CAMERA_STATUS: return s_submenu_icons[0];
         case OLED_UI_PAGE_CAMERA_FORMAT: return s_submenu_icons[1];
         case OLED_UI_PAGE_USB: return s_submenu_icons[2];
-        case OLED_UI_PAGE_STORAGE_RECORD:
+        case OLED_UI_PAGE_NETWORK_STATUS: return s_system_icons[1];
+        case OLED_UI_PAGE_STORAGE_VOLUME: return s_system_icons[2];
         case OLED_UI_PAGE_STORAGE_INFO: return s_submenu_icons[3];
+        case OLED_UI_PAGE_STORAGE_RECORD: return s_submenu_icons[8];
         case OLED_UI_PAGE_TASKS: return s_submenu_icons[4];
         case OLED_UI_PAGE_MEMORY: return s_submenu_icons[5];
         case OLED_UI_PAGE_CPU: return s_submenu_icons[6];
@@ -147,7 +149,7 @@ SysResult_t OledUi_MenuRenderVisual(OledDevice_t *oled, const OledUiPageState_t 
                 return result;
             if (index == cursor->selected)
             {
-                if (cursor_style != 5U)
+                if (cursor_style == 2U || cursor_style == 4U)
                     result = OledUi_DrawChar(oled, 3, (int16_t)(y + (height - 8U) / 2U), (uint8_t)'>');
                 if (result != SYS_OK)
                     return result;
@@ -182,10 +184,27 @@ SysResult_t OledUi_MenuRenderVisual(OledDevice_t *oled, const OledUiPageState_t 
                 return result;
         }
 
-    result = OledUi_DrawString(oled, 3, 0, page->title, OLED_UI_TITLE_LIMIT);
-    if (result != SYS_OK || visual == NULL || visual->transition_width == 0U)
+    result = OledUi_DrawString(oled, 3, 0, page->title, 16U);
+    if (result != SYS_OK)
         return result;
-    return OledUi_DrawLine(oled, 0, 7, visual->transition_width - 1, 7, true);
+    if (page->type != OLED_UI_PAGE_TYPE_MENU)
+    {
+        if (status != NULL && status->detail_count > 1U && status->detail_count <= 9U &&
+            status->detail_index < status->detail_count)
+        {
+            char position[] = {(char)('1' + status->detail_index), '/',
+                (char)('0' + status->detail_count), '\0'};
+            result = OledUi_DrawString(oled, 109, 0, position, 3U);
+        }
+        return result;
+    }
+
+    //显示当前位置，列表和图标模式使用同一位置标记。
+    cursor = &state->cursor[state->current];
+    {
+        char position[] = {(char)('1' + cursor->selected), '/', (char)('0' + page->count), '\0'};
+        return OledUi_DrawString(oled, 109, 0, position, 3U);
+    }
 }
 
 SysResult_t OledUi_MenuRender(OledDevice_t *oled, const OledUiPageState_t *state)
@@ -197,11 +216,8 @@ SysResult_t OledUi_MenuRender(OledDevice_t *oled, const OledUiPageState_t *state
 SysResult_t OledUi_MenuPopup(OledDevice_t *oled, const OledUiPopup_t *popup, uint32_t now,
     const OledUiMenuStyle_t *style)
 {
-    uint32_t age;
-    uint16_t height, progress;
-    uint16_t duration = style == NULL ? 120U : style->duration_ms;
-    uint8_t curve = style == NULL ? 0U : style->curve;
-    int16_t y;
+    const int16_t y = 2;
+    const uint16_t height = 28U;
     SysResult_t result;
 
     if (popup == NULL)
@@ -209,16 +225,12 @@ SysResult_t OledUi_MenuPopup(OledDevice_t *oled, const OledUiPopup_t *popup, uin
     if (!popup->active || now - popup->opened >= popup->duration)
         return SYS_OK;
 
-    age = now - popup->opened;
-    progress = OledUi_AnimProgress(curve, age, duration);
-    height = (uint16_t)(8U + 20U * (progress < 1000U ? progress : 1000U) / 1000U);
-    y = (int16_t)((OLED_HEIGHT - height) / 2U);
     result = OledUi_FillRect(oled, 8, y, 112, height, false);
     if (result == SYS_OK)
         result = style != NULL && style->round_window ?
             OledUi_DrawRoundRect(oled, 8, y, 112, height, 3U, true) :
             OledUi_DrawRect(oled, 8, y, 112, height, true);
-    if (result != SYS_OK || height != 28U)
+    if (result != SYS_OK)
         return result;
 
     result = OledUi_DrawString(oled, 13, 3, popup->title, OLED_UI_POPUP_TEXT - 1U);
@@ -226,6 +238,6 @@ SysResult_t OledUi_MenuPopup(OledDevice_t *oled, const OledUiPopup_t *popup, uin
         result = OledUi_DrawString(oled, 13, 11, popup->body, OLED_UI_POPUP_TEXT - 1U);
     if (result == SYS_OK)
         result = OledUi_DrawString(oled, 13, 19,
-            popup->confirm ? "SEL OK  BACK" : "SEL/BACK CLOSE", OLED_UI_POPUP_TEXT - 1U);
+            popup->confirm ? "PRESS OK / BACK" : "PRESS TO CLOSE", OLED_UI_POPUP_TEXT - 1U);
     return result;
 }

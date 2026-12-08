@@ -20,6 +20,8 @@ typedef struct
 typedef struct
 {
     char lines[3][OLED_UI_STATUS_LINE_BYTES]; //预格式化文本
+    uint8_t detail_index; //当前详情窗口，零基
+    uint8_t detail_count; //详情窗口数，大于一时显示位置
     uint8_t first_row; //画面中显示文本的首行
 } OledUiStatus_t;
 

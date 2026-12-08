@@ -26,13 +26,13 @@ bool ProductStorage_BuildStatus(const IpcProductStorageStatus_t *storage, bool f
         ProductStorage_Append(status->lines[0], (storage->service.flags & IPC_PRODUCT_CONNECTED) != 0U ?
             "CARD PRESENT" : "CARD ABSENT");
     if ((storage->service.valid_flags & IPC_PRODUCT_SESSION_READY) == 0U)
-        ProductStorage_Append(status->lines[1], "VOLUME N/A");
+        ProductStorage_Append(status->lines[1], "VOL N/A");
     else
         ProductStorage_Append(status->lines[1], (storage->service.flags & IPC_PRODUCT_SESSION_READY) != 0U ?
-            "VOLUME MOUNTED" : "VOLUME UNMOUNTED");
+            "VOL MOUNTED" : "VOL UNMOUNTED");
     if ((storage->service.valid_flags & IPC_PRODUCT_FAULT) != 0U &&
         (storage->service.flags & IPC_PRODUCT_FAULT) != 0U)
-        ProductStorage_Append(status->lines[2], "STORAGE FAULT");
+        ProductStorage_Append(status->lines[2], "SD FAULT");
     else if (storage->capacity_valid == 1U)
     {
         ProductStorage_Append(status->lines[2], "FREE ");
