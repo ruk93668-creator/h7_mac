@@ -1,0 +1,6 @@
+usage: run_tests.py [-h] [--production]
+                    [--board-smoke {off,camera,usb,storage}]
+                    [--board-stress {off,repeat,recovery}] [--raw-uvc]
+                    [--record-board] [--joint-board]
+                    output
+run_tests.py: error: prepare the isolated tree with BoardProfiles/prepare.py, or select --production

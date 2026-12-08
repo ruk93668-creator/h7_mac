@@ -1,0 +1,1852 @@
+{
+  "compiler": "Product: MDK Plus 5.32\r\nComponent: ARM Compiler 5.06 update 7 (build 960)\r\nTool: armcc [4d365d]\r\nFor support see http://www.arm.com/support\r\nSoftware supplied by: ARM Limited",
+  "summary": {
+    "total": 184,
+    "passed": 184,
+    "failed": 0,
+    "assertions": 460204
+  },
+  "cases": [
+    {
+      "case": 0,
+      "name": "A字形与第六列留白",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 15,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.005763
+    },
+    {
+      "case": 1,
+      "name": "全部95个ASCII字形",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 671,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.009121
+    },
+    {
+      "case": 2,
+      "name": "右下角坐标裁剪",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004776
+    },
+    {
+      "case": 3,
+      "name": "非ASCII替换问号",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004307
+    },
+    {
+      "case": 4,
+      "name": "空参数拒绝",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004591
+    },
+    {
+      "case": 5,
+      "name": "刷新BUSY禁止绘图",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 518,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002005
+    },
+    {
+      "case": 6,
+      "name": "缺失绘图Ops",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 6,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001611
+    },
+    {
+      "case": 7,
+      "name": "清屏失败",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001636
+    },
+    {
+      "case": 8,
+      "name": "像素失败",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 6,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002144
+    },
+    {
+      "case": 9,
+      "name": "长画面变短无残留",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 264,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006459
+    },
+    {
+      "case": 10,
+      "name": "Y8格式",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004636
+    },
+    {
+      "case": 11,
+      "name": "RGB565格式",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004267
+    },
+    {
+      "case": 12,
+      "name": "YUY2格式",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004056
+    },
+    {
+      "case": 13,
+      "name": "JPEG格式",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004195
+    },
+    {
+      "case": 14,
+      "name": "零FPS",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000703
+    },
+    {
+      "case": 15,
+      "name": "不足1FPS",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000686
+    },
+    {
+      "case": 16,
+      "name": "FPS一位小数",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000778
+    },
+    {
+      "case": 17,
+      "name": "FPS大值",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000579
+    },
+    {
+      "case": 18,
+      "name": "正常四行排版",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 10,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004281
+    },
+    {
+      "case": 19,
+      "name": "USB启动但无完成FPS",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.005624
+    },
+    {
+      "case": 20,
+      "name": "Camera与USB停止",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00477
+    },
+    {
+      "case": 21,
+      "name": "Camera与USB停止中",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004057
+    },
+    {
+      "case": 22,
+      "name": "IPC初始化",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002732
+    },
+    {
+      "case": 23,
+      "name": "CM7失联",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 9,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002548
+    },
+    {
+      "case": 24,
+      "name": "启动超时",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 9,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002849
+    },
+    {
+      "case": 25,
+      "name": "协议错误",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 9,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003187
+    },
+    {
+      "case": 26,
+      "name": "未知通信状态",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003958
+    },
+    {
+      "case": 27,
+      "name": "读取错误",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002645
+    },
+    {
+      "case": 28,
+      "name": "短暂BUSY缓存",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 10,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004333
+    },
+    {
+      "case": 29,
+      "name": "所有来源无效",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002689
+    },
+    {
+      "case": 30,
+      "name": "Camera无效",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003975
+    },
+    {
+      "case": 31,
+      "name": "USB无效",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00447
+    },
+    {
+      "case": 32,
+      "name": "Control无效",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004507
+    },
+    {
+      "case": 33,
+      "name": "Camera陈旧",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004394
+    },
+    {
+      "case": 34,
+      "name": "USB陈旧",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00428
+    },
+    {
+      "case": 35,
+      "name": "Control陈旧",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004042
+    },
+    {
+      "case": 36,
+      "name": "全部陈旧",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003914
+    },
+    {
+      "case": 37,
+      "name": "Camera故障",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00453
+    },
+    {
+      "case": 38,
+      "name": "USB故障",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004292
+    },
+    {
+      "case": 39,
+      "name": "Control故障",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004038
+    },
+    {
+      "case": 40,
+      "name": "真实IPC年龄499/500ms与Tick回绕",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004396
+    },
+    {
+      "case": 41,
+      "name": "计数最大值",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004191
+    },
+    {
+      "case": 42,
+      "name": "INT32_MIN错误码",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000747
+    },
+    {
+      "case": 43,
+      "name": "重复初始化不创建Timer",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 10,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002277
+    },
+    {
+      "case": 44,
+      "name": "初始化前轮询",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000323
+    },
+    {
+      "case": 45,
+      "name": "99/100ms启动",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.005929
+    },
+    {
+      "case": 46,
+      "name": "异步发送期间不改Framebuffer",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 21,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.007331
+    },
+    {
+      "case": 47,
+      "name": "提交BUSY恢复原Framebuffer",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 523,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.008438
+    },
+    {
+      "case": 48,
+      "name": "提交IO错误与重试",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 523,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.008165
+    },
+    {
+      "case": 49,
+      "name": "完成IO错误与恢复",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 16,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.008821
+    },
+    {
+      "case": 50,
+      "name": "四页命令数据顺序和字节一致",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 566,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.008401
+    },
+    {
+      "case": 51,
+      "name": "画面变化等旧帧完成后更新",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 570,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.008567
+    },
+    {
+      "case": 52,
+      "name": "IPC接口失败不发送",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 9,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003674
+    },
+    {
+      "case": 53,
+      "name": "绘图失败恢复原Framebuffer",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 521,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.005152
+    },
+    {
+      "case": 54,
+      "name": "Timer对象池满",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 18,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003026
+    },
+    {
+      "case": 55,
+      "name": "缺失设备",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000431
+    },
+    {
+      "case": 56,
+      "name": "设备未READY",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 2,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000615
+    },
+    {
+      "case": 57,
+      "name": "缺失Ops不建Timer",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 2,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001421
+    },
+    {
+      "case": 58,
+      "name": "底部裁剪",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 2,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000432
+    },
+    {
+      "case": 59,
+      "name": "极大坐标裁剪",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 2,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000422
+    },
+    {
+      "case": 60,
+      "name": "A4保留且A5已删除",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002834
+    },
+    {
+      "case": 61,
+      "name": "UI1 全屏边框、水平和垂直线逐像素比对",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 4101,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.010096
+    },
+    {
+      "case": 62,
+      "name": "UI1 极值交叉线、反向线、陡斜线和单点",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 4135,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00279
+    },
+    {
+      "case": 63,
+      "name": "UI1 极值尺寸、负坐标裁剪、零尺寸与屏外图元",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 4104,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.007103
+    },
+    {
+      "case": 64,
+      "name": "UI1 反色跨三页且区域外保持原值",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 4612,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002495
+    },
+    {
+      "case": 65,
+      "name": "UI1 圆角轮廓和半径限幅",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 4099,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003063
+    },
+    {
+      "case": 66,
+      "name": "UI1 位图长度、空指针、裁剪和跨页",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 4104,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002402
+    },
+    {
+      "case": 67,
+      "name": "UI1 ASCII边界、非NUL结尾及双向裁剪",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 13,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001684
+    },
+    {
+      "case": 68,
+      "name": "UI1 全部接口在非IDLE保持原帧及错误契约",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 534,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001885
+    },
+    {
+      "case": 69,
+      "name": "UI2 固定页面表、初始化、非法ID及失败后状态保留",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 170,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001381
+    },
+    {
+      "case": 70,
+      "name": "UI2 快速输入、滚动、空页、单项与父子游标恢复",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 125,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001955
+    },
+    {
+      "case": 71,
+      "name": "UI2 标题、窗口文字、高亮、屏边及非IDLE互斥",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 22,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.007044
+    },
+    {
+      "case": 72,
+      "name": "UI2 忙期间事件只改变逻辑状态，下一帧显示并可恢复监控",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 24,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.011697
+    },
+    {
+      "case": 73,
+      "name": "UI2 菜单像素失败整帧回滚并重试",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 13,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.016144
+    },
+    {
+      "case": 74,
+      "name": "UI2 刷新提交BUSY整帧回滚并重试",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 13,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.012911
+    },
+    {
+      "case": 75,
+      "name": "UI2 刷新提交IO错误整帧回滚并重试",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 13,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.013008
+    },
+    {
+      "case": 76,
+      "name": "UI2 U7 相位、抖动、短按、长按与Tick回绕",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 86,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006287
+    },
+    {
+      "case": 77,
+      "name": "UI4 动画中间帧、滚动、长文本与时间回绕",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 16,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006876
+    },
+    {
+      "case": 78,
+      "name": "UI4 弹窗副本、确认、取消、绘制与超时",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 10,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.010958
+    },
+    {
+      "case": 79,
+      "name": "UI5 Camera与USB有效、过期、失联和故障模型",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 18,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00163
+    },
+    {
+      "case": 80,
+      "name": "UI5 Ethernet/Storage缺失与本地诊断字段",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001245
+    },
+    {
+      "case": 81,
+      "name": "UI6 6000帧连续状态切换、IPC抖动与跨Tick回绕",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 198008,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 11.725988
+    },
+    {
+      "case": 82,
+      "name": "菜单50ms、监控100ms与忙期跳帧",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 25,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.023239
+    },
+    {
+      "case": 83,
+      "name": "系统监控导航与无发布数据",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 18,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002827
+    },
+    {
+      "case": 84,
+      "name": "系统任务ID、重建、截断、低栈、失联及过期",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 16,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003448
+    },
+    {
+      "case": 85,
+      "name": "系统Heap边界、累计峰值与CPU有效性",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002487
+    },
+    {
+      "case": 86,
+      "name": "OLED_UI 字模、光标和数值编辑边界",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 71,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003135
+    },
+    {
+      "case": 87,
+      "name": "OLED_UI 图标、过渡、滚动和弹窗连续帧",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 585,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.18658
+    },
+    {
+      "case": 88,
+      "name": "合并前：弹窗与局部页面切换时隔离旧输入",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 31,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.005672
+    },
+    {
+      "case": 89,
+      "name": "工具配置跨级菜单、菜单动画与IPC首页明暗及帧率",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 503,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.028035
+    },
+    {
+      "case": 90,
+      "name": "一级菜单七个图标与已确认的预览像素逐项匹配",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 22,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.014165
+    },
+    {
+      "case": 91,
+      "name": "二级菜单八枚图标及返回箭头像素匹配",
+      "optimization": "O0",
+      "result": "PASS",
+      "checks": 44,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.02602
+    },
+    {
+      "case": 0,
+      "name": "A字形与第六列留白",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 15,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003391
+    },
+    {
+      "case": 1,
+      "name": "全部95个ASCII字形",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 671,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.008615
+    },
+    {
+      "case": 2,
+      "name": "右下角坐标裁剪",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003735
+    },
+    {
+      "case": 3,
+      "name": "非ASCII替换问号",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003853
+    },
+    {
+      "case": 4,
+      "name": "空参数拒绝",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003424
+    },
+    {
+      "case": 5,
+      "name": "刷新BUSY禁止绘图",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 518,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001465
+    },
+    {
+      "case": 6,
+      "name": "缺失绘图Ops",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 6,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001614
+    },
+    {
+      "case": 7,
+      "name": "清屏失败",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001822
+    },
+    {
+      "case": 8,
+      "name": "像素失败",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 6,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001834
+    },
+    {
+      "case": 9,
+      "name": "长画面变短无残留",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 264,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.005223
+    },
+    {
+      "case": 10,
+      "name": "Y8格式",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003995
+    },
+    {
+      "case": 11,
+      "name": "RGB565格式",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003879
+    },
+    {
+      "case": 12,
+      "name": "YUY2格式",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003466
+    },
+    {
+      "case": 13,
+      "name": "JPEG格式",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003364
+    },
+    {
+      "case": 14,
+      "name": "零FPS",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000929
+    },
+    {
+      "case": 15,
+      "name": "不足1FPS",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.0008
+    },
+    {
+      "case": 16,
+      "name": "FPS一位小数",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000682
+    },
+    {
+      "case": 17,
+      "name": "FPS大值",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000546
+    },
+    {
+      "case": 18,
+      "name": "正常四行排版",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 10,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004477
+    },
+    {
+      "case": 19,
+      "name": "USB启动但无完成FPS",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00628
+    },
+    {
+      "case": 20,
+      "name": "Camera与USB停止",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003713
+    },
+    {
+      "case": 21,
+      "name": "Camera与USB停止中",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003121
+    },
+    {
+      "case": 22,
+      "name": "IPC初始化",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002584
+    },
+    {
+      "case": 23,
+      "name": "CM7失联",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 9,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00258
+    },
+    {
+      "case": 24,
+      "name": "启动超时",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 9,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.0029
+    },
+    {
+      "case": 25,
+      "name": "协议错误",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 9,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003582
+    },
+    {
+      "case": 26,
+      "name": "未知通信状态",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002588
+    },
+    {
+      "case": 27,
+      "name": "读取错误",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00261
+    },
+    {
+      "case": 28,
+      "name": "短暂BUSY缓存",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 10,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006884
+    },
+    {
+      "case": 29,
+      "name": "所有来源无效",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003979
+    },
+    {
+      "case": 30,
+      "name": "Camera无效",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00539
+    },
+    {
+      "case": 31,
+      "name": "USB无效",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006034
+    },
+    {
+      "case": 32,
+      "name": "Control无效",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004998
+    },
+    {
+      "case": 33,
+      "name": "Camera陈旧",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00362
+    },
+    {
+      "case": 34,
+      "name": "USB陈旧",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003496
+    },
+    {
+      "case": 35,
+      "name": "Control陈旧",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006884
+    },
+    {
+      "case": 36,
+      "name": "全部陈旧",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004752
+    },
+    {
+      "case": 37,
+      "name": "Camera故障",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004381
+    },
+    {
+      "case": 38,
+      "name": "USB故障",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003175
+    },
+    {
+      "case": 39,
+      "name": "Control故障",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 7,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003006
+    },
+    {
+      "case": 40,
+      "name": "真实IPC年龄499/500ms与Tick回绕",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.003797
+    },
+    {
+      "case": 41,
+      "name": "计数最大值",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.005475
+    },
+    {
+      "case": 42,
+      "name": "INT32_MIN错误码",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000704
+    },
+    {
+      "case": 43,
+      "name": "重复初始化不创建Timer",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 10,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002533
+    },
+    {
+      "case": 44,
+      "name": "初始化前轮询",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000325
+    },
+    {
+      "case": 45,
+      "name": "99/100ms启动",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.007175
+    },
+    {
+      "case": 46,
+      "name": "异步发送期间不改Framebuffer",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 21,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006813
+    },
+    {
+      "case": 47,
+      "name": "提交BUSY恢复原Framebuffer",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 523,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.009433
+    },
+    {
+      "case": 48,
+      "name": "提交IO错误与重试",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 523,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00779
+    },
+    {
+      "case": 49,
+      "name": "完成IO错误与恢复",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 16,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00838
+    },
+    {
+      "case": 50,
+      "name": "四页命令数据顺序和字节一致",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 566,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.007661
+    },
+    {
+      "case": 51,
+      "name": "画面变化等旧帧完成后更新",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 570,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00914
+    },
+    {
+      "case": 52,
+      "name": "IPC接口失败不发送",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 9,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004959
+    },
+    {
+      "case": 53,
+      "name": "绘图失败恢复原Framebuffer",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 521,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006728
+    },
+    {
+      "case": 54,
+      "name": "Timer对象池满",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 18,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002932
+    },
+    {
+      "case": 55,
+      "name": "缺失设备",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 1,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.0006
+    },
+    {
+      "case": 56,
+      "name": "设备未READY",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 2,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001045
+    },
+    {
+      "case": 57,
+      "name": "缺失Ops不建Timer",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 2,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00234
+    },
+    {
+      "case": 58,
+      "name": "底部裁剪",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 2,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.000622
+    },
+    {
+      "case": 59,
+      "name": "极大坐标裁剪",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 2,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001171
+    },
+    {
+      "case": 60,
+      "name": "A4保留且A5已删除",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 8,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004771
+    },
+    {
+      "case": 61,
+      "name": "UI1 全屏边框、水平和垂直线逐像素比对",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 4101,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.010533
+    },
+    {
+      "case": 62,
+      "name": "UI1 极值交叉线、反向线、陡斜线和单点",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 4135,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002267
+    },
+    {
+      "case": 63,
+      "name": "UI1 极值尺寸、负坐标裁剪、零尺寸与屏外图元",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 4104,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.004316
+    },
+    {
+      "case": 64,
+      "name": "UI1 反色跨三页且区域外保持原值",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 4612,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002001
+    },
+    {
+      "case": 65,
+      "name": "UI1 圆角轮廓和半径限幅",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 4099,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001811
+    },
+    {
+      "case": 66,
+      "name": "UI1 位图长度、空指针、裁剪和跨页",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 4104,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001772
+    },
+    {
+      "case": 67,
+      "name": "UI1 ASCII边界、非NUL结尾及双向裁剪",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 13,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001211
+    },
+    {
+      "case": 68,
+      "name": "UI1 全部接口在非IDLE保持原帧及错误契约",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 534,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001295
+    },
+    {
+      "case": 69,
+      "name": "UI2 固定页面表、初始化、非法ID及失败后状态保留",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 170,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001107
+    },
+    {
+      "case": 70,
+      "name": "UI2 快速输入、滚动、空页、单项与父子游标恢复",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 125,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001793
+    },
+    {
+      "case": 71,
+      "name": "UI2 标题、窗口文字、高亮、屏边及非IDLE互斥",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 22,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006673
+    },
+    {
+      "case": 72,
+      "name": "UI2 忙期间事件只改变逻辑状态，下一帧显示并可恢复监控",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 24,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.012537
+    },
+    {
+      "case": 73,
+      "name": "UI2 菜单像素失败整帧回滚并重试",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 13,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.020644
+    },
+    {
+      "case": 74,
+      "name": "UI2 刷新提交BUSY整帧回滚并重试",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 13,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.013656
+    },
+    {
+      "case": 75,
+      "name": "UI2 刷新提交IO错误整帧回滚并重试",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 13,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.015629
+    },
+    {
+      "case": 76,
+      "name": "UI2 U7 相位、抖动、短按、长按与Tick回绕",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 86,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.009591
+    },
+    {
+      "case": 77,
+      "name": "UI4 动画中间帧、滚动、长文本与时间回绕",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 16,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006373
+    },
+    {
+      "case": 78,
+      "name": "UI4 弹窗副本、确认、取消、绘制与超时",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 10,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.010484
+    },
+    {
+      "case": 79,
+      "name": "UI5 Camera与USB有效、过期、失联和故障模型",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 18,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002712
+    },
+    {
+      "case": 80,
+      "name": "UI5 Ethernet/Storage缺失与本地诊断字段",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.00178
+    },
+    {
+      "case": 81,
+      "name": "UI6 6000帧连续状态切换、IPC抖动与跨Tick回绕",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 198008,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 11.021125
+    },
+    {
+      "case": 82,
+      "name": "菜单50ms、监控100ms与忙期跳帧",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 25,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.021708
+    },
+    {
+      "case": 83,
+      "name": "系统监控导航与无发布数据",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 18,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002334
+    },
+    {
+      "case": 84,
+      "name": "系统任务ID、重建、截断、低栈、失联及过期",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 16,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002339
+    },
+    {
+      "case": 85,
+      "name": "系统Heap边界、累计峰值与CPU有效性",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 12,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.001614
+    },
+    {
+      "case": 86,
+      "name": "OLED_UI 字模、光标和数值编辑边界",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 71,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.002816
+    },
+    {
+      "case": 87,
+      "name": "OLED_UI 图标、过渡、滚动和弹窗连续帧",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 585,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.156696
+    },
+    {
+      "case": 88,
+      "name": "合并前：弹窗与局部页面切换时隔离旧输入",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 31,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.006649
+    },
+    {
+      "case": 89,
+      "name": "工具配置跨级菜单、菜单动画与IPC首页明暗及帧率",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 503,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.027893
+    },
+    {
+      "case": 90,
+      "name": "一级菜单七个图标与已确认的预览像素逐项匹配",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 22,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.011265
+    },
+    {
+      "case": 91,
+      "name": "二级菜单八枚图标及返回箭头像素匹配",
+      "optimization": "O2",
+      "result": "PASS",
+      "checks": 44,
+      "failure_line": 0,
+      "error": null,
+      "host_seconds": 0.017679
+    }
+  ],
+  "hardware_verified": false
+}

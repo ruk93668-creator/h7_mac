@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-08",
+  "source_commit": "ad559e33c7bb9985be1f5d968069dd32b50ab237",
+  "overall": "PARTIAL_NOT_ACCEPTED",
+  "hardware_verified": false,
+  "production_modified": false,
+  "scope": "Current main working tree ApplicationV3 + merged OLED UI; existing user Keil/config/doc/output changes preserved.",
+  "suites": {
+    "OLED": {
+      "passed": 184,
+      "total": 184,
+      "assertions": 460204
+    },
+    "ApplicationV3": {
+      "passed": 256,
+      "total": 258,
+      "failed": [
+        {
+          "optimization": "O0",
+          "id": 143,
+          "pass": false,
+          "return": 3877,
+          "failure_line": 3877,
+          "error": null,
+          "trace": []
+        },
+        {
+          "optimization": "O2",
+          "id": 143,
+          "pass": false,
+          "return": 3877,
+          "failure_line": 3877,
+          "error": null,
+          "trace": []
+        }
+      ]
+    },
+    "NetworkSupervisor": {
+      "passed": 52,
+      "total": 52
+    },
+    "StorageFs": {
+      "passed": 4,
+      "total": 4
+    },
+    "MediaLease": {
+      "passed": 70,
+      "total": 70
+    },
+    "IpcRuntime_legacy": {
+      "total": 260,
+      "passed": 212,
+      "failed": 48
+    },
+    "IpcRecovery_current_config": {
+      "passed": 8,
+      "total": 8
+    }
+  },
+  "acceptance": [
+    {
+      "item": "OLED menu to M7 business control",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "CM4/Application/UI/oled_ui_page.c contains read-only previews; IPC application ABI only reports Camera/USB/Control. No command/reply bridge from OLED to Supervisor."
+    },
+    {
+      "item": "Camera on/off and parameter change",
+      "status": "SOFTWARE_PARTIAL",
+      "evidence": "ApplicationV3 service/Supervisor operations and camera configuration regressions pass except unrelated legacy scenario143; menu-driven control not implemented; sensor hardware NOT_RUN."
+    },
+    {
+      "item": "USB/UVC control and display",
+      "status": "SOFTWARE_PARTIAL",
+      "evidence": "V3 USB lifecycle and OLED Camera/USB valid/stale/error rendering covered; OLED control command bridge and host enumeration/streaming NOT_RUN."
+    },
+    {
+      "item": "SD mount/unmount/record",
+      "status": "SOFTWARE_PARTIAL",
+      "evidence": "StorageFs 4/4 checks mount, file IO, AVI finish/index, unmount/remount, stale handles; MediaLease and V3 recording covered. OLED Storage state is N/A; actual SD hardware NOT_RUN."
+    },
+    {
+      "item": "Ethernet and UDP status",
+      "status": "SOFTWARE_PARTIAL",
+      "evidence": "NetworkSupervisor 52/52 including DHCP, UDP configuration, camera dependencies and four-service case16; V3 UDP scenarios159..171 pass. OLED network state N/A; actual link/UDP receiver NOT_RUN."
+    },
+    {
+      "item": "System information and error feedback",
+      "status": "SOFTWARE_PARTIAL",
+      "evidence": "OLED IPC/offline/stale/result rendering passes. CPU/heap/task/runtime actual data sources not published; N/A tests are not actual system diagnostics acceptance."
+    },
+    {
+      "item": "IPC recovery after M4 reboot",
+      "status": "SIMULATION_ONLY",
+      "evidence": "Added current-config (1000ms) timeout/recovery and coherent peer-ready/heartbeat-reset tests: two roles x O0/O2 x two scenarios =8/8. Does not emulate physical M4 reset, boot/HSEM or cache, nor prove new-session stale-view rejection."
+    },
+    {
+      "item": "Multiple services parallel operation",
+      "status": "SOFTWARE_PASS_HARDWARE_NOT_RUN",
+      "evidence": "NetworkSupervisor case16 (Camera+USB+Storage+Network lifecycle) passes O0/O2; MediaLease70/70. Deterministic task/queue stepping is not physical RTOS concurrent load or long-run resource acceptance."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "description": "OLED-to-M7 control and Storage/Ethernet/System live diagnostic publication missing; full requested end-to-end integration cannot be accepted."
+    },
+    {
+      "id": "F2",
+      "severity": "test_contract",
+      "description": "Legacy IPC Runtime 48/260 failures (12 IDs x2 roles x2 optimizations) use 500ms timeout expectations while ipc_config.h sets period100 x miss10=1000ms. Original tests and original failed results retained; no production defect inferred solely from these failures.",
+      "case_ids": [
+        17,
+        18,
+        19,
+        21,
+        26,
+        32,
+        33,
+        34,
+        38,
+        45,
+        46,
+        48
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "test_contract",
+      "description": "V3 scenario143 fails O0/O2 at startup_test.c:3877 expecting IPC requester to START Network. Current M1 contract rejects bypass of Supervisor; independently documented in NetworkSupervisor/LEGACY_CONTRACT_MIGRATION.md. Reported as FAIL/CONTRACT_SUPERSEDED; not removed or counted as pass."
+    }
+  ],
+  "not_run": [
+    "Physical OLED interaction",
+    "Camera sensor capture and actual parameter effects",
+    "USB host UVC enumeration/video",
+    "Physical SD and recording playback",
+    "Physical Ethernet/UDP link",
+    "Physical M4 reset recovery",
+    "Parallel board stress / stack / heap / throughput",
+    "Keil full Target rebuild"
+  ],
+  "runner_rejected_invocation": "--joint-board without prepared isolated tree was rejected by CLI (exit2), not counted as tested; actual four-service coverage from NetworkSupervisor case16.",
+  "commands": [
+    "python Tests/OledMonitor/run_tests.py --ui2",
+    "python Tests/ApplicationV3/run_tests.py output/Stage3Acceptance20261208/ApplicationV3 --production",
+    "python Tests/ApplicationV3/NetworkSupervisor/run_tests.py output/Stage3Acceptance20261208/NetworkSupervisor",
+    "python Tests/ApplicationV3/StorageFs/run_tests.py output/Stage3Acceptance20261208/StorageFs",
+    "python Tests/ApplicationV3/MediaLease/run_tests.py output/Stage3Acceptance20261208/MediaLease",
+    "python Tests/IpcRuntime/run_tests.py",
+    "python Tests/Stage3IntegrationAcceptance/run_ipc_recovery.py output/Stage3Acceptance20261208/IpcRecovery --deps output/q14/c/Tests/OledAsyncAcceptance/python_deps"
+  ]
+}

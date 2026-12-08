@@ -1,0 +1,107 @@
+[
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --vsn",
+    "exit_code": 0,
+    "output": "Product: MDK Plus 5.32\r\nComponent: ARM Compiler 5.06 update 7 (build 960)\r\nTool: armcc [4d365d]\r\nFor support see http://www.arm.com/support\r\nSoftware supplied by: ARM Limited\r\n"
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O0 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\monitor_test.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\monitor_O0.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O0 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_draw.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\draw_O0.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O0 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_page.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_page_O0.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O0 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_menu.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_menu_O0.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O0 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_input.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_input_O0.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O0 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_anim.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_anim_O0.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O0 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_status.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_status_O0.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O0 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_tools.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_tools_O0.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O0 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_font.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_font_O0.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armlink.exe D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\monitor_O0.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\draw_O0.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_page_O0.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_menu_O0.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_input_O0.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_anim_O0.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_status_O0.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_tools_O0.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_font_O0.o --entry OledMonitor_TestRun --scatter D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\test.sct --keep=*(.framework_init) --keep=*(.device_export) --no_scanlib -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\monitor_O0.axf",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O2 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\monitor_test.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\monitor_O2.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O2 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_draw.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\draw_O2.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O2 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_page.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_page_O2.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O2 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_menu.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_menu_O2.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O2 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_input.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_input_O2.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O2 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_anim.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_anim_O2.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O2 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_status.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_status_O2.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O2 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_tools.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_tools_O2.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armcc.exe --cpu Cortex-M4 --c99 -O2 -DOLED_MONITOR_TEST_MENU=1 -I D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\HalStub -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\Core -I D:\\32\\STM32H7\\h7_mac\\CM4\\Device\\OLED -I D:\\32\\STM32H7\\h7_mac\\CM4\\BSP -I D:\\32\\STM32H7\\h7_mac\\Common\\Framework\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\IPC\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Media\\Inc -I D:\\32\\STM32H7\\h7_mac\\Common\\Runtime\\Inc -I D:\\32\\STM32H7\\h7_mac\\Board\\Inc -I D:\\32\\STM32H7\\h7_mac\\CM4\\Application -I D:\\32\\STM32H7\\h7_mac\\CM4\\Framework -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\IPC -I D:\\32\\STM32H7\\h7_mac\\CM4\\Platform\\Time -I D:\\32\\STM32H7\\h7_mac\\CM4\\Service\\IPC -c D:\\32\\STM32H7\\h7_mac\\CM4\\Application\\UI\\oled_ui_font.c -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_font_O2.o",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "D:\\32\\ARM\\ARMCC\\Bin\\armlink.exe D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\monitor_O2.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\draw_O2.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_page_O2.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_menu_O2.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_input_O2.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_anim_O2.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_status_O2.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_tools_O2.o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\ui_font_O2.o --entry OledMonitor_TestRun --scatter D:\\32\\STM32H7\\h7_mac\\Tests\\OledMonitor\\test.sct --keep=*(.framework_init) --keep=*(.device_export) --no_scanlib -o D:\\32\\STM32H7\\h7_mac\\output\\OledMenu\\monitor_O2.axf",
+    "exit_code": 0,
+    "output": ""
+  }
+]
