@@ -198,9 +198,7 @@ SysResult_t OledUi_MenuPopup(OledDevice_t *oled, const OledUiPopup_t *popup, uin
     const OledUiMenuStyle_t *style)
 {
     uint32_t age;
-    uint16_t height, progress;
-    uint16_t duration = style == NULL ? 120U : style->duration_ms;
-    uint8_t curve = style == NULL ? 0U : style->curve;
+    uint16_t height;
     int16_t y;
     SysResult_t result;
 
@@ -210,8 +208,7 @@ SysResult_t OledUi_MenuPopup(OledDevice_t *oled, const OledUiPopup_t *popup, uin
         return SYS_OK;
 
     age = now - popup->opened;
-    progress = OledUi_AnimProgress(curve, age, duration);
-    height = (uint16_t)(8U + 20U * (progress < 1000U ? progress : 1000U) / 1000U);
+    height = OledUi_AnimWindowHeight(style, age, popup->duration, 28U);
     y = (int16_t)((OLED_HEIGHT - height) / 2U);
     result = OledUi_FillRect(oled, 8, y, 112, height, false);
     if (result == SYS_OK)

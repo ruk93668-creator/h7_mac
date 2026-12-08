@@ -39,6 +39,41 @@ uint16_t OledUi_AnimProgress(uint8_t curve, uint32_t elapsed, uint32_t duration)
     return (uint16_t)t;
 }
 
+//边界动画到达目标后保持稳定。
+static uint16_t OledUi_AnimBoundedProgress(uint8_t curve, uint32_t age, uint32_t duration)
+{
+    uint16_t progress;
+
+    //弹性曲线在前半程越过终点，边界类动效到达后不回摆。
+    if (curve == 2U && age >= duration / 2U)
+        return 1000U;
+    progress = OledUi_AnimProgress(curve, age, duration);
+    return progress > 1000U ? 1000U : progress;
+}
+
+uint8_t OledUi_AnimTransitionWidth(const OledUiMenuStyle_t *style, uint32_t age)
+{
+    uint16_t duration = style == NULL ? OLED_UI_ANIM_MS : style->duration_ms;
+    uint8_t curve = style == NULL ? 0U : style->curve;
+
+    if (age >= duration)
+        return 0U;
+    return (uint8_t)(1U + OledUi_AnimBoundedProgress(curve, age, duration) * 126U / 1000U);
+}
+
+uint16_t OledUi_AnimWindowHeight(const OledUiMenuStyle_t *style, uint32_t age,
+    uint16_t lifetime, uint16_t height)
+{
+    uint16_t duration = style == NULL ? 120U : (uint16_t)(style->duration_ms * 3U / 5U);
+    uint8_t curve = style == NULL ? 0U : style->curve;
+
+    if (lifetime != 0U && duration > lifetime / 2U)
+        duration = lifetime / 2U;
+    if (height <= 8U)
+        return height;
+    return (uint16_t)(8U + (height - 8U) * OledUi_AnimBoundedProgress(curve, age, duration) / 1000U);
+}
+
 //计算列表首项，较大的字体减少可见行数
 uint8_t OledUi_MenuFirst(const OledUiCursor_t *cursor, const OledUiMenuStyle_t *style)
 {
@@ -91,7 +126,6 @@ void OledUi_AnimSample(OledUiAnim_t *anim, const OledUiPageState_t *state,
         anim->scroll = 0;
         anim->moving = false;
         anim->entered = now;
-        anim->entering = true;
     }
     else if (anim->target_pos != target || anim->first != first)
     {
@@ -107,16 +141,12 @@ void OledUi_AnimSample(OledUiAnim_t *anim, const OledUiPageState_t *state,
     if (now - anim->moved >= duration)
         anim->moving = false;
     visual->highlight_pos = OledUi_AnimPosition(anim, now, duration, curve, lower, upper);
-    progress = OledUi_AnimProgress(curve, now - anim->moved, duration);
+    progress = OledUi_AnimBoundedProgress(curve, now - anim->moved, duration);
     visual->scroll_y = anim->moving ?
         (int8_t)((int32_t)anim->scroll * (1000 - (int32_t)progress) / 1000) : 0;
 
     visual->age = now - anim->entered;
-    if (visual->age >= duration)
-        anim->entering = false;
-    progress = OledUi_AnimProgress(curve, visual->age, duration);
-    visual->transition_width = anim->entering ?
-        (uint8_t)(1U + (progress < 1000U ? progress : 1000U) * 126U / 1000U) : 0U;
+    visual->transition_width = OledUi_AnimTransitionWidth(style, visual->age);
 }
 
 //返回给定停留时间下长标签的可见起点
