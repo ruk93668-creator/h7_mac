@@ -3,11 +3,13 @@
 import argparse
 from dataclasses import asdict, dataclass, field
 from io import BytesIO
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import IPv4Address
 import json
 from pathlib import Path
 import socket
 import struct
+from threading import Condition, Thread
 import time
 import zlib
 
@@ -210,6 +212,65 @@ class Receiver:
         return CompletedFrame(info, bytes(pending.data))
 
 
+class _WebPreview(ThreadingHTTPServer):
+    """Serve the latest complete frame without blocking the UDP receive loop."""
+
+    def __init__(self, port):
+        self.changed = Condition()
+        self.sequence = 0
+        self.jpeg = None
+        self.closed = False
+        super().__init__(("127.0.0.1", port), _PreviewRequest)
+        self.worker = Thread(target=self.serve_forever, daemon=True)
+        self.worker.start()
+
+    def publish(self, jpeg):
+        with self.changed:
+            self.jpeg = jpeg
+            self.sequence += 1
+            self.changed.notify_all()
+
+    def close(self):
+        with self.changed:
+            self.closed = True
+            self.changed.notify_all()
+        self.shutdown()
+        self.worker.join()
+        self.server_close()
+
+
+class _PreviewRequest(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(b'<!doctype html><title>H7 UDP Video</title>'
+                             b'<img src="/stream.mjpg" alt="Waiting for UDP video">')
+            return
+        if self.path != "/stream.mjpg":
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=h7frame")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        preview = self.server
+        sequence = 0
+        self.connection.settimeout(5)
+        try:
+            while True:
+                with preview.changed:
+                    preview.changed.wait_for(lambda: preview.closed or sequence != preview.sequence)
+                    if preview.closed:
+                        return
+                    jpeg, sequence = preview.jpeg, preview.sequence
+                header = f"--h7frame\r\nContent-Type: image/jpeg\r\nContent-Length: {len(jpeg)}\r\n\r\n"
+                self.wfile.write(header.encode("ascii") + jpeg + b"\r\n")
+        except OSError:
+            return
+
+
 class _Display:
     """Optional desktop view. Keep only the most recently displayed image."""
 
@@ -260,12 +321,16 @@ def main() -> int:
     parser.add_argument("--frame-timeout-ms", type=int, default=FRAME_TIMEOUT_MS)
     parser.add_argument("--limit", type=int, default=0, help="stop after this many complete frames")
     parser.add_argument("--display", action="store_true", help="show video using Tk and Pillow")
+    parser.add_argument("--web-port", type=int, help="serve browser preview on localhost at this port")
     args = parser.parse_args()
+    if args.web_port is not None and not 1 <= args.web_port <= 65535:
+        parser.error("web port must be 1–65535")
     if not 1 <= args.port <= 65535 or args.limit < 0 or args.frame_timeout_ms <= 0:
         parser.error("port must be 1–65535, timeout positive, and limit nonnegative")
 
     receiver = Receiver(args.frame_timeout_ms, args.peer_ip)
     display = None
+    preview = None
     display_rejected = 0
     try:
         if args.output_dir is not None:
@@ -275,6 +340,9 @@ def main() -> int:
 
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
             sock.bind((str(args.bind), args.port))
+            if args.web_port is not None:
+                preview = _WebPreview(args.web_port)
+                print(f"Browser preview: http://127.0.0.1:{args.web_port}/", flush=True)
             sock.settimeout(0.05)
             while not args.limit or receiver.stats.completed_frames < args.limit:
                 if display is not None:
@@ -289,6 +357,8 @@ def main() -> int:
                 frame = receiver.feed(datagram, peer, time.monotonic())
                 if frame is None:
                     continue
+                if preview is not None:
+                    preview.publish(frame.jpeg)
                 if args.output_dir is not None:
                     filename = f"frame_{receiver.stats.completed_frames:08d}_{frame.info.frame_id:08x}.jpg"
                     with (args.output_dir / filename).open("xb") as output:
@@ -300,6 +370,8 @@ def main() -> int:
     except (ImportError, OSError) as error:
         parser.exit(1, f"udp video receiver: {error}\n")
     finally:
+        if preview is not None:
+            preview.close()
         if display is not None:
             display.close()
         print(json.dumps({**asdict(receiver.stats), "display_rejected": display_rejected}))
