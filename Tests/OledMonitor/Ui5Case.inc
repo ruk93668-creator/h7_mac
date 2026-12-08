@@ -48,9 +48,30 @@ static uint32_t Ui5Case(uint32_t id)
     }
     else
     {
+        OledUiPageState_t page;
+        OledDevice_t *oled = &s_guard.oled;
+
         CHECK(!OledUi_StatusBuild(OLED_UI_PAGE_MONITOR, &view, &counters, &status));
         CHECK(OledUi_StatusBuild(OLED_UI_PAGE_NETWORK, &view, &counters, &status));
         CHECK(status.first_row == 2U && strcmp(status.lines[0], "ETHERNET N/A") == 0);
+        oled->base.state = DEVICE_STATE_READY;
+        oled->ops = &s_test_ops;
+        CHECK(OledUi_PageInit(&page) == SYS_OK);
+        CHECK(OledUi_PageOpen(&page, OLED_UI_PAGE_SYSTEM) == SYS_OK);
+        CHECK(OledUi_PageOpen(&page, OLED_UI_PAGE_NETWORK) == SYS_OK);
+        CHECK(OledUi_PageMoveNext(&page) == SYS_OK);
+        CHECK(OledUi_MenuRenderVisual(oled, &page, NULL, NULL, NULL) == SYS_OK);
+        memcpy(s_saved, oled->framebuffer, sizeof(s_saved));
+        CHECK(OledUi_MenuRenderVisual(oled, &page, NULL, &status, NULL) == SYS_OK);
+        CHECK(memcmp(s_saved, oled->framebuffer, sizeof(s_saved)) == 0);
+
+        CHECK(OledUi_PageOpen(&page, OLED_UI_PAGE_NETWORK_STATUS) == SYS_OK);
+        CHECK(OledUi_MenuRenderVisual(oled, &page, NULL, NULL, NULL) == SYS_OK);
+        memcpy(s_saved, oled->framebuffer, sizeof(s_saved));
+        status.first_row = 1U;
+        CHECK(OledUi_MenuRenderVisual(oled, &page, NULL, &status, NULL) == SYS_OK);
+        CHECK(memcmp(s_saved, oled->framebuffer, sizeof(s_saved)) != 0);
+
         CHECK(OledUi_StatusBuild(OLED_UI_PAGE_STORAGE_INFO, &view, &counters, &status));
         CHECK(status.first_row == 1U && strcmp(status.lines[0], "SD / RECORDING N/A") == 0);
         CHECK(OledUi_StatusBuild(OLED_UI_PAGE_ABOUT, &view, &counters, &status));

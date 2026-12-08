@@ -168,7 +168,9 @@ SysResult_t OledUi_MenuRenderVisual(OledDevice_t *oled, const OledUiPageState_t 
         }
     }
 
-    if (status != NULL && status->first_row > 0U && status->first_row < 4U)
+    //信息页显示状态正文，菜单页保留可选择的项目。
+    if (page->type == OLED_UI_PAGE_TYPE_INFO && status != NULL &&
+        status->first_row > 0U && status->first_row < 4U)
         for (row = status->first_row; row < 4U; row++)
         {
             label = status->lines[row - status->first_row];
