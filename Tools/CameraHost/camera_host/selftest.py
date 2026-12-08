@@ -22,7 +22,7 @@ from .platform import check_dependencies, open_browser
 from .usb import UsbCameraBackend
 
 
-def run(app, output):
+def run(app, output, usb_device=None, usb_format=""):
     output = Path(output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     report = {"status": "FAIL", "frozen": bool(getattr(sys, "frozen", False)),
@@ -101,7 +101,14 @@ def run(app, output):
             report["network_stop_ms"] = (time.monotonic() - before) * 1000
             checks["network_thread_retired"] = not network.is_running
             # 部署烟测可选采集本机摄像头，仅保存统计，不保存图像。
-            devices = report["usb_devices"]
+            devices = usb.enumerate_devices()
+            report["usb_devices"] = devices
+            report["usb_device_requested"] = usb_device
+            if usb_device:
+                matches = [device for device in devices if device["name"] == usb_device]
+                if len(matches) != 1:
+                    raise ValueError(f"指定设备需要唯一匹配：{usb_device}，当前为{len(matches)}个")
+                devices = matches
             if usb.available and devices:
                 usb_frames = []
                 usb_events = []
@@ -109,16 +116,33 @@ def run(app, output):
                 usb.error.connect(lambda text: usb_events.append({"error": text, "at": time.monotonic()}))
                 usb.frame_ready.connect(lambda frame: usb_frames.append((frame.width(), frame.height(), time.monotonic())))
                 usb_start = time.monotonic()
-                checks["switch_network_to_usb"] = manager.connect_camera("usb", {"device_id": devices[0]["id"]})
+                window.mode.setCurrentIndex(1)
+                window.refresh_usb()
+                selected = window.usb_devices.findData(devices[0]["id"])
+                if selected < 0:
+                    raise ValueError("GUI未包含指定USB设备")
+                window.usb_devices.setCurrentIndex(selected)
+                selected_format = window.formats.findData(usb_format)
+                if selected_format < 0:
+                    raise ValueError("GUI未包含指定USB格式")
+                window.formats.setCurrentIndex(selected_format)
+                window.connect_button.click()
+                checks["switch_network_to_usb"] = manager.active is usb and usb.is_running
                 # START是异步接纳，依后端既有5秒无画面窗口等首帧，不把入队当成功。
                 while not usb_frames and time.monotonic() - usb_start < 5.0:
                     pump(0.01)
                 if usb_frames:
                     pump(1.0)
                 checks["usb_real_preview"] = len(usb_frames) > 0
+                checks["usb_gui_preview"] = (not window.preview.image.isNull() and
+                    window.preview.pixmap() is not None and not window.preview.pixmap().isNull())
                 report["usb_preview"] = {"status": "PASS" if usb_frames else "FAIL", "frames": len(usb_frames),
                     "resolution": usb_frames[-1][:2] if usb_frames else None,
                     "first_frame_ms": (usb_frames[0][2] - usb_start) * 1000 if usb_frames else None,
+                    "device_name": devices[0]["name"], "device_id": devices[0]["id"],
+                    "requested_format_id": usb_format, "gui_status": window.status.text(),
+                    "gui_notice": window.notice.text(),
+                    "gui_image_resolution": [window.preview.image.width(), window.preview.image.height()],
                     "backend": usb.snapshot(), "events": usb_events}
                 checks["usb_disconnect"] = manager.disconnect_camera()
                 checks["switch_usb_to_network"] = manager.connect_camera("network", {

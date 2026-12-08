@@ -1,0 +1,36 @@
+{
+  "built_utc": "2026-12-08T12:54:48.431634+00:00",
+  "python": "3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "dependencies": {
+    "PySide6": "6.11.2",
+    "pyinstaller": "6.22.3",
+    "pyinstaller-hooks-contrib": "2026.7"
+  },
+  "exe_bytes": 45709203,
+  "exe_sha256": "b7be562d4a84d60f09449ef57f13d577ad541499ce36fc038d49a6b27c496751",
+  "sources": {
+    "build.py": "5fabfe955ba62c5917e0e3cfdc63149f52d9b3b0153a22acfe4589b0de3668a0",
+    "camera_host\\__init__.py": "4aaf58704d466c999271fd9df7d584994c1e50f1870d4c9efb873173096af0c6",
+    "camera_host\\camera.py": "901dee2cfbcc963bc156ff541952d14ecf12d736eb79799bd022d3fdb2e84bf7",
+    "camera_host\\config.py": "34a7e75237cc3af127e9f1eca972fc3f0ad33d6070f610aecfc82587a9929039",
+    "camera_host\\gui.py": "71e2b4761e253a48960656c599a8f4cbe8eed579e6d086e03b1904f5b753a59c",
+    "camera_host\\network.py": "34c5651a6b68d93a4739bdc052a48d0de6a8b580d3807a29bec3deb724092f13",
+    "camera_host\\platform.py": "f94e0f7381d6fa578bbd1e4f3f60908fe246f0f1173f24becff1e52816244907",
+    "camera_host\\selftest.py": "27bfcb560d0a7810c59295cef13d401313f5f2d82ecf3e8e5eab17075cccaf1f",
+    "camera_host\\usb.py": "a34ed074f40b4a7c56ce3743ca3f29e73fa1d967167d286e4094587464f2f6ed",
+    "main.py": "8576c609d34296d53413ccaae39158e5dbfe2d1f0bc355531486fc90800af7dc",
+    "tests\\audit_bundle.py": "da5b873343d998cf35d31557f6505a0c3b592a2c134062ecc683ce0ae938240c",
+    "tests\\run_packaged.py": "3045d11492223040fbc8f1c296b679eb9d0102c89b2a5bbd6bcc038d2444acbc",
+    "tests\\run_tests.py": "d0a26c770e82fda1b7f58f9cf75fc675a4fe504d4798b58ba8047ee6cbdac918",
+    "tests\\test_application.py": "1432f487334383d70fb518af0551fe73871477a754498ce7d25c98d6a9353aaf",
+    "tests\\test_network.py": "ea5eeec4d1ec12d965d15d77e4219a95d40a09fbfee4950fa540c16adf8ea6a2",
+    "tests\\test_usb.py": "a5ac640521972c5db6c8a9bbb83ad45c416116d3face82f771d3b7fae9893bb7"
+  },
+  "build_inputs": {
+    "CameraHost.spec": "9d53a1adc1b699d2c327aa37c528bb1057b16982ef6474130fca63ad1001b16c",
+    "requirements.txt": "385e039f43c455549f3e79039a7b68169284eac3f18a35e0db4fa5ebdec01e44",
+    "requirements-build.txt": "5a85a4fbe6765be735081d2884c0c7aac1d8063d5f9ca0ad5674c74ad4d7c748"
+  },
+  "receiver_sha256": "bb37eece4dbbee1c6893309c8faaffabd1a20cd1c6e30328a73c1658d7b6ac49"
+}

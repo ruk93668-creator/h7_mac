@@ -2,7 +2,7 @@
 
 Windows x64 桌面网络 / USB 摄像头客户端。产品只有一个必需文件 `Release/CameraHost.exe`，无需预装 Python、Qt 或 OpenCV。配置和轮转日志自动放在 `%LOCALAPPDATA%/CameraHost`。
 
-当前交付范围是软件候选。真实 STM32 视频与干净 Windows 验收未完成，不能标为 `READY_FOR_FINAL_REVIEW`。逐项结果见 `docs/FINAL_REPORT.md`，历史失败保留在 `docs/Evidence`。
+当前交付范围是软件候选。Roxy Camera 的最新 EXE、实际 GUI 复核和哈希见 `docs/Roxy_20261208/ROXY_VERIFICATION.md` 与 `docs/CURRENT_RELEASE.json`。`docs/FINAL_REPORT.md` 为原 c5fb20c 交付记录，原始证据不改写。真实 STM32 UDP 视频与干净 Windows 验收仍未完成，不能标为 `READY_FOR_FINAL_REVIEW`。
 
 ## 使用
 

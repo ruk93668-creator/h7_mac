@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "exe_sha256": "b7be562d4a84d60f09449ef57f13d577ad541499ce36fc038d49a6b27c496751",
+  "compiled_inputs": {
+    "build.py": true,
+    "camera_host\\__init__.py": true,
+    "camera_host\\camera.py": true,
+    "camera_host\\config.py": true,
+    "camera_host\\gui.py": true,
+    "camera_host\\network.py": true,
+    "camera_host\\platform.py": true,
+    "camera_host\\selftest.py": true,
+    "camera_host\\usb.py": true,
+    "main.py": true,
+    "tests\\audit_bundle.py": true,
+    "tests\\run_packaged.py": true,
+    "tests\\run_tests.py": true,
+    "tests\\test_application.py": true,
+    "tests\\test_network.py": true,
+    "tests\\test_usb.py": true
+  },
+  "firmware_and_receiver_diff_empty": true
+}

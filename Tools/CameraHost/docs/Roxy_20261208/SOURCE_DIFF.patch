@@ -1,0 +1,200 @@
+diff --git a/Tools/CameraHost/camera_host/selftest.py b/Tools/CameraHost/camera_host/selftest.py
+index d9d37f9..a4691ab 100644
+--- a/Tools/CameraHost/camera_host/selftest.py
++++ b/Tools/CameraHost/camera_host/selftest.py
+@@ -22,7 +22,7 @@ from .platform import check_dependencies, open_browser
+ from .usb import UsbCameraBackend
+ 
+ 
+-def run(app, output):
++def run(app, output, usb_device=None, usb_format=""):
+     output = Path(output).resolve()
+     output.parent.mkdir(parents=True, exist_ok=True)
+     report = {"status": "FAIL", "frozen": bool(getattr(sys, "frozen", False)),
+@@ -101,7 +101,14 @@ def run(app, output):
+             report["network_stop_ms"] = (time.monotonic() - before) * 1000
+             checks["network_thread_retired"] = not network.is_running
+             # 部署烟测可选采集本机摄像头，仅保存统计，不保存图像。
+-            devices = report["usb_devices"]
++            devices = usb.enumerate_devices()
++            report["usb_devices"] = devices
++            report["usb_device_requested"] = usb_device
++            if usb_device:
++                matches = [device for device in devices if device["name"] == usb_device]
++                if len(matches) != 1:
++                    raise ValueError(f"指定设备需要唯一匹配：{usb_device}，当前为{len(matches)}个")
++                devices = matches
+             if usb.available and devices:
+                 usb_frames = []
+                 usb_events = []
+@@ -109,16 +116,33 @@ def run(app, output):
+                 usb.error.connect(lambda text: usb_events.append({"error": text, "at": time.monotonic()}))
+                 usb.frame_ready.connect(lambda frame: usb_frames.append((frame.width(), frame.height(), time.monotonic())))
+                 usb_start = time.monotonic()
+-                checks["switch_network_to_usb"] = manager.connect_camera("usb", {"device_id": devices[0]["id"]})
++                window.mode.setCurrentIndex(1)
++                window.refresh_usb()
++                selected = window.usb_devices.findData(devices[0]["id"])
++                if selected < 0:
++                    raise ValueError("GUI未包含指定USB设备")
++                window.usb_devices.setCurrentIndex(selected)
++                selected_format = window.formats.findData(usb_format)
++                if selected_format < 0:
++                    raise ValueError("GUI未包含指定USB格式")
++                window.formats.setCurrentIndex(selected_format)
++                window.connect_button.click()
++                checks["switch_network_to_usb"] = manager.active is usb and usb.is_running
+                 # START是异步接纳，依后端既有5秒无画面窗口等首帧，不把入队当成功。
+                 while not usb_frames and time.monotonic() - usb_start < 5.0:
+                     pump(0.01)
+                 if usb_frames:
+                     pump(1.0)
+                 checks["usb_real_preview"] = len(usb_frames) > 0
++                checks["usb_gui_preview"] = (not window.preview.image.isNull() and
++                    window.preview.pixmap() is not None and not window.preview.pixmap().isNull())
+                 report["usb_preview"] = {"status": "PASS" if usb_frames else "FAIL", "frames": len(usb_frames),
+                     "resolution": usb_frames[-1][:2] if usb_frames else None,
+                     "first_frame_ms": (usb_frames[0][2] - usb_start) * 1000 if usb_frames else None,
++                    "device_name": devices[0]["name"], "device_id": devices[0]["id"],
++                    "requested_format_id": usb_format, "gui_status": window.status.text(),
++                    "gui_notice": window.notice.text(),
++                    "gui_image_resolution": [window.preview.image.width(), window.preview.image.height()],
+                     "backend": usb.snapshot(), "events": usb_events}
+                 checks["usb_disconnect"] = manager.disconnect_camera()
+                 checks["switch_usb_to_network"] = manager.connect_camera("network", {
+diff --git a/Tools/CameraHost/camera_host/usb.py b/Tools/CameraHost/camera_host/usb.py
+index 02e0797..d453114 100644
+--- a/Tools/CameraHost/camera_host/usb.py
++++ b/Tools/CameraHost/camera_host/usb.py
+@@ -1,11 +1,14 @@
+ """USB 摄像头：Qt 管理设备和帧生命周期，上层只接收独立图像。"""
+ 
+ import time
++import logging
+ from collections import deque
+ 
+ from PySide6.QtCore import QObject, QTimer, Signal
+ from PySide6.QtGui import QImage
+ 
++LOG = logging.getLogger(__name__)
++
+ 
+ def _multimedia():
+     # USB 为可选能力，加载失败不能影响 UDP 和浏览器页面。
+@@ -135,6 +138,8 @@ class UsbCameraBackend(QObject):
+             device = next((d for d in devices if bytes(d.id()).hex() == device_id), None)
+             if device is None:
+                 raise ValueError("所选 USB 摄像头不存在，请刷新设备列表。")
++            LOG.info("USB connect: name=%s id=%s format_id=%s", device.description(), device_id,
++                     config.get("format_id", "") or "auto")
+             camera_type, session_type, _, sink_type = self._types
+             self._camera = camera_type(device, self)
+             format_id = config.get("format_id", "")
+@@ -190,6 +195,9 @@ class UsbCameraBackend(QObject):
+                 self._report_error(f"USB 摄像头停止失败：{exc}")
+                 return False
+         self._running = False
++        if camera is not None:
++            LOG.info("USB stopped: device=%s frames=%s received=%s conversion_errors=%s",
++                     self._device_id, self._frames, self._received_video_frames, self._image_conversion_errors)
+         self._generation += 1
+         if self._session is not None:
+             self._session.setCamera(None)
+@@ -243,6 +251,8 @@ class UsbCameraBackend(QObject):
+         first = self._frames == 0 or self._reported_stall
+         if self._frames == 0:
+             self._first_frame_at = now
++            LOG.info("USB first frame: device=%s size=%sx%s latency_ms=%.1f",
++                     self._device_id, image.width(), image.height(), (now - self._started) * 1000)
+         self._frames += 1
+         self._last_frame = now
+         self._timestamps.append(now)
+diff --git a/Tools/CameraHost/main.py b/Tools/CameraHost/main.py
+index 3904f8a..8460b23 100644
+--- a/Tools/CameraHost/main.py
++++ b/Tools/CameraHost/main.py
+@@ -21,6 +21,8 @@ def main():
+     parser = argparse.ArgumentParser(description="CameraHost Windows 网络 / USB 摄像头")
+     parser.add_argument("--self-test", type=Path, help="执行内置离线部署烟测并保存报告")
+     parser.add_argument("--diagnostics", type=Path, help="保存环境检测报告后退出")
++    parser.add_argument("--usb-device", help="部署烟测指定USB设备名称，避免误测默认摄像头")
++    parser.add_argument("--usb-format", default="", help="部署烟测指定设备格式编号，空值为自动")
+     args = parser.parse_args()
+     try:
+         from PySide6.QtWidgets import QApplication
+@@ -64,7 +66,7 @@ def main():
+         return 0
+     if args.self_test:
+         from camera_host.selftest import run
+-        return run(app, args.self_test)
++        return run(app, args.self_test, usb_device=args.usb_device, usb_format=args.usb_format)
+     network, usb = NetworkCameraBackend(), UsbCameraBackend()
+     manager = CameraManager(network, usb)
+     window = MainWindow(manager, usb, ConfigManager())
+diff --git a/Tools/CameraHost/tests/run_packaged.py b/Tools/CameraHost/tests/run_packaged.py
+index 554e40a..bd19178 100644
+--- a/Tools/CameraHost/tests/run_packaged.py
++++ b/Tools/CameraHost/tests/run_packaged.py
+@@ -15,6 +15,8 @@ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--exe", type=Path, required=True)
+     parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--usb-device")
++    parser.add_argument("--usb-format", default="")
+     args = parser.parse_args()
+     exe = args.exe.resolve()
+     output = args.output.resolve()
+@@ -31,7 +33,10 @@ def main():
+     env["LOCALAPPDATA"] = str(scratch / "appdata")
+     report = output / "PACKAGED_SELF_TEST.json"
+     started = time.monotonic()
+-    process = subprocess.Popen([str(exe), "--self-test", str(report)],
++    command = [str(exe), "--self-test", str(report)]
++    if args.usb_device:
++        command.extend(["--usb-device", args.usb_device, "--usb-format", args.usb_format])
++    process = subprocess.Popen(command,
+         cwd=scratch / "work directory 中文", env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+     samples, module_paths, names = [], set(), set()
+     while process.poll() is None:
+diff --git a/Tools/CameraHost/tests/test_application.py b/Tools/CameraHost/tests/test_application.py
+index e69c22c..0b1287f 100644
+--- a/Tools/CameraHost/tests/test_application.py
++++ b/Tools/CameraHost/tests/test_application.py
+@@ -8,6 +8,7 @@ import unittest
+ from unittest.mock import patch
+ 
+ from PySide6.QtCore import QObject, Signal
++from PySide6.QtGui import QImage
+ from PySide6.QtWidgets import QApplication
+ 
+ from camera_host.config import ConfigManager, DEFAULTS, validate_network
+@@ -203,6 +204,29 @@ class ApplicationTests(unittest.TestCase):
+             self.assertTrue(window.close())
+             APP.processEvents()
+ 
++    def test_usb_connect_button_routes_frame_to_visible_preview(self):
++        with tempfile.TemporaryDirectory() as directory:
++            network, usb = Backend(), Backend()
++            manager = CameraManager(network, usb)
++            window = MainWindow(manager, usb, ConfigManager(Path(directory) / "settings.json"))
++            window.show()
++            window.mode.setCurrentIndex(1)
++            window.connect_button.click()
++            self.assertIs(manager.active, usb)
++            self.assertEqual(usb.calls[-1][1]["device_id"], "device0")
++            image = QImage(320, 240, QImage.Format.Format_RGB32)
++            image.fill(0xFF228877)
++            usb.frame_ready.emit(image)
++            APP.processEvents()
++            self.assertFalse(window.preview.image.isNull())
++            self.assertEqual(window.preview.image.size(), image.size())
++            self.assertFalse(window.preview.pixmap().isNull())
++            window.disconnect_button.click()
++            self.assertIsNone(manager.active)
++            self.assertTrue(window.preview.image.isNull())
++            self.assertTrue(window.close())
++            APP.processEvents()
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

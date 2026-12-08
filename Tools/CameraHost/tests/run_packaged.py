@@ -15,6 +15,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--exe", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--usb-device")
+    parser.add_argument("--usb-format", default="")
     args = parser.parse_args()
     exe = args.exe.resolve()
     output = args.output.resolve()
@@ -31,7 +33,10 @@ def main():
     env["LOCALAPPDATA"] = str(scratch / "appdata")
     report = output / "PACKAGED_SELF_TEST.json"
     started = time.monotonic()
-    process = subprocess.Popen([str(exe), "--self-test", str(report)],
+    command = [str(exe), "--self-test", str(report)]
+    if args.usb_device:
+        command.extend(["--usb-device", args.usb_device, "--usb-format", args.usb_format])
+    process = subprocess.Popen(command,
         cwd=scratch / "work directory 中文", env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     samples, module_paths, names = [], set(), set()
     while process.poll() is None:

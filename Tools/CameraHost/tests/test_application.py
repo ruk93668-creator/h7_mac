@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from PySide6.QtCore import QObject, Signal
+from PySide6.QtGui import QImage
 from PySide6.QtWidgets import QApplication
 
 from camera_host.config import ConfigManager, DEFAULTS, validate_network
@@ -200,6 +201,29 @@ class ApplicationTests(unittest.TestCase):
             window.mode.setCurrentIndex(1)
             self.assertFalse(window.connect_camera())
             self.assertIsNone(manager.active)
+            self.assertTrue(window.close())
+            APP.processEvents()
+
+    def test_usb_connect_button_routes_frame_to_visible_preview(self):
+        with tempfile.TemporaryDirectory() as directory:
+            network, usb = Backend(), Backend()
+            manager = CameraManager(network, usb)
+            window = MainWindow(manager, usb, ConfigManager(Path(directory) / "settings.json"))
+            window.show()
+            window.mode.setCurrentIndex(1)
+            window.connect_button.click()
+            self.assertIs(manager.active, usb)
+            self.assertEqual(usb.calls[-1][1]["device_id"], "device0")
+            image = QImage(320, 240, QImage.Format.Format_RGB32)
+            image.fill(0xFF228877)
+            usb.frame_ready.emit(image)
+            APP.processEvents()
+            self.assertFalse(window.preview.image.isNull())
+            self.assertEqual(window.preview.image.size(), image.size())
+            self.assertFalse(window.preview.pixmap().isNull())
+            window.disconnect_button.click()
+            self.assertIsNone(manager.active)
+            self.assertTrue(window.preview.image.isNull())
             self.assertTrue(window.close())
             APP.processEvents()
 

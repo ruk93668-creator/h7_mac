@@ -1,0 +1,1357 @@
+{
+  "devices": [
+    {
+      "id": "5c5c3f5c757362237669645f31323039267069645f30303031266d695f3030233926316161303235336326302630303030237b65353332333737372d663937362d346635622d396235352d6239343639396334366534347d5c676c6f62616c",
+      "name": "Roxy Camera",
+      "formats": [
+        {
+          "id": "0",
+          "width": 320,
+          "height": 240,
+          "min_fps": 25.0,
+          "max_fps": 25.0,
+          "label": "320 × 240 · 25 FPS · Format_NV12"
+        },
+        {
+          "id": "1",
+          "width": 320,
+          "height": 240,
+          "min_fps": 25.0,
+          "max_fps": 25.0,
+          "label": "320 × 240 · 25 FPS · Format_Jpeg"
+        }
+      ]
+    },
+    {
+      "id": "5c5c3f5c757362237669645f30346632267069645f62376238266d695f3030233626313362323463386226312630303030237b65353332333737372d663937362d346635622d396235352d6239343639396334366534347d5c676c6f62616c",
+      "name": "Integrated Camera",
+      "formats": [
+        {
+          "id": "0",
+          "width": 1280,
+          "height": 720,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "1280 × 720 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "1",
+          "width": 960,
+          "height": 540,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "960 × 540 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "2",
+          "width": 848,
+          "height": 480,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "848 × 480 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "3",
+          "width": 640,
+          "height": 480,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 480 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "4",
+          "width": 640,
+          "height": 360,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 360 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "5",
+          "width": 352,
+          "height": 288,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "352 × 288 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "6",
+          "width": 320,
+          "height": 240,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 240 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "7",
+          "width": 320,
+          "height": 180,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 180 · 30 FPS · Format_NV12"
+        },
+        {
+          "id": "8",
+          "width": 1280,
+          "height": 720,
+          "min_fps": 10.0,
+          "max_fps": 10.0,
+          "label": "1280 × 720 · 10 FPS · Format_YUYV"
+        },
+        {
+          "id": "9",
+          "width": 960,
+          "height": 540,
+          "min_fps": 15.0,
+          "max_fps": 15.0,
+          "label": "960 × 540 · 15 FPS · Format_YUYV"
+        },
+        {
+          "id": "10",
+          "width": 848,
+          "height": 480,
+          "min_fps": 20.0,
+          "max_fps": 20.0,
+          "label": "848 × 480 · 20 FPS · Format_YUYV"
+        },
+        {
+          "id": "11",
+          "width": 640,
+          "height": 480,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 480 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "12",
+          "width": 640,
+          "height": 360,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "640 × 360 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "13",
+          "width": 352,
+          "height": 288,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "352 × 288 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "14",
+          "width": 320,
+          "height": 240,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 240 · 30 FPS · Format_YUYV"
+        },
+        {
+          "id": "15",
+          "width": 320,
+          "height": 180,
+          "min_fps": 30.0,
+          "max_fps": 30.0,
+          "label": "320 × 180 · 30 FPS · Format_YUYV"
+        }
+      ]
+    }
+  ],
+  "cycles": [
+    {
+      "requested_format": "auto",
+      "selected_format": "PixelFormat.Format_Invalid",
+      "accepted": true,
+      "snapshot": {
+        "running": true,
+        "frames": 58,
+        "received_video_frames": 58,
+        "invalid_video_frames": 0,
+        "image_conversion_errors": 0,
+        "camera_active": true,
+        "last_error": "",
+        "first_frame_ms": 608.9999999967404
+      },
+      "frames": 58,
+      "resolution": [
+        320,
+        240
+      ],
+      "first_frame_ms": 608.9999999967404,
+      "errors": [],
+      "statuses": [
+        "正在打开 USB 摄像头…",
+        "USB 摄像头预览中",
+        "已断开"
+      ],
+      "stats": [
+        {
+          "fps": 0.0,
+          "frames": 1,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 23.255813953341463,
+          "frames": 13,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 19.398642095824368,
+          "frames": 21,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 18.28870019643987,
+          "frames": 29,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 17.805582290839663,
+          "frames": 38,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 17.34772552054699,
+          "frames": 46,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 16.873607131469278,
+          "frames": 54,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 0.0,
+          "frames": 58,
+          "height": 0,
+          "width": 0
+        }
+      ],
+      "stopped": true,
+      "qt_messages": [
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        }
+      ]
+    },
+    {
+      "requested_format": "0",
+      "selected_format": "PixelFormat.Format_NV12",
+      "accepted": true,
+      "snapshot": {
+        "running": true,
+        "frames": 60,
+        "received_video_frames": 60,
+        "invalid_video_frames": 0,
+        "image_conversion_errors": 0,
+        "camera_active": true,
+        "last_error": "",
+        "first_frame_ms": 250.0
+      },
+      "frames": 60,
+      "resolution": [
+        320,
+        240
+      ],
+      "first_frame_ms": 250.0,
+      "errors": [],
+      "statuses": [
+        "正在打开 USB 摄像头…",
+        "USB 摄像头预览中",
+        "已断开"
+      ],
+      "stats": [
+        {
+          "fps": 0.0,
+          "frames": 1,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.503875968894308,
+          "frames": 9,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.503875968894308,
+          "frames": 17,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.665796344580855,
+          "frames": 25,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.632633121484954,
+          "frames": 33,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.420200462708436,
+          "frames": 41,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.434083601355502,
+          "frames": 49,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.522875816906849,
+          "frames": 58,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 0.0,
+          "frames": 60,
+          "height": 0,
+          "width": 0
+        }
+      ],
+      "stopped": true,
+      "qt_messages": [
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "createTexturesFromMemory, pixelFormat: QVideoFrameFormat::Format_NV12"
+        },
+        {
+          "category": "qt.multimedia.video.texturehelper",
+          "message": "fragmentShaderFileName returns \":/qt-project.org/multimedia/shaders/nv12.frag.qsb\""
+        }
+      ]
+    },
+    {
+      "requested_format": "1",
+      "selected_format": "PixelFormat.Format_Jpeg",
+      "accepted": true,
+      "snapshot": {
+        "running": true,
+        "frames": 60,
+        "received_video_frames": 60,
+        "invalid_video_frames": 0,
+        "image_conversion_errors": 0,
+        "camera_active": true,
+        "last_error": "",
+        "first_frame_ms": 265.00000001396984
+      },
+      "frames": 60,
+      "resolution": [
+        320,
+        240
+      ],
+      "first_frame_ms": 265.00000001396984,
+      "errors": [],
+      "statuses": [
+        "正在打开 USB 摄像头…",
+        "USB 摄像头预览中",
+        "已断开"
+      ],
+      "stats": [
+        {
+          "fps": 0.0,
+          "frames": 1,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 16.0,
+          "frames": 9,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 16.0,
+          "frames": 17,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.83113456460976,
+          "frames": 25,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.748031496012468,
+          "frames": 33,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.704750686956507,
+          "frames": 41,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.753199868617404,
+          "frames": 49,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 15.58152476356941,
+          "frames": 57,
+          "height": 240,
+          "width": 320
+        },
+        {
+          "fps": 0.0,
+          "frames": 60,
+          "height": 0,
+          "width": 0
+        }
+      ],
+      "stopped": true,
+      "qt_messages": []
+    }
+  ]
+}

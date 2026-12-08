@@ -1,0 +1,62 @@
+[
+  {
+    "config": {
+      "version": 1,
+      "mode": "usb",
+      "bind": "192.168.50.10",
+      "peer_ip": "192.168.50.2",
+      "port": 5600,
+      "web_enabled": false,
+      "web_port": 8080,
+      "device_id": "5c5c3f5c757362237669645f31323039267069645f30303031266d695f3030233926316161303235336326302630303030237b65353332333737372d663937362d346635622d396235352d6239343639396334366534347d5c676c6f62616c",
+      "format_id": "",
+      "url": "http://192.168.50.2/"
+    },
+    "usb_snapshot": {
+      "running": true,
+      "frames": 98,
+      "received_video_frames": 98,
+      "invalid_video_frames": 0,
+      "image_conversion_errors": 0,
+      "camera_active": true,
+      "last_error": "",
+      "first_frame_ms": 594.0000000409782
+    },
+    "frames": 98,
+    "image_null": false,
+    "status": "USB 摄像头预览中",
+    "notice": "",
+    "active": "UsbCameraBackend",
+    "settings_index": 1
+  },
+  {
+    "config": {
+      "version": 1,
+      "mode": "usb",
+      "bind": "192.168.50.10",
+      "peer_ip": "192.168.50.2",
+      "port": 5600,
+      "web_enabled": false,
+      "web_port": 8080,
+      "device_id": "5c5c3f5c757362237669645f31323039267069645f30303031266d695f3030233926316161303235336326302630303030237b65353332333737372d663937362d346635622d396235352d6239343639396334366534347d5c676c6f62616c",
+      "format_id": "1",
+      "url": "http://192.168.50.2/"
+    },
+    "usb_snapshot": {
+      "running": true,
+      "frames": 97,
+      "received_video_frames": 97,
+      "invalid_video_frames": 0,
+      "image_conversion_errors": 0,
+      "camera_active": true,
+      "last_error": "",
+      "first_frame_ms": 266.00000000325963
+    },
+    "frames": 194,
+    "image_null": false,
+    "status": "USB 摄像头预览中",
+    "notice": "",
+    "active": "UsbCameraBackend",
+    "settings_index": 1
+  }
+]

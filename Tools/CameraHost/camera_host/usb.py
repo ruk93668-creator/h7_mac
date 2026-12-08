@@ -1,10 +1,13 @@
 """USB 摄像头：Qt 管理设备和帧生命周期，上层只接收独立图像。"""
 
 import time
+import logging
 from collections import deque
 
 from PySide6.QtCore import QObject, QTimer, Signal
 from PySide6.QtGui import QImage
+
+LOG = logging.getLogger(__name__)
 
 
 def _multimedia():
@@ -135,6 +138,8 @@ class UsbCameraBackend(QObject):
             device = next((d for d in devices if bytes(d.id()).hex() == device_id), None)
             if device is None:
                 raise ValueError("所选 USB 摄像头不存在，请刷新设备列表。")
+            LOG.info("USB connect: name=%s id=%s format_id=%s", device.description(), device_id,
+                     config.get("format_id", "") or "auto")
             camera_type, session_type, _, sink_type = self._types
             self._camera = camera_type(device, self)
             format_id = config.get("format_id", "")
@@ -190,6 +195,9 @@ class UsbCameraBackend(QObject):
                 self._report_error(f"USB 摄像头停止失败：{exc}")
                 return False
         self._running = False
+        if camera is not None:
+            LOG.info("USB stopped: device=%s frames=%s received=%s conversion_errors=%s",
+                     self._device_id, self._frames, self._received_video_frames, self._image_conversion_errors)
         self._generation += 1
         if self._session is not None:
             self._session.setCamera(None)
@@ -243,6 +251,8 @@ class UsbCameraBackend(QObject):
         first = self._frames == 0 or self._reported_stall
         if self._frames == 0:
             self._first_frame_at = now
+            LOG.info("USB first frame: device=%s size=%sx%s latency_ms=%.1f",
+                     self._device_id, image.width(), image.height(), (now - self._started) * 1000)
         self._frames += 1
         self._last_frame = now
         self._timestamps.append(now)

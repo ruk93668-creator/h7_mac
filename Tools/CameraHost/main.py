@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description="CameraHost Windows 网络 / USB 摄像头")
     parser.add_argument("--self-test", type=Path, help="执行内置离线部署烟测并保存报告")
     parser.add_argument("--diagnostics", type=Path, help="保存环境检测报告后退出")
+    parser.add_argument("--usb-device", help="部署烟测指定USB设备名称，避免误测默认摄像头")
+    parser.add_argument("--usb-format", default="", help="部署烟测指定设备格式编号，空值为自动")
     args = parser.parse_args()
     try:
         from PySide6.QtWidgets import QApplication
@@ -64,7 +66,7 @@ def main():
         return 0
     if args.self_test:
         from camera_host.selftest import run
-        return run(app, args.self_test)
+        return run(app, args.self_test, usb_device=args.usb_device, usb_format=args.usb_format)
     network, usb = NetworkCameraBackend(), UsbCameraBackend()
     manager = CameraManager(network, usb)
     window = MainWindow(manager, usb, ConfigManager())
