@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 //产品控制区使用独立版本，原IPC V3状态布局及版本不变。
-#define IPC_PRODUCT_VERSION 1U
+#define IPC_PRODUCT_VERSION 2U
 
 //每条命令按固定32位字传递参数，未使用字必须清零。
 #define IPC_PRODUCT_ARGUMENT_WORDS 5U
@@ -38,7 +38,8 @@ typedef enum
     IPC_PRODUCT_RECOVER,
     IPC_PRODUCT_SET_PREFERENCE,
     IPC_PRODUCT_RESTORE_DEFAULTS,
-    IPC_PRODUCT_SET_RECORDING
+    IPC_PRODUCT_SET_RECORDING,
+    IPC_PRODUCT_BROWSE_FILE //只读查询根目录中的第几个文件。
 } IpcProductOperation_t;
 
 //仅以真实终结确认命令完成，无对应结果时显示处理中。
@@ -124,6 +125,10 @@ typedef struct
     uint32_t file_valid; //存在可关联的当前录像文件。
     uint32_t file_number; //当前录像文件编号。
     uint32_t written_frames; //当前录像实际写入的帧数。
+    uint32_t browse_index; //本次查询的普通文件序号，从零开始。
+    uint32_t browse_size; //当前目录项大小，单位为字节。
+    uint32_t browse_more; //当前目录项之后还有文件。
+    char browse_name[16]; //当前卷的短文件名，目录为空时首字节为零。
 } IpcProductStorageStatus_t;
 
 //网络链路、IPv4就绪及视频流各自独立。
@@ -182,7 +187,7 @@ typedef struct
 //ARMCC5编译期核对传输布局，两核不能对同一共享字节采用不同结构宽度。
 typedef char IpcProductCommandSizeCheck[(sizeof(IpcProductCommand_t) == 44U) ? 1 : -1];
 typedef char IpcProductResponseSizeCheck[(sizeof(IpcProductResponse_t) == 32U) ? 1 : -1];
-typedef char IpcProductSnapshotSizeCheck[(sizeof(IpcProductSnapshot_t) == 284U) ? 1 : -1];
+typedef char IpcProductSnapshotSizeCheck[(sizeof(IpcProductSnapshot_t) == 312U) ? 1 : -1];
 
 //校验报文身份、动作、参数长度和独立字段，业务能力由所属服务复核。
 SysResult_t IPC_Product_ValidateCommand(const IpcProductCommand_t *command);

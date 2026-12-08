@@ -7,8 +7,6 @@
 static void ProductCamera_Append(char *line, const char *text);
 //以十进制输出固定宽度无符号值，不依赖格式化库的大栈缓存。
 static void ProductCamera_Number(char *line, uint32_t number);
-//仅识别生产Camera枚举，未知格式明确显示不可用。
-static const char *ProductCamera_Format(uint32_t format);
 //共用状态对象初始化，过期或缺少副本时只显示不可用原因。
 static bool ProductCamera_Prepare(const IpcProductCameraStatus_t *camera, bool fresh,
     OledUiStatus_t *status);
@@ -127,7 +125,7 @@ static void ProductCamera_Number(char *line, uint32_t number)
 }
 
 //产品协议直接使用Camera配置枚举，不能套用旧IPC_IMAGE的编号。
-static const char *ProductCamera_Format(uint32_t format)
+const char *ProductCamera_Format(uint32_t format)
 {
     switch (format)
     {

@@ -10,6 +10,7 @@
 #include "oled_ui_input.h"
 #include "oled_ui_tools.h"
 #include "product_menu.h"
+#include "ipc_product_client.h"
 #include "platform_time.h"
 #include "bsp_u7.h"
 
@@ -385,11 +386,17 @@ static void App_OledRefresh(void *context)
             result = OledUi_MenuPopup(oled, &s_oled_popup, now, &style);
     }
     else
-        result = OledUi_Render(oled, &view);
-    //首页第三行的DROP文本最多15字符，右侧空间可叠加帧率且不遮住监控内容
+    {
+        //主循环复用静态快照，避免把跨核状态压入中断栈。
+        static IpcProductSnapshot_t product;
+        bool fresh = IPC_ProductClient_Read(&product, Platform_TimeGetMs()) == SYS_OK;
+
+        result = OledUi_RenderInterfaces(oled, &view, fresh ? &product : NULL);
+    }
+    //首页四行留给业务状态，工具页仍可查看屏幕刷新帧率。
     if (result == SYS_OK && s_page_state.current != OLED_UI_PAGE_TOOLS)
         result = OledUi_ToolsApplyDisplay(oled, &s_oled_tools, s_oled_fps_tenths,
-            s_page_state.current == OLED_UI_PAGE_MONITOR ? 16 : 0);
+            s_page_state.current == OLED_UI_PAGE_MONITOR ? -1 : 0);
     if (result != SYS_OK)
     {
         memcpy(oled->framebuffer, s_frame_backup, sizeof(s_frame_backup));

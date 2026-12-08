@@ -69,6 +69,50 @@ static uint32_t Storage_Load32(const uint8_t *data);
 //使旧文件对象失效，不能把它们重新绑定到新卡
 static void Storage_Invalidate(void);
 
+//根目录按卡上顺序浏览，离开本次操作前关闭目录。
+SysResult_t StorageFS_ReadEntry(uint32_t index, char name[16], uint32_t *bytes, uint32_t *more)
+{
+    DIR dir;
+    FILINFO entry;
+    FRESULT fr, closed;
+    uint32_t seen = 0U;
+    SysResult_t result;
+
+    if (name == NULL || bytes == NULL || more == NULL)
+        return SYS_ERR_INVALID_ARG;
+    name[0] = 0;
+    *bytes = 0U;
+    *more = 0U;
+    result = Storage_Enter();
+    if (result != SYS_OK)
+        return result;
+    fr = f_opendir(&dir, "0:/");
+    if (fr == FR_OK)
+    {
+        for (;;)
+        {
+            fr = f_readdir(&dir, &entry);
+            if (fr != FR_OK || entry.fname[0] == 0)
+                break;
+            if ((entry.fattrib & AM_DIR) != 0U)
+                continue;
+            if (seen++ < index)
+                continue;
+            if (name[0] != 0)
+            {
+                *more = 1U;
+                break;
+            }
+            memcpy(name, entry.fname, sizeof(entry.fname));
+            *bytes = entry.fsize;
+        }
+        closed = f_closedir(&dir);
+        if (fr == FR_OK)
+            fr = closed;
+    }
+    return Storage_Finish(fr);
+}
+
 //准备一次静态运行环境
 SysResult_t StorageFS_Init(void)
 {

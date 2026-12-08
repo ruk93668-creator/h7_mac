@@ -33,6 +33,7 @@ static const uint8_t *OledUi_MenuItemIcon(const OledUiMenuItem_t *item)
         case OLED_UI_PAGE_CAMERA_STATUS: return s_submenu_icons[0];
         case OLED_UI_PAGE_CAMERA_FORMAT: return s_submenu_icons[1];
         case OLED_UI_PAGE_USB: return s_submenu_icons[2];
+        case OLED_UI_PAGE_STORAGE_RECORD:
         case OLED_UI_PAGE_STORAGE_INFO: return s_submenu_icons[3];
         case OLED_UI_PAGE_TASKS: return s_submenu_icons[4];
         case OLED_UI_PAGE_MEMORY: return s_submenu_icons[5];

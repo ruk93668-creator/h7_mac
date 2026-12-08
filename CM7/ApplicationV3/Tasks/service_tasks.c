@@ -191,6 +191,9 @@ static struct
     bool network_restart;
     bool network_stop_requested;
 } s_supervisor;
+//只在同一目录查询命令的在途期间解释目录序号。
+static uint32_t s_browse_command;
+static uint32_t s_browse_index;
 static uint32_t s_supervisor_id = 0x79000000U;
 
 static void Supervisor_Plan(void);
@@ -634,8 +637,6 @@ static SysResult_t Supervisor_Set(uint32_t components, uint32_t file_number)
     }
     if ((desired & s_supervisor.status.uncertain) != 0U)
         return SYS_ERR_INVALID_STATE;
-    if ((desired & APP_V3_PIPE_RECORD & ~s_supervisor.status.active) != 0U && file_number == 0U)
-        return SYS_ERR_INVALID_ARG;
     if (s_supervisor.pending != NULL &&
         s_supervisor.pending->service == RUNTIME_TARGET_NETWORK &&
         s_supervisor.operation == SUPERVISOR_QUERY &&
@@ -679,6 +680,8 @@ SysResult_t AppV3Supervisor_Set(uint32_t components, uint32_t file_number)
 {
     if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
         return SYS_ERR_INVALID_STATE;
+    if ((components & APP_V3_PIPE_RECORD & ~s_supervisor.status.active) != 0U && file_number == 0U)
+        return SYS_ERR_INVALID_ARG;
     if ((components & APP_V3_PIPE_SD_MOUNT) != 0U)
         return SYS_ERR_NOT_SUPPORTED;
     return Supervisor_Set(components | (s_supervisor.requested & APP_V3_PIPE_SD_MOUNT), file_number);
@@ -750,6 +753,19 @@ SysResult_t AppV3Supervisor_Recover(uint32_t component)
     if (component == APP_V3_PIPE_NETWORK)
         return AppV3Supervisor_StopNetwork();
     return Supervisor_Single(component, SUPERVISOR_RECOVER);
+}
+
+//复用原监督查询的命令号、超时和真实回执，不取得录像租约。
+SysResult_t AppV3Supervisor_Browse(uint32_t index)
+{
+    SysResult_t result = Supervisor_Single(APP_V3_PIPE_SD_MOUNT, SUPERVISOR_QUERY);
+
+    if (result == SYS_OK)
+    {
+        s_browse_command = s_supervisor.status.pending_id;
+        s_browse_index = index;
+    }
+    return result;
 }
 
 SysResult_t AppV3Supervisor_Query(uint32_t component)
@@ -877,6 +893,8 @@ static SysResult_t Supervisor_Submit(void)
         case RUNTIME_TARGET_USB:
             return UsbService_Request(id, (UsbServiceOperation_t)operation, 0U);
         case RUNTIME_TARGET_STORAGE:
+            if (id == s_browse_command && operation == STORAGE_SERVICE_HARDWARE_QUERY)
+                return StorageService_Request(id, STORAGE_SERVICE_BROWSE, s_browse_index);
             return StorageService_Request(id, (StorageServiceOperation_t)operation, s_supervisor.file_number);
         case RUNTIME_TARGET_NETWORK:
             if (operation == NETWORK_SERVICE_START || operation == NETWORK_SERVICE_RESTART)

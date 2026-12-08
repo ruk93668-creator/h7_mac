@@ -94,7 +94,7 @@ SysResult_t ProductStorage_SetRecordingIntent(uint32_t enabled, uint32_t file_nu
 {
     IpcProductCommand_t value = {0};
 
-    if (command == NULL || enabled > 1U || (enabled == 1U && file_number == 0U) ||
+    if (command == NULL || enabled > 1U ||
         (enabled == 0U && file_number != 0U))
         return SYS_ERR_INVALID_ARG;
     value.target = IPC_PRODUCT_STORAGE;

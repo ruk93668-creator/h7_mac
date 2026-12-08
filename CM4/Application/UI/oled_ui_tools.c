@@ -457,7 +457,7 @@ SysResult_t OledUi_ToolsApplyDisplay(OledDevice_t *oled, const OledUiTools_t *ui
 {
     char number[12];
 
-    if (ui->values[TOOL_FPS])
+    if (ui->values[TOOL_FPS] && fps_y >= 0)
     {
         TOOL_TRY(OledUi_FillRect(oled, 96, fps_y, 32, 8, false));
         if (fps_tenths == 0U)

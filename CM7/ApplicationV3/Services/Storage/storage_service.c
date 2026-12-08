@@ -5,6 +5,7 @@
 #include "platform_time.h"
 #include "mjpeg_avi.h"
 #include "platform_sync.h"
+#include <string.h>
 
 
 //仅由Storage任务推进的卷和录像生命周期
@@ -28,6 +29,18 @@ typedef struct
 static StorageServiceContext_t s_storage;
 //只保存对外可提交的队列入口，私有上下文仍由服务任务写入
 static AppV3Queue_t s_endpoint;
+
+//仅Storage任务填写，随同本次命令结果发布给Control。
+static struct
+{
+    uint32_t index;
+    uint32_t bytes;
+    uint32_t more;
+    char name[16];
+} s_entry;
+
+//下次自动建档从这里尝试；真正占用文件名仍由CREATE_NEW裁决。
+static uint32_t s_next_number = 1U;
 
 //物理状态及容量的时效上限，单位毫秒；不以屏幕读取刷新该时间。
 #define STORAGE_PRODUCT_MAX_AGE_MS 1000U
@@ -104,6 +117,7 @@ static struct
     uint32_t frame_request;
     //创建新录像文件使用的唯一编号，由发起者提供
     uint32_t file_number;
+    bool auto_number; //自动编号才允许跳过已存在的文件。
     //按录像节奏允许下一次取帧的时间点
     uint32_t sample_at;
     //本事务首个错误，后续清理结果不得覆盖
@@ -300,10 +314,22 @@ static SysResult_t StorageRecord_Append(const AppMessage_t *message)
     if (s_record.file == 0U)
     {
         s_product_capacity_valid = false;
-        StorageRecord_Path(path, s_record.file_number);
-        result = StorageFS_Open(path, STORAGE_FS_OPEN_WRITE | STORAGE_FS_OPEN_CREATE_NEW, &s_record.file);
+        uint32_t started = Platform_TimeGetMs();
+
+        do
+        {
+            StorageRecord_Path(path, s_record.file_number);
+            result = StorageFS_Open(path, STORAGE_FS_OPEN_WRITE | STORAGE_FS_OPEN_CREATE_NEW, &s_record.file);
+            if (!s_record.auto_number || result != SYS_ERR_ALREADY_EXISTS)
+                break;
+            s_record.file_number = s_record.file_number == UINT32_MAX ? 1U : s_record.file_number + 1U;
+            s_next_number = s_record.file_number;
+            if (Platform_TimeGetMs() - started >= STORAGE_HW_TIMEOUT_MS)
+                return SYS_ERR_TIMEOUT;
+        } while (true);
         if (result != SYS_OK)
             return result;
+        s_next_number = s_record.file_number == UINT32_MAX ? 1U : s_record.file_number + 1U;
         result = MjpegAvi_Begin(&s_record.avi, s_record.file, frame->width, frame->height,
             (uint16_t)s_storage.config->record_fps);
         if (result != SYS_OK)
@@ -508,8 +534,6 @@ static SysResult_t StorageService_HardwareCommand(const AppV3ServiceCommand_t *c
         {
             if (s_storage.camera == NULL || s_storage.camera->format != CAMERA_PIXEL_FORMAT_JPEG)
                 result = SYS_ERR_NOT_SUPPORTED;
-            else if (command->argument == 0U)
-                result = SYS_ERR_INVALID_ARG;
             if (result != SYS_OK)
                 return AppV3Mailbox_CompleteHardware(&s_storage.mailbox, command, result, &s_storage.hardware);
         }
@@ -595,7 +619,8 @@ static uint32_t StorageService_Advance(void)
         if (result == SYS_OK && writable)
         {
             s_record.avi = (MjpegAvi_t){0};
-            s_record.file_number = s_storage.request.command.argument;
+            s_record.auto_number = s_storage.request.command.argument == 0U;
+            s_record.file_number = s_record.auto_number ? s_next_number : s_storage.request.command.argument;
             s_record.sample_at = Platform_TimeGetMs() - 1000U / s_storage.config->record_fps;
             s_record.admission = true;
         }
@@ -660,6 +685,39 @@ static SysResult_t StorageService_Readable(AppV3Queue_t queue, void *argument)
     result = AppV3Mailbox_Receive(&context->mailbox, &command);
     if (command.command_id == 0U || (uint32_t)command.requester >= RUNTIME_TARGET_COUNT)
         return result;
+
+    if (command.operation == STORAGE_SERVICE_BROWSE)
+    {
+        SysResult_t close_result;
+        bool temporary = !s_storage.mount_committed;
+
+        s_entry.index = command.argument;
+        s_entry.name[0] = 0;
+        s_entry.more = 0U;
+        s_entry.bytes = 0U;
+        if (result == SYS_OK && (s_record.admission || s_record.draining ||
+            (temporary && s_storage.hardware.state != APP_V3_HW_READY)))
+            result = SYS_ERR_BUSY;
+        if (result == SYS_OK)
+        {
+            result = StorageService_Mount(false);
+            if (result == SYS_OK)
+                result = StorageFS_ReadEntry(command.argument, s_entry.name, &s_entry.bytes, &s_entry.more);
+            if (temporary && s_storage.mount_committed)
+            {
+                close_result = StorageService_CloseVolume(false);
+                if (close_result != SYS_OK)
+                {
+                    s_storage.hardware.first_fault = result == SYS_OK ? close_result : result;
+                    s_storage.hardware.state = APP_V3_HW_FAULT;
+                    if (result == SYS_OK)
+                        result = close_result;
+                }
+            }
+        }
+        StorageService_PublishProduct();
+        return AppV3Mailbox_CompleteHardware(&context->mailbox, &command, result, &context->hardware);
+    }
 
     if (command.operation >= STORAGE_SERVICE_START && command.operation <= STORAGE_SERVICE_RECORD_QUERY)
         return StorageService_HardwareCommand(&command, result);
@@ -753,6 +811,10 @@ static void StorageService_PublishProduct(void)
     if (s_product_capacity_valid && now - s_product_capacity_ms > STORAGE_PRODUCT_MAX_AGE_MS)
         s_product_capacity_valid = false;
 
+    status->browse_index = s_entry.index;
+    status->browse_size = s_entry.bytes;
+    status->browse_more = s_entry.more;
+    memcpy(status->browse_name, s_entry.name, sizeof(s_entry.name));
     status->service.valid_flags = IPC_PRODUCT_ENABLED | IPC_PRODUCT_STREAMING |
         IPC_PRODUCT_RECOVERING | IPC_PRODUCT_FAULT;
     if (s_product_detect_valid)

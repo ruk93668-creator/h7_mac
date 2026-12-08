@@ -13,4 +13,7 @@ bool ProductCamera_BuildProfile(const IpcProductCameraStatus_t *camera, bool fre
 //构造预期开关值的命令体；只接受零或一，身份仍由唯一IPC执行者填写。
 SysResult_t ProductCamera_SetEnabledIntent(uint32_t enabled, IpcProductCommand_t *command);
 
+//使用产品相机枚举解释像素格式。
+const char *ProductCamera_Format(uint32_t format);
+
 #endif

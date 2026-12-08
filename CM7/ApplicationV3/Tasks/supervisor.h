@@ -75,6 +75,8 @@ SysResult_t AppV3Supervisor_SetProductComponent(uint32_t component, bool enabled
 SysResult_t AppV3Supervisor_Recover(uint32_t component);
 //由Control请求刷新指定组件的真实状态
 SysResult_t AppV3Supervisor_Query(uint32_t component);
+//由Control发起只读目录查询，沿用Storage回执。
+SysResult_t AppV3Supervisor_Browse(uint32_t index);
 //复制监督器当前只读状态，供协调调用者查询
 SysResult_t AppV3Supervisor_Read(AppV3SupervisorStatus_t *status);
 //仅Control调用，按值保存期望配置，不创建资源或隐式重启。

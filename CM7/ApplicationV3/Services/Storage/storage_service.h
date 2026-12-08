@@ -14,7 +14,8 @@ typedef enum
     STORAGE_SERVICE_RECOVER,
     STORAGE_SERVICE_RECORD_START, //argument为非零文件编号，已有文件保持原样
     STORAGE_SERVICE_RECORD_STOP,
-    STORAGE_SERVICE_RECORD_QUERY
+    STORAGE_SERVICE_RECORD_QUERY,
+    STORAGE_SERVICE_BROWSE //只读打开根目录，取一项目录记录后释放卷。
 } StorageServiceOperation_t;
 
 //录像查询primary/detail分别为成功写入帧数和可用存储扇区。

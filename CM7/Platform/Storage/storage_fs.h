@@ -45,6 +45,9 @@ typedef struct
 //准备静态文件对象，Initcall只准备资源，不访问卡
 SysResult_t StorageFS_Init(void);
 
+//在已挂载卷内取根目录普通文件及后继标志，空目录返回空名称。
+SysResult_t StorageFS_ReadEntry(uint32_t index, char name[16], uint32_t *bytes, uint32_t *more);
+
 //由唯一任务挂载卷，partition为0时只读检查并选择首个FAT分区
 SysResult_t StorageFS_Mount(bool writable, uint8_t partition);
 

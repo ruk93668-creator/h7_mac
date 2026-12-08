@@ -24,6 +24,7 @@ static struct
     uint32_t command_id; //单步查询或恢复在原邮箱中的真实命令号。
     uint32_t file_number; //录像开始时必须看到这一实际文件。
     uint32_t started_ms; //业务受理的本核时刻。
+    bool record_start; //实际文件打开后才确认录像启动。
     bool enabled; //生命周期动作的预期结果。
     bool recovering; //成功恢复只依赖本次结果及真实READY。
 } s_control;
@@ -57,6 +58,8 @@ static uint32_t ProductControl_Component(const IpcProductCommand_t *command)
     case IPC_PRODUCT_USB:
         return APP_V3_PIPE_USB;
     case IPC_PRODUCT_STORAGE:
+        if (command->operation == IPC_PRODUCT_BROWSE_FILE)
+            return APP_V3_PIPE_SD_MOUNT;
         if (command->operation == IPC_PRODUCT_SET_RECORDING ||
             (command->operation != IPC_PRODUCT_SET_ENABLED &&
              ((s_control.supervisor.active | s_control.supervisor.uncertain) & APP_V3_PIPE_RECORD) != 0U))
@@ -141,6 +144,7 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
     s_control.file_number = command->operation == IPC_PRODUCT_SET_RECORDING ? command->arguments[1] : 0U;
     s_control.started_ms = Platform_TimeGetMs();
     s_control.enabled = command->arguments[0] != 0U;
+    s_control.record_start = command->operation == IPC_PRODUCT_SET_RECORDING && s_control.enabled;
     s_control.recovering = command->operation == IPC_PRODUCT_RECOVER;
     if (command->operation == IPC_PRODUCT_SET_ENABLED && s_control.component == APP_V3_PIPE_NETWORK &&
         s_control.enabled && !s_control.supervisor.network_config.desired_valid)
@@ -165,6 +169,9 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
     case IPC_PRODUCT_SET_RECORDING:
         result = AppV3Supervisor_SetProductComponent(s_control.component, s_control.enabled, command->arguments[1]);
         break;
+    case IPC_PRODUCT_BROWSE_FILE:
+        result = AppV3Supervisor_Browse(command->arguments[0]);
+        break;
     case IPC_PRODUCT_QUERY:
         result = AppV3Supervisor_Query(s_control.component);
         break;
@@ -181,7 +188,7 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
     if (command->operation == IPC_PRODUCT_SET_ENABLED)
         (void)AppV3ProductConfig_StageEnabled(command->target, s_control.enabled, Platform_TimeGetMs());
     *pending = true;
-    if (command->operation == IPC_PRODUCT_QUERY ||
+    if (command->operation == IPC_PRODUCT_QUERY || command->operation == IPC_PRODUCT_BROWSE_FILE ||
         (command->operation == IPC_PRODUCT_RECOVER && s_control.component != APP_V3_PIPE_NETWORK))
     {
         result = AppV3Supervisor_Read(&s_control.supervisor);
@@ -230,7 +237,7 @@ static SysResult_t ProductControl_Poll(bool *pending)
     if ((status->uncertain & s_control.component) != 0U ||
         ((status->active & s_control.component) != 0U) != s_control.enabled)
         return SYS_ERR_PROTOCOL;
-    if (s_control.file_number != 0U)
+    if (s_control.record_start)
     {
         IpcProductStorageStatus_t storage;
 
@@ -240,7 +247,7 @@ static SysResult_t ProductControl_Poll(bool *pending)
             if ((storage.service.valid_flags & storage.service.flags & IPC_PRODUCT_FAULT) != 0U)
                 return storage.service.first_fault != SYS_OK ? storage.service.first_fault : SYS_ERR_IO;
             if (storage.file_valid != 0U)
-                return storage.file_number == s_control.file_number ? SYS_OK : SYS_ERR_PROTOCOL;
+                return s_control.file_number == 0U || storage.file_number == s_control.file_number ? SYS_OK : SYS_ERR_PROTOCOL;
         }
         if (Platform_TimeGetMs() - s_control.started_ms >= PRODUCT_RECORD_START_MS)
             return SYS_ERR_TIMEOUT;

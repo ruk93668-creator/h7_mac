@@ -2,6 +2,7 @@
 #include "oled_ui.h"
 #include "oled_ui_draw.h"
 #include "ipc_runtime.h"
+#include "product_camera.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -111,7 +112,7 @@ static const uint8_t s_ascii_font[95][5] =
 };
 
 //把完整IPC副本排成四行文本，失效数据不显示为实时数值
-static void OledUi_BuildLines(const IpcApplicationView_t *view,
+static void OledUi_BuildLines(const IpcApplicationView_t *view, const IpcProductSnapshot_t *product,
     char lines[OLED_UI_ROWS][OLED_UI_COLUMNS + 1U]);
 
 //向一行追加文字，超出21列的部分直接截断
@@ -123,9 +124,7 @@ static void OledUi_AppendUnsigned(char *line, uint32_t value);
 //把实测milli-FPS显示为一位小数，大值显示上限提示
 static void OledUi_AppendFps(char *line, uint32_t fps_milli);
 
-//按有效性、新鲜度和停止状态追加某一路FPS
-static void OledUi_AppendRate(char *line, const IpcApplicationView_t *view,
-    uint32_t source, uint32_t state, uint32_t fps);
+
 
 //追加错误码，负数最小值也按无符号幅值安全转换
 static void OledUi_AppendResult(char *line, int32_t result);
@@ -133,8 +132,7 @@ static void OledUi_AppendResult(char *line, int32_t result);
 //将正式IPC格式编号转为界面名称
 static const char *OledUi_Format(uint32_t format);
 
-//将Control协调状态转为简短名称
-static const char *OledUi_Control(uint32_t state);
+
 
 //逐像素绘制一行文本，并限制坐标和字符串读取范围
 static SysResult_t OledUi_DrawText(OledDevice_t *oled,
@@ -142,6 +140,13 @@ static SysResult_t OledUi_DrawText(OledDevice_t *oled,
 
 //根据完整IPC副本绘制四行监控画面
 SysResult_t OledUi_Render(OledDevice_t *oled, const IpcApplicationView_t *view)
+{
+    return OledUi_RenderInterfaces(oled, view, NULL);
+}
+
+//四行分别显示相机和三个接口；接口观测不可用时保留其行。
+SysResult_t OledUi_RenderInterfaces(OledDevice_t *oled, const IpcApplicationView_t *view,
+    const IpcProductSnapshot_t *product)
 {
     char lines[OLED_UI_ROWS][OLED_UI_COLUMNS + 1U] = {{0}};
     SysResult_t result;
@@ -159,7 +164,7 @@ SysResult_t OledUi_Render(OledDevice_t *oled, const IpcApplicationView_t *view)
         return SYS_ERR_BUSY;
 
     //先完成排版，再清屏，整张画面只使用这一份IPC快照
-    OledUi_BuildLines(view, lines);
+    OledUi_BuildLines(view, product, lines);
     result = oled->ops->clear(oled);
     if (result != SYS_OK)
         return result;
@@ -177,7 +182,25 @@ SysResult_t OledUi_Render(OledDevice_t *oled, const IpcApplicationView_t *view)
 }
 
 //把完整IPC副本排成四行文本
-static void OledUi_BuildLines(const IpcApplicationView_t *view,
+static bool OledUi_InterfaceActive(char *line, const IpcProductServiceStatus_t *service)
+{
+    uint32_t flags = service->flags & service->valid_flags;
+
+    if ((flags & IPC_PRODUCT_FAULT) != 0U)
+        OledUi_Append(line, "ERROR");
+    else if ((flags & IPC_PRODUCT_STREAMING) != 0U)
+        return true;
+    else if ((service->valid_flags & IPC_PRODUCT_ENABLED) != 0U && (flags & IPC_PRODUCT_ENABLED) == 0U)
+        OledUi_Append(line, "OFF");
+    else if ((service->valid_flags & IPC_PRODUCT_STREAMING) != 0U)
+        OledUi_Append(line, "IDLE");
+    else
+        OledUi_Append(line, "N/A");
+    return false;
+}
+
+//连接未建立时优先显示握手状态。
+static void OledUi_BuildLines(const IpcApplicationView_t *view, const IpcProductSnapshot_t *product,
     char lines[OLED_UI_ROWS][OLED_UI_COLUMNS + 1U])
 {
     const IpcApplicationStatus_t *a = &view->application;
@@ -215,7 +238,7 @@ static void OledUi_BuildLines(const IpcApplicationView_t *view,
     }
 
     //从未获得有效来源时显示无效，不能把全零结构解释为停止状态
-    if ((view->valid_mask & IPC_APP_ALL) == 0U)
+    if ((view->valid_mask & IPC_APP_ALL) == 0U && product == NULL)
     {
         OledUi_Append(lines[0], "DATA INVALID");
         OledUi_Append(lines[1], "WAIT M7 STATUS");
@@ -223,7 +246,16 @@ static void OledUi_BuildLines(const IpcApplicationView_t *view,
     }
 
     //Camera配置只在该来源有效且新鲜时显示
-    if ((view->valid_mask & IPC_APP_CAMERA) == 0U)
+    if (product != NULL && product->camera.profile_valid != 0U)
+    {
+        OledUi_Append(lines[0], "CAM ");
+        OledUi_AppendUnsigned(lines[0], product->camera.width);
+        OledUi_Append(lines[0], "x");
+        OledUi_AppendUnsigned(lines[0], product->camera.height);
+        OledUi_Append(lines[0], " ");
+        OledUi_Append(lines[0], ProductCamera_Format(product->camera.format));
+    }
+    else if ((view->valid_mask & IPC_APP_CAMERA) == 0U)
         OledUi_Append(lines[0], "CAM INVALID");
     else if ((view->fresh_mask & IPC_APP_CAMERA) == 0U)
         OledUi_Append(lines[0], "CAM STALE");
@@ -237,50 +269,48 @@ static void OledUi_BuildLines(const IpcApplicationView_t *view,
         OledUi_Append(lines[0], OledUi_Format(a->format));
     }
 
-    //采集和USB分别判断来源状态，USB任务启动不代表Windows已经收流
-    OledUi_Append(lines[1], "CAP ");
-    OledUi_AppendRate(lines[1], view, IPC_APP_CAMERA, a->camera_state, a->camera_fps_milli);
-    OledUi_Append(lines[1], " USB ");
-    OledUi_AppendRate(lines[1], view, IPC_APP_USB, a->usb_state, a->usb_fps_milli);
+    OledUi_Append(lines[1], "USB ");
+    OledUi_Append(lines[2], "SD  ");
+    OledUi_Append(lines[3], "NET ");
+    if (product == NULL)
+    {
+        OledUi_Append(lines[1], "N/A");
+        OledUi_Append(lines[2], "N/A");
+        OledUi_Append(lines[3], "N/A");
+        return;
+    }
 
-    //丢帧数也需要Camera新鲜度，不能在失联或陈旧时继续展示旧计数
-    OledUi_Append(lines[2], "DROP ");
-    if ((view->valid_mask & IPC_APP_CAMERA) == 0U)
-        OledUi_Append(lines[2], "INVALID");
-    else if ((view->fresh_mask & IPC_APP_CAMERA) == 0U)
-        OledUi_Append(lines[2], "STALE");
-    else
-        OledUi_AppendUnsigned(lines[2], a->dropped_frames);
-
-    //故障只从有效且新鲜的来源读取，过期故障也不能冒充当前状态
-    if ((view->valid_mask & view->fresh_mask & IPC_APP_CONTROL) != 0U &&
-        (a->control_state == 6U || a->control_result < SYS_OK))
+    if (OledUi_InterfaceActive(lines[1], &product->usb.service))
     {
-        OledUi_Append(lines[3], "FAULT CTRL ");
-        OledUi_AppendResult(lines[3], a->control_result < SYS_OK ?
-            a->control_result : a->last_fault);
+        OledUi_Append(lines[1], "RUN ");
+        if ((view->fresh_mask & view->valid_mask & IPC_APP_USB) != 0U && a->usb_state == 1U)
+        {
+            OledUi_AppendFps(lines[1], a->usb_fps_milli);
+            OledUi_Append(lines[1], " FPS");
+        }
+        else if (product->usb.frames_valid != 0U)
+        {
+            OledUi_AppendUnsigned(lines[1], product->usb.completed_frames);
+            OledUi_Append(lines[1], " FR");
+        }
     }
-    else if ((view->valid_mask & view->fresh_mask & IPC_APP_CAMERA) != 0U &&
-        a->camera_result < SYS_OK)
+    if (OledUi_InterfaceActive(lines[2], &product->storage.service))
     {
-        OledUi_Append(lines[3], "FAULT CAM ");
-        OledUi_AppendResult(lines[3], a->camera_result);
+        OledUi_Append(lines[2], "REC ");
+        if (product->storage.file_valid != 0U)
+        {
+            OledUi_AppendUnsigned(lines[2], product->storage.written_frames);
+            OledUi_Append(lines[2], " FR");
+        }
     }
-    else if ((view->valid_mask & view->fresh_mask & IPC_APP_USB) != 0U &&
-        a->usb_result < SYS_OK)
+    if (OledUi_InterfaceActive(lines[3], &product->network.service))
     {
-        OledUi_Append(lines[3], "FAULT USB ");
-        OledUi_AppendResult(lines[3], a->usb_result);
-    }
-    else
-    {
-        OledUi_Append(lines[3], "M7 OK CTRL ");
-        if ((view->valid_mask & IPC_APP_CONTROL) == 0U)
-            OledUi_Append(lines[3], "INVALID");
-        else if ((view->fresh_mask & IPC_APP_CONTROL) == 0U)
-            OledUi_Append(lines[3], "STALE");
-        else
-            OledUi_Append(lines[3], OledUi_Control(a->control_state));
+        OledUi_Append(lines[3], "RUN ");
+        if (product->network.rate_valid != 0U)
+        {
+            OledUi_AppendFps(lines[3], product->network.fps_milli);
+            OledUi_Append(lines[3], " FPS");
+        }
     }
 }
 
@@ -336,26 +366,6 @@ static void OledUi_AppendFps(char *line, uint32_t fps_milli)
     OledUi_AppendUnsigned(line, (fps_milli % 1000U) / 100U);
 }
 
-//按有效性、新鲜度和停止状态追加某一路FPS
-static void OledUi_AppendRate(char *line, const IpcApplicationView_t *view,
-    uint32_t source, uint32_t state, uint32_t fps)
-{
-
-    //有效与新鲜必须分别满足，缺失或陈旧时不显示旧FPS
-    if ((view->valid_mask & source) == 0U)
-        OledUi_Append(line, "--");
-    else if ((view->fresh_mask & source) == 0U)
-        OledUi_Append(line, "STALE");
-    else if (state == 0U)
-        OledUi_Append(line, "STOP");
-    else if (state == 2U)
-        OledUi_Append(line, "HALT");
-    else if (source == IPC_APP_USB && fps == 0U)
-        OledUi_Append(line, "WAIT");
-    else
-        OledUi_AppendFps(line, fps);
-}
-
 //追加带符号操作结果
 static void OledUi_AppendResult(char *line, int32_t result)
 {
@@ -377,22 +387,6 @@ static const char *OledUi_Format(uint32_t format)
         case IPC_IMAGE_YUY2: return "YUY2";
         case IPC_IMAGE_JPEG: return "MJPG";
         default: return "UNKNOWN";
-    }
-}
-
-//将Control协调状态转为简短名称
-static const char *OledUi_Control(uint32_t state)
-{
-    switch (state)
-    {
-        case 0U: return "IDLE";
-        case 1U: return "CAM START";
-        case 2U: return "USB START";
-        case 3U: return "RUN";
-        case 4U: return "USB STOP";
-        case 5U: return "CAM STOP";
-        case 6U: return "ERROR";
-        default: return "INVALID";
     }
 }
 
