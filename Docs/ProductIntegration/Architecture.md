@@ -25,3 +25,5 @@ CM7 的 ControlTask 消费产品请求，并把它转交现有 Supervisor。Supe
 ## 源码规范
 
 以 `CM7/Service/IPC/ipc_service.c` 的组织方式为参考。新增 C/H 使用四空格和独立行大括号，局部声明与执行段落分开。使用简短中文单行注释解释接口、私有状态、字段含义、权限、临界区和失败处理。HAL 及 RTOS 对象留在所属模块，跨层接口使用本地值类型与 `SysResult_t`。测试代码置于独立测试目录。
+
+函数体内的中文步骤注释参照 [函数注释规范](Comment_Style.md)。
