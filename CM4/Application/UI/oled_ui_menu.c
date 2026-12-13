@@ -56,17 +56,20 @@ static SysResult_t OledUi_MenuTiles(OledDevice_t *oled, const OledUiPage_t *page
     const char *label;
     SysResult_t result;
 
+    //从当前分页起点开始，最多绘制一屏三个图标。
     for (i = 0U, index = first; i < 3U && index < page->count; i++, index++)
     {
         x = (int16_t)(2U + i * 42U);
         icon_x = (int16_t)(x + (40U - size) / 2U);
         icon = OledUi_MenuItemIcon(&page->items[index]);
+        //优先使用菜单项的专用图标，缺少时按目标页选默认图案。
         if (icon != NULL)
             result = OledUi_DrawIcon16(oled, icon_x, 8, size, icon);
         else
             result = OledUi_DrawMenuIcon(oled, icon_x, 8, size, (uint8_t)(page->items[index].target % 5U));
         if (result != SYS_OK)
             return result;
+        //仅选中项允许滚动长标签，其余项按固定宽度显示。
         label = page->items[index].label;
         if (visual != NULL && index == cursor->selected)
             label = OledUi_AnimText(label, columns, visual->age, style->scroll_ms);
@@ -76,6 +79,7 @@ static SysResult_t OledUi_MenuTiles(OledDevice_t *oled, const OledUiPage_t *page
             return result;
     }
 
+    //可用时使用动画插值定位高亮，否则按当前列直接定位。
     x = visual == NULL ? (int16_t)(2U + (cursor->selected - first) * 42U) :
         visual->highlight_pos;
     return OledUi_DrawCursor(oled, x, 8, 40, 24, style->cursor_style);
@@ -188,8 +192,10 @@ SysResult_t OledUi_MenuRenderVisual(OledDevice_t *oled, const OledUiPageState_t 
     return OledUi_DrawLine(oled, 0, 7, visual->transition_width - 1, 7, true);
 }
 
+//使用默认渲染设置绘制菜单。
 SysResult_t OledUi_MenuRender(OledDevice_t *oled, const OledUiPageState_t *state)
 {
+    //使用默认样式和静态光标绘制当前页面。
     return OledUi_MenuRenderVisual(oled, state, NULL, NULL, NULL);
 }
 
@@ -204,12 +210,14 @@ SysResult_t OledUi_MenuPopup(OledDevice_t *oled, const OledUiPopup_t *popup, uin
 
     if (popup == NULL)
         return SYS_ERR_INVALID_ARG;
+    //已经过期的弹窗不覆盖页面。
     if (!popup->active || now - popup->opened >= popup->duration)
         return SYS_OK;
 
     age = now - popup->opened;
     height = OledUi_AnimWindowHeight(style, age, popup->duration, 28U);
     y = (int16_t)((OLED_HEIGHT - height) / 2U);
+    //先绘制随时间展开的窗口，达到完整高度后才绘制文字。
     result = OledUi_FillRect(oled, 8, y, 112, height, false);
     if (result == SYS_OK)
         result = style != NULL && style->round_window ?
@@ -218,6 +226,7 @@ SysResult_t OledUi_MenuPopup(OledDevice_t *oled, const OledUiPopup_t *popup, uin
     if (result != SYS_OK || height != 28U)
         return result;
 
+    //按行显示标题、内容和按键提示，保留首次绘制错误。
     result = OledUi_DrawString(oled, 13, 3, popup->title, OLED_UI_POPUP_TEXT - 1U);
     if (result == SYS_OK)
         result = OledUi_DrawString(oled, 13, 11, popup->body, OLED_UI_POPUP_TEXT - 1U);

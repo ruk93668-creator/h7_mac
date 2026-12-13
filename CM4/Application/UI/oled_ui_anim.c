@@ -51,22 +51,26 @@ static uint16_t OledUi_AnimBoundedProgress(uint8_t curve, uint32_t age, uint32_t
     return progress > 1000U ? 1000U : progress;
 }
 
+//计算页面过渡在当前时刻的覆盖宽度。
 uint8_t OledUi_AnimTransitionWidth(const OledUiMenuStyle_t *style, uint32_t age)
 {
     uint16_t duration = style == NULL ? OLED_UI_ANIM_MS : style->duration_ms;
     uint8_t curve = style == NULL ? 0U : style->curve;
 
+    //超过过渡时间后不绘制遮挡，过渡期间将进度换算成屏幕宽度。
     if (age >= duration)
         return 0U;
     return (uint8_t)(1U + OledUi_AnimBoundedProgress(curve, age, duration) * 126U / 1000U);
 }
 
+//计算弹窗展开动画在当前时刻的高度。
 uint16_t OledUi_AnimWindowHeight(const OledUiMenuStyle_t *style, uint32_t age,
     uint16_t lifetime, uint16_t height)
 {
     uint16_t duration = style == NULL ? 120U : (uint16_t)(style->duration_ms * 3U / 5U);
     uint8_t curve = style == NULL ? 0U : style->curve;
 
+    //限制展开时长，为短生命周期的窗口留出完整显示时间。
     if (lifetime != 0U && duration > lifetime / 2U)
         duration = lifetime / 2U;
     if (height <= 8U)
@@ -80,6 +84,7 @@ uint8_t OledUi_MenuFirst(const OledUiCursor_t *cursor, const OledUiMenuStyle_t *
     uint8_t rows = style == NULL ? 3U : 24U / style->font_height;
     uint8_t first = cursor->first_visible;
 
+    //图标按三项分页，列表按字体高度决定可见行数。
     if (style != NULL && style->tiles)
         return (uint8_t)(cursor->selected / 3U * 3U);
     if (cursor->selected - first >= rows)
@@ -92,6 +97,7 @@ static uint8_t OledUi_AnimPosition(const OledUiAnim_t *anim, uint32_t now,
     uint16_t duration, uint8_t curve, uint8_t lower, uint8_t upper)
 {
     int32_t pos = anim->target_pos;
+    //从上一次位置向目标插值，并把结果限制在当前视口内。
     if (anim->moving)
         pos = anim->from_pos + (pos - anim->from_pos) *
             OledUi_AnimProgress(curve, now - anim->moved, duration) / 1000;
@@ -117,6 +123,7 @@ void OledUi_AnimSample(OledUiAnim_t *anim, const OledUiPageState_t *state,
     uint8_t target = (uint8_t)(lower + (cursor->selected - first) * (tiles ? 42U : height));
     uint16_t progress;
 
+    //切页或首次绘制时直接定位，避免沿用上一页的滚动偏移。
     if (anim->page != state->current || anim->target_pos == 0U)
     {
         anim->page = state->current;
@@ -129,6 +136,7 @@ void OledUi_AnimSample(OledUiAnim_t *anim, const OledUiPageState_t *state,
     }
     else if (anim->target_pos != target || anim->first != first)
     {
+        //选择或首行变化时从当前插值位置重新起步，保持连续移动。
         anim->from_pos = OledUi_AnimPosition(anim, now, duration, curve, lower, upper);
         anim->target_pos = target;
         anim->scroll = tiles || anim->first == first ? 0 :
@@ -138,6 +146,7 @@ void OledUi_AnimSample(OledUiAnim_t *anim, const OledUiPageState_t *state,
         anim->moving = true;
     }
 
+    //到达时限后固定高亮位置，让滚动偏移归零。
     if (now - anim->moved >= duration)
         anim->moving = false;
     visual->highlight_pos = OledUi_AnimPosition(anim, now, duration, curve, lower, upper);
@@ -145,6 +154,7 @@ void OledUi_AnimSample(OledUiAnim_t *anim, const OledUiPageState_t *state,
     visual->scroll_y = anim->moving ?
         (int8_t)((int32_t)anim->scroll * (1000 - (int32_t)progress) / 1000) : 0;
 
+    //使用入页时间计算页面过渡，独立于光标最近一次移动。
     visual->age = now - anim->entered;
     visual->transition_width = OledUi_AnimTransitionWidth(style, visual->age);
 }
@@ -156,6 +166,7 @@ const char *OledUi_AnimText(const char *text, uint32_t width, uint32_t age, uint
 
     if (text == NULL)
         return NULL;
+    //先在扫描上限内计算文字长度，能完整显示时直接返回。
     while (count < OLED_UI_TEXT_SCAN && text[count] != '\0')
         count++;
     if (count <= width)
@@ -163,6 +174,7 @@ const char *OledUi_AnimText(const char *text, uint32_t width, uint32_t age, uint
     excess = count - width;
     if (step_ms == 0U)
         step_ms = OLED_UI_MARQUEE_MS;
+    //在过长文字的两端保留短暂停顿，再返回当前可见起点。
     offset = (age / step_ms) % (excess + 4U);
     if (offset < 2U)
         return text;
@@ -170,9 +182,11 @@ const char *OledUi_AnimText(const char *text, uint32_t width, uint32_t age, uint
     return text + (offset > excess ? excess : offset);
 }
 
+//复制弹窗标题或正文到固定长度字段。
 static void OledUi_PopupCopy(char *dest, const char *source)
 {
     uint32_t i = 0U;
+    //按弹窗文字容量复制，空指针对应空字符串。
     if (source != NULL)
         while (i < OLED_UI_POPUP_TEXT - 1U && source[i] != '\0')
         {
@@ -182,9 +196,11 @@ static void OledUi_PopupCopy(char *dest, const char *source)
     dest[i] = '\0';
 }
 
+//初始化一次用于提示或确认的弹窗。
 void OledUi_PopupOpen(OledUiPopup_t *popup, const char *title, const char *body,
     bool confirm, uint32_t now, uint32_t duration)
 {
+    //复制标题与正文，限制显示时长后记录打开时间和确认权限。
     OledUi_PopupCopy(popup->title, title);
     OledUi_PopupCopy(popup->body, body);
     if (duration < 100U)
@@ -200,6 +216,7 @@ void OledUi_PopupOpen(OledUiPopup_t *popup, const char *title, const char *body,
 //弹窗到达持续时间后结束显示
 void OledUi_PopupTick(OledUiPopup_t *popup, uint32_t now)
 {
+    //使用经过的毫秒数检查取消显示的时刻，兼容计数器回绕。
     if (popup->active && now - popup->opened >= popup->duration)
         popup->active = false;
 }

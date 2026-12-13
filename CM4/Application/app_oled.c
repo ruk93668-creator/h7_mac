@@ -41,10 +41,12 @@ static SysResult_t App_OledConsumeInput(void)
     uint32_t now = Platform_TimeGetMs();
     SysResult_t result = SYS_OK;
 
+    //先恢复已发布的显示配置并接收上一笔操作的回执，再解释本轮输入。
     ProductMenu_RestoreDisplay(s_oled_tools.values, now);
     ProductMenu_Poll((OledUiPageId_t)s_page_state.current, now, &s_oled_popup);
     while ((event = OledUi_InputTake(&s_oled_input_queue)) != 0U)
     {
+        //产品页和弹窗优先消费事件，已被截获的输入不再送往底层菜单。
         if (ProductMenu_Handle((OledUiPageId_t)s_page_state.current, event, now, &s_oled_popup))
         {
             OledUi_InputDiscard(&s_oled_input_queue);
@@ -58,6 +60,7 @@ static SysResult_t App_OledConsumeInput(void)
         previous = s_page_state.current;
         if (previous == OLED_UI_PAGE_TOOLS)
         {
+            //工具页先处理编辑动作，保存或切换编辑上下文后清掉旧输入。
             OledUiToolsResult_t action = OledUi_ToolsEvent(&s_oled_tools, event, now);
             if (action == OLED_UI_TOOLS_SAVE)
             {
@@ -74,6 +77,7 @@ static SysResult_t App_OledConsumeInput(void)
                 continue;
             event = OLED_UI_EVENT_BACK;
         }
+        //信息页的选择键只打开说明弹窗，监控页的选择键进入菜单。
         if (event == OLED_UI_EVENT_SELECT &&
             OledUi_PageGetCurrent(&s_page_state, &page) == SYS_OK &&
             page->type == OLED_UI_PAGE_TYPE_INFO)
@@ -85,6 +89,7 @@ static SysResult_t App_OledConsumeInput(void)
         if (event == OLED_UI_EVENT_SELECT && previous == OLED_UI_PAGE_MONITOR)
             event = OLED_UI_EVENT_OPEN_MENU;
         result = OledUi_PageDispatch(&s_page_state, event);
+        //切页时从新页面重建动画，剩余按键属于原页面。
         if (s_page_state.current != previous)
         {
             s_oled_anim.target_pos = 0U;
@@ -94,6 +99,7 @@ static SysResult_t App_OledConsumeInput(void)
             break;
         }
     }
+    //最后采样用户偏好，并更新诊断用的丢弃计数。
     ProductMenu_StagePreferences(s_oled_tools.values, (OledUiPageId_t)s_page_state.current, now);
     g_oled_ui_dropped_inputs = s_oled_input_queue.dropped;
     return result;
@@ -117,6 +123,7 @@ static SysResult_t App_OledU7Init(void)
     if (result != SYS_OK)
         return result;
 
+    //用引脚的真实初始相位和电平建立去抖基线。
     sample = BSP_U7_Read();
     s_u7_sample_tick = Platform_TimeGetMs();
     OledUi_InputInit(&s_u7_input, sample.phase, sample.pressed, s_u7_sample_tick);
@@ -132,6 +139,7 @@ static void App_OledU7Poll(void)
 
     if (!s_u7_ready)
         return;
+    //同一毫秒只采样一次，只有解码出有效事件才入队。
     now = Platform_TimeGetMs();
     if (now == s_u7_sample_tick)
         return;
@@ -300,6 +308,7 @@ void App_OledRun(void)
 //记录一次菜单绘制请求，等待上帧完成后最多补画一帧
 static void App_OledDeadline(void *context)
 {
+    //监控页走常规刷新，其他页面先置菜单重绘标志。
     s_oled_menu_pending = s_page_state.current != OLED_UI_PAGE_MONITOR;
     App_OledRefresh(context);
 }

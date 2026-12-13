@@ -44,6 +44,7 @@ static const OledUiToolsItem_t s_tools[] =
 //读取工具页运动时长，单位ms
 static uint32_t OledUi_ToolsDuration(const OledUiTools_t *ui)
 {
+    //工具选项保存的是偏移量，叠加基础毫秒数后供动画使用。
     return 120U + (uint32_t)ui->values[TOOL_DURATION];
 }
 
@@ -51,6 +52,7 @@ static uint32_t OledUi_ToolsDuration(const OledUiTools_t *ui)
 static int16_t OledUi_ToolsPosition(const OledUiTools_t *ui, uint32_t now)
 {
     int32_t target = ui->selected * 16;
+    //按当前曲线进度在上次起点与目标项之间插值。
     uint16_t progress = OledUi_AnimProgress((uint8_t)ui->values[TOOL_MOTION],
         now - ui->moved, OledUi_ToolsDuration(ui));
     return (int16_t)(ui->from + (target - ui->from) * progress / 1000);
@@ -168,6 +170,7 @@ OledUiToolsResult_t OledUi_ToolsEvent(OledUiTools_t *ui, uint32_t event, uint32_
 SysResult_t OledUi_DrawCursor(OledDevice_t *oled, int16_t x, int16_t y,
     uint16_t w, uint16_t h, uint8_t style)
 {
+    //根据光标样式选择对应的边框或反色效果。
     switch (style)
     {
         case 0U: return OledUi_InvertArea(oled, x, y, w, h);
@@ -183,6 +186,7 @@ SysResult_t OledUi_DrawCursor(OledDevice_t *oled, int16_t x, int16_t y,
 SysResult_t OledUi_DrawMenuIcon(OledDevice_t *oled, int16_t x, int16_t y,
     uint8_t size, uint8_t icon)
 {
+    //先检查图标编号，再把位图交给缩放绘制入口。
     if (icon >= TOOL_COUNT_OF(s_icons))
         return SYS_ERR_INVALID_ARG;
     return OledUi_DrawIcon16(oled, x, y, size, s_icons[icon]);
@@ -193,6 +197,7 @@ void OledUi_ToolsReadStyle(const OledUiTools_t *ui, OledUiMenuStyle_t *style)
 {
     static const uint8_t heights[] = {8U, 12U, 16U, 20U};
 
+    //把菜单索引和速度选项换算成绘制器使用的像素和毫秒。
     style->font_height = heights[ui->values[TOOL_FONT]];
     style->duration_ms = (uint16_t)OledUi_ToolsDuration(ui);
     style->scroll_ms = (uint16_t)(32000U / (100U + (uint32_t)ui->values[TOOL_SPEED]));
@@ -207,6 +212,7 @@ static void OledUi_ToolsNumber(char *out, uint32_t value, bool decimal)
 {
     char rev[10];
     uint32_t i = 0U, j = 0U;
+    //按选项格式处理小数部分，再按显示顺序输出剩余数字。
     if (decimal)
     {
         rev[i++] = (char)('0' + value % 10U);
@@ -230,6 +236,7 @@ static const char *OledUi_ToolsValue(uint8_t item, int32_t value, char *number)
     static const char * const cursors[] = {"Solid", "Round solid", "Outline", "Round outline", "Bar", "Hidden"};
     static const char * const curves[] = {"Linear", "Ease out", "PID spring"};
     static const char * const fonts[] = {"8 px", "12 px", "16 px", "20 px"};
+    //枚举选项使用固定名称，数值选项换算为用户看到的单位。
     if (item == TOOL_LAYOUT) return value ? "Tiles" : "List";
     if (item == TOOL_CURSOR) return cursors[value];
     if (item == TOOL_MOTION) return curves[value];
@@ -249,10 +256,12 @@ static SysResult_t OledUi_ToolsModal(OledDevice_t *oled, const OledUiTools_t *ui
     uint16_t height;
     int16_t top;
 
+    //没有窗口或只读预览已超时时直接返回。
     if (ui->modal == TOOL_MODAL_NONE || (ui->modal >= TOOL_MODAL_TEXT && age >= 3500U))
         return SYS_OK;
     height = OledUi_AnimWindowHeight(style, age, 0U, 30U);
     top = (int16_t)(OLED_HEIGHT - height) / 2;
+    //先绘制展开中的外框，达到完整高度后才填入标题和操作内容。
     TOOL_TRY(OledUi_FillRect(oled, 5, top, 118, height, false));
     if (ui->values[TOOL_WINDOW])
         TOOL_TRY(OledUi_DrawRoundRect(oled, 5, top, 118, height, 4, true));
@@ -260,6 +269,7 @@ static SysResult_t OledUi_ToolsModal(OledDevice_t *oled, const OledUiTools_t *ui
         TOOL_TRY(OledUi_DrawRect(oled, 5, top, 118, height, true));
     if (height != 30U || ui->modal == TOOL_MODAL_EMPTY) return SYS_OK;
     TOOL_TRY(OledUi_FontText(oled, 10, 3, 9, 120, s_tools[ui->selected].title, 32, 8));
+    //只读预览显示说明，编辑窗口则绘制当前值和范围。
     if (ui->modal == TOOL_MODAL_TEXT)
         TOOL_TRY(OledUi_FontText(oled, 10, 11, 9, 120, "Read only preview", 17, 8));
     else
@@ -286,10 +296,12 @@ static SysResult_t OledUi_ToolsList(OledDevice_t *oled, const OledUiTools_t *ui,
     OledUiMenuStyle_t style;
     const char *label;
 
+    //根据字体高度限制可见区域，保证高亮不覆盖标题。
     OledUi_ToolsReadStyle(ui, &style);
     if (cursor < 8) cursor = 8;
     if (cursor > 32 - height) cursor = 32 - height;
     TOOL_TRY(OledUi_FontText(oled, 3, 0, 0, 126, "UI TOOLS", 8, 8));
+    //按当前首项逐行绘制，只为选中的过长标签计算滚动偏移。
     for (i = 0U; i < rows; i++)
     {
         n = first + i;
@@ -300,6 +312,7 @@ static SysResult_t OledUi_ToolsList(OledDevice_t *oled, const OledUiTools_t *ui,
         offset *= OledUi_FontWidth(height);
         if (offset > 105U && n == ui->selected)
         {
+            //选中后短暂停留，再随时间移动文字，末端保留阅读时间。
             uint32_t excess = offset - 105U;
             uint32_t age = now - ui->entered;
             offset = age > 500U ? ((age - 500U) / style.scroll_ms) % (excess + 20U) : 0U;
@@ -308,6 +321,7 @@ static SysResult_t OledUi_ToolsList(OledDevice_t *oled, const OledUiTools_t *ui,
         else
             offset = 0U;
         TOOL_TRY(OledUi_FontText(oled, (int16_t)(15 - (int32_t)offset), y, 15, 120, label, 32, height));
+        //开关项绘制勾选框，其他选中项按光标样式显示指示。
         if (n == TOOL_LIGHT || n == TOOL_FPS)
         {
             TOOL_TRY(OledUi_DrawRect(oled, 2, y + 2, 6, 5, true));
@@ -317,6 +331,7 @@ static SysResult_t OledUi_ToolsList(OledDevice_t *oled, const OledUiTools_t *ui,
         else if (n == ui->selected && (style.cursor_style == 2U || style.cursor_style == 4U))
             TOOL_TRY(OledUi_FontText(oled, 3, (int16_t)(y + (height - 8U) / 2U), 3, 9, ">", 1, 8));
     }
+    //最后绘制滚动位置和选中行的光标。
     TOOL_TRY(OledUi_DrawLine(oled, 126, 8, 126, 31, true));
     TOOL_TRY(OledUi_FillRect(oled, 125, (int16_t)(8U + ui->selected * 20U / (TOOL_COUNT - 1U)), 3, 4, true));
     return OledUi_DrawCursor(oled, 2, cursor, 122, height, (uint8_t)ui->values[TOOL_CURSOR]);
@@ -330,12 +345,14 @@ static SysResult_t OledUi_ToolsTiles(OledDevice_t *oled, const OledUiTools_t *ui
     uint8_t size, columns;
     const char *label;
     int16_t x, cursor = 2 + (OledUi_ToolsPosition(ui, now) - first * 16) * 42 / 16;
+    //根据字体宽高分配图标和标签空间。
     OledUi_ToolsReadStyle(ui, &style);
     size = 24U - style.font_height;
     columns = 36U / OledUi_FontWidth(style.font_height);
     if (cursor < 2) cursor = 2;
     if (cursor > 86) cursor = 86;
     TOOL_TRY(OledUi_FontText(oled, 3, 0, 0, 126, "UI TOOLS", 8, 8));
+    //每屏最多绘制三项，只滚动选中图标的文字。
     for (i = 0U; i < 3U && i + first < TOOL_COUNT; i++)
     {
         const OledUiToolsItem_t *item = &s_tools[first + i];
@@ -356,6 +373,7 @@ static SysResult_t OledUi_ToolsSmall(OledDevice_t *oled, uint8_t selected)
     static const char * const s_labels[] = {"Area one", "Scrollable label", "Area three", "Area four"};
     uint32_t first = selected > 1U ? selected - 1U : 0U;
     uint32_t i;
+    //在裁剪窗口内显示两项，并反色标记选择位置。
     TOOL_TRY(OledUi_FontText(oled, 1, 0, 0, 128, "CUSTOM VIEWPORT", 15, 8));
     TOOL_TRY(OledUi_DrawRect(oled, 16, 9, 96, 21, true));
     for (i = 0U; i < 2U; i++)
@@ -367,6 +385,7 @@ static SysResult_t OledUi_ToolsSmall(OledDevice_t *oled, uint8_t selected)
 //判断像素是否落在椭圆判定范围内
 static bool OledUi_ToolsEllipsePoint(int32_t x, int32_t y, int32_t rx, int32_t ry)
 {
+    //以椭圆方程判断该像素中心是否落在椭圆内。
     return x*x*ry*ry + y*y*rx*rx <= rx*rx*ry*ry;
 }
 
@@ -375,6 +394,7 @@ static SysResult_t OledUi_ToolsEllipse(OledDevice_t *oled, int16_t cx, int16_t c
     int16_t rx, int16_t ry, bool upper_arc)
 {
     int32_t x,y;
+    //扫描指定半区，仅绘制内外相邻的轮廓像素。
     for (y = -ry; y <= (upper_arc ? 0 : ry); y++)
         for (x = -rx; x <= rx; x++)
             if (OledUi_ToolsEllipsePoint(x,y,rx,ry) &&
@@ -387,6 +407,7 @@ static SysResult_t OledUi_ToolsEllipse(OledDevice_t *oled, int16_t cx, int16_t c
 //绘制工具页现有图形组件组合
 static SysResult_t OledUi_ToolsShapes(OledDevice_t *oled)
 {
+    //依次绘制三角形、圆、椭圆及上半弧，绘制失败时立即返回。
     TOOL_TRY(OledUi_FontText(oled, 1, 0, 0, 128, "SHAPES", 6, 8));
     TOOL_TRY(OledUi_DrawLine(oled, 3, 29, 14, 11, true));
     TOOL_TRY(OledUi_DrawLine(oled, 14, 11, 25, 29, true));
@@ -449,6 +470,7 @@ SysResult_t OledUi_ToolsApplyDisplay(OledDevice_t *oled, const OledUiTools_t *ui
 {
     char number[12];
 
+    //允许显示帧率且行位置有效时叠加读数，无采样时显示 N/A。
     if (ui->values[TOOL_FPS] && fps_y >= 0)
     {
         TOOL_TRY(OledUi_FillRect(oled, 96, fps_y, 32, 8, false));
@@ -460,6 +482,7 @@ SysResult_t OledUi_ToolsApplyDisplay(OledDevice_t *oled, const OledUiTools_t *ui
             TOOL_TRY(OledUi_FontText(oled, 98, fps_y, 96, 128, number, 5, 8));
         }
     }
+    //最后统一反色，使叠加文字也服从亮色主题。
     if (ui->values[TOOL_LIGHT])
         TOOL_TRY(OledUi_InvertArea(oled, 0, 0, OLED_WIDTH, OLED_HEIGHT));
     return SYS_OK;

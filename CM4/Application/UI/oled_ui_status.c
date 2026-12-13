@@ -6,6 +6,7 @@
 static void OledUi_StatusAppend(char *line, const char *text)
 {
     uint32_t i = 0U;
+    //在行宽内寻找追加位置，为结尾的 NUL 留出一个字节。
     while (i + 1U < OLED_UI_STATUS_LINE_BYTES && line[i] != '\0')
         i++;
     while (i + 1U < OLED_UI_STATUS_LINE_BYTES && *text != '\0')
@@ -13,10 +14,12 @@ static void OledUi_StatusAppend(char *line, const char *text)
     line[i] = '\0';
 }
 
+//向状态行追加无符号十进制数。
 static void OledUi_StatusNumber(char *line, uint32_t value)
 {
     char text[11];
     uint32_t offset = sizeof(text) - 1U;
+    //从数组尾部填写十进制数，零也需要输出一位。
     text[offset] = '\0';
     do
     {
@@ -26,15 +29,19 @@ static void OledUi_StatusNumber(char *line, uint32_t value)
     OledUi_StatusAppend(line, &text[offset]);
 }
 
+//向状态行追加带符号的操作结果。
 static void OledUi_StatusResult(char *line, int32_t result)
 {
+    //先处理负号，再按无符号幅值输出错误码。
     if (result < 0)
         OledUi_StatusAppend(line, "-");
     OledUi_StatusNumber(line, result < 0 ? 0U - (uint32_t)result : (uint32_t)result);
 }
 
+//返回图像格式的显示名称。
 static const char *OledUi_StatusFormat(uint32_t value)
 {
+    //按像素格式选择页面文字，未知值由默认分支处理。
     switch (value)
     {
         case IPC_IMAGE_RGB565: return "RGB565";
@@ -45,8 +52,10 @@ static const char *OledUi_StatusFormat(uint32_t value)
     }
 }
 
+//返回对端连接状态的显示名称。
 static const char *OledUi_StatusPeer(uint32_t peer)
 {
+    //把对端启动、掉线和在线状态转换为屏幕文字。
     switch (peer)
     {
         case IPC_PEER_ONLINE: return "ONLINE";
@@ -58,8 +67,10 @@ static const char *OledUi_StatusPeer(uint32_t peer)
     }
 }
 
+//给出当前数据源无法显示的原因。
 static const char *OledUi_StatusAvailability(const IpcApplicationView_t *view, uint32_t source)
 {
+    //依次检查连接、读取结果、是否发布和是否过期。
     if (view->peer_state != IPC_PEER_ONLINE)
         return OledUi_StatusPeer(view->peer_state);
     if (view->read_result != SYS_OK && view->read_result != SYS_ERR_BUSY)
@@ -71,8 +82,10 @@ static const char *OledUi_StatusAvailability(const IpcApplicationView_t *view, u
     return NULL;
 }
 
+//显示相机的尺寸和格式。
 static void OledUi_StatusCameraDimensions(char *line, const IpcApplicationStatus_t *ipc)
 {
+    //尺寸未发布时保留未知提示，格式按独立字段显示。
     if (ipc->width == 0U || ipc->height == 0U)
         OledUi_StatusAppend(line, "SIZE N/A ");
     else
@@ -197,11 +210,13 @@ bool OledUi_StatusBuild(OledUiPageId_t page, const IpcApplicationView_t *view,
 static bool OledUi_SystemValid(const OledUiSystemStatus_t *system)
 {
     uint32_t i, j;
+    //核对会话、协议版本和条目数，再读取任务数组。
     if (system == NULL || system->version != OLED_UI_SYSTEM_VERSION || system->session == 0U ||
         system->count > OLED_UI_TASK_CAPACITY || system->count > system->total ||
         ((system->flags & OLED_UI_SYSTEM_TASKS) == 0U && system->count != 0U))
         return false;
 
+    //每条记录必须有唯一的非零任务标识。
     for (i = 0U; i < system->count; i++)
     {
         if (system->tasks[i].id == 0U)
@@ -221,6 +236,7 @@ uint8_t OledUi_SystemTaskSelect(const OledUiSystemStatus_t *system, OledUiTaskCu
     if (cursor == NULL || !OledUi_SystemValid(system) || system->count == 0U)
         return 0U;
 
+    //同会话优先按任务身份恢复选择，重连后从首项开始。
     selected = cursor->session == system->session ? cursor->index : 0U;
     if (selected >= system->count)
         selected = system->count - 1U;
@@ -231,6 +247,7 @@ uint8_t OledUi_SystemTaskSelect(const OledUiSystemStatus_t *system, OledUiTaskCu
                 selected = i;
                 break;
             }
+    //按旋钮方向移动一项，并保存下次刷新需要的任务身份。
     if (direction > 0 && selected + 1U < system->count)
         selected++;
     if (direction < 0 && selected != 0U)
@@ -241,8 +258,10 @@ uint8_t OledUi_SystemTaskSelect(const OledUiSystemStatus_t *system, OledUiTaskCu
     return cursor->index;
 }
 
+//显示系统指标的标签及可用值。
 static void OledUi_SystemValue(char *line, const char *label, bool valid, uint32_t value)
 {
+    //写入标签，按有效位显示数值或 N/A。
     OledUi_StatusAppend(line, label);
     if (valid)
         OledUi_StatusNumber(line, value);
@@ -250,12 +269,15 @@ static void OledUi_SystemValue(char *line, const char *label, bool valid, uint32
         OledUi_StatusAppend(line, "N/A");
 }
 
+//判断任务栈采样是否可用于显示。
 static bool OledUi_SystemStackValid(const OledUiTaskStatus_t *task)
 {
+    //栈字段已发布且剩余水位不超过总容量时才允许计算峰值。
     return (task->flags & OLED_UI_TASK_STACK) != 0U && task->stack_bytes != 0U &&
         task->hwm_bytes <= task->stack_bytes;
 }
 
+//绘制所选任务的身份、基本状态或栈详情。
 static void OledUi_SystemTask(const OledUiSystemStatus_t *system,
     const OledUiTaskCursor_t *cursor, OledUiStatus_t *status)
 {
@@ -265,11 +287,13 @@ static void OledUi_SystemTask(const OledUiSystemStatus_t *system,
     uint32_t i, shown = 0U;
     char name[17];
 
+    //先显示已登记或被截断的任务总数，空表不取条目。
     OledUi_SystemValue(status->lines[0],
         system->total > system->count ? "TRUNCATED " :
         ((system->flags & OLED_UI_SYSTEM_REGISTERED_ONLY) != 0U ? "REGISTERED " : "TASKS "), true, system->total);
     if (system->count == 0U)
         return;
+    //在快照中恢复任务选择，并过滤名称中的不可显示字符。
     if (cursor != NULL)
         current = *cursor;
     task = &system->tasks[OledUi_SystemTaskSelect(system, &current, 0)];
@@ -284,6 +308,7 @@ static void OledUi_SystemTask(const OledUiSystemStatus_t *system,
 
     if (current.stack_detail)
     {
+        //栈详情先校验容量和水位，剩余空间偏低时在数值前标记警告。
         bool valid = OledUi_SystemStackValid(task);
         if (valid && (task->hwm_bytes < 128U || task->hwm_bytes <= task->stack_bytes / 10U))
             OledUi_StatusAppend(status->lines[2], "! ");
@@ -294,6 +319,7 @@ static void OledUi_SystemTask(const OledUiSystemStatus_t *system,
     }
     else
     {
+        //普通视图按字段有效性显示任务状态、优先级和 CPU 占用。
         OledUi_StatusAppend(status->lines[2], task->state < sizeof(names) / sizeof(names[0]) ?
             names[task->state] : "STATE N/A");
         OledUi_SystemValue(status->lines[2], task->priority == OLED_UI_TASK_VALUE_UNKNOWN ? " P " : " P",
@@ -313,11 +339,13 @@ bool OledUi_SystemBuild(OledUiPageId_t page, const IpcApplicationView_t *ipc,
     bool valid, heap;
     const char *issue = NULL;
     uint32_t i, total = 0U, peak = 0U;
+    //确认调用方提供了可写页面，并且页面属于系统信息组。
     if (ipc == NULL || status == NULL || page < OLED_UI_PAGE_TASKS || page > OLED_UI_PAGE_RUNTIME)
         return false;
 
     memset(status, 0, sizeof(*status));
     status->first_row = 1U;
+    //先判断对端和读取状态，再检查快照结构及时效。
     if (ipc->peer_state != IPC_PEER_ONLINE)
         issue = OledUi_StatusPeer(ipc->peer_state);
     else if (ipc->read_result != SYS_OK && ipc->read_result != SYS_ERR_BUSY)
@@ -330,6 +358,7 @@ bool OledUi_SystemBuild(OledUiPageId_t page, const IpcApplicationView_t *ipc,
 
     if (page == OLED_UI_PAGE_RUNTIME)
     {
+        //本核运行时间直接来自本地时钟，对端时间只使用有效快照。
         OledUi_SystemValue(status->lines[0], "CM4 UP ", true, now / 1000U);
         OledUi_StatusAppend(status->lines[0], "s");
         OledUi_StatusAppend(status->lines[1], "CM7 ");
@@ -341,6 +370,7 @@ bool OledUi_SystemBuild(OledUiPageId_t page, const IpcApplicationView_t *ipc,
     }
     if (!valid)
     {
+        //快照不可用时显示具体原因，停止读取远端统计。
         OledUi_StatusAppend(status->lines[0], issue);
         OledUi_StatusAppend(status->lines[1], page == OLED_UI_PAGE_TASKS ? "TASKS N/A" :
             (page == OLED_UI_PAGE_CPU ? "CPU N/A" : "RTOS HEAP N/A"));
@@ -348,6 +378,7 @@ bool OledUi_SystemBuild(OledUiPageId_t page, const IpcApplicationView_t *ipc,
     }
     if (page == OLED_UI_PAGE_TASKS)
     {
+        //仅在快照声明任务列表有效时绘制所选任务。
         if ((system->flags & OLED_UI_SYSTEM_TASKS) != 0U)
             OledUi_SystemTask(system, cursor, status);
         else
@@ -355,6 +386,7 @@ bool OledUi_SystemBuild(OledUiPageId_t page, const IpcApplicationView_t *ipc,
     }
     else if (page == OLED_UI_PAGE_CPU)
     {
+        //CPU 样本按千分比校验范围，再转换为百分比。
         valid = (system->flags & OLED_UI_SYSTEM_CPU) != 0U && system->cpu_permille <= 1000U;
         OledUi_SystemValue(status->lines[0], "CPU ", valid, system->cpu_permille / 10U);
         if (valid)
@@ -363,6 +395,7 @@ bool OledUi_SystemBuild(OledUiPageId_t page, const IpcApplicationView_t *ipc,
     }
     else
     {
+        //堆容量必须满足最小剩余量不大于当前剩余量且不超过总量。
         heap = (system->flags & OLED_UI_SYSTEM_HEAP) != 0U && system->heap_min <= system->heap_free &&
             system->heap_free <= system->heap_total;
         OledUi_SystemValue(status->lines[0], "HEAP ", heap, system->heap_free);
@@ -370,6 +403,7 @@ bool OledUi_SystemBuild(OledUiPageId_t page, const IpcApplicationView_t *ipc,
         OledUi_SystemValue(status->lines[1], "MIN ", heap, system->heap_min);
         OledUi_SystemValue(status->lines[1], " FAIL ", (system->flags & OLED_UI_SYSTEM_ALLOC_FAILURES) != 0U,
             system->alloc_failures);
+        //逐任务累加有效栈峰值，累计值溢出时封顶。
         for (i = 0U; i < system->count; i++)
             if (OledUi_SystemStackValid(&system->tasks[i]))
             {

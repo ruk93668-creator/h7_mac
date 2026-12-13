@@ -58,8 +58,10 @@
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+//执行 CM4 合作式主循环的一轮工作。
 static void Main_Run(void)
 {
+    //先分发框架事件和定时器，再处理本核应用。
     Framework_Run();
 	App_Run();
 }
@@ -81,6 +83,7 @@ int main(void)
 
 /* USER CODE BEGIN Boot_Mode_Sequence_1 */
   /*HW semaphore Clock enable*/
+  //订阅硬件信号量通知，在 D2 停止模式等待 CM7 完成启动。
   __HAL_RCC_HSEM_CLK_ENABLE();
   /* Activate HSEM notification for Cortex-M4*/
   HAL_HSEM_ActivateNotification(__HAL_HSEM_SEMID_TO_MASK(HSEM_ID_0));
@@ -104,6 +107,7 @@ int main(void)
   /* USER CODE END Init */
 
   /* USER CODE BEGIN SysInit */
+  //按框架等级初始化本核模块，首个失败会阻止进入主循环。
   init_error = Framework_InitRuntime();
   if (init_error != SYS_OK)
   {
@@ -124,6 +128,7 @@ int main(void)
     /* USER CODE END WHILE */
 				
     /* USER CODE BEGIN 3 */
+    //每轮推进本核事件、定时器和应用回调。
     Main_Run();
   }
   /* USER CODE END 3 */
