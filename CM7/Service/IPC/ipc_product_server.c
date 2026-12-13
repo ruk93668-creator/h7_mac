@@ -37,6 +37,7 @@ SysResult_t IPC_ProductServer_EarlyInit(void)
 {
     SysResult_t result;
 
+    //冷启动只分配一次代次，重复初始化会使 CM4 已登记的会话失效。
     if (s_server.frame.generation != 0U)
         return SYS_ERR_ALREADY_EXISTS;
     result = IPC_ProductTransport_ColdStart(IPC_Platform_GetPort(), &s_server.frame.generation);
@@ -50,11 +51,13 @@ static void IpcProductServer_SetResult(bool pending, SysResult_t result)
 {
     IpcProductResponse_t *response = &s_server.frame.response;
 
+    //从实际受理的请求复制身份，使 CM4 能将响应与菜单操作对应。
     response->server_generation = s_server.current.server_generation;
     response->client_session = s_server.current.client_session;
     response->request_id = s_server.current.request_id;
     response->target = s_server.current.target;
     response->operation = s_server.current.operation;
+    //在途响应报告 BUSY，完成后才发布业务层给出的结果。
     response->phase = pending ? IPC_PRODUCT_RESPONSE_PENDING : IPC_PRODUCT_RESPONSE_COMPLETE;
     response->result = pending ? SYS_ERR_BUSY : result;
     s_server.pending = pending;
@@ -67,10 +70,12 @@ static void IpcProductServer_Receive(const IpcProductCommand_t *command)
     bool pending = false;
     SysResult_t result;
 
+    //拒绝上次启动的命令和缺少会话身份的帧。
     if (command->server_generation != s_server.frame.generation || command->client_session == 0U)
         return;
     if (command->request_id == 0U)
     {
+        //零请求号是登记帧，须等旧事务收尾后才能承认新的会话。
         if (!s_server.pending && command->client_session > s_server.frame.client_session)
         {
             s_server.frame.client_session = command->client_session;
@@ -86,6 +91,7 @@ static void IpcProductServer_Receive(const IpcProductCommand_t *command)
         s_server.current.request_id == UINT32_MAX || command->request_id != s_server.current.request_id + 1U)
         return;
 
+    //先记录请求身份；协议校验或业务受理失败时也能返回匹配的终态。
     s_server.current = *command;
     result = IPC_Product_ValidateCommand(command);
     if (result == SYS_OK)
@@ -99,6 +105,7 @@ static uint32_t IpcProductServer_ChangedTargets(const IpcProductSnapshot_t *curr
 {
     uint32_t changed = 0U;
 
+    //逐个比较业务目标，将变化映射到该目标对应的通知位。
     if (memcmp(&current->camera, &previous->camera, sizeof(current->camera)) != 0)
         changed |= 1UL << (IPC_PRODUCT_CAMERA - 1U);
     if (memcmp(&current->usb, &previous->usb, sizeof(current->usb)) != 0)
@@ -121,15 +128,19 @@ static SysResult_t IpcProductServer_Publish(const IpcCorePort_t *port, uint32_t 
     uint32_t revision = s_server.observed.revision;
     SysResult_t result;
 
+    //修订号必须单调递增，耗尽时保留上一份已发布状态。
     if (revision == UINT32_MAX)
         return SYS_ERR_NO_RESOURCE;
+    //重新采样业务状态，以最近一次成功发布的快照为基准计算变化。
     memset(snapshot, 0, sizeof(*snapshot));
     s_server.business->snapshot(snapshot);
     snapshot->revision = revision + 1U;
     snapshot->changed_targets = IpcProductServer_ChangedTargets(snapshot, &s_server.observed);
+    //让响应指向同一帧中的状态修订，客户端可同时核对结果和状态。
     if (s_server.dirty && s_server.frame.response.request_id != 0U)
         s_server.frame.response.status_revision = snapshot->revision;
 
+    //只有共享帧提交成功后才更新比较基准和发布时间。
     result = IPC_ProductTransport_WriteServer(port, &s_server.frame);
     if (result == SYS_OK)
     {
@@ -148,6 +159,7 @@ SysResult_t IPC_ProductServer_Poll(const IpcProductServerPort_t *business, uint3
     SysResult_t result;
     bool pending = true;
 
+    //检查 Control 端口的必需回调，运行期间只接受同一个所有者端口。
     if (business == NULL || business->is_owner == NULL || business->begin == NULL ||
         business->poll == NULL || business->snapshot == NULL)
         return SYS_ERR_INVALID_ARG;
@@ -156,15 +168,18 @@ SysResult_t IPC_ProductServer_Poll(const IpcProductServerPort_t *business, uint3
         return SYS_ERR_INVALID_STATE;
     s_server.business = business;
 
+    //即使对端掉线也推进已受理事务，直到业务层报告操作结束。
     if (s_server.pending)
     {
         result = business->poll(&pending);
         if (!pending)
             IpcProductServer_SetResult(false, result);
     }
+    //仅在线时读取 CM4 新命令，重复帧由会话号和请求号过滤。
     if (peer_online && IPC_ProductTransport_ReadClient(port, &incoming) == SYS_OK)
         IpcProductServer_Receive(&incoming.command);
 
+    //会话或响应有变化时立即发布；其余时间按固定周期刷新快照。
     if (s_server.dirty || now_ms - s_server.last_publish_ms >= PRODUCT_STATUS_PERIOD_MS)
         return IpcProductServer_Publish(port, now_ms);
     return SYS_OK;

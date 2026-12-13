@@ -26,12 +26,15 @@ static SysResult_t IpcProduct_CheckPort(const IpcCorePort_t *port, const void *d
     uintptr_t address = (uintptr_t)data;
     uintptr_t shared = (uintptr_t)&g_ipc_product;
 
+    //访问共享信箱前，检查端口回调、调用者缓冲区的字对齐和地址上界。
     if (port == NULL || port->barrier == NULL || port->is_thread == NULL || data == NULL ||
         (address & 3U) != 0U || address > UINTPTR_MAX - length)
         return SYS_ERR_INVALID_ARG;
+    //同时排除物理共享窗口和产品槽本身，避免拷贝的源与目标重叠。
     if ((address < IPC_SHARED_BASE + IPC_SHARED_WINDOW_BYTES && address + length > IPC_SHARED_BASE) ||
         (address < shared + sizeof(g_ipc_product) && address + length > shared))
         return SYS_ERR_INVALID_ARG;
+    //双核协议依赖各自的线程串行读写，中断上下文不得访问该端口。
     return port->is_thread() ? SYS_OK : SYS_ERR_INVALID_STATE;
 }
 
@@ -41,9 +44,11 @@ static SysResult_t IpcProduct_BeginWrite(volatile uint32_t *sequence, const IpcC
 {
     uint32_t previous = *sequence;
 
+    //保留零作为未发布标记，拒绝不能安全递增的序号。
     if (previous >= UINT32_MAX - 2U)
         return SYS_ERR_NO_RESOURCE;
     *committed = (previous & ~1UL) + 2U;
+    //先发布奇数，再写帧；屏障保证读端可以识别正在进行的更新。
     *sequence = *committed - 1U;
     port->barrier();
     return SYS_OK;
@@ -60,6 +65,7 @@ SysResult_t IPC_ProductTransport_ColdStart(const IpcCorePort_t *port, uint32_t *
     if (result != SYS_OK)
         return result;
 
+    //共享区格式仍可识别时沿用并递增上次代次，使旧请求失效。
     initial.generation = 1U;
     if (g_ipc_product.server.frame.magic == IPC_PRODUCT_MAGIC &&
         g_ipc_product.server.frame.version == IPC_PRODUCT_VERSION)
@@ -83,7 +89,7 @@ SysResult_t IPC_ProductTransport_ColdStart(const IpcCorePort_t *port, uint32_t *
     return SYS_OK;
 }
 
-//跨核读取采用提交前后序号双检，拒绝撕裂副本和保留命令。
+//读取 CM4 已提交的请求帧，业务命令的合法性由服务端校验。
 SysResult_t IPC_ProductTransport_ReadClient(const IpcCorePort_t *port, IpcProductClientFrame_t *frame)
 {
     IpcProductClientFrame_t copy;
@@ -92,12 +98,14 @@ SysResult_t IPC_ProductTransport_ReadClient(const IpcCorePort_t *port, IpcProduc
 
     if (result != SYS_OK)
         return result;
+    //零表示尚无请求，奇数表示对端正在写入。
     sequence = g_ipc_product.client.sequence;
     if (sequence == 0U)
         return SYS_ERR_NOT_FOUND;
     if ((sequence & 1U) != 0U)
         return SYS_ERR_BUSY;
 
+    //在两道屏障之间读取整帧，前后序号一致才可交给本核调用者。
     port->barrier();
     copy = g_ipc_product.client.frame;
     port->barrier();
@@ -116,12 +124,14 @@ SysResult_t IPC_ProductTransport_WriteServer(const IpcCorePort_t *port, const Ip
 
     if (result != SYS_OK)
         return result;
+    //只允许当前启动代次的状态覆盖服务槽，并由传输层填写协议标识。
     if (frame->generation == 0U || frame->generation != g_ipc_product.server.frame.generation)
         return SYS_ERR_INVALID_STATE;
     copy = *frame;
     copy.magic = IPC_PRODUCT_MAGIC;
     copy.version = IPC_PRODUCT_VERSION;
 
+    //先标记写入中，整帧可见后再以偶数序号提交。
     result = IpcProduct_BeginWrite(&g_ipc_product.server.sequence, port, &sequence);
     if (result != SYS_OK)
         return result;
@@ -140,17 +150,20 @@ SysResult_t IPC_ProductTransport_ReadServer(const IpcCorePort_t *port, IpcProduc
 
     if (result != SYS_OK)
         return result;
+    //零表示尚无状态，奇数表示对端正在写入。
     sequence = g_ipc_product.server.sequence;
     if (sequence == 0U)
         return SYS_ERR_NOT_FOUND;
     if ((sequence & 1U) != 0U)
         return SYS_ERR_BUSY;
 
+    //在两道屏障之间读取整帧，前后序号一致才可交给本核调用者。
     port->barrier();
     copy = g_ipc_product.server.frame;
     port->barrier();
     if (g_ipc_product.server.sequence != sequence)
         return SYS_ERR_BUSY;
+    //取得一致副本后再校验协议格式与代次，失败时保留调用者原有状态。
     if (copy.magic != IPC_PRODUCT_MAGIC || copy.version != IPC_PRODUCT_VERSION || copy.generation == 0U)
         return SYS_ERR_PROTOCOL;
     *frame = copy;
@@ -165,6 +178,7 @@ SysResult_t IPC_ProductTransport_NextSession(const IpcCorePort_t *port, uint32_t
 
     if (result != SYS_OK)
         return result;
+    //从 CM4 的保留槽续编会话号，避免重启后误认上一会话的响应。
     previous = g_ipc_product.client.frame.command.client_session;
     if (previous == UINT32_MAX)
         return SYS_ERR_NO_RESOURCE;
@@ -181,10 +195,12 @@ SysResult_t IPC_ProductTransport_WriteClient(const IpcCorePort_t *port, const Ip
 
     if (result != SYS_OK)
         return result;
+    //登记帧和业务帧都必须携带本次启动的代次与客户端会话号。
     if (frame->command.server_generation == 0U || frame->command.client_session == 0U)
         return SYS_ERR_INVALID_ARG;
     if (frame->command.request_id != 0U)
     {
+        //非零请求号表示业务命令，在写共享区之前校验操作与参数。
         result = IPC_Product_ValidateCommand(&frame->command);
         if (result != SYS_OK)
             return result;
@@ -201,6 +217,7 @@ SysResult_t IPC_ProductTransport_WriteClient(const IpcCorePort_t *port, const Ip
         }
     }
 
+    //所有校验通过后才占用写槽，最后发布偶数序号通知 CM7 可以读取。
     result = IpcProduct_BeginWrite(&g_ipc_product.client.sequence, port, &sequence);
     if (result != SYS_OK)
         return result;

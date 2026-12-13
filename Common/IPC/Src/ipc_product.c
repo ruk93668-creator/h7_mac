@@ -10,17 +10,20 @@ static SysResult_t IpcProduct_ValidateArguments(const IpcProductCommand_t *comma
 //先拒绝无效身份和协议动作，禁止异常请求进入业务队列。
 SysResult_t IPC_Product_ValidateCommand(const IpcProductCommand_t *command)
 {
+    //先校验请求身份、目标范围和参数区长度，后续才能按操作解释参数。
     if (command == NULL || command->server_generation == 0U || command->client_session == 0U ||
         command->request_id == 0U || command->target < IPC_PRODUCT_CAMERA ||
         command->target > IPC_PRODUCT_CONFIG || command->argument_words > IPC_PRODUCT_ARGUMENT_WORDS)
         return SYS_ERR_INVALID_ARG;
 
+    //相同目标可以接受多种操作，具体参数个数由该操作决定。
     return IpcProduct_ValidateArguments(command);
 }
 
 //配置动作按产品能力分组，参数均按值传递。
 static uint32_t IpcProduct_ProfileWords(uint32_t target)
 {
+    //Camera 和 Storage 的配置各占四个字，Network 使用整个参数区。
     if (target == IPC_PRODUCT_CAMERA || target == IPC_PRODUCT_STORAGE)
         return 4U;
     if (target == IPC_PRODUCT_NETWORK)
@@ -34,6 +37,7 @@ static SysResult_t IpcProduct_ValidateArguments(const IpcProductCommand_t *comma
     uint32_t expected = 0U;
     uint32_t index;
 
+    //按操作确定哪些目标可以执行、需要几个参数，以及哪些标量有取值限制。
     switch (command->operation)
     {
     case IPC_PRODUCT_QUERY:
@@ -90,6 +94,7 @@ static SysResult_t IpcProduct_ValidateArguments(const IpcProductCommand_t *comma
         return SYS_ERR_PROTOCOL;
     }
 
+    //声明长度必须与操作一致，剩余字必须为零，防止旧请求的参数混入本次命令。
     if (command->argument_words != expected)
         return SYS_ERR_INVALID_ARG;
     for (index = expected; index < IPC_PRODUCT_ARGUMENT_WORDS; ++index)
