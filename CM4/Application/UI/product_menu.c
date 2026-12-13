@@ -102,6 +102,17 @@ static void ProductMenu_Result(OledUiPopup_t *popup, SysResult_t result, uint32_
     OledUi_PopupOpen(popup, "REQUEST ERROR", message, false, now, PRODUCT_MENU_MESSAGE_MS);
 }
 
+//打开产品确认弹窗，将确认权限绑定到发起页和本次弹窗。
+static void ProductMenu_OpenConfirmation(OledUiPageId_t page, OledUiPopup_t *popup,
+    const char *title, const char *prompt, uint32_t now)
+{
+    //记住发起页，再记录弹窗实际打开时间，供后续按键复核。
+    s_menu.page = page;
+    s_menu.confirming = true;
+    OledUi_PopupOpen(popup, title, prompt, true, now, PRODUCT_MENU_CONFIRM_MS);
+    s_menu.confirmation_opened = popup->opened;
+}
+
 //复核当前页面的操作意图，处理确认或取消。
 static bool ProductMenu_Confirm(OledUiPageId_t page, uint32_t event, uint32_t now, OledUiPopup_t *popup)
 {
@@ -276,10 +287,7 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
     else
     {
         //其余操作先保留意图，由本次弹窗接收确认。
-        s_menu.page = page;
-        s_menu.confirming = true;
-        OledUi_PopupOpen(popup, "CONFIRM", prompt, true, now, PRODUCT_MENU_CONFIRM_MS);
-        s_menu.confirmation_opened = popup->opened;
+        ProductMenu_OpenConfirmation(page, popup, "CONFIRM", prompt, now);
     }
     return true;
 }
@@ -351,10 +359,7 @@ void ProductMenu_ConfirmSave(const int32_t *values, uint32_t now, OledUiPopup_t 
         return;
     }
     s_menu.intent = command;
-    s_menu.page = OLED_UI_PAGE_TOOLS;
-    s_menu.confirming = true;
-    OledUi_PopupOpen(popup, "QFLASH", "SAVE CONFIG?", true, now, PRODUCT_MENU_CONFIRM_MS);
-    s_menu.confirmation_opened = popup->opened;
+    ProductMenu_OpenConfirmation(OLED_UI_PAGE_TOOLS, popup, "QFLASH", "SAVE CONFIG?", now);
 }
 
 //启动快照只应用一次；后续状态发布不会覆盖旋钮修改。

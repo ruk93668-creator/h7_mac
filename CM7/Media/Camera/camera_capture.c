@@ -550,6 +550,33 @@ SysResult_t CameraCapture_StartStream(void)
     return SYS_OK;
 }
 
+//处理连续 JPEG 的 FIFO，并检查解析前后到达的硬件错误
+static void CameraCapture_ProcessJpegStream(void)
+{
+    BspDcmiEvents_t events = {0};
+    SysResult_t result = SYS_OK;
+
+    //硬件错误优先，地址替换失败的完成块不能发布
+    if (BSP_DCMI_TakeEvents(&events) &&
+        ((events.flags & BSP_DCMI_EVENT_ERROR) != 0U || events.result != SYS_OK))
+        result = events.result != SYS_OK ? events.result : SYS_ERR_IO;
+    if (result == SYS_OK)
+        result = CameraMjpegFifo_Process();
+
+    //解析期间也可能发生IRQ错误，交付前再次确认
+    if (BSP_DCMI_TakeEvents(&events) &&
+        ((events.flags & BSP_DCMI_EVENT_ERROR) != 0U || events.result != SYS_OK))
+        result = events.result != SYS_OK ? events.result : SYS_ERR_IO;
+
+    //保留硬件或解析错误，停止采集并让已有租约继续走原归还路径
+    if (result != SYS_OK)
+    {
+        s_capture.last_result = result;
+        s_capture.state = CAMERA_CAPTURE_ERROR;
+        (void)CameraCapture_Stop();
+    }
+}
+
 //处理采集事件、超时和错误恢复
 void CameraCapture_Process(void)
 {
@@ -575,27 +602,7 @@ void CameraCapture_Process(void)
         if (s_capture.mode == CAMERA_CAPTURE_MODE_SNAPSHOT)
             CameraCapture_ProcessJpeg();
         else
-        {
-            SysResult_t result = SYS_OK;
-
-            //硬件错误优先，地址替换失败的完成块不能发布
-            if (BSP_DCMI_TakeEvents(&events) &&
-                ((events.flags & BSP_DCMI_EVENT_ERROR) != 0U || events.result != SYS_OK))
-                result = events.result != SYS_OK ? events.result : SYS_ERR_IO;
-            if (result == SYS_OK)
-                result = CameraMjpegFifo_Process();
-
-            //解析期间也可能发生IRQ错误，交付前再次确认
-            if (BSP_DCMI_TakeEvents(&events) &&
-                ((events.flags & BSP_DCMI_EVENT_ERROR) != 0U || events.result != SYS_OK))
-                result = events.result != SYS_OK ? events.result : SYS_ERR_IO;
-            if (result != SYS_OK)
-            {
-                s_capture.last_result = result;
-                s_capture.state = CAMERA_CAPTURE_ERROR;
-                (void)CameraCapture_Stop();
-            }
-        }
+            CameraCapture_ProcessJpegStream();
         return;
     }
 
