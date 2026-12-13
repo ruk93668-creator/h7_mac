@@ -13,6 +13,9 @@
 //Network包含DHCP及服务就绪等待，完整执行时限更长。
 #define PRODUCT_NETWORK_DEADLINE_MS 165000U
 
+//配置保存包含整池校验，在 CM7 的 60 秒事务预算外为 IPC 调度留出余量。
+#define PRODUCT_SAVE_CONFIG_DEADLINE_MS 65000U
+
 //主循环和同一主循环内的IPC Timer访问本地对象，ISR不可进入。
 static struct
 {
@@ -44,6 +47,7 @@ static void IpcProductClient_Disconnect(SysResult_t result)
 {
     const IpcProductCommand_t *command = &s_client.request.command;
 
+    //断线时保留在途命令的身份与失败原因，菜单仍可读到本次操作的结论。
     if (s_client.pending)
     {
         s_client.response.server_generation = command->server_generation;
@@ -56,6 +60,7 @@ static void IpcProductClient_Disconnect(SysResult_t result)
         s_client.response.status_revision = 0U;
     }
 
+    //撤销旧会话及重发标记，下次通信从会话登记开始。
     s_client.ready = false;
     s_client.pending = false;
     s_client.publish = false;
@@ -68,6 +73,7 @@ static void IpcProductClient_AcceptResponse(const IpcProductResponse_t *response
 {
     const IpcProductCommand_t *command = &s_client.request.command;
 
+    //只接受对应请求的终态，且本核已取得该响应引用的状态修订。
     if (!s_client.pending || response->phase != IPC_PRODUCT_RESPONSE_COMPLETE ||
         response->server_generation != command->server_generation || response->client_session != command->client_session ||
         response->request_id != command->request_id || response->target != command->target ||
@@ -75,6 +81,7 @@ static void IpcProductClient_AcceptResponse(const IpcProductResponse_t *response
         response->status_revision > s_client.snapshot.revision)
         return;
 
+    //先留存完整响应，再释放唯一的待处理命令位置。
     s_client.response = *response;
     s_client.pending = false;
 }
@@ -84,9 +91,18 @@ static const IpcCorePort_t *IpcProductClient_Port(void)
 {
     const IpcCorePort_t *port = IPC_Platform_GetPort();
 
+    //本地会话由主循环串行维护，中断不得读写这份状态。
     if (port == NULL || !port->is_thread())
         return NULL;
     return port;
+}
+
+//菜单绑定、提交和读取均以本核最近接收完整快照的时刻判断有效期。
+static bool IpcProductClient_HasFreshSnapshot(uint32_t now_ms)
+{
+    //先确认在主循环并已完成会话登记，再用本地 Tick 差值判断快照是否过期。
+    return IpcProductClient_Port() != NULL && s_client.ready &&
+        now_ms - s_client.received_ms < PRODUCT_SNAPSHOT_MAX_AGE_MS;
 }
 
 //以原IPC节拍接收完整状态、推进会话登记并发送单一待处理请求。
@@ -99,22 +115,26 @@ void IPC_ProductClient_Poll(uint32_t now_ms, bool peer_online)
 
     if (port == NULL)
         return;
+    //对端掉线时终结本地等待，保留失败原因供菜单读取。
     if (!peer_online)
     {
         IpcProductClient_Disconnect(SYS_ERR_IO);
         return;
     }
 
+    //网络就绪和配置保存耗时更长，按在途操作选择等待上限。
     deadline = s_client.request.command.target == IPC_PRODUCT_NETWORK ?
         PRODUCT_NETWORK_DEADLINE_MS : PRODUCT_COMMAND_DEADLINE_MS;
     if (s_client.request.command.operation == IPC_PRODUCT_SAVE_CONFIG)
-        deadline = 65000U; //配置包含整池校验，覆盖CM7的60秒事务预算。
+        deadline = PRODUCT_SAVE_CONFIG_DEADLINE_MS;
     if (s_client.pending && now_ms - s_client.started_ms >= deadline)
         IpcProductClient_Disconnect(SYS_ERR_TIMEOUT);
+    //配置保存期间允许快照暂停刷新，命令本身仍受上面的超时约束。
     if (s_client.ready && !(s_client.pending && s_client.request.command.operation == IPC_PRODUCT_SAVE_CONFIG) &&
         now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
         IpcProductClient_Disconnect(SYS_ERR_TIMEOUT);
 
+    //读到完整的服务帧后核对代次；CM7 重启会使旧会话立即失效。
     result = IPC_ProductTransport_ReadServer(port, incoming);
     if (result != SYS_OK)
         return;
@@ -137,15 +157,18 @@ void IPC_ProductClient_Poll(uint32_t now_ms, bool peer_online)
     }
     else if (incoming->client_session == s_client.session && incoming->snapshot.revision != 0U)
     {
+        //同一修订反复出现时保留旧接收时间，避免把陈旧快照续期。
         if (!s_client.ready || incoming->snapshot.revision > s_client.snapshot.revision)
         {
             s_client.snapshot = incoming->snapshot;
             s_client.received_ms = now_ms;
             s_client.ready = true;
         }
+        //先更新快照，再判断本条响应引用的修订是否已在本核可见。
         IpcProductClient_AcceptResponse(&incoming->response);
     }
 
+    //统一在 IPC 节拍发布登记或请求；写入失败则结束会话，避免重复执行业务。
     if (s_client.publish)
     {
         result = IPC_ProductTransport_WriteClient(port, &s_client.request);
@@ -161,9 +184,9 @@ SysResult_t IPC_ProductClient_BindIntent(IpcProductCommand_t *intent, uint32_t n
 {
     if (intent == NULL)
         return SYS_ERR_INVALID_ARG;
-    if (IpcProductClient_Port() == NULL || !s_client.ready ||
-        now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
+    if (!IpcProductClient_HasFreshSnapshot(now_ms))
         return SYS_ERR_INVALID_STATE;
+    //将菜单操作绑定到当前会话，请求号留到真正提交时分配。
     intent->server_generation = s_client.generation;
     intent->client_session = s_client.session;
     intent->request_id = 0U;
@@ -178,12 +201,13 @@ SysResult_t IPC_ProductClient_Request(const IpcProductCommand_t *intent, uint32_
 
     if (intent == NULL)
         return SYS_ERR_INVALID_ARG;
-    if (IpcProductClient_Port() == NULL || !s_client.ready ||
-        now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
+    if (!IpcProductClient_HasFreshSnapshot(now_ms))
         return SYS_ERR_INVALID_STATE;
+    //已绑定的意图必须仍属于同一会话，避免重启后误执行旧菜单动作。
     if ((intent->server_generation != 0U || intent->client_session != 0U) &&
         (intent->server_generation != s_client.generation || intent->client_session != s_client.session))
         return SYS_ERR_INVALID_STATE;
+    //单槽只容纳一个待发布或待完成的请求，请求号耗尽时结束本会话。
     if (s_client.pending || s_client.publish)
         return SYS_ERR_BUSY;
     if (s_client.request_id == UINT32_MAX)
@@ -192,6 +216,7 @@ SysResult_t IPC_ProductClient_Request(const IpcProductCommand_t *intent, uint32_
         return SYS_ERR_NO_RESOURCE;
     }
 
+    //在本地副本上补全身份并校验；非法请求不消耗请求号。
     command = *intent;
     command.server_generation = s_client.generation;
     command.client_session = s_client.session;
@@ -200,6 +225,7 @@ SysResult_t IPC_ProductClient_Request(const IpcProductCommand_t *intent, uint32_
     if (result != SYS_OK)
         return result;
 
+    //记录受理时间并交给下一次 IPC 节拍发送，此时服务端尚未执行。
     s_client.request_id = command.request_id;
     s_client.request.command = command;
     s_client.started_ms = now_ms;
@@ -213,9 +239,9 @@ SysResult_t IPC_ProductClient_Read(IpcProductSnapshot_t *snapshot, uint32_t now_
 {
     if (snapshot == NULL)
         return SYS_ERR_INVALID_ARG;
-    if (IpcProductClient_Port() == NULL || !s_client.ready ||
-        now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
+    if (!IpcProductClient_HasFreshSnapshot(now_ms))
         return SYS_ERR_INVALID_STATE;
+    //仅交付当前会话仍有效的状态副本。
     *snapshot = s_client.snapshot;
     return SYS_OK;
 }
@@ -225,9 +251,9 @@ SysResult_t IPC_ProductClient_ReadStamp(uint32_t *generation, uint32_t *received
 {
     if (generation == NULL || received_ms == NULL)
         return SYS_ERR_INVALID_ARG;
-    if (IpcProductClient_Port() == NULL || !s_client.ready ||
-        now_ms - s_client.received_ms >= PRODUCT_SNAPSHOT_MAX_AGE_MS)
+    if (!IpcProductClient_HasFreshSnapshot(now_ms))
         return SYS_ERR_INVALID_STATE;
+    //返回原始接收时间，调用方可据此判断自己保存的观测是否过期。
     *generation = s_client.generation;
     *received_ms = s_client.received_ms;
     return SYS_OK;
@@ -241,6 +267,7 @@ SysResult_t IPC_ProductClient_ReadResponse(IpcProductResponse_t *response, bool 
     if (IpcProductClient_Port() == NULL)
         return SYS_ERR_INVALID_STATE;
 
+    //即使尚无终结记录，也先告诉菜单是否还有请求在途。
     *pending = s_client.pending;
     if (s_client.response.request_id == 0U)
         return SYS_ERR_NOT_FOUND;
