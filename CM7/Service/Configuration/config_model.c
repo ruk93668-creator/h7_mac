@@ -114,11 +114,13 @@ static uint32_t Config_GetWord(const ConfigValues_t *values, uint32_t index)
 //按固定字段表装配本地值，不向业务暴露Flash指针。
 static void Config_SetWord(ConfigValues_t *values, uint32_t index, uint32_t value)
 {
+    //存储格式的起始字按原索引写入 OLED 选项。
     if (index < CONFIG_OLED_OPTIONS)
     {
         values->oled[index] = value;
         return;
     }
+    //其余字按持久化协议的固定位置映射到命名字段，未知索引保持原值。
     switch (index)
     {
         case 9U:
@@ -127,6 +129,7 @@ static void Config_SetWord(ConfigValues_t *values, uint32_t index, uint32_t valu
         case 10U:
             values->last_page = value;
             break;
+        //相机字段顺次保存启用、尺寸、格式和帧率。
         case 11U:
             values->camera_enabled = value;
             break;
@@ -145,6 +148,7 @@ static void Config_SetWord(ConfigValues_t *values, uint32_t index, uint32_t valu
         case 16U:
             values->usb_enabled = value;
             break;
+        //存储字段描述启用、分区及录像分段策略。
         case 17U:
             values->storage_enabled = value;
             break;
@@ -160,6 +164,7 @@ static void Config_SetWord(ConfigValues_t *values, uint32_t index, uint32_t valu
         case 21U:
             values->segment_ms = value;
             break;
+        //网络字段覆盖启用、地址模式、对端和服务配置。
         case 22U:
             values->network_enabled = value;
             break;
@@ -227,6 +232,7 @@ SysResult_t Config_ModelValidate(const ConfigValues_t *values)
 
     if (values == NULL)
         return SYS_ERR_INVALID_ARG;
+    //检查 OLED 每项的范围及选项步长，并核对页面编号和模型版本。
     for (i = 0U; i < CONFIG_OLED_OPTIONS; ++i)
         if (values->oled[i] > s_oled_limits[i])
             return SYS_ERR_INVALID_ARG;
@@ -236,6 +242,7 @@ SysResult_t Config_ModelValidate(const ConfigValues_t *values)
     if (values->camera_enabled > 1U || values->usb_enabled > 1U ||
         values->storage_enabled > 1U || values->network_enabled > 1U)
         return SYS_ERR_INVALID_ARG;
+    //尺寸、格式和帧率必须成组匹配某一已支持的相机模式。
     jpeg = values->camera_width == 320U && values->camera_height == 240U &&
         values->camera_format == 3U && values->camera_fps == 25U;
     raw = values->camera_width == 160U && values->camera_height == 120U &&
@@ -245,6 +252,7 @@ SysResult_t Config_ModelValidate(const ConfigValues_t *values)
     if (values->storage_partition > 4U || values->record_fps == 0U || values->record_fps > 25U ||
         values->segment_bytes < 1024UL * 1024UL || values->segment_bytes > 256UL * 1024UL * 1024UL)
         return SYS_ERR_INVALID_ARG;
+    //按录像帧率限制单段最长时间，避免超过每段可记录的帧数。
     maximum_ms = 65535U * (1000U / values->record_fps);
     if (maximum_ms > 86400000U)
         maximum_ms = 86400000U;
@@ -252,6 +260,7 @@ SysResult_t Config_ModelValidate(const ConfigValues_t *values)
         return SYS_ERR_INVALID_ARG;
     if (values->address_mode > 1U || (values->network_mode != 1U && values->network_mode != 2U))
         return SYS_ERR_INVALID_ARG;
+    //不使用对端的网络模式要求三个对端字段清零，其他模式继续检查目标地址。
     if (values->network_mode == 1U)
         return values->peer_ipv4 == 0U && values->peer_port == 0U && values->network_profile == 0U ?
             SYS_OK : SYS_ERR_INVALID_ARG;
@@ -259,6 +268,7 @@ SysResult_t Config_ModelValidate(const ConfigValues_t *values)
     if (first_octet == 0U || first_octet == 127U || first_octet >= 224U ||
         values->peer_port == 0U || values->peer_port > 65535U || values->network_profile != 1U)
         return SYS_ERR_INVALID_ARG;
+    //静态地址模式还要求对端在本网段，并排除本机、网络和广播地址。
     if (values->address_mode == 0U &&
         ((values->peer_ipv4 & CONFIG_STATIC_MASK) != (CONFIG_STATIC_IPV4 & CONFIG_STATIC_MASK) ||
          values->peer_ipv4 == CONFIG_STATIC_IPV4 || (values->peer_ipv4 & 0xFFU) == 0U ||

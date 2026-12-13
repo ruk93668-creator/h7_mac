@@ -615,6 +615,7 @@ static SysResult_t Supervisor_Set(uint32_t components, uint32_t file_number)
     uint32_t index, supported = 0U, desired = Supervisor_Expand(components);
     SysResult_t result;
 
+    //只有 Control 任务能更改目标集合；先排除未登记组件及挂载与录像的冲突请求。
     if (!App_MessagesIsOwner(RUNTIME_TARGET_CONTROL))
         return SYS_ERR_INVALID_STATE;
     for (index = 0U; index < SUPERVISOR_SERVICES; ++index)
@@ -626,6 +627,7 @@ static SysResult_t Supervisor_Set(uint32_t components, uint32_t file_number)
         return SYS_ERR_BUSY;
     if ((components & APP_V3_PIPE_NETWORK) != 0U)
     {
+        //启动网络前校验期望配置，运行中不能直接替换当前实例的参数。
         if (!network->desired_valid)
             return SYS_ERR_INVALID_STATE;
         result = Supervisor_NetworkConfigValid(&network->desired_config);
@@ -635,6 +637,7 @@ static SysResult_t Supervisor_Set(uint32_t components, uint32_t file_number)
             sizeof(network->desired_config)) != 0)
             return SYS_ERR_INVALID_STATE;
     }
+    //依赖状态不明时拒绝规划；仅允许已有的网络只读查询与此次请求并存。
     if ((desired & s_supervisor.status.uncertain) != 0U)
         return SYS_ERR_INVALID_STATE;
     if (s_supervisor.pending != NULL &&
@@ -647,6 +650,7 @@ static SysResult_t Supervisor_Set(uint32_t components, uint32_t file_number)
     if (result != SYS_OK)
         return result;
 
+    //分别保存用户请求与展开依赖后的目标，后续轮询据此安排启停。
     s_supervisor.requested = components;
     s_supervisor.desired = desired;
     s_supervisor.file_number = file_number;
@@ -654,6 +658,7 @@ static SysResult_t Supervisor_Set(uint32_t components, uint32_t file_number)
     if (!network->desired_running)
     {
         s_supervisor.network_restart = false;
+        //即使网络状态未确认，只要可能仍有实例就进入停止流程。
         if (network->instance_owned || (s_supervisor.status.uncertain & APP_V3_PIPE_NETWORK) != 0U)
         {
             network->requested_operation = NETWORK_SERVICE_STOP;
@@ -668,6 +673,7 @@ static SysResult_t Supervisor_Set(uint32_t components, uint32_t file_number)
         network->result = SYS_ERR_BUSY;
         s_supervisor.network_stop_requested = false;
     }
+    //仅在所有状态都已确认时清除首错，再交给轮询推进本次计划。
     if (s_supervisor.status.uncertain == 0U)
         s_supervisor.status.first_fault = SYS_OK;
     s_supervisor.status.timed_out = false;

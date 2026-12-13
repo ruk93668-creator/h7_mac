@@ -156,6 +156,7 @@ static SysResult_t StorageService_Observe(bool query_capacity)
     bool present;
     SysResult_t result = BSP_SDMMC_ReadDetect(&detect, &present);
 
+    //先记录卡检测结果。只有 FatFs 持有块设备时，才进一步读取块状态。
     StorageService_SaveDetect(result, result == SYS_OK && present);
     if (result != SYS_OK)
         return result;
@@ -166,6 +167,7 @@ static SysResult_t StorageService_Observe(bool query_capacity)
         return s_storage.hardware.state == APP_V3_HW_ACTIVE ? SYS_ERR_INVALID_STATE : SYS_OK;
     }
 
+    //记录状态是否可用，分别报告 I/O 繁忙、无卡或设备故障。
     s_storage.hardware.flags |= STORAGE_HW_FATFS_OWNER;
     result = SD_Block_GetStatus(&block);
     s_product_block_valid = result == SYS_OK;
@@ -182,10 +184,12 @@ static SysResult_t StorageService_Observe(bool query_capacity)
     if (query_capacity)
     {
         uint64_t total_bytes, free_bytes;
+        //仅在请求容量时访问文件系统，成功前先撤销旧容量的有效标志。
         result = StorageFS_GetSpace(&total_bytes, &free_bytes);
         s_product_capacity_valid = false;
         if (result != SYS_OK)
             return result;
+        //检查扇区数是否可表示，再分别按扇区和 KiB 发布容量与采样时间。
         if (total_bytes / 512U > UINT32_MAX || free_bytes / 512U > UINT32_MAX)
             return SYS_ERR_NO_RESOURCE;
         s_storage.hardware.primary = (uint32_t)(total_bytes / 512U);
@@ -402,9 +406,11 @@ static void StorageRecord_Send(uint32_t now)
     AppMessage_t message = {.source = RUNTIME_TARGET_STORAGE, .command_id = s_record.frame_request};
     StorageFrameState_t next;
 
+    //根据当前帧租约状态选择本轮唯一要发送的消息。
     switch (s_record.frame_state)
     {
         case STORAGE_FRAME_IDLE:
+            //仅在允许接收新帧且到达采样间隔时发起新请求，编号耗尽即记录故障。
             if (!s_record.admission || now - s_record.sample_at < 1000U / s_storage.config->record_fps)
                 return;
             if (s_record.frame_request == UINT32_MAX)
@@ -416,6 +422,7 @@ static void StorageRecord_Send(uint32_t now)
             ++message.command_id;
             next = STORAGE_FRAME_WAIT_OFFER;
             break;
+        //取消、归还和确认都沿用原命令身份，接收方可关联到同一次传输。
         case STORAGE_FRAME_CANCEL:
             message.type = APP_MESSAGE_FRAME_CANCEL_REQUEST;
             next = STORAGE_FRAME_CANCEL_SENT;
@@ -433,6 +440,7 @@ static void StorageRecord_Send(uint32_t now)
     }
     message.stream_epoch = s_record.transfer.stream_epoch;
     message.lease_id = s_record.transfer.lease_id;
+    //消息真正入队后才推进状态；通道忙时保留当前步骤供下一轮重试。
     if (App_MessagesSend(APP_CHANNEL_STORAGE_TO_CAMERA, &message) != SYS_OK)
         return;
     s_record.frame_state = next;
@@ -441,6 +449,7 @@ static void StorageRecord_Send(uint32_t now)
         s_record.frame_request = message.command_id;
         s_record.sample_at = now;
     }
+    //归还确认已送出后释放本地保存的传输信息。
     if (next == STORAGE_FRAME_IDLE)
         s_record.transfer = (AppMessage_t){.command_id = 0U};
 }

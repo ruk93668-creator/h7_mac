@@ -80,6 +80,7 @@ SysResult_t StorageFS_ReadEntry(uint32_t index, char name[16], uint32_t *bytes, 
 
     if (name == NULL || bytes == NULL || more == NULL)
         return SYS_ERR_INVALID_ARG;
+    //先提供空结果，在取得文件系统访问权后才打开根目录。
     name[0] = 0;
     *bytes = 0U;
     *more = 0U;
@@ -94,10 +95,12 @@ SysResult_t StorageFS_ReadEntry(uint32_t index, char name[16], uint32_t *bytes, 
             fr = f_readdir(&dir, &entry);
             if (fr != FR_OK || entry.fname[0] == 0)
                 break;
+            //跳过子目录，index 只统计普通文件在根目录中的次序。
             if ((entry.fattrib & AM_DIR) != 0U)
                 continue;
             if (seen++ < index)
                 continue;
+            //取得所选文件后再向前读一个普通文件，用 more 告知菜单是否还能翻页。
             if (name[0] != 0)
             {
                 *more = 1U;
@@ -106,6 +109,7 @@ SysResult_t StorageFS_ReadEntry(uint32_t index, char name[16], uint32_t *bytes, 
             memcpy(name, entry.fname, sizeof(entry.fname));
             *bytes = entry.fsize;
         }
+        //遍历结束后关闭目录；有读取错误时保留最初错误，否则报告关闭结果。
         closed = f_closedir(&dir);
         if (fr == FR_OK)
             fr = closed;

@@ -29,9 +29,11 @@ void HAL_SDRAM_MspInit(SDRAM_HandleTypeDef *hsdram)
 {
 	GPIO_InitTypeDef gpio = {0};
 
+	//只配置本板 SDRAM 所用的 FMC 实例。
 	if ( hsdram->Instance != FMC_SDRAM_DEVICE)
 		return;
 
+	//先开启相关 GPIO 端口和 FMC 时钟，再设置复用功能。
 	__HAL_RCC_GPIOD_CLK_ENABLE();
 	__HAL_RCC_GPIOE_CLK_ENABLE();
 	__HAL_RCC_GPIOF_CLK_ENABLE();
@@ -39,6 +41,7 @@ void HAL_SDRAM_MspInit(SDRAM_HandleTypeDef *hsdram)
 	__HAL_RCC_GPIOH_CLK_ENABLE();
 	__HAL_RCC_FMC_CLK_ENABLE();
 
+	//所有 SDRAM 引脚共用 AF12 参数，下方按端口分配各地址、数据和控制线。
 	gpio.Mode = GPIO_MODE_AF_PP;
 	gpio.Pull = GPIO_NOPULL;
 	gpio.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
@@ -69,6 +72,7 @@ void HAL_SDRAM_MspInit(SDRAM_HandleTypeDef *hsdram)
 	//SDNWE、SDNE1、SDCKE1
 	gpio.Pin = GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7;
 	HAL_GPIO_Init(GPIOH, &gpio);
+	//引脚配置全部完成后再标记 MSP 已就绪。
 	s_msp_ready = true;
 }
 

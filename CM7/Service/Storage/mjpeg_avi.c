@@ -148,6 +148,7 @@ SysResult_t MjpegAvi_Finish(MjpegAvi_t *a)
 //构造RIFF、hdrl、strl和movi头
 static void Avi_Header(const MjpegAvi_t *a, uint8_t *h, bool complete, uint32_t end)
 {
+    //先清空固定长度头并写入 RIFF 与 AVI 主头的长度字段。
     memset(h, 0, 224U);
     memcpy(h, "RIFF", 4U);
     Avi_U32(h + 4U, end - 8U);
@@ -156,6 +157,7 @@ static void Avi_Header(const MjpegAvi_t *a, uint8_t *h, bool complete, uint32_t 
     Avi_U32(h + 16U, 192U);
     memcpy(h + 20U, "hdrlavih", 8U);
     Avi_U32(h + 28U, 56U);
+    //主头记录帧间隔、帧数和画面尺寸；完成封装时才置索引标志。
     Avi_U32(h + 32U, (uint32_t)((uint64_t)1000000U * a->scale / a->rate));
     Avi_U32(h + 44U, complete ? 0x10U : 0U);
     Avi_U32(h + 48U, a->frames);
@@ -163,6 +165,7 @@ static void Avi_Header(const MjpegAvi_t *a, uint8_t *h, bool complete, uint32_t 
     Avi_U32(h + 60U, a->max_frame);
     Avi_U32(h + 64U, a->width);
     Avi_U32(h + 68U, a->height);
+    //流头说明这是 MJPG 视频流，并写入时间基准与最大帧长。
     memcpy(h + 88U, "LIST", 4U);
     Avi_U32(h + 92U, 116U);
     memcpy(h + 96U, "strlstrh", 8U);
@@ -177,6 +180,7 @@ static void Avi_Header(const MjpegAvi_t *a, uint8_t *h, bool complete, uint32_t 
     h[161] = (uint8_t)(a->width >> 8);
     h[162] = (uint8_t)a->height;
     h[163] = (uint8_t)(a->height >> 8);
+    //填写位图格式的尺寸、色深和压缩标识，供读取方解释每帧。
     memcpy(h + 164U, "strf", 4U);
     Avi_U32(h + 168U, 40U);
     Avi_U32(h + 172U, 40U);
@@ -186,6 +190,7 @@ static void Avi_Header(const MjpegAvi_t *a, uint8_t *h, bool complete, uint32_t 
     h[186] = 24U;
     memcpy(h + 188U, "MJPG", 4U);
     Avi_U32(h + 192U, a->max_frame);
+    //最后写入 movi 列表标记及当前数据长度。
     memcpy(h + 212U, "LIST", 4U);
     Avi_U32(h + 216U, a->position - 220U);
     memcpy(h + 220U, "movi", 4U);

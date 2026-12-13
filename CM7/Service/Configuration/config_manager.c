@@ -163,6 +163,7 @@ SysResult_t ConfigManager_Load(ConfigManager_t *ctx, uint32_t budget_ms)
 
     if (result != SYS_OK)
         return result;
+    //首次加载前检查访问权限、重复调用和总时间预算。
     if (ctx->loaded)
         return SYS_ERR_ALREADY_EXISTS;
     if (budget_ms == 0U || budget_ms > CONFIG_MAX_BUDGET_MS)
@@ -172,6 +173,7 @@ SysResult_t ConfigManager_Load(ConfigManager_t *ctx, uint32_t budget_ms)
         result = SYS_ERR_NOT_SUPPORTED;
     else
     {
+        //两个槽共用同一时间预算，用扫描结果决定从哪一槽恢复。
         started = ctx->backend.tick(ctx->backend.context);
         result = ConfigManager_Scan(ctx, info, started, budget_ms);
         if (result == SYS_OK)
@@ -179,6 +181,7 @@ SysResult_t ConfigManager_Load(ConfigManager_t *ctx, uint32_t budget_ms)
             if (ctx->diagnostics.selection == CONFIG_SELECT_A || ctx->diagnostics.selection == CONFIG_SELECT_B)
             {
                 slot = ctx->diagnostics.selection == CONFIG_SELECT_A ? 0U : 1U;
+                //所选记录还须与本机能力匹配；通过后同时建立运行副本和持久化基准。
                 if (ConfigManager_Compatible(ctx, &info[slot].values))
                 {
                     ctx->current = info[slot].values;
@@ -192,17 +195,20 @@ SysResult_t ConfigManager_Load(ConfigManager_t *ctx, uint32_t budget_ms)
             }
             else if (ctx->diagnostics.selection != CONFIG_SELECT_DEFAULT)
                 result = SYS_ERR_PROTOCOL;
+            //两个槽都为空时正常采用默认值；退回默认值但槽中有数据时另记诊断。
             else if (info[0].state != CONFIG_SLOT_EMPTY || info[1].state != CONFIG_SLOT_EMPTY)
                 ctx->diagnostics.last_result = SYS_ERR_PROTOCOL;
         }
     }
     if (result != SYS_OK)
     {
+        //读取或兼容性检查失败时禁止继续写入，并保留首个错误供诊断。
         ctx->diagnostics.write_blocked = true;
         ctx->diagnostics.last_result = result;
         if (ctx->diagnostics.first_error == SYS_OK)
             ctx->diagnostics.first_error = result;
     }
+    //完成本次启动加载，允许系统继续运行；持久化异常由诊断字段报告。
     ctx->loaded = true;
     ctx->busy = false;
     return SYS_OK;

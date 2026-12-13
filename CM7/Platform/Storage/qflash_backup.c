@@ -334,6 +334,7 @@ static SysResult_t QflashBackup_Scan(QflashBackup_t *ctx, uint32_t started,
     bool metadata_erased;
     SysResult_t result;
 
+    //从池首依次检查每条记录的元数据和备份数据，共用调用者的超时预算。
     for (record = 0U; record < count; ++record)
     {
         ctx->active_record = record;
@@ -346,14 +347,17 @@ static SysResult_t QflashBackup_Scan(QflashBackup_t *ctx, uint32_t started,
             NULL, &crc, &data_erased, started, budget, io);
         if (result != SYS_OK)
             return result;
+        //只有两部分都处于擦除态才算空槽，保留遇到的首个空槽位置。
         if (metadata_erased && data_erased)
         {
             if (first_free == count)
                 first_free = record;
             continue;
         }
+        //空槽之后再次发现非空记录表示日志不连续，禁止在该池中追加。
         if (first_free != count)
             return SYS_ERR_PROTOCOL;
+        //核对备份目标、数据 CRC 和元数据记录，任何一项损坏都终止扫描。
         ctx->target = QflashBackup_Read32(ctx->metadata + 24U);
         ctx->data_crc = QflashBackup_Read32(ctx->metadata + 32U);
         if ((ctx->target != QFLASH_CONFIG_A && ctx->target != QFLASH_CONFIG_B) ||
@@ -363,6 +367,7 @@ static SysResult_t QflashBackup_Scan(QflashBackup_t *ctx, uint32_t started,
         if (result != SYS_OK)
             return result;
     }
+    //全池扫描完成后才确定可追加位置，池满时通知调用者。
     ctx->next_record = first_free;
     return first_free == count ? SYS_ERR_NO_RESOURCE : SYS_OK;
 }
