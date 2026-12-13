@@ -673,6 +673,7 @@ bool CameraCapture_GetFrame(CameraFrame_t *frame)
     frame->height = s_capture.config.height;
     frame->format = s_capture.config.format;
 
+    //单帧数据连续存放，返回第一段的地址和有效长度，清空第二段描述。
     frame->data = s_capture.snapshot.framebuffer;
     frame->size_bytes = s_capture.snapshot.valid_bytes;
     frame->data2 = NULL;
@@ -726,6 +727,7 @@ static bool CameraCapture_StreamHasLoan(void)
 {
     uint32_t index;
 
+    //JPEG 租约由 FIFO 记录，固定长度流逐槽检查是否仍有消费者持有。
     if (s_capture.config.format == CAMERA_PIXEL_FORMAT_JPEG)
         return CameraMjpegFifo_HasLoan();
 
@@ -844,6 +846,7 @@ SysResult_t CameraCapture_Stop(void)
 //只查询完整停止条件，不改变采集和缓冲区状态
 bool CameraCapture_IsStopped(void)
 {
+    //硬件停止且缓冲区排空后，状态机会同时回到 NONE 和 IDLE。
     return s_capture.initialized &&
         s_capture.mode == CAMERA_CAPTURE_MODE_NONE &&
         s_capture.state == CAMERA_CAPTURE_IDLE;
@@ -854,6 +857,7 @@ SysResult_t CameraCapture_GetStopFacts(CameraCaptureStopFacts_t *facts)
 {
     if (facts == NULL)
         return SYS_ERR_INVALID_ARG;
+    //保留最近一次停止操作的序号和硬件结果，再附加当前排空状态。
     facts->attempt_sequence = s_stop_attempt_sequence;
     facts->hardware_result = s_stop_hardware_result;
     facts->flags = s_stop_attempt_kind | (s_capture.initialized ? CAMERA_STOP_INITIALIZED : 0U);
@@ -869,6 +873,7 @@ SysResult_t CameraCapture_GetStopFacts(CameraCaptureStopFacts_t *facts)
 //返回最近一次采集结果
 SysResult_t CameraCapture_GetLastResult(void)
 {
+    //初始化前没有有效的采集结果。
     if (!s_capture.initialized)
         return SYS_ERR_INVALID_STATE;
 
@@ -881,6 +886,7 @@ static SysResult_t CameraCapture_CalcSize(
     const CameraConfig_t *config,
     uint32_t *required_bytes)
 {
+    //统一由配置模块计算帧长并检查尺寸和格式。
     return CameraConfig_GetFrameSize(config, required_bytes);
 }
 
@@ -1186,6 +1192,7 @@ static bool CameraStream_ConsumerHasLoan(const CameraStream_t *stream, uint8_t c
     uint32_t index;
     bool usb_quota = consumer == CAMERA_FRAME_CONSUMER_USB || consumer == CAMERA_STREAM_LEGACY_OWNER;
 
+    //兼容入口与 USB 共用配额，同一配额有未归还帧时禁止再次借出。
     for (index = 0U; index < CAMERA_STREAM_BUFFER_COUNT; ++index)
     {
         const CameraFrameBuffer_t *buffer = &stream->buffers[index];
@@ -1261,12 +1268,14 @@ static bool CameraStream_GetFrame(CameraStream_t *stream, const CameraConfig_t *
 {
     CameraFrameLease_t lease;
 
+    //兼容入口使用专属消费者标识，向调用者返回借用是否成功。
     return CameraStream_Acquire(stream, config, CAMERA_STREAM_LEGACY_OWNER, &lease, frame) == SYS_OK;
 }
 
 //取得内部兼容视图，读取结束后由同一路径归还
 bool CameraCapture_StreamGetFrame(CameraFrame_t *frame)
 {
+    //只在活动流中允许新借用；格式决定由 FIFO 还是固定缓冲池交付。
     if (!s_capture.initialized ||
         s_capture.mode != CAMERA_CAPTURE_MODE_STREAM ||
         s_capture.state != CAMERA_CAPTURE_CAPTURING)
@@ -1289,6 +1298,7 @@ static SysResult_t CameraStream_Return(CameraStream_t *stream, const CameraFrame
 {
     CameraFrameBuffer_t *buffer;
 
+    //先检查实例和槽号，防止旧租约命中复用的缓冲区。
     if (!CameraStream_OwnershipValid(stream) || lease->buffer_id >= CAMERA_STREAM_BUFFER_COUNT ||
         lease->generation != stream->generation)
         return SYS_ERR_INVALID_STATE;
@@ -1335,6 +1345,7 @@ static SysResult_t CameraStream_ReleaseFrame(CameraStream_t *stream)
 // 归还在正常采集、错误和硬件已停止的排空阶段均有效
 static bool CameraCapture_CanReturnStream(void)
 {
+    //停采后的排空阶段仍需接受当前实例已发出的租约。
     return s_capture.initialized && s_capture.mode == CAMERA_CAPTURE_MODE_STREAM &&
         (s_capture.state == CAMERA_CAPTURE_CAPTURING ||
          s_capture.state == CAMERA_CAPTURE_ERROR || s_capture.state == CAMERA_CAPTURE_DRAINING);
@@ -1386,6 +1397,7 @@ SysResult_t CameraCapture_StreamAcquire(CameraFrameConsumer_t consumer,
 SysResult_t CameraCapture_StreamAcquireJpeg(CameraFrameConsumer_t consumer,
     CameraMjpegLease_t *lease, CameraFrame_t *frame)
 {
+    //先核实消费者及输出参数，再检查当前采集实例和像素格式。
     if ((uint32_t)consumer >= CAMERA_FRAME_CONSUMER_COUNT || lease == NULL || frame == NULL)
         return SYS_ERR_INVALID_ARG;
     if (!s_capture.initialized || s_capture.mode != CAMERA_CAPTURE_MODE_STREAM ||
@@ -1393,6 +1405,7 @@ SysResult_t CameraCapture_StreamAcquireJpeg(CameraFrameConsumer_t consumer,
         return SYS_ERR_INVALID_STATE;
     if (s_capture.config.format != CAMERA_PIXEL_FORMAT_JPEG)
         return SYS_ERR_NOT_SUPPORTED;
+    //JPEG 帧可能跨 FIFO 块，由 FIFO 建立并记录本次租约。
     return CameraMjpegFifo_Acquire(consumer, lease, frame);
 }
 
@@ -1401,9 +1414,11 @@ SysResult_t CameraCapture_StreamReleaseJpeg(const CameraMjpegLease_t *lease)
 {
     SysResult_t result;
 
+    //正常采集或排空期间，JPEG 租约都要交回原 FIFO。
     if (!CameraCapture_CanReturnStream() || s_capture.config.format != CAMERA_PIXEL_FORMAT_JPEG)
         return SYS_ERR_INVALID_STATE;
     result = CameraMjpegFifo_Release(lease);
+    //归还成功后检查是否已收回最后一个外部引用。
     if (result == SYS_OK)
         CameraCapture_FinishStreamDrain();
     return result;
@@ -1469,6 +1484,7 @@ static void CameraCapture_ProcessJpeg(void)
     uint32_t valid = 0U;
     SysResult_t result;
 
+    //先取得 DMA 实际接收长度，超出缓冲区的结果不能进入 JPEG 解析。
     result = BSP_DCMI_ProcessJpeg(&received);
     if (result == SYS_OK)
     {
@@ -1478,6 +1494,7 @@ static void CameraCapture_ProcessJpeg(void)
         else
             result = CameraJpeg_Validate(s_capture.snapshot.framebuffer, received,
                 &s_capture.config, &valid);
+        //通过 JPEG 结构检查后，记录截至 EOI 的有效长度并发布 READY。
         if (result == SYS_OK)
         {
             s_capture.snapshot.valid_bytes = valid;
@@ -1495,6 +1512,7 @@ static void CameraCapture_ProcessJpeg(void)
             return;
         result = SYS_ERR_TIMEOUT;
     }
+    //清除可交付长度并保存失败原因，交给停止流程恢复硬件。
     s_capture.snapshot.valid_bytes = 0U;
     s_capture.last_result = result;
     s_capture.state = CAMERA_CAPTURE_ERROR;

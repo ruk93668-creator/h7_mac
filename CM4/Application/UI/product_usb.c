@@ -19,6 +19,7 @@ static void ProductUsb_Append(char *line, const char *text)
 {
     uint32_t used = 0U;
 
+    //先找到行末，再在剩余宽度内追加并保留结束符。
     while (used < PRODUCT_USB_LINE_BYTES - 1U && line[used] != '\0')
         used++;
     while (used < PRODUCT_USB_LINE_BYTES - 1U && *text != '\0')
@@ -33,6 +34,7 @@ static void ProductUsb_AppendNumber(char *line, uint32_t value)
     char digit[2] = {'\0', '\0'};
     uint32_t count = 0U;
 
+    //先取低位，随后按高位在前的顺序写入显示行。
     do
     {
         reversed[count++] = (char)('0' + value % 10U);
@@ -50,6 +52,7 @@ static void ProductUsb_AppendNumber(char *line, uint32_t value)
 static const char *ProductUsb_Flag(const IpcProductUsbStatus_t *status,
     bool fresh, uint32_t flag, const char *yes, const char *no)
 {
+    //快照过期或字段未发布时返回未知，避免把缺失状态显示为关闭。
     if (!fresh || (status->service.valid_flags & flag) == 0U)
         return "N/A";
     return (status->service.flags & flag) != 0U ? yes : no;
@@ -60,6 +63,7 @@ static void ProductUsb_AppendResult(char *line, SysResult_t result)
 {
     uint32_t magnitude = (uint32_t)result;
 
+    //先输出负号，再按无符号幅值格式化，覆盖最小负数。
     if (result < 0)
     {
         ProductUsb_Append(line, "-");
@@ -77,6 +81,7 @@ SysResult_t ProductUsb_Render(const IpcProductUsbStatus_t *status, bool fresh,
     if (status == NULL || view == NULL)
         return SYS_ERR_INVALID_ARG;
 
+    //概览分别呈现请求等待、物理连接、枚举和 UVC 传输。
     ProductUsb_Append(rendered.lines[0], fresh ? "USB START: " : "USB STALE: ");
     ProductUsb_Append(rendered.lines[0], ProductUsb_Flag(status, fresh,
         IPC_PRODUCT_ENABLED, "ON", "OFF"));
@@ -94,6 +99,7 @@ SysResult_t ProductUsb_Render(const IpcProductUsbStatus_t *status, bool fresh,
     ProductUsb_Append(rendered.lines[2], " FAULT:");
     ProductUsb_Append(rendered.lines[2], ProductUsb_Flag(status, fresh,
         IPC_PRODUCT_FAULT, "YES", "NO"));
+    //诊断页只有在计数有效时显示完成帧数。
     ProductUsb_Append(rendered.lines[3], "FRAMES:");
     if (fresh && status->frames_valid != 0U)
         ProductUsb_AppendNumber(rendered.lines[3], status->completed_frames);
@@ -102,6 +108,7 @@ SysResult_t ProductUsb_Render(const IpcProductUsbStatus_t *status, bool fresh,
     ProductUsb_Append(rendered.lines[4], "RECOVERY:");
     ProductUsb_Append(rendered.lines[4], ProductUsb_Flag(status, fresh,
         IPC_PRODUCT_RECOVERING, "YES", "NO"));
+    //并列显示最近操作结果和首次故障，便于识别恢复后的历史错误。
     if (fresh)
     {
         ProductUsb_Append(rendered.lines[5], "R:");
@@ -122,6 +129,7 @@ SysResult_t ProductUsb_MakeEnabledIntent(uint32_t enabled, IpcProductCommand_t *
 {
     IpcProductCommand_t command = {0};
 
+    //接受明确的零或一，构造由 CM7 执行的 USB 启停命令。
     if (intent == NULL || enabled > 1U)
         return SYS_ERR_INVALID_ARG;
 

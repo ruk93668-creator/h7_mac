@@ -62,6 +62,7 @@ static SysResult_t ProductMenu_Select(OledUiPageId_t page, const char **prompt);
 //启停依据来自新鲜的所有者状态，不把未发布或已过期的位当作关闭。
 static const IpcProductServiceStatus_t *ProductMenu_Service(OledUiPageId_t page)
 {
+    //按当前页面选择同一份 IPC 快照中的服务状态。
     if (page == OLED_UI_PAGE_CAMERA_STATUS)
         return &s_menu.snapshot.camera.service;
     if (page == OLED_UI_PAGE_USB)
@@ -76,6 +77,7 @@ static const IpcProductServiceStatus_t *ProductMenu_Service(OledUiPageId_t page)
 //从独立页面适配器取得明确的开启或关闭参数。
 static SysResult_t ProductMenu_EnabledIntent(OledUiPageId_t page, uint32_t enabled)
 {
+    //页面适配器负责填写对应服务的目标和参数。
     if (page == OLED_UI_PAGE_CAMERA_STATUS)
         return ProductCamera_SetEnabledIntent(enabled, &s_menu.intent);
     if (page == OLED_UI_PAGE_USB)
@@ -90,6 +92,7 @@ static void ProductMenu_Result(OledUiPopup_t *popup, SysResult_t result, uint32_
 {
     char message[20U];
 
+    //完成时显示状态已更新，失败时保留具体错误码供排查。
     if (result == SYS_OK)
     {
         OledUi_PopupOpen(popup, "COMPLETE", "STATE UPDATED", false, now, PRODUCT_MENU_MESSAGE_MS);
@@ -99,12 +102,13 @@ static void ProductMenu_Result(OledUiPopup_t *popup, SysResult_t result, uint32_
     OledUi_PopupOpen(popup, "REQUEST ERROR", message, false, now, PRODUCT_MENU_MESSAGE_MS);
 }
 
-//录像文件号由用户在确认窗口选择；创建方式仍由Storage的CREATE_NEW保证。
+//复核当前页面的操作意图，处理确认或取消。
 static bool ProductMenu_Confirm(OledUiPageId_t page, uint32_t event, uint32_t now, OledUiPopup_t *popup)
 {
     const IpcProductServiceStatus_t *service = ProductMenu_Service(page);
     SysResult_t result;
 
+    //确认窗口只消费选择和返回；返回立即撤销本次意图。
     if (event != OLED_UI_EVENT_SELECT && event != OLED_UI_EVENT_BACK)
         return true;
     popup->active = false;
@@ -112,6 +116,7 @@ static bool ProductMenu_Confirm(OledUiPageId_t page, uint32_t event, uint32_t no
     if (event == OLED_UI_EVENT_BACK)
         return true;
 
+    //用户确认时重新读取状态，防止对已变化的服务重复执行旧意图。
     result = IPC_ProductClient_Read(&s_menu.snapshot, now);
     if (result == SYS_OK && page == s_menu.page &&
         (service != NULL || s_menu.intent.operation == IPC_PRODUCT_SAVE_CONFIG) &&
@@ -121,6 +126,7 @@ static bool ProductMenu_Confirm(OledUiPageId_t page, uint32_t event, uint32_t no
         result = IPC_ProductClient_Request(&s_menu.intent, now);
     else
         result = SYS_ERR_INVALID_STATE;
+    //请求被接收后进入等待，终结结果由轮询处理。
     if (result == SYS_OK)
     {
         s_menu.waiting = true;
@@ -139,12 +145,14 @@ static SysResult_t ProductMenu_Select(OledUiPageId_t page, const char **prompt)
 
     if (page == OLED_UI_PAGE_STORAGE_RECORD)
     {
+        //存储故障时优先提供恢复操作。
         if ((service->flags & IPC_PRODUCT_FAULT) != 0U)
         {
             *prompt = "CLEAR FAULT?";
             s_menu.intent = (IpcProductCommand_t){.target = IPC_PRODUCT_STORAGE, .operation = IPC_PRODUCT_RECOVER};
             return SYS_OK;
         }
+        //只有已知录像状态或明确停用时才能决定下一步。
         if ((service->valid_flags & IPC_PRODUCT_STREAMING) == 0U &&
             ((service->valid_flags & IPC_PRODUCT_ENABLED) == 0U || (service->flags & IPC_PRODUCT_ENABLED) != 0U))
             return SYS_ERR_INVALID_STATE;
@@ -152,6 +160,7 @@ static SysResult_t ProductMenu_Select(OledUiPageId_t page, const char **prompt)
         *prompt = enabled ? "START RECORDING?" : "STOP RECORDING?";
         return ProductStorage_SetRecordingIntent(enabled, 0U, &s_menu.intent);
     }
+    //普通服务依据有效的启用位生成显式启停命令。
     if (service == NULL || (service->valid_flags & IPC_PRODUCT_ENABLED) == 0U)
         return SYS_ERR_INVALID_STATE;
     enabled = (service->flags & IPC_PRODUCT_ENABLED) == 0U ? 1U : 0U;
@@ -167,6 +176,7 @@ static void ProductMenu_ReadFile(uint32_t index, uint32_t now)
     IpcProductCommand_t command = {.target = IPC_PRODUCT_STORAGE, .operation = IPC_PRODUCT_BROWSE_FILE,
         .argument_words = 1U};
 
+    //按根目录序号发起读取；通道接收后才更新正在浏览的序号。
     command.arguments[0] = index;
     s_menu.file_result = IPC_ProductClient_Request(&command, now);
     if (s_menu.file_result == SYS_OK)
@@ -185,11 +195,13 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
     const char *prompt = NULL;
     SysResult_t result;
 
+    //弹窗超时或被替换后，旧确认失效。
     OledUi_PopupTick(popup, now);
     if (s_menu.confirming && (!popup->active || !popup->confirm || popup->opened != s_menu.confirmation_opened))
         s_menu.confirming = false;
     if (s_menu.confirming)
         return ProductMenu_Confirm(page, event, now, popup);
+    //任务页的滚动和堆栈详情只改变本地浏览状态。
     if (!popup->active && page == OLED_UI_PAGE_TASKS &&
         (event == OLED_UI_EVENT_NEXT || event == OLED_UI_EVENT_PREVIOUS || event == OLED_UI_EVENT_SELECT))
     {
@@ -201,6 +213,7 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
     }
     if (popup->active || ProductMenu_Service(page) == NULL)
         return false;
+    //USB 旋钮只切换显示组。
     if (page == OLED_UI_PAGE_USB && (event == OLED_UI_EVENT_NEXT || event == OLED_UI_EVENT_PREVIOUS))
     {
         s_menu.usb_details = event == OLED_UI_EVENT_NEXT;
@@ -208,10 +221,12 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
     }
     if (page == OLED_UI_PAGE_STORAGE_INFO)
     {
+        //目录请求尚在等待时保留当前条目，返回键仍交给页面导航。
         if (event == OLED_UI_EVENT_BACK)
             return false;
         if (s_menu.waiting)
             return true;
+        //读取失败可重试，成功后可按序号翻页或查看文件大小。
         if (s_menu.file_result != SYS_OK && event == OLED_UI_EVENT_SELECT)
             ProductMenu_ReadFile(0U, now);
         else if (event == OLED_UI_EVENT_NEXT && s_menu.snapshot.storage.browse_more != 0U)
@@ -222,6 +237,7 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
             s_menu.file_detail = !s_menu.file_detail;
         return true;
     }
+    //网络页每次显示三行，滚动时保留完整的最后一屏。
     if (page == OLED_UI_PAGE_NETWORK_STATUS && (event == OLED_UI_EVENT_NEXT || event == OLED_UI_EVENT_PREVIOUS))
     {
         if (event == OLED_UI_EVENT_NEXT && s_menu.network_row + 3U < PRODUCT_NETWORK_LINE_COUNT)
@@ -230,6 +246,7 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
             --s_menu.network_row;
         return true;
     }
+    //仅选择键可发起操作，上一请求未结束时提示忙。
     if (event != OLED_UI_EVENT_SELECT)
         return false;
     if (s_menu.waiting)
@@ -237,6 +254,7 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
         ProductMenu_Result(popup, SYS_ERR_BUSY, now);
         return true;
     }
+    //根据最新服务状态生成操作，并绑定确认时需要复核的身份。
     result = IPC_ProductClient_Read(&s_menu.snapshot, now);
     if (result == SYS_OK)
         result = ProductMenu_Select(page, &prompt);
@@ -246,6 +264,7 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
         ProductMenu_Result(popup, result, now);
     else if (s_menu.intent.operation == IPC_PRODUCT_SET_RECORDING && s_menu.intent.arguments[0] != 0U)
     {
+        //启动录像直接发送，打开等待提示直到收到结果。
         s_menu.page = page;
         result = IPC_ProductClient_Request(&s_menu.intent, now);
         s_menu.waiting = result == SYS_OK;
@@ -256,6 +275,7 @@ bool ProductMenu_Handle(OledUiPageId_t page, uint32_t event, uint32_t now, OledU
     }
     else
     {
+        //其余操作先保留意图，由本次弹窗接收确认。
         s_menu.page = page;
         s_menu.confirming = true;
         OledUi_PopupOpen(popup, "CONFIRM", prompt, true, now, PRODUCT_MENU_CONFIRM_MS);
@@ -270,6 +290,7 @@ void ProductMenu_Poll(OledUiPageId_t page, uint32_t now, OledUiPopup_t *popup)
     IpcProductResponse_t response;
     bool pending = true;
 
+    //进入文件页时从第一项开始读取；离页后下次重新打开。
     if (page != OLED_UI_PAGE_STORAGE_INFO)
         s_menu.files_open = false;
     else if (!s_menu.files_open && !s_menu.waiting)
@@ -277,9 +298,11 @@ void ProductMenu_Poll(OledUiPageId_t page, uint32_t now, OledUiPopup_t *popup)
         s_menu.files_open = true;
         ProductMenu_ReadFile(0U, now);
     }
+    //只接收当前请求的终结回执。
     if (!s_menu.waiting || IPC_ProductClient_ReadResponse(&response, &pending) != SYS_OK || pending ||
         response.target != s_menu.intent.target || response.operation != s_menu.intent.operation)
         return;
+    //释放等待状态，旧页面的结果不占用新页面弹窗。
     s_menu.waiting = false;
     if (page != s_menu.page)
         return;
@@ -288,6 +311,7 @@ void ProductMenu_Poll(OledUiPageId_t page, uint32_t now, OledUiPopup_t *popup)
         s_menu.file_result = response.status_revision == 0U ? SYS_ERR_INVALID_STATE : response.result;
         return;
     }
+    //没有状态修订号时显示结果未知，保存配置单独反馈。
     if (response.status_revision == 0U)
         OledUi_PopupOpen(popup, "REQUEST ERROR", "STATE UNKNOWN", false, now, PRODUCT_MENU_MESSAGE_MS);
     else if (response.operation == IPC_PRODUCT_SAVE_CONFIG && response.result == SYS_OK)
@@ -312,12 +336,14 @@ void ProductMenu_ConfirmSave(const int32_t *values, uint32_t now, OledUiPopup_t 
         ProductMenu_Result(popup, SYS_ERR_BUSY, now);
         return;
     }
+    //将七个紧凑显示参数打包，其余参数及菜单位置使用独立参数字。
     for (i = 0U; i < sizeof(nibble_index); ++i)
         command.arguments[0] |= (uint32_t)values[nibble_index[i]] << (4U * i);
     command.arguments[1] = (uint32_t)values[5];
     command.arguments[2] = (uint32_t)values[6];
     command.arguments[3] = s_preferences.values[IPC_PRODUCT_PREF_LAST_MENU - 1U];
     command.arguments[4] = OLED_UI_PAGE_TOOLS;
+    //保留确认时的命令身份，按键确认后再发送。
     result = IPC_ProductClient_BindIntent(&command, now);
     if (result != SYS_OK)
     {
@@ -337,12 +363,14 @@ void ProductMenu_RestoreDisplay(int32_t *values, uint32_t now)
     static bool initialized;
     uint32_t i;
 
+    //等待首份带配置版本的快照，后续刷新保留本地调节值。
     if (initialized || IPC_ProductClient_Read(&s_menu.snapshot, now) != SYS_OK ||
         s_menu.snapshot.config.schema_version == 0U)
         return;
     initialized = true;
     if (s_menu.snapshot.config.boot_oled_valid != 0U)
     {
+        //同步显示值和偏好比较基线，避免把启动恢复当成新修改。
         for (i = 0U; i < IPC_PRODUCT_OLED_PREFERENCE_COUNT; ++i)
         {
             values[i] = (int32_t)s_menu.snapshot.config.boot_oled[i];
@@ -362,6 +390,7 @@ void ProductMenu_StagePreferences(const int32_t values[IPC_PRODUCT_OLED_PREFEREN
     uint32_t current[IPC_PRODUCT_PREF_LAST_PAGE];
     uint32_t index;
 
+    //按采样周期观察旋钮，降低主循环的 IPC 工作量。
     if (s_preferences.observed && now - s_preferences.checked_ms < PRODUCT_PREFERENCE_SAMPLE_MS)
         return;
     s_preferences.checked_ms = now;
@@ -376,6 +405,7 @@ void ProductMenu_StagePreferences(const int32_t values[IPC_PRODUCT_OLED_PREFEREN
     else
         current[IPC_PRODUCT_PREF_LAST_PAGE - 1U] = (uint32_t)(page == OLED_UI_PAGE_NETWORK_STATUS ? OLED_UI_PAGE_NETWORK : page);
 
+    //首轮建立基线，之后只为发生变化的字段置位并延后提交。
     for (index = 0U; index < IPC_PRODUCT_PREF_LAST_PAGE; ++index)
     {
         if (s_preferences.observed && current[index] != s_preferences.values[index])
@@ -390,6 +420,7 @@ void ProductMenu_StagePreferences(const int32_t values[IPC_PRODUCT_OLED_PREFEREN
         now - s_preferences.changed_ms < PRODUCT_PREFERENCE_DELAY_MS)
         return;
 
+    //每轮最多发送一个字段，提交失败时保留脏位等待重试。
     for (index = 0U; index < IPC_PRODUCT_PREF_LAST_PAGE; ++index)
     {
         uint32_t bit = 1UL << index;
@@ -411,12 +442,14 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
     bool built;
     uint32_t row;
 
+    //仅处理本模块接管的状态页，一次渲染读取一份快照。
     if (status == NULL || (ProductMenu_Service(page) == NULL && page != OLED_UI_PAGE_CAMERA_FORMAT))
         return false;
     fresh = IPC_ProductClient_Read(&s_menu.snapshot, now) == SYS_OK;
     if (page == OLED_UI_PAGE_CAMERA_STATUS)
     {
         built = ProductCamera_BuildStatus(&s_menu.snapshot.camera, fresh, status);
+        //只在发起操作的相机页显示等待提示。
         if (built && s_menu.waiting && s_menu.page == page)
             memcpy(status->lines[2], "REQ: PROCESSING", sizeof("REQ: PROCESSING"));
         return built;
@@ -429,6 +462,7 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
 
         memset(status, 0, sizeof(*status));
         status->first_row = 1U;
+        //先显示过期、录像占用或读取进度，再显示目录内容。
         if (!fresh)
             strcpy(status->lines[0], "STORAGE STALE");
         else if ((storage->service.flags & IPC_PRODUCT_STREAMING) != 0U)
@@ -444,6 +478,7 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
             strcpy(status->lines[0], "NO FILES");
         else
         {
+            //目录索引匹配后，展示文件名及当前选择的大小或翻页提示。
             (void)snprintf(status->lines[0], sizeof(status->lines[0]), "%.12s", storage->browse_name);
             if (s_menu.file_detail)
                 (void)snprintf(status->lines[1], sizeof(status->lines[1]), "%lu BYTES", (unsigned long)storage->browse_size);
@@ -456,6 +491,7 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
     if (page == OLED_UI_PAGE_STORAGE_RECORD)
     {
         built = ProductStorage_BuildRecording(&s_menu.snapshot.storage, fresh, status);
+        //故障时显示清除提示；有有效状态时才显示录像启停。
         if (built && fresh && (s_menu.snapshot.storage.service.flags & IPC_PRODUCT_FAULT) != 0U)
             strcpy(status->lines[0], "PRESS TO CLEAR");
         else if (built && fresh && ((s_menu.snapshot.storage.service.valid_flags & IPC_PRODUCT_STREAMING) != 0U ||
@@ -470,11 +506,13 @@ bool ProductMenu_BuildStatus(OledUiPageId_t page, uint32_t now, OledUiStatus_t *
         if (ProductNetwork_Render(&s_menu.snapshot.network, fresh,
             s_menu.waiting && s_menu.page == page, &s_render_text.network) != SYS_OK)
             return false;
+        //从当前滚动位置复制三行网络状态。
         status->first_row = 1U;
         for (row = 0U; row < 3U; ++row)
             memcpy(status->lines[row], s_render_text.network.lines[s_menu.network_row + row], sizeof(status->lines[row]));
         return true;
     }
+    //USB 页按概览或诊断组选择三行。
     if (ProductUsb_Render(&s_menu.snapshot.usb, fresh,
         s_menu.waiting && s_menu.page == page, &s_render_text.usb) != SYS_OK)
         return false;
@@ -494,9 +532,11 @@ bool ProductMenu_BuildSystem(OledUiPageId_t page, const IpcApplicationView_t *ip
     const OledUiSystemStatus_t *system = NULL;
     bool rendered;
 
+    //只接管任务、内存、CPU 和运行时四个系统页。
     if (page != OLED_UI_PAGE_TASKS && page != OLED_UI_PAGE_MEMORY &&
         page != OLED_UI_PAGE_CPU && page != OLED_UI_PAGE_RUNTIME)
         return false;
+    //快照与接收时间均有效时才交付系统视图。
     if (IPC_ProductClient_Read(&s_menu.snapshot, now) == SYS_OK &&
         IPC_ProductClient_ReadStamp(&generation, &received, now) == SYS_OK &&
         ProductSystemView_Build(&s_menu.snapshot, generation, received, &s_menu.system) == SYS_OK)
@@ -505,6 +545,7 @@ bool ProductMenu_BuildSystem(OledUiPageId_t page, const IpcApplicationView_t *ip
         if (page == OLED_UI_PAGE_TASKS)
             (void)OledUi_SystemTaskSelect(system, &s_menu.task_cursor, 0);
     }
+    //缺少系统视图时由渲染器显示状态；运行时页可附加配置结果。
     rendered = OledUi_SystemBuild(page, ipc, system, &s_menu.task_cursor, now, status);
     if (rendered && page == OLED_UI_PAGE_RUNTIME && system != NULL)
     {

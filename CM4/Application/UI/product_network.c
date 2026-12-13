@@ -19,6 +19,7 @@ static void ProductNetwork_Append(char *line, const char *text)
 {
     uint32_t used = 0U;
 
+    //在固定行宽内追加文字，最后保留一个结束符。
     while (used < PRODUCT_NETWORK_LINE_BYTES - 1U && line[used] != '\0')
         used++;
     while (used < PRODUCT_NETWORK_LINE_BYTES - 1U && *text != '\0')
@@ -33,6 +34,7 @@ static void ProductNetwork_Number(char *line, uint32_t value)
     char next[2] = {'\0', '\0'};
     uint32_t count = 0U;
 
+    //逆序取出十进制数字，再按显示顺序追加到行尾。
     do
     {
         digits[count++] = (char)('0' + value % 10U);
@@ -50,6 +52,7 @@ static void ProductNetwork_Result(char *line, SysResult_t result)
 {
     uint32_t magnitude = (uint32_t)result;
 
+    //使用无符号幅值表示负错误码，使最小负数也能正确显示。
     if (result < 0)
     {
         ProductNetwork_Append(line, "-");
@@ -62,6 +65,7 @@ static void ProductNetwork_Result(char *line, SysResult_t result)
 static const char *ProductNetwork_Flag(const IpcProductNetworkStatus_t *status,
     bool fresh, uint32_t flag, const char *yes, const char *no)
 {
+    //先查快照时效和字段有效位，再解释开关位。
     if (!fresh || (status->service.valid_flags & flag) == 0U)
         return "N/A";
     return (status->service.flags & flag) != 0U ? yes : no;
@@ -78,6 +82,7 @@ SysResult_t ProductNetwork_Render(const IpcProductNetworkStatus_t *status,
     if (status == NULL || view == NULL)
         return SYS_ERR_INVALID_ARG;
 
+    //分别展示网络启用、初始化、链路和端点状态。
     ProductNetwork_Append(rendered.lines[0], fresh ? "NET:" : "STALE NET:");
     ProductNetwork_Append(rendered.lines[0], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_ENABLED, "ON", "OFF"));
     ProductNetwork_Append(rendered.lines[0], " INIT:");
@@ -88,6 +93,7 @@ SysResult_t ProductNetwork_Render(const IpcProductNetworkStatus_t *status,
     ProductNetwork_Append(rendered.lines[1], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_CONNECTED, "UP", "DOWN"));
     ProductNetwork_Append(rendered.lines[1], " EP:");
     ProductNetwork_Append(rendered.lines[1], ProductNetwork_Flag(status, fresh, IPC_PRODUCT_SESSION_READY, "READY", "WAIT"));
+    //IPv4 地址有效时按网络字节顺序显示四个十进制分量。
     ProductNetwork_Append(rendered.lines[2], "IP:");
     if (fresh && status->ipv4_valid != 0U)
     {
@@ -101,6 +107,7 @@ SysResult_t ProductNetwork_Render(const IpcProductNetworkStatus_t *status,
     else
         ProductNetwork_Append(rendered.lines[2], "N/A");
 
+    //只显示有效速率样本，帧率按千分之一帧每秒换算。
     ProductNetwork_Append(rendered.lines[3], "UDP FPS:");
     ProductNetwork_Append(rendered.lines[4], "UDP B/s:");
     if (fresh && status->rate_valid != 0U)
@@ -119,6 +126,7 @@ SysResult_t ProductNetwork_Render(const IpcProductNetworkStatus_t *status,
         ProductNetwork_Append(rendered.lines[3], "N/A");
         ProductNetwork_Append(rendered.lines[4], "N/A");
     }
+    //诊断行分别保留 UDP 错误计数、恢复标志及首个故障。
     ProductNetwork_Append(rendered.lines[5], "UE:");
     if (fresh)
         ProductNetwork_Number(rendered.lines[5], status->error_count);
@@ -147,6 +155,7 @@ SysResult_t ProductNetwork_MakeEnabledIntent(uint32_t enabled, IpcProductCommand
 {
     IpcProductCommand_t command = {0};
 
+    //只接受显式启停值，校验通过后再交付命令。
     if (intent == NULL || enabled > 1U)
         return SYS_ERR_INVALID_ARG;
     command.target = IPC_PRODUCT_NETWORK;
@@ -168,6 +177,7 @@ SysResult_t ProductNetwork_MakeProfileIntent(uint32_t address_mode, uint32_t ser
     if (intent == NULL || address_mode > PRODUCT_NETWORK_DHCP_FALLBACK ||
         service_mode > PRODUCT_NETWORK_UDP_VIDEO)
         return SYS_ERR_INVALID_ARG;
+    //非视频模式要求对端参数为空，防止切换模式时携带旧配置。
     if (service_mode != PRODUCT_NETWORK_UDP_VIDEO)
     {
         if (peer_ipv4 != 0U || peer_port != 0U || profile != 0U)
@@ -175,6 +185,7 @@ SysResult_t ProductNetwork_MakeProfileIntent(uint32_t address_mode, uint32_t ser
     }
     else
     {
+        //视频目的端检查地址、端口和配置版本，静态模式还须匹配预设子网。
         if (first == 0U || first == 127U || first >= 224U || peer_port == 0U ||
             peer_port > UINT16_MAX || profile != PRODUCT_NETWORK_UDP_PROFILE_V1)
             return SYS_ERR_INVALID_ARG;
@@ -183,6 +194,7 @@ SysResult_t ProductNetwork_MakeProfileIntent(uint32_t address_mode, uint32_t ser
              host == 0U || host == 255U || host == 2U))
             return SYS_ERR_INVALID_ARG;
     }
+    //所有参数通过校验后，一次填好对端与工作模式。
     command.target = IPC_PRODUCT_NETWORK;
     command.operation = IPC_PRODUCT_SET_PROFILE;
     command.argument_words = IPC_PRODUCT_ARGUMENT_WORDS;

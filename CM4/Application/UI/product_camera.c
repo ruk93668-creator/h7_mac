@@ -19,6 +19,7 @@ bool ProductCamera_BuildStatus(const IpcProductCameraStatus_t *camera, bool fres
         return false;
     if (!ProductCamera_Prepare(camera, fresh, status))
         return true;
+    //先显示有效的相机故障，再从采集位判断运行状态。
     if ((camera->service.valid_flags & IPC_PRODUCT_FAULT) != 0U &&
         (camera->service.flags & IPC_PRODUCT_FAULT) != 0U)
         ProductCamera_Append(status->lines[0], "CAMERA FAULT");
@@ -27,6 +28,7 @@ bool ProductCamera_BuildStatus(const IpcProductCameraStatus_t *camera, bool fres
     else
         ProductCamera_Append(status->lines[0],
             (camera->service.flags & IPC_PRODUCT_STREAMING) != 0U ? "CAPTURE RUN" : "CAPTURE STOPPED");
+    //仅在有实测样本时把毫帧每秒换算成一位小数。
     if (camera->fps_valid == 1U)
     {
         ProductCamera_Append(status->lines[1], "ACTUAL ");
@@ -37,6 +39,7 @@ bool ProductCamera_BuildStatus(const IpcProductCameraStatus_t *camera, bool fres
     }
     else
         ProductCamera_Append(status->lines[1], "ACTUAL FPS N/A");
+    //传感器就绪位单独显示，未知值保留为 N/A。
     if ((camera->service.valid_flags & IPC_PRODUCT_READY) == 0U)
         ProductCamera_Append(status->lines[2], "SENSOR N/A");
     else
@@ -51,6 +54,7 @@ bool ProductCamera_BuildProfile(const IpcProductCameraStatus_t *camera, bool fre
 {
     if (status == NULL)
         return false;
+    //准备页面并检查配置是否已发布。
     if (!ProductCamera_Prepare(camera, fresh, status))
         return true;
     if (camera->profile_valid != 1U)
@@ -58,6 +62,7 @@ bool ProductCamera_BuildProfile(const IpcProductCameraStatus_t *camera, bool fre
         ProductCamera_Append(status->lines[0], "PROFILE N/A");
         return true;
     }
+    //依次显示尺寸、格式和目标帧率，便于与实测帧率区分。
     ProductCamera_Number(status->lines[0], camera->width);
     ProductCamera_Append(status->lines[0], "x");
     ProductCamera_Number(status->lines[0], camera->height);
@@ -73,6 +78,7 @@ SysResult_t ProductCamera_SetEnabledIntent(uint32_t enabled, IpcProductCommand_t
 {
     IpcProductCommand_t value = {0};
 
+    //仅接收明确的启停值，校验后才写调用方的命令。
     if (command == NULL || enabled > 1U)
         return SYS_ERR_INVALID_ARG;
     value.target = IPC_PRODUCT_CAMERA;
@@ -87,6 +93,7 @@ SysResult_t ProductCamera_SetEnabledIntent(uint32_t enabled, IpcProductCommand_t
 static bool ProductCamera_Prepare(const IpcProductCameraStatus_t *camera, bool fresh,
     OledUiStatus_t *status)
 {
+    //清空旧页面，缺少快照或快照过期时只显示原因。
     memset(status, 0, sizeof(*status));
     status->first_row = 1U;
     if (camera == NULL || !fresh)
@@ -102,6 +109,7 @@ static void ProductCamera_Append(char *line, const char *text)
 {
     uint32_t offset = 0U;
 
+    //找到现有文本末尾，为行结束符保留一个位置。
     while (offset + 1U < OLED_UI_STATUS_LINE_BYTES && line[offset] != '\0')
         ++offset;
     while (offset + 1U < OLED_UI_STATUS_LINE_BYTES && *text != '\0')
@@ -115,6 +123,7 @@ static void ProductCamera_Number(char *line, uint32_t number)
     char digits[11];
     uint32_t offset = sizeof(digits) - 1U;
 
+    //从个位向前填充数字，零值也要产生一个字符。
     digits[offset] = '\0';
     do
     {
@@ -127,6 +136,7 @@ static void ProductCamera_Number(char *line, uint32_t number)
 //产品协议直接使用Camera配置枚举，不能套用旧IPC_IMAGE的编号。
 const char *ProductCamera_Format(uint32_t format)
 {
+    //把协议格式映射为菜单使用的简称，未知格式显示 N/A。
     switch (format)
     {
         case CAMERA_PIXEL_FORMAT_Y8: return "Y8";

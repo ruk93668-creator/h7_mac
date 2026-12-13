@@ -21,11 +21,13 @@ SysResult_t ProductSystemView_Build(const IpcProductSnapshot_t *source,
     uint32_t i;
     uint32_t previous;
 
+    //拒绝空输出、未建立的会话和未发布的版本。
     if (source == NULL || status == NULL)
         return SYS_ERR_INVALID_ARG;
     if (server_generation == 0U || source->revision == 0U)
         return SYS_ERR_INVALID_STATE;
     system = &source->system;
+    //先检查容量，再核对所有任务的身份和栈水位范围。
     if (system->task_count > IPC_PRODUCT_TASK_CAPACITY || system->task_count > OLED_UI_TASK_CAPACITY)
         return SYS_ERR_PROTOCOL;
     for (i = 0U; i < system->task_count; ++i)
@@ -33,10 +35,12 @@ SysResult_t ProductSystemView_Build(const IpcProductSnapshot_t *source,
         if (system->tasks[i].target >= RUNTIME_TARGET_COUNT || system->tasks[i].stack_bytes == 0U ||
             system->tasks[i].minimum_free_bytes > system->tasks[i].stack_bytes)
             return SYS_ERR_PROTOCOL;
+        //一个快照中每个任务只能出现一次，避免不同记录共用同一光标身份。
         for (previous = 0U; previous < i; ++previous)
             if (system->tasks[previous].target == system->tasks[i].target)
                 return SYS_ERR_PROTOCOL;
     }
+    //所有记录验证通过后才填写输出，保留原始版本和本核接收时间。
     memset(status, 0, sizeof(*status));
     status->version = OLED_UI_SYSTEM_VERSION;
     status->session = server_generation;

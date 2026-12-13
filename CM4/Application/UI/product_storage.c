@@ -20,6 +20,7 @@ bool ProductStorage_BuildStatus(const IpcProductStorageStatus_t *storage, bool f
         return false;
     if (!ProductStorage_Prepare(storage, fresh, status))
         return true;
+    //卡检测与卷挂载分别看各自的有效位。
     if ((storage->service.valid_flags & IPC_PRODUCT_CONNECTED) == 0U)
         ProductStorage_Append(status->lines[0], "CARD N/A");
     else
@@ -30,6 +31,7 @@ bool ProductStorage_BuildStatus(const IpcProductStorageStatus_t *storage, bool f
     else
         ProductStorage_Append(status->lines[1], (storage->service.flags & IPC_PRODUCT_SESSION_READY) != 0U ?
             "VOLUME MOUNTED" : "VOLUME UNMOUNTED");
+    //故障优先显示，有可信的容量读数时才报告可用空间。
     if ((storage->service.valid_flags & IPC_PRODUCT_FAULT) != 0U &&
         (storage->service.flags & IPC_PRODUCT_FAULT) != 0U)
         ProductStorage_Append(status->lines[2], "STORAGE FAULT");
@@ -52,11 +54,13 @@ bool ProductStorage_BuildRecording(const IpcProductStorageStatus_t *storage, boo
         return false;
     if (!ProductStorage_Prepare(storage, fresh, status))
         return true;
+    //使用录像状态判断是否在录制。
     if ((storage->service.valid_flags & IPC_PRODUCT_STREAMING) == 0U)
         ProductStorage_Append(status->lines[0], "RECORD N/A");
     else
         ProductStorage_Append(status->lines[0], (storage->service.flags & IPC_PRODUCT_STREAMING) != 0U ?
             "RECORD RUN" : "RECORD IDLE");
+    //只有文件身份有效才展示文件号和已写帧数。
     if (storage->file_valid == 1U)
     {
         ProductStorage_Append(status->lines[1], "FILE ");
@@ -78,6 +82,7 @@ SysResult_t ProductStorage_SetMountedIntent(uint32_t enabled, IpcProductCommand_
 {
     IpcProductCommand_t value = {0};
 
+    //挂载命令接受零或一，校验通过后再写入输出。
     if (command == NULL || enabled > 1U)
         return SYS_ERR_INVALID_ARG;
     value.target = IPC_PRODUCT_STORAGE;
@@ -94,6 +99,7 @@ SysResult_t ProductStorage_SetRecordingIntent(uint32_t enabled, uint32_t file_nu
 {
     IpcProductCommand_t value = {0};
 
+    //停止命令要求文件号为零，校验后一起提交录像开关和文件号。
     if (command == NULL || enabled > 1U ||
         (enabled == 0U && file_number != 0U))
         return SYS_ERR_INVALID_ARG;
@@ -110,6 +116,7 @@ SysResult_t ProductStorage_SetRecordingIntent(uint32_t enabled, uint32_t file_nu
 static bool ProductStorage_Prepare(const IpcProductStorageStatus_t *storage, bool fresh,
     OledUiStatus_t *status)
 {
+    //清空上一页显示，输入缺失或快照过期时保留诊断文字。
     memset(status, 0, sizeof(*status));
     status->first_row = 1U;
     if (storage == NULL || !fresh)
@@ -125,6 +132,7 @@ static void ProductStorage_Append(char *line, const char *text)
 {
     uint32_t offset = 0U;
 
+    //按行内剩余空间追加，给结尾的 NUL 留出位置。
     while (offset + 1U < OLED_UI_STATUS_LINE_BYTES && line[offset] != '\0')
         ++offset;
     while (offset + 1U < OLED_UI_STATUS_LINE_BYTES && *text != '\0')
@@ -138,6 +146,7 @@ static void ProductStorage_Number(char *line, uint32_t value)
     char digits[11];
     uint32_t offset = sizeof(digits) - 1U;
 
+    //从数组尾部生成十进制表示，零值也占一位。
     digits[offset] = '\0';
     do
     {
