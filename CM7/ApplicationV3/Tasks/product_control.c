@@ -45,12 +45,14 @@ static const IpcProductServerPort_t s_business = {
 //只允许已登记的Control任务驱动命令和采样。
 static bool ProductControl_IsOwner(void)
 {
+    //业务回调共用本地事务状态，只允许登记的 ControlTask 推进。
     return App_MessagesIsOwner(RUNTIME_TARGET_CONTROL);
 }
 
 //只读挂载与录像采用同一Storage服务的不同正式动作。
 static uint32_t ProductControl_Component(const IpcProductCommand_t *command)
 {
+    //按产品目标选择监督器组件，SD 挂载和录像在监督器中分别跟踪。
     switch (command->target)
     {
     case IPC_PRODUCT_CAMERA:
@@ -58,6 +60,7 @@ static uint32_t ProductControl_Component(const IpcProductCommand_t *command)
     case IPC_PRODUCT_USB:
         return APP_V3_PIPE_USB;
     case IPC_PRODUCT_STORAGE:
+        //文件浏览交给挂载组件，录像命令以及录制期间的查询按录像组件处理。
         if (command->operation == IPC_PRODUCT_BROWSE_FILE)
             return APP_V3_PIPE_SD_MOUNT;
         if (command->operation == IPC_PRODUCT_SET_RECORDING ||
@@ -75,6 +78,7 @@ static uint32_t ProductControl_Component(const IpcProductCommand_t *command)
 //只取与原命令所属目标一致的事件槽。
 static const AppV3ServiceEvent_t *ProductControl_Event(uint32_t component)
 {
+    //挂载与录像共用 Storage 的完成事件，其余组件各自读取所属服务的事件。
     switch (component)
     {
     case APP_V3_PIPE_CAMERA:
@@ -98,12 +102,14 @@ static SysResult_t ProductControl_Configure(const IpcProductCommand_t *command)
     NetworkServiceConfig_t network = {0};
     SysResult_t result;
 
+    //Camera 配置由采集服务校验，Storage 配置先暂存为期望值。
     if (command->target == IPC_PRODUCT_CAMERA)
         return CameraService_ValidateProductProfile(value[0], value[1], value[2], value[3]);
     if (command->target == IPC_PRODUCT_STORAGE)
         return AppV3ProductConfig_StageProfile(command, Platform_TimeGetMs());
     if (command->target != IPC_PRODUCT_NETWORK)
         return SYS_ERR_NOT_SUPPORTED;
+    //共享协议使用 32 位字，转换为网络服务的窄字段前先检查可表示范围。
     if (value[0] > UINT8_MAX || value[1] > UINT8_MAX || value[3] > UINT16_MAX || value[4] > UINT8_MAX)
         return SYS_ERR_INVALID_ARG;
 
@@ -114,6 +120,7 @@ static SysResult_t ProductControl_Configure(const IpcProductCommand_t *command)
     network.peer_ipv4 = value[2];
     network.peer_port = (uint16_t)value[3];
     network.profile = (uint8_t)value[4];
+    //监督器接受配置后才将该网络配置暂存为用户偏好。
     result = AppV3Supervisor_ConfigureNetwork(network);
     if (result == SYS_OK)
         (void)AppV3ProductConfig_StageProfile(command, Platform_TimeGetMs());
@@ -126,11 +133,13 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
     SysResult_t result;
 
     *pending = false;
+    //System 与配置查询直接使用快照，业务尚未就绪时也可回应。
     if (command->operation == IPC_PRODUCT_QUERY &&
         (command->target == IPC_PRODUCT_SYSTEM || command->target == IPC_PRODUCT_CONFIG))
         return SYS_OK;
     if (!AppV3_BusinessReady())
         return SYS_ERR_INVALID_STATE;
+    //保存、偏好和配置参数由各自入口同步受理，其余动作走监督器。
     if (command->operation == IPC_PRODUCT_SAVE_CONFIG && command->target == IPC_PRODUCT_CONFIG)
         return AppV3ProductConfig_Save(command);
     if (command->target == IPC_PRODUCT_CONFIG)
@@ -141,6 +150,7 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
     if (result != SYS_OK)
         return result;
 
+    //记下本次操作的目标、期望状态与开始时间，后续轮询据此判定是否完成。
     s_control.component = ProductControl_Component(command);
     s_control.command_id = 0U;
     s_control.file_number = command->operation == IPC_PRODUCT_SET_RECORDING ? command->arguments[1] : 0U;
@@ -151,7 +161,7 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
     if (command->operation == IPC_PRODUCT_SET_ENABLED && s_control.component == APP_V3_PIPE_NETWORK &&
         s_control.enabled && !s_control.supervisor.network_config.desired_valid)
     {
-        //首次显式启动向板卡直连电脑 192.168.50.10:5600 发送 UDP JPEG。
+        //监督器尚无期望配置时，首次启动先读取产品网络配置，再交给监督器校验。
         NetworkServiceConfig_t network = {0};
 
         network.version = NETWORK_SERVICE_CONFIG_VERSION;
@@ -162,6 +172,7 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
         if (result != SYS_OK)
             return result;
     }
+    //把菜单动作交给对应监督器入口，后续通过同一笔事务查询实际结果。
     switch (command->operation)
     {
     case IPC_PRODUCT_SET_ENABLED:
@@ -184,12 +195,14 @@ static SysResult_t ProductControl_Begin(const IpcProductCommand_t *command, bool
     if (result != SYS_OK)
         return result;
 
+    //监督器受理后才暂存启停偏好，实际状态仍须等服务报告。
     if (command->operation == IPC_PRODUCT_SET_ENABLED)
         (void)AppV3ProductConfig_StageEnabled(command->target, s_control.enabled, Platform_TimeGetMs());
     *pending = true;
     if (command->operation == IPC_PRODUCT_QUERY || command->operation == IPC_PRODUCT_BROWSE_FILE ||
         (command->operation == IPC_PRODUCT_RECOVER && s_control.component != APP_V3_PIPE_NETWORK))
     {
+        //单步操作必须拿到命令号，才能在后续轮询中识别属于它的完成事件。
         result = AppV3Supervisor_Read(&s_control.supervisor);
         if (result == SYS_OK)
             s_control.command_id = s_control.supervisor.pending_id;
@@ -208,6 +221,7 @@ static SysResult_t ProductControl_Poll(bool *pending)
     *pending = false;
     if (result != SYS_OK)
         return result;
+    //单步命令按邮箱编号跟踪，超时或缺少匹配事件都不能判为成功。
     if (s_control.command_id != 0U)
     {
         if (status->pending_id == s_control.command_id && !status->timed_out)
@@ -218,6 +232,7 @@ static SysResult_t ProductControl_Poll(bool *pending)
         if (status->timed_out)
             return SYS_ERR_TIMEOUT;
         event = ProductControl_Event(s_control.component);
+        //只接收对应硬件命令的事件，恢复成功还要求硬件回到 READY。
         if (event != NULL && event->real_hardware && event->command_id == s_control.command_id)
         {
             if (event->result == SYS_OK && s_control.recovering && event->hardware.state != APP_V3_HW_READY)
@@ -226,6 +241,7 @@ static SysResult_t ProductControl_Poll(bool *pending)
         }
         return status->first_fault != SYS_OK ? status->first_fault : SYS_ERR_PROTOCOL;
     }
+    //多步启停先等待监督器执行完依赖计划，再检查故障和组件当前状态。
     if (status->planning && !status->timed_out)
     {
         *pending = true;
@@ -240,6 +256,7 @@ static SysResult_t ProductControl_Poll(bool *pending)
     {
         IpcProductStorageStatus_t storage;
 
+        //录像启动还要等实际文件打开；显式选号时核对文件号，自动选号接受有效文件。
         result = StorageService_ReadProductStatus(&storage);
         if (result == SYS_OK)
         {
@@ -248,6 +265,7 @@ static SysResult_t ProductControl_Poll(bool *pending)
             if (storage.file_valid != 0U)
                 return s_control.file_number == 0U || storage.file_number == s_control.file_number ? SYS_OK : SYS_ERR_PROTOCOL;
         }
+        //尚未看到文件时保留在途标志，超过录像启动时限则报告超时。
         if (Platform_TimeGetMs() - s_control.started_ms >= PRODUCT_RECORD_START_MS)
             return SYS_ERR_TIMEOUT;
         *pending = true;
@@ -259,12 +277,14 @@ static SysResult_t ProductControl_Poll(bool *pending)
 //各模块提供所属任务发布的本地副本，查询失败时有效位保持空。
 static void ProductControl_Snapshot(IpcProductSnapshot_t *snapshot)
 {
+    //系统状态与配置可在业务初始化期间采样，供菜单显示启动进度。
     (void)ProductSystem_Sample(Platform_TimeGetMs(), &s_control.system);
     snapshot->system = s_control.system;
     AppV3ProductConfig_ReadStatus(&snapshot->config);
     if (!AppV3_BusinessReady())
         return;
 
+    //按服务读取各自发布的副本，控制任务不直接访问设备或查询硬件。
     (void)CameraService_ReadProductStatus(&snapshot->camera);
     (void)UsbService_ReadProductStatus(&snapshot->usb);
     (void)StorageService_ReadProductStatus(&snapshot->storage);
@@ -274,6 +294,7 @@ static void ProductControl_Snapshot(IpcProductSnapshot_t *snapshot)
 //仅推进一次异步协调，不在IPC轮次阻塞Control。
 void AppV3_ProductControlPoll(void)
 {
+    //使用 IPC 服务最近的对端状态决定是否接收新命令，本轮只推进一次。
     if (IPC_Service_GetRuntimeStatus(&s_control.ipc) != SYS_OK)
         return;
     (void)IPC_ProductServer_Poll(&s_business, Platform_TimeGetMs(), s_control.ipc.peer_state == IPC_PEER_ONLINE);
