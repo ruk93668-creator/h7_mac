@@ -1,4 +1,4 @@
-//SDMMC1只负责低速1-bit识卡与诊断，不接文件系统或视频链路
+//SDMMC1低速1-bit识卡，4-bit传输数据
 #include "bsp_sdmmc.h"
 #include "../SDRAM/bsp_sdram.h"
 #include "stm32h7xx_hal.h"
@@ -8,8 +8,11 @@
 //复用摄像头已经启用的PLL1Q，不修改PLL参数
 #define SDMMC_KERNEL_HZ 240000000UL
 
-//首版初始化及识卡完成后都保持不高于400kHz
+//识卡阶段不超过400kHz
 #define SDMMC_TARGET_HZ 400000UL
+
+//读写时钟固定为24MHz，240MHz / (2 × 5)
+#define SDMMC_TRANSFER_CLKDIV 5U
 
 //临时对照实验：每次只复制8KiB，不改变32KiB的IDMA批量
 #define SDMMC_COPY_CHUNK_BYTES 8192U
@@ -467,9 +470,9 @@ SysResult_t BSP_SDMMC_EnableTransferMode(void)
         if (result == SYS_OK)
         {
 
-            //不重配PLL，只调整主机分频；普通卡24MHz，高速卡40MHz
+            //保留卡端High Speed协商结果，主机统一使用24MHz
             s_sd.Init.BusWide = SDMMC_BUS_WIDE_4B;
-            s_sd.Init.ClockDiv = s_io.high_speed != 0U ? 3U : 5U;
+            s_sd.Init.ClockDiv = SDMMC_TRANSFER_CLKDIV;
             status = SDMMC_Init(SDMMC1, s_sd.Init);
             result = Sdmmc_Result(status, HAL_SD_GetError(&s_sd));
         }
@@ -1106,11 +1109,11 @@ static SysResult_t Sdmmc_Transfer(uint32_t lba, uint32_t count, void *buffer,
         Sdmmc_Give();
         return SYS_ERR_INVALID_STATE;
     }
-    //共享时钟或寄存器被其他代码改写后拒绝传输，不能沿用旧40MHz诊断
+    //共享时钟、总线宽度或分频被改写后拒绝传输
     if (__HAL_RCC_GET_SDMMC_SOURCE() != RCC_SDMMCCLKSOURCE_PLL ||
         HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_SDMMC) != SDMMC_KERNEL_HZ ||
         (SDMMC1->CLKCR & SDMMC_CLKCR_WIDBUS) != SDMMC_BUS_WIDE_4B ||
-        (SDMMC1->CLKCR & SDMMC_CLKCR_CLKDIV) != (s_io.high_speed != 0U ? 3U : 5U))
+        (SDMMC1->CLKCR & SDMMC_CLKCR_CLKDIV) != SDMMC_TRANSFER_CLKDIV)
     {
         s_io.fault = 1U;
         s_io.transfer_ready = 0U;

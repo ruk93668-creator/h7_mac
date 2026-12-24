@@ -127,7 +127,7 @@ bool BSP_SDMMC_MemoryValid(void);
 //登记静态等待适配，只允许首次登记或相同适配重复登记
 SysResult_t BSP_SDMMC_SetWaitOps(const BspSdmmcWaitOps_t *ops);
 
-//低速识卡后切换4-bit，支持High Speed时使用40MHz，否则24MHz
+//低速识卡后切换4-bit，普通卡和高速卡均使用24MHz
 SysResult_t BSP_SDMMC_EnableTransferMode(void);
 
 //任务侧读取扇区，IDMA仅访问内部AXI区，成功后复制到调用者
