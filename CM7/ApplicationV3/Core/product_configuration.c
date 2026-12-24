@@ -104,7 +104,7 @@ SysResult_t AppV3ProductConfig_EarlyLoad(void)
     return result;
 }
 
-//从已验证的持久副本取四个录像字段，其余字段沿用正式默认值。
+//浏览与录像统一使用板级分区（H747_CAM 在 MBR 第 3 分区），旧配置只恢复录像参数。
 SysResult_t AppV3ProductConfig_FreezeStorage(AppStorageConfig_t *storage)
 {
     const AppStorageConfig_t *defaults = VideoConfig_GetStorage();
@@ -115,7 +115,6 @@ SysResult_t AppV3ProductConfig_FreezeStorage(AppStorageConfig_t *storage)
     *storage = *defaults;
     if (ConfigManager_GetPersisted(&s_config, &values) == SYS_OK)
     {
-        storage->partition = values.storage_partition;
         storage->record_fps = values.record_fps;
         storage->segment_bytes = values.segment_bytes;
         storage->segment_ms = values.segment_ms;
@@ -206,6 +205,9 @@ SysResult_t AppV3ProductConfig_StageProfile(const IpcProductCommand_t *command, 
     argument = command->arguments;
     if (command->target == IPC_PRODUCT_STORAGE)
     {
+        //拒绝切换到保留分区，不能确认一个重启后不会生效的配置。
+        if (argument[0] != VideoConfig_GetStorage()->partition)
+            return SYS_ERR_NOT_SUPPORTED;
         values.storage_partition = argument[0];
         values.record_fps = argument[1];
         values.segment_bytes = argument[2];
@@ -244,6 +246,8 @@ SysResult_t AppV3ProductConfig_Save(const IpcProductCommand_t *command)
     values.oled[6] = command->arguments[2];
     values.last_menu = command->arguments[3];
     values.last_page = command->arguments[4];
+    //只在用户显式保存时更新旧分区号，启动时保留 QFLASH 原始副本。
+    values.storage_partition = VideoConfig_GetStorage()->partition;
     result = ConfigManager_GetDiagnostics(&s_config, &diagnostics);
     if (result == SYS_OK)
         result = ConfigManager_Stage(&s_config, &values, diagnostics.revision, Platform_TimeGetMs());

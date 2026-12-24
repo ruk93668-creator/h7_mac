@@ -7,7 +7,7 @@
 
 //Framework 在 BOOT 前写一次，之后各服务只读。
 static AppV3Context_t s_context;
-//四个持久字段仅在启动时导入，服务任务在此后只读。
+//启动时确定板级分区和录像参数，浏览与录像共用这份只读配置。
 static AppStorageConfig_t s_storage;
 
 //框架初始化阶段准备V3共享配置和Record槽
